@@ -1,7 +1,8 @@
 // code by jph
-package sys;
+package tpf.prj.mat;
 
-public enum EnumUtils {
+@Deprecated
+enum EnumUtils {
   ;
   /** for example:
    * fromString(Natur.class, "a")

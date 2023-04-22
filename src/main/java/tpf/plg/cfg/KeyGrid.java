@@ -16,9 +16,9 @@ import javax.swing.JPopupMenu;
 import javax.swing.JToggleButton;
 import javax.swing.SwingConstants;
 
+import ch.alpine.bridge.swing.SpinnerListener;
 import sys.gui.ComponentFactory;
 import sys.gui.SpinnerLabel;
-import sys.gui.SpinnerListener;
 import sys.gui.StandardMenu;
 import tpf.dat.DiatonicDatabase;
 import tpf.dat.KeyModeDatabase;
@@ -67,7 +67,7 @@ class KeyGrid extends PanelGrid {
           boolean fused = true;
 
           @Override
-          public void actionPerformed(KeySignature myType) {
+          public void spun(KeySignature myType) {
             if (!Conditioner.getInstance().isEmpty() && fused) {
               fused = false;
               JOptionPane.showMessageDialog(null, //

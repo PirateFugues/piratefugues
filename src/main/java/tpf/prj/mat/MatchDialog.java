@@ -34,7 +34,6 @@ import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.awt.ScreenRectangle;
 import mid.rmi.MidiLocal;
-import sys.EnumUtils;
 import sys.Manager;
 import sys.gui.ComponentFactory;
 import sys.gui.WindowAncestor;

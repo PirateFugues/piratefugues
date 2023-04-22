@@ -11,9 +11,9 @@ import javax.swing.JButton;
 import javax.swing.JToggleButton;
 import javax.swing.JToolBar;
 
+import ch.alpine.bridge.swing.SpinnerListener;
 import sys.gui.ComponentFactory;
 import sys.gui.SpinnerLabel;
-import sys.gui.SpinnerListener;
 import sys.mat.IntRange;
 import tpf.dat.cad.CadenceSheaf;
 import tpf.eng.hrm.Theory;
@@ -44,9 +44,9 @@ public final class CadencePlugin extends PlainPlugin {
     {
       SpinnerLabel<Integer> spinnerLabel = new SpinnerLabel<>();
       {
-        SpinnerListener<Integer> spinnerListener = new SpinnerListener<Integer>() {
+        SpinnerListener<Integer> spinnerListener = new SpinnerListener<>() {
           @Override
-          public void actionPerformed(Integer myInteger) {
+          public void spun(Integer myInteger) {
             scoreModel.cadenceModel.maxLength = myInteger;
             scoreModel.cadenceModel.updateAll();
           }

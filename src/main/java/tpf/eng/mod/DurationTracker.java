@@ -1,5 +1,5 @@
 // code by jph
-package sys;
+package tpf.eng.mod;
 
 /** tracks/estimates duration of user interaction using a single function invocation */
 @Deprecated

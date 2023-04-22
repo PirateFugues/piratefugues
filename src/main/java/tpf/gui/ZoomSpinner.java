@@ -6,8 +6,8 @@ import java.awt.Dimension;
 import javax.swing.JComponent;
 import javax.swing.JToolBar;
 
+import ch.alpine.bridge.swing.SpinnerListener;
 import sys.gui.SpinnerLabel;
-import sys.gui.SpinnerListener;
 import sys.mat.IntRange;
 
 public class ZoomSpinner {

@@ -1,5 +1,5 @@
 // code by jph
-package sys;
+package tpf.plg.git;
 
 @Deprecated
 public class DurationChop {

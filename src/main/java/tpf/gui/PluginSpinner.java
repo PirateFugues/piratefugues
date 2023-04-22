@@ -6,8 +6,8 @@ import java.util.List;
 
 import javax.swing.JComponent;
 
+import ch.alpine.bridge.swing.SpinnerListener;
 import sys.gui.SpinnerLabel;
-import sys.gui.SpinnerListener;
 import tpf.plg.Plugin;
 
 public class PluginSpinner {

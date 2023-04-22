@@ -24,7 +24,6 @@ import java.util.stream.Collectors;
 import javax.swing.JOptionPane;
 
 import snd.smp.Metronome;
-import sys.DurationTracker;
 import sys.Manager;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;

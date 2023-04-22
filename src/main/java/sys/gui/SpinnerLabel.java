@@ -23,7 +23,7 @@ import javax.swing.SwingConstants;
 
 import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.awt.LazyMouseListener;
-import sys.ListUtils;
+import ch.alpine.bridge.swing.SpinnerListener;
 import sys.col.Colors;
 
 /** selector in gui for easy scrolling through a list with mouse-wheel but no pull-down menu
@@ -228,7 +228,7 @@ public class SpinnerLabel<Type> {
 
   public void reportToAll() {
     Type myType = getValue();
-    mySpinnerListeners.forEach(mySpinnerListener -> mySpinnerListener.actionPerformed(myType));
+    mySpinnerListeners.forEach(mySpinnerListener -> mySpinnerListener.spun(myType));
   }
 
   /** @param myList is used by reference.
@@ -241,10 +241,17 @@ public class SpinnerLabel<Type> {
     setList(myStream.collect(Collectors.toList()));
   }
 
-  public void setIterable(Iterable<Type> myIterable) {
-    setList(ListUtils.copyIterator(myIterable));
-  }
-
+//  public void setIterable(Iterable<Type> myIterable) {
+//    setList(ListUtils.copyIterator(myIterable));
+//  }
+//// code inspired by https://stackoverflow.com/questions/10117026/convert-iterator-to-arraylist/10117051#10117051
+//public static <Type> List<Type> copyIterator(Iterable<Type> myIterable) {
+//  List<Type> myList = new ArrayList<>();
+//  Iterator<Type> myIterator = myIterable.iterator();
+//  while (myIterator.hasNext())
+//    myList.add(myIterator.next());
+//  return myList;
+//}
   public void setArray(@SuppressWarnings("unchecked") Type... values) {
     setList(Arrays.asList(values));
   }

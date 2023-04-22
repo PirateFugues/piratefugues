@@ -9,7 +9,8 @@ import java.awt.geom.Rectangle2D;
 import java.awt.image.BufferedImage;
 
 // TODO rename because name matches 2-3 other java/sun classes
-public class GlyphLayout {
+public enum GlyphLayout {
+  ;
   private static BufferedImage bufferedImage = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB);
 
   public static Rectangle2D getBounds(Font font, String string) {

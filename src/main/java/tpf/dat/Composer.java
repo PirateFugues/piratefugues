@@ -14,11 +14,11 @@ import java.util.stream.Collectors;
 import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 
+import ch.alpine.tensor.img.ImageResize;
 import sys.Filename;
 import sys.Filenames;
 import sys.Manager;
 import sys.gui.ComponentFactory;
-import sys.gui.ImageResize;
 import tpf.Local;
 
 /** composer gives a complete partition of Musedata */
@@ -94,7 +94,7 @@ public final class Composer {
       if (filename.title().startsWith("icon.")) {
         try {
           BufferedImage bufferedImage = ImageIO.read(filename.file());
-          bufferedImage = ImageResize.from(bufferedImage, 16, 16);
+          bufferedImage = ImageResize.of(bufferedImage, 16, 16);
           imageIcon = new ImageIcon(bufferedImage);
           break;
         } catch (Exception exception) {
