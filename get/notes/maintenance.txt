@@ -1,0 +1,88 @@
+--- maintenance : fixes, trivial new features ---
+
+test if xml in the database are in fact multi-scores!
+
+violate dependence: CommonFileChooser MidiIO
+
+tangentsBundleHtmlReport is not finished
+
+abstract-plugin, frame, row do not depend on scoremodel
+
+why order1Div >1 but only 1 match
+
+understand tower glue hi lo again & draw/visualize tower glue
+
+envelope rows bounds depend on transpose, is it not?
+
+fix hepta/chord search
+
+finish HeptaOverview since it's global !
+redo hepta stats
+make hepta audible
+
+show suggestions as shading of 1:1 extensions from original scores using tracking relation... hard to imagine... like google auto-completion
+
+option for tangents: chromatic/diatonic after more trials
+
+end of theme characteristic so that repeat shifts
+
+tangents & auto complete can use chords to modify
+
+... until then, score array needs ivory to be bijective
+
+inlay -> tower -> rating: indicate when something in tangents can be installed with good rating, order0 conditions apply
+
+backwards-rating should also consider forwards
+
+function set<(int, etc)> deltaIvory(chord1, chord2, keysign)
+
+rating eval function not sum of occurrence but global minimum beats
+
+CadenceMatcher unclear what is the objective / cadence search configurable
+
+use old score when reverting SA -> voices.notes
+
+change seed plot (in fugal plgin)
+
+initial jar: check of update (optional); check licence; -> then execute other jar
+
+way to avoid duplicate results in redundantInlaySuggestions with time offset in super1Task
+warning if number of #superset exceeds say 200/ measure size of inlays in memory (manage!)
+
+understand and improve inlay builder algo
+in selection of inlay choose the center c -> c if possible rather than outlier
+
+tower presently combines 3 filter mechanisms, thus these could rather be outside of class
+the intermediate separators in tower defn/search are obsolete, since "hold" attribute exists
+
+noteMapAbsolute available in ScoreModel
+why SM.fireChange 2x
+
+allow only anteMotifs FIX for inlay suggestions
+
+visualize differences using SArray0 and SArrayAfter in ScoreMacroRow
+in ScoreMacroRow: display location of similar Inlays when suggesting redundant insertions \- list<Rectangle>
+
+when defining motifs indicate # occurrances
+
+gui function to align windows
+
+documentation: of conditioner and other buttons, ...
+
+indicate when keysign and db are not in sync => make db independent of keysign
+
+redo tangent extensions -> vary ivory +- & # &&& check conditions
+
+easier inlay navigation, mouse+keypress to move to/select tone
+
+encode hits in a measure in fast data-structure -> rating, or absolute projection
+
+rendering more efficient
+
+inlayB with towerB inside scoreRange: demand that something is inserted from the library while remaining gaps are filled up
+
+Meine Quellen waren damals
+- Staatsbibliothek in Berlin
+- Landesbibliothek in Stuttgart und Stadtbibliothek in Stuttgart
+ 
+--- EOF ---

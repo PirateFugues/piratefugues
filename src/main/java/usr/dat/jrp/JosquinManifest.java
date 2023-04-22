@@ -1,0 +1,70 @@
+// code by jph
+package usr.dat.jrp;
+
+import java.io.File;
+import java.util.List;
+
+import sys.Filename;
+import tpf.dat.Musedata;
+import tpf.dat.ScoreIO;
+import tpf.eng.mus.Score;
+
+class JosquinManifest {
+  JosquinProject myJosquinProject = new JosquinProject();
+  private int writeCount = 0;
+
+  private JosquinManifest() {
+  }
+
+  private void clearRenaissance() {
+    for (Musedata myMusedata : myJosquinProject.myMap.values()) {
+      System.out.println("[" + myMusedata.directory + "]");
+      for (File myFile : myMusedata.directory.listFiles())
+        if (new Filename(myFile).hasExtension("nvm")) {
+          System.out.println("delete " + myFile);
+          myFile.delete();
+        }
+    }
+  }
+
+  void visitAll() {
+    myJosquinProject.streamMscoreXmlFiles().forEach(this::append);
+  }
+
+  void append(File myFile) {
+    Filename myFilename = new Filename(myFile);
+    JosquinSplit myJosquinSplit = new JosquinSplit(myList -> store(myFilename, myList));
+    myJosquinSplit.processXml(myFile);
+  }
+
+  void store(Filename myFilename, List<Score> myList) {
+    String title = myFilename.title().toLowerCase();
+    if (myList.size() == 1) {
+      store(title, myList.get(0));
+    } else {
+      int count = 0;
+      String format = myList.size() < 10 ? "%s_%d" : "%s_%02d";
+      for (Score myScore : myList) {
+        // char let = (char) ('a' + count);
+        ++count;
+        store(String.format(format, title, count), myScore);
+      }
+    }
+  }
+
+  void store(String myTitle, Score myScore) {
+    Musedata myMusedata = myJosquinProject.myMap.get(myTitle.substring(0, 3).toLowerCase());
+    File myDest = new File(myMusedata.directory, myTitle + ".nvm");
+    System.out.println("write " + myDest);
+    ScoreIO.write(myDest, myScore);
+    ++writeCount;
+  }
+
+  public static void main(String[] args) {
+    JosquinManifest myJosquinManifest = new JosquinManifest();
+    myJosquinManifest.clearRenaissance();
+    // myJosquinManifest.myJosquinProject.limit = 50;
+    myJosquinManifest.visitAll();
+    System.out.println("exported " + myJosquinManifest.writeCount);
+  }
+}

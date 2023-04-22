@@ -1,0 +1,60 @@
+// code by jph
+package tpf.enc;
+
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
+import java.io.File;
+
+import ch.alpine.bridge.io.HtmlUtf8;
+import sys.col.Colors;
+import sys.gui.ImageExport;
+import sys.mat.IntRange;
+import tpf.LocalStatics;
+import tpf.eng.mus.Score;
+import tpf.eng.mus.Voice;
+import tpf.gui.Offscreen;
+import tpf.plg.Plugin;
+
+class HtmlFormat extends AbstractFormat {
+  @Override
+  protected void put(File file, Score score, ExportOptions exportOptions) throws Exception {
+    file.mkdirs();
+    int height = 100;
+    {
+      int count = 0;
+      for (BufferedImage bufferedImage : Offscreen.scoreView(score, 0, Plugin.Editor, 1, false)) {
+        Dimension dimension = new Dimension(bufferedImage.getWidth(), bufferedImage.getHeight());
+        Graphics2D graphics = bufferedImage.createGraphics();
+        int piy = dimension.height - 1;
+        graphics.setColor(Colors.alpha064(Color.lightGray));
+        graphics.drawLine(0, piy, dimension.width - 1, piy);
+        ImageExport.of(new File(file, String.format("m%03d.png", count)), bufferedImage);
+        ++count;
+      }
+    }
+    {
+      BufferedImage bufferedImage = Offscreen.macroView(score, 0, Plugin.Macro);
+      ImageExport.of(new File(file, "macro.png"), bufferedImage);
+      height = bufferedImage.getHeight() + 40;
+    }
+    HtmlUtf8.index(new File(file, "index.html"), score.title, "cols='370,*'", "menu.html", "menu", "split.html", "split");
+    HtmlUtf8.index(new File(file, "split.html"), score.title, "rows='" + height + ",*'", "macro.png", "macro", "score.html", "score");
+    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(file, "menu.html"))) {
+      htmlUtf8.append("<h2>" + score.title + "</h2>\n");
+      htmlUtf8.append("<p>" + score.comment + "</p>\n");
+      htmlUtf8.append("<img src=\"material.png\">\n");
+      htmlUtf8.append("<p>exported by <a href=\"" + LocalStatics.getLink() + "\" target=\"_top\">The Pirate Fugues</a></p>\n");
+    }
+    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(file, "score.html"))) {
+      htmlUtf8.append("<p>");
+      for (Voice myVoice : score.voices)
+        htmlUtf8.append(myVoice.clef.toString().toLowerCase() + " ");
+      htmlUtf8.append("</p>");
+      for (int c0 : new IntRange(score.measures()))
+        htmlUtf8.append("<img src='" + String.format("m%03d.png", c0) + "'>");
+      htmlUtf8.close();
+    }
+  }
+}

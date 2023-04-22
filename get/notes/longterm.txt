@@ -1,0 +1,13 @@
+--- longterm : ideas not for the next release ---
+
+FiguredBassRow in MultiVoiceRow
+
+Vortragszeichen wie Wiederholung, accelerando (accel.) und ritardando, ritard., rit. sehr nuetzlich
+
+eine Tempospur
+
+die Ornamentreihe um das arpeggio zu erweitern
+
+affine transformations for continuous scaling
+
+--- EOF ---

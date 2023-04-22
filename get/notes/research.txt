@@ -1,0 +1,76 @@
+--- research : music theory, software analysis  ---
+
+gliederung eines stueckes durch optik in SMR
+
+super1task => variation in region augmentation
+
+homogeneous space on hepta space (config_0, action) -> config_1
+\- what action is most common
+chord format with respect to heptas
+find suspicious/auto-detect passages: c c# c instead of c d& c
+instead of 24 keysign wtc, Hepta wtc
+
+super1Set stats (<- more details!)
+
+sequence detection better/professional ALGORITHM!
+
+encode measure hit/hold pattern (single voice and then multi-voice); also see JRP 
+
+define sequence
+
+what non-standard harmonies exists in 4,5,5+ voiced joints
+
+cadence with "?" for unclassified bridges (stats and feasibility analysis)
+
+tension subset property (glue 2 adjacent solutions together subject to check)
+
+adapted theory build/compile, need to document and slim down whole THEORY thing
+
+tension symmetrize equivalence
+
+find note installment that is compatible/reproduces certain chord-coverage/chord-projection
+\- (leads to:) score reduction i.e. use chords as much as possible, rest fill
+score reduce/harmonization
+
+verbose tension test cases, search and visualize/visual feedback
+
+to understand fabric -> create disturbance (by changing a note) and identifying reason why it sounds wrong)
+
+chromatic Progression
+
+bach-klengel comparison
+
+joint # of all possible joints (use wtc voice bounds)
+
+classify: repeat/variation/new == apply LZW compression to scores
+
+investigate where Bach's solutions are in the ratings, which weights lead to master implementation
+
+measures for instantaneous change; like derivative
+
+harmonies over themes of fugues; use list in MotifFiltration
+
+investigate variations in Haydn sonatas
+
+more efficient display in the presence of 3/2 2/3, division based on local, option that lowest division is only fractional (ticks_unit=1)
+
+plagiarism warning indicator
+
+comes: the first appearance being dux, the second comes
+identify hermiole
+kustos
+motif vs Motiv; thema rectum = dux
+
+database stats just like JRP online: noteCount & #voices and variance
+
+Josquin et al through the properties of Bach : what are the deviation?
+
+playability rating
+* how to obtain fingering
+
+accents:
+*rhythmic length: agogic accent
+*extreme pitch: peaks
+*striking harmony
+
+--- EOF ---

@@ -1,0 +1,56 @@
+// code by jph
+package tpf.dat.sum;
+
+import java.util.Arrays;
+
+import javax.swing.ImageIcon;
+import javax.swing.JMenuItem;
+
+import sys.gui.ComponentFactory;
+import tpf.dat.Canon;
+import tpf.dat.Musedata;
+import tpf.dat.MusedataIterator;
+import tpf.dat.MusedataVisitor;
+import tpf.gui.dat.MusedataProgressBar;
+
+/** Overview allows to mass analysis of scores in the {@link Musedata} database */
+// TODO use autoclosable?
+public abstract class Overview implements MusedataVisitor {
+  private boolean openWhenDone = false;
+
+  public final void setOpenWhenDone() {
+    openWhenDone = true;
+  }
+
+  @Override
+  public final void finish() {
+    close();
+    if (openWhenDone)
+      openAction();
+  }
+
+  /** function is called when finished */
+  protected void close() {
+    // n.a.
+  }
+
+  /** implementation opens file in browser, etc. */
+  protected void openAction() {
+    // n.a.
+  }
+
+  /** @return icon to display in {@link JMenuItem}, etc. */
+  public ImageIcon getImageIcon() {
+    return ComponentFactory.ICON_NULL;
+  }
+
+  public String getToolTipText() {
+    return null;
+  }
+
+  public static void quickTest(Overview overview) {
+    overview.setOpenWhenDone();
+    MusedataIterator.over(new Canon("OverviewTest").musedataSet, //
+        Arrays.asList(overview, new MusedataProgressBar()));
+  }
+}

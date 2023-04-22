@@ -1,0 +1,149 @@
+// code by jph
+package usr.pub.sch;
+
+import tpf.dat.Tag;
+
+public class SchemelliYoutube {
+  public static String getId(Tag myTag) {
+    String bwv = myTag.title.substring(4);
+    if (bwv.equals("439"))
+      return "x26wKyVOLBY";
+    if (bwv.equals("440"))
+      return "0h0ueVbQM4k";
+    if (bwv.equals("441"))
+      return "nG6rH9WQxp8";
+    if (bwv.equals("442"))
+      return "RDq1HOyU3PM";
+    if (bwv.equals("443"))
+      return "tYBQ115HY5M";
+    if (bwv.equals("444"))
+      return "XTKpjTmmrHs";
+    if (bwv.equals("445"))
+      return "e8kUvIUz574";
+    if (bwv.equals("446"))
+      return "nc-6zD7I_rQ";
+    if (bwv.equals("447"))
+      return "XZ48wlRep5Y"; // mm 2nziqav6u8c // UnN7WM3m0Og
+    if (bwv.equals("448"))
+      return "hlNN_ZlzxJE";
+    if (bwv.equals("449"))
+      return "TLtkzhwATCc";
+    if (bwv.equals("450"))
+      return "tivHsI9C5g8";
+    if (bwv.equals("451"))
+      return "PLPLOfHHZTE";
+    if (bwv.equals("452"))
+      return "b-ZYiuEKYF4";
+    if (bwv.equals("453"))
+      return "Jbd3-PW21PU";
+    if (bwv.equals("454"))
+      return "wrlwVTzsDqc";
+    if (bwv.equals("455"))
+      return "INEg59H2jOQ";
+    if (bwv.equals("456"))
+      return "-OuyXJl6TJQ";
+    if (bwv.equals("457"))
+      return "jSFql5BYy2Y";
+    if (bwv.equals("458"))
+      return "hELPl4gHc5M";
+    if (bwv.equals("459"))
+      return "byUQVXAlzDs";
+    if (bwv.equals("460"))
+      return "Hr6dtpcuIMM";
+    if (bwv.equals("461"))
+      return "M3ftMxxGsW4";
+    if (bwv.equals("462"))
+      return "Y7IMdNAdZ4U";
+    if (bwv.equals("463"))
+      return "y7CEM_vvQ7w";
+    if (bwv.equals("464"))
+      return "BCiJ7cUIhAk"; // zB0B_seHe8s kPNVi70Bn8M
+    if (bwv.equals("465"))
+      return "XtdocQArUck";
+    if (bwv.equals("466"))
+      return "jenzEQF89jQ";
+    if (bwv.equals("467"))
+      return "KVxjjmakU4Q";
+    if (bwv.equals("468"))
+      return "_DImohRQw2k";
+    if (bwv.equals("469"))
+      return "X5Fj7pInXaU";
+    if (bwv.equals("470"))
+      return "l3yT_w-4Cmw";
+    if (bwv.equals("471"))
+      return "a6X7XUf_Qu8";
+    if (bwv.equals("472"))
+      return "X3zLnNyE048";
+    if (bwv.equals("473"))
+      return "DjnVeuncNYQ";
+    if (bwv.equals("474"))
+      return "PjK_l551YNo";
+    if (bwv.equals("475"))
+      return "TLSJwo4iikc";
+    if (bwv.equals("476"))
+      return "yhQCHSa2ocE";
+    if (bwv.equals("477"))
+      return "GnHRsrDIlXg"; // piano D7mtTB8mpOM
+    if (bwv.equals("478"))
+      return "mN4goqIFMxI";
+    if (bwv.equals("479"))
+      return "YR1D9YLf_nA";
+    if (bwv.equals("480"))
+      return "3aXxwmIEjZo";
+    if (bwv.equals("481"))
+      return "TRoxfxhRtds";
+    if (bwv.equals("482"))
+      return "6x7wozBV6uQ"; // J0dHv4SXoqI
+    if (bwv.equals("483"))
+      return "lGmTwIEruAM"; // d2U1mVRrIUE
+    if (bwv.equals("484"))
+      return "JO1jftjGHpE"; // LdYQ2qTjwGg kt8vWsoAOk0 meLg-6DHqbo
+    if (bwv.equals("485"))
+      return "z7Gnu3V5VME";
+    if (bwv.equals("486"))
+      return "wzs4a5C8rlQ";
+    if (bwv.equals("487"))
+      return "fjY2DAXyBzU";
+    if (bwv.equals("488"))
+      return "dCjUKr7bAhM";
+    if (bwv.equals("489"))
+      return "qVqnhFedoX0";
+    if (bwv.equals("490"))
+      return "bEwvPMmCqVY";
+    if (bwv.equals("491"))
+      return "PeUh4pZCAUg";
+    if (bwv.equals("492"))
+      return "VPCRe6oBxKg";
+    if (bwv.equals("493"))
+      return "arTYfKkAXVI";
+    if (bwv.equals("494"))
+      return "t_ZXHDCRXDY";
+    if (bwv.equals("495"))
+      return "9aJmwCL-_Uw";
+    if (bwv.equals("496"))
+      return "oveyx7idrNE";
+    if (bwv.equals("497"))
+      return "4SDoWbNVIkw";
+    if (bwv.equals("498"))
+      return "z979uGFeMLM";
+    if (bwv.equals("499"))
+      return "qMbp9rGW1Sw";
+    if (bwv.equals("500"))
+      return "MXUXy-NO_JU";
+    if (bwv.equals("501"))
+      return "tsvD29OVjw8";
+    if (bwv.equals("502"))
+      return "UvcttCr8XKk";
+    if (bwv.equals("503"))
+      return "3xuzqwEPGZU";
+    if (bwv.equals("504"))
+      return "4SE8lmbp2i8";
+    if (bwv.equals("505"))
+      return "MZpbpj38Hzg";
+    if (bwv.equals("506"))
+      return "HVrTO_S_LMs";
+    if (bwv.equals("507"))
+      return "tznTa10NK24";
+    return null;
+  }
+}

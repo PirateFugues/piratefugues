@@ -1,0 +1,237 @@
+// code by jph
+package tpf.enc;
+
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Set;
+import java.util.StringTokenizer;
+import java.util.regex.Matcher;
+
+import sys.dat.UniqueValue;
+import sys.mat.Fraction;
+import sys.mat.IntRange;
+import sys.mat.IntegerMath;
+import tpf.eng.Divisions;
+import tpf.eng.mus.Score;
+import tpf.eng.mus.ScoreBuffer;
+import tpf.eng.mus.Voice;
+import tpf.eng.sca.KeySignature;
+import tpf.plg.edt.UniformFlatten;
+import tpf.utl.Duplicates;
+import tpf.utl.Shuffler;
+import tpf.utl.Stylist;
+import tpf.utl.TimescalePacker;
+import tpf.utl.Timeshift;
+
+class Chunk {
+  int[] myInt; // max number of spaces + 1
+  List<List<String>> list = new ArrayList<>();
+
+  public Chunk(int tabs) {
+    myInt = new int[tabs];
+    for (@SuppressWarnings("unused")
+    int __ : new IntRange(tabs))
+      list.add(new LinkedList<>());
+  }
+
+  public void max(int col, int length) {
+    myInt[col] = Math.max(myInt[col], length);
+  }
+
+  @Override
+  public String toString() {
+    List<Integer> list = new LinkedList<>();
+    for (int c0 : new IntRange(myInt.length))
+      list.add(myInt[c0]);
+    return list.toString();
+  }
+}
+
+/** currently only scores with constant tab numbers are supported
+ * 
+ * "* *^ *" means the middle tab splits into two, and "* *v *v *" means the two center staffs merge into one
+ * 
+ * additional command is
+ * !!! division, for instance as
+ * !!!division 3 2 2 3 in Vivaldi_Opus06.vivaldi0602-3, Vivaldi_Opus08.op8n10c */
+public class KernFormat extends AbstractFormat implements //
+    KeyModeDatabaseRequest, TempoDatabaseRequest, DiatonicPrecision {
+  @Override
+  public Score get(File file) throws Exception {
+    Score score = new Score();
+    score.isKeyModeValid = false;
+    String altComment = "";
+    // ---
+    List<Integer> rmDuplicates = new LinkedList<>();
+    Set<Integer> lcmSet = new HashSet<>();
+    UniqueValue<Integer> type = new UniqueValue<>();
+    Set<Float> bpm = new LinkedHashSet<>();
+    UniqueValue<String> ratio = new UniqueValue<>();
+    // ---
+    List<Chunk> chunks = new ArrayList<>();
+    {
+      Chunk chunk = null;
+      try (BufferedReader bufferedReader = new BufferedReader(new FileReader(file))) {
+        String myString;
+        int tabs = 0;
+        while ((myString = bufferedReader.readLine()) != null)
+          if (myString.startsWith("!!!")) { // properties
+            if (myString.startsWith("!!!OTL")) { // title
+              int beg = myString.indexOf(':');
+              if (0 < beg)
+                score.title = HtmlConversion.removeHtml(myString.substring(beg + 2));
+            }
+            if (myString.startsWith("!!!division")) // ??? by now this is obsolete
+              System.out.println(file + " obsolete !!!division");
+            if (myString.startsWith("!!!removeDuplicates ")) {
+              StringTokenizer myStringTokenizer = new StringTokenizer(myString);
+              myStringTokenizer.nextToken();
+              while (myStringTokenizer.hasMoreTokens())
+                rmDuplicates.add(Integer.parseInt(myStringTokenizer.nextToken()));
+            }
+            if (myString.startsWith("!!!SCT") || myString.startsWith("!!!SCA") || myString.startsWith("!!!ONM")) { // catalog
+              int beg = myString.indexOf(':');
+              if (0 < beg)
+                score.comment += (score.comment.isEmpty() ? "" : ", ") + HtmlConversion.removeHtml(myString.substring(beg + 2));
+            }
+            if (myString.startsWith("!!!COM") || myString.startsWith("!!!ONB")) {
+              int beg = myString.indexOf(':');
+              if (0 < beg)
+                altComment += (altComment.isEmpty() ? "" : ", ") + HtmlConversion.removeHtml(myString.substring(beg + 2));
+            }
+          } else if (myString.startsWith("!!")) {
+            // a comment
+          } else if (myString.startsWith("/CUTOFF")) { // manual inserted cut
+            score.process.append("/cut");
+            break;
+          } else {
+            String[] mySplit = myString.split("\\t");
+            if (tabs != mySplit.length) {
+              tabs = mySplit.length;
+              chunk = new Chunk(tabs);
+              chunks.add(chunk);
+            }
+            int col = 0;
+            for (String tab : mySplit) {
+              if (tab.matches("\\*k\\[.*\\]")) { // key is encoded for instance as f#c#, or b-e-a-
+                int key = 0;
+                for (char myChar : tab.toCharArray()) {
+                  key += myChar == '#' ? 1 : 0;
+                  key -= myChar == '-' ? 1 : 0;
+                }
+                type.set(key);
+              } else if (tab.matches("\\*M\\d+/\\d+")) { // measure
+                ratio.set(tab.substring(2));
+              } else if (tab.matches("\\*MM\\d+")) { // tempo
+                bpm.add(Float.parseFloat(tab.substring(3)));
+              } else if (chunk != null) {
+                if (!tab.equals("."))
+                  chunk.list.get(col).add(tab);
+                String[] splitSpace = tab.split(" ");
+                chunk.max(col, splitSpace.length);
+                for (String space : splitSpace)
+                  if (KernMeta.containsNote(space) || KernMeta.containsRest(space)) {
+                    Matcher matcher = KernMeta.PATTERN_DIGIT.matcher(space);
+                    matcher.find();
+                    int value = Integer.parseInt(matcher.group());
+                    if (value != 0)
+                      lcmSet.add(value);
+                  }
+              }
+              ++col;
+            }
+          }
+      }
+    }
+    // ---
+    if (score.comment.isEmpty())
+      score.comment = altComment;
+    // ---
+    final int basis = IntegerMath.lcm(lcmSet);
+    final Fraction meter = Fraction.parseFraction(ratio.get());
+    int measure = meter.times(basis).toInteger();
+    if (1 < chunks.size())
+      score.process.append("/chunks=" + chunks.size());
+    int ticks_offset = 0;
+    UniqueValue<Integer> entry = new UniqueValue<>();
+    int permuted = 0;
+    for (Chunk chunk : chunks) {
+      ScoreBuffer scoreBuffer = new ScoreBuffer();
+      UniqueValue<Integer> ticks = new UniqueValue<>();
+      int count = 0;
+      int voice = 0;
+      for (List<String> myCol : chunk.list) {
+        KernColumn kernColumn = new KernColumn(myCol, basis, measure, voice, scoreBuffer);
+        for (int myInt : kernColumn.sortedSet)
+          try {
+            entry.set((ticks_offset + myInt) % measure);
+          } catch (Exception myException) {
+            // this is usually not severe
+            new Exception("measures are irregular intervals " + measure + ": " + myException.getMessage()).printStackTrace();
+          }
+        if (0 < kernColumn.ticks)
+          ticks.set(kernColumn.ticks);
+        voice += chunk.myInt[count];
+        ++count;
+      }
+      if (ticks.get() != null) {
+        Score scoreTemp = new Score();
+        scoreTemp.voices.addAll(scoreBuffer.getVoices());
+        Collections.reverse(scoreTemp.voices);
+        boolean myBoolean = Shuffler.arrange(scoreTemp);
+        if (myBoolean) {
+          // myScore.process.append("/p");
+          ++permuted;
+        }
+        Collections.reverse(scoreTemp.voices);
+        // ---
+        voice = 0;
+        for (Voice myVoice : scoreTemp.voices) {
+          Timeshift.by(myVoice, ticks_offset);
+          if (score.voices() <= voice)
+            score.voices.add(new Voice());
+          score.voices.get(voice).navigableMap.putAll(myVoice.navigableMap);
+          ++voice;
+        }
+        ticks_offset += ticks.get();
+      }
+    }
+    Collections.reverse(score.voices);
+    if (0 < permuted)
+      score.process.append("/perms=" + permuted);
+    // ---
+    if (0 < entry.get())
+      Timeshift.by(score, measure - entry.get());
+    score.bpm = 1 == bpm.size() ? new LinkedList<>(bpm).get(0) : null;
+    if (type.isPresent())
+      score.keySignature = KeySignature.fromType(type.get());
+    else
+      new RuntimeException("warning: key undefined").printStackTrace();
+    // ---
+    score.quarter = new Fraction(measure, 4).div(meter).toInteger();
+    score.division = Divisions.best(score.quarter, measure, MusedataMeta.getSafeRatio(ratio.get()));
+    // ---
+    int count = 0;
+    for (int voice : rmDuplicates)
+      count += Duplicates.removeDuplicateNotes(score, voice);
+    if (0 < count) {
+      score.process.append("/dropNotes=" + count);
+      System.out.println(count);
+    }
+    Duplicates.removeEmptyVoices(score);
+    // ---
+    new TimescalePacker(score, true).pack();
+    Stylist.defaultStyle(score);
+    // ---
+    for (Voice voice : score.voices)
+      UniformFlatten.applyTo(voice); // for some reason some of the above ops make the voices scattered
+    return score;
+  }
+}

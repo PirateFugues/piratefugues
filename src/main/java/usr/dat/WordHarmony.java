@@ -1,0 +1,42 @@
+// code by jph
+package usr.dat;
+
+import java.io.File;
+
+import ch.alpine.bridge.io.HtmlUtf8;
+import tpf.Local;
+import tpf.dat.ScoreIO;
+import tpf.dat.Tag;
+import tpf.dat.sum.Overview;
+import tpf.eng.mus.Score;
+import tpf.gui.GlobalSwitch;
+
+// intention is to make musical dictionary: which words occur on which "chords"
+class WordHarmony extends Overview {
+  File myRoot = Local.getInstance().dumpOf(getClass());
+  HtmlUtf8 myHtmlUtf8 = HtmlUtf8.page(new File(myRoot, "wordharmony.html"));
+
+  @Override
+  public void start(int total) {
+    myHtmlUtf8.append("<table>\n");
+  }
+
+  @Override
+  public void visit(Tag myTag) {
+    Score myScore = ScoreIO.read(myTag);
+    if (!myScore.text.isEmpty()) {
+      // text might contain HTML control characters!
+      myHtmlUtf8.append("<tr><td>" + myTag + "<td>" + myScore.text + "</tr>\n");
+    }
+  }
+
+  @Override
+  public void close() {
+    myHtmlUtf8.close();
+  }
+
+  @Override
+  public void openAction() {
+    GlobalSwitch.open(myHtmlUtf8.file);
+  }
+}

@@ -1,0 +1,20 @@
+// code by jph
+package tpf.syn.bnd;
+
+import tpf.eng.mus.PitchRange;
+import tpf.syn.bld.Seed;
+import tpf.syn.bld.SeedSet;
+
+public class SeedBounds extends PitchBounds {
+  final SeedSet seedSet;
+
+  public SeedBounds(SeedSet seedSet) {
+    this.seedSet = seedSet;
+  }
+
+  @Override
+  public PitchRange getRange(int voice, int ticks) {
+    Seed mySeed = seedSet.get(ticks, voice);
+    return mySeed == null ? PitchBounds.completeRange : mySeed.getPitchRange();
+  }
+}

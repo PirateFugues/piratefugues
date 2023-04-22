@@ -1,0 +1,66 @@
+--- interesting snippets, stored short-term ---
+
+  /** (Italian, past participle of portare, "to carry") in music denotes a smooth,
+   * pulsing articulation and is often notated by adding dots under slur markings.
+   * Portato, also known as articulated legato or slurred staccato or semi-staccato or mezzo-staccato, means "moderately detached".
+   * It is a style of playing between staccato and legato, and is also referred to as non-legato.
+   * Portato is a bowing technique for stringed instruments (Anon. 2001), in which successive notes are gently re-articulated while being joined under a single continuing bow stroke.
+   * It achieves a kind of pulsation or undulation, rather than separating the notes. */
+  Portato, // \bar .
+  
+  /** indicates that the last part of a note should be silenced to create separation between it and the following note.
+   * The duration of a staccato note may be about half as long as the note value would indicate,
+   * although the tempo and performers' taste varies this quite a bit.
+   * In jazz articulation, it is stated as "dit". */
+  Staccato, // . SUGGESTION: TICKS * 2 / 3
+  
+  /** It may indicate that a note or chord is to be played at full length or longer;
+   * it may indicate that a note or chord is to be played a bit louder;
+   * or it may indicate that a note is to be separated with a little space from surrounding notes.
+   * The last meaning is usually inferred when there are several notes with tenuto marks in a row, especially under a slur.
+   * Tenuto is Italian for "sustained".
+   * The precise meaning of tenuto is contextual: it can mean either hold the note in question its full length (or longer, with slight rubato), or play the note slightly louder.
+   * In other words, the tenuto mark may alter either the dynamic or the duration of a note.
+   * Either way, the marking indicates that a note should receive emphasis.
+   * In jazz articulation, it is stated as "doo". */
+  Tenuto, // -
+
+
+// \markup {
+// \fill-line {
+// \column {
+// \line {
+// \bold "2."
+// \column {
+// "Also tun sie nun singen:"
+// "Das Kindlein ist euch hold,"
+// "Es ist des Vaters Wille,"
+// "Der hat's also gewollt,"
+// "Es ist euch dargegeben,"
+// "Dadurch ihr sollet ha'n"
+// "Des Vaters Gunst und Segen,"
+// "Sein Gnad' ist aufgetan."
+// }
+// }
+// }
+// \column {
+// \line {
+// \bold "3."
+// \column {
+// "Tod, Teufel, Sünd' und Hölle"
+// "Haben den Sieg verlor'n,"
+// "Das Kindlein tut sie fällen,"
+// "Ganz nichts gilt jetzt ihr Zorn,"
+// "Ihr' Macht, die ist gekränket,"
+// "Da ist kein Zweifel an,"
+// "Das Kindlein tut sie fällen,"
+// "Das sei euch kundgetan."
+// }
+// }
+// \hspace #0.1
+// }
+// }
+// }
+
+
+--- EOF ---

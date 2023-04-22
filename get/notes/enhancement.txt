@@ -1,0 +1,15 @@
+--- enhancement : fixes, trivial new features ---
+
+staccato and staccatissimo ornaments (at first without audio effect)
+
+transpose FiguredBass
+
+import dynamics in krn
+
+import lyrics/text in midi
+
+music XML accents > ^ and more MuseScore/Sibelius conflict
+
+investigate how multiple keys in different voices go together: STAGE1 STAGE2 (experience shows: can ignore but one!)
+
+--- EOF ---

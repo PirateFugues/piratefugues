@@ -1,0 +1,78 @@
+package usr.pub.sch;
+
+import java.io.File;
+
+import ch.alpine.bridge.io.HtmlUtf8;
+import sys.DesktopHelper;
+import sys.mat.IntRange;
+import tpf.Local;
+import tpf.dat.Musedata;
+import tpf.dat.ScoreIO;
+import tpf.dat.Tag;
+import tpf.eng.mus.Score;
+
+public class SchemelliComparison {
+  Musedata r1 = Musedata.of("Bach_SchemellisSongs");
+  Musedata r2 = Musedata.of("Schemelli_Transcriptions");
+  Musedata r3 = Musedata.of("Schemelli_PianoEdition");
+
+  public SchemelliComparison() {
+    File myDir = Local.getInstance().dumpOf(getClass());
+    File file = new File(myDir, "index.html");
+    try (HtmlUtf8 myHtmlUtf8 = HtmlUtf8.page(file)) {
+      myHtmlUtf8.append("<table border=1>\n");
+      for (int bwv : new IntRange(439, 507).getMaxInclusive()) {
+        Tag t1 = r1.getTagStream().filter(t -> t.title.substring(4, 7).equals("" + bwv)).findFirst().get();
+        Tag t2 = r2.getTagStream().filter(t -> t.title.substring(4, 7).equals("" + bwv)).findFirst().get();
+        Tag t3 = r3.getTagStream().filter(t -> t.title.substring(4, 7).equals("" + bwv)).findFirst().orElse(null);
+        System.out.println(t1 + " " + t2);
+        myHtmlUtf8.append("<tr><td>" + bwv + "\n");
+        {
+          Score s1 = ScoreIO.read(t1);
+          Score s2 = ScoreIO.read(t2);
+          if (s1.keySignature != s2.keySignature) {
+            myHtmlUtf8.append("<td>" + s1.keySignature);
+            myHtmlUtf8.append("<td>" + s2.keySignature);
+          } else
+            myHtmlUtf8.append("<td><td>");
+          // ---
+          if (s1.keyMode != s2.keyMode) {
+            myHtmlUtf8.append("<td>" + s1.keyMode);
+            myHtmlUtf8.append("<td>" + s2.keyMode);
+          } else
+            myHtmlUtf8.append("<td><td>");
+          // ---
+          if (!s1.division.equals(s2.division)) {
+            myHtmlUtf8.append("<td>" + s1.division);
+            myHtmlUtf8.append("<td>" + s2.division);
+          } else
+            myHtmlUtf8.append("<td><td>");
+          if (t3 != null) {
+            Score s3 = ScoreIO.read(t3);
+            if (s1.keySignature != s3.keySignature)
+              myHtmlUtf8.append("<td>" + s3.keySignature);
+            else
+              myHtmlUtf8.append("<td>");
+            // ---
+            if (s1.keyMode != s3.keyMode)
+              myHtmlUtf8.append("<td>" + s3.keyMode);
+            else
+              myHtmlUtf8.append("<td>");
+            // ---
+            if (!s1.division.equals(s3.division))
+              myHtmlUtf8.append("<td>" + s3.division);
+            else
+              myHtmlUtf8.append("<td>");
+          }
+          myHtmlUtf8.append("</tr>\n");
+        }
+      }
+      myHtmlUtf8.append("</table>\n");
+    }
+    DesktopHelper.open(file);
+  }
+
+  public static void main(String[] args) {
+    new SchemelliComparison();
+  }
+}

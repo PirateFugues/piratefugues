@@ -1,0 +1,50 @@
+// code by jph
+package tpf.prj;
+
+import java.util.Collection;
+import java.util.Map.Entry;
+import java.util.stream.Collectors;
+
+import sys.mat.IntRange;
+import tpf.eng.mus.Joint;
+import tpf.eng.mus.Relation;
+import tpf.eng.mus.ScoreEntry;
+import tpf.eng.mus.ScoreJoint;
+import tpf.eng.mus.ScoreJoint1;
+import tpf.prj.bas.Conditioner;
+import tpf.prj.bas.Order1DivBase;
+
+/** for now: exchange non-nada relations
+ * 
+ * future: also provide relations for rests */
+public class ExchangeProjection extends ScoreEntryProjection<Collection<Relation>> {
+  @Override
+  protected void protected_update(ScoreImages scoreImages, int beg, int end) {
+    IntRange intRange = new IntRange(beg, end);
+    ScoreJoint scoreJoint = new ScoreJoint1(scoreImages.scoreArray, intRange);
+    Order1DivBase order1DivBase = Conditioner.getInstance().getOrder1DivBase();
+    for (Entry<Integer, Joint> entry : scoreJoint.navigableMap.entrySet()) {
+      int ticks = entry.getKey();
+      int division = scoreImages.myScore.division.depthAt( //
+          scoreImages.mapToScoreTicks(ticks));
+      Joint myJoint = entry.getValue();
+      for (int voice : new IntRange(myJoint.size()))
+        if (myJoint.get(voice).nonNada()) {
+          ScoreEntry scoreEntry = new ScoreEntry(ticks, voice);
+          Joint mySub = Order1DivBase.reduceMod12SortJoint(myJoint.drop(voice));
+          int voices = mySub.size() + 1;
+          Collection<Relation> collection = order1DivBase //
+              .superStream(division, new IntRange(voices, voices + 1), mySub) //
+              .map(joint -> joint.stripStrict(mySub).get(0)) //
+              .collect(Collectors.toSet());
+          if (!collection.isEmpty())
+            navigableMap.put(scoreEntry, collection);
+        }
+    }
+  }
+
+  @Override
+  public int getInteger(ScoreEntry myScoreEntry) {
+    return navigableMap.containsKey(myScoreEntry) ? navigableMap.get(myScoreEntry).size() : 0;
+  }
+}

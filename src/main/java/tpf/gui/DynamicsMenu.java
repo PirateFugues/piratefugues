@@ -1,0 +1,26 @@
+// code by jph
+package tpf.gui;
+
+import java.util.Arrays;
+import java.util.List;
+
+import javax.swing.ImageIcon;
+
+import tpf.eng.mus.Dynamics;
+
+public abstract class DynamicsMenu extends EnumMenu<Dynamics> {
+  @Override
+  protected List<Dynamics> getList() {
+    return Arrays.asList(Dynamics.values());
+  }
+
+  @Override
+  protected String getString(Dynamics myDynamics) {
+    return myDynamics.string;
+  }
+
+  @Override
+  protected ImageIcon getImageIcon(Dynamics myDynamics) {
+    return myDynamics.imageIcon;
+  }
+}

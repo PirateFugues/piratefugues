@@ -1,0 +1,63 @@
+// code by jph
+package tpf.utl;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import sys.mat.Permutations;
+import tpf.eng.mus.Score;
+import tpf.eng.mus.ScoreArray;
+import tpf.eng.mus.Voice;
+import tpf.prj.BooleanProjection;
+import tpf.prj.CrossingProjection;
+import tpf.prj.ProjectionAttributes;
+import tpf.prj.ScoreImages;
+
+/** determines permutation of voices with the smallest crossing */
+public enum Shuffler {
+  ;
+  public static int arrange(Score score, List<Integer> myResult) {
+    int ticks = score.ticks();
+    int voices = score.voices();
+    int cmp = Integer.MAX_VALUE;
+    int index = 0;
+    if (voices < Permutations.max()) {
+      int count = 0;
+      for (List<Integer> list : Permutations.get(voices)) {
+        List<Voice> myVoices = new ArrayList<>();
+        for (int myInt : list)
+          myVoices.add(score.voices.get(myInt));
+        ScoreImages scoreImages = new ScoreImages(score, ScoreArray.create(myVoices, ticks), null);
+        BooleanProjection booleanProjection = new CrossingProjection();
+        booleanProjection.setAttributes(new ProjectionAttributes());
+        booleanProjection.update(scoreImages);
+        int value = booleanProjection.navigableMap.size();
+        if (myResult != null)
+          myResult.add(value);
+        if (value < cmp) {
+          cmp = value;
+          index = count;
+        }
+        ++count;
+      }
+    }
+    return index;
+  }
+
+  public static boolean arrange(Score score) {
+    boolean myBoolean = false;
+    int voices = score.voices();
+    if (voices < Permutations.max()) {
+      int index = arrange(score, null);
+      myBoolean = 0 < index;
+      if (myBoolean) {
+        List<Voice> myVoices = new ArrayList<>();
+        for (int myInt : Permutations.get(voices).get(index))
+          myVoices.add(score.voices.get(myInt));
+        score.voices = myVoices;
+        score.process.append("/permute");
+      }
+    }
+    return myBoolean;
+  }
+}

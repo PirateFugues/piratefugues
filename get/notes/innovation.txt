@@ -1,0 +1,85 @@
+--- innovation : non-trivial software features ---
+
+new note grouping methodology
+
+sequence(ivory) completion
+duality: detection <-> creation/satisfaction
+duality: composition <-> analysis
+
+in tower plugin / row indicate if no super set exists (try on smelli)
+
+tpf sequence suggestions SequenceBuilder (like inlay suggestion by across all voices)
+
+totally revise fugal plugin
+
+5+ voices compatibility
+3,4=> 5 voices by superset
+
+formalize music model -> eichfeld
+
+variation matching
+
+conversion between Dur and Moll
+* gradually change heavy minor to major and fix in betweens
+
+schlauch condition (like tracking but multivoice)
+
+background texture depends on score/database
+- 2-3 alternative harmonic turns
+- vary size/shape/color of noteheads
+- can also use convex hull algo
+
+ticks/division grid option:
+2x2x6 = 2x2x{3x2}
+1) when moving -> correct placement
+2) more compact display
+3) less ticks for conditioner
+...
+
+tree of joints
+
+color notes based on harmony
+
+visualize evolution of music 
+visualize realizations of music
+(at the example of Bach chorales) 
+
+tpf variations generator (1.10.fug = transpose and voice permute)
+
+synth 5 voices from 4 3 2 DB; check existing 5 voiced joints
+\- by researching if completeness in 2/3 implies => 4 voices
+
+super1Task compute left to right; forward results but trimmed
+
+min # measures in SMR (=ScoreMacroRow) config; important for offscreen rendering
+
+reuse parts of motiv in "zwischenspiel"
+
+Acciaccatura -> expand in Ly but not in XML export
+
+wherever inlay does "complete" the last remaining voice, can apply jointProjections
+
+try fugal plugin as canon solver on existing canon
+
+multi-voice play along & scribe
+
+TorrentEncoder could make use of absolute offset
+
+rhythm rating
+
+note anklicken feedback: \- new ways to shade/size of notes Bayes P(A|B) based on DB/
+\- highlight notes based on tonal func/chromatic outsiders/chordViolators (options just like ivoryProg)
+
+is it possible to find the 'best' (trophy icon) of a filtered selection!? maximum over subset --> possibly make detour creating a new tower
+
+Rating prunable (in rating Plugin)
+
+append active inlay to repertoire
+
+Order1Div does not apply to 5 voices => implement different to save memory
+
+mechanism for animations (compatible with offscreen rendering)
+
+better git description: score stats, #notes...
+
+--- EOF ---

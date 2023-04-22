@@ -1,0 +1,47 @@
+--- database ---
+
+telemann heiliger gottesdienst
+TPF_data\vivaldi\opus01\alv067_02_4.st2\04
+TPF_data\vivaldi\opus01\alv079_11_2
+
+review corelli -> text = line of fb in file for modif
+manage corelli long notes+short notes in bass line
+corelli
+Opus 1
+1.01 DONE 1-4
+1.02 DONE 1-4
+1.03 DONE 1-4
+1.04 DONE 1-4
+1.05 DONE 1,2,4 MISSING: 3
+1.06 DONE 1-4
+1.07 DONE 1-3
+1.08 DONE 1-4
+1.09 DONE 2,3 MISSING: 1,4
+1.10 DONE 1-5
+1.11 DONE 1-4
+1.12 DONE 1-4
+
+bach
+508 is in ../bach/.  !? what is it?
+511 !?
+bwv0949 is messed up
+
+more info about bach sons
+ \- list of works
+Wilhelm Friedemann Bach (Hallescher Bach), 
+Carl Philipp Emanuel Bach (Hamburgischer Bach), 
+Johann Christoph Friedrich Bach (Boeckeburger Bach) und 
+Johann Christian Bach (Londoner Bach)
+bwv 826->830 again as musescore
+
+beethoven 131
+
+reicha fugues add 
+
+digital scores also from other composers FMB, AK, ... from museScore DB
+
+niccolo jommelli
+
+what's with haydn sonatas
+
+--- EOF ---

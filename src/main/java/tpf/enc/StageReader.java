@@ -1,0 +1,63 @@
+// code by jph
+package tpf.enc;
+
+import java.io.File;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.SortedMap;
+import java.util.SortedSet;
+import java.util.TreeMap;
+import java.util.TreeSet;
+
+import sys.dat.UniqueValue;
+import sys.mat.IntegerMath;
+import tpf.eng.Divisions;
+import tpf.eng.mus.Score;
+import tpf.eng.sca.KeySignature;
+import tpf.utl.Analysis;
+import tpf.utl.Stylist;
+import tpf.utl.TimescalePacker;
+import tpf.utl.Timeshift;
+
+/** provides common functionality for {@link Stage1Reader} and {@link Stage2Reader} */
+abstract class StageReader extends AbstractFormat implements KeyModeDatabaseRequest, TempoDatabaseRequest, DiatonicPrecision {
+  protected abstract StageHeader getHeader(File myFile) throws Exception;
+
+  protected abstract void getContent(Score score, SortedMap<File, StageHeader> sortedMap) throws Exception;
+
+  @Override
+  protected final Score get(File directory) throws Exception {
+    Score score = new Score();
+    score.isKeyModeValid = false;
+    SortedSet<Integer> setType = new TreeSet<>();
+    Set<Integer> setMeasure = new HashSet<>();
+    Set<Integer> setQuarter = new HashSet<>();
+    UniqueValue<String> uniqueMeter = new UniqueValue<>();
+    SortedMap<File, StageHeader> headers = new TreeMap<>();
+    // ---
+    for (File myFile : new TreeSet<>(Arrays.asList(directory.listFiles((myFile, myString) -> myString.matches("\\d\\d"))))) {
+      StageHeader stageHeader = getHeader(myFile);
+      score.comment = stageHeader.comment;
+      setType.addAll(stageHeader.type);
+      setQuarter.add(stageHeader.quarter.get());
+      uniqueMeter.set(stageHeader.meter.get());
+      setMeasure.add(stageHeader.getMeasure());
+      headers.put(myFile, stageHeader);
+    }
+    if (setType.size() != 1)
+      System.out.println(directory.getName() + " tonics " + setType);
+    score.keySignature = KeySignature.fromType(setType.first());
+    int measure = IntegerMath.lcm(setMeasure); // this ... is ... Stanford!
+    score.quarter = IntegerMath.lcm(setQuarter);
+    score.division = Divisions.best(score.quarter, measure, uniqueMeter.get());
+    // ---
+    getContent(score, headers);
+    new TimescalePacker(score, true).pack();
+    Timeshift.advanceEntry(score);
+    Stylist.defaultStyle(score);
+    Stylist.reasonableMeter(score);
+    Analysis.assertEntryOnTicks(score);
+    return score;
+  }
+}

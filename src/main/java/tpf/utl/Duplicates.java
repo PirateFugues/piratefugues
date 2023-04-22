@@ -1,0 +1,107 @@
+// code by jph
+package tpf.utl;
+
+import java.util.Collections;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+import sys.mat.IntRange;
+import tpf.eng.Division;
+import tpf.eng.Natur;
+import tpf.eng.Note;
+import tpf.eng.mus.Score;
+import tpf.eng.mus.ScoreArray;
+import tpf.eng.mus.Voice;
+import tpf.eng.mus.VoiceBuffer;
+
+public class Duplicates {
+  public static boolean hasEmptyVoice(Score myScore) {
+    return myScore.voices.stream().filter(myVoice -> myVoice.navigableMap.isEmpty()).findAny().isPresent();
+  }
+
+  public static void removeEmptyVoices(Score myScore) {
+    myScore.voices = myScore.voices.stream().filter(myVoice -> !myVoice.navigableMap.isEmpty()).collect(Collectors.toList());
+  }
+
+  /** computes how much each voice is contained in any other voice
+   * 
+   * @param myScore
+   * @return */
+  public static double[][] redundant(Score myScore) {
+    ScoreArray myScoreArray = ScoreArray.create(myScore);
+    int voices = myScoreArray.voices();
+    double[][] myDouble = new double[voices][voices];
+    int[] myInt = new int[voices];
+    Set<Integer> myNavigableSet = myScoreArray.getHits();
+    for (int c0 : new IntRange(voices)) {
+      for (int c1 : myNavigableSet)
+        if (myScoreArray.getPitch(c0, c1) != null)
+          ++myInt[c0];
+      // ---
+      for (int v0 : new IntRange(voices))
+        if (c0 != v0 && 0 < myInt[c0]) {
+          for (int c1 : myNavigableSet)
+            if (myScoreArray.getPitch(c0, c1) != null && myScoreArray.getPitch(v0, c1) != null
+                && Natur.mod12(myScoreArray.getPitch(c0, c1).pitch() - myScoreArray.getPitch(v0, c1).pitch()) == 0)
+              ++myDouble[c0][v0];
+          myDouble[c0][v0] /= myInt[c0];
+        }
+    }
+    return myDouble;
+  }
+
+  public static void remove(final Score myScore) {
+    double[][] myDouble = redundant(myScore);
+    List<Integer> myList = new LinkedList<>();
+    int voices = myScore.voices();
+    for (int c0 = voices - 1; 0 <= c0; --c0) {
+      boolean drop = false;
+      for (int c1 : new IntRange(voices))
+        if (!myList.contains(c1))
+          drop |= Math.abs(myDouble[c0][c1] - 1) < 1e-4;
+      if (drop)
+        myList.add(c0);
+    }
+    if (!myList.isEmpty()) {
+      for (int index : myList)
+        myScore.voices.remove(index);
+      Collections.reverse(myList);
+      myScore.process.append("/drop=" + Division.toPlainString(myList));
+      System.out.println("here");
+    }
+  }
+
+  public static int removeDuplicateNotes(Score myScore, final int voice) {
+    return removeDuplicateNotes(myScore, voice, new IntRange(myScore.ticks()));
+  }
+
+  public static int removeDuplicateNotes(Score myScore, final int voice, IntRange myIntRange) {
+    List<Map<Integer, Note>> myList = new LinkedList<>();
+    for (int count : new IntRange(myScore.voices()))
+      if (count != voice)
+        myList.add(myIntRange.capMap(myScore.voices.get(count).getNoteMapAbsolute()));
+    VoiceBuffer myVoiceBuffer = new VoiceBuffer();
+    Voice myVoice = myScore.voices.get(voice);
+    int count = 0;
+    for (Entry<Integer, Note> myEntry : myVoice.getNoteMapAbsolute().entrySet()) {
+      int ticks = myEntry.getKey();
+      Note myNote = myEntry.getValue();
+      boolean myBoolean = false;
+      for (Map<Integer, Note> myMap : myList)
+        myBoolean |= myMap.containsKey(ticks) && myMap.get(ticks).equals(myNote);
+      if (!myBoolean)
+        myVoiceBuffer.put(myNote, false, ticks);
+      else
+        ++count;
+    }
+    myVoice.navigableMap.clear();
+    if (!myVoiceBuffer.isEmpty())
+      // helps to preserve press/motif
+      myVoice.navigableMap.putAll(myVoiceBuffer.getVoice().navigableMap);
+    return count;
+  }
+}

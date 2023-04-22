@@ -1,0 +1,75 @@
+// code by jph
+package tpf.gui.win;
+
+import java.awt.Dimension;
+import java.awt.GridLayout;
+
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JProgressBar;
+import javax.swing.SwingConstants;
+
+import sys.col.Colors;
+import tpf.dat.Musedata;
+import tpf.dat.MusedataVisitor;
+import tpf.dat.Tag;
+
+public class PirateBar {
+  public final JPanel jPanel = new JPanel(new GridLayout(2, 1));
+  JLabel jLabel = new JLabel("", SwingConstants.CENTER);
+  JProgressBar jProgressBar = new JProgressBar();
+
+  public PirateBar() {
+    jLabel.setForeground(Colors.progressBar);
+    jPanel.add(jLabel);
+    // ---
+    jProgressBar.setOpaque(false);
+    jProgressBar.setMinimum(0);
+    jProgressBar.setStringPainted(true);
+    jProgressBar.setBorderPainted(false);
+    jPanel.add(jProgressBar);
+    // ---
+    jPanel.setOpaque(false);
+    final int width = 139;
+    jPanel.setPreferredSize(new Dimension(width, 28));
+    // ---
+    exitVisitor(); // hides panel
+  }
+
+  public MusedataVisitor createMusedataVisitor() {
+    return new MusedataVisitor() {
+      int count;
+
+      @Override
+      public void start(int total) {
+        count = 1; // changed from 0 to 1 so that bar goes to full length when visitor quits
+        if (0 < total) {
+          jProgressBar.setMaximum(total);
+          jProgressBar.setValue(count);
+          jPanel.setVisible(true);
+        }
+      }
+
+      @Override
+      public void enter(Musedata musedata) {
+        jLabel.setText(musedata.toString());
+      }
+
+      @Override
+      public void visit(Tag tag) {
+        jProgressBar.setString(tag.title);
+        jProgressBar.setValue(count);
+        ++count;
+      }
+
+      @Override
+      public void finish() {
+        exitVisitor();
+      }
+    };
+  }
+
+  private void exitVisitor() {
+    jPanel.setVisible(false);
+  }
+}

@@ -1,0 +1,96 @@
+// code by jph
+package tpf.dat.cad;
+
+import java.io.Serializable;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
+
+import sys.GlobalAssert;
+import sys.dat.BivariateMap;
+import sys.mat.MapComparator;
+import tpf.eng.KeyMode;
+import tpf.eng.Triad;
+import tpf.eng.TriadTransition;
+import tpf.eng.hrm.CoverageBundle;
+import tpf.eng.hrm.HarmonicProjection;
+import tpf.eng.hrm.HarmonicSequence;
+import tpf.eng.hrm.ScoreChords;
+import tpf.eng.hrm.Theory;
+import tpf.eng.mus.Score;
+import tpf.eng.sca.KeySignature;
+import tpf.eng.tri.SheafFormat;
+
+/** class stores sequences of chords and statistics about the collection */
+public class CadenceSheaf implements Serializable {
+  public static final int maxlength = 20; // TODO this is trouble
+  // ---
+  Collection<HarmonicSequence> collection = new LinkedList<>();
+  public BivariateMap<Triad, Triad, Integer> bivariateMap = new BivariateMap<>(0);
+  public Map<TriadTransition, Integer> transitionMap = new HashMap<>();
+  public Map<Triad, Integer> myTotal = new HashMap<>();
+  public final SheafFormat sheafFormat; // accounts for KeyMode
+
+  CadenceSheaf(KeyMode myKeyMode) {
+    for (Triad triad : Triad.values())
+      myTotal.put(triad, 0);
+    sheafFormat = new SheafFormat(KeySignature.C, myKeyMode);
+  }
+
+  void feed(Score score) {
+    GlobalAssert.of(score.keySignature.tonic() == 0); // assert that score is normalized
+    // ---
+    Theory myTheory = Theory.uniform; // Theory.getChromaticTheory(myScore.myKeySignature)
+    CoverageBundle myCoverageBundle = new CoverageBundle(ScoreChords.ambience(myTheory).updateCoverage(score));
+    // TODO once position in incorp. AdjacencyProjection can be replaced by other method
+    HarmonicProjection harmonicProjection = new HarmonicProjection(myCoverageBundle);
+    collection.addAll(harmonicProjection.list);
+    // ---
+    for (HarmonicSequence myHarmonicSequence : harmonicProjection.list)
+      for (Triad myEntry : myHarmonicSequence.list)
+        myTotal.put(myEntry, myTotal.get(myEntry) + 1);
+    // ---
+    for (HarmonicSequence harmonicSequence : harmonicProjection.list)
+      StaticHelper.fold(this::feedPair, harmonicSequence.list);
+  }
+
+  private void feedPair(Triad myPrev, Triad myNext) {
+    bivariateMap.put(myPrev, myNext, bivariateMap.get(myPrev, myNext) + 1);
+    {
+      TriadTransition myTriadTransition = TriadTransition.getRepresentative(new TriadTransition(myPrev, myNext));
+      transitionMap.put(myTriadTransition, transitionMap.containsKey(myTriadTransition) ? transitionMap.get(myTriadTransition) + 1 : 1);
+    }
+  }
+
+  public List<Triad> labelList() {
+    List<Triad> list = Triad.all();
+    Collections.sort(list, MapComparator.integerReverse(myTotal));
+    return list;
+  }
+
+  public CadenceResultSet stepFrom(Triad myBeg) {
+    CadenceResultSet cadenceResultSet = new CadenceResultSet();
+    for (Entry<Triad, Integer> entry : bivariateMap.getRowMap(myBeg).entrySet())
+      cadenceResultSet.put(Arrays.asList(myBeg, entry.getKey()), entry.getValue());
+    return cadenceResultSet;
+  }
+
+  public CadenceResultSet stepTo(Triad myEnd) {
+    CadenceResultSet cadenceResultSet = new CadenceResultSet();
+    for (Entry<Triad, Integer> myEntry : bivariateMap.getColumnMap(myEnd).entrySet())
+      cadenceResultSet.put(Arrays.asList(myEntry.getKey(), myEnd), myEntry.getValue());
+    return cadenceResultSet;
+  }
+
+  public CadenceResultSet fromTo(Triad myBeg, Triad myEnd, int maxLength) {
+    CadenceResultSet cadenceResultSet = new CadenceResultSet();
+    for (HarmonicSequence myHarmonicSequence : collection)
+      cadenceResultSet.addAll(myHarmonicSequence.fromTo(myBeg, myEnd, maxLength));
+    return cadenceResultSet;
+  }
+}

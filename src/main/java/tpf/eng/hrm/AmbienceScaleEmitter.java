@@ -1,0 +1,53 @@
+// code by jph
+package tpf.eng.hrm;
+
+import java.util.HashSet;
+import java.util.Set;
+
+import tpf.eng.Tone;
+import tpf.eng.sca.Scale;
+
+/** for match: demands 1 musthave at all times and tolerates any covering */
+public class AmbienceScaleEmitter extends ScaleEmitter {
+  private boolean isStarted; // initialized in super.constructor by calling finish()
+  private int beg; // initialized in super.constructor by calling finish()
+  private Set<Tone> myTodo; // initialized in super.constructor by calling finish()
+
+  public AmbienceScaleEmitter(Scale myScale) {
+    super(myScale);
+  }
+
+  @Override
+  public Integer digest(int ticks, Set<Tone> mySet) {
+    if (sustains(mySet)) {
+      if (!isStarted) {
+        isStarted = true;
+        beg = ticks;
+        myTodo.addAll(scale.map.values());
+      }
+      myTodo.removeAll(mySet);
+    } else {
+      if (isStarted) {
+        isStarted = false;
+        if (myTodo.isEmpty())
+          return beg;
+      }
+    }
+    return null;
+  }
+
+  @Override
+  public Integer finish() {
+    Integer myInteger = isStarted && myTodo.isEmpty() ? beg : null;
+    isStarted = false;
+    beg = -1;
+    myTodo = new HashSet<>();
+    return myInteger;
+  }
+
+  /** @param mySet
+   * @return true if mySet contains at least one of musthave and is subset of covering */
+  private boolean sustains(Set<Tone> mySet) {
+    return scale.containsAll(mySet.stream());
+  }
+}

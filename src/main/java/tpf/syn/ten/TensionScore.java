@@ -1,0 +1,110 @@
+// code by jph
+package tpf.syn.ten;
+
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
+import java.util.NavigableMap;
+import java.util.NavigableSet;
+import java.util.TreeMap;
+import java.util.TreeSet;
+import java.util.stream.Stream;
+
+import sys.mat.Fraction;
+import tpf.eng.Division;
+import tpf.eng.hrm.ChordCoverage;
+import tpf.eng.hrm.CoverageBundle;
+import tpf.eng.hrm.ScoreChords;
+import tpf.eng.hrm.Theory;
+import tpf.eng.mus.Score;
+import tpf.eng.tri.SheafFormat;
+import tpf.eng.tri.TriadFormat;
+
+public class TensionScore {
+  final Score myScore;
+  NavigableMap<AlgebraicTick, String> navigableMap = new TreeMap<>();
+  /** contains all labels from SheafFormat of score */
+  Map<String, NavigableSet<AlgebraicTick>> map = new HashMap<>();
+
+  public TensionScore(Score score) {
+    this.myScore = score;
+    TriadFormat triadFormat = SheafFormat.from(score); // I, IV, V, ...
+    triadFormat.labels().forEach(myString -> map.put(myString, new TreeSet<>()));
+    // ---
+    // instance is strict: demands all musthave and tolerates any covering
+    // that way for now, we don't get bullshit results
+    // TODO (this is not enough, since onset is typically before??!)
+    ScoreChords scoreChords = ScoreChords.instance(Theory.uniform).updateCoverage(score);
+    CoverageBundle coverageBundle = new CoverageBundle(scoreChords);
+    // BEGIN: algorithm that projects _onsets_ of _winning_ chords
+    for (Entry<Integer, NavigableMap<Integer, List<ChordCoverage>>> entry : coverageBundle.navigableMap.entrySet()) {
+      Entry<Integer, List<ChordCoverage>> last = entry.getValue().lastEntry(); // chord that sustains longest
+      List<ChordCoverage> list = last.getValue();
+      if (list.size() == 1) { // chord is unique
+        ChordCoverage chordCoverage = list.get(0);
+        int ticks = entry.getKey();
+        put(ticks, triadFormat.format(chordCoverage.getChord().triad));
+      }
+    }
+    // END: algorithm that extracts winning chords
+  }
+
+  /** helps to build consistent data structure,
+   * only called from constructor
+   * 
+   * @param ticks
+   * @param string */
+  private void put(int ticks, String string) {
+    AlgebraicTick algebraicTick = new AlgebraicTick(ticks, myScore.division);
+    navigableMap.put(algebraicTick, string);
+    map.get(string).add(algebraicTick);
+  }
+
+  /** @param string
+   * @param cue
+   * @return AlgebraicTick in this TensionScore with myString as chord */
+  private Stream<AlgebraicTick> getWith(String string, AlgebraicTick cue) {
+    return map.get(string).stream().filter(match -> match.equalsModMeasure(cue));
+  }
+
+  /** @param beg
+   * @param cue
+   * @param end
+   * @param string in sheafFormat
+   * @param division
+   * @return */
+  Collection<TensionBridge> getSolutions(AlgebraicTick beg, AlgebraicTick cue, AlgebraicTick end, String string, Division division) {
+    Collection<TensionBridge> collection = new LinkedList<>();
+    getWith(string, cue).forEach(match -> {
+      Fraction _beg = match.fraction.add(beg.fraction.sub(cue.fraction));
+      Fraction _end = match.fraction.add(end.fraction.sub(cue.fraction));
+      boolean myBoolean = true;
+      // Map<Integer, String> myTensionMap = new HashMap<>();
+      // requirement: all entries have equivalent AlgebraicTick in myDivision
+      // then add string at absolute position
+      TensionBridge tensionBridge = new TensionBridge(_beg.times(myScore.measure()), _end.times(myScore.measure()));
+      for (Entry<AlgebraicTick, String> entry : navigableMap.subMap(AlgebraicTick.mark(_beg), AlgebraicTick.mark(_end)).entrySet()) {
+        AlgebraicTick algebraicTick = entry.getKey();
+        Fraction pos = algebraicTick.fraction.add(cue.fraction.sub(match.fraction));
+        Fraction fraction = pos.times(division.measure);
+        myBoolean &= fraction.isInteger();
+        if (myBoolean) {
+          int ticks = fraction.toInteger();
+          myBoolean &= division.depthAt(ticks) == algebraicTick.depth;
+          tensionBridge.map.put(ticks, entry.getValue());
+        } else
+          break;
+      }
+      if (myBoolean)
+        collection.add(tensionBridge);
+    });
+    return collection;
+  }
+
+  public String getTitle() {
+    return myScore.title + ", " + myScore.comment;
+  }
+}

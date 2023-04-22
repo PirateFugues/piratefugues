@@ -1,0 +1,104 @@
+// code by jph
+package tpf.syn.tan;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
+import java.util.NavigableMap;
+import java.util.Set;
+import java.util.SortedSet;
+import java.util.TreeSet;
+
+import sys.mat.Fraction;
+import tpf.eng.Division;
+import tpf.eng.Note;
+import tpf.eng.mus.Score;
+import tpf.eng.mus.ScoreEntry;
+import tpf.eng.mus.Voice;
+import tpf.eng.sca.KeySignature;
+import tpf.syn.Torrent;
+
+public class TangentsScore {
+  /** reference */
+  private final Score score;
+  public final List<TangentsVoice> tangentsVoices = new ArrayList<>();
+  /** Transit are for fast lookup */
+  final Map<Tangents, SortedSet<ScoreEntry>> map = new HashMap<>();
+  private int _voice = 0;
+
+  public TangentsScore(Score score) {
+    this.score = score;
+    feedVoices(score.voices);
+  }
+
+  public void feedVoices(List<Voice> voices) {
+    for (Voice voice : voices) {
+      TangentsVoice tangentsVoice = new TangentsVoice(score.division, voice);
+      for (Entry<Integer, Tangents> entry : tangentsVoice.navigableMap.entrySet()) {
+        int ticks = entry.getKey();
+        Tangents tangents = entry.getValue();
+        if (!map.containsKey(tangents))
+          map.put(tangents, new TreeSet<>());
+        ScoreEntry scoreEntry = new ScoreEntry(ticks, _voice);
+        map.get(tangents).add(scoreEntry);
+      }
+      // myVoices.add(myClone);
+      tangentsVoices.add(tangentsVoice);
+      ++_voice;
+    }
+  }
+
+  Set<Torrent> solutionSet(Tangents tangents, Division division, Note myPoke, KeySignature keySignature, Integer maxwidth) {
+    final Set<Torrent> sortedSet = new HashSet<>(); // use of set prevents duplicates
+    if (map.containsKey(tangents)) { // there is hope
+      for (ScoreEntry scoreEntry : map.get(tangents)) {
+        final int beg = scoreEntry.ticks() + tangents.ticks_post.times(score.division.measure).toInteger();
+        Entry<Integer, Torrent> entry = tangentsVoices.get(scoreEntry.voice()).voice.getEntryOver(beg);
+        if (entry != null) {
+          Torrent torrent = entry.getValue().cloneTorrent();
+          NavigableMap<Integer, Note> navigableMap = torrent.getNoteMapAbsolute(entry.getKey());
+          Note peek = navigableMap.get(scoreEntry.ticks());
+          if (maxwidth == null)
+            navigableMap = (NavigableMap<Integer, Note>) navigableMap.tailMap(beg);
+          else {
+            int max = maxwidth * score.measure() / division.measure;
+            navigableMap = (NavigableMap<Integer, Note>) navigableMap.subMap(beg, beg + max + 1); // +1 is for gluing
+          }
+          // ---
+          if (!navigableMap.isEmpty()) {
+            torrent.list.clear();
+            for (Entry<Integer, Note> next : navigableMap.entrySet()) {
+              int ticks = next.getKey();
+              int modus = score.division.modMeasure(ticks);
+              Fraction myModus = new Fraction(modus * division.measure, score.measure());
+              if (myModus.isInteger() && score.division.depthAt(ticks) == division.depthAt(myModus.toInteger())) {
+                Note note = next.getValue();
+                Fraction myDurat = new Fraction(note.getTicks() * division.measure, score.measure());
+                if (myDurat.isInteger()) {
+                  note = keySignature.diatonicScale().projectNote(note); // used to be myScore.myKeyS...
+                  note.setTicks(myDurat.toInteger());
+                  torrent.list.add(note);
+                } else
+                  break;
+              } else
+                break;
+            }
+            if (!torrent.list.isEmpty()) {
+              // used to be myScore.myKeyS...
+              keySignature.diatonicScale().transposeInstance(torrent, myPoke.getTone().ivory().ivory() - peek.getTone().ivory().ivory());
+              sortedSet.add(torrent);
+            }
+          }
+        }
+      }
+    }
+    return sortedSet;
+  }
+
+  public Set<ScoreEntry> getTransitLocations(Tangents tangents) {
+    return map.containsKey(tangents) ? map.get(tangents) : new HashSet<>();
+  }
+}

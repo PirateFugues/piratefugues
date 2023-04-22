@@ -1,0 +1,13 @@
+--- composition ---
+
+chord of our bwv 500 -> partita::gigue style
+
+Corelli Opus 1
+
+- insert 1-3 voices
+- reuse melodies etc. = make redundant
+- indicate motif origin visually in SMR
+
+bwv 508-524 (using global optimization function)
+
+--- EOF ---

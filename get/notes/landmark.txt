@@ -1,0 +1,17 @@
+--- landmark : fundamental changes ---
+
+fugal search: recombine melody with itself
+
+github for storage of score database
+
+sequence suggester?
+
+database extern + dynamic configuration/multiplex
+
+continuous zoom render paradigm
+
+use handwritten score to correlate notes to image/font [Siggraph]
+
+game to practice chord progression
+
+-- EOF ---

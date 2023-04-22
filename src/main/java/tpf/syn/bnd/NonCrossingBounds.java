@@ -1,0 +1,24 @@
+// code by jph
+package tpf.syn.bnd;
+
+import tpf.eng.mod.ScoreModel;
+import tpf.eng.mus.PitchRange;
+import tpf.prj.bas.Condition;
+import tpf.syn.bld.ConditionBuilder;
+
+public class NonCrossingBounds extends PitchBounds {
+  final ScoreModel scoreModel;
+  final ConditionBuilder conditionBuilder;
+
+  public NonCrossingBounds(ScoreModel scoreModel, ConditionBuilder conditionBuilder) {
+    this.scoreModel = scoreModel;
+    this.conditionBuilder = conditionBuilder;
+  }
+
+  @Override
+  public PitchRange getRange(int voice, int ticks) {
+    if (conditionBuilder.conditionSet.contains(Condition.Crossing))
+      return scoreModel.snapshot.scoreArray.getNonCrossing(scoreModel.projectionAttributes, voice, ticks);
+    return completeRange;
+  }
+}

@@ -1,0 +1,21 @@
+--- analysis : comparisons to state of the art/misc standards ---
+
+terz verdopplungen?
+
+::for 2 voices::
+Gebot, Verbot, Empfehlung
+1:1
+G: weitgehend gegenbewegung
+G: nur konsonierende intervalle
+V: keine parallele fortschreiten in vollkommenen konsonanzen (prim, quint, octav)
+V: kein springen in gleiche richtung
+E: Sopran eigenstaendiges melodiches Leben
+E: vermeide Tonwiederholungen
+E: interval nicht groesser als dezime
+E: Anfangs- und Endton der sopran stimme identisch
+
+2:1
+G: konsonanz auf betonung
+G: im verlaufe des satzes sind auf der Thesis (betonung)
+
+--- EOF ---
