@@ -3,7 +3,7 @@ package tpf.gui.eng;
 
 import java.util.List;
 
-import ch.alpine.sophus.crv.BezierFunction;
+import ch.alpine.sophus.crv.BezierMean;
 import ch.alpine.sophus.lie.rn.RnBiinvariantMean;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
@@ -19,7 +19,7 @@ enum BezierApproximation {
    * @param samples
    * @return */
   public static List<Double> curve(List<Double> list, int samples) {
-    ScalarTensorFunction scalarTensorFunction = BezierFunction.of(RnBiinvariantMean.INSTANCE, Tensors.vector(list));
+    ScalarTensorFunction scalarTensorFunction = BezierMean.of(RnBiinvariantMean.INSTANCE, Tensors.vector(list));
     Tensor tensor = Subdivide.of(0.0, 1.0, samples).map(scalarTensorFunction);
     return Primitives.toListDouble(tensor);
   }

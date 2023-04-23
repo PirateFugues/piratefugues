@@ -23,8 +23,8 @@ import sys.OperatingSystem;
 public enum WindowAncestor {
   ;
   public static void movesBy(final Container container) {
-    if (OperatingSystem.isLinux())
-      return;
+//    if (OperatingSystem.isLinux())
+//      return;
     container.addMouseListener(new MouseAdapter() {
       @Override
       public void mousePressed(MouseEvent mouseEvent) {
