@@ -28,7 +28,7 @@ import tpf.eng.tri.SheafFormat;
 
 /** class stores sequences of chords and statistics about the collection */
 public class CadenceSheaf implements Serializable {
-  public static final int maxlength = 20; // TODO this is trouble
+  public static final int maxlength = 20; // TODO TPF this is trouble
   // ---
   Collection<HarmonicSequence> collection = new LinkedList<>();
   public BivariateMap<Triad, Triad, Integer> bivariateMap = new BivariateMap<>(0);
@@ -47,7 +47,7 @@ public class CadenceSheaf implements Serializable {
     // ---
     Theory myTheory = Theory.uniform; // Theory.getChromaticTheory(myScore.myKeySignature)
     CoverageBundle myCoverageBundle = new CoverageBundle(ScoreChords.ambience(myTheory).updateCoverage(score));
-    // TODO once position in incorp. AdjacencyProjection can be replaced by other method
+    // TODO TPF once position in incorp. AdjacencyProjection can be replaced by other method
     HarmonicProjection harmonicProjection = new HarmonicProjection(myCoverageBundle);
     collection.addAll(harmonicProjection.list);
     // ---

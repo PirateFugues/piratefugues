@@ -33,7 +33,8 @@ public class TensionRegion {
   /** ticks -> {V, I, SD6, ... } in SheafFormat = permitted
    * ticks -> {i} when i is specified in score.chord
    * () -> all chords are permitted
-   * ticks -> {} TODO! so far we permit any!!! this has to be wrong */
+   * ticks -> {} */
+  // TODO TPF ticks : so far we permit any!!! this has to be wrong
   Map<Integer, Set<String>> superset = new HashMap<>();
 
   /** @param score

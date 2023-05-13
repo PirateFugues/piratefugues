@@ -16,7 +16,7 @@ public class FileField {
   public final JTextField jTextField = new JTextField();
   private final FileFilter fileFilter;
 
-  // TODO design should be so that fileFilter is never null
+  // TODO TPF design should be so that fileFilter is never null
   public FileField(FileFilter fileFilter) {
     jTextField.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
     this.fileFilter = fileFilter;

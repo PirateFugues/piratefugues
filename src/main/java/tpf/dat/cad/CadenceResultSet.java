@@ -11,7 +11,7 @@ import java.util.Map;
 
 import tpf.eng.Triad;
 
-public class CadenceResultSet { // TODO class design is extremely crappy
+public class CadenceResultSet { // TODO TPF class design is extremely crappy
   private Map<List<Triad>, Integer> map = new HashMap<>();
 
   public void addAll(Collection<List<Triad>> collection) {

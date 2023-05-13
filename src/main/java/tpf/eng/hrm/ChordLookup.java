@@ -34,7 +34,7 @@ public class ChordLookup {
         }
       }
       // ---
-      // TODO add 2 notes if available
+      // TODO TPF add 2 notes if available
     }
     // System.out.println("" + map.size());
   }

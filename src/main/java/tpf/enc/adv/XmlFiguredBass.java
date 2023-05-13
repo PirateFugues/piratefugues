@@ -19,7 +19,7 @@ class XmlFiguredBass {
     for (Figure figure : figuredBass.figuresReversed()) {
       stringBuilder.append("<figure>");
       // ---
-      String value = null; // TODO depends on context!
+      String value = null; // TODO TPF depends on context!
       switch (figure.suffix) {
       case INCR:
         value = "sharp"; // cross backslash

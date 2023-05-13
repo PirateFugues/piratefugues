@@ -27,7 +27,7 @@ import tpf.syn.trc.TrackingUtils;
  * 7 -> 335344 */
 public class TrackingBase implements ProjectionBase {
   /** between 3 ... 6 */
-  // TODO 3 is almost "useless"?
+  // TODO TPF 3 is almost "useless"?
   public static final IntRange valid_range = new IntRange(3, 6).getMaxInclusive();
   public static final List<Integer> valid_rangeL = Arrays.asList(3, 4, 5, 6);
   private final List<NavigableMap<TrackingCurve, Integer>> myBaseMapList = new ArrayList<>();

@@ -29,7 +29,7 @@ public class ExportOptions {
   public boolean index; // ly
   public boolean chord; // ly xml
   public boolean lyric; // ly xml midi
-  public final boolean text = true; // TODO not sure how this can be properly exported to: ly xml midi
+  public final boolean text = true; // TODO TPF not sure how this can be properly exported to: ly xml midi
 
   /** @param score may be null, to specify options in general */
   public ExportOptions(Score score) {

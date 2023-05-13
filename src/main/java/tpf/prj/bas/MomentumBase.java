@@ -19,8 +19,8 @@ public class MomentumBase implements ProjectionBase {
   // private PartitionMap myPartitionMap = new PartitionMap();
   // ---
   @Deprecated
-  public static int max_sequence_length = 3; // TODO
-  final ChordLookup myChordLookup = new ChordLookup(Theory.uniform); // TODO
+  public static int max_sequence_length = 3; // TODO TPF
+  final ChordLookup myChordLookup = new ChordLookup(Theory.uniform); // TODO TPF
   // ---
   public final NavigableMap<Momentum, Integer> myBaseMap = new TreeMap<>();
 

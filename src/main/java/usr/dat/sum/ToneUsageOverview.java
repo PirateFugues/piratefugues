@@ -83,7 +83,7 @@ public class ToneUsageOverview extends OverviewHtml {
       append("</tr>\n");
       for (DiatonicEntry myDiatonicEntry : myEntry.getValue()) {
         append("<tr><td>");
-        // FIXME acronym is deprecated
+        // FIXME TPF acronym is deprecated
         append("<acronym title='" + myDiatonicEntry.myString.replace('\'', ' ') + "'>" + myDiatonicEntry.myTag + "</acronym>\n");
         for (Tone myTone : QuintenZirkel.tones()) {
           int myInt = myDiatonicEntry.myMap.get(myTone);

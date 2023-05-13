@@ -27,7 +27,7 @@ public class TrackingUtils {
         scoreArray.voices(), max_sequence_length);
   }
 
-  // TODO a bit too complicated much simpler algorithm is on voice.flatMap
+  // TODO TPF a bit too complicated much simpler algorithm is on voice.flatMap
   public static NavigableMap<ScoreEntry, TrackingCurve> project(ScoreJoint scoreJoint, int voices, final int max_sequence_length) {
     final int maxinterrupt = 3 * (max_sequence_length - 1); // magic constant
     NavigableMap<ScoreEntry, TrackingCurve> navigableMap = new TreeMap<>();

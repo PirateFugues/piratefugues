@@ -25,7 +25,7 @@ public class Stylist {
         assignBestClef(myVoice, Clef.piano_sheet);
         // the default choice applies only to non-empty voices
         // if (!defaultStyle(0, myVoice))
-        // TODO
+        // TODO TPF
         // myVoice.myClef = voice < (myScore.voices() + 1) / 2 ? Clef.TREBLE : Clef.BASS; // assignment in case voice is empty
         if (!myMap.containsKey(myVoice.clef))
           myMap.put(myVoice.clef, new LinkedList<>());
@@ -38,11 +38,11 @@ public class Stylist {
       int split = new Fraction(myList.size(), 2).ceiling();
       for (int voice : new IntRange(split)) {
         int index = myList.get(voice);
-        // myScore.myVoices.get(index).myStem = Stem.UP; // FIXME
+        // myScore.myVoices.get(index).myStem = Stem.UP; // FIXME TPF
       }
       for (int voice : new IntRange(split, myList.size())) { // = split; voice < myList.size(); ++voice
         int index = myList.get(voice);
-        // myScore.myVoices.get(index).myStem = Stem.DN; // FIXME
+        // myScore.myVoices.get(index).myStem = Stem.DN; // FIXME TPF
       }
     }
   }

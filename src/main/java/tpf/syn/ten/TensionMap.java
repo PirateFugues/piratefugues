@@ -10,7 +10,7 @@ import tpf.eng.tri.ChordTranslator;
 public class TensionMap implements Comparable<TensionMap> {
   public static TensionMap from(Map<Integer, String> map, ChordTranslator chordTranslator, String string, int compare) {
     TensionMap tensionMap = new TensionMap();
-    // FIXME
+    // FIXME TPF
     // for (Entry<Integer, String> myEntry : myMap.entrySet())
     // myTensionMap.myMap.put(myEntry.getKey(), myChordTranslator.translate(myEntry.getValue()));
     tensionMap.string = string;

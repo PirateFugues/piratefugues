@@ -26,7 +26,7 @@ public class LyricsFonts {
     put(defaultFont);
     put(new LyricsFont(new Font(Font.SERIF, Font.PLAIN, 10), java_serif, RealScalar.ONE));
     // ---
-    // FIXME
+    // FIXME TPF
     // final File root = new File(Local.getInstance().getFile(LocalItem.USER), "lyricsfonts");
     // for (Filename filename : Filenames.listFiles(root, extensions))
     // try {

@@ -121,10 +121,10 @@ public class MidiMenu extends StandardMenu {
     {
       JMenuItem jMenuItem = new JMenuItem("playback file", ComponentFactory.getIcon("icon.mid.png"));
       jMenuItem.setToolTipText("send midi sequence of file to midi out device");
-      CommonFileChooser commonFileChooser = CommonFileChooser.forMidi(myFile -> {
+      CommonFileChooser commonFileChooser = CommonFileChooser.forMidi(file -> {
         MidiLocal.INSTANCE.getMidiOutput().stopSequencers();
         try {
-          MidiLocal.INSTANCE.getMidiOutput().startSequence(MidiSystem.getSequence(myFile));
+          MidiLocal.INSTANCE.getMidiOutput().startSequence(MidiSystem.getSequence(file));
         } catch (Exception myException) {
           myException.printStackTrace();
         }

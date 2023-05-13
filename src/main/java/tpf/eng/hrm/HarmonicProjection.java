@@ -7,7 +7,7 @@ import java.util.List;
 import tpf.eng.Chord;
 import tpf.eng.Triad;
 
-public class HarmonicProjection extends AdjacencyProjection { // TODO only used in CadenceSheaf
+public class HarmonicProjection extends AdjacencyProjection { // TODO TPF only used in CadenceSheaf
   public List<HarmonicSequence> list = new LinkedList<>();
   private HarmonicSequence harmonicSequence = null;
 

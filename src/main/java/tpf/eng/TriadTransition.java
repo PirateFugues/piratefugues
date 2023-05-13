@@ -10,7 +10,7 @@ import java.util.Set;
 import sys.mat.IntegerMath;
 import tpf.eng.tri.TriadFormat;
 
-// TODO this class is a mess
+// TODO TPF this class is a mess
 public class TriadTransition implements Serializable {
   private static final Set<TriadTransition> set = new LinkedHashSet<>();
   private static final Map<TriadTransition, TriadTransition> map = new HashMap<>();

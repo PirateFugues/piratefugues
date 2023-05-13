@@ -53,7 +53,7 @@ abstract class ParetoSelector extends WeightedSelector {
     }
     // optimize simultaneously build the list by reusing the array myInt
     int min = Arrays.stream(myInt).min().orElse(Integer.MAX_VALUE);
-    // FIXME this produces empty lists quite frequently !?
+    // FIXME TPF this produces empty lists quite frequently !?
     List<Integer> list = new IntRange(size).stream() //
         .filter(index -> myInt[index] == min) //
         .boxed() //

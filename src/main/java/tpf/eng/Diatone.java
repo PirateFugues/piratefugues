@@ -2,7 +2,7 @@
 package tpf.eng;
 
 /** match is ivory % 7 -> 0 1 2 3 4 5 6 */
-// TODO change to upper case
+// TODO TPF change to upper case
 public enum Diatone {
   c(0), //
   d(2), //

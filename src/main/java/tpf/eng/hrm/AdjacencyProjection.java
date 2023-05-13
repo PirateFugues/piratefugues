@@ -7,7 +7,7 @@ import java.util.NavigableMap;
 
 import tpf.eng.Chord;
 
-abstract class AdjacencyProjection { // TODO only used in CadenceSheaf
+abstract class AdjacencyProjection { // TODO TPF only used in CadenceSheaf
   public void run(CoverageBundle myCoverageBundle) {
     // ticks -> map (chord_end, ChordCoverage)
     int last = 0;

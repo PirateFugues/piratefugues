@@ -36,13 +36,13 @@ import tpf.gui.dat.TagSelectorMenu;
 import tpf.gui.win.PirateLogo;
 import tpf.mid.vst.VirtualStudioChooser;
 
-// FIXME rendering of pitchRange in tower plugin is wrong/dubious: to see use pitchrange of width == 1
-// FIXME check all serializable implementations and motivations
+// FIXME TPF rendering of pitchRange in tower plugin is wrong/dubious: to see use pitchrange of width == 1
+// FIXME TPF check all serializable implementations and motivations
 /** main entry point for ThePirateFugues */
 public class ThePirateFugues extends ToolbarFrame {
   List<String> recent = manager.getListString("RecentTags", "", ",");
   final PirateLogo pirateLogo = new PirateLogo();
-  SplitTagSelector splitTagSelector = new SplitTagSelector(true) { // TODO receive imported/created notification
+  SplitTagSelector splitTagSelector = new SplitTagSelector(true) { // TODO TPF receive imported/created notification
     @Override
     public void selectionPerformed(Tag tag) {
       openAction();

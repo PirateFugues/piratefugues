@@ -43,7 +43,7 @@ public class Theory implements Iterable<Chord> {
       add(abstractTheory.diminished(harmony.tonic()));
       add(abstractTheory.majorSixth(harmony.tonic()));
     }
-    for (int type : new int[] { -1, 0, 1 }) // TODO these iterators should be provided by
+    for (int type : new int[] { -1, 0, 1 }) // TODO TPF these iterators should be provided by
       add(abstractTheory.diminishedSeventh(type * 7));
     for (int type : new int[] { -1, 0, 1, 2 })
       add(abstractTheory.augmented(type * 7));

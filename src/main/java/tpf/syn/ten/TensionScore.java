@@ -36,7 +36,7 @@ public class TensionScore {
     // ---
     // instance is strict: demands all musthave and tolerates any covering
     // that way for now, we don't get bullshit results
-    // TODO (this is not enough, since onset is typically before??!)
+    // TODO TPF (this is not enough, since onset is typically before??!)
     ScoreChords scoreChords = ScoreChords.instance(Theory.uniform).updateCoverage(score);
     CoverageBundle coverageBundle = new CoverageBundle(scoreChords);
     // BEGIN: algorithm that projects _onsets_ of _winning_ chords

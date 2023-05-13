@@ -53,7 +53,7 @@ public abstract class StandardMenu {
 
   private JPopupMenu myJPopupMenu = new JPopupMenu();
 
-  protected final JPopupMenu designShow() { // TODO misnomer & why return?
+  protected final JPopupMenu designShow() { // TODO TPF misnomer & why return?
     design(myJPopupMenu);
     return myJPopupMenu;
   }

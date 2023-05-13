@@ -29,7 +29,8 @@ public final class Super1SetProjection extends TicksProjection<Collection<Relati
     Order1DivBase order1DivBase = Conditioner.getInstance().getOrder1DivBase();
     for (Entry<Integer, Joint> entry : scoreJoint.navigableMap.entrySet()) {
       int array_ticks = entry.getKey();
-      int score_ticks = scoreImages.mapToScoreTicks(array_ticks); // FIXME double ticks map!? Order1DivProjection Super1SetProjection
+      // FIXME TPF double ticks map!? Order1DivProjection Super1SetProjection
+      int score_ticks = scoreImages.mapToScoreTicks(array_ticks);
       int division = scoreImages.myScore.division.depthAt(score_ticks);
       Joint myJoint = entry.getValue();
       int voices = myJoint.size() + 1;

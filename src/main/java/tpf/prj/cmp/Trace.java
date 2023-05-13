@@ -10,7 +10,7 @@ import sys.mat.IntRange;
 import tpf.eng.Note;
 import tpf.eng.PitchFlow;
 
-// FIXME what does this class do?
+// FIXME TPF what does this class do?
 class Trace {
   final int[] note_ticks;
   final int[] jump_delta;

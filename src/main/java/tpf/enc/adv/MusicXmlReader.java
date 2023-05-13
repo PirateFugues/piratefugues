@@ -49,7 +49,7 @@ import tpf.utl.Timeshift;
  * <staff>1</staff> </direction> <direction> <direction-type> <dynamics default-x="108" default-y="-70" color="#000000" font-family=
  * "Plantin MT Std" font-style="italic" font-size="11.9365" font-weight="normal"> <mf /> </dynamics> </direction-type> <voice>1</voice>
  * <staff>1</staff> </direction> */
-// TODO support for figured bass
+// TODO TPF support for figured bass
 public class MusicXmlReader extends XmlReader {
   public static final List<String> barLines_noSplit = Arrays.asList();
   public static final List<String> barLines_light = Arrays.asList("light-light");
@@ -75,7 +75,7 @@ public class MusicXmlReader extends XmlReader {
   BarLine barLine = null;
   NavigableMap<Integer, Ratio> ratios = new TreeMap<>();
   NavigableMap<Integer, String> mySeparators = new TreeMap<>();
-  NavigableMap<Integer, KeySignature> myKeySignatures = new TreeMap<>(); // TODO design is still preliminary
+  NavigableMap<Integer, KeySignature> myKeySignatures = new TreeMap<>(); // TODO TPF design is still preliminary
   // ---
   private boolean splitAtBarlines = false;
   private boolean logAll = false;
@@ -120,9 +120,9 @@ public class MusicXmlReader extends XmlReader {
       int part_stretch = myScore.quarter / part_quarter;
       // int part_measure = 4 * part_quarter * myNum.get() / myDen.get();
       BarLine myBarLine = myMeasureIterator.next();
-      int part_delay = myBarLine.getDelay(); // TODO this only works if barLine is not updated throughout part!!!
+      int part_delay = myBarLine.getDelay(); // TODO TPF this only works if barLine is not updated throughout part!!!
       for (Voice myVoice : myScoreBuffer.getVoices()) {
-        // TODO use collection of clefs per voice, and only fallback on piano if empty!
+        // TODO TPF use collection of clefs per voice, and only fallback on piano if empty!
         Stylist.assignBestClef(myVoice, Clef.piano_sheet);
         // if (!myClefs.isEmpty())
         // myVoice.myClef = myClefs.get(Math.min(myScore.voices(), myClefs.size() - 1));

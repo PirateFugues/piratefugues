@@ -112,7 +112,7 @@ public class ChordScoreEmit {
     chordScore.initFromScore(score); // TODO potentially should be called somewhere else
     final int index = score.voices.size() - 1;
     Voice voice = score.voices.get(index);
-    navigableSet.addAll(voice.fbass.keySet()); // FIXME still needs to make sure that highest != null
+    navigableSet.addAll(voice.fbass.keySet()); // FIXME TPF still needs to make sure that highest != null
     for (Entry<Integer, FiguredBass> entry : voice.fbass.entrySet()) {
       final int ticks = entry.getKey();
       FiguredBass figuredBass = entry.getValue();

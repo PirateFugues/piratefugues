@@ -34,7 +34,7 @@ public class MusicXmlWriter extends XmlWriter {
    * @param myScore
    * @throws Exception */
   public MusicXmlWriter(OutputStream myOutputStream, Score myScore, ExportOptions myExportOptions) throws Exception {
-    // TODO text is not exported: this is how
+    // TODO TPF text is not exported: this is how
     // <direction>
     // <direction-type>
     // <words default-x="170" default-y="13" justify="left" valign="middle" font-family="Plantin MT Std" font-style="normal" font-size="11.9365"

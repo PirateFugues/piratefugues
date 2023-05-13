@@ -49,8 +49,8 @@ import tpf.syn.Inlay;
 import tpf.syn.Torrent;
 import tpf.utl.Timescale;
 
-// TODO midi playback in hauptwerk is flawed at the beginning if multi voices use same channel but only one voice defines dynamics at the beginning
-// TODO note down is silent when organ is selected
+// TODO TPF midi playback in hauptwerk is flawed at the beginning if multi voices use same channel but only one voice defines dynamics at the beginning
+// TODO TPF note down is silent when organ is selected
 public class AudioModel {
   /** private scaling factor to insert ornaments */
   private static final int factor = 12;

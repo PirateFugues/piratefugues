@@ -53,6 +53,6 @@ public enum FiguredBase {
       return myReturn;
     }
     }
-    return figuredBass; // TODO provide new instance for consistency
+    return figuredBass; // TODO TPF provide new instance for consistency
   }
 }

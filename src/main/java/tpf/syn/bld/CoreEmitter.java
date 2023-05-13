@@ -192,8 +192,8 @@ class CoreEmitter {
         if (myInt0 != null || myPitch1 != null) // not elegant
           ++voices_min;
       }
-      // TODO also use lower bound for number of voices
-      // TODO natur After does not yet work
+      // TODO TPF also use lower bound for number of voices
+      // TODO TPF natur After does not yet work
       voices_min_final = voices_min;
       voices_max_final = voices_max;
       // ---

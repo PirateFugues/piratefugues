@@ -55,7 +55,8 @@ public class IvoryMacroRow extends TickedRow {
     // ---
     PitchRange pitchRange = scoreModel.clefBoundsModel.getPitchRange(voiceModel.voice.clef);
     int span = pitchRange.getWidth();
-    int upper = pitchRange.max; // myVoiceModel.myVoice.myClef.getPitchRange().max; // FIXME not sure why transpose==0
+    // FIXME TPF not sure why transpose==0
+    int upper = pitchRange.max; // myVoiceModel.myVoice.myClef.getPitchRange().max;
     // int piw = span;
     for (Entry<Integer, Torrent> entry : voiceModel.voice) {
       Torrent torrent = entry.getValue();

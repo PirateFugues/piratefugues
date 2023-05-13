@@ -26,7 +26,7 @@ public class MotifTask extends InlayTask {
       Condition.Hovering, //
       Condition.Handling, //
       Condition.Instance //
-  // Condition.Sevenish // TODO
+  // Condition.Sevenish // TODO TPF
   );
 
   public MotifTask(ScoreModel scoreModel) {
@@ -85,7 +85,7 @@ public class MotifTask extends InlayTask {
                     for (Condition condition : conditionsAllowed)
                       if (inlayBuilder.conditionSet.contains(condition)) {
                         Projection projection = condition.getProjection(projectionAttributes);
-                        projection.update(scoreImages); // FIXME ticks is wrong for instance
+                        projection.update(scoreImages); // FIXME TPF ticks is wrong for instance
                         for (int c0 : new IntRange(occupy))
                           myFail[c0] |= !projection.pass(c0);
                       }

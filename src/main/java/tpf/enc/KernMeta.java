@@ -44,7 +44,7 @@ public class KernMeta {
     String myLower = myFirst.toLowerCase();
     boolean status = myFirst.equals(myLower); // lower case means higher pitch
     int octave = matchString.length() * (status ? 1 : -1) + (status ? -1 : 0);
-    // TODO computation redundant to Tones
+    // TODO TPF computation redundant to Tones
     return new Note(Tone.from(Diatone.valueOf(myLower).ordinal() + octave * 7, occur['#'] - occur['-']), getTicks(string, basis));
   }
 

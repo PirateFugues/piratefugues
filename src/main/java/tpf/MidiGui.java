@@ -23,7 +23,7 @@ import mid.rmi.RemoteMidiOutputServer;
 import sys.gui.ComponentFactory;
 import tpf.gui.win.MeerkatLabel;
 
-// TODO when server is restarted, then client is not notified but becomes invalid...
+// TODO TPF when server is restarted, then client is not notified but becomes invalid...
 public class MidiGui extends ToolbarFrame {
   final JToggleButton jToggleButtonMidiOut = ComponentFactory.getJToggleButton( //
       "icon.co0.png", "icon.co1.png", "start/stop midi out server");

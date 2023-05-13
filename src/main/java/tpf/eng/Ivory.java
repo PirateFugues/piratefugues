@@ -57,7 +57,7 @@ public final class Ivory implements Serializable {
     return octave;
   }
 
-  // TODO only used in tests
+  // TODO TPF only used in tests
   public Diatone diatone() {
     return diatone;
   }

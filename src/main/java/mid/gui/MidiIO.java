@@ -14,7 +14,7 @@ import tpf.Local;
 public enum MidiIO {
   INSTANCE;
   // ---
-  // FIXME cannot be here ! bad design depends on tpf specific
+  // FIXME TPF cannot be here ! bad design depends on tpf specific
   private Manager manager = Local.getInstance().getUserManager(getClass());
   public final MidiDeviceInfoAutoCloseable midiDeviceInfoAutoCloseable_O = new MidiDeviceInfoAutoCloseable();
   public final MidiDeviceInfoAutoCloseable midiDeviceInfoAutoCloseable_I = new MidiDeviceInfoAutoCloseable();
@@ -28,7 +28,7 @@ public enum MidiIO {
         .ifPresent(midiDeviceInfoAutoCloseable_O::switchInfo);
     // ---
     {
-      // TODO midiIn not yet available
+      // TODO TPF midiIn not yet available
       // MidiIn.instance.getMidiDeviceInfoCompact().stream() //
       // .filter(createPredicate(myManager.getString("MidiIn", ""))) //
       // .findFirst() //

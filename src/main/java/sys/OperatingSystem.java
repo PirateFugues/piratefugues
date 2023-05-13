@@ -25,7 +25,7 @@ public enum OperatingSystem {
     return UNKNOWN;
   }
 
-  // TODO access via function
+  // TODO TPF access via function
   public static final OperatingSystem TYPE = establish();
 
   public static boolean isWindows() {

@@ -87,7 +87,7 @@ public class Tag implements Comparable<Tag> {
   @Override
   public boolean equals(Object object) {
     Tag tag = (Tag) object;
-    // TODO can simplify
+    // TODO TPF can simplify
     return tag == null //
         ? false
         : musedata.equals(tag.musedata) && title.equalsIgnoreCase(tag.title);

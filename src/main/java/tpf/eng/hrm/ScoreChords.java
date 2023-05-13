@@ -27,7 +27,7 @@ public class ScoreChords {
   public static ScoreChords instance(Theory theory) {
     ScoreChords scoreChords = new ScoreChords();
     for (Chord chord : theory)
-      scoreChords.map.put(chord, new ChordCoverage(new InstanceEmitter(chord))); // TODO this is better done with ChordLookup
+      scoreChords.map.put(chord, new ChordCoverage(new InstanceEmitter(chord))); // TODO TPF this is better done with ChordLookup
     return scoreChords;
   }
 

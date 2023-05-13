@@ -368,7 +368,7 @@ public class ScoreModel {
     durationTracker.markNow();
     final ScoreArray myScoreArray = ScoreArray.create(myScore.voices, ticksWithBlank());
     if (canEditTorrents()) {
-      // FIXME bypass when torrent is dragged in editor etc.
+      // FIXME TPF bypass when torrent is dragged in editor etc.
       snapshot = new Snapshot(myScoreArray);
       repertoire = myScore.getRepertoire();
       RepertoireModel myRepertoireModel = new RepertoireModel( //

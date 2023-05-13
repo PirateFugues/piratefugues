@@ -64,7 +64,7 @@ import tpf.prj.bas.Condition;
 import tpf.prj.bas.Conditioner;
 import tpf.syn.Torrent;
 
-// FIXME when clicking ornament over free space -> note might be inserted!
+// FIXME TPF when clicking ornament over free space -> note might be inserted!
 public abstract class MultiVoiceRow extends StaffRow {
   static final Color tangentsColor = Colors.gold;
   // ---

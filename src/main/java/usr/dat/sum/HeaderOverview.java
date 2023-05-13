@@ -66,7 +66,7 @@ public class HeaderOverview extends OverviewHtml {
     StringBuilder myStringBuffer = new StringBuilder();
     myStringBuffer.append("<tr>\n");
     myStringBuffer.append("<td>\n");
-    // FIXME acronym is deprecated
+    // FIXME TPF acronym is deprecated
     myStringBuffer.append("<acronym title='" + myTag.musedata + "'><b>" + myTag.title + "</b></acronym><br/>\n");
     myStringBuffer.append("<small>" + myTag.getEncoding().toString() + "</small>\n");
     myStringBuffer.append("<td>\n");

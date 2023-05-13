@@ -23,7 +23,7 @@ class TraceSet {
 /** count coverage by repertoire.
  * each tick counts, not just hits */
 @Deprecated
-class LibraryRating extends AbstractRating { // FIXME this class is in a state of total mess
+class LibraryRating extends AbstractRating { // FIXME TPF this class is in a state of total mess
   static final int maxmeasures = 8;
   // ---
   /** excerpt of score relevant to tower starting from a measure boundary */

@@ -14,7 +14,7 @@ import tpf.dat.MusedataVisitor;
 import tpf.gui.dat.MusedataProgressBar;
 
 /** Overview allows to mass analysis of scores in the {@link Musedata} database */
-// TODO use autoclosable?
+// TODO TPF use autoclosable?
 public abstract class Overview implements MusedataVisitor {
   private boolean openWhenDone = false;
 

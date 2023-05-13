@@ -49,7 +49,7 @@ import tpf.utl.ext.LameBatch;
 import tpf.utl.ext.Lilypond;
 import tpf.utl.ext.Pianoteq;
 
-// TODO this class does too much
+// TODO TPF this class does too much
 public class Exports {
   public static void withUi(Encoding encoding, TagModel tagModel) {
     // ExportOptions myExportOptions = ExportOptions.natural(myTagModel.myScore);
@@ -87,7 +87,7 @@ public class Exports {
     return null;
   }
 
-  // TODO extract to specialized class
+  // TODO TPF extract to specialized class
   public static void lilypond1280x720(TagModel tagModel, int global_staff_size) {
     final Encoding encoding = Encoding.LILYPOND;
     ExportOptions exportOptions = ExportOptions.natural(tagModel.myScore);

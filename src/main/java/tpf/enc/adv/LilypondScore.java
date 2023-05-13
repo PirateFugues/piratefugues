@@ -114,7 +114,7 @@ public class LilypondScore {
           String duration = myXmlNote.toLyString().substring(1); // substring(1) because of rest prefix r/s/R
           if (chord.containsKey(ticks)) {
             String myName = triadFormat.format(chord.get(ticks));
-            int index = myName.indexOf(':'); // TODO what is this!?
+            int index = myName.indexOf(':'); // TODO TPF what is this!?
             if (index < 0)
               index = myName.length();
             write(myName.substring(0, index) + duration + myName.substring(index));
@@ -137,7 +137,7 @@ public class LilypondScore {
     int staff_count = 0;
     final String key = LilypondTriads.of(score.keySignature.diatonicScale().getTone(score.keySignature.tonic() + score.keyMode.tonic));
     for (List<Voice> myStaffRaw : myExportOptions.getStaffList(score)) {
-      // TODO ensure that myStaffRaw.is
+      // TODO TPF ensure that myStaffRaw.is
       List<Voice> myStaffOrd = new LinkedList<>();
       {
         // permute voices of staff as recommended
@@ -164,7 +164,7 @@ public class LilypondScore {
         writeln("    \\set Score.currentBarNumber = #0"); // tpf standard: first measure has number 0
         writeln("    \\mergeDifferentlyHeadedOn"); // collision resolution
         writeln("    \\mergeDifferentlyDottedOn"); // collision resolution
-        writeln("    \\shiftOn"); // collision resolution TODO not recommended for all voices...
+        writeln("    \\shiftOn"); // collision resolution TODO TPF not recommended for all voices...
         writeln("    \\showStaffSwitch"); // antidote to \hideStaffSwitch
         // to change size of elements in voice: \huge \large \normalsize \small \tiny \teeny
         // mensural notation: neomensural, mensural, and petrucci
@@ -234,7 +234,7 @@ public class LilypondScore {
               if (staff_voices <= 1)
                 myString = "R" + myString.substring(1); // visible rest for entire measure
               else
-                myString = "s" + myString.substring(1); // invisible rest TODO make criteria more sophisticated
+                myString = "s" + myString.substring(1); // invisible rest TODO TPF make criteria more sophisticated
             }
             //
             write(myString + myIndex + " ");
@@ -257,7 +257,7 @@ public class LilypondScore {
         writeln("\\bar \"|.\"");
         writeln("    }");
         ++staff_voice;
-        if (staff_voice < myStaffOrd.size()) // TODO replace by staff_voices
+        if (staff_voice < myStaffOrd.size()) // TODO TPF replace by staff_voices
           writeln("  \\\\ % next voice in same staff");
       }
       writeln("  >>");

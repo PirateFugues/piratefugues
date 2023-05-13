@@ -18,7 +18,7 @@ import tpf.utl.Analysis;
 
 public class MotifExtraction {
   // ??? does not prioritize by ticks, but voice!? wtc108
-  // FIXME does not do it's purpose; use myScore.period;
+  // FIXME TPF does not do it's purpose; use myScore.period;
   public static void repertoire(Score myScore) {
     myScore.clearMotifs();
     int repertoireSize;
@@ -62,7 +62,7 @@ public class MotifExtraction {
             myBeacon.manifest(code_size, myBeacon, 0); //
             myBeacon.mySize = code_size;
             // throw new RuntimeException();
-            // FIXME stop here
+            // FIXME TPF stop here
             Torrent myInstance = null; // myRepertoire.appendEmpty();
             myInstance.list = myBeacon.myTorrent.list; // at this point only reference, while at the very end, the notes will be dupicated
             for (Entry<StringAbstract, Set<Integer>> myEntry : myBeacon.myMap.entrySet()) {

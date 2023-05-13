@@ -98,7 +98,7 @@ class ChromaticTheory implements AbstractTheory {
     final String myString = formatC.format(myRef);
     final int index = listC.indexOf(myString);
     Collection<Natur> myCollection = EnumSet.copyOf(myTriad.set);
-    Collection<Natur> myTolerance = EnumSet.copyOf(myTriad.set); // TODO not used
+    Collection<Natur> myTolerance = EnumSet.copyOf(myTriad.set); // TODO TPF not used
     for (Natur myNatur : Natur.values()) {
       int prc = naturC[index][myNatur.ordinal()];
       if (20 < prc)

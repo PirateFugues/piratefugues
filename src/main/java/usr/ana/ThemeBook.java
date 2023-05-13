@@ -93,7 +93,7 @@ class ThemeBook extends Overview {
         // ---
         // myScore.mySourceTag = null;
         Composer myComposer = Composer.of(myTag.musedata);
-        myScore.title = myScore.title; // TODO "myComposer.myInitials" + " "
+        myScore.title = myScore.title; // TODO TPF "myComposer.myInitials" + " "
         ExportOptions myExportOptions = new ExportOptions(myScore);
         myExportOptions.lyric = true;
         myLilypondWriter.append(new LilypondScore(myScore, myExportOptions));
