@@ -224,25 +224,7 @@ public class Manager {
     return myDefault;
   }
 
-  public Insets getInsets(String string, Insets myInsets) {
-    List<Integer> list = getListInteger(string, new ArrayList<>());
-    try {
-      return new Insets(list.get(0), list.get(1), list.get(2), list.get(3));
-    } catch (Exception myException) {
-      error(string, myException);
-    }
-    return myInsets;
-  }
 
-  public Color getColor(String string, Color myColor) {
-    List<Integer> list = getListInteger(string, new ArrayList<>());
-    try {
-      return new Color(list.get(0), list.get(1), list.get(2));
-    } catch (Exception myException) {
-      error(string, myException);
-    }
-    return myColor;
-  }
 
   public Dimension getDimension(String string, Dimension myDimension) {
     List<Integer> list = getListInteger(string, new ArrayList<>());
@@ -252,16 +234,6 @@ public class Manager {
       error(string, myException);
     }
     return myDimension;
-  }
-
-  Rectangle getRectangle(String string, Rectangle myRectangle) {
-    List<Integer> list = getListInteger(string, new ArrayList<>());
-    try {
-      return new Rectangle(list.get(0), list.get(1), list.get(2), list.get(3));
-    } catch (Exception myException) {
-      error(string, myException);
-    }
-    return myRectangle;
   }
 
   static Set<String> error = new HashSet<>();

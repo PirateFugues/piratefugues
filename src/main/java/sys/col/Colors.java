@@ -46,4 +46,6 @@ public enum Colors {
   public static Color withAlpha(Color myColor, int alpha) {
     return new Color(myColor.getRed(), myColor.getGreen(), myColor.getBlue(), alpha);
   }
+
+  public static final Color BACKGROUND_1 = new Color(123, 12, 220);
 }

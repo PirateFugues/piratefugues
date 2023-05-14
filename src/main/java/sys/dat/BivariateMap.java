@@ -22,7 +22,7 @@ public class BivariateMap<P1, P2, Value> implements Serializable {
     }
   }
 
-  private Map<P1, Map<P2, Value>> map = new HashMap<>();
+  private final Map<P1, Map<P2, Value>> map = new HashMap<>();
   private final Value unput;
 
   /** @param unput response for empty get requests */

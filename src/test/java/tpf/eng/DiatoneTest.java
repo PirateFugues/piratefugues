@@ -1,10 +1,13 @@
 // code by jph
 package tpf.eng;
 
-import junit.framework.TestCase;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class DiatoneTest extends TestCase {
-  public void testSimple() {
+import org.junit.jupiter.api.Test;
+
+class DiatoneTest {
+  @Test
+  void testSimple() {
     assertEquals(Diatone.b, Diatones.fromWhite(11 + 12));
     assertEquals(Diatone.b, Diatones.fromIvory(-1));
   }

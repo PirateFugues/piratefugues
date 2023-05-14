@@ -1,15 +1,18 @@
 package tpf.eng;
 
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import java.util.Arrays;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
 
-public class MeterTest extends TestCase {
+class MeterTest {
   private static void dividerTest(Division myDivision) {
     System.out.println(myDivision + " " + Meter.divider(myDivision.getFactorList()));
   }
 
-  public void testSimple() {
+  @Test
+  void testSimple() {
     dividerTest(new Division(Arrays.asList(8, 4, 2, 1)));
     dividerTest(new Division(Arrays.asList(12, 4, 2, 1)));
     dividerTest(new Division(Arrays.asList(12, 6, 2, 1)));
@@ -44,7 +47,8 @@ public class MeterTest extends TestCase {
     return pass;
   }
 
-  public void testRegression() {
+  @Test
+  void testRegression() {
     assertTrue(regressionTest());
   }
 }

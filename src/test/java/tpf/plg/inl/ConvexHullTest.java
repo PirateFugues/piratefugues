@@ -5,9 +5,9 @@ import java.awt.geom.Point2D;
 import java.util.LinkedList;
 import java.util.List;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
 
-public class ConvexHullTest extends TestCase {
+class ConvexHullTest {
   static void demo(List<Point2D> myList) {
     for (Point2D myPoint2D : myList)
       System.out.println(myPoint2D);
@@ -17,7 +17,8 @@ public class ConvexHullTest extends TestCase {
   }
 
   // test client
-  public void testSimple() {
+  @Test
+  void testSimple() {
     List<Point2D> myList = new LinkedList<>();
     myList.add(new Point2D.Double(-1, 2));
     myList.add(new Point2D.Double(1, -1));

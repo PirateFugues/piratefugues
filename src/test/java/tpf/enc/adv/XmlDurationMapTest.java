@@ -4,11 +4,13 @@ package tpf.enc.adv;
 import java.util.Arrays;
 import java.util.Map.Entry;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
+
 import tpf.eng.Division;
 
-public class XmlDurationMapTest extends TestCase {
-  public void testSimple() {
+class XmlDurationMapTest {
+  @Test
+  void testSimple() {
     XmlDurationMap xmlDurationMap = new XmlDurationMap(new Division(Arrays.asList(12, 6, 3, 1)), 3, 1);
     xmlDurationMap.printout();
     // ---

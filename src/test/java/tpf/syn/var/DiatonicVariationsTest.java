@@ -3,13 +3,15 @@ package tpf.syn.var;
 
 import java.util.EnumSet;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
+
 import tpf.eng.Notes;
 import tpf.eng.sca.KeySignature;
 import tpf.syn.Torrent;
 
-public class DiatonicVariationsTest extends TestCase {
-  public void testSimple() {
+class DiatonicVariationsTest {
+  @Test
+  void testSimple() {
     System.out.println(KeySignature.Cb.diatonicScale());
     Torrent myT1 = new Torrent();
     myT1.list.add(Notes.create("c&1 4"));

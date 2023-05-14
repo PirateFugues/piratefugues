@@ -20,7 +20,7 @@ import sys.gui.ImageExport;
 import sys.gui.StandardMenu;
 import sys.io.FileUtils;
 import sys.mat.IntRange;
-import szz.CommonFileChooser;
+import tpf.CommonFileChooser;
 import tpf.HcSvntDracones;
 import tpf.Local;
 import tpf.LocalItem;

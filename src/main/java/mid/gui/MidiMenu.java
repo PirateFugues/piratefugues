@@ -20,7 +20,7 @@ import mid.MidiOut;
 import mid.rmi.MidiLocal;
 import sys.gui.ComponentFactory;
 import sys.gui.StandardMenu;
-import szz.CommonFileChooser;
+import tpf.CommonFileChooser;
 import tpf.ThePirateFugues;
 import tpf.gui.GlobalSwitch;
 import tpf.mid.seq.MidiListings;

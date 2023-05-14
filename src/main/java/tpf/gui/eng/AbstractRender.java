@@ -14,7 +14,7 @@ import java.util.LinkedList;
 import java.util.List;
 
 import sys.col.Colors;
-import sys.gui.GlyphLayout;
+import sys.gui.GlyphLayout2;
 import sys.mat.Fraction;
 import tpf.eng.Note;
 import tpf.eng.mus.Clef;
@@ -27,7 +27,7 @@ public abstract class AbstractRender {
 
   // private GlyphLayout myGlyphLayout = new GlyphLayout();
   protected Rectangle2D getBounds(Font font, String string) {
-    return GlyphLayout.getBounds(font, string);
+    return GlyphLayout2.getBounds(font, string);
   }
 
   protected abstract Shape protected_paintHead(Graphics2D graphics, RenderAttributes renderAttributes);

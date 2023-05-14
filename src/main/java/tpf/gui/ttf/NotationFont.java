@@ -9,7 +9,7 @@ import java.util.Map;
 
 import sys.Filename;
 import sys.Manager;
-import sys.gui.GlyphLayout;
+import sys.gui.GlyphLayout2;
 import sys.mat.IntRange;
 import sys.svg.SvgFont;
 import tpf.eng.mus.Dynamics;
@@ -127,7 +127,7 @@ public abstract class NotationFont extends SvgFont {
    * @return unknown in equation probe/height == unknown/pixel */
   public final float getSizeForNotehead(double height) {
     final float probe = 200f;
-    Rectangle2D rectangle2D = GlyphLayout.getBounds(withSize(probe), modern_noteheads.get(HeadType.s0));
+    Rectangle2D rectangle2D = GlyphLayout2.getBounds(withSize(probe), modern_noteheads.get(HeadType.s0));
     return (float) (height * scale * probe / rectangle2D.getHeight());
   }
 

@@ -1,12 +1,15 @@
 // code by jph
 package sys.mat;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import java.util.Arrays;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
 
-public class PermutationsTest extends TestCase {
-  public void testSimple() {
+class PermutationsTest {
+  @Test
+  void testSimple() {
     assertEquals(Permutations.get(0), Arrays.asList(Arrays.asList()));
     assertEquals(Permutations.get(1), Arrays.asList(Arrays.asList(0)));
     assertEquals(Permutations.get(2).size(), 2);

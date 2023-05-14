@@ -11,28 +11,28 @@ public class Permutations {
   static {
     {
       LIST.add(Arrays.asList( //
-          Arrays.asList(new Integer[] {})));
+          Arrays.asList()));
     }
     // ---
     {
       LIST.add(Arrays.asList( //
-          Arrays.asList(new Integer[] { 0 })));
+          Arrays.asList(0)));
     }
     // ---
     {
       LIST.add(Arrays.asList( //
-          Arrays.asList(new Integer[] { 0, 1 }), //
-          Arrays.asList(new Integer[] { 1, 0 })));
+          Arrays.asList(0, 1), //
+          Arrays.asList(1, 0)));
     }
     // ---
     {
       LIST.add(Arrays.asList( //
-          Arrays.asList(new Integer[] { 0, 1, 2 }), //
-          Arrays.asList(new Integer[] { 0, 2, 1 }), //
-          Arrays.asList(new Integer[] { 1, 0, 2 }), //
-          Arrays.asList(new Integer[] { 1, 2, 0 }), //
-          Arrays.asList(new Integer[] { 2, 0, 1 }), //
-          Arrays.asList(new Integer[] { 2, 1, 0 })));
+          Arrays.asList(0, 1, 2), //
+          Arrays.asList(0, 2, 1), //
+          Arrays.asList(1, 0, 2), //
+          Arrays.asList(1, 2, 0), //
+          Arrays.asList(2, 0, 1), //
+          Arrays.asList(2, 1, 0)));
     }
     // ---
     {

@@ -3,10 +3,11 @@ package tpf.mid.cho;
 
 import java.util.Random;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
 
-public class BasisSplineTest extends TestCase {
-  public void testSimple() {
+class BasisSplineTest {
+  @Test
+  void testSimple() {
     BasisSpline basisSpline = BasisSpline.quadratic;
     System.out.println(basisSpline.support());
     Random random = new Random(System.currentTimeMillis());

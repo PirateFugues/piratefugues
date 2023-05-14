@@ -5,14 +5,16 @@ import java.util.EnumSet;
 import java.util.Set;
 import java.util.TreeSet;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
+
 import tpf.eng.Notes;
 import tpf.eng.mus.Score;
 import tpf.eng.sca.KeySignature;
 import tpf.syn.Torrent;
 
-public class VariationsTest extends TestCase {
-  public void testSimple() {
+class VariationsTest {
+  @Test
+  void testSimple() {
     Score myScore = new Score();
     myScore.quarter = 4;
     Torrent myT1 = new Torrent();

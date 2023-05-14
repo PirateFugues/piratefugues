@@ -1,10 +1,11 @@
 // code by jph
 package tpf.dat;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
 
-public class ComposerTest extends TestCase {
-  public void testSimple() {
+class ComposerTest {
+  @Test
+  void testSimple() {
     for (Composer composer : Composer.values()) {
       System.out.println(composer);
     }

@@ -12,7 +12,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import sys.col.Colors;
-import sys.gui.GlyphLayout;
+import sys.gui.GlyphLayout2;
 import tpf.ThePirateFugues;
 import tpf.eng.Note;
 import tpf.eng.mus.Clef;
@@ -51,7 +51,7 @@ final class FontRender extends AbstractRender {
     }
     // ---
     for (HeadType headType : HeadType.values())
-      headBounds.put(headType, GlyphLayout.getBounds(font, noteMap.get(headType)));
+      headBounds.put(headType, GlyphLayout2.getBounds(font, noteMap.get(headType)));
     // ---
     for (int alter : new int[] { -2, -1, 1, 2 })
       putAccidBounds(notationFont.getAccidental(alter));
@@ -59,14 +59,14 @@ final class FontRender extends AbstractRender {
     // ---
     for (Dynamics dynamics : Dynamics.values())
       dynamicsBound = dynamicsBound.createUnion( //
-          GlyphLayout.getBounds(font, notationFont.getDynamicsString(dynamics)));
+          GlyphLayout2.getBounds(font, notationFont.getDynamicsString(dynamics)));
     // ---
     // for (String myString : myLilyFont.myOrnamentMap.values())
     // myOrnamentBound = myOrnamentBound.createUnion(myLilyFont.getBounds(myFont, myString));
   }
 
   private void putAccidBounds(String string) {
-    accidBoundMap.put(string, GlyphLayout.getBounds(fontAccid, string));
+    accidBoundMap.put(string, GlyphLayout2.getBounds(fontAccid, string));
   }
 
   @Override
@@ -140,7 +140,7 @@ final class FontRender extends AbstractRender {
       graphics.setColor(Colors.withAlpha( //
           renderAttributes.ornament_canConvert ? styleColor : new Color(128, 32, 32), 178));
       String string = notationFont.getGlyph(ornament, stem.equals(Stem.UP));
-      Rectangle2D rectangle2D = GlyphLayout.getBounds(font, string);
+      Rectangle2D rectangle2D = GlyphLayout2.getBounds(font, string);
       // ---
       double piy = point.getY() - //
           stem.signature * (stemHeight + 2) * ivory_unit - //

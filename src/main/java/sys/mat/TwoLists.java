@@ -8,7 +8,7 @@ public enum TwoLists {
   /** @param sub sorted(!) list of Comparable
    * @param mySuper sorted(!) list of Comparable
    * @return true, if mySub is subset of mySuper */
-  public static <Type extends Comparable<Type>> boolean areSortedSublists(List<Type> sub, List<Type> mySuper) {
+  public static <T extends Comparable<T>> boolean areSortedSublists(List<T> sub, List<T> mySuper) {
     int index = 0;
     int count = 0;
     // assertListSorted(mySub);

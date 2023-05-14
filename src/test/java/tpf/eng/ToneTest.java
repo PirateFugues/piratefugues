@@ -1,13 +1,17 @@
 // code by jph
 package tpf.eng;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import java.io.IOException;
 
-import ch.alpine.tensor.ext.Serialization;
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
 
-public class ToneTest extends TestCase {
-  public void testEquals() throws ClassNotFoundException, IOException {
+import ch.alpine.tensor.ext.Serialization;
+
+class ToneTest {
+  @Test
+  void testEquals() throws ClassNotFoundException, IOException {
     for (int ivory = -49; ivory <= 49; ++ivory)
       assertEquals(Tone.from(ivory, 0), Serialization.copy(Tone.from(ivory, 0)));
   }

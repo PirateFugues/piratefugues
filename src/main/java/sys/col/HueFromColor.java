@@ -58,57 +58,7 @@ public class HueFromColor {
     this.sat = sat;
     this.val = val;
     this.alpha = alpha;
-    final double r;
-    final double g;
-    final double b;
-    // ---
-    if (sat == 0) {
-      r = g = b = val;
-    } else {
-      hue %= 1;
-      if (hue < 0)
-        hue += 1;
-      hue *= 6;
-      int i = (int) hue;
-      double f = hue - i;
-      double aa = val * (1 - sat);
-      double bb = val * (1 - sat * f);
-      double cc = val * (1 - sat * (1 - f));
-      switch (i) {
-      case 0:
-        r = val;
-        g = cc;
-        b = aa;
-        break;
-      case 1:
-        r = bb;
-        g = val;
-        b = aa;
-        break;
-      case 2:
-        r = aa;
-        g = val;
-        b = cc;
-        break;
-      case 3:
-        r = aa;
-        g = bb;
-        b = val;
-        break;
-      case 4:
-        r = cc;
-        g = aa;
-        b = val;
-        break;
-      case 5:
-      default:
-        r = val;
-        g = aa;
-        b = bb;
-        break;
-      }
-    }
-    rgba = new Color((float) r, (float) g, (float) b, (float) alpha);
+    rgba = Hue.of(hue, sat, val, alpha);
   }
 
   @Override

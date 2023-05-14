@@ -9,6 +9,7 @@ import ch.alpine.tensor.sca.Floor;
 import ch.alpine.tensor.sca.Round;
 
 /** integer fraction in normal form non-degenerate, i.e. denominator != 0 immutable */
+@Deprecated
 public class Fraction implements Comparable<Fraction> {
   public static final Fraction ZERO = new Fraction(0, 1);
   public static final Fraction ONE = new Fraction(1, 1);

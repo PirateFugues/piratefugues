@@ -4,6 +4,7 @@ package sys;
 import java.io.File;
 import java.util.Date;
 
+// TODO TPF class should be remodeled
 public enum BuildInfo {
   INSTANCE;
   // ---

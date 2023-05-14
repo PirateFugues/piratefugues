@@ -16,7 +16,7 @@ import javax.swing.SwingConstants;
 
 import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.awt.LazyMouseListener;
-import sys.gui.SLBack;
+import sys.col.Colors;
 import sys.gui.SpinnerLabel;
 
 public class VirtualStudioChooser {
@@ -27,7 +27,7 @@ public class VirtualStudioChooser {
     @Override
     protected void paintComponent(Graphics graphics) {
       Dimension dimension = getSize();
-      graphics.setColor(SLBack.BACKGROUND_1);
+      graphics.setColor(Colors.BACKGROUND_1);
       graphics.fillRect(0, 0, dimension.width, dimension.height);
       super.paintComponent(graphics);
     }

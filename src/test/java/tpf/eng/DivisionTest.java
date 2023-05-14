@@ -1,10 +1,11 @@
 // code by jph
 package tpf.eng;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
 
-public class DivisionTest extends TestCase {
-  public void testSimple() {
+class DivisionTest {
+  @Test
+  void testSimple() {
     // System.out.println(fallback.durationBucket(1));
     Division division = Division.FALLBACK;
     for (int ticks = 0; ticks < division.measure; ++ticks) {

@@ -1,9 +1,13 @@
 // code by jph
 package sys.mat;
 
-import junit.framework.TestCase;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class IntegerMathTest extends TestCase {
+import org.junit.jupiter.api.Test;
+
+class IntegerMathTest {
   /** integer division with intuitive handling of negative numbers
    * 
    * for instance:
@@ -30,17 +34,20 @@ public class IntegerMathTest extends TestCase {
     return value < 0 ? size + value : value;
   }
 
-  public void testFloorDiv() {
+  @Test
+  void testFloorDiv() {
     for (int count = -40; count < 40; ++count)
       assertEquals(Math.floorDiv(count, 7), floorDiv(count, 7));
   }
 
-  public void testFloorMod() {
+  @Test
+  void testFloorMod() {
     for (int count = -40; count < 40; ++count)
       assertEquals(Math.floorMod(count, 7), floorMod(count, 7));
   }
 
-  public void testPowerOf2() {
+  @Test
+  void testPowerOf2() {
     assertTrue(IntegerMath.isPowerOf2(1));
     assertTrue(IntegerMath.isPowerOf2(2));
     assertTrue(IntegerMath.isPowerOf2(4));

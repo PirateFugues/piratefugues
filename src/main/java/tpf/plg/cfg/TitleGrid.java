@@ -14,7 +14,7 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
 import ch.alpine.bridge.awt.LazyMouse;
-import sys.gui.SLBack;
+import sys.col.Colors;
 import tpf.eng.mod.ScoreModel;
 import tpf.gui.StringInputDialog;
 import tpf.plg.PanelGrid;
@@ -25,7 +25,7 @@ abstract class AdvancedTextField {
     protected void paintComponent(Graphics _graphics) {
       Graphics2D graphics = (Graphics2D) _graphics;
       Dimension dimension = getSize();
-      graphics.setColor(SLBack.BACKGROUND_1);
+      graphics.setColor(Colors.BACKGROUND_1);
       graphics.fillRect(0, 0, dimension.width, dimension.height);
       // ---
       super.paintComponent(graphics);

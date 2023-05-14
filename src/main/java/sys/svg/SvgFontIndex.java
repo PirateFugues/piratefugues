@@ -112,9 +112,9 @@ public class SvgFontIndex extends XmlReader {
 
   @Override
   protected void push(String token, String group) throws Exception {
-    if (token.equals("font")) {
+    if (token.equals("font")) 
       id = getValue(group, "id");
-    }
+    
   }
 
   public String getId() {

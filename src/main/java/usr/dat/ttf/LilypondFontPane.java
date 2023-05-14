@@ -23,7 +23,7 @@ import ch.alpine.bridge.awt.RenderQuality;
 import sys.DesktopHelper;
 import sys.col.Colors;
 import sys.dat.BivariateMap;
-import sys.gui.GlyphLayout;
+import sys.gui.GlyphLayout2;
 import tpf.Local;
 import tpf.LocalItem;
 import tpf.gui.ttf.LilypondFont;
@@ -92,7 +92,7 @@ class LilypondFontPane<Type extends NotationFont> {
         String key = prefix + myString;
         if (myType.svgFontIndex().hasGlyphName(key)) {
           String myDraw = myType.svgFontIndex().getGlyphName(key).string;
-          myBivariateMap.put(myType, myString, GlyphLayout.getBounds(myFont, myDraw));
+          myBivariateMap.put(myType, myString, GlyphLayout2.getBounds(myFont, myDraw));
         } else {
           myBivariateMap.put(myType, myString, new Rectangle2D.Double());
         }

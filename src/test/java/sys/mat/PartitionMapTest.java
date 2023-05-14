@@ -5,10 +5,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
 
-public class PartitionMapTest extends TestCase {
-  public void testSimple() {
+class PartitionMapTest {
+  @Test
+  void testSimple() {
     List<Integer> myList = new ArrayList<>();
     Random random = new Random();
     int upper = random.nextInt(10);

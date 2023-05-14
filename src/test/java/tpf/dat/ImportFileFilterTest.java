@@ -4,11 +4,12 @@ package tpf.dat;
 import java.io.File;
 import java.util.EnumMap;
 
+import org.junit.jupiter.api.Test;
+
 import ch.alpine.tensor.ext.HomeDirectory;
-import junit.framework.TestCase;
 import tpf.enc.Encoding;
 
-public class ImportFileFilterTest extends TestCase {
+class ImportFileFilterTest {
   private static final EnumMap<Encoding, Integer> MAP = new EnumMap<>(Encoding.class);
 
   private static void visit(File file) {
@@ -21,7 +22,8 @@ public class ImportFileFilterTest extends TestCase {
         visit(f);
   }
 
-  public void testSimple() {
+  @Test
+  void testSimple() {
     File root = HomeDirectory.file("ThePirateFugues/Database");
     visit(root);
     System.out.println(MAP);

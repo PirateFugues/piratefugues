@@ -1,5 +1,5 @@
 // code by jph
-package szz;
+package tpf;
 
 import java.awt.Component;
 import java.awt.Dimension;
@@ -14,7 +14,6 @@ import javax.swing.filechooser.FileFilter;
 
 import sys.Filename;
 import sys.Manager;
-import tpf.Local;
 
 // class is almost general except for user dependent manager file:
 // use user.home+"/Documents/.ThePirateFugues

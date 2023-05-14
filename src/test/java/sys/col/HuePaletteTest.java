@@ -1,10 +1,11 @@
 // code by jph
 package sys.col;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
 
-public class HuePaletteTest extends TestCase {
-  public void testSimple() {
+class HuePaletteTest {
+  @Test
+  void testSimple() {
     HuePalette.LUMA.printTable();
   }
 }

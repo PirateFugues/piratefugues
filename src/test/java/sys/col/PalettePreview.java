@@ -1,5 +1,5 @@
 // code by jph
-package sys.gui;
+package sys.col;
 
 import java.awt.Color;
 import java.awt.Container;
@@ -15,8 +15,6 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
 import ch.alpine.tensor.img.ColorDataLists;
-import sys.col.HueFromColor;
-import sys.col.HuePalette;
 
 class PalettePreview {
   private final JFrame jFrame = new JFrame();

@@ -4,10 +4,11 @@ package tpf.eng.mus;
 import java.util.LinkedList;
 import java.util.List;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
 
-public class JointDecompositionTest extends TestCase {
-  public void testSimple() {
+class JointDecompositionTest {
+  @Test
+  void testSimple() {
     List<Relation> list = new LinkedList<>();
     list.add(Relation.live(3));
     list.add(Relation.nada);
