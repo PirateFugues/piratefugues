@@ -19,6 +19,7 @@ public enum Harmony {
   SUB2, //
   SUB1; // subdominant, subdominante
   // ---
+
   /** 0 1 2 3 4 5 -6 -5 -4 -3 -2 -1 */
   private final int type;
   /** 0 -5 2 -3 4 -1 -6 1 -4 3 -2 5 */

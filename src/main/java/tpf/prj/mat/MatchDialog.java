@@ -217,8 +217,8 @@ public class MatchDialog {
   private void show() {
     if (jDialog.isUndecorated())
       try {
-//        AWTUtilities.setWindowOpaque(jDialog, false);
-//        AWTUtilities.setWindowOpacity(jDialog, 0.5f);
+        // AWTUtilities.setWindowOpaque(jDialog, false);
+        // AWTUtilities.setWindowOpacity(jDialog, 0.5f);
       } catch (Exception myException) {
         myException.printStackTrace();
       }

@@ -6,7 +6,6 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 
-import sys.GlobalAssert;
 import sys.mat.IntegerMath;
 import tpf.dat.CachedVisitor;
 import tpf.dat.Musedata;
@@ -85,7 +84,8 @@ public class ConditionerBuild extends CachedVisitor {
         if (transposeFinal != null) {
           transposeFinal.scoreInstance(score);
           delta_sum += pitch_delta;
-          GlobalAssert.of(-6 <= delta_sum && delta_sum < 6); // otherwise not optimal
+          if (!(-6 <= delta_sum && delta_sum < 6))
+            throw new RuntimeException(); // otherwise not optimal
           ScoreImages myScoreImages = new ScoreImages(score, ScoreArray.create(score), null);
           conditioner.getProjectionBaseStream() //
               .forEach(myProjectionBase -> myProjectionBase.add(myScoreImages));

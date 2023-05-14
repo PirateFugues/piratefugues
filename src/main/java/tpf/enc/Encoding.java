@@ -10,7 +10,7 @@ import javax.swing.ImageIcon;
 import sys.gui.ComponentFactory;
 import tpf.eng.mus.Score;
 
-//{Native=4453, MUSEDATA=123, STAGE1=1425, STAGE2=1423, MUSIC_MXL=148, MUSIC_XML=49, MIDI=96, KERN=472}
+// {Native=4453, MUSEDATA=123, STAGE1=1425, STAGE2=1423, MUSIC_MXL=148, MUSIC_XML=49, MIDI=96, KERN=472}
 public enum Encoding {
   /** {@link NativeFormat} is the default score format of {@link PirateFugues}
    * the score database contains at least 4450 scores in native format */
@@ -21,16 +21,16 @@ public enum Encoding {
   STAGE1(new Stage1Reader(), "st1"), //
   /** the score database contains at least 1423 scores in native format */
   STAGE2(new Stage2Reader(), "st2"), //
-  /** {@link MusicMxlFormat} is zip compressed output of {@link MusicXmlFormat} 
+  /** {@link MusicMxlFormat} is zip compressed output of {@link MusicXmlFormat}
    * the score database contains at least 148 scores in mxl format */
   MUSIC_MXL(new MusicMxlFormat(), "mxl"), //
-  /** {@link MusicXmlFormat} is suitable for score import and export with Finale and Sibelius 
-   * the score database contains at least 148 scores in xml format*/
+  /** {@link MusicXmlFormat} is suitable for score import and export with Finale and Sibelius
+   * the score database contains at least 148 scores in xml format */
   MUSIC_XML(new MusicXmlFormat(), "xml"), //
-  /** {@link MidiFormat} assigns each voice to a separate channel 
+  /** {@link MidiFormat} assigns each voice to a separate channel
    * the score database contains at least 148 scores in midi format */
   MIDI(new MidiFormat(), "mid"), //
-  /** ScriptHumdrum 
+  /** ScriptHumdrum
    * the score database contains at least 472 scores in kern format */
   KERN(new KernFormat(), "krn"), //
   /** {@link LilypondFormat} is an open-source <i>Einbahnstrassen</i>-format for superb score rendering */
@@ -42,6 +42,7 @@ public enum Encoding {
   /** {@link ZipFormat} bundles several other {@link AbstractFormat}s into a zip file */
   ZIP(new ZipFormat(), "zip"), //
   ;
+
   // ---
   public static final Set<Encoding> EXPORTABLE = EnumSet.of(MUSIC_MXL, MUSIC_XML, MIDI, LILYPOND, HTML, MATLAB, ZIP);
   public static final Set<Encoding> IMPORTABLE = EnumSet.of(NATIVE, MUSEDATA, STAGE1, STAGE2, MUSIC_MXL, MUSIC_XML, MIDI, KERN);

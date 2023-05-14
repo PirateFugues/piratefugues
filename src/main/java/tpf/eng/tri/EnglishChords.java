@@ -6,6 +6,7 @@ import tpf.eng.Tone;
 /** identical names as in {@link MusicXmlChords} */
 public enum EnglishChords implements ChromaticTriads {
   INSTANCE;
+
   // ---
   @Override
   public String major(Tone tone) {

@@ -122,6 +122,7 @@ public class FiguredBassRow extends TickedRow {
   }
 
   /** TODO function copied from ChordRow
+   * 
    * @param graphics */
   protected void drawSeparatorLine(Graphics2D graphics) {
     JViewport jViewport = abstractPlugin.jViewport;

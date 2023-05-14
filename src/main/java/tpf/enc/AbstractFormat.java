@@ -29,6 +29,7 @@ abstract class AbstractFormat {
   }
 
   /** hint for user interface whether to display {@link ExportOptionsDialog}
+   * 
    * @return true if getExportParams() is non-empty */
   protected final boolean useExportOptionsHint() {
     return !getExportParams().isEmpty();

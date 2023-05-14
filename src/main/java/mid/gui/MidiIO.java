@@ -13,6 +13,7 @@ import tpf.Local;
 
 public enum MidiIO {
   INSTANCE;
+
   // ---
   // FIXME TPF cannot be here ! bad design depends on tpf specific
   private Manager manager = Local.getInstance().getUserManager(getClass());

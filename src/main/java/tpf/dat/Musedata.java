@@ -12,7 +12,6 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import ch.alpine.owl.demo.order.ParentFileRelation;
-import sys.GlobalAssert;
 import tpf.Local;
 import tpf.LocalItem;
 
@@ -66,7 +65,8 @@ public final class Musedata implements Comparable<Musedata> {
   private Musedata(String string, File directory, String description, int ordinal) {
     this.string = string;
     this.directory = directory;
-    GlobalAssert.of(directory.isDirectory());
+    if (!directory.isDirectory())
+      throw new RuntimeException(directory.toString());
     this.description = description;
     this.ordinal = ordinal;
   }

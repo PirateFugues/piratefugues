@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;
 
-import sys.GlobalAssert;
+import ch.alpine.tensor.ext.Integers;
 import tpf.eng.Triad;
 import tpf.eng.hrm.Theory;
 
@@ -24,7 +24,8 @@ public abstract class TriadFormat implements Serializable {
     // System.out.println(myTriad + " fail");
     // printTable();
     // }
-    GlobalAssert.of(labels.containsKey(triad));
+    if (!labels.containsKey(triad))
+      throw new RuntimeException();
     return labels.get(triad);
   }
 
@@ -33,7 +34,8 @@ public abstract class TriadFormat implements Serializable {
   }
 
   public final Triad getTriad(String string) {
-    GlobalAssert.of(hasTriad(string));
+    if (!hasTriad(string))
+      throw new RuntimeException(string);
     return triads.get(string);
   }
 
@@ -48,11 +50,11 @@ public abstract class TriadFormat implements Serializable {
   protected final void put(Triad triad, String string) {
     labels.put(triad, string);
     triads.put(string, triad);
-    GlobalAssert.of(labels.size() == triads.size());
+    Integers.requireEquals(labels.size(), triads.size());
   }
 
   protected void check() {
-    GlobalAssert.of(labels.size() == 55);
+    Integers.requireEquals(labels.size(), 55);
   }
 
   public void printTable() {

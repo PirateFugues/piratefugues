@@ -41,6 +41,7 @@ public enum Plugin {
   Version(() -> new VersionPlugin()), //
   ; //
   // ---
+
   public final ImageIcon imageIcon = ComponentFactory.getIcon("plugin" + File.separator + "icon." + toString().toLowerCase() + ".png");
   public final Supplier<AbstractPlugin> supplier;
 

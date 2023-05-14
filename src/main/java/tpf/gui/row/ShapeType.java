@@ -36,6 +36,7 @@ public enum ShapeType {
   // ===
   PLAY_START, // SelectionRow
   ;
+
   public static final Set<ShapeType> hover = EnumSet.of( //
       INLAY_SIZE, TANGENTS_ARROW, TANGENTS_POINT, TRACKING_POINT, TORRENT_HOOK, CONDITION, INSTRUCTION, //
       ORNAMENT, DYNAMICS, LYRIC, //

@@ -21,6 +21,7 @@ public enum KeyMode {
   Phrygian, // E A B E \phrygian
   Locrian, // B E F B \locrian
   ;
+
   // ---
   public final int type;
   public final int tonic;

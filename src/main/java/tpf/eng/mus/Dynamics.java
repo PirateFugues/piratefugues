@@ -37,6 +37,7 @@ public enum Dynamics {
   /** fortississimo and meaning "very very loud" */
   fff("fortississimo"), //
   ;
+
   public final String string;
   public final int velocity;
   /** icon for menu item */

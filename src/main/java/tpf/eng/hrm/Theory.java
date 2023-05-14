@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-import sys.GlobalAssert;
+import ch.alpine.tensor.ext.Integers;
 import tpf.eng.Chord;
 import tpf.eng.Harmony;
 import tpf.eng.Natur;
@@ -47,7 +47,7 @@ public class Theory implements Iterable<Chord> {
       add(abstractTheory.diminishedSeventh(type * 7));
     for (int type : new int[] { -1, 0, 1, 2 })
       add(abstractTheory.augmented(type * 7));
-    GlobalAssert.of(collection.size() == Triad.values().length);
+    Integers.requireEquals(collection.size(), Triad.values().length);
   }
 
   /** @param triad

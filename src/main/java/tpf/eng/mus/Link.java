@@ -10,6 +10,7 @@ public enum Link {
   KILL(false), // int0 ---- note ends and followed by pause?
   JUMP(true), // int0 int1 note changes
   ;
+
   // ---
   public final boolean isComplete;
 

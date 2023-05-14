@@ -45,6 +45,7 @@ public enum TorrentMatchers {
     }
   }, "find literals, e.g. B-A-C-H"), //
   ;
+
   private final BiFunction<Score, Torrent, ItemMatcher> myBiFunction;
   public final String myToolTip;
 

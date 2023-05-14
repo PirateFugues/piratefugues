@@ -23,6 +23,7 @@ public enum TempoType {
   Allegrissimo("very fast", 150, 167), //
   Presto("very fast", 168, 177), //
   Prestissimo("extremely fast", 178, 220);
+
   // ---
   final String string;
   final int min;

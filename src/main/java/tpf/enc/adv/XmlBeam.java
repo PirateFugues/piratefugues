@@ -6,6 +6,7 @@ enum XmlBeam {
   _continue, //
   _end; //
   // ---
+
   @Override
   public String toString() {
     return name().substring(1);

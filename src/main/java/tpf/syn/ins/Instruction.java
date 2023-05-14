@@ -8,6 +8,7 @@ public enum Instruction {
   HOLD(new Color(10, 255, 10)), //
   REST(new Color(255, 10, 10)), //
   ;
+
   // ---
   public final Color color;
   public final String myChar;

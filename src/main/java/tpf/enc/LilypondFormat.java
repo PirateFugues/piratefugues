@@ -18,6 +18,7 @@ public final class LilypondFormat extends AbstractFormat implements DiatonicPrec
   public static boolean png = true; // bad design
 
   /** generates single .ly file (without further processing to pdf etc.)
+   * 
    * @param file
    * @param score
    * @param exportOptions

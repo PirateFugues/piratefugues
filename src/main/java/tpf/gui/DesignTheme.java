@@ -3,7 +3,7 @@ package tpf.gui;
 
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 
-//import javax.xml.bind.annotation.adapters.XmlAdapter;
+// import javax.xml.bind.annotation.adapters.XmlAdapter;
 
 import tpf.gui.eng.AbstractNotation;
 import tpf.gui.eng.BeamType;

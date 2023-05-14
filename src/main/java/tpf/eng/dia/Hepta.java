@@ -13,7 +13,6 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import sys.GlobalAssert;
 import sys.mat.IntRange;
 import tpf.eng.Diatone;
 import tpf.eng.Natur;
@@ -34,7 +33,8 @@ public final class Hepta implements Serializable {
   private static final Map<HeptaVector, Hepta> MAP = new HashMap<>();
 
   public static Hepta fromType(int type) {
-    GlobalAssert.of(type_range.contains(type));
+    if (!type_range.contains(type))
+      throw new RuntimeException();
     return from(new HeptaVector(type));
   }
 

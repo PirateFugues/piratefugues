@@ -8,7 +8,7 @@ import java.util.NavigableSet;
 import java.util.Set;
 import java.util.TreeSet;
 
-import sys.GlobalAssert;
+import ch.alpine.tensor.ext.Integers;
 import sys.mat.IntRange;
 import tpf.eng.Note;
 import tpf.eng.sca.KeySignature;
@@ -66,7 +66,7 @@ public class ScoreArray implements Comparable<ScoreArray> {
   }
 
   public ScoreArray extract(final int beg, int end) {
-    GlobalAssert.of(0 <= beg);
+    Integers.requirePositiveOrZero(beg);
     IntRange intRange = new IntRange(beg, end);
     // GlobalSwitch.assert_(beg <= end);
     int width = intRange.getWidth();
@@ -89,7 +89,7 @@ public class ScoreArray implements Comparable<ScoreArray> {
   /** @param list list of durations
    * @return */
   public ScoreArray expand(List<Integer> list) {
-    GlobalAssert.of(list.size() == ticks_total);
+    Integers.requireEquals(list.size(), ticks_total);
     ScoreArray scoreArray = new ScoreArray(voices(), list.stream() //
         .mapToInt(i -> i).sum());
     int ofs = 0;
@@ -224,7 +224,7 @@ public class ScoreArray implements Comparable<ScoreArray> {
   }
 
   public NavigableSet<Integer> getHits(final int beg, int end, IntRange intRange) {
-    GlobalAssert.of(0 <= beg);
+    Integers.requirePositiveOrZero(beg);
     NavigableSet<Integer> navigableSet = new TreeSet<>();
     for (int ticks : new IntRange(beg, end).intersect(0, ticks_total))
       for (int voice : intRange)

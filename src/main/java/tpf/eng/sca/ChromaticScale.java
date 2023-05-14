@@ -3,7 +3,6 @@ package tpf.eng.sca;
 
 import java.util.Map;
 
-import sys.GlobalAssert;
 import sys.mat.IntRange;
 import tpf.eng.Note;
 import tpf.eng.Triad;
@@ -19,7 +18,8 @@ public class ChromaticScale extends DodecatonicScale {
    * @param bias between 0, 1, ..., 5. Best choice for J.S.Bach is 4. */
   public ChromaticScale(int type, int bias) {
     super(QuintenZirkel.subMap(type - 1 + bias - 5, size));
-    GlobalAssert.of(valid_bias.contains(bias));
+    if (!valid_bias.contains(bias))
+      throw new RuntimeException();
   }
 
   public Note projectNote(Note myNote) {

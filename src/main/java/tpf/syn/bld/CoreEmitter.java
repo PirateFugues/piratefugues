@@ -12,7 +12,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import sys.GlobalAssert;
+import ch.alpine.tensor.ext.Integers;
 import sys.mat.IntRange;
 import sys.mat.IntegerMath;
 import sys.mat.Permutations;
@@ -75,7 +75,7 @@ class CoreEmitter {
    * 
    * @param scoreArray has width == 2 */
   protected Set<ScoreArray> iterate(ScoreArray scoreArray, final int pos0_local, final int pos1_local) {
-    GlobalAssert.of(scoreArray.ticks() == 2);
+    Integers.requireEquals(scoreArray.ticks(), 2);
     final Set<ScoreArray> set = new HashSet<>();
     // design is questionable but at least contained in this file
     final ScoreArrayListener scoreArrayListener = new ScoreArrayListener() {
@@ -219,7 +219,8 @@ class CoreEmitter {
       List<Relation> list = new LinkedList<>(jointDecomposition.complete);
       Joint joint = new Joint(trunk.stream() // remove all complete relations
           .filter(relation -> !list.remove(relation)));
-      GlobalAssert.of(list.isEmpty());
+      if (!list.isEmpty())
+        throw new RuntimeException();
       // ---
       joint = new Joint(Stream.concat( //
           joint.stream(), //
@@ -228,7 +229,7 @@ class CoreEmitter {
       // for (int c0 = myJoint.size(); c0 < voices_variable; ++c0)
       // myJoint.myList.add(Relation.nada); // pad joint with nada
       // ---
-      GlobalAssert.of(joint.size() == voices_variable);
+      Integers.requireEquals(joint.size(), voices_variable);
       for (List<Integer> order : Permutations.get(voices_variable)) { // all permutations
         // Joint myPermute = new Joint(); // could uniquify here first before recurring on duplicate instances
         List<Relation> permute = new ArrayList<>();

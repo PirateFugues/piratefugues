@@ -26,6 +26,7 @@ enum XmlType {
   _long(new Fraction(4, 1), 0), //
   _maxima(new Fraction(8, 1), 0); // supported by ly
   // ---
+
   public final Fraction fraction;
   final int beams;
 

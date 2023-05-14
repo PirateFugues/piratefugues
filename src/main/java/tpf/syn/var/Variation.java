@@ -19,6 +19,7 @@ public enum Variation {
   // RETROGRADE, // = reverse // not yet implemented
   // AUGMENTATION, // Augmentation // not yet implemented
   ;
+
   // ---
   private final Function<Scale, AbstractVariation> function;
   public final ImageIcon imageIcon = ComponentFactory.getIcon("variation" + File.separator + "icon." + toString().toLowerCase() + ".png");

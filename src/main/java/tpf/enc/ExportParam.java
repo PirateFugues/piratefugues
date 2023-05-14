@@ -15,6 +15,7 @@ public enum ExportParam {
   LYRIC, //
   CHORD, //
   ;
+
   // ---
   public static Set<ExportParam> getRelevant(Score score, Set<ExportParam> set) {
     set = EnumSet.copyOf(set);

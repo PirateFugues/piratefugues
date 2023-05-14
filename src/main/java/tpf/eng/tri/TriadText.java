@@ -8,6 +8,7 @@ public enum TriadText {
   HARMONIC, //
   CHROMATIC, //
   ;
+
   // ---
   public TriadFormat getTriadFormat(KeySignature keySignature, KeyMode keyMode) {
     switch (this) {

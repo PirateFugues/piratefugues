@@ -59,7 +59,7 @@ public class ThemesGrid extends PanelGrid {
           designTheme.beamSlopeDamping = displayGrid.spinnerDamping.getValue();
           designTheme.lyricsFont = displayGrid.spinnerLyricsFont.getValue();
           String myDefault = designTheme_selected == null ? //
-          "new" + (System.currentTimeMillis() / 1000) : designTheme_selected.string;
+              "new" + (System.currentTimeMillis() / 1000) : designTheme_selected.string;
           String string = JOptionPane.showInputDialog(null, "Title of theme:\n" + designTheme.toGuiString(), myDefault);
           if (string != null) {
             string = ScoreIO.reduce(string);

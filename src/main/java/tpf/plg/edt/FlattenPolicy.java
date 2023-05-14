@@ -13,6 +13,7 @@ public enum FlattenPolicy {
   mutual, //
   shreds; //
   // ---
+
   public Consumer<Voice> getPolicy(ScoreModel scoreModel) {
     switch (this) {
     case none:

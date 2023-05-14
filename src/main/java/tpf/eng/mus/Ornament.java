@@ -57,6 +57,7 @@ public enum Ornament {
   Marcato(new int[] { 0 }, 1 / 3.), // ^
   Fermata(new int[] { 0 }), //
   ;
+
   // ---
   private final int[] head;
   private final int[] loop; // loops at least once

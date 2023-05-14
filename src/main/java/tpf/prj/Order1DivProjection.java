@@ -22,8 +22,8 @@ public class Order1DivProjection extends JointProjection {
     Order1DivBase order1DivBase = Conditioner.getInstance().getOrder1DivBase();
     for (Entry<Integer, Joint> entry : scoreJoint.navigableMap.entrySet()) {
       int array_ticks = entry.getKey();
-   // FIXME TPF double ticks map!? Order1DivProjection Super1SetProjection
-      int score_ticks = scoreImages.mapToScoreTicks(array_ticks); 
+      // FIXME TPF double ticks map!? Order1DivProjection Super1SetProjection
+      int score_ticks = scoreImages.mapToScoreTicks(array_ticks);
       int division = scoreImages.myScore.division.depthAt(score_ticks);
       Joint joint = entry.getValue();
       Map<Joint, Integer> divisionJoints = order1DivBase.getListJointMap( //

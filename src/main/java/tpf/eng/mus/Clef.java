@@ -27,6 +27,7 @@ public enum Clef {
   SUBBASS('F', -8), // ly
   WOOFER('F', -13), //
   ;
+
   // ---
   public static final Set<Clef> piano_sheet = EnumSet.of(TREBLE, BASS);
   public static final Set<Clef> piano_extended = EnumSet.of(TREBLE, ALTO, BASS);

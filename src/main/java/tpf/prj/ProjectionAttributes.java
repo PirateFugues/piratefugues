@@ -10,7 +10,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import ch.alpine.tensor.ext.Serialization;
-import sys.GlobalAssert;
 import sys.Manager;
 import sys.mat.IntRange;
 import tpf.eng.mod.ClefBoundsModel;
@@ -84,7 +83,8 @@ public class ProjectionAttributes implements Serializable {
     if (max < 0)
       max = voices;
     IntRange intRange = new IntRange(min, max);
-    GlobalAssert.of(intRange.contains(voice));
+    if (!intRange.contains(voice))
+      throw new RuntimeException();
     return intRange;
   }
 

@@ -14,6 +14,7 @@ public enum WindowType {
   macro(EnumSet.of(Plugin.Keyboard, Plugin.Public, Plugin.Macro)), //
   library(EnumSet.of(Plugin.Config, Plugin.Style, Plugin.Musedata, Plugin.Criteria, Plugin.Cadence, Plugin.Rating, Plugin.Version)), //
   ;
+
   /** unmodifiable */
   final Set<Plugin> set;
 

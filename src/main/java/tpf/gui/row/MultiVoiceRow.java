@@ -374,7 +374,8 @@ public abstract class MultiVoiceRow extends StaffRow {
           boolean myBoolean = false;
           if (lowerEntry != null) {
             Note prev = lowerEntry.getValue().get(lowerEntry.getValue().size() - 1);
-            myBoolean = groupMap.containsKey(note.getTicks()) && groupMap.containsKey(prev.getTicks()) && groupMap.get(note.getTicks()).equals(groupMap.get(prev.getTicks()));
+            myBoolean = groupMap.containsKey(note.getTicks()) && groupMap.containsKey(prev.getTicks())
+                && groupMap.get(note.getTicks()).equals(groupMap.get(prev.getTicks()));
             if (myBoolean)
               lowerEntry.getValue().add(note);
           }

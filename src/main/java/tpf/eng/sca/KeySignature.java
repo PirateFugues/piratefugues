@@ -22,6 +22,7 @@ public enum KeySignature {
   Fs, //
   Cs, //
   ;
+
   // ---
   private static final int MIDDLE = 7;
 

@@ -11,7 +11,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
-import sys.GlobalAssert;
 import sys.dat.BivariateMap;
 import sys.mat.MapComparator;
 import tpf.eng.KeyMode;
@@ -43,7 +42,8 @@ public class CadenceSheaf implements Serializable {
   }
 
   void feed(Score score) {
-    GlobalAssert.of(score.keySignature.tonic() == 0); // assert that score is normalized
+    if (score.keySignature.tonic() != 0)
+      throw new RuntimeException(score.keySignature.toString()); // assert that score is normalized
     // ---
     Theory myTheory = Theory.uniform; // Theory.getChromaticTheory(myScore.myKeySignature)
     CoverageBundle myCoverageBundle = new CoverageBundle(ScoreChords.ambience(myTheory).updateCoverage(score));

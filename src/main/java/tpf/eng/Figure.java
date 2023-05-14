@@ -5,7 +5,6 @@ import java.io.Serializable;
 import java.util.Objects;
 import java.util.regex.Pattern;
 
-import sys.GlobalAssert;
 import sys.mat.IntRange;
 
 /** class represents figure within {@link FiguredBass} */
@@ -31,7 +30,8 @@ public class Figure implements Serializable {
     this.number = number;
     this.suffix = suffix;
     // ---
-    GlobalAssert.of(VALID_RANGE.contains(number));
+    if (!VALID_RANGE.contains(number))
+      throw new RuntimeException();
     Objects.requireNonNull(suffix);
   }
 

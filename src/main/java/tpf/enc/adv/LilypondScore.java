@@ -57,6 +57,7 @@ public class LilypondScore {
   // <c'' b''>2\arpeggio
   /** exports entire score to LilyPond format
    * acciaccatura ornaments are substituted with note sequence
+   * 
    * @param myScore
    * @param myExportOptions
    * @throws Exception */

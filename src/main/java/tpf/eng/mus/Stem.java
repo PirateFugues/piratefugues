@@ -9,6 +9,7 @@ public enum Stem {
   UP(+1), //
   DN(-1); //
   // "no stem" is not an option (if desired have to revert to other filter)
+
   public final int signature;
   public final ImageIcon imageIcon = ComponentFactory.getIcon("icon.arr." + toString().toLowerCase() + ".gif");
 

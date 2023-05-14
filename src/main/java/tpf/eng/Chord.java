@@ -7,8 +7,6 @@ import java.util.Collections;
 import java.util.EnumSet;
 import java.util.Set;
 
-import sys.GlobalAssert;
-
 public class Chord implements Serializable {
   public final Triad triad;
   /** set of Natur perceived as "compatible" with myTriad */
@@ -18,7 +16,8 @@ public class Chord implements Serializable {
     this.triad = triad;
     covering = Collections.unmodifiableSet(EnumSet.copyOf(collection));
     // ---
-    GlobalAssert.of(covering.containsAll(triad.set)); // "chord is not covered"
+    if (!covering.containsAll(triad.set))
+      throw new RuntimeException(); // "chord is not covered"
   }
 
   public Chord(Triad myTriad) {

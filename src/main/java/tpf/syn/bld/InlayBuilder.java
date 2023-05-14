@@ -84,9 +84,9 @@ public class InlayBuilder extends ConditionBuilder {
       try {
         Integer location = null;
         if (searching && //
-        scoreModel.canEditTorrents() && //
-        !Conditioner.getInstance().isEmpty() && //
-        !navigableSet.isEmpty()) {
+            scoreModel.canEditTorrents() && //
+            !Conditioner.getInstance().isEmpty() && //
+            !navigableSet.isEmpty()) {
           // does this copying may give inconsistencies!?
           ScoreArray scoreArray = scoreModel.snapshot.scoreArray.completeClone(); // not very efficient
           TicksRange ticksRange = scoreModel.frameGroup.getTicksRangeHint() //

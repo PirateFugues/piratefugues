@@ -8,6 +8,7 @@ public enum TheoryType {
   uniform, //
   adapted, //
   ;
+
   // ---
   public Theory getTheory(KeySignature myKeySignature, KeyMode myKeyMode) {
     switch (this) {

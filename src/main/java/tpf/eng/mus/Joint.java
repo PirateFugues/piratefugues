@@ -10,7 +10,6 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import sys.GlobalAssert;
 import sys.mat.IntRange;
 import tpf.eng.Natur;
 
@@ -67,7 +66,6 @@ public final class Joint implements Comparable<Joint>, Iterable<Relation> {
       myBoolean &= copy.remove(relation);
     if (!myBoolean)
       throw new RuntimeException("could not remove all elements");
-    GlobalAssert.of(myBoolean);
     return new Joint(copy);
   }
 

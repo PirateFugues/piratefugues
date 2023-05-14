@@ -7,9 +7,8 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
-class RemoteMidiOutputServersTest  {
+class RemoteMidiOutputServersTest {
   @Test
-
   void testSimple() {
     List<String> list = RemoteMidiOutputServers.available(123);
     assertTrue(list.isEmpty());

@@ -12,6 +12,7 @@ public enum Diatone {
   a(9), //
   b(11), //
   ;
+
   // ---
   /** in the range 0, ..., 11 */
   private final int white;

@@ -4,7 +4,7 @@ package tpf.eng.sca;
 import java.util.EnumMap;
 import java.util.Map;
 
-import sys.GlobalAssert;
+import ch.alpine.tensor.ext.Integers;
 import tpf.eng.Natur;
 import tpf.eng.Tone;
 import tpf.eng.dia.Hepta;
@@ -15,7 +15,7 @@ public class DodecatonicScale extends Scale {
 
   DodecatonicScale(Map<Natur, Tone> myMap) {
     super(myMap);
-    GlobalAssert.of(myMap.size() == size);
+    Integers.requireEquals(myMap.size(), size);
   }
 
   public static DodecatonicScale create(ChromaticScale myChromaticScale, Hepta myHepta) {

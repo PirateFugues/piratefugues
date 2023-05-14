@@ -7,6 +7,7 @@ public enum HeadType {
   s0(false), // whole
   sM1(false), // sM1
   ;
+
   // ---
   public final boolean hasStem; // design is questionable since for kievan no stem needs to be drawn
 

@@ -12,6 +12,7 @@ import tpf.eng.dia.Hepta;
  * all the half steps are maximally separated from each other
  * (i.e. separated by at least two whole steps).
  * Wide usage: Western, Indian, Arab music
+ * 
  * @see https://en.wikipedia.org/wiki/Diatonic_scale */
 public class DiatonicScale extends HeptatonicScale {
   public DiatonicScale(int type) {

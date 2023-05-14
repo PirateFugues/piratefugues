@@ -9,6 +9,7 @@ enum Basis {
   Tracking(() -> new TrackingBase()), //
   Momentum(() -> new MomentumBase()), //
   ;
+
   private final Supplier<ProjectionBase> supplier;
 
   private Basis(Supplier<ProjectionBase> supplier) {

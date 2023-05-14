@@ -9,6 +9,7 @@ public enum TriadType {
   DIMINISHED_SEVENTH(3), //
   AUGMENTED(4), //
   ;
+
   private final int total;
 
   private TriadType(int total) {

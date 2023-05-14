@@ -42,6 +42,7 @@ public enum Condition {
   Stalemate(() -> new StalemateProjection()), // SE-Prj<Boolean> alternative for/replacement of transition at SE exists?
   Exchange(() -> new ExchangeProjection()), // SE-Prj<Collection<Relation>> collect alternatives for/replacements of transition at SE
   ;
+
   // ---
   public static final Set<Condition> none = Collections.emptySet();
   public static final Set<Condition> scoremodelDefault = EnumSet.of( //

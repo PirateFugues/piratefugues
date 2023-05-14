@@ -20,7 +20,7 @@ import java.util.NavigableMap;
 import java.util.NavigableSet;
 import java.util.Stack;
 
-import sys.GlobalAssert;
+import ch.alpine.tensor.ext.Integers;
 import sys.mat.OrderedTuple;
 import tpf.eng.Note;
 import tpf.eng.mod.VoiceModel;
@@ -187,7 +187,7 @@ public final class InlayRow extends MultiVoiceRow {
             switch (shapeObject.shapeType) {
             case INLAY_ATTRIBUTES:
               // TODO check if ticks == mouse_ticks
-              GlobalAssert.of(shapeObject.scoreEntry.ticks() == mouse_ticks);
+              Integers.requireEquals(shapeObject.scoreEntry.ticks(), mouse_ticks);
               InlayBuffer inlayBuffer = scoreModel.inlayBuilder.injectionMap.get(shapeObject.scoreEntry);
               inlay = inlayBuffer.toInlay(mouse_ticks, ((Attributes) shapeObject.object).getIndex());
               if (inlay != null) {

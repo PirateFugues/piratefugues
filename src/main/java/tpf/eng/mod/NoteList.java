@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.NavigableSet;
 import java.util.TreeSet;
 
-import sys.GlobalAssert;
+import ch.alpine.tensor.ext.Integers;
 import tpf.eng.Note;
 
 class NoteList implements Iterable<NoteEntry> {
@@ -23,7 +23,7 @@ class NoteList implements Iterable<NoteEntry> {
   void assertConsistent() {
     int ticks = 0;
     for (NoteEntry noteEntry : this) {
-      GlobalAssert.of(ticks <= noteEntry.next_ticks);
+      Integers.requireLessEquals(ticks, noteEntry.next_ticks);
       ticks = noteEntry.next_ticks + noteEntry.next_note.getTicks();
     }
   }

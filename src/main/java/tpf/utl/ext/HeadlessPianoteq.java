@@ -11,6 +11,7 @@ class HeadlessPianoteq {
 
   /** starts Pianoteq only if not already running
    * non-blocking
+   * 
    * @return */
   synchronized boolean start() {
     if (myProcess == null) {

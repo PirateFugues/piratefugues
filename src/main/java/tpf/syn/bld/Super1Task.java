@@ -9,7 +9,7 @@ import java.util.Map.Entry;
 import java.util.NavigableSet;
 import java.util.Set;
 
-import sys.GlobalAssert;
+import ch.alpine.tensor.ext.Integers;
 import sys.mat.IntRange;
 import sys.mat.IntegerMath;
 import tpf.eng.Note;
@@ -120,9 +120,10 @@ public class Super1Task extends InlayTask {
   List<Relation> propagate(int ticks, final int pitch0, List<Note> list) {
     List<Relation> relations = PitchDeltaEncoder.relative(pitch0, list);
     // no need to test the first one
-    GlobalAssert.of(super1SetProjection.navigableMap //
+    if (!super1SetProjection.navigableMap //
         .get(ticks + list.get(0).getTicks()) //
-        .contains(relations.get(0)));
+        .contains(relations.get(0)))
+      throw new RuntimeException();
     int index = 0;
     while (index < relations.size()) {
       ticks += list.get(index).getTicks();
@@ -145,7 +146,7 @@ public class Super1Task extends InlayTask {
     int max = StaticHelper.findMax(pitch, octave, pitchRange.max);
     for (int target = min; target <= max; target += octave) {
       int delta = target - pitch;
-      GlobalAssert.of(delta % octave == 0);
+      Integers.requireEquals(delta % octave, 0);
       delta /= octave;
       Torrent myClone = new Torrent();
       int ticks = 0;

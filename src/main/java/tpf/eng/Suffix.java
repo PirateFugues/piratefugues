@@ -7,6 +7,7 @@ public enum Suffix {
   NONE(""), //
   INCR("+"), // # 6\
   ;
+
   // ---
   public final String string;
 

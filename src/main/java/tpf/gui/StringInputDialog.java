@@ -137,8 +137,8 @@ public abstract class StringInputDialog {
         300, 1 * 28 + 18 + 32);
     if (transparent)
       try {
-//        AWTUtilities.setWindowOpaque(jDialog, false);
-//        AWTUtilities.setWindowOpacity(jDialog, 0.75f);
+        // AWTUtilities.setWindowOpaque(jDialog, false);
+        // AWTUtilities.setWindowOpacity(jDialog, 0.75f);
       } catch (Exception myException) {
         myException.printStackTrace();
       }

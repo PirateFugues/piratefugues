@@ -6,14 +6,20 @@ import java.util.stream.Stream;
 
 /** the alternative name is Chroma */
 public enum Natur {
-  c, cd, //
-  d, de, //
+  c,
+  cd, //
+  d,
+  de, //
   e, //
-  f, fg, //
-  g, ga, //
-  a, ab, //
+  f,
+  fg, //
+  g,
+  ga, //
+  a,
+  ab, //
   b, //
   ;
+
   // ---
   public Natur ascend(int delta) {
     return fromPitch(ordinal() + delta);

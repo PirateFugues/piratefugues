@@ -25,6 +25,7 @@ public enum GlobalSwitch {
   disableGitUsage(null, "don't use git repository; don't keep undo history"), //
   debugFeaturesOn(null, "visualize more data structures, and route through extra checks for validation"), //
   ;
+
   // final ImageIcon myImageIcon;
   final String description;
   private boolean myBoolean;

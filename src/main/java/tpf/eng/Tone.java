@@ -5,7 +5,6 @@ import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
 
-import sys.GlobalAssert;
 import sys.mat.IntRange;
 
 /** immutable, hashCode and equals are from Object */
@@ -31,7 +30,8 @@ public final class Tone implements Serializable {
   private static final Map<Integer, Tone> MAP = new HashMap<>();
 
   public static Tone from(int ivory, int alter) {
-    GlobalAssert.of(ALTER_RANGE.contains(alter));
+    if (!ALTER_RANGE.contains(alter))
+      throw new RuntimeException();
     int key = uniqueHash(ivory, alter);
     if (!MAP.containsKey(key))
       MAP.put(key, new Tone(ivory, alter));

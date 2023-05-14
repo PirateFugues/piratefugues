@@ -34,6 +34,7 @@ public enum LocalItem {
   Pianoteq, //
   Lame, //
   ;
+
   // ---
   /** for tooltips, icons, weblinks */
   private static final Manager manager = new Manager(LocalItem.class);

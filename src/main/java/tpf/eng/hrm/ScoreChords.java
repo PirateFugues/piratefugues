@@ -4,7 +4,7 @@ package tpf.eng.hrm;
 import java.util.HashMap;
 import java.util.Map;
 
-import sys.GlobalAssert;
+import ch.alpine.tensor.ext.Integers;
 import tpf.eng.Chord;
 import tpf.eng.Triad;
 import tpf.eng.mus.Score;
@@ -20,7 +20,7 @@ public class ScoreChords {
     ScoreChords scoreChords = new ScoreChords();
     for (Chord chord : theory)
       scoreChords.map.put(chord, new ChordCoverage(new AmbienceEmitter(chord)));
-    GlobalAssert.of(scoreChords.map.size() == Triad.values().length);
+    Integers.requireEquals(scoreChords.map.size(), Triad.values().length);
     return scoreChords;
   }
 

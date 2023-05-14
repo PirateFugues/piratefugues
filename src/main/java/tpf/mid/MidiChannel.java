@@ -25,6 +25,7 @@ public enum MidiChannel {
   che, //
   chf, //
   ;
+
   // ---
   private static MidiChannel fromOrdinal(int ordinal) {
     return values()[ordinal];

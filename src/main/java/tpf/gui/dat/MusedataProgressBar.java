@@ -36,8 +36,8 @@ public class MusedataProgressBar implements MusedataVisitor {
       jFrame.setIconImage(ComponentFactory.getIcon("icon32/rating.png").getImage());
       jFrame.setBounds((rectangle.width - width) / 2, (rectangle.height - height) / 2, width, height);
       try {
-//        AWTUtilities.setWindowOpaque(jFrame, false);
-//        AWTUtilities.setWindowOpacity(jFrame, 0.75f);
+        // AWTUtilities.setWindowOpaque(jFrame, false);
+        // AWTUtilities.setWindowOpacity(jFrame, 0.75f);
       } catch (Exception myException) {
         myException.printStackTrace();
       }

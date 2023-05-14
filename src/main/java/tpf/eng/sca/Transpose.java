@@ -7,7 +7,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import sys.GlobalAssert;
+import ch.alpine.tensor.ext.Integers;
 import sys.mat.IntegerMath;
 import tpf.eng.Natur;
 import tpf.eng.Note;
@@ -49,7 +49,7 @@ public class Transpose {
     this.pitch_delta = pitch_delta;
     this.index_delta = index_delta;
     // ---
-    GlobalAssert.of(Natur.mod12(index_delta * 7 - pitch_delta) == 0);
+    Integers.requireEquals(0, Natur.mod12(index_delta * 7 - pitch_delta));
   }
 
   Tone apply(Tone tone) {

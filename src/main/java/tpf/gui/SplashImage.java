@@ -65,8 +65,8 @@ public class SplashImage {
         @Override
         public void run() {
           try {
-//            AWTUtilities.setWindowOpaque(jFrame, false);
-//            AWTUtilities.setWindowOpacity(jFrame, (float) Math.sin(tim));
+            // AWTUtilities.setWindowOpaque(jFrame, false);
+            // AWTUtilities.setWindowOpacity(jFrame, (float) Math.sin(tim));
             tim += 0.02;
             if (Math.PI / 2 < tim)
               timer.cancel();
@@ -91,8 +91,8 @@ public class SplashImage {
       @Override
       public void run() {
         try {
-//          AWTUtilities.setWindowOpaque(jFrame, false);
-//          AWTUtilities.setWindowOpacity(jFrame, (float) Math.min(Math.sin(tim), 1)); // (float) tim);
+          // AWTUtilities.setWindowOpaque(jFrame, false);
+          // AWTUtilities.setWindowOpacity(jFrame, (float) Math.min(Math.sin(tim), 1)); // (float) tim);
           tim -= 0.02;
           if (tim < 0) {
             timer.cancel();

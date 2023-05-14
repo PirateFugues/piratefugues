@@ -12,7 +12,6 @@ import tpf.gui.ttf.NotationFonts;
 
 // @XmlJavaTypeAdapter(AbstractNotationAdapter.class)
 @ReflectionMarker
-
 public abstract class AbstractNotation {
   private static List<AbstractNotation> list = new ArrayList<>();
   static {

@@ -18,7 +18,7 @@ public class KernMeta {
 
   static boolean containsNote(String string) {
     Matcher matcher = PATTERN_NOTE.matcher(string);
-    return matcher.find() // 
+    return matcher.find() //
         && !matcher.group().endsWith("q");
   }
 

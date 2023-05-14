@@ -4,13 +4,13 @@ package tpf.gui.eng;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 
 @ReflectionMarker
-
 public enum BeamType {
   LINEAR, //
   BEZIER, //
   SINGLE, //
   ; //
   // ---
+
   public AbstractBeam supplyBeam(AbstractRender abstractRender, RenderAttributes renderAttributes) {
     switch (this) {
     case LINEAR:

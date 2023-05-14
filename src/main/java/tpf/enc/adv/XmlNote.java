@@ -260,11 +260,11 @@ public class XmlNote {
       if (3 < octave)
         stringBuffer.append("\'".repeat(octave - 3));
       else if (octave < 3)
-        stringBuffer.append(",".repeat( 3 - octave));
+        stringBuffer.append(",".repeat(3 - octave));
     }
     // use c\longa and c\breve for longa and breve
     stringBuffer.append(type.toLyString());
-    stringBuffer.append(".".repeat( dots));
+    stringBuffer.append(".".repeat(dots));
     // order of tie and ornament seems to be irrelevant
     if (tie)
       stringBuffer.append('~');

@@ -13,7 +13,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import sys.GlobalAssert;
+import ch.alpine.tensor.ext.Integers;
 
 /** 55 triads (55 = 12*4 + 3 + 4)
  * a triad consists of 3, or 4 pitches
@@ -77,12 +77,13 @@ public enum Triad {
   _26a(TriadType.AUGMENTED, 2), //
   _7b3(TriadType.AUGMENTED, 3), //
   ;
+
   /** for matching */
   private static final Map<Set<Natur>, Triad> MAP = new HashMap<>();
   static {
     for (Triad triad : values())
       MAP.put(triad.set, triad);
-    GlobalAssert.of(Triad.values().length == MAP.size());
+    Integers.requireEquals(Triad.values().length, MAP.size());
   }
   private static final List<Triad> pitchList_major = Arrays.asList(_047, _158, _269, _37a, _48b, _590, _6a1, _7b2, _803, _914, _a25, _b36);
   private static final List<Triad> pitchList_minor = Arrays.asList(_037, _148, _259, _36a, _47b, _580, _691, _7a2, _8b3, _904, _a15, _b26);
@@ -137,7 +138,7 @@ public enum Triad {
   private static Triad getFrom(List<Triad> list, int pitch) {
     int natur = Math.floorMod(pitch, list.size());
     Triad triad = list.get(natur);
-    GlobalAssert.of(triad.natur == natur);
+    Integers.requireEquals(triad.natur, natur);
     return triad;
   }
 

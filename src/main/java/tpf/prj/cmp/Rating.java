@@ -22,6 +22,7 @@ public enum Rating {
   BackwardsSymmetry(myTower -> new BacksymRating(myTower), false, "rewards backwards symmetry"), //
   // Library(myTower -> new LibraryRating(myTower), false, "rewards implementations of material from the motif library"),
   ;
+
   // ---
   private final Function<Tower, AbstractRating> function;
   public final boolean isInvertible;
