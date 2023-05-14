@@ -23,8 +23,8 @@
 		</dependency>
 
 		<dependency>
-			<groupId>de</groupId>
-			<artifactId>midi</artifactId>
+			<groupId>tpf</groupId>
+			<artifactId>notation</artifactId>
 			<version>0.0.1</version>
 		</dependency>
 
