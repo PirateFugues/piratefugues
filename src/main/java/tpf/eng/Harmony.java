@@ -2,9 +2,8 @@
 package tpf.eng;
 
 import tpf.eng.sca.KeySignature;
-import tpf.syn.bld.StackBuilder;
 
-/** Harmony is used while loading the {@link StackBuilder} database */
+/** Harmony is used while loading the StackBuilder database */
 public enum Harmony {
   DOM0, // tonic, tonika
   DOM1, // dominant, dominante

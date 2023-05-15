@@ -32,7 +32,7 @@ public class Local {
 
   private Local() {
     try {
-      setItem(LocalItem.Database, new File("..", "Database").getCanonicalFile().toString());
+      setItem(LocalItem.Database, new File("..", "database").getCanonicalFile().toString());
       setItem(LocalItem.USER, LocalStatics.user_home_documents_tpf().getCanonicalFile().toString());
     } catch (Exception myException) {
       myException.printStackTrace();

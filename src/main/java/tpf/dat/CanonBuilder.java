@@ -11,7 +11,7 @@ public class CanonBuilder {
     Canon canon = new Canon("Format" + encoding);
     canon.musedataSet.clear();
     for (Musedata musedata : Musedata.values()) {
-      boolean myBoolean = musedata.getTagStream().anyMatch(myTag -> myTag.getEncoding().equals(encoding));
+      boolean myBoolean = musedata.getTagStream().anyMatch(tag -> tag.getEncoding().equals(encoding));
       if (myBoolean)
         canon.musedataSet.add(musedata);
     }

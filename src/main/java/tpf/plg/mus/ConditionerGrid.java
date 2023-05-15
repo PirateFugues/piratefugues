@@ -110,7 +110,7 @@ class ConditionerGrid extends PanelGrid {
         spinnerLabel.addToComponentReduced(jPanel, myDimension, toolTip);
         // ---
         jPanel.add(LayoutUtils.getSeparator());
-        JButton jButton = LayoutUtils.getJButton(ComponentFactory.getIcon("format/icon.HTML.png"));
+        JButton jButton = LayoutUtils.getJButton(ComponentFactory.getIcon("format/icon.html.png"));
         jButton.setToolTipText("export momentum statistics to html");
         jButton.addActionListener(myActionEvent -> GlobalSwitch.open(new MomentumReport(Conditioner.getInstance().getMomentumBase().myBaseMap).asHtml()));
         jPanel.add(jButton);

@@ -103,8 +103,10 @@ public class NotationFonts {
   }
 
   /** @return emmentaler, otherwise */
+  @Deprecated
   public static NotationFont getDefault() {
-    return LIST.get(0);
+    return null;
+//    return LIST.get(0);
   }
 
   private static void correlations() {

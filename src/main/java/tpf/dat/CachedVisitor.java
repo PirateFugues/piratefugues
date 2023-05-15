@@ -8,16 +8,16 @@ import tpf.eng.mus.Score;
 import tpf.gui.GlobalSwitch;
 
 public abstract class CachedVisitor implements MusedataVisitor {
-  private static final Map<Tag, Score> map = new HashMap<>();
+  private static final Map<Tag, Score> MAP = new HashMap<>();
 
   static synchronized Score load(Tag tag) {
     if (GlobalSwitch.cacheMuseScores.isSelected()) {
-      if (!map.containsKey(tag))
-        map.put(tag, ScoreIO.read(tag));
-      return map.get(tag);
+      if (!MAP.containsKey(tag))
+        MAP.put(tag, ScoreIO.read(tag));
+      return MAP.get(tag);
     }
     // ---
-    map.clear();
+    MAP.clear();
     return ScoreIO.read(tag);
   }
 

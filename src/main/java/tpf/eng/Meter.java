@@ -6,7 +6,6 @@ import java.util.List;
 import sys.mat.Fraction;
 import sys.mat.IntegerMath;
 import sys.mat.Ratio;
-import tpf.ThePirateFugues;
 
 /** the denominator has to be of the form 2^n (requirement also in MIDI)
  * 
@@ -36,7 +35,7 @@ public class Meter extends Ratio {
     standardize(quarter, measure);
   }
 
-  /** meter as is, i.e. might not be compatible with {@link ThePirateFugues} standard
+  /** meter as is, i.e. might not be compatible with ThePirateFugues standard
    *
    * @param num
    * @param den */

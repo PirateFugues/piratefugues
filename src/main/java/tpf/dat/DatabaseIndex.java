@@ -18,6 +18,7 @@ abstract class DatabaseIndex {
   }
 
   private final void visitBase(final File base) {
+    System.out.println(base);
     Manager index = new Manager(new File(base, "index.properties"));
     Set<Filename> set = new LinkedHashSet<>();
     for (String string : index.execute) {

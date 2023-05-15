@@ -4,7 +4,7 @@ package tpf.utl;
 import java.util.ArrayList;
 import java.util.List;
 
-import sys.mat.Permutations;
+import sys.mat.IntPermutations;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreArray;
 import tpf.eng.mus.Voice;
@@ -21,9 +21,9 @@ public enum Shuffler {
     int voices = score.voices();
     int cmp = Integer.MAX_VALUE;
     int index = 0;
-    if (voices < Permutations.max()) {
+    if (voices < IntPermutations.max()) {
       int count = 0;
-      for (List<Integer> list : Permutations.get(voices)) {
+      for (List<Integer> list : IntPermutations.get(voices)) {
         List<Voice> myVoices = new ArrayList<>();
         for (int myInt : list)
           myVoices.add(score.voices.get(myInt));
@@ -47,12 +47,12 @@ public enum Shuffler {
   public static boolean arrange(Score score) {
     boolean myBoolean = false;
     int voices = score.voices();
-    if (voices < Permutations.max()) {
+    if (voices < IntPermutations.max()) {
       int index = arrange(score, null);
       myBoolean = 0 < index;
       if (myBoolean) {
         List<Voice> myVoices = new ArrayList<>();
-        for (int myInt : Permutations.get(voices).get(index))
+        for (int myInt : IntPermutations.get(voices).get(index))
           myVoices.add(score.voices.get(myInt));
         score.voices = myVoices;
         score.process.append("/permute");

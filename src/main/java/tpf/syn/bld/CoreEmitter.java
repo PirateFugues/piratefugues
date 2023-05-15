@@ -15,7 +15,7 @@ import java.util.stream.Stream;
 import ch.alpine.tensor.ext.Integers;
 import sys.mat.IntRange;
 import sys.mat.IntegerMath;
-import sys.mat.Permutations;
+import sys.mat.IntPermutations;
 import tpf.eng.Natur;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Clef;
@@ -230,7 +230,7 @@ class CoreEmitter {
       // myJoint.myList.add(Relation.nada); // pad joint with nada
       // ---
       Integers.requireEquals(joint.size(), voices_variable);
-      for (List<Integer> order : Permutations.get(voices_variable)) { // all permutations
+      for (List<Integer> order : IntPermutations.get(voices_variable)) { // all permutations
         // Joint myPermute = new Joint(); // could uniquify here first before recurring on duplicate instances
         List<Relation> permute = new ArrayList<>();
         boolean myBoolean = true;
