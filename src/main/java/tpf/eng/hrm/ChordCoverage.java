@@ -7,8 +7,8 @@ import java.util.NavigableMap;
 import java.util.Set;
 import java.util.TreeMap;
 
-import tpf.eng.Chord;
-import tpf.eng.Natur;
+import eng.Chord;
+import eng.Natur;
 import tpf.eng.mus.ScoreNatur;
 import tpf.eng.sca.KeySignature;
 

@@ -3,7 +3,7 @@ package tpf.eng.mus;
 
 import java.util.Map.Entry;
 
-import tpf.eng.FiguredBass;
+import eng.FiguredBass;
 import tpf.eng.Note;
 import tpf.syn.Torrent;
 

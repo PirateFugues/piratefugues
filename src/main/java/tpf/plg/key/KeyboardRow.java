@@ -12,8 +12,8 @@ import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 import java.util.Map.Entry;
 
+import eng.Ivory;
 import sys.col.Colors;
-import tpf.eng.Ivory;
 import tpf.eng.mus.Link;
 import tpf.eng.mus.Relation;
 import tpf.gui.key.Taste;

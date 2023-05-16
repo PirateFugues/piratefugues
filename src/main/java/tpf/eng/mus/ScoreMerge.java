@@ -4,10 +4,10 @@ package tpf.eng.mus;
 import java.util.List;
 import java.util.NavigableMap;
 
+import eng.Diatone;
+import eng.Tone;
 import sys.mat.IntRange;
-import tpf.eng.Diatone;
 import tpf.eng.Note;
-import tpf.eng.Tones;
 import tpf.eng.dia.Heptas;
 import tpf.eng.sca.ChromaticScale;
 import tpf.syn.Torrent;
@@ -37,7 +37,7 @@ public class ScoreMerge { // TODO please document
     Voice myVoice = new Voice();
     myVoice.clef = clef;
     boolean sticky = false;
-    Note note = new Note(Tones.mod12(Diatone.c, 0), 1); // dummy init to prevent compiler warning/error
+    Note note = new Note(Tone.mod12(Diatone.c, 0), 1); // dummy init to prevent compiler warning/error
     Torrent torrent = new Torrent();
     for (int ticks : new IntRange(scoreArray.ticks())) {
       Pitch pitch = scoreArray.getPitch(voice, ticks);

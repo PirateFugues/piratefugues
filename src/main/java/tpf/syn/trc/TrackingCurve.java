@@ -6,7 +6,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.RandomAccess;
 
-import tpf.eng.Tone;
+import eng.Tone;
 import tpf.eng.sca.ChromaticScale;
 import tpf.eng.sca.KeySignature;
 

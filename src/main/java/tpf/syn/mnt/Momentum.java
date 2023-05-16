@@ -5,8 +5,8 @@ import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
 
+import eng.Triad;
 import sys.mat.IntRange;
-import tpf.eng.Triad;
 
 /** 55^3 == 166375 */
 public class Momentum implements Comparable<Momentum> {

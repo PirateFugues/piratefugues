@@ -1,8 +1,8 @@
 // code by jph
 package tpf.enc.adv;
 
-import tpf.eng.Figure;
-import tpf.eng.FiguredBass;
+import eng.Figure;
+import eng.FiguredBass;
 
 /** <suffix>slash</suffix>
  * <suffix>backslash</suffix>

@@ -11,8 +11,8 @@ import java.util.List;
 import java.util.NavigableMap;
 import java.util.TreeMap;
 
-import tpf.eng.Ivory;
-import tpf.eng.Tone;
+import eng.Ivory;
+import eng.Tone;
 import tpf.eng.mus.PitchRange;
 import tpf.eng.mus.Relation;
 import tpf.eng.sca.KeySignature;

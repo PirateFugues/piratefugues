@@ -1,7 +1,7 @@
 // code by jph
 package tpf.eng.tri;
 
-import tpf.eng.KeyMode;
+import eng.KeyMode;
 import tpf.eng.sca.KeySignature;
 
 public enum TriadText {

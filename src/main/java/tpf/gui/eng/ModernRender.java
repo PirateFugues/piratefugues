@@ -11,8 +11,8 @@ import java.awt.geom.Path2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 
+import eng.Tone;
 import tpf.eng.Note;
-import tpf.eng.Tone;
 import tpf.eng.mus.Stem;
 import tpf.eng.sca.KeySignature;
 

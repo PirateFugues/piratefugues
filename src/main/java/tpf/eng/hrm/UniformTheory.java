@@ -4,9 +4,9 @@ package tpf.eng.hrm;
 import java.util.HashSet;
 import java.util.Set;
 
-import tpf.eng.Chord;
-import tpf.eng.Natur;
-import tpf.eng.Triad;
+import eng.Chord;
+import eng.Natur;
+import eng.Triad;
 import tpf.eng.sca.KeySignature;
 
 /** universal compromise among chord theories */

@@ -6,8 +6,8 @@ import java.util.List;
 import java.util.NavigableMap;
 import java.util.TreeMap;
 
+import eng.Triad;
 import sys.mat.IntRange;
-import tpf.eng.Triad;
 import tpf.eng.hrm.ChordLookup;
 import tpf.eng.hrm.Theory;
 import tpf.prj.ScoreImages;

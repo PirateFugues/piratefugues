@@ -10,9 +10,9 @@ import java.awt.event.MouseEvent;
 import java.awt.event.MouseWheelEvent;
 import java.util.Map.Entry;
 
+import eng.Ivory;
 import sys.col.Colors;
 import sys.mat.IntRange;
-import tpf.eng.Ivory;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.mus.PitchRange;
 import tpf.gui.key.Taste;

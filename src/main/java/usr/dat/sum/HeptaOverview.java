@@ -14,14 +14,14 @@ import java.util.Map.Entry;
 import javax.swing.ImageIcon;
 
 import ch.alpine.bridge.io.HtmlUtf8;
+import eng.KeyMode;
+import eng.Tone;
 import sys.dat.BivariateMap;
 import sys.gui.ComponentFactory;
 import sys.mat.IntRange;
 import sys.mat.MapComparator;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.eng.KeyMode;
-import tpf.eng.Tone;
 import tpf.eng.dia.ChromaticHeptaUnicode;
 import tpf.eng.dia.Hepta;
 import tpf.eng.dia.HeptaCoverage;

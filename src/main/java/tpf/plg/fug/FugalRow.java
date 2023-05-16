@@ -9,7 +9,7 @@ import java.awt.event.MouseEvent;
 import java.awt.event.MouseWheelEvent;
 import java.util.List;
 
-import tpf.eng.Ivory;
+import eng.Ivory;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.mus.PitchRange;
 import tpf.eng.sca.Scale;

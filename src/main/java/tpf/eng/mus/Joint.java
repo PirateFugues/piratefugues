@@ -10,8 +10,8 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import eng.Natur;
 import sys.mat.IntRange;
-import tpf.eng.Natur;
 
 /** Joint is immutable */
 public final class Joint implements Comparable<Joint>, Iterable<Relation> {

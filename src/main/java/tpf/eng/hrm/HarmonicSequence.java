@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.NavigableSet;
 import java.util.TreeSet;
 
-import tpf.eng.Triad;
+import eng.Triad;
 
 public class HarmonicSequence implements Serializable {
   public final List<Triad> list = new ArrayList<>();

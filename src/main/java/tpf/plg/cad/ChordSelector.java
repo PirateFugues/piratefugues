@@ -4,7 +4,7 @@ package tpf.plg.cad;
 import java.util.LinkedList;
 import java.util.List;
 
-import tpf.eng.Triad;
+import eng.Triad;
 
 class ChordSelector {
   List<Triad> list = new LinkedList<>(); // sheaf format

@@ -12,13 +12,13 @@ import java.util.SortedSet;
 import java.util.TreeMap;
 import java.util.TreeSet;
 
+import eng.KeyMode;
+import eng.Triad;
 import sys.mat.Fraction;
 import sys.mat.IntRange;
 import tpf.eng.Division;
-import tpf.eng.KeyMode;
 import tpf.eng.Meter;
 import tpf.eng.Note;
-import tpf.eng.Triad;
 import tpf.eng.dia.Hepta;
 import tpf.eng.sca.KeySignature;
 import tpf.syn.Torrent;

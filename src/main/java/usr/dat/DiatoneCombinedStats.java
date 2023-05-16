@@ -9,13 +9,13 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.NavigableMap;
 
+import eng.KeyMode;
+import eng.Triad;
 import sys.dat.BivariateMap;
 import sys.mat.MapComparator;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.sum.Overview;
-import tpf.eng.KeyMode;
-import tpf.eng.Triad;
 import tpf.eng.dia.ChromaticHeptaAscii;
 import tpf.eng.dia.Hepta;
 import tpf.eng.dia.HeptaCoverage;

@@ -4,11 +4,11 @@ package tpf.enc;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import eng.Diatone;
+import eng.Tone;
 import sys.mat.IntRange;
 import sys.mat.IntegerMath;
-import tpf.eng.Diatone;
 import tpf.eng.Note;
-import tpf.eng.Tone;
 
 public class KernMeta {
   static final Pattern PATTERN_NOTE = Pattern.compile("\\d+\\.*[A-Ga-g]+#*-*q*");

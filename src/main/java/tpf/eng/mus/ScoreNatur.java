@@ -10,10 +10,10 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
 
-import tpf.eng.Figure;
-import tpf.eng.FiguredBass;
+import eng.Figure;
+import eng.FiguredBass;
+import eng.Natur;
 import tpf.eng.FiguredTones;
-import tpf.eng.Natur;
 import tpf.eng.Note;
 import tpf.eng.sca.KeySignature;
 

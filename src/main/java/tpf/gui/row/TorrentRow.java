@@ -12,12 +12,12 @@ import java.util.Collection;
 import java.util.EnumSet;
 import java.util.Map.Entry;
 
+import eng.Natur;
+import eng.Tone;
+import eng.Triad;
 import sys.col.Colors;
 import sys.mat.IntRange;
-import tpf.eng.Natur;
 import tpf.eng.Note;
-import tpf.eng.Tone;
-import tpf.eng.Triad;
 import tpf.eng.mod.ScoreClipboard;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.mus.Dynamics;

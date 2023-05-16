@@ -11,11 +11,11 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import eng.Triad;
 import sys.Manager;
 import sys.mat.MapComparator;
 import tpf.dat.cad.CadenceResultSet;
 import tpf.dat.cad.CadenceSheaf;
-import tpf.eng.Triad;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.tri.TriadFormat;
 import tpf.eng.tri.TriadText;

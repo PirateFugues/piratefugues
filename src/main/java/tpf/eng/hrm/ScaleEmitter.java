@@ -4,7 +4,7 @@ package tpf.eng.hrm;
 import java.io.Serializable;
 import java.util.Set;
 
-import tpf.eng.Tone;
+import eng.Tone;
 import tpf.eng.sca.Scale;
 
 public abstract class ScaleEmitter implements Serializable {

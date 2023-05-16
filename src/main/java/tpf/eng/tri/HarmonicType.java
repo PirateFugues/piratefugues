@@ -4,9 +4,9 @@ package tpf.eng.tri;
 import java.util.HashMap;
 import java.util.Map;
 
+import eng.KeyMode;
+import eng.Triad;
 import tpf.eng.Harmony;
-import tpf.eng.KeyMode;
-import tpf.eng.Triad;
 import tpf.eng.sca.KeySignature;
 
 public class HarmonicType {

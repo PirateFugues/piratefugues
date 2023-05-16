@@ -1,8 +1,8 @@
 // code by jph
 package usr.ana;
 
-import tpf.eng.Diatone;
-import tpf.eng.Tone;
+import eng.Diatone;
+import eng.Tone;
 import tpf.eng.dia.Hepta;
 import tpf.eng.sca.DodecatonicScale;
 import tpf.eng.sca.KeySignature;

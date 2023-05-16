@@ -12,15 +12,15 @@ import java.util.NavigableSet;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
+import eng.FiguredBass;
+import eng.Triad;
 import sys.col.HuePalette;
 import sys.mat.IntRange;
 import sys.mat.IntegerMath;
 import tpf.enc.ExportOptions;
-import tpf.eng.FiguredBass;
 import tpf.eng.FiguredTones;
 import tpf.eng.Meter;
 import tpf.eng.Note;
-import tpf.eng.Triad;
 import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.mus.Attributes;
 import tpf.eng.mus.Dynamics;

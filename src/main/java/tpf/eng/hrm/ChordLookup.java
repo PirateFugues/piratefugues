@@ -9,10 +9,10 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.TreeMap;
 
+import eng.Chord;
+import eng.Natur;
+import eng.Triad;
 import sys.mat.IntRange;
-import tpf.eng.Chord;
-import tpf.eng.Natur;
-import tpf.eng.Triad;
 import tpf.eng.mus.Pitch;
 import tpf.eng.mus.ScoreArray;
 

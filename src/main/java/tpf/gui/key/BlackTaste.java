@@ -5,8 +5,8 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
 
-import tpf.eng.Ivory;
-import tpf.eng.Tone;
+import eng.Ivory;
+import eng.Tone;
 
 public class BlackTaste extends Taste {
   private static final double bw_width = 2.0 / 3;

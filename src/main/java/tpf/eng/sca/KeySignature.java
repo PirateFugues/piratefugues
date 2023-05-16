@@ -1,7 +1,8 @@
 // code by jph
 package tpf.eng.sca;
 
-import tpf.eng.Tone;
+import eng.Tone;
+import eng.TpfStatics;
 import tpf.eng.dia.Hepta;
 
 /** represents key signature in sequence of increasing fifth's */
@@ -26,17 +27,12 @@ public enum KeySignature {
   // ---
   private static final int MIDDLE = 7;
 
-  /** inverse to itself, because 7*7 = 49 mod 12 = 1 */
-  public static int invert(int value) {
-    return Math.floorMod(value * 7 + 6, 12) - 6;
-  }
-
   public static KeySignature fromType(int type) {
     return values()[type + MIDDLE];
   }
 
   public static KeySignature fromTonic(int tonic) {
-    return fromType(invert(tonic));
+    return fromType(TpfStatics.invert(tonic));
   }
 
   // ---
@@ -50,7 +46,7 @@ public enum KeySignature {
 
   private KeySignature() {
     this.type = ordinal() - MIDDLE;
-    tonic = invert(type());
+    tonic = TpfStatics.invert(type());
     hepta = Hepta.fromType(type());
     diatonicScale = new DiatonicScale(type());
     chromaticScale = new ChromaticScale(type(), 4);

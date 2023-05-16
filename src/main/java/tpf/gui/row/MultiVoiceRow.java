@@ -36,10 +36,10 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import eng.Ivory;
 import sys.col.Colors;
 import sys.dat.BivariateMap;
 import sys.gui.ComponentFactory;
-import tpf.eng.Ivory;
 import tpf.eng.Note;
 import tpf.eng.mod.AudioConfiguration;
 import tpf.eng.mod.AudioModel;

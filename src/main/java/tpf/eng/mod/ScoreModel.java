@@ -23,6 +23,9 @@ import java.util.stream.Collectors;
 
 import javax.swing.JOptionPane;
 
+import eng.KeyMode;
+import eng.Natur;
+import eng.Triad;
 import snd.smp.Metronome;
 import sys.Manager;
 import tpf.dat.Musedata;
@@ -31,10 +34,7 @@ import tpf.dat.MusedataVisitor;
 import tpf.dat.cad.CadenceSheaf;
 import tpf.dat.cad.CadenceStatic;
 import tpf.eng.Harmony;
-import tpf.eng.KeyMode;
-import tpf.eng.Natur;
 import tpf.eng.Note;
-import tpf.eng.Triad;
 import tpf.eng.dia.HeptaCoverage;
 import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.hrm.ScoreChords;

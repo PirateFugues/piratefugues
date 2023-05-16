@@ -4,8 +4,8 @@ package tpf.syn.bld;
 import java.util.HashSet;
 import java.util.Set;
 
-import tpf.eng.Chord;
-import tpf.eng.Natur;
+import eng.Chord;
+import eng.Natur;
 import tpf.eng.Note;
 import tpf.eng.sca.KeySignature;
 import tpf.syn.InlayBuffer;

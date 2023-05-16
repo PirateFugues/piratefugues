@@ -10,11 +10,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import eng.Diatone;
+import eng.Natur;
+import eng.Tone;
 import sys.mat.IntRange;
-import tpf.eng.Diatone;
-import tpf.eng.Natur;
-import tpf.eng.Tone;
-import tpf.eng.Tones;
 
 /** only used as key for {@link Hepta} */
 class HeptaVector implements Serializable {
@@ -137,7 +136,7 @@ class HeptaVector implements Serializable {
   List<Tone> getTones() {
     List<Tone> myList = new ArrayList<>(7);
     for (Diatone myDiatone : Diatone.values())
-      myList.add(Tones.mod12(myDiatone, myInt[myDiatone.ordinal()]));
+      myList.add(Tone.mod12(myDiatone, myInt[myDiatone.ordinal()]));
     return myList;
   }
 
@@ -155,8 +154,8 @@ class HeptaVector implements Serializable {
   }
 
   @Override
-  public boolean equals(Object myObject) {
-    HeptaVector myHeptaVector = (HeptaVector) myObject;
-    return hash == myHeptaVector.hash;
+  public boolean equals(Object object) {
+    HeptaVector heptaVector = (HeptaVector) object;
+    return hash == heptaVector.hash;
   }
 }

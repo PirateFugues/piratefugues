@@ -8,10 +8,9 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import eng.Natur;
+import eng.Tone;
 import sys.mat.TokenStream;
-import tpf.eng.Natur;
-import tpf.eng.Tone;
-import tpf.eng.Tones;
 import tpf.eng.dia.Hepta;
 
 // the task of AdaptedDiatonic is to adapt a HeptatonicScale to cater for alterations ...
@@ -40,7 +39,7 @@ public class AdaptedDiatonic extends HeptatonicScale { // TODO class misnomer
   }
 
   public static Set<Tone> setFromString(String string) {
-    return TokenStream.of(string).map(Tones::from).collect(Collectors.toSet());
+    return TokenStream.of(string).map(Tone::from).collect(Collectors.toSet());
   }
 
   public static void test(KeySignature myKeySignature, String myString) {

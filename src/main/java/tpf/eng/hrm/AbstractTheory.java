@@ -1,7 +1,7 @@
 // code by jph
 package tpf.eng.hrm;
 
-import tpf.eng.Chord;
+import eng.Chord;
 
 interface AbstractTheory {
   Chord major(int pitch);

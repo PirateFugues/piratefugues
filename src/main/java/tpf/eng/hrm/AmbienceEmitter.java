@@ -4,8 +4,8 @@ package tpf.eng.hrm;
 import java.util.EnumSet;
 import java.util.Set;
 
-import tpf.eng.Chord;
-import tpf.eng.Natur;
+import eng.Chord;
+import eng.Natur;
 
 /** for match: demands 1 musthave at all times and tolerates any covering */
 class AmbienceEmitter extends ChordEmitter {

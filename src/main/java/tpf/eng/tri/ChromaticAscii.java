@@ -1,7 +1,7 @@
 // code by jph
 package tpf.eng.tri;
 
-import tpf.eng.Tone;
+import eng.Tone;
 
 public class ChromaticAscii extends ChromaticText {
   @Override

@@ -1,7 +1,7 @@
 // code by jph
 package tpf.eng.tri;
 
-import tpf.eng.Triad;
+import eng.Triad;
 
 /** native storage format of chords in scores */
 public final class IntrinsicFormat extends TriadFormat {

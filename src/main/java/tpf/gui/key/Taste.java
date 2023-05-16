@@ -9,9 +9,9 @@ import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Rectangle;
 
-import tpf.eng.Ivory;
-import tpf.eng.Natur;
-import tpf.eng.Tone;
+import eng.Ivory;
+import eng.Natur;
+import eng.Tone;
 
 public abstract class Taste {
   public final Tone myTone;

@@ -5,11 +5,11 @@ import java.awt.Color;
 import java.util.Arrays;
 import java.util.List;
 
+import eng.Tone;
 import sys.mat.Fraction;
 import sys.mat.Ratio;
 import tpf.eng.Note;
 import tpf.eng.Notes;
-import tpf.eng.Tone;
 import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Ornament;
 

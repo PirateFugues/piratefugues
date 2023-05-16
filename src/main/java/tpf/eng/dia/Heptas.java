@@ -8,8 +8,8 @@ import java.util.NavigableMap;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
 
-import tpf.eng.Natur;
-import tpf.eng.Tone;
+import eng.Natur;
+import eng.Tone;
 import tpf.eng.mus.Score;
 import tpf.eng.sca.ChromaticScale;
 import tpf.eng.sca.QuintenZirkel;

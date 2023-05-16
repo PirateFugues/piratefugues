@@ -17,11 +17,11 @@ import javax.swing.SwingConstants;
 
 import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.awt.LazyMouseListener;
+import eng.Triad;
 import sys.col.Colors;
 import sys.gui.ComponentFactory;
 import sys.mat.IntRange;
 import tpf.HcSvntDracones;
-import tpf.eng.Triad;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Score;

@@ -9,9 +9,9 @@ import java.util.Map.Entry;
 import java.util.NavigableMap;
 import java.util.TreeMap;
 
+import eng.Chord;
+import eng.Triad;
 import sys.mat.IntRange;
-import tpf.eng.Chord;
-import tpf.eng.Triad;
 
 /** bundle preserves all information */
 public class CoverageBundle implements Serializable {

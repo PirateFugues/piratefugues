@@ -6,10 +6,10 @@ import java.util.Collection;
 import java.util.EnumSet;
 import java.util.List;
 
-import tpf.eng.Chord;
-import tpf.eng.KeyMode;
-import tpf.eng.Natur;
-import tpf.eng.Triad;
+import eng.Chord;
+import eng.KeyMode;
+import eng.Natur;
+import eng.Triad;
 import tpf.eng.sca.KeySignature;
 import tpf.eng.tri.SheafFormat;
 

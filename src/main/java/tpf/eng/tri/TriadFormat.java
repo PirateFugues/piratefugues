@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 import ch.alpine.tensor.ext.Integers;
-import tpf.eng.Triad;
+import eng.Triad;
 import tpf.eng.hrm.Theory;
 
 /** unique labels for all chords in {@link Theory} */

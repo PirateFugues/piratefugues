@@ -5,13 +5,13 @@ import java.io.File;
 import java.util.Map.Entry;
 import java.util.StringTokenizer;
 
+import eng.FiguredBass;
+import eng.KeyMode;
+import eng.Triad;
 import sys.Manager;
 import sys.mat.Fraction;
 import tpf.eng.Division;
-import tpf.eng.FiguredBass;
-import tpf.eng.KeyMode;
 import tpf.eng.Notes;
-import tpf.eng.Triad;
 import tpf.eng.dia.Hepta;
 import tpf.eng.mus.Clef;
 import tpf.eng.mus.Dynamics;

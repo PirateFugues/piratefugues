@@ -18,13 +18,13 @@ import java.util.stream.Stream;
 
 import javax.swing.JViewport;
 
+import eng.Figure;
+import eng.FiguredBass;
+import eng.Suffix;
+import eng.Tone;
 import sys.col.Colors;
-import tpf.eng.Figure;
-import tpf.eng.FiguredBass;
 import tpf.eng.FiguredTones;
 import tpf.eng.Note;
-import tpf.eng.Suffix;
-import tpf.eng.Tone;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.mus.Attributes;
 import tpf.eng.mus.ScoreEntry;

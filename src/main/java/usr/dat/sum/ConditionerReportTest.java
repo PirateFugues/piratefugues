@@ -5,11 +5,11 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.EnumSet;
 
+import eng.KeyMode;
+import eng.Natur;
 import tpf.dat.Canon;
 import tpf.dat.Musedata;
 import tpf.eng.Division;
-import tpf.eng.KeyMode;
-import tpf.eng.Natur;
 import tpf.gui.GlobalSwitch;
 import tpf.prj.bas.Conditioner;
 import tpf.prj.bas.ConditionerReport;

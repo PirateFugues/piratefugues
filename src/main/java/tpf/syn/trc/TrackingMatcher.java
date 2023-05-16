@@ -4,8 +4,8 @@ package tpf.syn.trc;
 import java.util.List;
 import java.util.NavigableMap;
 
+import eng.Tone;
 import tpf.dat.Tag;
-import tpf.eng.Tone;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreArray;

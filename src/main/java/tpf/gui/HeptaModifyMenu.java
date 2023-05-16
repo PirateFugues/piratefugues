@@ -7,11 +7,11 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
+import eng.Diatone;
+import eng.Tone;
 import sys.col.Colors;
 import sys.gui.StandardMenu;
 import sys.mat.IntRange;
-import tpf.eng.Diatone;
-import tpf.eng.Tone;
 import tpf.eng.dia.Hepta;
 import tpf.eng.sca.KeySignature;
 

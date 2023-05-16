@@ -6,9 +6,9 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.Writer;
 
+import eng.KeyMode;
 import sys.Manager;
 import tpf.eng.Division;
-import tpf.eng.KeyMode;
 import tpf.eng.mus.Score;
 import tpf.eng.sca.KeySignature;
 

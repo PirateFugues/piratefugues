@@ -7,11 +7,11 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 
+import eng.Natur;
+import eng.Triad;
 import sys.mat.IntRange;
 import tpf.eng.Division;
-import tpf.eng.Natur;
 import tpf.eng.Note;
-import tpf.eng.Triad;
 import tpf.eng.mus.Attributes;
 import tpf.eng.mus.Clef;
 import tpf.eng.mus.Score;

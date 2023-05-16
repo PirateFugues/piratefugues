@@ -4,7 +4,7 @@ package tpf.syn.ten;
 import java.util.HashMap;
 import java.util.Map;
 
-import tpf.eng.Triad;
+import eng.Triad;
 import tpf.eng.tri.ChordTranslator;
 
 public class TensionMap implements Comparable<TensionMap> {

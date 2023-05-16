@@ -1,7 +1,7 @@
 // code by jph
 package tpf.eng.tri;
 
-import tpf.eng.Tone;
+import eng.Tone;
 
 /** inspired by Lilypond format and documentation
  * used in gui */

@@ -13,10 +13,10 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import eng.Diatone;
+import eng.Natur;
+import eng.Tone;
 import sys.mat.IntRange;
-import tpf.eng.Diatone;
-import tpf.eng.Natur;
-import tpf.eng.Tone;
 import tpf.eng.sca.QuintenZirkel;
 
 /** prototype for a diatonic scale

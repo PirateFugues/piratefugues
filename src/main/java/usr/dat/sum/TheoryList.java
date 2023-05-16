@@ -8,11 +8,11 @@ import java.util.Map;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import ch.alpine.tensor.img.ColorDataLists;
+import eng.Chord;
+import eng.KeyMode;
+import eng.Triad;
 import sys.col.HuePalette;
 import tpf.Local;
-import tpf.eng.Chord;
-import tpf.eng.KeyMode;
-import tpf.eng.Triad;
 import tpf.eng.hrm.Theory;
 import tpf.eng.sca.KeySignature;
 import tpf.eng.tri.ChromaticFormat;

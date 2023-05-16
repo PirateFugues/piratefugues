@@ -4,8 +4,8 @@ package tpf.eng.hrm;
 import java.io.Serializable;
 import java.util.Set;
 
-import tpf.eng.Chord;
-import tpf.eng.Natur;
+import eng.Chord;
+import eng.Natur;
 
 abstract class ChordEmitter implements Serializable {
   protected final Chord chord;

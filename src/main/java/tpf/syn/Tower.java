@@ -15,9 +15,9 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
 
+import eng.Triad;
 import sys.dat.UniqueValue;
 import sys.mat.IntRange;
-import tpf.eng.Triad;
 import tpf.eng.hrm.ChordLookup;
 import tpf.eng.hrm.Theory;
 import tpf.eng.mod.ScoreModel;

@@ -5,7 +5,7 @@ import java.util.Collection;
 import java.util.LinkedList;
 import java.util.stream.Stream;
 
-import tpf.eng.KeyMode;
+import eng.KeyMode;
 import tpf.eng.mus.Score;
 
 public class TensionBundle {

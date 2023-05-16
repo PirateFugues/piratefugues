@@ -6,7 +6,7 @@ import java.util.SortedMap;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
 
-import tpf.eng.FiguredBass;
+import eng.FiguredBass;
 import tpf.eng.Note;
 
 public class ScoreBuffer {

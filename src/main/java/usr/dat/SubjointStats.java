@@ -5,11 +5,11 @@ import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
 
+import eng.KeyMode;
+import eng.Natur;
 import sys.mat.IntRange;
 import sys.mat.Ratio;
 import tpf.dat.Canon;
-import tpf.eng.KeyMode;
-import tpf.eng.Natur;
 import tpf.eng.mus.Joint;
 import tpf.prj.bas.Conditioner;
 import tpf.prj.bas.Order1DivBase;

@@ -1,9 +1,8 @@
 // code by jph
 package tpf.eng.dia;
 
-import tpf.eng.Diatone;
-import tpf.eng.Tone;
-import tpf.eng.Tones;
+import eng.Diatone;
+import eng.Tone;
 import tpf.eng.sca.KeySignature;
 import tpf.eng.sca.QuintenZirkel;
 
@@ -24,7 +23,7 @@ abstract class ChromaticHepta implements HeptaFormat {
       final int alter = hepta.getTone(diatone.ordinal()).alter;
       Tone myTone = new HeptaVector(type).getTone(diatone.ordinal());
       if (alter != myTone.alter) {
-        Tone rep = Tones.mod12(diatone, alter);
+        Tone rep = Tone.mod12(diatone, alter);
         stringBuilder.append(forTone(rep) + " ");
       }
     }

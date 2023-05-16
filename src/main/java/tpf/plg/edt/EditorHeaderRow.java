@@ -15,11 +15,11 @@ import java.util.Map.Entry;
 import java.util.NavigableSet;
 import java.util.SortedMap;
 
+import eng.Chord;
+import eng.Triad;
 import sys.col.Colors;
-import tpf.eng.Chord;
 import tpf.eng.Note;
 import tpf.eng.Notes;
-import tpf.eng.Triad;
 import tpf.eng.hrm.Theory;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.mus.Score;

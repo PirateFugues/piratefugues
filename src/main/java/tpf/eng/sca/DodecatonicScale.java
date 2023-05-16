@@ -5,8 +5,8 @@ import java.util.EnumMap;
 import java.util.Map;
 
 import ch.alpine.tensor.ext.Integers;
-import tpf.eng.Natur;
-import tpf.eng.Tone;
+import eng.Natur;
+import eng.Tone;
 import tpf.eng.dia.Hepta;
 
 /** scale with complete {@link Natur} to {@link Tone} map */

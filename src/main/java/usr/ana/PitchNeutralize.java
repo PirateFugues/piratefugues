@@ -7,13 +7,13 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.util.EnumSet;
 
+import eng.KeyMode;
 import sys.Manager;
 import sys.col.Colors;
 import sys.gui.ImageExport;
 import sys.mat.IntRange;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.eng.KeyMode;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;

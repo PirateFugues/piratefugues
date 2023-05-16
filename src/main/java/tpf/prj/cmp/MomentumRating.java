@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.NavigableMap;
 import java.util.stream.Collectors;
 
-import tpf.eng.Triad;
+import eng.Triad;
 import tpf.eng.hrm.ChordLookup;
 import tpf.eng.hrm.Theory;
 import tpf.eng.mus.ScoreArray;

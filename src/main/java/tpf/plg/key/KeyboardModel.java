@@ -9,8 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import tpf.eng.Tone;
-import tpf.eng.Tones;
+import eng.Tone;
 import tpf.eng.mus.Joint;
 import tpf.eng.mus.Link;
 import tpf.eng.mus.Relation;
@@ -18,8 +17,8 @@ import tpf.eng.sub.SubscriberList;
 
 /** shall not have an a priori pitch limitation */
 public final class KeyboardModel {
-  public static final Tone myLo = Tones.from("c-4");
-  public static final Tone myHi = Tones.from("c4");
+  public static final Tone myLo = Tone.from("c-4");
+  public static final Tone myHi = Tone.from("c4");
   // ---
   public Set<Relation> allowedSet = new HashSet<>();
   public Map<Integer, Long> pressed = new HashMap<>();

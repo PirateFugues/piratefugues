@@ -5,8 +5,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 import ch.alpine.tensor.ext.Integers;
-import tpf.eng.Chord;
-import tpf.eng.Triad;
+import eng.Chord;
+import eng.Triad;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreJoint1;
 import tpf.eng.mus.ScoreNatur;

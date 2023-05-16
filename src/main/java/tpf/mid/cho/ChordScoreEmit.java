@@ -14,13 +14,13 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
 
-import tpf.eng.Chord;
-import tpf.eng.FiguredBass;
+import eng.Chord;
+import eng.FiguredBass;
+import eng.Natur;
+import eng.Tone;
+import eng.Triad;
 import tpf.eng.FiguredTones;
-import tpf.eng.Natur;
 import tpf.eng.Note;
-import tpf.eng.Tone;
-import tpf.eng.Triad;
 import tpf.eng.dia.Hepta;
 import tpf.eng.dia.HeptaCoverage;
 import tpf.eng.hrm.CoverageBundle;

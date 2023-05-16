@@ -3,8 +3,8 @@ package tpf.eng;
 
 import java.util.List;
 
+import ch.alpine.tensor.ext.Integers;
 import sys.mat.Fraction;
-import sys.mat.IntegerMath;
 import sys.mat.Ratio;
 
 /** the denominator has to be of the form 2^n (requirement also in MIDI)
@@ -66,6 +66,6 @@ public class Meter extends Ratio {
 
   /** @return true if the denominator is of the form 2^n */
   public boolean isValid() {
-    return IntegerMath.isPowerOf2(den);
+    return Integers.isPowerOf2(den);
   }
 }

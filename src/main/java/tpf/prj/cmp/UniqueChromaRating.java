@@ -3,7 +3,7 @@ package tpf.prj.cmp;
 
 import java.util.List;
 
-import tpf.eng.Natur;
+import eng.Natur;
 import tpf.eng.mus.Joint;
 import tpf.syn.Tower;
 

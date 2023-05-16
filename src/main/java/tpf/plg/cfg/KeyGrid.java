@@ -17,15 +17,15 @@ import javax.swing.JToggleButton;
 import javax.swing.SwingConstants;
 
 import ch.alpine.bridge.swing.SpinnerListener;
+import eng.KeyMode;
+import eng.Tone;
 import sys.gui.ComponentFactory;
 import sys.gui.SpinnerLabel;
 import sys.gui.StandardMenu;
 import tpf.dat.DiatonicDatabase;
 import tpf.dat.KeyModeDatabase;
 import tpf.dat.Tag;
-import tpf.eng.KeyMode;
 import tpf.eng.Note;
-import tpf.eng.Tone;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.TagModel;
 import tpf.eng.mus.Score;

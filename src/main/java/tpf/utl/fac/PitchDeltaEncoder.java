@@ -4,7 +4,7 @@ package tpf.utl.fac;
 import java.util.ArrayList;
 import java.util.List;
 
-import tpf.eng.Natur;
+import eng.Natur;
 import tpf.eng.Note;
 import tpf.eng.PitchFlow;
 import tpf.eng.mus.Relation;

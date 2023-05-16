@@ -1,8 +1,8 @@
 // code by jph
 package tpf.eng.tri;
 
+import eng.Tone;
 import tpf.enc.adv.XmlMeta;
-import tpf.eng.Tone;
 
 /** Chord labels of Sibelius match chord labels of Lilypond.
  * 

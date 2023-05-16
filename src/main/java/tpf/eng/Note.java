@@ -4,6 +4,7 @@ package tpf.eng;
 import java.io.Serializable;
 
 import ch.alpine.tensor.ext.Integers;
+import eng.Tone;
 import tpf.eng.sca.Scale;
 
 /** for note constructors see also {@link Scale};

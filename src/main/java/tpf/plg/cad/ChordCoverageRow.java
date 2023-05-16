@@ -19,12 +19,12 @@ import java.util.NavigableSet;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
+import eng.Chord;
+import eng.Natur;
+import eng.Triad;
 import sys.col.Colors;
 import sys.gui.ComponentFactory;
-import tpf.eng.Chord;
-import tpf.eng.Natur;
 import tpf.eng.Note;
-import tpf.eng.Triad;
 import tpf.eng.dia.ChromaticHeptaUnicode;
 import tpf.eng.dia.Hepta;
 import tpf.eng.dia.HeptaFormat;

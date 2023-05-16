@@ -1,7 +1,7 @@
 // code by jph
 package tpf.eng;
 
-import tpf.eng.sca.KeySignature;
+import eng.TpfStatics;
 
 /** Harmony is used while loading the StackBuilder database */
 public enum Harmony {
@@ -25,8 +25,8 @@ public enum Harmony {
   private final int tonic;
 
   private Harmony() {
-    tonic = KeySignature.invert(ordinal());
-    type = KeySignature.invert(tonic);
+    tonic = TpfStatics.invert(ordinal());
+    type = TpfStatics.invert(tonic);
   }
 
   public Harmony ascend(int delta) { // i + 1 -> v

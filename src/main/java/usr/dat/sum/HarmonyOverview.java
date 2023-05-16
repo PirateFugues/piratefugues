@@ -15,13 +15,13 @@ import java.util.stream.Collectors;
 import javax.swing.ImageIcon;
 
 import ch.alpine.bridge.io.HtmlUtf8;
+import eng.Chord;
+import eng.Tone;
 import sys.col.HuePalette;
 import sys.gui.ComponentFactory;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.eng.Chord;
 import tpf.eng.Note;
-import tpf.eng.Tone;
 import tpf.eng.dia.Hepta;
 import tpf.eng.dia.HeptaCoverage;
 import tpf.eng.hrm.ChordCoverage;

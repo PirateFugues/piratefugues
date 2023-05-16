@@ -6,9 +6,9 @@ import java.util.Collection;
 import java.util.EnumSet;
 import java.util.List;
 
-import tpf.eng.Chord;
-import tpf.eng.Natur;
-import tpf.eng.Triad;
+import eng.Chord;
+import eng.Natur;
+import eng.Triad;
 import tpf.eng.sca.KeySignature;
 import tpf.eng.tri.ChromaticAscii;
 import tpf.eng.tri.ChromaticFormat;

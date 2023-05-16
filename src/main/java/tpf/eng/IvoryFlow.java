@@ -58,15 +58,15 @@ public enum IvoryFlow {
   /** cannot be a TreeMap because key can be null */
   public static final Map<Integer, IvoryFlow> delta2Flow = new HashMap<>();
   static {
-    Set<Integer> mySet = new HashSet<>();
-    for (IvoryFlow myFlow : IvoryFlow.values())
-      for (Integer myInteger : myFlow.list) {
-        if (!mySet.add(myInteger))
+    Set<Integer> set = new HashSet<>();
+    for (IvoryFlow ivoryFlow : IvoryFlow.values())
+      for (Integer myInteger : ivoryFlow.list) {
+        if (!set.add(myInteger))
           throw new RuntimeException("duplicate " + myInteger);
-        delta2Flow.put(myInteger, myFlow);
+        delta2Flow.put(myInteger, ivoryFlow);
       }
     for (int ivory = -72; ivory <= 72; ++ivory)
-      if (!mySet.contains(ivory))
+      if (!set.contains(ivory))
         throw new RuntimeException("ivory unassigned " + ivory);
   }
 }

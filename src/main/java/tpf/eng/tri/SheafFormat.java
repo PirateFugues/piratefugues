@@ -1,11 +1,11 @@
 // code by jph
 package tpf.eng.tri;
 
+import eng.KeyMode;
+import eng.Natur;
+import eng.Triad;
 import tpf.dat.cad.CadenceStatic;
 import tpf.eng.Harmony;
-import tpf.eng.KeyMode;
-import tpf.eng.Natur;
-import tpf.eng.Triad;
 import tpf.eng.mus.Score;
 import tpf.eng.sca.KeySignature;
 

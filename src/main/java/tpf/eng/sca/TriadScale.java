@@ -4,9 +4,9 @@ package tpf.eng.sca;
 import java.util.EnumMap;
 import java.util.Map;
 
-import tpf.eng.Natur;
-import tpf.eng.Tone;
-import tpf.eng.Triad;
+import eng.Natur;
+import eng.Tone;
+import eng.Triad;
 
 /** helps to transpose triad notes while remaining within the triad */
 public class TriadScale extends Scale {

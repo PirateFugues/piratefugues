@@ -5,7 +5,7 @@ import java.util.Map.Entry;
 import java.util.NavigableMap;
 import java.util.TreeMap;
 
-import tpf.eng.Tone;
+import eng.Tone;
 import tpf.eng.dia.Hepta;
 import tpf.eng.mus.Score;
 import tpf.eng.sca.DodecatonicScale;

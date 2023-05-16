@@ -11,13 +11,13 @@ import java.util.List;
 import java.util.SortedMap;
 import java.util.TreeMap;
 
+import eng.KeyMode;
 import mid.Midi;
 import sys.col.Colors;
 import sys.gui.ImageExport;
 import sys.mat.IntRange;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.eng.KeyMode;
 import tpf.eng.Note;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.TagModel;

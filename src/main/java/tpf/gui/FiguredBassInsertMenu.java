@@ -6,16 +6,16 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
+import eng.Diatone;
+import eng.Diatones;
+import eng.Figure;
+import eng.FiguredBass;
+import eng.Suffix;
+import eng.Tone;
 import sys.col.Colors;
 import sys.gui.StandardMenu;
 import sys.mat.IntRange;
-import tpf.eng.Diatone;
-import tpf.eng.Diatones;
-import tpf.eng.Figure;
-import tpf.eng.FiguredBass;
 import tpf.eng.FiguredTones;
-import tpf.eng.Suffix;
-import tpf.eng.Tone;
 import tpf.eng.dia.Hepta;
 import tpf.eng.sca.KeySignature;
 

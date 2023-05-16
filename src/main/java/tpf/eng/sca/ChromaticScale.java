@@ -3,9 +3,9 @@ package tpf.eng.sca;
 
 import java.util.Map;
 
+import eng.Triad;
 import sys.mat.IntRange;
 import tpf.eng.Note;
-import tpf.eng.Triad;
 
 /** all 12 keys have note associations thus transposing along scale is identical to transpose by pitch */
 public class ChromaticScale extends DodecatonicScale {

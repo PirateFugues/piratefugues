@@ -13,12 +13,12 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Stream;
 
+import eng.KeyMode;
+import eng.Natur;
 import tpf.HcSvntDracones;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;
 import tpf.dat.MusedataVisitor;
-import tpf.eng.KeyMode;
-import tpf.eng.Natur;
 import tpf.eng.sub.ConditionerSubscriber;
 import tpf.syn.tan.TangentsBundle;
 import tpf.syn.ten.TensionBundle;

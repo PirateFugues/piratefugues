@@ -1,8 +1,8 @@
 // code by jph
 package tpf.enc.adv;
 
-import tpf.eng.KeyMode;
-import tpf.eng.Tone;
+import eng.KeyMode;
+import eng.Tone;
 import tpf.eng.mus.Clef;
 import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Ornament;

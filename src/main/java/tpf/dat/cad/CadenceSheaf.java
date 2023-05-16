@@ -11,10 +11,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
+import eng.KeyMode;
+import eng.Triad;
 import sys.dat.BivariateMap;
 import sys.mat.MapComparator;
-import tpf.eng.KeyMode;
-import tpf.eng.Triad;
 import tpf.eng.TriadTransition;
 import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.hrm.HarmonicProjection;

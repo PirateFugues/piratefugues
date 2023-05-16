@@ -11,8 +11,8 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import eng.Triad;
 import tpf.dat.cad.CadenceResultSet;
-import tpf.eng.Triad;
 import tpf.eng.hrm.ChordLookup;
 import tpf.eng.hrm.Theory;
 import tpf.eng.mus.ScoreArray;

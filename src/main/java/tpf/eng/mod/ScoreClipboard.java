@@ -1,8 +1,8 @@
 // code by jph
 package tpf.eng.mod;
 
-import tpf.eng.FiguredBass;
-import tpf.eng.Triad;
+import eng.FiguredBass;
+import eng.Triad;
 import tpf.eng.dia.Hepta;
 import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Ornament;

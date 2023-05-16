@@ -13,13 +13,13 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import ch.alpine.bridge.io.HtmlUtf8;
+import eng.KeyMode;
+import eng.Natur;
 import sys.mat.MapComparator;
 import tpf.Local;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
-import tpf.eng.KeyMode;
-import tpf.eng.Natur;
 import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.hrm.ScoreChords;
 import tpf.eng.hrm.Theory;

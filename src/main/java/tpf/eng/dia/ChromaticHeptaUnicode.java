@@ -1,7 +1,7 @@
 // code by jph
 package tpf.eng.dia;
 
-import tpf.eng.Tone;
+import eng.Tone;
 
 public class ChromaticHeptaUnicode extends ChromaticHepta {
   public ChromaticHeptaUnicode(int ref) {

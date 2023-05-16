@@ -1,7 +1,7 @@
 // code by jph
 package tpf.eng.tri;
 
-import tpf.eng.Tone;
+import eng.Tone;
 
 /** identical names as in {@link MusicXmlChords} */
 public enum EnglishChords implements ChromaticTriads {

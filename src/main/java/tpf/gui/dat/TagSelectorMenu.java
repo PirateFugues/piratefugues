@@ -20,6 +20,7 @@ import javax.swing.JPopupMenu;
 import javax.swing.event.MenuEvent;
 import javax.swing.event.MenuListener;
 
+import eng.KeyMode;
 import sys.gui.ComponentFactory;
 import sys.gui.StandardMenu;
 import tpf.dat.Composer;
@@ -28,7 +29,6 @@ import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.TempoDatabase;
-import tpf.eng.KeyMode;
 import tpf.eng.mod.GitTagModels;
 import tpf.eng.mod.TagModel;
 import tpf.eng.mus.Score;

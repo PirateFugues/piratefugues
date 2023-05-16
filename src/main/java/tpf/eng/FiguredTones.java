@@ -4,6 +4,10 @@ package tpf.eng;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import eng.Figure;
+import eng.FiguredBass;
+import eng.Suffix;
+import eng.Tone;
 import tpf.eng.sca.KeySignature;
 
 public class FiguredTones {

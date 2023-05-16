@@ -4,8 +4,8 @@ package tpf.eng.hrm;
 import java.util.LinkedList;
 import java.util.List;
 
-import tpf.eng.Chord;
-import tpf.eng.Triad;
+import eng.Chord;
+import eng.Triad;
 
 public class HarmonicProjection extends AdjacencyProjection { // TODO TPF only used in CadenceSheaf
   public List<HarmonicSequence> list = new LinkedList<>();

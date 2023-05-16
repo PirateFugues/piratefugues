@@ -4,10 +4,10 @@ package tpf.dat.sum;
 import java.io.File;
 
 import ch.alpine.bridge.io.HtmlUtf8;
+import eng.KeyMode;
 import tpf.Local;
 import tpf.dat.cad.CadenceDatabase;
 import tpf.dat.cad.CadenceSheaf;
-import tpf.eng.KeyMode;
 import tpf.gui.GlobalSwitch;
 
 public class CadenceDatabaseHtml {

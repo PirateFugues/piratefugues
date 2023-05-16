@@ -5,7 +5,7 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
-import tpf.eng.Natur;
+import eng.Natur;
 
 /** relation encodes the changes within a voice;
  * immutable */

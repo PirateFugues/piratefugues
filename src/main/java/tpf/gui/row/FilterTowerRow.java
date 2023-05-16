@@ -11,8 +11,8 @@ import java.util.Collection;
 import java.util.EnumSet;
 import java.util.Map.Entry;
 
+import eng.Ivory;
 import sys.col.Colors;
-import tpf.eng.Ivory;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.mus.Pitch;
 import tpf.eng.mus.PitchRange;

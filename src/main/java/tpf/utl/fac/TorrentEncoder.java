@@ -1,9 +1,9 @@
 // code by jph
 package tpf.utl.fac;
 
-import tpf.eng.Natur;
+import eng.Natur;
+import eng.Tone;
 import tpf.eng.Note;
-import tpf.eng.Tone;
 import tpf.gui.TicksRange;
 import tpf.syn.Torrent;
 

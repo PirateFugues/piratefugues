@@ -3,8 +3,8 @@ package tpf.eng.hrm;
 
 import java.util.Set;
 
-import tpf.eng.Chord;
-import tpf.eng.Natur;
+import eng.Chord;
+import eng.Natur;
 
 /** for match: demands equality with musthave; additional notes are not permitted */
 class MusthaveEmitter extends InvariantEmitter {

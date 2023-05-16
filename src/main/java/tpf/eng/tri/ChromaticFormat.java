@@ -1,8 +1,8 @@
 // code by jph
 package tpf.eng.tri;
 
-import tpf.eng.Tone;
-import tpf.eng.Triad;
+import eng.Tone;
+import eng.Triad;
 import tpf.eng.sca.KeySignature;
 import tpf.eng.sca.Scale;
 

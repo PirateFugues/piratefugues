@@ -14,11 +14,11 @@ import java.util.Set;
 
 import javax.swing.ImageIcon;
 
+import eng.Ivory;
+import eng.Tone;
 import sys.col.Colors;
 import sys.gui.ComponentFactory;
 import sys.mat.IntRange;
-import tpf.eng.Ivory;
-import tpf.eng.Tone;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.mus.Clef;
 import tpf.eng.mus.Link;

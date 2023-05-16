@@ -5,6 +5,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
+import eng.Diatone;
+import eng.Diatones;
+
 class DiatoneTest {
   @Test
   void testSimple() {

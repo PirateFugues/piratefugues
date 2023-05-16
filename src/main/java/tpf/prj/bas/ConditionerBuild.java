@@ -6,12 +6,13 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 
+import eng.KeyMode;
+import eng.Natur;
+import eng.TpfStatics;
 import sys.mat.IntegerMath;
 import tpf.dat.CachedVisitor;
 import tpf.dat.Musedata;
 import tpf.dat.Tag;
-import tpf.eng.KeyMode;
-import tpf.eng.Natur;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreArray;
 import tpf.eng.mus.ScoreOps;
@@ -78,7 +79,7 @@ public class ConditionerBuild extends CachedVisitor {
         for (Transpose myTranspose : Transpose.getValid(pitch_delta, score.keySignature.type(), ScoreOps.getTones(score))) {
           KeySignature myKeySignature = myTranspose.keySignature(score.keySignature);
           // System.out.print(String.format("%2s -> %2s %3d", myScore.myKeySignature.toString(), myKeySignature, delta_sum + pitch_delta));
-          if (myKeySignature.type() == KeySignature.invert(natur))
+          if (myKeySignature.type() == TpfStatics.invert(natur))
             transposeFinal = myTranspose;
         }
         if (transposeFinal != null) {

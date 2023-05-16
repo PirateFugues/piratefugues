@@ -9,13 +9,13 @@ import javax.swing.JButton;
 import javax.swing.JToggleButton;
 import javax.swing.JToolBar;
 
+import eng.Ivory;
 import mid.MidiDevices;
 import mid.MidiIn;
 import mid.gui.MidiMenu;
 import sys.gui.ComponentFactory;
 import sys.gui.SpinnerLabel;
 import sys.mat.IntRange;
-import tpf.eng.Ivory;
 import tpf.eng.mod.ClefBoundsModel;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.mus.Link;

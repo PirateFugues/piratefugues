@@ -9,9 +9,9 @@ import java.util.NavigableMap;
 import java.util.Optional;
 import java.util.TreeMap;
 
-import tpf.eng.Diatone;
+import eng.Diatone;
+import eng.Tone;
 import tpf.eng.Note;
-import tpf.eng.Tone;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreEntry;
 import tpf.eng.mus.ScoreOps;

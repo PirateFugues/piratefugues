@@ -13,12 +13,12 @@ import java.util.Set;
 import java.util.stream.Stream;
 
 import ch.alpine.bridge.io.HtmlUtf8;
+import eng.KeyMode;
+import eng.Natur;
 import sys.mat.IntRange;
 import tpf.Local;
 import tpf.dat.Canon;
 import tpf.dat.Musedata;
-import tpf.eng.KeyMode;
-import tpf.eng.Natur;
 import tpf.eng.mus.Joint;
 import tpf.eng.mus.Relation;
 import tpf.prj.bas.Conditioner;

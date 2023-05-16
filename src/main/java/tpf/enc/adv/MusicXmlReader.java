@@ -18,6 +18,7 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.regex.Pattern;
 
+import eng.KeyMode;
 import sys.dat.UniqueValue;
 import sys.io.XmlReader;
 import sys.mat.Fraction;
@@ -25,7 +26,6 @@ import sys.mat.IntegerMath;
 import sys.mat.MapOperations;
 import sys.mat.Ratio;
 import tpf.eng.Divisions;
-import tpf.eng.KeyMode;
 import tpf.eng.Metric;
 import tpf.eng.Note;
 import tpf.eng.mus.Clef;

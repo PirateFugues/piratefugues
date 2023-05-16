@@ -11,6 +11,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import eng.KeyMode;
 import sys.Filename;
 import sys.Manager;
 import sys.gui.ImageExport;
@@ -20,7 +21,6 @@ import sys.mat.IntRange;
 import tpf.dat.Canon;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.eng.KeyMode;
 import tpf.eng.mod.RepertoireModel;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.VoiceModel;

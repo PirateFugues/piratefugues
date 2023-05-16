@@ -1,7 +1,7 @@
 // code by jph
 package usr.ana;
 
-import tpf.eng.Chord;
+import eng.Chord;
 import tpf.eng.hrm.Theory;
 import tpf.eng.sca.KeySignature;
 import tpf.eng.tri.ChromaticAscii;

@@ -14,14 +14,14 @@ import java.util.List;
 
 import javax.swing.SwingConstants;
 
+import eng.Chord;
+import eng.Triad;
 import mid.rmi.MidiLocal;
 import sys.col.Colors;
 import tpf.HcSvntDracones;
 import tpf.dat.cad.CadenceMatcher;
 import tpf.dat.cad.CadenceSheaf;
-import tpf.eng.Chord;
 import tpf.eng.Division;
-import tpf.eng.Triad;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Score;

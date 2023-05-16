@@ -13,10 +13,10 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import ch.alpine.tensor.ext.Integers;
+import eng.Natur;
+import sys.mat.IntPermutations;
 import sys.mat.IntRange;
 import sys.mat.IntegerMath;
-import sys.mat.IntPermutations;
-import tpf.eng.Natur;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Clef;
 import tpf.eng.mus.Joint;

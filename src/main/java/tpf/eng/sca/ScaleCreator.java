@@ -4,8 +4,8 @@ package tpf.eng.sca;
 import java.util.EnumMap;
 import java.util.Map;
 
-import tpf.eng.Natur;
-import tpf.eng.Tone;
+import eng.Natur;
+import eng.Tone;
 
 /** blues and pentatonic scales taken from Alyanaki 2011 */
 class ScaleCreator {

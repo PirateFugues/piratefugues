@@ -5,8 +5,8 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
 
-import tpf.eng.Ivory;
-import tpf.eng.Tone;
+import eng.Ivory;
+import eng.Tone;
 
 public class WhiteTaste extends Taste {
   private static final Color quietColor = new Color(255, 255, 255, 128); // either blackish or whiteish

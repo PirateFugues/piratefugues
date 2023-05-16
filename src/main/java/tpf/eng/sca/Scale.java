@@ -11,10 +11,10 @@ import java.util.Map.Entry;
 import java.util.Set;
 import java.util.stream.Stream;
 
-import tpf.eng.Ivory;
-import tpf.eng.Natur;
+import eng.Ivory;
+import eng.Natur;
+import eng.Tone;
 import tpf.eng.Note;
-import tpf.eng.Tone;
 import tpf.syn.Torrent;
 
 /** methods are final to prevent confusion

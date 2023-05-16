@@ -17,7 +17,7 @@ class SimpleFileFilter {
     return new FileFilter() {
       @Override
       public boolean accept(File file) {
-        return file.exists() // 
+        return file.exists() //
             && file.getName().matches(regex);
       }
     };

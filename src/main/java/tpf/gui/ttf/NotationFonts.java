@@ -106,7 +106,7 @@ public class NotationFonts {
   @Deprecated
   public static NotationFont getDefault() {
     return null;
-//    return LIST.get(0);
+    // return LIST.get(0);
   }
 
   private static void correlations() {

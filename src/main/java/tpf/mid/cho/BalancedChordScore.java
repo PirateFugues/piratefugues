@@ -5,7 +5,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 
-import tpf.eng.Natur;
+import eng.Natur;
 import tpf.syn.Torrent;
 
 public class BalancedChordScore extends ChordScore {

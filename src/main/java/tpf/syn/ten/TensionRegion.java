@@ -9,10 +9,10 @@ import java.util.Map.Entry;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import eng.Chord;
+import eng.Natur;
+import eng.Triad;
 import tpf.dat.cad.CadenceStatic;
-import tpf.eng.Chord;
-import tpf.eng.Natur;
-import tpf.eng.Triad;
 import tpf.eng.hrm.Theory;
 import tpf.eng.mus.Joint;
 import tpf.eng.mus.Score;

@@ -17,12 +17,12 @@ import java.util.NavigableSet;
 
 import javax.swing.JViewport;
 
+import eng.Chord;
+import eng.KeyMode;
 import sys.col.Colors;
 import sys.mat.IntRange;
 import tpf.dat.MusedataVisitor;
 import tpf.dat.Tag;
-import tpf.eng.Chord;
-import tpf.eng.KeyMode;
 import tpf.eng.hrm.ChordCoverage;
 import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.mus.ScoreEntry;

@@ -7,6 +7,8 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 
+import eng.Triad;
+import eng.TriadType;
 import sys.mat.IntegerMath;
 import tpf.eng.tri.TriadFormat;
 
@@ -45,17 +47,6 @@ public class TriadTransition implements Serializable {
     this.next = next;
   }
 
-  // @Deprecated
-  // private boolean isTransposed_v1(TriadTransition myTriadTransition) {
-  // for (int delta : new IntRange(12)) {
-  // boolean cmp = true;
-  // cmp &= ante.transposed(delta).equals(myTriadTransition.ante);
-  // cmp &= post.transposed(delta).equals(myTriadTransition.post);
-  // if (cmp)
-  // return true;
-  // }
-  // return false;
-  // }
   public int gcd() {
     return IntegerMath.gcd(prev.triadType.total(), next.triadType.total());
   }

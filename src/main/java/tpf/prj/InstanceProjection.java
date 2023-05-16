@@ -1,10 +1,10 @@
 // code by jph
 package tpf.prj;
 
+import eng.Chord;
+import eng.Natur;
+import eng.Triad;
 import sys.mat.IntRange;
-import tpf.eng.Chord;
-import tpf.eng.Natur;
-import tpf.eng.Triad;
 import tpf.eng.hrm.Theory;
 
 /** evaluates if all pitches are in score.chord coverage */
