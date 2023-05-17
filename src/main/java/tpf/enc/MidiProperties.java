@@ -8,9 +8,9 @@ import java.io.Writer;
 
 import eng.Division;
 import eng.KeyMode;
+import eng.KeySignature;
 import sys.Manager;
 import tpf.eng.mus.Score;
-import tpf.eng.sca.KeySignature;
 
 public class MidiProperties {
   public static final String key_title = "Score.Title";

@@ -1,8 +1,8 @@
 // code by jph
 package tpf.syn.ins;
 
+import eng.Relation;
 import sys.mat.IntRange;
-import tpf.eng.mus.Relation;
 import tpf.syn.bld.StackBuilder;
 
 /** enforces {@link Relation} hold on fine ticks depending on depth

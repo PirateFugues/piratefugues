@@ -5,8 +5,8 @@ import java.util.EnumSet;
 
 import org.junit.jupiter.api.Test;
 
+import eng.KeySignature;
 import eng.Notes;
-import tpf.eng.sca.KeySignature;
 import tpf.syn.Torrent;
 
 class DiatonicVariationsTest {

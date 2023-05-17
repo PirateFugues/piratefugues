@@ -12,10 +12,10 @@ import java.util.LinkedList;
 import java.util.NavigableSet;
 
 import ch.alpine.tensor.img.Hue;
+import eng.Relation;
 import sys.col.Colors;
 import sys.mat.IntRange;
 import tpf.eng.mus.Joint;
-import tpf.eng.mus.Relation;
 import tpf.eng.mus.ScoreEntry;
 import tpf.eng.mus.ScoreJoint;
 import tpf.gui.TicksRange;

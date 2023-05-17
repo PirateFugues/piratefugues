@@ -6,8 +6,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import tpf.eng.sca.DiatonicScale;
-import tpf.eng.sca.Scale;
+import eng.DiatonicScale;
+import eng.Scale;
 
 class Swap45Variation extends BlurVariation {
   private static Map<Integer, List<Integer>> map = new HashMap<>() {

@@ -8,9 +8,9 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.Stack;
 
+import eng.Relation;
 import sys.mat.IntRange;
 import tpf.eng.mod.VoiceModel;
-import tpf.eng.mus.Relation;
 import tpf.eng.sub.StackSubscriber;
 import tpf.syn.PitchOptions;
 import tpf.syn.Tower;

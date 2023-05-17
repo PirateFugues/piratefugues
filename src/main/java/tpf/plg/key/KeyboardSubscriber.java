@@ -3,7 +3,7 @@ package tpf.plg.key;
 
 import java.util.List;
 
-import tpf.eng.mus.Relation;
+import eng.Relation;
 import tpf.eng.sub.Subscriber;
 
 public interface KeyboardSubscriber extends Subscriber {

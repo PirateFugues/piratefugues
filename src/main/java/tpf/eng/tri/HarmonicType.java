@@ -6,8 +6,8 @@ import java.util.Map;
 
 import eng.Harmony;
 import eng.KeyMode;
+import eng.KeySignature;
 import eng.Triad;
-import tpf.eng.sca.KeySignature;
 
 public class HarmonicType {
   private final Map<Triad, Integer> map = new HashMap<>();

@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.stream.Stream;
 
 import eng.Note;
-import tpf.eng.sca.Scale;
+import eng.Scale;
 import tpf.syn.Torrent;
 
 abstract class BlurVariation extends ScalarVariation {

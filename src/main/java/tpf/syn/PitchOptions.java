@@ -8,8 +8,8 @@ import java.util.List;
 import java.util.NavigableSet;
 import java.util.TreeSet;
 
+import eng.Relation;
 import sys.mat.IntRange;
-import tpf.eng.mus.Relation;
 import tpf.eng.mus.ScoreArray;
 
 public class PitchOptions {

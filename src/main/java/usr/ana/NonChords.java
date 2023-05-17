@@ -14,6 +14,7 @@ import java.util.stream.Collectors;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import eng.KeyMode;
+import eng.Link;
 import eng.Natur;
 import sys.mat.MapComparator;
 import tpf.Local;
@@ -24,7 +25,6 @@ import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.hrm.ScoreChords;
 import tpf.eng.hrm.Theory;
 import tpf.eng.mus.Joint;
-import tpf.eng.mus.Link;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreArray;
 import tpf.eng.mus.ScoreJoint;

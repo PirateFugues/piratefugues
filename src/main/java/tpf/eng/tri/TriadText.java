@@ -2,8 +2,8 @@
 package tpf.eng.tri;
 
 import eng.KeyMode;
+import eng.KeySignature;
 import eng.TriadFormat;
-import tpf.eng.sca.KeySignature;
 
 public enum TriadText {
   HARMONIC, //

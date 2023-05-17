@@ -8,12 +8,12 @@ import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
 import eng.Diatone;
+import eng.Hepta;
+import eng.KeySignature;
 import eng.Tone;
 import sys.col.Colors;
 import sys.gui.StandardMenu;
 import sys.mat.IntRange;
-import tpf.eng.dia.Hepta;
-import tpf.eng.sca.KeySignature;
 
 public abstract class HeptaModifyMenu extends StandardMenu {
   final Hepta hepta;

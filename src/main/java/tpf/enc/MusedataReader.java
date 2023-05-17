@@ -9,13 +9,13 @@ import java.io.InputStreamReader;
 import java.util.StringTokenizer;
 
 import eng.Divisions;
+import eng.KeySignature;
 import eng.Note;
 import eng.Notes;
 import sys.mat.Fraction;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreBuffer;
-import tpf.eng.sca.KeySignature;
 import tpf.utl.Stylist;
 import tpf.utl.TimescalePacker;
 

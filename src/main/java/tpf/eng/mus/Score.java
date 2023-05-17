@@ -13,14 +13,14 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 
 import eng.Division;
+import eng.Hepta;
 import eng.KeyMode;
+import eng.KeySignature;
 import eng.Meter;
 import eng.Note;
 import eng.Triad;
 import sys.mat.Fraction;
 import sys.mat.IntRange;
-import tpf.eng.dia.Hepta;
-import tpf.eng.sca.KeySignature;
 import tpf.syn.Torrent;
 
 /** basic information of musical score */

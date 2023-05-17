@@ -16,12 +16,11 @@ import java.util.stream.Collectors;
 
 import eng.Chord;
 import eng.FiguredBass;
+import eng.Hepta;
 import eng.Natur;
 import eng.Note;
 import eng.Tone;
 import eng.Triad;
-import tpf.eng.dia.Hepta;
-import tpf.eng.dia.HeptaCoverage;
 import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.hrm.ScoreChords;
 import tpf.eng.hrm.Theory;
@@ -32,6 +31,7 @@ import tpf.eng.mus.ScoreJoint;
 import tpf.eng.mus.ScoreJoint1;
 import tpf.eng.mus.Voice;
 import tpf.eng.sca.FiguredTones;
+import tpf.eng.sca.HeptaCoverage;
 import tpf.syn.Torrent;
 
 public class ChordScoreEmit {

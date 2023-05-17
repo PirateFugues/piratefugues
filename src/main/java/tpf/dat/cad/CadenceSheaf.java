@@ -12,6 +12,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 import eng.KeyMode;
+import eng.KeySignature;
 import eng.Triad;
 import eng.TriadTransition;
 import sys.dat.BivariateMap;
@@ -22,7 +23,6 @@ import tpf.eng.hrm.HarmonicSequence;
 import tpf.eng.hrm.ScoreChords;
 import tpf.eng.hrm.Theory;
 import tpf.eng.mus.Score;
-import tpf.eng.sca.KeySignature;
 import tpf.eng.tri.SheafFormat;
 
 /** class stores sequences of chords and statistics about the collection */

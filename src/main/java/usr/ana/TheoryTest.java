@@ -2,9 +2,9 @@
 package usr.ana;
 
 import eng.Chord;
+import eng.KeySignature;
 import eng.TriadFormat;
 import tpf.eng.hrm.Theory;
-import tpf.eng.sca.KeySignature;
 import tpf.eng.tri.ChromaticAscii;
 import tpf.eng.tri.ChromaticFormat;
 

@@ -2,10 +2,12 @@
 package tpf.prj.cmp;
 
 import java.util.Map.Entry;
+
+import eng.Pitch;
+
 import java.util.NavigableMap;
 
 import sys.mat.IntRange;
-import tpf.eng.mus.Pitch;
 import tpf.eng.mus.ScoreArray;
 import tpf.eng.mus.ScoreEntry;
 import tpf.prj.bas.Conditioner;

@@ -9,9 +9,9 @@ import java.util.Stack;
 import java.util.TreeMap;
 import java.util.stream.IntStream;
 
+import eng.Relation;
 import sys.mat.IntRange;
 import tpf.eng.mus.Joint;
-import tpf.eng.mus.Relation;
 import tpf.eng.mus.ScoreArray;
 import tpf.eng.mus.ScoreEntry;
 import tpf.eng.mus.ScoreJoint;

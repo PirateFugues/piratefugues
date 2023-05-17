@@ -5,8 +5,9 @@ import java.util.Collection;
 import java.util.LinkedList;
 import java.util.stream.Stream;
 
+import eng.Scale;
 import sys.mat.IntRange;
-import tpf.eng.sca.Scale;
+import tpf.eng.sca.Scales;
 import tpf.syn.Torrent;
 
 /** shifts all notes by a constant offset along a scale */
@@ -19,7 +20,7 @@ class TransposeVariation extends ScalarVariation {
   public Stream<Torrent> vary(Torrent torrent) {
     Collection<Torrent> collection = new LinkedList<>();
     for (int delta : new IntRange(scale.getPeriod()))
-      collection.add(scale.transpose(torrent, delta));
+      collection.add(Scales.transpose(scale, torrent, delta));
     return collection.stream();
   }
 }

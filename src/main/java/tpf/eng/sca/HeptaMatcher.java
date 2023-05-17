@@ -1,8 +1,9 @@
 // code by jph
-package tpf.eng.dia;
+package tpf.eng.sca;
 
 import java.util.Map.Entry;
 
+import eng.Hepta;
 import tpf.dat.Tag;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Score;

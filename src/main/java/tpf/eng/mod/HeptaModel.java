@@ -5,11 +5,11 @@ import java.util.Map.Entry;
 import java.util.NavigableMap;
 import java.util.TreeMap;
 
+import eng.DodecatonicScale;
+import eng.Hepta;
+import eng.HeptatonicScale;
 import eng.Tone;
-import tpf.eng.dia.Hepta;
 import tpf.eng.mus.Score;
-import tpf.eng.sca.DodecatonicScale;
-import tpf.eng.sca.HeptatonicScale;
 
 public class HeptaModel {
   final Score myScore;

@@ -14,6 +14,7 @@ import java.util.Map.Entry;
 
 import eng.Natur;
 import eng.Note;
+import eng.Relation;
 import eng.Tone;
 import eng.Triad;
 import sys.col.Colors;
@@ -22,7 +23,6 @@ import tpf.eng.mod.ScoreClipboard;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Ornament;
-import tpf.eng.mus.Relation;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Stem;
 import tpf.eng.mus.Voice;

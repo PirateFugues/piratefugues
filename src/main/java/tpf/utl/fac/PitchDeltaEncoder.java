@@ -4,11 +4,11 @@ package tpf.utl.fac;
 import java.util.ArrayList;
 import java.util.List;
 
+import eng.ChromaticScale;
 import eng.Natur;
 import eng.Note;
 import eng.PitchFlow;
-import tpf.eng.mus.Relation;
-import tpf.eng.sca.ChromaticScale;
+import eng.Relation;
 import tpf.syn.Torrent;
 
 public class PitchDeltaEncoder {

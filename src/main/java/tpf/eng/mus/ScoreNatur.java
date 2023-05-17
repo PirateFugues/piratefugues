@@ -12,10 +12,10 @@ import java.util.stream.Collectors;
 
 import eng.Figure;
 import eng.FiguredBass;
+import eng.KeySignature;
 import eng.Natur;
 import eng.Note;
 import tpf.eng.sca.FiguredTones;
-import tpf.eng.sca.KeySignature;
 
 /** purpose of class is to help compute chord coverage
  * from {@link Note}s as well as {@link FiguredBass} */

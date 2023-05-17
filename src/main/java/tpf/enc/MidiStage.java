@@ -17,6 +17,7 @@ import javax.sound.midi.ShortMessage;
 import javax.sound.midi.Track;
 
 import eng.Divisions;
+import eng.KeySignature;
 import eng.Metric;
 import mid.Midi;
 import sys.dat.UniqueValue;
@@ -25,7 +26,6 @@ import sys.mat.IntegerMath;
 import sys.mat.LongMath;
 import sys.mat.Ratio;
 import tpf.eng.mus.Score;
-import tpf.eng.sca.KeySignature;
 
 public class MidiStage {
   static final Charset CHARSET = Charset.forName("UTF-8");

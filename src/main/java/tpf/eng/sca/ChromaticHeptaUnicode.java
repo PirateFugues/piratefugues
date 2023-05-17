@@ -1,5 +1,5 @@
 // code by jph
-package tpf.eng.dia;
+package tpf.eng.sca;
 
 import eng.Tone;
 

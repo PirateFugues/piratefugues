@@ -8,8 +8,10 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import ch.alpine.tensor.ext.Integers;
+import eng.KeySignature;
 import eng.Natur;
 import eng.Note;
+import eng.QuintenZirkel;
 import eng.Tone;
 import sys.mat.IntegerMath;
 import tpf.eng.mus.Score;

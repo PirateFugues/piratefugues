@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Set;
 
 import eng.KeyMode;
+import eng.KeySignature;
 import eng.Natur;
 import eng.TpfStatics;
 import sys.mat.IntegerMath;
@@ -16,7 +17,6 @@ import tpf.dat.Tag;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreArray;
 import tpf.eng.mus.ScoreOps;
-import tpf.eng.sca.KeySignature;
 import tpf.eng.sca.Transpose;
 import tpf.eng.sub.ConditionerSubscriber;
 import tpf.prj.ScoreImages;

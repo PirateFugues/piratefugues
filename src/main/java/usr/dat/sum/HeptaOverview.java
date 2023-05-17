@@ -14,7 +14,9 @@ import java.util.Map.Entry;
 import javax.swing.ImageIcon;
 
 import ch.alpine.bridge.io.HtmlUtf8;
+import eng.Hepta;
 import eng.KeyMode;
+import eng.KeySignature;
 import eng.Tone;
 import sys.dat.BivariateMap;
 import sys.gui.ComponentFactory;
@@ -22,12 +24,10 @@ import sys.mat.IntRange;
 import sys.mat.MapComparator;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.eng.dia.ChromaticHeptaUnicode;
-import tpf.eng.dia.Hepta;
-import tpf.eng.dia.HeptaCoverage;
-import tpf.eng.dia.HeptaFormat;
 import tpf.eng.mus.Score;
-import tpf.eng.sca.KeySignature;
+import tpf.eng.sca.ChromaticHeptaUnicode;
+import tpf.eng.sca.HeptaCoverage;
+import tpf.eng.sca.HeptaFormat;
 import tpf.gui.TicksRange;
 import tpf.utl.Normalization;
 

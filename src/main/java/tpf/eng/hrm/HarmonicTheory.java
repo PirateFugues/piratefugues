@@ -8,9 +8,9 @@ import java.util.List;
 
 import eng.Chord;
 import eng.KeyMode;
+import eng.KeySignature;
 import eng.Natur;
 import eng.Triad;
-import tpf.eng.sca.KeySignature;
 import tpf.eng.tri.SheafFormat;
 
 // this has to be data driven! call AdaptedTheory!?

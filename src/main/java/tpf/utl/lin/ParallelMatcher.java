@@ -6,10 +6,10 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.stream.Collectors;
 
+import eng.Link;
 import sys.mat.FrequencyMap;
 import tpf.dat.Tag;
 import tpf.eng.mus.Joint;
-import tpf.eng.mus.Link;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreEntry;
 import tpf.eng.mus.ScoreJoint;

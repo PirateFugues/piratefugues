@@ -4,7 +4,9 @@ package tpf.eng.sca;
 import java.util.EnumMap;
 import java.util.Map;
 
+import eng.KeySignature;
 import eng.Natur;
+import eng.Scale;
 import eng.Tone;
 
 /** blues and pentatonic scales taken from Alyanaki 2011 */

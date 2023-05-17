@@ -10,14 +10,14 @@ import eng.Diatone;
 import eng.Diatones;
 import eng.Figure;
 import eng.FiguredBass;
+import eng.Hepta;
+import eng.KeySignature;
 import eng.Suffix;
 import eng.Tone;
 import sys.col.Colors;
 import sys.gui.StandardMenu;
 import sys.mat.IntRange;
-import tpf.eng.dia.Hepta;
 import tpf.eng.sca.FiguredTones;
-import tpf.eng.sca.KeySignature;
 
 public abstract class FiguredBassInsertMenu extends StandardMenu {
   final KeySignature keySignature;

@@ -1,5 +1,5 @@
 // code by jph
-package tpf.eng.dia;
+package tpf.eng.sca;
 
 import java.util.EnumMap;
 import java.util.HashMap;
@@ -10,6 +10,7 @@ import java.util.Optional;
 import java.util.TreeMap;
 
 import eng.Diatone;
+import eng.Hepta;
 import eng.Note;
 import eng.Tone;
 import tpf.eng.mus.Score;

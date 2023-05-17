@@ -14,6 +14,7 @@ import java.util.TreeMap;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import eng.KeyMode;
+import eng.KeySignature;
 import eng.Natur;
 import eng.Note;
 import eng.Triad;
@@ -31,7 +32,6 @@ import tpf.eng.hrm.Theory;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreEntry;
 import tpf.eng.mus.Voice;
-import tpf.eng.sca.KeySignature;
 import tpf.eng.tri.ChromaticAscii;
 import tpf.eng.tri.ChromaticFormat;
 import tpf.eng.tri.ChromaticUnicode;

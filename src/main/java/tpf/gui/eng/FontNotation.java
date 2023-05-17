@@ -11,6 +11,7 @@ import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
 
+import eng.KeySignature;
 import eng.Note;
 import sys.col.Colors;
 import sys.gui.GlyphLayout2;
@@ -19,7 +20,6 @@ import tpf.eng.mus.Clef;
 import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Stem;
-import tpf.eng.sca.KeySignature;
 import tpf.gui.ttf.NotationFont;
 
 /** class that limits the notation fonts to the specific needs of {@link ThePirateFugues} */

@@ -37,6 +37,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import eng.Ivory;
+import eng.KeySignature;
 import eng.Note;
 import sys.col.Colors;
 import sys.dat.BivariateMap;
@@ -51,7 +52,6 @@ import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreEntry;
 import tpf.eng.mus.Stem;
 import tpf.eng.mus.Voice;
-import tpf.eng.sca.KeySignature;
 import tpf.gui.BridgesRender;
 import tpf.gui.ClefMenu;
 import tpf.gui.TicksRange;

@@ -14,6 +14,8 @@ import java.util.stream.Stream;
 
 import ch.alpine.tensor.ext.Integers;
 import eng.Natur;
+import eng.Pitch;
+import eng.Relation;
 import sys.mat.IntPermutations;
 import sys.mat.IntRange;
 import sys.mat.IntegerMath;
@@ -21,9 +23,7 @@ import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Clef;
 import tpf.eng.mus.Joint;
 import tpf.eng.mus.JointDecomposition;
-import tpf.eng.mus.Pitch;
 import tpf.eng.mus.PitchRange;
-import tpf.eng.mus.Relation;
 import tpf.eng.mus.ScoreArray;
 import tpf.eng.mus.ScoreJoint1;
 import tpf.gui.GlobalSwitch;

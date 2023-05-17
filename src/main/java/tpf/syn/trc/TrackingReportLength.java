@@ -14,12 +14,12 @@ import java.util.TreeSet;
 import java.util.stream.Collectors;
 
 import ch.alpine.bridge.io.HtmlUtf8;
+import eng.ChromaticScale;
+import eng.KeySignature;
 import eng.Tone;
 import sys.col.Colors;
 import sys.mat.FrequencyMap;
 import sys.mat.MapComparator;
-import tpf.eng.sca.ChromaticScale;
-import tpf.eng.sca.KeySignature;
 
 class TrackingReportLength {
   final File directory;

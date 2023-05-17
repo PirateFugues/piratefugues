@@ -3,8 +3,8 @@ package tpf.prj.cmp;
 
 import java.util.List;
 
+import eng.Pitch;
 import tpf.eng.mod.VoiceModel;
-import tpf.eng.mus.Pitch;
 import tpf.eng.mus.PitchRange;
 import tpf.eng.mus.ScoreArray;
 import tpf.syn.Tower;

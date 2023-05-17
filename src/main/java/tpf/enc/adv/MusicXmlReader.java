@@ -20,6 +20,7 @@ import java.util.regex.Pattern;
 
 import eng.Divisions;
 import eng.KeyMode;
+import eng.KeySignature;
 import eng.Metric;
 import eng.Note;
 import sys.dat.UniqueValue;
@@ -34,7 +35,6 @@ import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreBuffer;
 import tpf.eng.mus.ScoreEntry;
 import tpf.eng.mus.Voice;
-import tpf.eng.sca.KeySignature;
 import tpf.gui.TicksRange;
 import tpf.utl.Stylist;
 import tpf.utl.Timescale;

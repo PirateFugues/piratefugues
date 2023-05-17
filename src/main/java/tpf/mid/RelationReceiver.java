@@ -1,9 +1,9 @@
 // code by jph
 package tpf.mid;
 
+import eng.Relation;
 import mid.Midi;
 import mid.rec.MidiMessageReceiver;
-import tpf.eng.mus.Relation;
 
 /** forwards midi events as relations */
 public abstract class RelationReceiver extends MidiMessageReceiver {

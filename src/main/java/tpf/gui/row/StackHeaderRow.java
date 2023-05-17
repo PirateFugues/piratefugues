@@ -6,6 +6,9 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics2D;
 import java.util.Map.Entry;
+
+import eng.Relation;
+
 import java.util.NavigableMap;
 import java.util.NavigableSet;
 import java.util.Set;
@@ -17,7 +20,6 @@ import sys.gui.ComponentFactory;
 import sys.gui.SpinnerButton;
 import sys.mat.IntRange;
 import tpf.eng.mod.VoiceModel;
-import tpf.eng.mus.Relation;
 import tpf.eng.mus.ScoreEntry;
 import tpf.eng.sub.StackSubscriber;
 import tpf.gui.GlobalSwitch;

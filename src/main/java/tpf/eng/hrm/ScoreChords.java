@@ -6,11 +6,11 @@ import java.util.Map;
 
 import ch.alpine.tensor.ext.Integers;
 import eng.Chord;
+import eng.KeySignature;
 import eng.Triad;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreJoint1;
 import tpf.eng.mus.ScoreNatur;
-import tpf.eng.sca.KeySignature;
 
 public class ScoreChords {
   public final Map<Chord, ChordCoverage> map = new HashMap<>();

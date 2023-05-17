@@ -2,7 +2,7 @@
 package tpf.eng.hrm;
 
 import eng.KeyMode;
-import tpf.eng.sca.KeySignature;
+import eng.KeySignature;
 
 public enum TheoryType {
   uniform, //

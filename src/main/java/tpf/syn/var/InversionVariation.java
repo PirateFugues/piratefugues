@@ -3,7 +3,8 @@ package tpf.syn.var;
 
 import java.util.stream.Stream;
 
-import tpf.eng.sca.Scale;
+import eng.Scale;
+import tpf.eng.sca.Scales;
 import tpf.syn.Torrent;
 
 class InversionVariation extends ScalarVariation {
@@ -15,6 +16,6 @@ class InversionVariation extends ScalarVariation {
 
   @Override
   public Stream<Torrent> vary(Torrent torrent) {
-    return Stream.of(torrent, scale.inversion(torrent, mirror));
+    return Stream.of(torrent, Scales.inversion(scale, torrent, mirror));
   }
 }

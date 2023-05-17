@@ -12,6 +12,7 @@ import java.util.stream.Stream;
 
 import eng.Note;
 import eng.NoteComparator;
+import eng.Relation;
 import sys.mat.IntRange;
 import sys.mat.Ratio;
 

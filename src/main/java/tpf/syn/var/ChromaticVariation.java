@@ -5,8 +5,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import eng.ChromaticScale;
 import eng.PitchFlow;
-import tpf.eng.sca.ChromaticScale;
 
 class ChromaticVariation extends BlurVariation {
   private static Map<Integer, List<Integer>> map = new HashMap<>();

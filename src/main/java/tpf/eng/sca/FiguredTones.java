@@ -6,6 +6,7 @@ import java.util.stream.Collectors;
 
 import eng.Figure;
 import eng.FiguredBass;
+import eng.KeySignature;
 import eng.Note;
 import eng.Suffix;
 import eng.Tone;
@@ -49,7 +50,7 @@ public class FiguredTones {
     // return myFigure.toString();
   }
 
-  private static String[] lilypondFigureAbsoluteAccidentals = { "--", "-", "!", "+", "++" };
+  private static final String[] lilypondFigureAbsoluteAccidentals = { "--", "-", "!", "+", "++" };
 
   public String getLilypondString(Figure myFigure) {
     final Tone myTone = getTone(myFigure);

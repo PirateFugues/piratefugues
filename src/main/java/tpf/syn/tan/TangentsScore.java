@@ -13,12 +13,13 @@ import java.util.SortedSet;
 import java.util.TreeSet;
 
 import eng.Division;
+import eng.KeySignature;
 import eng.Note;
 import sys.mat.Fraction;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreEntry;
 import tpf.eng.mus.Voice;
-import tpf.eng.sca.KeySignature;
+import tpf.eng.sca.Scales;
 import tpf.syn.Torrent;
 
 public class TangentsScore {
@@ -88,7 +89,7 @@ public class TangentsScore {
             }
             if (!torrent.list.isEmpty()) {
               // used to be myScore.myKeyS...
-              keySignature.diatonicScale().transposeInstance(torrent, myPoke.getTone().ivory().ivory() - peek.getTone().ivory().ivory());
+              Scales.transposeInstance(keySignature.diatonicScale(), torrent, myPoke.getTone().ivory().ivory() - peek.getTone().ivory().ivory());
               sortedSet.add(torrent);
             }
           }

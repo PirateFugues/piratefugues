@@ -5,10 +5,10 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map.Entry;
 
+import eng.Link;
 import eng.PitchFlow;
+import eng.Relation;
 import tpf.eng.mus.Joint;
-import tpf.eng.mus.Link;
-import tpf.eng.mus.Relation;
 import tpf.eng.mus.ScoreArray;
 import tpf.eng.mus.ScoreJoint;
 import tpf.eng.mus.ScoreJoint1;

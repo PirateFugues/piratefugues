@@ -3,9 +3,11 @@ package tpf.prj.cmp;
 
 import java.util.Collection;
 import java.util.Map.Entry;
+
+import eng.Relation;
+
 import java.util.NavigableMap;
 
-import tpf.eng.mus.Relation;
 import tpf.prj.ScoreImages;
 import tpf.prj.Super1SetProjection;
 import tpf.syn.Tower;

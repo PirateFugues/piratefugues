@@ -1,10 +1,12 @@
 // code by jph
-package tpf.eng.dia;
+package tpf.eng.sca;
 
 import eng.Diatone;
+import eng.Hepta;
+import eng.HeptaVector;
+import eng.KeySignature;
+import eng.QuintenZirkel;
 import eng.Tone;
-import tpf.eng.sca.KeySignature;
-import tpf.eng.sca.QuintenZirkel;
 
 abstract class ChromaticHepta implements HeptaFormat {
   final int ref;

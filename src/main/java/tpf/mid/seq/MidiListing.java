@@ -21,9 +21,9 @@ import javax.sound.midi.Sequence;
 import javax.sound.midi.ShortMessage;
 import javax.sound.midi.Track;
 
+import eng.KeySignature;
 import mid.Midi;
 import sys.mat.IntRange;
-import tpf.eng.sca.KeySignature;
 
 class MidiListing {
   static final Charset CHARSET = Charset.forName("UTF-8");

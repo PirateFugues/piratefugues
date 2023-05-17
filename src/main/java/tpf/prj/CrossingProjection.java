@@ -1,7 +1,7 @@
 // code by jph
 package tpf.prj;
 
-import tpf.eng.mus.Pitch;
+import eng.Pitch;
 
 /** pitch of hits shall decrease as voices increase
  * does not depend on myTicks */

@@ -4,10 +4,10 @@ package tpf.eng.tri;
 import java.util.Collection;
 import java.util.stream.Collectors;
 
+import eng.KeySignature;
 import eng.Natur;
 import eng.Triad;
 import eng.TriadFormat;
-import tpf.eng.sca.KeySignature;
 
 public class VerbatimFormat extends TriadFormat {
   public VerbatimFormat(KeySignature keySignature) {

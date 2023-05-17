@@ -4,12 +4,13 @@ package tpf.eng.mus;
 import java.util.List;
 import java.util.NavigableMap;
 
+import eng.ChromaticScale;
 import eng.Diatone;
 import eng.Note;
+import eng.Pitch;
 import eng.Tone;
 import sys.mat.IntRange;
-import tpf.eng.dia.Heptas;
-import tpf.eng.sca.ChromaticScale;
+import tpf.eng.sca.Heptas;
 import tpf.syn.Torrent;
 
 public class ScoreMerge { // TODO please document

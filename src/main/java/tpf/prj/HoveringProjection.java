@@ -1,7 +1,7 @@
 // code by jph
 package tpf.prj;
 
-import tpf.eng.mus.Pitch;
+import eng.Pitch;
 
 /** pitch of any hit shall not be lower than pitch of following voices up to a margin
  * does not depend on myTicks */

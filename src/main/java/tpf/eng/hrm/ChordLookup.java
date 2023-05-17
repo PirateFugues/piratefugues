@@ -11,9 +11,9 @@ import java.util.TreeMap;
 
 import eng.Chord;
 import eng.Natur;
+import eng.Pitch;
 import eng.Triad;
 import sys.mat.IntRange;
-import tpf.eng.mus.Pitch;
 import tpf.eng.mus.ScoreArray;
 
 public class ChordLookup {

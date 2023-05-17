@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import tpf.eng.sca.KeySignature;
+import eng.KeySignature;
 import tpf.syn.Torrent;
 
 public class Variations {

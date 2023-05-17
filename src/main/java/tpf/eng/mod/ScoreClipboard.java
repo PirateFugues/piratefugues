@@ -2,8 +2,8 @@
 package tpf.eng.mod;
 
 import eng.FiguredBass;
+import eng.Hepta;
 import eng.Triad;
-import tpf.eng.dia.Hepta;
 import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Score;

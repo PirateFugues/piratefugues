@@ -6,6 +6,8 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
+import eng.Relation;
+
 class JointDecompositionTest {
   @Test
   void testSimple() {

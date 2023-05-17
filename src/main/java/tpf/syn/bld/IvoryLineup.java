@@ -5,9 +5,9 @@ import java.util.HashSet;
 import java.util.Set;
 
 import eng.Chord;
+import eng.KeySignature;
 import eng.Natur;
 import eng.Note;
-import tpf.eng.sca.KeySignature;
 import tpf.syn.InlayBuffer;
 import tpf.syn.Torrent;
 

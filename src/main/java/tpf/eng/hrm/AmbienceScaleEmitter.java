@@ -4,8 +4,8 @@ package tpf.eng.hrm;
 import java.util.HashSet;
 import java.util.Set;
 
+import eng.Scale;
 import eng.Tone;
-import tpf.eng.sca.Scale;
 
 /** for match: demands 1 musthave at all times and tolerates any covering */
 public class AmbienceScaleEmitter extends ScaleEmitter {

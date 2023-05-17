@@ -11,7 +11,9 @@ import java.util.EnumSet;
 import java.util.Map.Entry;
 import java.util.NavigableSet;
 
+import eng.KeySignature;
 import eng.Note;
+import eng.Scale;
 import sys.col.Colors;
 import sys.gui.MouseUtil;
 import tpf.eng.mod.ScoreClipboard;
@@ -19,8 +21,7 @@ import tpf.eng.mod.VoiceModel;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreEntry;
 import tpf.eng.sca.AdaptedDiatonic;
-import tpf.eng.sca.KeySignature;
-import tpf.eng.sca.Scale;
+import tpf.eng.sca.Scales;
 import tpf.gui.TicksRange;
 import tpf.gui.row.ShapeObject;
 import tpf.gui.row.ShapeType;
@@ -223,7 +224,7 @@ public class HooksHeaderRow extends StaffHeaderRow {
         try {
           Scale scale = isChromatic ? keySignature.chromaticScale()
               : AdaptedDiatonic.create(keySignature.diatonicScale(), torrent.list.stream().map(n -> n.getTone()));
-          scale.transposeInstance(torrent, delta);
+          Scales.transposeInstance(scale, torrent, delta);
           int ticks = shapeObject.getTicks();
           scoreModel.fireChange(ticks, ticks + torrent.ticks());
         } catch (Exception exception) {

@@ -6,9 +6,9 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.RandomAccess;
 
+import eng.ChromaticScale;
+import eng.KeySignature;
 import eng.Tone;
-import tpf.eng.sca.ChromaticScale;
-import tpf.eng.sca.KeySignature;
 
 /** absolute pitch mod12
  * 

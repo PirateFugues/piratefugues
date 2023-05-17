@@ -16,6 +16,8 @@ import javax.swing.JPopupMenu;
 import javax.swing.JToggleButton;
 import javax.swing.JToolBar;
 
+import eng.ChromaticScale;
+import eng.DiatonicScale;
 import eng.Note;
 import sys.gui.ComponentFactory;
 import sys.gui.SpinnerLabel;
@@ -31,8 +33,6 @@ import tpf.eng.mod.VoiceModel;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreOps;
 import tpf.eng.mus.Voice;
-import tpf.eng.sca.ChromaticScale;
-import tpf.eng.sca.DiatonicScale;
 import tpf.gui.MeasureCounter;
 import tpf.gui.TicksRange;
 import tpf.gui.dat.CreateDialog;

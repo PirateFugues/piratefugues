@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.Stack;
 
-import tpf.eng.sca.KeySignature;
+import eng.KeySignature;
 
 public class Fortune {
   final KeySignature keySignature;

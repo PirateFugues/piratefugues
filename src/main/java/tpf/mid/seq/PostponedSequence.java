@@ -16,10 +16,10 @@ import javax.sound.midi.InvalidMidiDataException;
 import javax.sound.midi.ShortMessage;
 import javax.sound.midi.Track;
 
+import eng.Link;
 import eng.Note;
 import mid.Midi;
 import tpf.eng.mus.Joint;
-import tpf.eng.mus.Link;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreJoint;
 import tpf.eng.mus.ScoreJoint1;

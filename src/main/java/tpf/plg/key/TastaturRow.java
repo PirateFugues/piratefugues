@@ -12,11 +12,11 @@ import java.util.NavigableMap;
 import java.util.TreeMap;
 
 import eng.Ivory;
+import eng.KeySignature;
+import eng.Relation;
+import eng.Scale;
 import eng.Tone;
 import tpf.eng.mus.PitchRange;
-import tpf.eng.mus.Relation;
-import tpf.eng.sca.KeySignature;
-import tpf.eng.sca.Scale;
 import tpf.gui.key.BlackTaste;
 import tpf.gui.key.Taste;
 import tpf.gui.key.WhiteTaste;

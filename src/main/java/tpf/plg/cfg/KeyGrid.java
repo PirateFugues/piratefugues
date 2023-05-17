@@ -18,6 +18,7 @@ import javax.swing.SwingConstants;
 
 import ch.alpine.bridge.swing.SpinnerListener;
 import eng.KeyMode;
+import eng.KeySignature;
 import eng.Note;
 import eng.Tone;
 import sys.gui.ComponentFactory;
@@ -31,7 +32,6 @@ import tpf.eng.mod.TagModel;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreEntry;
 import tpf.eng.mus.ScoreOps;
-import tpf.eng.sca.KeySignature;
 import tpf.eng.sca.Transpose;
 import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;

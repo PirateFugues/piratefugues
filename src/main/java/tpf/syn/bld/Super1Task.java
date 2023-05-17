@@ -10,13 +10,13 @@ import java.util.NavigableSet;
 import java.util.Set;
 
 import ch.alpine.tensor.ext.Integers;
+import eng.Link;
 import eng.Note;
+import eng.Relation;
 import sys.mat.IntRange;
 import sys.mat.IntegerMath;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.mus.Link;
 import tpf.eng.mus.PitchRange;
-import tpf.eng.mus.Relation;
 import tpf.eng.mus.ScoreArray;
 import tpf.eng.mus.ScoreEntry;
 import tpf.prj.Projection;

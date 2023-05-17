@@ -4,8 +4,8 @@ package tpf.eng.mod;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArraySet;
 
+import eng.Relation;
 import mid.Midi;
-import tpf.eng.mus.Relation;
 import tpf.mid.MidiLive;
 
 class PitchPlayback { // in order to remember which channel the pitch was played

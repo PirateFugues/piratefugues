@@ -7,13 +7,13 @@ import java.util.Collections;
 import java.util.List;
 
 import ch.alpine.bridge.io.HtmlUtf8;
+import eng.KeySignature;
 import eng.Triad;
 import eng.TriadFormat;
 import eng.TriadTransition;
 import sys.mat.MapComparator;
 import tpf.dat.cad.CadenceResultSet;
 import tpf.dat.cad.CadenceSheaf;
-import tpf.eng.sca.KeySignature;
 import tpf.eng.tri.ChromaticFormat;
 import tpf.eng.tri.ChromaticUnicode;
 import tpf.eng.tri.EnglishChords;

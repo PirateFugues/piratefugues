@@ -11,6 +11,7 @@ import java.util.NavigableSet;
 import java.util.Optional;
 
 import eng.Note;
+import eng.Relation;
 import sys.mat.IntRange;
 
 public class ScoreJoint1 extends ScoreJoint {

@@ -2,10 +2,10 @@
 package usr.ana;
 
 import eng.Diatone;
+import eng.DodecatonicScale;
+import eng.Hepta;
+import eng.KeySignature;
 import eng.Tone;
-import tpf.eng.dia.Hepta;
-import tpf.eng.sca.DodecatonicScale;
-import tpf.eng.sca.KeySignature;
 
 public class ScaleTest {
   public static void main(String[] args) {

@@ -9,6 +9,7 @@ import java.awt.Graphics2D;
 import java.awt.event.MouseEvent;
 import java.util.Map.Entry;
 
+import eng.KeySignature;
 import eng.Note;
 import mid.rmi.MidiLocal;
 import sys.col.Colors;
@@ -17,7 +18,6 @@ import tpf.eng.mod.VoiceModel;
 import tpf.eng.mus.Attributes;
 import tpf.eng.mus.PitchRange;
 import tpf.eng.mus.Score;
-import tpf.eng.sca.KeySignature;
 import tpf.mid.seq.MidiCompiler;
 import tpf.syn.Torrent;
 import tpf.utl.Normalization;

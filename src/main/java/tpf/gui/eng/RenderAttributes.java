@@ -5,6 +5,7 @@ import java.awt.Color;
 import java.awt.geom.Point2D;
 import java.awt.image.ImageObserver;
 
+import eng.KeySignature;
 import eng.Note;
 import eng.Tone;
 import sys.col.Colors;
@@ -12,7 +13,6 @@ import tpf.eng.mus.Clef;
 import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Stem;
-import tpf.eng.sca.KeySignature;
 
 public final class RenderAttributes {
   public int zoom;

@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Set;
 
 import eng.Division;
+import eng.KeySignature;
 import eng.Natur;
 import eng.Note;
 import eng.Triad;
@@ -16,7 +17,6 @@ import tpf.eng.mus.Attributes;
 import tpf.eng.mus.Clef;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;
-import tpf.eng.sca.KeySignature;
 import tpf.syn.Torrent;
 
 public abstract class ChordScore {

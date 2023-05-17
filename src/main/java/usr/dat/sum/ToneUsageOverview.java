@@ -13,15 +13,15 @@ import java.util.stream.Collectors;
 import javax.swing.ImageIcon;
 
 import ch.alpine.bridge.io.HtmlUtf8;
+import eng.KeySignature;
 import eng.Note;
+import eng.QuintenZirkel;
 import eng.Tone;
 import sys.gui.ComponentFactory;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.sum.OverviewHtml;
 import tpf.eng.mus.Score;
-import tpf.eng.sca.KeySignature;
-import tpf.eng.sca.QuintenZirkel;
 
 class DiatonicEntry {
   final Tag myTag;

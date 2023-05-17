@@ -5,14 +5,14 @@ import java.util.Map.Entry;
 import java.util.NavigableMap;
 import java.util.Objects;
 
+import eng.Hepta;
+import eng.HeptatonicScale;
 import eng.Note;
-import tpf.eng.dia.Hepta;
-import tpf.eng.dia.HeptaCoverage;
 import tpf.eng.mus.Melody;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;
-import tpf.eng.sca.HeptatonicScale;
+import tpf.eng.sca.HeptaCoverage;
 import tpf.utl.Timescale;
 
 /** for export to Lilypond */

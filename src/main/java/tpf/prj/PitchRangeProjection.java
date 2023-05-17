@@ -1,8 +1,8 @@
 // code by jph
 package tpf.prj;
 
+import eng.Pitch;
 import sys.mat.IntRange;
-import tpf.eng.mus.Pitch;
 import tpf.eng.mus.ScoreArray;
 
 public abstract class PitchRangeProjection extends BooleanProjection {

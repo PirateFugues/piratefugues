@@ -14,8 +14,8 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import eng.Note;
+import eng.Relation;
 import sys.mat.IntRange;
-import tpf.eng.mus.Relation;
 import tpf.plg.Plugin;
 
 public abstract class Inlay {

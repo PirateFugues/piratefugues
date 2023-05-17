@@ -10,6 +10,8 @@ import javax.swing.JToggleButton;
 import javax.swing.JToolBar;
 
 import eng.Ivory;
+import eng.Link;
+import eng.Relation;
 import mid.MidiDevices;
 import mid.MidiIn;
 import mid.gui.MidiMenu;
@@ -18,8 +20,6 @@ import sys.gui.SpinnerLabel;
 import sys.mat.IntRange;
 import tpf.eng.mod.ClefBoundsModel;
 import tpf.eng.mod.VoiceModel;
-import tpf.eng.mus.Link;
-import tpf.eng.mus.Relation;
 import tpf.mid.RelationReceiver;
 import tpf.plg.PlainPlugin;
 

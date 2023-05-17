@@ -1,11 +1,11 @@
 // code by jph
 package tpf.eng.tri;
 
+import eng.KeySignature;
+import eng.Scale;
 import eng.Tone;
 import eng.Triad;
 import eng.TriadFormat;
-import tpf.eng.sca.KeySignature;
-import tpf.eng.sca.Scale;
 
 public final class ChromaticFormat extends TriadFormat {
   public ChromaticFormat(KeySignature keySignature, ChromaticTriads chromaticTriads) {

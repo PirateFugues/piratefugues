@@ -4,10 +4,10 @@ package tpf.prj.cmp;
 import java.util.List;
 import java.util.Map.Entry;
 
+import eng.Link;
+import eng.Relation;
 import sys.mat.TwoLists;
 import tpf.eng.mus.Joint;
-import tpf.eng.mus.Link;
-import tpf.eng.mus.Relation;
 import tpf.eng.mus.ScoreJoint;
 import tpf.syn.Tower;
 

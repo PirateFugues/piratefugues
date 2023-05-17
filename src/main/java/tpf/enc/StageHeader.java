@@ -4,9 +4,9 @@ package tpf.enc;
 import java.util.HashSet;
 import java.util.Set;
 
+import eng.KeySignature;
 import sys.dat.UniqueValue;
 import sys.mat.Fraction;
-import tpf.eng.sca.KeySignature;
 
 class StageHeader {
   String comment;

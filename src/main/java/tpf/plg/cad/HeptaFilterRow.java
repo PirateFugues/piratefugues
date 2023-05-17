@@ -11,12 +11,12 @@ import java.awt.event.MouseEvent;
 import java.util.Map.Entry;
 import java.util.NavigableSet;
 
+import eng.Hepta;
 import sys.col.Colors;
-import tpf.eng.dia.ChromaticHeptaUnicode;
-import tpf.eng.dia.Hepta;
-import tpf.eng.dia.HeptaFormat;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreEntry;
+import tpf.eng.sca.ChromaticHeptaUnicode;
+import tpf.eng.sca.HeptaFormat;
 import tpf.gui.HeptaModifyMenu;
 import tpf.gui.TicksRange;
 import tpf.gui.row.MeasureRow;

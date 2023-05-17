@@ -7,8 +7,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import eng.Relation;
 import tpf.eng.mus.Joint;
-import tpf.eng.mus.Relation;
 
 public class JointTest {
   public static void main(String[] args) {

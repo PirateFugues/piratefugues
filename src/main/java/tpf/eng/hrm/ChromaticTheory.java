@@ -7,10 +7,10 @@ import java.util.EnumSet;
 import java.util.List;
 
 import eng.Chord;
+import eng.KeySignature;
 import eng.Natur;
 import eng.Triad;
 import eng.TriadFormat;
-import tpf.eng.sca.KeySignature;
 import tpf.eng.tri.ChromaticAscii;
 import tpf.eng.tri.ChromaticFormat;
 

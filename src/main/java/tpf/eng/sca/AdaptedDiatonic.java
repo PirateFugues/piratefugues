@@ -8,10 +8,13 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import eng.DiatonicScale;
+import eng.Hepta;
+import eng.HeptatonicScale;
+import eng.KeySignature;
 import eng.Natur;
 import eng.Tone;
 import sys.mat.TokenStream;
-import tpf.eng.dia.Hepta;
 
 // the task of AdaptedDiatonic is to adapt a HeptatonicScale to cater for alterations ...
 // TODO the task here is: stream of tones give valid hepta?

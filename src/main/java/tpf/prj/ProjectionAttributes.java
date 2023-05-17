@@ -10,10 +10,10 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import ch.alpine.tensor.ext.Serialization;
+import eng.KeySignature;
 import sys.Manager;
 import sys.mat.IntRange;
 import tpf.eng.mod.ClefBoundsModel;
-import tpf.eng.sca.KeySignature;
 
 /** policy/contract: none of the {@link Projection} alter values */
 public class ProjectionAttributes implements Serializable {

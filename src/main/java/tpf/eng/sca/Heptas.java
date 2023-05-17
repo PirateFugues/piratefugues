@@ -1,5 +1,5 @@
 // code by jph
-package tpf.eng.dia;
+package tpf.eng.sca;
 
 import java.util.IntSummaryStatistics;
 import java.util.Map;
@@ -8,12 +8,13 @@ import java.util.NavigableMap;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
 
+import eng.ChromaticScale;
+import eng.Hepta;
 import eng.Natur;
+import eng.QuintenZirkel;
+import eng.Scale;
 import eng.Tone;
 import tpf.eng.mus.Score;
-import tpf.eng.sca.ChromaticScale;
-import tpf.eng.sca.QuintenZirkel;
-import tpf.eng.sca.Scale;
 
 public class Heptas {
   public static ChromaticScale cover(final int type, Hepta myHepta) {

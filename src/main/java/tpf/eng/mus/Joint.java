@@ -10,7 +10,9 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import eng.Link;
 import eng.Natur;
+import eng.Relation;
 import sys.mat.IntRange;
 
 /** Joint is immutable */

@@ -11,10 +11,10 @@ import java.awt.geom.Path2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 
+import eng.KeySignature;
 import eng.Note;
 import eng.Tone;
 import tpf.eng.mus.Stem;
-import tpf.eng.sca.KeySignature;
 
 public class ModernRender extends CoreRender {
   static final double Math_PI2 = Math.PI * 2;

@@ -9,9 +9,11 @@ import java.util.Set;
 import java.util.TreeSet;
 
 import ch.alpine.tensor.ext.Integers;
+import eng.KeySignature;
 import eng.Note;
+import eng.Pitch;
+import eng.Relation;
 import sys.mat.IntRange;
-import tpf.eng.sca.KeySignature;
 import tpf.prj.ProjectionAttributes;
 import tpf.syn.Torrent;
 import tpf.syn.bnd.PitchBounds;

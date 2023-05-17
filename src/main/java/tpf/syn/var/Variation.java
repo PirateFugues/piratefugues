@@ -6,10 +6,10 @@ import java.util.function.Function;
 
 import javax.swing.ImageIcon;
 
+import eng.ChromaticScale;
+import eng.DiatonicScale;
+import eng.Scale;
 import sys.gui.ComponentFactory;
-import tpf.eng.sca.ChromaticScale;
-import tpf.eng.sca.DiatonicScale;
-import tpf.eng.sca.Scale;
 
 public enum Variation {
   TRANSPOSE(myScale -> new TransposeVariation(myScale)), // TransposeVariation

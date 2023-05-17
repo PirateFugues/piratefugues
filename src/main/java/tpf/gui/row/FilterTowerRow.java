@@ -11,13 +11,13 @@ import java.util.Collection;
 import java.util.EnumSet;
 import java.util.Map.Entry;
 
+import eng.ChromaticScale;
 import eng.Ivory;
+import eng.Pitch;
 import sys.col.Colors;
 import tpf.eng.mod.VoiceModel;
-import tpf.eng.mus.Pitch;
 import tpf.eng.mus.PitchRange;
 import tpf.eng.mus.ScoreEntry;
-import tpf.eng.sca.ChromaticScale;
 import tpf.gui.TicksRange;
 import tpf.syn.Tower;
 import tpf.syn.bld.StackBuilder;

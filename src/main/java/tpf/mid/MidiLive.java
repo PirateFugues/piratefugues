@@ -8,11 +8,11 @@ import java.util.stream.Stream;
 import javax.sound.midi.ShortMessage;
 import javax.sound.midi.SysexMessage;
 
+import eng.Link;
+import eng.Relation;
 import mid.Midi;
 import mid.rmi.MidiLocal;
 import tpf.eng.mus.Joint;
-import tpf.eng.mus.Link;
-import tpf.eng.mus.Relation;
 
 public class MidiLive {
   private static final long realtime = -1; // better now than never

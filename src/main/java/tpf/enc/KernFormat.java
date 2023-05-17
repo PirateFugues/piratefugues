@@ -15,6 +15,7 @@ import java.util.StringTokenizer;
 import java.util.regex.Matcher;
 
 import eng.Divisions;
+import eng.KeySignature;
 import sys.dat.UniqueValue;
 import sys.mat.Fraction;
 import sys.mat.IntRange;
@@ -22,7 +23,6 @@ import sys.mat.IntegerMath;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreBuffer;
 import tpf.eng.mus.Voice;
-import tpf.eng.sca.KeySignature;
 import tpf.plg.edt.UniformFlatten;
 import tpf.utl.Duplicates;
 import tpf.utl.Shuffler;

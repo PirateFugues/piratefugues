@@ -9,6 +9,7 @@ import java.util.stream.Collectors;
 
 import eng.Harmony;
 import eng.KeyMode;
+import eng.KeySignature;
 import eng.Natur;
 import sys.Manager;
 import sys.mat.Fraction;
@@ -23,7 +24,6 @@ import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreArray;
 import tpf.eng.mus.ScoreEntry;
 import tpf.eng.mus.Voice;
-import tpf.eng.sca.KeySignature;
 import tpf.prj.BooleanProjection;
 import tpf.prj.JointProjection;
 import tpf.prj.Projection;

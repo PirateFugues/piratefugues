@@ -4,13 +4,13 @@ package tpf.syn.trc;
 import java.util.List;
 import java.util.NavigableMap;
 
+import eng.KeySignature;
 import eng.Tone;
 import tpf.dat.Tag;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreArray;
 import tpf.eng.mus.ScoreEntry;
-import tpf.eng.sca.KeySignature;
 import tpf.gui.TicksRange;
 import tpf.plg.Plugin;
 import tpf.prj.mat.ItemMatcher;

@@ -13,6 +13,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import eng.Note;
+import eng.Relation;
 import tpf.syn.Torrent;
 
 public abstract class ScoreJoint {
