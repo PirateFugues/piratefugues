@@ -1,8 +1,8 @@
 // code by jph
 package tpf.utl.fac;
 
-import tpf.eng.IvoryFlow;
-import tpf.eng.Note;
+import eng.IvoryFlow;
+import eng.Note;
 
 public class IvoryDeltaEncoder {
   public static int encodeJump(Note prev, Note note) {

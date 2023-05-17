@@ -19,6 +19,7 @@ import javax.swing.JViewport;
 
 import eng.Chord;
 import eng.KeyMode;
+import eng.TriadFormat;
 import sys.col.Colors;
 import sys.mat.IntRange;
 import tpf.dat.MusedataVisitor;
@@ -28,7 +29,6 @@ import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.mus.ScoreEntry;
 import tpf.eng.sca.KeySignature;
 import tpf.eng.tri.HarmonicType;
-import tpf.eng.tri.TriadFormat;
 import tpf.eng.tri.VerbatimFormat;
 import tpf.gui.TicksRange;
 import tpf.gui.row.ShapeObject;

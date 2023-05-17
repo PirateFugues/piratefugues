@@ -7,6 +7,7 @@ import java.util.NavigableMap;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import eng.Harmony;
 import eng.KeyMode;
 import eng.Natur;
 import sys.Manager;
@@ -16,7 +17,6 @@ import tpf.dat.Canon;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.eng.Harmony;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Score;

@@ -13,15 +13,15 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.stream.Stream;
 
+import eng.Division;
+import eng.TriadFormat;
 import sys.mat.Fraction;
-import tpf.eng.Division;
 import tpf.eng.hrm.ChordCoverage;
 import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.hrm.ScoreChords;
 import tpf.eng.hrm.Theory;
 import tpf.eng.mus.Score;
 import tpf.eng.tri.SheafFormat;
-import tpf.eng.tri.TriadFormat;
 
 public class TensionScore {
   final Score myScore;

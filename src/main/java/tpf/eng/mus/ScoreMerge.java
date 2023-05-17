@@ -5,9 +5,9 @@ import java.util.List;
 import java.util.NavigableMap;
 
 import eng.Diatone;
+import eng.Note;
 import eng.Tone;
 import sys.mat.IntRange;
-import tpf.eng.Note;
 import tpf.eng.dia.Heptas;
 import tpf.eng.sca.ChromaticScale;
 import tpf.syn.Torrent;

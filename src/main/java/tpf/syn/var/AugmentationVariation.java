@@ -5,8 +5,8 @@ import java.util.Collection;
 import java.util.LinkedList;
 import java.util.stream.Stream;
 
+import eng.Note;
 import sys.mat.Fraction;
-import tpf.eng.Note;
 import tpf.syn.Torrent;
 
 /** Augmentation exists in Bach fugues, but occurs relative infrequently.

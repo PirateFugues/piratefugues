@@ -6,10 +6,10 @@ import java.util.Map.Entry;
 import java.util.SortedMap;
 import java.util.TreeMap;
 
+import eng.Note;
 import mid.Midi;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.eng.Note;
 import tpf.eng.mus.Attributes;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreEntry;

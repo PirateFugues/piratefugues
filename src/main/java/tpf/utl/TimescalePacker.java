@@ -5,9 +5,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map.Entry;
 
+import eng.Division;
+import eng.Note;
 import sys.mat.IntegerMath;
-import tpf.eng.Division;
-import tpf.eng.Note;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreEntry;
 import tpf.eng.mus.ScoreOps;

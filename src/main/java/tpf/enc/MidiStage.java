@@ -16,14 +16,14 @@ import javax.sound.midi.Sequence;
 import javax.sound.midi.ShortMessage;
 import javax.sound.midi.Track;
 
+import eng.Divisions;
+import eng.Metric;
 import mid.Midi;
 import sys.dat.UniqueValue;
 import sys.mat.IntRange;
 import sys.mat.IntegerMath;
 import sys.mat.LongMath;
 import sys.mat.Ratio;
-import tpf.eng.Divisions;
-import tpf.eng.Metric;
 import tpf.eng.mus.Score;
 import tpf.eng.sca.KeySignature;
 

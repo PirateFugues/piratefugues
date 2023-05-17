@@ -4,8 +4,8 @@ package tpf.syn.ins;
 import java.util.ArrayList;
 import java.util.List;
 
+import eng.Metric;
 import sys.mat.IntRange;
-import tpf.eng.Metric;
 import tpf.eng.mod.ScoreModel;
 
 class Beat {

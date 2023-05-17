@@ -9,9 +9,9 @@ import java.util.stream.Collectors;
 
 import ch.alpine.tensor.ext.Integers;
 import eng.Natur;
+import eng.Note;
 import eng.Tone;
 import sys.mat.IntegerMath;
-import tpf.eng.Note;
 import tpf.eng.mus.Score;
 
 public class Transpose {

@@ -13,23 +13,23 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 import eng.FiguredBass;
+import eng.Meter;
+import eng.Note;
 import eng.Triad;
+import eng.TriadFormat;
 import sys.col.HuePalette;
 import sys.mat.IntRange;
 import sys.mat.IntegerMath;
 import tpf.enc.ExportOptions;
-import tpf.eng.FiguredTones;
-import tpf.eng.Meter;
-import tpf.eng.Note;
 import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.mus.Attributes;
 import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.LyricsFormatter;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;
+import tpf.eng.sca.FiguredTones;
 import tpf.eng.tri.ChromaticFormat;
 import tpf.eng.tri.LilypondTriads;
-import tpf.eng.tri.TriadFormat;
 import tpf.syn.Torrent;
 
 public class LilypondScore {

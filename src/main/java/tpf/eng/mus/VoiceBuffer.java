@@ -4,7 +4,7 @@ package tpf.eng.mus;
 import java.util.Map.Entry;
 
 import eng.FiguredBass;
-import tpf.eng.Note;
+import eng.Note;
 import tpf.syn.Torrent;
 
 public class VoiceBuffer {

@@ -6,6 +6,7 @@ import java.util.stream.Collectors;
 
 import eng.Natur;
 import eng.Triad;
+import eng.TriadFormat;
 import tpf.eng.sca.KeySignature;
 
 public class VerbatimFormat extends TriadFormat {

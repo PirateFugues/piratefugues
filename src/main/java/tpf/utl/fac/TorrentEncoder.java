@@ -2,8 +2,8 @@
 package tpf.utl.fac;
 
 import eng.Natur;
+import eng.Note;
 import eng.Tone;
-import tpf.eng.Note;
 import tpf.gui.TicksRange;
 import tpf.syn.Torrent;
 

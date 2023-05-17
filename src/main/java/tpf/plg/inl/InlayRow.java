@@ -21,8 +21,8 @@ import java.util.NavigableSet;
 import java.util.Stack;
 
 import ch.alpine.tensor.ext.Integers;
+import eng.Note;
 import sys.mat.OrderedTuple;
-import tpf.eng.Note;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.mus.Attributes;
 import tpf.eng.mus.Relation;

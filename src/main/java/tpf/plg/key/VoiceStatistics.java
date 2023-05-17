@@ -3,8 +3,8 @@ package tpf.plg.key;
 
 import java.util.Map;
 
+import eng.Note;
 import sys.mat.FrequencyMap;
-import tpf.eng.Note;
 import tpf.eng.mus.Voice;
 import tpf.syn.Torrent;
 

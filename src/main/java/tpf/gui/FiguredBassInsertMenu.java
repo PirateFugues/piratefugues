@@ -15,8 +15,8 @@ import eng.Tone;
 import sys.col.Colors;
 import sys.gui.StandardMenu;
 import sys.mat.IntRange;
-import tpf.eng.FiguredTones;
 import tpf.eng.dia.Hepta;
+import tpf.eng.sca.FiguredTones;
 import tpf.eng.sca.KeySignature;
 
 public abstract class FiguredBassInsertMenu extends StandardMenu {

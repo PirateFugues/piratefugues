@@ -7,8 +7,8 @@ import java.util.Map;
 import java.util.SortedSet;
 import java.util.TreeSet;
 
+import eng.Note;
 import sys.dat.UniqueValue;
-import tpf.eng.Note;
 import tpf.eng.mus.ScoreBuffer;
 
 class KernColumn {

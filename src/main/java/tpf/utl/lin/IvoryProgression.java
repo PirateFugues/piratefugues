@@ -12,8 +12,8 @@ import java.util.Set;
 import java.util.SortedMap;
 import java.util.TreeMap;
 
+import eng.Note;
 import sys.dat.BivariateMap;
-import tpf.eng.Note;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreEntry;
 import tpf.eng.mus.Voice;

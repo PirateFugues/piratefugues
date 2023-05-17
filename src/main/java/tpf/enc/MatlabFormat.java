@@ -5,10 +5,10 @@ import java.io.File;
 import java.io.PrintStream;
 import java.util.Map.Entry;
 
+import eng.Note;
 import sys.Filename;
 import sys.mat.IntRange;
 import tpf.ThePirateFugues;
-import tpf.eng.Note;
 import tpf.eng.mus.Pitch;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreArray;

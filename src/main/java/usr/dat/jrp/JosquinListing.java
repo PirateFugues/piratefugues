@@ -6,10 +6,10 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import ch.alpine.bridge.io.HtmlUtf8;
+import eng.Division;
 import sys.DesktopHelper;
 import sys.Filename;
 import tpf.Local;
-import tpf.eng.Division;
 import tpf.eng.mus.Score;
 
 public class JosquinListing {

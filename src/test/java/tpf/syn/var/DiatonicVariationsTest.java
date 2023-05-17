@@ -5,7 +5,7 @@ import java.util.EnumSet;
 
 import org.junit.jupiter.api.Test;
 
-import tpf.eng.Notes;
+import eng.Notes;
 import tpf.eng.sca.KeySignature;
 import tpf.syn.Torrent;
 

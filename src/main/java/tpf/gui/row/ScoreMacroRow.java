@@ -7,8 +7,8 @@ import java.awt.event.MouseEvent;
 import java.awt.geom.Rectangle2D;
 import java.util.Map.Entry;
 
+import eng.Note;
 import sys.mat.IntRange;
-import tpf.eng.Note;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Voice;
 import tpf.syn.Torrent;

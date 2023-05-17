@@ -21,10 +21,10 @@ import javax.swing.JPanel;
 
 import eng.Chord;
 import eng.Natur;
+import eng.Note;
 import eng.Triad;
 import sys.col.Colors;
 import sys.gui.ComponentFactory;
-import tpf.eng.Note;
 import tpf.eng.dia.ChromaticHeptaUnicode;
 import tpf.eng.dia.Hepta;
 import tpf.eng.dia.HeptaFormat;

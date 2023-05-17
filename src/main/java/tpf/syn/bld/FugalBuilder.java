@@ -15,10 +15,10 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.Vector;
 
+import eng.Note;
+import eng.PitchFlow;
 import sys.Manager;
 import sys.mat.IntRange;
-import tpf.eng.Note;
-import tpf.eng.PitchFlow;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Attributes;
 import tpf.eng.mus.Clef;

@@ -9,10 +9,10 @@ import java.awt.Graphics2D;
 import java.awt.event.MouseEvent;
 import java.util.Map.Entry;
 
+import eng.Note;
 import mid.rmi.MidiLocal;
 import sys.col.Colors;
 import sys.mat.IntRange;
-import tpf.eng.Note;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.mus.Attributes;
 import tpf.eng.mus.PitchRange;

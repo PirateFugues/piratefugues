@@ -9,8 +9,8 @@ import java.util.Set;
 import java.util.TreeSet;
 
 import ch.alpine.tensor.ext.Integers;
+import eng.Note;
 import sys.mat.IntRange;
-import tpf.eng.Note;
 import tpf.eng.sca.KeySignature;
 import tpf.prj.ProjectionAttributes;
 import tpf.syn.Torrent;

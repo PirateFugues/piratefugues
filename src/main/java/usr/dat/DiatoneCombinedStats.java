@@ -11,6 +11,7 @@ import java.util.NavigableMap;
 
 import eng.KeyMode;
 import eng.Triad;
+import eng.TriadFormat;
 import sys.dat.BivariateMap;
 import sys.mat.MapComparator;
 import tpf.dat.ScoreIO;
@@ -27,7 +28,6 @@ import tpf.eng.mus.Score;
 import tpf.eng.sca.KeySignature;
 import tpf.eng.tri.ChromaticAscii;
 import tpf.eng.tri.ChromaticFormat;
-import tpf.eng.tri.TriadFormat;
 import tpf.eng.tri.VerbatimFormat;
 import tpf.gui.TicksRange;
 

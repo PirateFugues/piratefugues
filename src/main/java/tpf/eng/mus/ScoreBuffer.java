@@ -7,7 +7,7 @@ import java.util.TreeMap;
 import java.util.stream.Collectors;
 
 import eng.FiguredBass;
-import tpf.eng.Note;
+import eng.Note;
 
 public class ScoreBuffer {
   private SortedMap<Integer, VoiceBuffer> sortedMap = new TreeMap<>();

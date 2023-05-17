@@ -8,10 +8,10 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.StringTokenizer;
 
+import eng.Divisions;
+import eng.Note;
+import eng.Notes;
 import sys.mat.Fraction;
-import tpf.eng.Divisions;
-import tpf.eng.Note;
-import tpf.eng.Notes;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreBuffer;

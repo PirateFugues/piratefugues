@@ -4,7 +4,7 @@ package tpf.mid.gui;
 import java.util.HashMap;
 import java.util.Map;
 
-import tpf.eng.Notes;
+import eng.Notes;
 
 /** converts key codes "qwe...[]\" and "123...0-=" into pitch
  * while "<" and ">" de-/increment octave */

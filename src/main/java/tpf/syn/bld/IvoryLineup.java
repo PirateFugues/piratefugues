@@ -6,7 +6,7 @@ import java.util.Set;
 
 import eng.Chord;
 import eng.Natur;
-import tpf.eng.Note;
+import eng.Note;
 import tpf.eng.sca.KeySignature;
 import tpf.syn.InlayBuffer;
 import tpf.syn.Torrent;

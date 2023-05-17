@@ -11,10 +11,10 @@ import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
 
+import eng.Note;
 import sys.col.Colors;
 import sys.gui.GlyphLayout2;
 import tpf.ThePirateFugues;
-import tpf.eng.Note;
 import tpf.eng.mus.Clef;
 import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Ornament;

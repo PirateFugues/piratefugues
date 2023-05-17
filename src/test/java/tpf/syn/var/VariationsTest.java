@@ -7,7 +7,7 @@ import java.util.TreeSet;
 
 import org.junit.jupiter.api.Test;
 
-import tpf.eng.Notes;
+import eng.Notes;
 import tpf.eng.mus.Score;
 import tpf.eng.sca.KeySignature;
 import tpf.syn.Torrent;

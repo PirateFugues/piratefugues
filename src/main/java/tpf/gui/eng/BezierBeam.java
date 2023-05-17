@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 
-import tpf.eng.Note;
+import eng.Note;
 import tpf.eng.mus.Stem;
 
 final class BezierBeam extends PrintedBeam {

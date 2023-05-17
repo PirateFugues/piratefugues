@@ -2,6 +2,7 @@
 package tpf.eng.tri;
 
 import eng.KeyMode;
+import eng.TriadFormat;
 import tpf.eng.sca.KeySignature;
 
 public enum TriadText {

@@ -4,11 +4,11 @@ package tpf.prj.bas;
 import java.io.File;
 
 import ch.alpine.bridge.io.HtmlUtf8;
+import eng.Division;
 import sys.mat.IntRange;
 import sys.mat.PartitionMap;
 import tpf.Local;
 import tpf.dat.Musedata;
-import tpf.eng.Division;
 
 public class ConditionerReport {
   final Conditioner myConditioner;

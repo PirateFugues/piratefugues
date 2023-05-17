@@ -4,11 +4,11 @@ package usr.ana;
 import java.util.LinkedList;
 import java.util.List;
 
+import eng.Division;
+import eng.Divisions;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
-import tpf.eng.Division;
-import tpf.eng.Divisions;
 import tpf.eng.mus.Score;
 import tpf.utl.Rhythm;
 

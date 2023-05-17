@@ -10,8 +10,8 @@ import java.util.NavigableMap;
 import java.util.NavigableSet;
 import java.util.Optional;
 
+import eng.Note;
 import sys.mat.IntRange;
-import tpf.eng.Note;
 
 public class ScoreJoint1 extends ScoreJoint {
   public ScoreJoint1(List<Voice> myVoices) {

@@ -13,12 +13,12 @@ import java.util.stream.Collectors;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import eng.Triad;
+import eng.TriadFormat;
 import sys.mat.MapComparator;
 import tpf.Local;
 import tpf.eng.sca.KeySignature;
 import tpf.eng.tri.ChromaticFormat;
 import tpf.eng.tri.ChromaticUnicode;
-import tpf.eng.tri.TriadFormat;
 
 public class MomentumReport {
   File root = Local.getInstance().dumpOf(getClass());

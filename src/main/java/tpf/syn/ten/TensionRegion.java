@@ -12,6 +12,7 @@ import java.util.stream.Collectors;
 import eng.Chord;
 import eng.Natur;
 import eng.Triad;
+import eng.TriadFormat;
 import tpf.dat.cad.CadenceStatic;
 import tpf.eng.hrm.Theory;
 import tpf.eng.mus.Joint;
@@ -21,7 +22,6 @@ import tpf.eng.mus.ScoreJoint1;
 import tpf.eng.tri.ChordTranslator;
 import tpf.eng.tri.IntrinsicFormat;
 import tpf.eng.tri.SheafFormat;
-import tpf.eng.tri.TriadFormat;
 
 public class TensionRegion {
   final Score myScore;

@@ -9,10 +9,10 @@ import java.util.List;
 import eng.Chord;
 import eng.Natur;
 import eng.Triad;
+import eng.TriadFormat;
 import tpf.eng.sca.KeySignature;
 import tpf.eng.tri.ChromaticAscii;
 import tpf.eng.tri.ChromaticFormat;
-import tpf.eng.tri.TriadFormat;
 
 // this has to be data driven! call AdaptedTheory!?
 @Deprecated

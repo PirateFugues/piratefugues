@@ -37,10 +37,10 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import eng.Ivory;
+import eng.Note;
 import sys.col.Colors;
 import sys.dat.BivariateMap;
 import sys.gui.ComponentFactory;
-import tpf.eng.Note;
 import tpf.eng.mod.AudioConfiguration;
 import tpf.eng.mod.AudioModel;
 import tpf.eng.mod.VoiceModel;

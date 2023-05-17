@@ -10,9 +10,9 @@ import java.util.NavigableSet;
 import java.util.Set;
 
 import ch.alpine.tensor.ext.Integers;
+import eng.Note;
 import sys.mat.IntRange;
 import sys.mat.IntegerMath;
-import tpf.eng.Note;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Link;
 import tpf.eng.mus.PitchRange;

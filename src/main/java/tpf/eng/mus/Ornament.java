@@ -8,10 +8,10 @@ import java.io.File;
 
 import javax.swing.ImageIcon;
 
+import eng.Note;
 import sys.col.ImageConvert;
 import sys.mat.Fraction;
 import sys.mat.IntRange;
-import tpf.eng.Note;
 import tpf.eng.sca.HeptatonicScale;
 
 /** VERZIERUNGEN - Anmerkungen zu Ornamenten in der Klaviermusik by J. Gedan,

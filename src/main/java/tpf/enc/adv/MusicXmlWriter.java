@@ -13,20 +13,20 @@ import java.util.NavigableMap;
 import java.util.Optional;
 
 import eng.FiguredBass;
+import eng.Meter;
 import eng.Triad;
+import eng.TriadFormat;
 import sys.io.XmlReader;
 import sys.io.XmlWriter;
 import sys.mat.IntRange;
 import tpf.ThePirateFugues;
 import tpf.enc.ExportOptions;
-import tpf.eng.Meter;
 import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;
 import tpf.eng.tri.ChromaticFormat;
 import tpf.eng.tri.MusicXmlChords;
-import tpf.eng.tri.TriadFormat;
 
 /** implementation does NOT support: partial measures; in-between figured-bass */
 public class MusicXmlWriter extends XmlWriter {

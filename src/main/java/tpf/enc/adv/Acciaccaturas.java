@@ -5,7 +5,7 @@ import java.util.Map.Entry;
 import java.util.NavigableMap;
 import java.util.Objects;
 
-import tpf.eng.Note;
+import eng.Note;
 import tpf.eng.dia.Hepta;
 import tpf.eng.dia.HeptaCoverage;
 import tpf.eng.mus.Melody;

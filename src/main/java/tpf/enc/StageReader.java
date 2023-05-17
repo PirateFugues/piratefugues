@@ -10,9 +10,9 @@ import java.util.SortedSet;
 import java.util.TreeMap;
 import java.util.TreeSet;
 
+import eng.Divisions;
 import sys.dat.UniqueValue;
 import sys.mat.IntegerMath;
-import tpf.eng.Divisions;
 import tpf.eng.mus.Score;
 import tpf.eng.sca.KeySignature;
 import tpf.utl.Analysis;

@@ -8,10 +8,10 @@ import java.util.NavigableMap;
 import java.util.Set;
 import java.util.TreeMap;
 
+import eng.Note;
 import eng.Tone;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
-import tpf.eng.Note;
 import tpf.eng.hrm.AmbienceScaleEmitter;
 import tpf.eng.hrm.ScaleEmitter;
 import tpf.eng.mus.Score;

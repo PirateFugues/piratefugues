@@ -6,9 +6,9 @@ import java.util.Map.Entry;
 import java.util.NavigableMap;
 import java.util.TreeMap;
 
+import eng.Division;
+import eng.Divisions;
 import sys.mat.IntRange;
-import tpf.eng.Division;
-import tpf.eng.Divisions;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreArray;
 

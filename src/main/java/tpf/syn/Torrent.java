@@ -3,7 +3,7 @@ package tpf.syn;
 
 import java.util.List;
 
-import tpf.eng.Note;
+import eng.Note;
 import tpf.eng.mus.Attributes;
 import tpf.eng.mus.Melody;
 

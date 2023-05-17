@@ -16,12 +16,13 @@ import javax.swing.ImageIcon;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import eng.Chord;
+import eng.Note;
 import eng.Tone;
+import eng.TriadFormat;
 import sys.col.HuePalette;
 import sys.gui.ComponentFactory;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.eng.Note;
 import tpf.eng.dia.Hepta;
 import tpf.eng.dia.HeptaCoverage;
 import tpf.eng.hrm.ChordCoverage;
@@ -31,7 +32,6 @@ import tpf.eng.mus.Score;
 import tpf.eng.sca.QuintenZirkel;
 import tpf.eng.tri.HarmonicType;
 import tpf.eng.tri.SheafFormat;
-import tpf.eng.tri.TriadFormat;
 import tpf.gui.MeasureCounter;
 import tpf.utl.Normalization;
 

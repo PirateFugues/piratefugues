@@ -10,10 +10,10 @@ import java.util.NavigableMap;
 import java.util.TreeMap;
 import java.util.stream.Stream;
 
+import eng.Note;
+import eng.NoteComparator;
 import sys.mat.IntRange;
 import sys.mat.Ratio;
-import tpf.eng.Note;
-import tpf.eng.NoteComparator;
 
 public class Melody implements Comparable<Melody>, Iterable<Note>, Serializable {
   public List<Note> list = new ArrayList<>();

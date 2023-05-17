@@ -10,8 +10,8 @@ import java.util.Optional;
 import java.util.TreeMap;
 
 import eng.Diatone;
+import eng.Note;
 import eng.Tone;
-import tpf.eng.Note;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreEntry;
 import tpf.eng.mus.ScoreOps;

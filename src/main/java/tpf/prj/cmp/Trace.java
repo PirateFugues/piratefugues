@@ -6,9 +6,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import eng.Note;
+import eng.PitchFlow;
 import sys.mat.IntRange;
-import tpf.eng.Note;
-import tpf.eng.PitchFlow;
 
 // FIXME TPF what does this class do?
 class Trace {

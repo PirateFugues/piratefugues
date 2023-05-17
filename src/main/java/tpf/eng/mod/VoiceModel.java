@@ -9,9 +9,9 @@ import java.util.NavigableMap;
 import java.util.NavigableSet;
 import java.util.TreeMap;
 
+import eng.Note;
 import eng.Tone;
 import mid.Midi;
-import tpf.eng.Note;
 import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.PitchRange;

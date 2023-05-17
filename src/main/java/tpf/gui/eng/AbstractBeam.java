@@ -12,9 +12,9 @@ import java.util.List;
 import java.util.NavigableMap;
 import java.util.TreeMap;
 
+import eng.Divisions;
+import eng.Note;
 import sys.mat.IntRange;
-import tpf.eng.Divisions;
-import tpf.eng.Note;
 import tpf.eng.mus.Stem;
 
 public abstract class AbstractBeam {

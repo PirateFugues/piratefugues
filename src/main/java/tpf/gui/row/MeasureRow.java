@@ -13,11 +13,11 @@ import java.util.List;
 import javax.swing.ButtonGroup;
 import javax.swing.JCheckBox;
 
+import eng.Division;
+import eng.Metric;
 import sys.col.Colors;
 import sys.col.HuePalette;
 import sys.mat.IntRange;
-import tpf.eng.Division;
-import tpf.eng.Metric;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.mus.ScoreEntry;

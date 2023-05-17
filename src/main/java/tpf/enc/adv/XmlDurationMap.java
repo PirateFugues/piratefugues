@@ -10,11 +10,11 @@ import java.util.Map.Entry;
 import java.util.NavigableMap;
 import java.util.TreeMap;
 
+import eng.Division;
+import eng.Note;
 import sys.mat.Fraction;
 import sys.mat.IntRange;
 import sys.mat.Ratio;
-import tpf.eng.Division;
-import tpf.eng.Note;
 
 class XmlDurationMap {
   final Division division;

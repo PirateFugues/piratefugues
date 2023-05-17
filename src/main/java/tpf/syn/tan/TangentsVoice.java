@@ -7,8 +7,8 @@ import java.util.NavigableSet;
 import java.util.TreeMap;
 import java.util.TreeSet;
 
-import tpf.eng.Division;
-import tpf.eng.Note;
+import eng.Division;
+import eng.Note;
 import tpf.eng.mus.Voice;
 import tpf.plg.edt.UniformFlatten;
 import tpf.syn.Torrent;

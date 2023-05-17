@@ -11,9 +11,9 @@ import java.util.EnumSet;
 import java.util.Map.Entry;
 import java.util.NavigableSet;
 
+import eng.Note;
 import sys.col.Colors;
 import sys.gui.MouseUtil;
-import tpf.eng.Note;
 import tpf.eng.mod.ScoreClipboard;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.mus.Score;

@@ -3,7 +3,7 @@ package tpf.syn.tan;
 
 import java.util.Map.Entry;
 
-import tpf.eng.Note;
+import eng.Note;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;
 import tpf.syn.InlayBuffer;

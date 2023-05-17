@@ -14,11 +14,11 @@ import java.util.Set;
 import java.util.StringTokenizer;
 import java.util.regex.Matcher;
 
+import eng.Divisions;
 import sys.dat.UniqueValue;
 import sys.mat.Fraction;
 import sys.mat.IntRange;
 import sys.mat.IntegerMath;
-import tpf.eng.Divisions;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreBuffer;
 import tpf.eng.mus.Voice;

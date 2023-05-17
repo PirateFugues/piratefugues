@@ -8,9 +8,9 @@ import java.util.List;
 import java.util.Map.Entry;
 import java.util.NavigableSet;
 
+import eng.Note;
 import sys.col.HuePalette;
 import sys.mat.IntRange;
-import tpf.eng.Note;
 import tpf.eng.mus.Attributes;
 import tpf.eng.mus.Voice;
 import tpf.syn.Torrent;

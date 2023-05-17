@@ -12,12 +12,12 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import eng.Triad;
+import eng.TriadFormat;
 import sys.Manager;
 import sys.mat.MapComparator;
 import tpf.dat.cad.CadenceResultSet;
 import tpf.dat.cad.CadenceSheaf;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.tri.TriadFormat;
 import tpf.eng.tri.TriadText;
 
 public class CadenceModel {

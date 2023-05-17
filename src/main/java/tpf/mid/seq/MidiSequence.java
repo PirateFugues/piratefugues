@@ -24,10 +24,10 @@ import javax.sound.midi.ShortMessage;
 import javax.sound.midi.Track;
 
 import ch.alpine.owl.math.IntegerLog2;
+import eng.Meter;
 import mid.Midi;
 import sys.mat.IntRange;
 import tpf.ThePirateFugues;
-import tpf.eng.Meter;
 import tpf.eng.mus.LyricsFormatter;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;

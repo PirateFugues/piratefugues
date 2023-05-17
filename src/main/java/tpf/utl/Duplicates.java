@@ -9,10 +9,10 @@ import java.util.Map.Entry;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import eng.Division;
 import eng.Natur;
+import eng.Note;
 import sys.mat.IntRange;
-import tpf.eng.Division;
-import tpf.eng.Note;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreArray;
 import tpf.eng.mus.Voice;

@@ -4,7 +4,7 @@ package tpf.utl;
 import java.util.NavigableMap;
 import java.util.SortedMap;
 
-import tpf.eng.Division;
+import eng.Division;
 import tpf.eng.mus.Joint;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreArray;

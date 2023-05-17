@@ -3,7 +3,7 @@ package usr.vid;
 
 import java.awt.Color;
 
-import tpf.eng.Note;
+import eng.Note;
 
 class NoteVelocity {
   Note myNote;

@@ -10,6 +10,7 @@ import java.util.Optional;
 import java.util.TreeMap;
 
 import eng.KeyMode;
+import eng.Note;
 import tpf.dat.Canon;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;
@@ -21,7 +22,6 @@ import tpf.enc.ExportOptions;
 import tpf.enc.adv.LilypondHeader;
 import tpf.enc.adv.LilypondScore;
 import tpf.enc.adv.LilypondWriter;
-import tpf.eng.Note;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;
 import tpf.syn.Torrent;

@@ -3,6 +3,7 @@ package tpf.eng.tri;
 
 import eng.Tone;
 import eng.Triad;
+import eng.TriadFormat;
 import tpf.eng.sca.KeySignature;
 import tpf.eng.sca.Scale;
 

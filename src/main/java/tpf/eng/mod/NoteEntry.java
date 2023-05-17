@@ -1,8 +1,8 @@
 // code by jph
 package tpf.eng.mod;
 
+import eng.Note;
 import mid.Midi;
-import tpf.eng.Note;
 
 class NoteEntry {
   final int prev_ticks;

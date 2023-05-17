@@ -16,6 +16,7 @@ import java.util.TreeSet;
 import java.util.stream.Collectors;
 
 import eng.Triad;
+import eng.TriadFormat;
 import sys.dat.UniqueValue;
 import sys.mat.IntRange;
 import tpf.eng.hrm.ChordLookup;
@@ -32,7 +33,6 @@ import tpf.eng.mus.ScoreMerge;
 import tpf.eng.sca.KeySignature;
 import tpf.eng.tri.ChromaticAscii;
 import tpf.eng.tri.ChromaticFormat;
-import tpf.eng.tri.TriadFormat;
 import tpf.gui.row.TowerBuilderRow;
 import tpf.prj.JointProjection;
 import tpf.prj.Order0RawProjection;

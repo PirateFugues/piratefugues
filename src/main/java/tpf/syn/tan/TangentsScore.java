@@ -12,9 +12,9 @@ import java.util.Set;
 import java.util.SortedSet;
 import java.util.TreeSet;
 
+import eng.Division;
+import eng.Note;
 import sys.mat.Fraction;
-import tpf.eng.Division;
-import tpf.eng.Note;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreEntry;
 import tpf.eng.mus.Voice;

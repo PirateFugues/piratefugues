@@ -7,8 +7,8 @@ import javax.sound.midi.InvalidMidiDataException;
 import javax.sound.midi.ShortMessage;
 import javax.sound.midi.Track;
 
+import eng.Note;
 import mid.Midi;
-import tpf.eng.Note;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;
 import tpf.syn.Torrent;

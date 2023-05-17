@@ -12,6 +12,7 @@ import java.util.Random;
 import java.util.TreeMap;
 import java.util.function.BiFunction;
 
+import eng.Note;
 import eng.Triad;
 import mid.Midi;
 import mid.rmi.MidiLocal;
@@ -21,7 +22,6 @@ import sys.mat.IntRange;
 import sys.mat.IntRanges;
 import sys.mat.TwoLists;
 import tpf.HcSvntDracones;
-import tpf.eng.Note;
 import tpf.eng.dia.Hepta;
 import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Joint;

@@ -10,7 +10,7 @@ import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.util.List;
 
-import tpf.eng.Note;
+import eng.Note;
 import tpf.eng.mus.Stem;
 import tpf.gui.GlobalSwitch;
 

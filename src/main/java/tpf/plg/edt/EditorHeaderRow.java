@@ -16,10 +16,10 @@ import java.util.NavigableSet;
 import java.util.SortedMap;
 
 import eng.Chord;
+import eng.Note;
+import eng.Notes;
 import eng.Triad;
 import sys.col.Colors;
-import tpf.eng.Note;
-import tpf.eng.Notes;
 import tpf.eng.hrm.Theory;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.mus.Score;

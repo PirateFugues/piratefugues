@@ -4,8 +4,8 @@ package tpf.plg.edt;
 import java.util.Map.Entry;
 import java.util.Set;
 
+import eng.Note;
 import tpf.dat.Tag;
-import tpf.eng.Note;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreEntry;

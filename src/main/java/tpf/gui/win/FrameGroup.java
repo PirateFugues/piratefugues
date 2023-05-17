@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Map.Entry;
 import java.util.Optional;
 
-import tpf.eng.Note;
+import eng.Note;
 import tpf.eng.mod.TagModel;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.mus.Voice;

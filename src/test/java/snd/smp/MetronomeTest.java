@@ -2,7 +2,7 @@ package snd.smp;
 
 import org.junit.jupiter.api.Test;
 
-import tpf.eng.Division;
+import eng.Division;
 
 class MetronomeTest {
   @Test

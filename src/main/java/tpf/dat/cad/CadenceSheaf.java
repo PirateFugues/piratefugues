@@ -13,9 +13,9 @@ import java.util.Map.Entry;
 
 import eng.KeyMode;
 import eng.Triad;
+import eng.TriadTransition;
 import sys.dat.BivariateMap;
 import sys.mat.MapComparator;
-import tpf.eng.TriadTransition;
 import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.hrm.HarmonicProjection;
 import tpf.eng.hrm.HarmonicSequence;

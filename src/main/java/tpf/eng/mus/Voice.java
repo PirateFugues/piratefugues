@@ -11,11 +11,11 @@ import java.util.TreeMap;
 import java.util.stream.Stream;
 
 import eng.FiguredBass;
+import eng.Note;
 import sys.Manager;
 import sys.mat.IntRange;
 import sys.mat.MapOperations;
 import sys.mat.Ratio;
-import tpf.eng.Note;
 import tpf.eng.mod.ClipboardMap;
 import tpf.syn.Torrent;
 

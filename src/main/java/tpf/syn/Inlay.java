@@ -13,8 +13,8 @@ import java.util.TreeSet;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import eng.Note;
 import sys.mat.IntRange;
-import tpf.eng.Note;
 import tpf.eng.mus.Relation;
 import tpf.plg.Plugin;
 

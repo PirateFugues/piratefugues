@@ -9,10 +9,10 @@ import java.io.Writer;
 import java.util.Map.Entry;
 
 import eng.FiguredBass;
+import eng.Note;
 import eng.Triad;
 import sys.Manager;
 import sys.mat.IntRange;
-import tpf.eng.Note;
 import tpf.eng.dia.Hepta;
 import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Ornament;

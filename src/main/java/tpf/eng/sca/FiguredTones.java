@@ -1,14 +1,14 @@
 // code by jph
-package tpf.eng;
+package tpf.eng.sca;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
 import eng.Figure;
 import eng.FiguredBass;
+import eng.Note;
 import eng.Suffix;
 import eng.Tone;
-import tpf.eng.sca.KeySignature;
 
 public class FiguredTones {
   public final KeySignature keySignature;

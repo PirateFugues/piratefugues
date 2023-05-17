@@ -9,8 +9,8 @@ import java.util.Map;
 import javax.swing.JOptionPane;
 import javax.swing.JToggleButton;
 
+import eng.Harmony;
 import sys.mat.IntRange;
-import tpf.eng.Harmony;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.sub.ConditionerSubscriber;
 import tpf.gui.row.AbstractRow;

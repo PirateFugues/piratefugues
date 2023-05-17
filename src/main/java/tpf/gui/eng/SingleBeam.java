@@ -4,7 +4,7 @@ package tpf.gui.eng;
 import java.awt.Graphics2D;
 import java.util.List;
 
-import tpf.eng.Note;
+import eng.Note;
 
 class SingleBeam extends AbstractBeam {
   SingleBeam(AbstractRender abstractRender, RenderAttributes renderAttributes) {

@@ -11,6 +11,7 @@ import java.util.Map.Entry;
 import java.util.Set;
 
 import eng.KeyMode;
+import eng.Note;
 import sys.Manager;
 import sys.col.Colors;
 import sys.gui.ImageExport;
@@ -18,7 +19,6 @@ import sys.mat.IntRange;
 import tpf.Local;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.eng.Note;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.mus.Score;

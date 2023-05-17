@@ -1,7 +1,7 @@
 // code by jph
 package tpf.eng.sca;
 
-import tpf.eng.Note;
+import eng.Note;
 import tpf.eng.dia.Hepta;
 import tpf.syn.Torrent;
 

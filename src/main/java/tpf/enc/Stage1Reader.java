@@ -8,9 +8,9 @@ import java.util.Map.Entry;
 import java.util.SortedMap;
 import java.util.StringTokenizer;
 
+import eng.Note;
+import eng.Notes;
 import sys.mat.IntRange;
-import tpf.eng.Note;
-import tpf.eng.Notes;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreBuffer;
 

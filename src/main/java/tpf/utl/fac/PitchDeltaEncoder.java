@@ -5,8 +5,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import eng.Natur;
-import tpf.eng.Note;
-import tpf.eng.PitchFlow;
+import eng.Note;
+import eng.PitchFlow;
 import tpf.eng.mus.Relation;
 import tpf.eng.sca.ChromaticScale;
 import tpf.syn.Torrent;

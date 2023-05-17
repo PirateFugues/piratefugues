@@ -6,7 +6,7 @@ import java.util.Map.Entry;
 
 import org.junit.jupiter.api.Test;
 
-import tpf.eng.Division;
+import eng.Division;
 
 class XmlDurationMapTest {
   @Test

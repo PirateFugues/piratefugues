@@ -9,7 +9,7 @@ import java.util.Map.Entry;
 import java.util.Optional;
 import java.util.stream.Stream;
 
-import tpf.eng.Note;
+import eng.Note;
 import tpf.gui.TicksRange;
 import tpf.syn.Torrent;
 

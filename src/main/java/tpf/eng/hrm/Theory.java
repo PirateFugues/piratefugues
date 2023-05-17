@@ -11,9 +11,9 @@ import java.util.stream.Collectors;
 
 import ch.alpine.tensor.ext.Integers;
 import eng.Chord;
+import eng.Harmony;
 import eng.Natur;
 import eng.Triad;
-import tpf.eng.Harmony;
 import tpf.eng.sca.KeySignature;
 
 /** chords other than covered by Theory are:

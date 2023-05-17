@@ -8,9 +8,9 @@ import java.util.stream.Collectors;
 
 import eng.Diatone;
 import eng.Natur;
+import eng.Note;
 import sys.mat.IntRange;
 import sys.mat.Ratio;
-import tpf.eng.Note;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreArray;
 import tpf.eng.mus.ScoreJoint0;

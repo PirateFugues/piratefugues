@@ -10,6 +10,7 @@ import java.util.stream.Collectors;
 
 import javax.swing.ImageIcon;
 
+import eng.Division;
 import sys.gui.ComponentFactory;
 import sys.mat.FriendlyFormat;
 import sys.mat.IntRange;
@@ -17,7 +18,6 @@ import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.sum.OverviewHtml;
-import tpf.eng.Division;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreArray;
 import tpf.eng.mus.Voice;

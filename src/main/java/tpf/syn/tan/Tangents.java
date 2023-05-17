@@ -1,10 +1,10 @@
 // code by jph
 package tpf.syn.tan;
 
+import eng.Division;
+import eng.Note;
 import sys.mat.Fraction;
 import sys.mat.Primes;
-import tpf.eng.Division;
-import tpf.eng.Note;
 
 /** Tangents encodes the relative difference between a successive Note pair:
  * location of transition

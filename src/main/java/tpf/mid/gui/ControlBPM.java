@@ -24,11 +24,11 @@ import javax.swing.SwingConstants;
 
 import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.awt.LazyMouseListener;
+import eng.TpfStatics;
 import mid.rmi.MidiLocal;
 import sys.gui.ComponentFactory;
 import tpf.dat.Tag;
 import tpf.dat.TempoDatabase;
-import tpf.eng.Metric;
 import tpf.eng.mus.Score;
 
 public abstract class ControlBPM {
@@ -120,7 +120,7 @@ public abstract class ControlBPM {
     String string = "\u2669=" + String.format("%5.1f", bpm).trim();
     Score score = getScore();
     if (score != null)
-      string += " " + Metric.friendlyTime(score.seconds());
+      string += " " + TpfStatics.friendlyTime(score.seconds());
     jLabel.setText(string);
   }
 

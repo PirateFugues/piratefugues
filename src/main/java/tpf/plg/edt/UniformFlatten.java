@@ -4,7 +4,7 @@ package tpf.plg.edt;
 import java.util.Map.Entry;
 import java.util.function.Consumer;
 
-import tpf.eng.Note;
+import eng.Note;
 import tpf.eng.mus.Voice;
 import tpf.eng.mus.VoiceBuffer;
 import tpf.syn.Torrent;

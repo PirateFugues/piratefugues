@@ -13,8 +13,8 @@ import java.util.stream.Stream;
 
 import eng.Ivory;
 import eng.Natur;
+import eng.Note;
 import eng.Tone;
-import tpf.eng.Note;
 import tpf.syn.Torrent;
 
 /** methods are final to prevent confusion

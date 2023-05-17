@@ -11,6 +11,7 @@ import ch.alpine.tensor.img.ColorDataLists;
 import eng.Chord;
 import eng.KeyMode;
 import eng.Triad;
+import eng.TriadFormat;
 import sys.col.HuePalette;
 import tpf.Local;
 import tpf.eng.hrm.Theory;
@@ -22,7 +23,6 @@ import tpf.eng.tri.HarmonicType;
 import tpf.eng.tri.IntrinsicFormat;
 import tpf.eng.tri.LilypondTriads;
 import tpf.eng.tri.SheafFormat;
-import tpf.eng.tri.TriadFormat;
 import tpf.eng.tri.VerbatimFormat;
 import tpf.gui.GlobalSwitch;
 

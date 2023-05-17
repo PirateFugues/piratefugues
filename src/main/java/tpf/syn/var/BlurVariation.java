@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
-import tpf.eng.Note;
+import eng.Note;
 import tpf.eng.sca.Scale;
 import tpf.syn.Torrent;
 

@@ -10,11 +10,11 @@ import java.util.Set;
 import java.util.SortedMap;
 import java.util.TreeMap;
 
+import eng.Division;
 import mid.Midi;
 import sys.Manager;
 import sys.mat.IntRange;
 import tpf.HcSvntDracones;
-import tpf.eng.Division;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Joint;
 import tpf.eng.mus.Relation;

@@ -17,12 +17,12 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
+import eng.Division;
+import eng.Divisions;
+import eng.Meter;
+import eng.Metric;
 import sys.gui.ComponentFactory;
 import sys.gui.SpinnerLabel;
-import tpf.eng.Division;
-import tpf.eng.Divisions;
-import tpf.eng.Meter;
-import tpf.eng.Metric;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Score;
 import tpf.plg.LayoutUtils;
@@ -119,7 +119,7 @@ class MeasureGrid extends PanelGrid {
         JButton jButton = LayoutUtils.getJButton("icon.x" + factor + ".png");
         int final_factor = factor;
         jButton.addActionListener(actionEvent -> {
-          if (Metric.canStretch(scoreModel.myScore, final_factor)) {
+          if (Timescale.canStretch(scoreModel.myScore, final_factor)) {
             Timescale.stretch(scoreModel.myScore, final_factor);
             recomputeDivision(scoreModel.myScore.measure());
             scoreModel.notifyMeasureSubscribers();

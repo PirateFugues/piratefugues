@@ -12,10 +12,10 @@ import java.util.TreeSet;
 
 import eng.Figure;
 import eng.FiguredBass;
+import eng.Note;
+import eng.Notes;
 import eng.Suffix;
 import sys.mat.TokenStream;
-import tpf.eng.Note;
-import tpf.eng.Notes;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreBuffer;
 import tpf.eng.mus.ScoreEntry;

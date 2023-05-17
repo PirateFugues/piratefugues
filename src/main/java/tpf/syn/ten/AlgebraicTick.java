@@ -1,8 +1,8 @@
 // code by jph
 package tpf.syn.ten;
 
+import eng.Division;
 import sys.mat.Fraction;
-import tpf.eng.Division;
 
 /** fractional location in score
  * the denominator is score.measure

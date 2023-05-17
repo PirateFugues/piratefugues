@@ -16,6 +16,7 @@ import javax.swing.JPopupMenu;
 import javax.swing.JToggleButton;
 import javax.swing.JToolBar;
 
+import eng.Note;
 import sys.gui.ComponentFactory;
 import sys.gui.SpinnerLabel;
 import sys.mat.IntRange;
@@ -24,7 +25,6 @@ import tpf.dat.Exports;
 import tpf.dat.Tag;
 import tpf.enc.Encoding;
 import tpf.enc.ExportParam;
-import tpf.eng.Note;
 import tpf.eng.mod.ScoreClipboard;
 import tpf.eng.mod.TagModel;
 import tpf.eng.mod.VoiceModel;

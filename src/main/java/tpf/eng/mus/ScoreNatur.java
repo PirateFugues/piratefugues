@@ -13,8 +13,8 @@ import java.util.stream.Collectors;
 import eng.Figure;
 import eng.FiguredBass;
 import eng.Natur;
-import tpf.eng.FiguredTones;
-import tpf.eng.Note;
+import eng.Note;
+import tpf.eng.sca.FiguredTones;
 import tpf.eng.sca.KeySignature;
 
 /** purpose of class is to help compute chord coverage
