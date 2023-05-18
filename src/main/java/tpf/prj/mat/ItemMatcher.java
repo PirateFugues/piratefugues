@@ -1,11 +1,11 @@
 // code by jph
 package tpf.prj.mat;
 
+import eng.ScoreEntry;
 import tpf.dat.CachedVisitor;
 import tpf.dat.Tag;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreEntry;
 import tpf.gui.TicksRange;
 import tpf.plg.Plugin;
 

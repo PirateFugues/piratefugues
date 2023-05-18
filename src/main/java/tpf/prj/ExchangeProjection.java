@@ -5,10 +5,10 @@ import java.util.Collection;
 import java.util.Map.Entry;
 import java.util.stream.Collectors;
 
+import eng.Joint;
 import eng.Relation;
+import eng.ScoreEntry;
 import sys.mat.IntRange;
-import tpf.eng.mus.Joint;
-import tpf.eng.mus.ScoreEntry;
 import tpf.eng.mus.ScoreJoint;
 import tpf.eng.mus.ScoreJoint1;
 import tpf.prj.bas.Conditioner;

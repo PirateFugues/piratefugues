@@ -20,6 +20,7 @@ import eng.Link;
 import eng.Note;
 import eng.PitchFlow;
 import eng.Relation;
+import eng.ScoreArray;
 import sys.Manager;
 import sys.mat.IntRange;
 import tpf.eng.mod.ScoreModel;
@@ -27,7 +28,7 @@ import tpf.eng.mus.Attributes;
 import tpf.eng.mus.Clef;
 import tpf.eng.mus.PitchRange;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreArray;
+import tpf.eng.mus.ScoreArrays;
 import tpf.gui.TicksRange;
 import tpf.prj.Projection;
 import tpf.prj.ProjectionAttributes;
@@ -149,7 +150,8 @@ public class FugalBuilder extends StackBuilder {
       for (ScoreArray scoreArray : tower.myFilter) {
         Contrapunct contrapunct = new Contrapunct();
         for (Seed seed : seedSet)
-          contrapunct.list.add(scoreArray.get(keySignature, seed.scoreEntry.voice(), seed.scoreEntry.ticks() - tower.ticks_offset, getFerry(tower)));
+          contrapunct.list
+              .add(ScoreArrays.get(scoreArray, keySignature, seed.scoreEntry.voice(), seed.scoreEntry.ticks() - tower.ticks_offset, getFerry(tower)));
         vector.add(contrapunct);
       }
     }
@@ -266,7 +268,7 @@ public class FugalBuilder extends StackBuilder {
       if (seedSelected != null) {
         Score score = scoreModel.myScore;
         ScoreArray scoreArray = tower.getSelectedArray();
-        List<Note> list = scoreArray.get(score.keySignature, voice, seedSelected.scoreEntry.ticks() - tower.ticks_offset, length).list;
+        List<Note> list = ScoreArrays.get(scoreArray, score.keySignature, voice, seedSelected.scoreEntry.ticks() - tower.ticks_offset, length).list;
         if (3 < list.size()) {
           // ???
           // Torrent myTorrent = myScore.myRepertoire.appendEmpty();

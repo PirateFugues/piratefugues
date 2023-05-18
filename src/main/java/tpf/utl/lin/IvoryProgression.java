@@ -13,9 +13,9 @@ import java.util.SortedMap;
 import java.util.TreeMap;
 
 import eng.Note;
+import eng.ScoreEntry;
 import sys.dat.BivariateMap;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreEntry;
 import tpf.eng.mus.Voice;
 
 public class IvoryProgression {

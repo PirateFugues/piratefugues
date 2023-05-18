@@ -9,10 +9,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import eng.Joint;
 import eng.Link;
 import eng.Relation;
 import eng.Tone;
-import tpf.eng.mus.Joint;
 import tpf.eng.sub.SubscriberList;
 
 /** shall not have an a priori pitch limitation */

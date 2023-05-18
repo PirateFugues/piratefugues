@@ -6,9 +6,9 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 
+import eng.ScoreArray;
 import sys.mat.IntRange;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.mus.ScoreArray;
 import tpf.prj.ContainsProjection;
 import tpf.prj.Projection;
 import tpf.prj.ProjectionAttributes;

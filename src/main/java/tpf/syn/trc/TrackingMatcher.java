@@ -5,12 +5,13 @@ import java.util.List;
 import java.util.NavigableMap;
 
 import eng.KeySignature;
+import eng.ScoreArray;
+import eng.ScoreEntry;
 import eng.Tone;
 import tpf.dat.Tag;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreArray;
-import tpf.eng.mus.ScoreEntry;
+import tpf.eng.mus.ScoreArrays;
 import tpf.gui.TicksRange;
 import tpf.plg.Plugin;
 import tpf.prj.mat.ItemMatcher;
@@ -32,7 +33,7 @@ public class TrackingMatcher extends ItemMatcher {
   @Override
   protected void protected_visit(Tag tag, Score score) {
     Normalization.keySignature0(score);
-    ScoreArray scoreArray = ScoreArray.create(score);
+    ScoreArray scoreArray = ScoreArrays.create(score);
     NavigableMap<ScoreEntry, TrackingCurve> navigableMap = TrackingUtils.project(scoreArray, tracking_length);
     navigableMap.entrySet().stream() //
         .filter(myEntry -> myEntry.getValue().equals(trackingCurve)) //

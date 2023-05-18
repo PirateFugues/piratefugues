@@ -8,9 +8,10 @@ import java.util.TreeMap;
 
 import eng.Division;
 import eng.Divisions;
+import eng.ScoreArray;
 import sys.mat.IntRange;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreArray;
+import tpf.eng.mus.ScoreArrays;
 
 // ??? many functions require 5, 7
 public class StaticDivision {
@@ -34,7 +35,7 @@ public class StaticDivision {
   public static Division estimateDivision(Score myScore, int measure, List<String> myDebug) {
     List<Division> myDivisionList = Divisions.all(measure);
     int[] myInt = new int[measure];
-    ScoreArray myScoreArray = ScoreArray.create(myScore);
+    ScoreArray myScoreArray = ScoreArrays.create(myScore);
     for (Entry<Integer, Integer> myEntry : getHitCount(myScoreArray).entrySet())
       myInt[myEntry.getKey() % measure] += myEntry.getValue();
     double cmp = 0;

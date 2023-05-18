@@ -3,10 +3,10 @@ package tpf.utl.fac;
 
 import java.util.Map.Entry;
 
+import eng.ScoreEntry;
 import tpf.dat.Tag;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreEntry;
 import tpf.eng.mus.Voice;
 import tpf.gui.TicksRange;
 import tpf.plg.Plugin;

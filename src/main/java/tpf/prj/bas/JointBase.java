@@ -4,7 +4,7 @@ package tpf.prj.bas;
 import java.util.HashMap;
 import java.util.Map;
 
-import tpf.eng.mus.Joint;
+import eng.Joint;
 import tpf.eng.mus.ScoreJoint;
 import tpf.prj.JointProjection;
 import tpf.prj.ScoreImages;

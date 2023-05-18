@@ -4,9 +4,9 @@ package tpf.prj;
 import java.util.List;
 import java.util.Map.Entry;
 
+import eng.Joint;
+import eng.ScoreArray;
 import sys.mat.IntRange;
-import tpf.eng.mus.Joint;
-import tpf.eng.mus.ScoreArray;
 import tpf.eng.mus.ScoreJoint;
 import tpf.eng.mus.ScoreJoint0;
 

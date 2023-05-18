@@ -3,12 +3,12 @@ package tpf.prj.bas;
 
 import java.util.Map.Entry;
 
+import eng.Joint;
+import eng.ScoreEntry;
 import sys.mat.Fraction;
 import tpf.dat.Tag;
-import tpf.eng.mus.Joint;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreArray;
-import tpf.eng.mus.ScoreEntry;
+import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.ScoreJoint;
 import tpf.gui.TicksRange;
 import tpf.prj.JointProjection;
@@ -29,7 +29,7 @@ public class JointMatcher extends ItemMatcher {
   @Override
   public void protected_visit(Tag tag, Score score) {
     Normalization.keySignature0(score);
-    ScoreJoint scoreJoint = jointProjection.project(new ScoreImages(score, ScoreArray.create(score), null));
+    ScoreJoint scoreJoint = jointProjection.project(new ScoreImages(score, ScoreArrays.create(score), null));
     for (Entry<Integer, Joint> entry : scoreJoint.navigableMap.entrySet())
       if (entry.getValue().equals(myJoint)) {
         int ticks = entry.getKey();

@@ -1,7 +1,7 @@
 // code by jph
 package tpf.utl.fac;
 
-import tpf.eng.mus.ScoreEntry;
+import eng.ScoreEntry;
 import tpf.syn.Torrent;
 
 public class TorrentEntry extends ScoreEntry {

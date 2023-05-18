@@ -1,8 +1,8 @@
 // code by jph
 package tpf.syn.bld;
 
-import tpf.eng.mus.Joint;
-import tpf.eng.mus.ScoreArray;
+import eng.Joint;
+import eng.ScoreArray;
 
 public class UndoInfo {
   ScoreArray scoreArray = null;

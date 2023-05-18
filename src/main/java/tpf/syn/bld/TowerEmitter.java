@@ -13,8 +13,8 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-import tpf.eng.mus.ScoreArray;
-import tpf.eng.mus.ScoreEntry;
+import eng.ScoreArray;
+import eng.ScoreEntry;
 import tpf.gui.TicksRange;
 import tpf.prj.bas.Condition;
 import tpf.prj.bas.Conditioner;

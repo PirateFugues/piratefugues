@@ -3,13 +3,11 @@ package tpf.prj.cmp;
 
 import java.util.HashSet;
 import java.util.Map.Entry;
-
-import eng.Relation;
-
 import java.util.Set;
 
-import tpf.eng.mus.Joint;
-import tpf.eng.mus.ScoreArray;
+import eng.Joint;
+import eng.Relation;
+import eng.ScoreArray;
 import tpf.eng.mus.ScoreJoint;
 import tpf.eng.mus.ScoreJoint0;
 import tpf.syn.Tower;

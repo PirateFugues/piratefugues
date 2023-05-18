@@ -12,6 +12,7 @@ import java.util.stream.Collectors;
 
 import eng.Figure;
 import eng.FiguredBass;
+import eng.Joint;
 import eng.KeySignature;
 import eng.Natur;
 import eng.Note;

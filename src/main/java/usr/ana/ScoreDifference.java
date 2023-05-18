@@ -4,19 +4,20 @@ package usr.ana;
 import java.io.File;
 import java.util.Map.Entry;
 
+import eng.Joint;
+import eng.ScoreArray;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.eng.mus.Joint;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreArray;
+import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.ScoreJoint;
 import tpf.eng.mus.ScoreJoint1;
 import tpf.gui.MeasureCounter;
 
 class ScoreDifference {
   public ScoreDifference(Score myScoreA, Score myScoreB) {
-    ScoreArray myScoreArrayA = ScoreArray.create(myScoreA);
-    ScoreArray myScoreArrayB = ScoreArray.create(myScoreB);
+    ScoreArray myScoreArrayA = ScoreArrays.create(myScoreA);
+    ScoreArray myScoreArrayB = ScoreArrays.create(myScoreB);
     ScoreJoint myScoreJointA = new ScoreJoint1(myScoreArrayA, 0, myScoreArrayA.ticks());
     ScoreJoint myScoreJointB = new ScoreJoint1(myScoreArrayB, 0, myScoreArrayB.ticks());
     MeasureCounter myMeasureCounter = MeasureCounter.createFor(myScoreA);

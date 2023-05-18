@@ -5,9 +5,9 @@ import java.util.HashSet;
 import java.util.Map.Entry;
 import java.util.Set;
 
-import tpf.eng.mus.Joint;
+import eng.Joint;
+import eng.ScoreArray;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreArray;
 import tpf.eng.mus.ScoreJoint;
 import tpf.prj.JointProjection;
 import tpf.prj.ScoreImages;

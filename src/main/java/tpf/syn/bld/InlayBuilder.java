@@ -19,14 +19,14 @@ import java.util.TreeSet;
 import java.util.stream.Collectors;
 
 import ch.alpine.subare.util.RandomChoice;
+import eng.ScoreArray;
+import eng.ScoreEntry;
 import sys.Manager;
 import sys.mat.IntRange;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.Snapshot;
 import tpf.eng.mus.Repertoire;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreArray;
-import tpf.eng.mus.ScoreEntry;
 import tpf.gui.TicksRange;
 import tpf.prj.bas.Condition;
 import tpf.prj.bas.Conditioner;

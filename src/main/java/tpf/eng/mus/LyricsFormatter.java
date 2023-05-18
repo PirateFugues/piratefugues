@@ -51,7 +51,7 @@ public class LyricsFormatter {
 
   public Stream<LyricString> getStream(int pass) {
     return list.stream() //
-        .filter(myLyricString -> myLyricString.pass == pass);
+        .filter(lyricString -> lyricString.pass == pass);
   }
 
   public NavigableMap<Integer, String> getMap(int pass) {

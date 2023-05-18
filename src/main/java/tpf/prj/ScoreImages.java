@@ -4,9 +4,9 @@ package tpf.prj;
 import java.util.ArrayList;
 import java.util.List;
 
+import eng.ScoreArray;
 import sys.mat.IntRange;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreArray;
 
 /** ScoreImages holds all the information to perform the projections on a {@link ScoreArray}.
  * 

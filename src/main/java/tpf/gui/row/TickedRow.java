@@ -29,13 +29,13 @@ import java.util.Set;
 
 import javax.swing.JViewport;
 
+import eng.ScoreEntry;
 import sys.col.Colors;
 import sys.gui.MouseUtil;
 import sys.mat.IntRange;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.mus.Attributes;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreEntry;
 import tpf.gui.GlobalSwitch;
 import tpf.gui.TicksRange;
 import tpf.gui.ttf.LyricsFont;

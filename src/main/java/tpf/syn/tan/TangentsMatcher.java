@@ -1,10 +1,10 @@
 // code by jph
 package tpf.syn.tan;
 
+import eng.ScoreEntry;
 import sys.mat.Fraction;
 import tpf.dat.Tag;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreEntry;
 import tpf.gui.TicksRange;
 import tpf.prj.mat.ItemMatcher;
 

@@ -19,11 +19,11 @@ import java.util.NavigableSet;
 import java.util.TreeMap;
 import java.util.stream.Stream;
 
+import eng.Joint;
+import eng.ScoreEntry;
 import sys.col.Colors;
 import sys.mat.IntRange;
-import tpf.eng.mus.Joint;
 import tpf.eng.mus.JointDecomposition;
-import tpf.eng.mus.ScoreEntry;
 import tpf.eng.mus.ScoreJoint;
 import tpf.gui.TicksRange;
 import tpf.prj.BooleanProjection;

@@ -11,6 +11,7 @@ import eng.Harmony;
 import eng.KeyMode;
 import eng.KeySignature;
 import eng.Natur;
+import eng.ScoreEntry;
 import sys.Manager;
 import sys.mat.Fraction;
 import tpf.Local;
@@ -21,8 +22,7 @@ import tpf.dat.Tag;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreArray;
-import tpf.eng.mus.ScoreEntry;
+import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.Voice;
 import tpf.prj.BooleanProjection;
 import tpf.prj.JointProjection;
@@ -112,7 +112,7 @@ class SchemelliStats {
     for (Tag myTag : myList) {
       Score myScore = ScoreIO.read(myTag);
       BooleanProjection myBooleanProjection = (BooleanProjection) Condition.Handling.getProjection();
-      ScoreImages myScoreImages = ScoreImages.create(myScore, ScoreArray.create(myScore), 0);
+      ScoreImages myScoreImages = ScoreImages.create(myScore, ScoreArrays.create(myScore), 0);
       myBooleanProjection.update(myScoreImages);
       int size = myBooleanProjection.navigableMap.size();
       if (size == 0)

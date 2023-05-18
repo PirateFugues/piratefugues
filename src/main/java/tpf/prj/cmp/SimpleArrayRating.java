@@ -1,7 +1,7 @@
 // code by jph
 package tpf.prj.cmp;
 
-import tpf.eng.mus.ScoreArray;
+import eng.ScoreArray;
 import tpf.syn.Tower;
 
 abstract class SimpleArrayRating extends AbstractRating {

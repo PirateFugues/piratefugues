@@ -14,11 +14,11 @@ import eng.Figure;
 import eng.FiguredBass;
 import eng.Note;
 import eng.Notes;
+import eng.ScoreEntry;
 import eng.Suffix;
 import sys.mat.TokenStream;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreBuffer;
-import tpf.eng.mus.ScoreEntry;
 import tpf.utl.Timeshift;
 
 /** only Stanford format that encodes figured bass */

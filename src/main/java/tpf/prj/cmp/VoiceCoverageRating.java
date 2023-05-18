@@ -1,8 +1,8 @@
 // code by jph
 package tpf.prj.cmp;
 
+import eng.ScoreArray;
 import sys.mat.IntRange;
-import tpf.eng.mus.ScoreArray;
 import tpf.syn.Tower;
 
 /** counts the number of ticks that are occupied with notes */

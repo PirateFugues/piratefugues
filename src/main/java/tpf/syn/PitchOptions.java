@@ -9,8 +9,8 @@ import java.util.NavigableSet;
 import java.util.TreeSet;
 
 import eng.Relation;
+import eng.ScoreArray;
 import sys.mat.IntRange;
-import tpf.eng.mus.ScoreArray;
 
 public class PitchOptions {
   public final int total_ticks;

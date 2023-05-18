@@ -13,6 +13,7 @@ import java.util.Set;
 import java.util.stream.Stream;
 
 import ch.alpine.bridge.io.HtmlUtf8;
+import eng.Joint;
 import eng.KeyMode;
 import eng.Natur;
 import eng.Relation;
@@ -20,7 +21,6 @@ import sys.mat.IntRange;
 import tpf.Local;
 import tpf.dat.Canon;
 import tpf.dat.Musedata;
-import tpf.eng.mus.Joint;
 import tpf.prj.bas.Conditioner;
 import tpf.prj.bas.Order1DivBase;
 import usr.dat.sum.CanonConstants;

@@ -1,9 +1,9 @@
 // code by jph
 package tpf.prj.cmp;
 
+import eng.ScoreArray;
 import sys.mat.IntRange;
 import sys.mat.Ratio;
-import tpf.eng.mus.ScoreArray;
 import tpf.syn.Tower;
 
 /** The pitch level corresponds to the average of the pitches in a {@link ScoreArray}.

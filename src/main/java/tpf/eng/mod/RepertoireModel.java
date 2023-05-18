@@ -7,8 +7,8 @@ import java.util.List;
 import java.util.Map.Entry;
 import java.util.NavigableMap;
 
+import eng.ScoreEntry;
 import tpf.eng.mus.Repertoire;
-import tpf.eng.mus.ScoreEntry;
 import tpf.eng.mus.Voice;
 import tpf.plg.edt.UniformFlatten;
 import tpf.syn.Torrent;

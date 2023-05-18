@@ -30,6 +30,7 @@ import eng.KeySignature;
 import eng.Natur;
 import eng.Note;
 import eng.Scale;
+import eng.ScoreArray;
 import eng.Triad;
 import snd.smp.Metronome;
 import sys.Manager;
@@ -46,7 +47,7 @@ import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Repertoire;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreArray;
+import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.ScoreMerge;
 import tpf.eng.mus.Voice;
 import tpf.eng.sca.AdaptedDiatonic;
@@ -205,7 +206,7 @@ public class ScoreModel {
     };
     // ---
     // redundant: also in implied() !
-    snapshot = new Snapshot(ScoreArray.create(score.voices, ticksWithBlank()));
+    snapshot = new Snapshot(ScoreArrays.create(score.voices, ticksWithBlank()));
     repertoire = score.getRepertoire();
     refreshTangents();
     // ---
@@ -366,7 +367,7 @@ public class ScoreModel {
       // new Exception().printStackTrace();
     }
     durationTracker.markNow();
-    final ScoreArray myScoreArray = ScoreArray.create(myScore.voices, ticksWithBlank());
+    final ScoreArray myScoreArray = ScoreArrays.create(myScore.voices, ticksWithBlank());
     if (canEditTorrents()) {
       // FIXME TPF bypass when torrent is dragged in editor etc.
       snapshot = new Snapshot(myScoreArray);
@@ -417,7 +418,7 @@ public class ScoreModel {
   public void fireChangeSingle(Condition condition) {
     if (conditionMap.containsKey(condition)) {
       final int ticks = ticksWithBlank();
-      final ScoreArray scoreArray = ScoreArray.create(myScore.voices, ticks);
+      final ScoreArray scoreArray = ScoreArrays.create(myScore.voices, ticks);
       ScoreImages scoreImages = new ScoreImages(myScore, scoreArray, null);
       conditionMap.get(condition).update(scoreImages, 0, ticks);
       requestTickedRepaint();

@@ -8,9 +8,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
+import eng.Joint;
 import sys.mat.IntRange;
 import sys.mat.PartitionMap;
-import tpf.eng.mus.Joint;
 
 public class JointBaseSummary {
   private static final int partitions = 5;

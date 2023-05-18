@@ -11,6 +11,7 @@ import javax.swing.ImageIcon;
 import eng.HeptatonicScale;
 import eng.Note;
 import sys.col.ImageConvert;
+import sys.gui.ComponentFactory;
 import sys.mat.Fraction;
 import sys.mat.IntRange;
 
@@ -87,17 +88,15 @@ public enum Ornament {
     this.loop = loop == null ? new int[0] : loop;
     this.tail = tail == null ? new int[0] : tail;
     velocity_delta = incr;
-    imageIconHi = new ImageIcon(getIconFile("ornament_hi" + File.separator + "icon." + name() + ".png").toString());
-    File myFile = getIconFile("ornament_lo" + File.separator + "icon." + name() + ".png");
-    ImageIcon myImageIconLo = myFile.exists() ? new ImageIcon(myFile.toString()) : imageIconHi;
+    imageIconHi = new ImageIcon(ComponentFactory.getIconFile("ornament_hi" + File.separator + "icon." + name() + ".png").toString());
+    File file = ComponentFactory.getIconFile("ornament_lo" + File.separator + "icon." + name() + ".png");
+    ImageIcon myImageIconLo = file.exists() //
+        ? new ImageIcon(file.toString())
+        : imageIconHi;
     boolean nok = imageIconHi == null || imageIconHi.getIconWidth() < 0;
     lightIconHi = nok ? null : ImageConvert.reduceIntensity(imageIconHi.getImage(), 0.7);
     nok = myImageIconLo == null || myImageIconLo.getIconWidth() < 0;
     lightIconLo = nok ? null : ImageConvert.reduceIntensity(myImageIconLo.getImage(), 0.7);
-  }
-
-  static File getIconFile(String myString) {
-    return new File("get" + File.separator + "img" + File.separator + myString);
   }
 
   private int maxLoopCount() {

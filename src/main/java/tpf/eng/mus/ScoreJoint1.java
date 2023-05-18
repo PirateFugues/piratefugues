@@ -10,8 +10,10 @@ import java.util.NavigableMap;
 import java.util.NavigableSet;
 import java.util.Optional;
 
+import eng.Joint;
 import eng.Note;
 import eng.Relation;
+import eng.ScoreArray;
 import sys.mat.IntRange;
 
 public class ScoreJoint1 extends ScoreJoint {

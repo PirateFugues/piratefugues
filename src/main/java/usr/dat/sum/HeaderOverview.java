@@ -19,7 +19,7 @@ import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.sum.OverviewHtml;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreArray;
+import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.Voice;
 import tpf.prj.BooleanProjection;
 import tpf.prj.CrossingProjection;
@@ -174,7 +174,7 @@ public class HeaderOverview extends OverviewHtml {
         try {
           BooleanProjection myBooleanProjection = new CrossingProjection();
           myBooleanProjection.setAttributes(new ProjectionAttributes());
-          myBooleanProjection.update(new ScoreImages(myScore, ScoreArray.create(myScore), null));
+          myBooleanProjection.update(new ScoreImages(myScore, ScoreArrays.create(myScore), null));
           myInt = myBooleanProjection.navigableMap.size();
         } catch (Exception myException) {
           myException.printStackTrace();

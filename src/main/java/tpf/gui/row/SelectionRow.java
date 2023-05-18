@@ -21,12 +21,12 @@ import javax.swing.JLabel;
 import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
+import eng.ScoreEntry;
 import mid.rmi.MidiLocal;
 import sys.col.Colors;
 import sys.gui.ComponentFactory;
 import tpf.eng.mod.AudioConfiguration;
 import tpf.eng.mod.AudioModel;
-import tpf.eng.mus.ScoreEntry;
 import tpf.eng.mus.ScoreOps;
 import tpf.eng.sub.AudioSubscriber;
 import tpf.gui.MeasureCounter;

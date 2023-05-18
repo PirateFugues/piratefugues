@@ -3,11 +3,11 @@ package tpf.prj.bas;
 
 import java.util.NavigableSet;
 
+import eng.ScoreEntry;
 import tpf.dat.Tag;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreArray;
-import tpf.eng.mus.ScoreEntry;
+import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.ScoreJoint;
 import tpf.gui.TicksRange;
 import tpf.plg.Plugin;
@@ -26,7 +26,7 @@ public class ProjectionMatcher extends ItemMatcher {
   @Override
   protected void protected_visit(Tag myTag, Score myScore) {
     BooleanProjection myBooleanProjection = (BooleanProjection) myCondition.getProjection();
-    myBooleanProjection.update(new ScoreImages(myScore, ScoreArray.create(myScore), null));
+    myBooleanProjection.update(new ScoreImages(myScore, ScoreArrays.create(myScore), null));
     NavigableSet<Integer> myNavigableSet = null;
     for (int ticks : myBooleanProjection.navigableMap.keySet()) {
       if (myNavigableSet == null)

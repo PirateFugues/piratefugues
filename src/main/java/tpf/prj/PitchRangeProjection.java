@@ -2,8 +2,8 @@
 package tpf.prj;
 
 import eng.Pitch;
+import eng.ScoreArray;
 import sys.mat.IntRange;
-import tpf.eng.mus.ScoreArray;
 
 public abstract class PitchRangeProjection extends BooleanProjection {
   @Override

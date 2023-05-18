@@ -11,13 +11,13 @@ import java.util.TreeMap;
 import eng.KeySignature;
 import eng.Note;
 import eng.Scale;
+import eng.ScoreEntry;
 import eng.Tone;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.eng.hrm.AmbienceScaleEmitter;
 import tpf.eng.hrm.ScaleEmitter;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreEntry;
 import tpf.eng.mus.ScoreOps;
 
 @Deprecated

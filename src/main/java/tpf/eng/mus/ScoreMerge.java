@@ -8,6 +8,7 @@ import eng.ChromaticScale;
 import eng.Diatone;
 import eng.Note;
 import eng.Pitch;
+import eng.ScoreArray;
 import eng.Tone;
 import sys.mat.IntRange;
 import tpf.eng.sca.Heptas;

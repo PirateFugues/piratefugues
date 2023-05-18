@@ -10,6 +10,7 @@ import java.util.OptionalInt;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
 
+import eng.ScoreEntry;
 import tpf.plg.edt.UniformFlatten;
 import tpf.syn.Torrent;
 import tpf.utl.fac.TorrentEncoder;

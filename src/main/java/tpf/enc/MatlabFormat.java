@@ -7,12 +7,13 @@ import java.util.Map.Entry;
 
 import eng.Note;
 import eng.Pitch;
+import eng.ScoreArray;
+import eng.ScoreEntry;
 import sys.Filename;
 import sys.mat.IntRange;
 import tpf.ThePirateFugues;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreArray;
-import tpf.eng.mus.ScoreEntry;
+import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.ScoreOps;
 
 class MatlabFormat extends AbstractFormat implements DiatonicPrecision {
@@ -31,7 +32,7 @@ class MatlabFormat extends AbstractFormat implements DiatonicPrecision {
     printStream.println("score.keyMode=" + toMString(score.keyMode.toString()) + ";");
     printStream.println("score.bpm=" + score.bpm + ";");
     printStream.println("r=NaN;");
-    ScoreArray myScoreArray = ScoreArray.create(score);
+    ScoreArray myScoreArray = ScoreArrays.create(score);
     printStream.println("% voices = " + myScoreArray.voices());
     printStream.println("% ticks = " + myScoreArray.ticks());
     // ---

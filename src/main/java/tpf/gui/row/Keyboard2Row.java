@@ -8,12 +8,12 @@ import java.util.Map.Entry;
 
 import javax.swing.ImageIcon;
 
+import eng.Joint;
 import eng.Link;
 import eng.Relation;
 import sys.col.Colors;
 import sys.gui.ComponentFactory;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.mus.Joint;
 import tpf.eng.mus.ScoreJoint0;
 
 // make this part of libraryFrame

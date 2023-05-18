@@ -11,6 +11,7 @@ import java.util.TreeMap;
 import java.util.stream.Collectors;
 
 import eng.Note;
+import eng.ScoreEntry;
 import eng.Tone;
 import sys.mat.MapOperations;
 import tpf.syn.Torrent;

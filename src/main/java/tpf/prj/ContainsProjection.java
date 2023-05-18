@@ -3,8 +3,8 @@ package tpf.prj;
 
 import java.util.Map.Entry;
 
+import eng.Joint;
 import sys.mat.IntRange;
-import tpf.eng.mus.Joint;
 import tpf.eng.mus.JointDecomposition;
 import tpf.eng.mus.ScoreJoint;
 import tpf.prj.bas.Conditioner;

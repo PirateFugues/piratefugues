@@ -10,12 +10,12 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import eng.Chord;
+import eng.Joint;
 import eng.Natur;
 import eng.Triad;
 import eng.TriadFormat;
 import tpf.dat.cad.CadenceStatic;
 import tpf.eng.hrm.Theory;
-import tpf.eng.mus.Joint;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreJoint;
 import tpf.eng.mus.ScoreJoint1;

@@ -15,12 +15,12 @@ import javax.swing.JCheckBox;
 
 import eng.Division;
 import eng.Metric;
+import eng.ScoreEntry;
 import sys.col.Colors;
 import sys.col.HuePalette;
 import sys.mat.IntRange;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.VoiceModel;
-import tpf.eng.mus.ScoreEntry;
 import tpf.plg.MeasurePlugin;
 import tpf.plg.ScorePlugin;
 import tpf.syn.ins.Instruction;

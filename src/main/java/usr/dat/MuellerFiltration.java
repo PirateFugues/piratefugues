@@ -10,10 +10,10 @@ import java.util.NavigableMap;
 import java.util.TreeMap;
 
 import eng.Note;
+import eng.ScoreArray;
 import sys.mat.IntRange;
 import tpf.enc.Encoding;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreArray;
 import tpf.eng.mus.ScoreMerge;
 import tpf.eng.mus.Voice;
 import tpf.syn.Torrent;

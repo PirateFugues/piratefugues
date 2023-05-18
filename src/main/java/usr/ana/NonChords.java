@@ -13,6 +13,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import ch.alpine.bridge.io.HtmlUtf8;
+import eng.Joint;
 import eng.KeyMode;
 import eng.Link;
 import eng.Natur;
@@ -24,9 +25,8 @@ import tpf.dat.ScoreIO;
 import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.hrm.ScoreChords;
 import tpf.eng.hrm.Theory;
-import tpf.eng.mus.Joint;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreArray;
+import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.ScoreJoint;
 import tpf.eng.mus.ScoreJoint0;
 import tpf.utl.Normalization;
@@ -41,7 +41,7 @@ class NonChords {
   void feed(Score myScore) {
     // System.out.println(myScore.title);
     Normalization.keySignature0(myScore);
-    ScoreJoint myScoreJoint = new ScoreJoint0(ScoreArray.create(myScore), 0, myScore.ticks()); // new ScoreJoint1(myScore.myVoices, 0, myScore.ticks());
+    ScoreJoint myScoreJoint = new ScoreJoint0(ScoreArrays.create(myScore), 0, myScore.ticks()); // new ScoreJoint1(myScore.myVoices, 0, myScore.ticks());
     CoverageBundle myCoverageBundle = new CoverageBundle(ScoreChords.instance(Theory.getChromaticTheory(myScore.keySignature)).updateCoverage(myScore));
     for (Entry<Integer, Joint> myEntry : myScoreJoint.navigableMap.entrySet()) {
       int ticks = myEntry.getKey();

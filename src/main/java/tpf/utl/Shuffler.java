@@ -6,7 +6,7 @@ import java.util.List;
 
 import sys.mat.IntPermutations;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreArray;
+import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.Voice;
 import tpf.prj.BooleanProjection;
 import tpf.prj.CrossingProjection;
@@ -27,7 +27,7 @@ public enum Shuffler {
         List<Voice> myVoices = new ArrayList<>();
         for (int myInt : list)
           myVoices.add(score.voices.get(myInt));
-        ScoreImages scoreImages = new ScoreImages(score, ScoreArray.create(myVoices, ticks), null);
+        ScoreImages scoreImages = new ScoreImages(score, ScoreArrays.create(myVoices, ticks), null);
         BooleanProjection booleanProjection = new CrossingProjection();
         booleanProjection.setAttributes(new ProjectionAttributes());
         booleanProjection.update(scoreImages);

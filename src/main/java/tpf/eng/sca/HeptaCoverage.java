@@ -12,9 +12,9 @@ import java.util.TreeMap;
 import eng.Diatone;
 import eng.Hepta;
 import eng.Note;
+import eng.ScoreEntry;
 import eng.Tone;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreEntry;
 import tpf.eng.mus.ScoreOps;
 import tpf.gui.TicksRange;
 

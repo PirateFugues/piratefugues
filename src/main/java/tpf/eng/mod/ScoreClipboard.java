@@ -3,11 +3,11 @@ package tpf.eng.mod;
 
 import eng.FiguredBass;
 import eng.Hepta;
+import eng.ScoreArray;
 import eng.Triad;
 import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreArray;
 import tpf.syn.Torrent;
 
 public class ScoreClipboard {

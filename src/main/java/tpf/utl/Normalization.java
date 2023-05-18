@@ -9,10 +9,11 @@ import java.util.stream.Collectors;
 import eng.Diatone;
 import eng.Natur;
 import eng.Note;
+import eng.ScoreArray;
 import sys.mat.IntRange;
 import sys.mat.Ratio;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreArray;
+import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.ScoreJoint0;
 import tpf.eng.sca.Transpose;
 import tpf.syn.Torrent;
@@ -42,7 +43,7 @@ public class Normalization {
 
   public static int estimateTonic(final Score myScore, List<Long> myList) {
     myList.clear();
-    ScoreArray myScoreArray = ScoreArray.create(myScore);
+    ScoreArray myScoreArray = ScoreArrays.create(myScore);
     ScoreJoint0 myScoreJoint0 = new ScoreJoint0(myScoreArray, 0, myScoreArray.ticks());
     myScoreJoint0.reduce();
     Map<Integer, Integer> myMap = myScoreJoint0.getPitchMap();

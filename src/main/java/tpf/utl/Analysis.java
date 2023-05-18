@@ -8,10 +8,11 @@ import java.util.Map.Entry;
 import java.util.NavigableSet;
 import java.util.stream.Collectors;
 
+import eng.ScoreArray;
 import sys.mat.IntRange;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreArray;
+import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.Voice;
 import tpf.eng.mus.VoiceBuffer;
 import tpf.syn.Torrent;
@@ -90,7 +91,7 @@ public class Analysis {
   public static double moreThan5Voices(Score myScore) {
     if (myScore.voices() < 6)
       return 0;
-    ScoreArray scoreArray = ScoreArray.create(myScore);
+    ScoreArray scoreArray = ScoreArrays.create(myScore);
     int voices = scoreArray.voices();
     // ?? more efficient using scoreJoint
     NavigableSet<Integer> navigableMap = scoreArray.getHits();

@@ -5,8 +5,8 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import eng.ScoreArray;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreArray;
 import tpf.syn.Tower;
 
 /** base class for all tower rating functions */

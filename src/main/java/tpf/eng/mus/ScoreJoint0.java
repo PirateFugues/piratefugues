@@ -4,6 +4,8 @@ package tpf.eng.mus;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import eng.Joint;
+import eng.ScoreArray;
 import sys.mat.IntRange;
 
 public class ScoreJoint0 extends ScoreJoint {

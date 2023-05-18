@@ -1,9 +1,9 @@
 // code by jph
 package tpf.syn.ten;
 
+import eng.ScoreEntry;
 import tpf.dat.Tag;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreEntry;
 import tpf.prj.mat.ItemMatcher;
 
 public class TensionMatcher extends ItemMatcher implements TensionReceiver { // ??? not sure what is the status

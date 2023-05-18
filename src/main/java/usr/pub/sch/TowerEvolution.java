@@ -13,6 +13,7 @@ import java.util.stream.Collectors;
 
 import eng.KeyMode;
 import eng.Pitch;
+import eng.ScoreArray;
 import sys.Filename;
 import sys.Manager;
 import sys.gui.ImageExport;
@@ -28,7 +29,7 @@ import tpf.eng.mod.VoiceModel;
 import tpf.eng.mus.PitchRange;
 import tpf.eng.mus.Repertoire;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreArray;
+import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.ScoreMerge;
 import tpf.gui.GlobalSwitch;
 import tpf.gui.eng.NoteFlavor;
@@ -68,7 +69,7 @@ class TowerEvolution {
     root.mkdir();
     GlobalSwitch.open(root);
     myMaster = ScoreIO.read(myTag);
-    myMasterArray = ScoreArray.create(myMaster);
+    myMasterArray = ScoreArrays.create(myMaster);
     myScore = ScoreIO.read(myTag);
     myScore.triad.clear();
     myScoreModel = new ScoreModel(new Manager(), myScore, Condition.scoremodelDefault);
@@ -150,7 +151,7 @@ class TowerEvolution {
 
   List<File> process(int mouse_ticks) {
     myScoreModel.towerBuilder.limit_ticks = Math.min(mouse_ticks + 4 * myScore.measure(), myScore.ticks());
-    ScoreArray myScoreArray = ScoreArray.create(myScore);
+    ScoreArray myScoreArray = ScoreArrays.create(myScore);
     myScoreArray = myMasterArray.extract(0, mouse_ticks).concat(myScoreArray.extract(mouse_ticks, myScoreArray.ticks()));
     new ScoreMerge(myScoreArray).updateVoices(myScore);
     myScoreModel.fireChange(0, myScore.ticks());

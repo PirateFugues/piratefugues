@@ -1,8 +1,8 @@
 // code by jph
 package tpf.syn.bld;
 
+import eng.ScoreEntry;
 import tpf.eng.mus.PitchRange;
-import tpf.eng.mus.ScoreEntry;
 
 public class Seed {
   public final ScoreEntry scoreEntry;

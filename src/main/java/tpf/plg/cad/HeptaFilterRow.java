@@ -12,9 +12,9 @@ import java.util.Map.Entry;
 import java.util.NavigableSet;
 
 import eng.Hepta;
+import eng.ScoreEntry;
 import sys.col.Colors;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreEntry;
 import tpf.eng.sca.ChromaticHeptaUnicode;
 import tpf.eng.sca.HeptaFormat;
 import tpf.gui.HeptaModifyMenu;

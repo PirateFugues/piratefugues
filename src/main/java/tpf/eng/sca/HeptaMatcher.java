@@ -4,10 +4,10 @@ package tpf.eng.sca;
 import java.util.Map.Entry;
 
 import eng.Hepta;
+import eng.ScoreEntry;
 import tpf.dat.Tag;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreEntry;
 import tpf.gui.TicksRange;
 import tpf.plg.Plugin;
 import tpf.prj.mat.ItemMatcher;

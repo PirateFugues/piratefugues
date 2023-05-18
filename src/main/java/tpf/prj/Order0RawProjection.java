@@ -4,7 +4,7 @@ package tpf.prj;
 import java.util.Map;
 import java.util.Map.Entry;
 
-import tpf.eng.mus.Joint;
+import eng.Joint;
 import tpf.eng.mus.ScoreJoint;
 import tpf.eng.mus.ScoreJoint0;
 import tpf.prj.bas.Conditioner;

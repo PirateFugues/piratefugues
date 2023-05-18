@@ -15,7 +15,7 @@ import tpf.dat.CachedVisitor;
 import tpf.dat.Musedata;
 import tpf.dat.Tag;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreArray;
+import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.ScoreOps;
 import tpf.eng.sca.Transpose;
 import tpf.eng.sub.ConditionerSubscriber;
@@ -87,7 +87,7 @@ public class ConditionerBuild extends CachedVisitor {
           delta_sum += pitch_delta;
           if (!(-6 <= delta_sum && delta_sum < 6))
             throw new RuntimeException(); // otherwise not optimal
-          ScoreImages myScoreImages = new ScoreImages(score, ScoreArray.create(score), null);
+          ScoreImages myScoreImages = new ScoreImages(score, ScoreArrays.create(score), null);
           conditioner.getProjectionBaseStream() //
               .forEach(myProjectionBase -> myProjectionBase.add(myScoreImages));
         } else {

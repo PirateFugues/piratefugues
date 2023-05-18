@@ -22,11 +22,11 @@ import javax.swing.JPanel;
 import javax.swing.JToggleButton;
 import javax.swing.SwingConstants;
 
+import eng.ScoreArray;
 import sys.col.Colors;
 import sys.gui.ComponentFactory;
 import sys.mat.IntRange;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.mus.ScoreArray;
 import tpf.eng.sub.SelectorSubscriber;
 import tpf.eng.sub.TowerSubscriber;
 import tpf.gui.row.AbstractRow;

@@ -1,8 +1,8 @@
 // code by jph
 package tpf.prj.mat;
 
+import eng.ScoreEntry;
 import tpf.dat.Tag;
-import tpf.eng.mus.ScoreEntry;
 import tpf.gui.TicksRange;
 
 /** used as item in the list of {@link MatchDialog} */

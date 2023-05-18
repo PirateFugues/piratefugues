@@ -8,9 +8,9 @@ import java.util.NavigableMap;
 import java.util.TreeMap;
 import java.util.stream.Stream;
 
+import eng.Joint;
 import sys.mat.IntRange;
 import sys.mat.TwoLists;
-import tpf.eng.mus.Joint;
 import tpf.eng.mus.JointDecomposition;
 
 /** only super class is {@link Order1DivBase} */

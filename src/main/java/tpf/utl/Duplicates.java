@@ -12,9 +12,10 @@ import java.util.stream.Collectors;
 import eng.Division;
 import eng.Natur;
 import eng.Note;
+import eng.ScoreArray;
 import sys.mat.IntRange;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreArray;
+import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.Voice;
 import tpf.eng.mus.VoiceBuffer;
 
@@ -32,7 +33,7 @@ public class Duplicates {
    * @param myScore
    * @return */
   public static double[][] redundant(Score myScore) {
-    ScoreArray myScoreArray = ScoreArray.create(myScore);
+    ScoreArray myScoreArray = ScoreArrays.create(myScore);
     int voices = myScoreArray.voices();
     double[][] myDouble = new double[voices][voices];
     int[] myInt = new int[voices];

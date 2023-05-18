@@ -12,6 +12,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import eng.Joint;
 import eng.Note;
 import eng.Relation;
 import tpf.syn.Torrent;

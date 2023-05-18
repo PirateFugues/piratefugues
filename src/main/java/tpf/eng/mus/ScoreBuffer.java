@@ -8,6 +8,7 @@ import java.util.stream.Collectors;
 
 import eng.FiguredBass;
 import eng.Note;
+import eng.ScoreEntry;
 
 public class ScoreBuffer {
   private SortedMap<Integer, VoiceBuffer> sortedMap = new TreeMap<>();

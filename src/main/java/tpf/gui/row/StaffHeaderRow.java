@@ -10,10 +10,10 @@ import java.awt.Shape;
 import java.util.Map.Entry;
 import java.util.NavigableMap;
 
+import eng.ScoreEntry;
 import sys.col.Colors;
 import sys.mat.OrderedTuple;
 import tpf.eng.mod.VoiceModel;
-import tpf.eng.mus.ScoreEntry;
 import tpf.gui.TicksRange;
 import tpf.syn.InlayBuffer;
 

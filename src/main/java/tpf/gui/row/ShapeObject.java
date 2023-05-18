@@ -4,7 +4,7 @@ package tpf.gui.row;
 import java.awt.Rectangle;
 import java.awt.Shape;
 
-import tpf.eng.mus.ScoreEntry;
+import eng.ScoreEntry;
 
 /** immutable */
 public class ShapeObject implements Comparable<ShapeObject> {

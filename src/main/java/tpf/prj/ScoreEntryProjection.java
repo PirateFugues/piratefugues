@@ -5,7 +5,7 @@ import java.util.NavigableMap;
 import java.util.SortedMap;
 import java.util.TreeMap;
 
-import tpf.eng.mus.ScoreEntry;
+import eng.ScoreEntry;
 
 public abstract class ScoreEntryProjection<Type> extends Projection {
   public final NavigableMap<ScoreEntry, Type> navigableMap = new TreeMap<>();

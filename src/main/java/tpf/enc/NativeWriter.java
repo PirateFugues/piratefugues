@@ -11,13 +11,13 @@ import java.util.Map.Entry;
 import eng.FiguredBass;
 import eng.Hepta;
 import eng.Note;
+import eng.ScoreEntry;
 import eng.Triad;
 import sys.Manager;
 import sys.mat.IntRange;
 import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreEntry;
 import tpf.eng.mus.Voice;
 import tpf.syn.Torrent;
 

@@ -12,9 +12,9 @@ import java.util.TreeMap;
 import eng.Chord;
 import eng.Natur;
 import eng.Pitch;
+import eng.ScoreArray;
 import eng.Triad;
 import sys.mat.IntRange;
-import tpf.eng.mus.ScoreArray;
 
 public class ChordLookup {
   private Map<Set<Natur>, Triad> map = new HashMap<>();

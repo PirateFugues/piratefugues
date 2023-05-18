@@ -5,9 +5,10 @@ import java.util.NavigableMap;
 import java.util.SortedMap;
 
 import eng.Division;
-import tpf.eng.mus.Joint;
+import eng.Joint;
+import eng.ScoreArray;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreArray;
+import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.ScoreJoint;
 import tpf.eng.mus.ScoreJoint1;
 import tpf.eng.mus.ScoreMerge;
@@ -50,7 +51,7 @@ public class Rhythm {
   public static int relax(Score myScore, int beg, int end) {
     if (myScore.division.modMeasure(beg) != 0)
       throw new RuntimeException("relax only works on entire measures");
-    ScoreArray myScoreArray = ScoreArray.create(myScore);
+    ScoreArray myScoreArray = ScoreArrays.create(myScore);
     ScoreJoint myScoreJoint = new ScoreJoint1(myScoreArray, 0, myScoreArray.ticks());
     int myInt = relax(myScoreJoint.navigableMap, beg, end, 0, myScore.division);
     if (0 < myInt) {

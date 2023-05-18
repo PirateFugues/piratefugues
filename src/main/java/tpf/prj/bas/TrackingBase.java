@@ -10,9 +10,9 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.TreeMap;
 
+import eng.ScoreArray;
+import eng.ScoreEntry;
 import sys.mat.IntRange;
-import tpf.eng.mus.ScoreArray;
-import tpf.eng.mus.ScoreEntry;
 import tpf.eng.mus.ScoreJoint;
 import tpf.eng.mus.ScoreJoint1;
 import tpf.prj.ScoreImages;

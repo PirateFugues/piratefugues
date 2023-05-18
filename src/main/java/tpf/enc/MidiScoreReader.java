@@ -14,14 +14,14 @@ import javax.sound.midi.Sequence;
 import javax.sound.midi.ShortMessage;
 import javax.sound.midi.Track;
 
+import eng.Joint;
 import eng.Link;
 import eng.Relation;
+import eng.ScoreArray;
+import eng.ScoreEntry;
 import sys.Filename;
 import sys.mat.IntRange;
-import tpf.eng.mus.Joint;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreArray;
-import tpf.eng.mus.ScoreEntry;
 import tpf.eng.mus.ScoreJoint1;
 import tpf.eng.mus.ScoreMerge;
 import tpf.utl.Duplicates;

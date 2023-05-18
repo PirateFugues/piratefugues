@@ -13,6 +13,7 @@ import java.util.TreeMap;
 
 import eng.KeyMode;
 import eng.Note;
+import eng.ScoreEntry;
 import mid.Midi;
 import sys.col.Colors;
 import sys.gui.ImageExport;
@@ -23,7 +24,6 @@ import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.TagModel;
 import tpf.eng.mus.Attributes;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreEntry;
 import tpf.eng.mus.Voice;
 import tpf.gui.eng.NoteFlavor;
 import tpf.gui.win.AbstractFrame;

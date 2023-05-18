@@ -3,6 +3,7 @@ package tpf.syn.bnd;
 
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.PitchRange;
+import tpf.prj.StaticProjection;
 import tpf.prj.bas.Condition;
 import tpf.syn.bld.ConditionBuilder;
 
@@ -18,7 +19,7 @@ public class NonHoveringBounds extends PitchBounds {
   @Override
   public PitchRange getRange(int voice, int ticks) {
     if (conditionBuilder.conditionSet.contains(Condition.Hovering))
-      return scoreModel.snapshot.scoreArray.getNonHovering(scoreModel.projectionAttributes, voice, ticks);
+      return StaticProjection.getNonHovering(scoreModel.snapshot.scoreArray, scoreModel.projectionAttributes, voice, ticks);
     return completeRange;
   }
 }

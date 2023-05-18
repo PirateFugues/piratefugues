@@ -5,7 +5,7 @@ import java.util.Collections;
 import java.util.Map.Entry;
 import java.util.NavigableMap;
 
-import tpf.eng.mus.ScoreEntry;
+import eng.ScoreEntry;
 import tpf.prj.bas.Conditioner;
 import tpf.prj.bas.TrackingBase;
 import tpf.syn.trc.TrackingCurve;

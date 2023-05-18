@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map.Entry;
 import java.util.stream.Collectors;
 
+import eng.ScoreEntry;
 import eng.Triad;
 import tpf.dat.Tag;
 import tpf.eng.hrm.CoverageBundle;
@@ -13,7 +14,6 @@ import tpf.eng.hrm.ScoreChords;
 import tpf.eng.hrm.Theory;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreEntry;
 import tpf.eng.tri.TriadText;
 import tpf.gui.TicksRange;
 import tpf.plg.Plugin;

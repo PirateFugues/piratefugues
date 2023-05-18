@@ -12,14 +12,15 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
 
+import eng.ScoreArray;
+import eng.ScoreEntry;
 import sys.Manager;
 import sys.mat.IntRange;
 import tpf.dat.Canon;
 import tpf.dat.Tag;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.ScoreArray;
-import tpf.eng.mus.ScoreEntry;
+import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.ScoreOps;
 import tpf.gui.TicksRange;
 import tpf.plg.Plugin;
@@ -65,7 +66,7 @@ public class SequenceMatcher extends ItemMatcher {
       }
       // ---
       int ticks = -1;
-      ScoreArray myScoreArray = ScoreArray.create(myScore);
+      ScoreArray myScoreArray = ScoreArrays.create(myScore);
       while (myMarks.higher(ticks) != null) {
         ticks = myMarks.higher(ticks);
         List<Integer> myList = myNavigableMap.subMap(ScoreEntry.ticksMark(ticks), ScoreEntry.ticksMark(ticks + width)) //

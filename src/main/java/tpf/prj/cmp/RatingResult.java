@@ -9,8 +9,8 @@ import java.util.Map;
 import java.util.NavigableMap;
 import java.util.TreeMap;
 
+import eng.ScoreArray;
 import sys.mat.MapComparator;
-import tpf.eng.mus.ScoreArray;
 import tpf.syn.Tower;
 
 /** holds the numerical information for a single rating category */

@@ -18,6 +18,7 @@ import eng.KeyMode;
 import eng.KeySignature;
 import eng.Meter;
 import eng.Note;
+import eng.ScoreEntry;
 import eng.Triad;
 import sys.mat.Fraction;
 import sys.mat.IntRange;
