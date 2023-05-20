@@ -32,7 +32,8 @@ import sys.gui.WindowAncestor;
 import tpf.Local;
 
 public abstract class StringInputDialog {
-  Manager manager = Local.getInstance().getUserManager(getClass());
+  // ObjProp: window bounds
+  final Manager manager = Local.getInstance().getUserManager(getClass());
   final boolean transparent;
   private final JDialog jDialog;
   JLabel jLabel = new JLabel();

@@ -45,7 +45,7 @@ public class ScoreChords {
 
   public ScoreChords updateCoverage(Score score) {
     int ticks_total = score.ticks();
-    ScoreNatur scoreNatur = new ScoreNatur(new ScoreJoint1(score.voices));
+    ScoreNatur scoreNatur = new ScoreNatur(ScoreJoint1.create(score.voices));
     scoreNatur.addFiguredBass(score);
     updateCoverage(score.keySignature, scoreNatur, ticks_total);
     return this;

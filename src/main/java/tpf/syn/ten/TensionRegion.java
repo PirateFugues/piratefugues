@@ -49,7 +49,7 @@ public class TensionRegion {
     alg_end = new AlgebraicTick(end, score.division);
     triadFormat = SheafFormat.from(score); // I, V, ... depending on keySign and keyMode
     // ---
-    ScoreJoint scoreJoint = new ScoreJoint1(score.voices); // not too elegant
+    ScoreJoint scoreJoint = ScoreJoint1.create(score.voices); // not too elegant
     scoreJoint.navigableMap.put(-1, Joint.empty());
     for (int ticks = beg; ticks < end; ++ticks) {
       Entry<Integer, Joint> entry = scoreJoint.navigableMap.lowerEntry(ticks + 1);

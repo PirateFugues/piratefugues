@@ -203,7 +203,7 @@ public class AudioModel {
     // ---
     // BEGIN: modify velocity
     {
-      final ScoreJoint scoreJoint1 = new ScoreJoint1(playScore.voices, 0, 0); // here voice content is required
+      final ScoreJoint scoreJoint1 = ScoreJoint1.create(playScore.voices, 0, 0); // here voice content is required
       final int maxDepth = playScore.division.maxDepth;
       /** can be null */
       final TrackingProjection trackingProjection = (TrackingProjection) scoreModel.conditionMap.get(Condition.Tracking);

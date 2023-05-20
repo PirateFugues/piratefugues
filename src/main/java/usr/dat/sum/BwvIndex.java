@@ -18,9 +18,10 @@ import tpf.dat.Tag;
 
 public class BwvIndex {
   public static int bwvMax = 1128;
-  Pattern myPattern = Pattern.compile("\\d+");
-  Map<Integer, List<Tag>> myIndexMap;
-  NavigableMap<Musedata, IntRange> myMusedataMap = new TreeMap<>();
+  // ---
+  final Pattern myPattern = Pattern.compile("\\d+");
+  final Map<Integer, List<Tag>> myIndexMap;
+  final NavigableMap<Musedata, IntRange> myMusedataMap = new TreeMap<>();
 
   public BwvIndex() {
     myIndexMap = Composer.fromString("Bach").getList().stream() //

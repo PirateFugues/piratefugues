@@ -36,7 +36,8 @@ import tpf.gui.DecorativePanel;
 public class ExportOptionsDialog {
   static final int rows = 7;
   // ---
-  Manager manager = Local.getInstance().getUserManager(getClass());
+  // ObjProp: window bounds
+  final Manager manager = Local.getInstance().getUserManager(getClass());
   final JDialog jDialog;
   final ExportOptions myExportOptions;
   JPanel jPaneW = new JPanel(new GridLayout(rows, 1));

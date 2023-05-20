@@ -50,7 +50,8 @@ import tpf.utl.ext.Lilypond;
 import tpf.utl.ext.Pianoteq;
 
 // TODO TPF this class does too much
-public class Exports {
+public enum Exports {
+  ;
   public static void withUi(Encoding encoding, TagModel tagModel) {
     // ExportOptions myExportOptions = ExportOptions.natural(myTagModel.myScore);
     boolean accepted = true;

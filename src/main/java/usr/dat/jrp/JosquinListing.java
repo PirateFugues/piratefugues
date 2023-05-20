@@ -13,8 +13,8 @@ import tpf.Local;
 import tpf.eng.mus.Score;
 
 public class JosquinListing {
-  HtmlUtf8 myHtmlUtf8 = HtmlUtf8.page(new File(Local.getInstance().dumpOf(getClass()), "index.html"));
-  JosquinProject myJosquinProject = new JosquinProject();
+  final HtmlUtf8 myHtmlUtf8 = HtmlUtf8.page(new File(Local.getInstance().dumpOf(getClass()), "index.html"));
+  final JosquinProject myJosquinProject = new JosquinProject();
 
   void accept(List<Score> myList) {
     String color = myList.size() == 1 ? "#c0ffc0" : "#ffa0a0";

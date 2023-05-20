@@ -3,12 +3,12 @@ package usr.dat;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
-import sys.io.BinaryFile;
 import sys.io.DeleteDirectoryWrap;
 import sys.mat.IntRange;
 import tpf.Local;
@@ -84,9 +84,9 @@ class LilypondFrames {
     for (File file : collection) {
       final double frames = array[page] * framerate;
       System.out.println(String.format("framesplit %8.2f", frames));
-      byte[] data = BinaryFile.read(file);
+      byte[] data = Files.readAllBytes(file.toPath());
       while (frame < Math.round(frames)) {
-        BinaryFile.write(new File(directory, String.format("a%05d.png", frame)), data);
+        Files.write(new File(directory, String.format("a%05d.png", frame)).toPath(), data);
         ++frame;
       }
       ++page;

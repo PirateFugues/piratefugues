@@ -3,6 +3,7 @@ package tpf.eng.mod;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.util.Arrays;
 import java.util.Set;
 import java.util.Stack;
@@ -13,7 +14,6 @@ import javax.swing.JPopupMenu;
 import sys.Manager;
 import sys.gui.ComponentFactory;
 import sys.gui.ConfirmDialog;
-import sys.io.BinaryFile;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.enc.Encoding;
@@ -88,8 +88,8 @@ public final class GitTagModel extends SaveableTagModel {
 
   protected void checkSync() {
     try {
-      byte[] byteA = BinaryFile.read(getGitScoreFile());
-      byte[] byteB = BinaryFile.read(sourceTag.file);
+      byte[] byteA = Files.readAllBytes(getGitScoreFile().toPath());
+      byte[] byteB = Files.readAllBytes(sourceTag.file.toPath());
       System.out.println("SYNC? FILES EQUAL " + Arrays.equals(byteA, byteB));
     } catch (Exception myException) {
       myException.printStackTrace();

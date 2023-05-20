@@ -27,12 +27,13 @@ import tpf.prj.bas.Condition;
 import usr.dat.sum.CanonConstants;
 
 class SchemelliHtml {
-  static List<String> choir = Arrays.asList("445", "471", "506");
-  static List<String> cembalo = Arrays.asList("452", "458");
-  static String inactiveColor = "<font color=\"#b0b0b0\">";
+  static final List<String> choir = Arrays.asList("445", "471", "506");
+  static final List<String> cembalo = Arrays.asList("452", "458");
+  static final String inactiveColor = "<font color=\"#b0b0b0\">";
   // ---
-  static File root = new File("/media/datahaki/data/djtascha_de/schemellis-gesangbuch");
-  NavigableMap<Tag, Score> myNavigableMap = new TreeMap<>();
+  static final File root = new File("/media/datahaki/data/djtascha_de/schemellis-gesangbuch");
+  // ---
+  final NavigableMap<Tag, Score> myNavigableMap = new TreeMap<>();
 
   static String aHrefPage(String t, String l) {
     if (l == null)
@@ -40,11 +41,11 @@ class SchemelliHtml {
     return "<a href='" + l + ".htm' target='main'><img src='header/" + t + ".png' height='18px' alt=\"" + t + "\"></a><br/>\n";
   }
 
-  Manager myManager = Local.getInstance().getUserManager(getClass());
+  final Manager manager = Local.getInstance().getUserManager(getClass());
 
   SchemelliHtml() {
-    final Musedata myMusedata = SchemelliStats.smellis;
-    final List<Tag> myList = myMusedata.getTagList();
+    final Musedata musedata = SchemelliStats.smellis;
+    final List<Tag> myList = musedata.getTagList();
     {
       for (Tag myTag : myList)
         myNavigableMap.put(myTag, ScoreIO.read(myTag));
@@ -61,7 +62,7 @@ class SchemelliHtml {
       htmlUtf8.append("<div style='height:5px;'></div>\n");
       htmlUtf8.append("<b>BWV</b><br/>\n");
       for (int bwv : new IntRange(439, 507 + 1)) {
-        Tag myTag = Tag.from(myMusedata, "sch0" + bwv);
+        Tag myTag = Tag.from(musedata, "sch0" + bwv);
         if (myTag == null) {
           htmlUtf8.append(inactiveColor + bwv + "</font>\n");
         } else {
@@ -87,7 +88,7 @@ class SchemelliHtml {
       htmlUtf8.append("<style type=\"text/css\">a {text-decoration: none}</style>\n");
       htmlUtf8.append("<h1><img src='header/contents.png'></h1>\n");
       {
-        myManager.execute.forEach(s -> htmlUtf8.append(s + "\n"));
+        manager.execute.forEach(s -> htmlUtf8.append(s + "\n"));
       }
       htmlUtf8.append("<blockquote>\n");
       htmlUtf8.append("<table>\n");
@@ -126,7 +127,7 @@ class SchemelliHtml {
         htmlUtf8.append("" + myScore.keyMode);
         // ---
         {
-          Manager myManager = SchemelliStats.myManager;
+          Manager myManager = SchemelliStats.manager;
           for (Condition myCondition : //
           new Condition[] {
               // Condition.Order0Mod,

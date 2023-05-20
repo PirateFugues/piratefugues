@@ -3,6 +3,7 @@ package usr.pub.dig;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.LinkedList;
@@ -15,7 +16,6 @@ import java.util.stream.Stream;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import sys.dat.CharsetGerman;
-import sys.io.BinaryFile;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
@@ -197,7 +197,7 @@ class DigitalMusedata {
       File myFile = new File(ROOT, "_apx\\_" + myDigitalMusedata.myMusedata + ".html");
       if (myFile.exists()) {
         try {
-          htmlUtf8.append(new String(BinaryFile.read(myFile)));
+          htmlUtf8.append(new String(Files.readAllBytes(myFile.toPath())));
         } catch (IOException e) {
           e.printStackTrace();
         }

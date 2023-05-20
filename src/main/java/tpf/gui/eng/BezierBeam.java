@@ -8,6 +8,13 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 
+import ch.alpine.sophus.crv.BezierMean;
+import ch.alpine.sophus.lie.rn.RnBiinvariantMean;
+import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.alg.Subdivide;
+import ch.alpine.tensor.api.ScalarTensorFunction;
+import ch.alpine.tensor.io.Primitives;
 import eng.Note;
 import tpf.eng.mus.Stem;
 
@@ -39,8 +46,9 @@ final class BezierBeam extends PrintedBeam {
       ticks += note.getTicks();
     }
     int samples = (doman.size() - 1) * insert + 1;
-    doman = BezierApproximation.curve(doman, samples);
-    curve = BezierApproximation.curve(curve, samples);
+    // TODO probably very inefficient, since doman is uniform
+    doman = BezierBeam.curve(doman, samples);
+    curve = BezierBeam.curve(curve, samples);
     // ---
     {
       int sign = stem.signature; // myStem.equals(Stem.DN) ? -1 : 1;
@@ -82,6 +90,17 @@ final class BezierBeam extends PrintedBeam {
     }
     // ---
     drawStems(graphics, cix_offset, list, myTips);
+  }
+
+  /** evaluation of Bezier function at equi-distant samples over the interval [0, 1]
+   * 
+   * @param list
+   * @param samples
+   * @return */
+  public static List<Double> curve(List<Double> list, int samples) {
+    ScalarTensorFunction scalarTensorFunction = BezierMean.of(RnBiinvariantMean.INSTANCE, Tensors.vector(list));
+    Tensor tensor = Subdivide.of(0.0, 1.0, samples).map(scalarTensorFunction);
+    return Primitives.toListDouble(tensor);
   }
 
   private static Path2D getBeamPath2D(List<Double> doman, List<Double> curve, double unit) {

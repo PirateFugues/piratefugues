@@ -16,6 +16,7 @@ public enum MidiIO {
 
   // ---
   // FIXME TPF cannot be here ! bad design depends on tpf specific
+  // ObjProp: 2 strings
   private Manager manager = Local.getInstance().getUserManager(getClass());
   public final MidiDeviceInfoAutoCloseable midiDeviceInfoAutoCloseable_O = new MidiDeviceInfoAutoCloseable();
   public final MidiDeviceInfoAutoCloseable midiDeviceInfoAutoCloseable_I = new MidiDeviceInfoAutoCloseable();

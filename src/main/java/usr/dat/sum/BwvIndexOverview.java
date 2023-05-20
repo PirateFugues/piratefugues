@@ -26,6 +26,7 @@ import tpf.gui.dat.MusedataProgressBar;
 
 public class BwvIndexOverview extends OverviewHtml {
   public static int bwvMax = 1128;
+  // ---
   double sat = 0.33;
   // ---
   NavigableSet<Integer> myReportedSet = new TreeSet<>();

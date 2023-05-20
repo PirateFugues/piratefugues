@@ -12,7 +12,8 @@ import tpf.dat.ScoreIO;
 import tpf.eng.mus.Score;
 import tpf.utl.Rhythm;
 
-class RelaxVsDivision {
+enum RelaxVsDivision {
+  ;
   public static void main(String[] args) {
     // Musedata myMusedata = Musedata.Misc_Buxtehude;
     for (Musedata myMusedata : Composer.fromString("Bach").getList())

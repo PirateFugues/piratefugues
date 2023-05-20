@@ -19,8 +19,9 @@ import tpf.utl.lin.Bridge;
 import tpf.utl.lin.Bridges;
 import tpf.utl.lin.IvoryProgression;
 
-class MonoAudit {
-  public MonoAudit(Score myScore) {
+enum MonoAudit {
+  ;
+  public static void of(Score myScore) {
     IvoryProgression myMonoProgression = new IvoryProgression();
     myMonoProgression.setDeltaIvoryList(IvoryProgression.sekunde_bi);
     myMonoProgression.setDeltaTicksList(myScore.division.getList());
@@ -91,7 +92,7 @@ class MonoAudit {
   public static void main(String[] args) {
     Score myScore = ScoreIO.read(Tag.findByTitle("sin02"));
     myScore.bpm = 144f;
-    new MonoAudit(myScore);
+    MonoAudit.of(myScore);
     // ScoreModel myScoreModel = new ScoreModel(myScore, Condition.scoremodel_default);
     // myScoreModel.myKeyMode = KeyMode.aeolian;
     // myScoreModel.setBlank(8);

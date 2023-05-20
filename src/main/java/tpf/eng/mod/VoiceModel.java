@@ -17,7 +17,7 @@ import mid.Midi;
 import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.PitchRange;
-import tpf.eng.mus.ScoreJoint;
+import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.Stem;
 import tpf.eng.mus.Voice;
 import tpf.eng.sub.ClefSubscriber;
@@ -300,7 +300,7 @@ public class VoiceModel {
   }
 
   public void fireChangeAround(int mouse_ticks) {
-    NavigableSet<Integer> myNavigableSet = ScoreJoint.getAlts(Arrays.asList(voice));
+    NavigableSet<Integer> myNavigableSet = ScoreArrays.getAlts(Arrays.asList(voice));
     myNavigableSet.add(scoreModel.myScore.ticks());
     int beg = myNavigableSet.lower(mouse_ticks + 1) == null ? 0 : myNavigableSet.lower(mouse_ticks + 1);
     int end = myNavigableSet.higher(mouse_ticks) == null ? voice.ticks() : myNavigableSet.higher(mouse_ticks);

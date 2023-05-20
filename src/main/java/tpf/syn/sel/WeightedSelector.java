@@ -9,7 +9,7 @@ import tpf.Local;
 import tpf.prj.cmp.Rating;
 
 public abstract class WeightedSelector implements TowerSelector {
-  protected Manager manager = Local.getInstance().getUserManager(getClass());
+  protected final Manager manager = Local.getInstance().getUserManager(getClass());
   /** weights are between -1...1 */
   public Map<Rating, Double> weights = new EnumMap<>(Rating.class);
 

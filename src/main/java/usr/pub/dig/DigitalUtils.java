@@ -3,9 +3,9 @@ package usr.pub.dig;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
 
 import sys.Filename;
-import sys.io.BinaryFile;
 import tpf.utl.ext.LameBatch;
 
 class DigitalUtils {
@@ -31,7 +31,7 @@ class DigitalUtils {
       // LameBatch.process(myBatchFile);
       File myBatchFile = new File(root, "convert.bat");
       try {
-        BinaryFile.write(myBatchFile, myStringBuilder.toString().getBytes());
+        Files.write(myBatchFile.toPath(), myStringBuilder.toString().getBytes());
       } catch (IOException e) {
         e.printStackTrace();
       }

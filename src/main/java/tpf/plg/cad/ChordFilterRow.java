@@ -133,7 +133,7 @@ public class ChordFilterRow extends ChordRow {
           }
         } else {
           // calculate available chords
-          ScoreJoint scoreJoint = new ScoreJoint1(scoreModel.myScore.voices, 0, 0);
+          ScoreJoint scoreJoint = ScoreJoint1.create(scoreModel.myScore.voices, 0, 0);
           Entry<Integer, Joint> entry = scoreJoint.navigableMap.lowerEntry(ticks + 1);
           if (entry != null) {
             Set<Natur> set = Natur.fromPitch(entry.getValue().pitchPostUnsortedList()).collect(Collectors.toSet());

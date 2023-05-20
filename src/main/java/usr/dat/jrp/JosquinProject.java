@@ -10,11 +10,12 @@ import sys.Filename;
 import tpf.dat.Musedata;
 
 class JosquinProject {
+  // TODO TPF NONO
   static final File root = new File("/media/datahaki/media/resource/josquin");
   static final String prefix = "Renaissance";
   // ---
   // {com=Renaissance_Compere, bus=Renaissance_Busnoys, rue=Renaissance_Rue, ...
-  Map<String, Musedata> myMap = new HashMap<>();
+  final Map<String, Musedata> myMap = new HashMap<>();
   int limit = 2000;
 
   JosquinProject() {

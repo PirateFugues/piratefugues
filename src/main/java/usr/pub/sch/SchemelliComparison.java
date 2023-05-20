@@ -12,9 +12,9 @@ import tpf.dat.Tag;
 import tpf.eng.mus.Score;
 
 public class SchemelliComparison {
-  Musedata r1 = Musedata.of("Bach_SchemellisSongs");
-  Musedata r2 = Musedata.of("Schemelli_Transcriptions");
-  Musedata r3 = Musedata.of("Schemelli_PianoEdition");
+  final Musedata r1 = Musedata.of("Bach_SchemellisSongs");
+  final Musedata r2 = Musedata.of("Schemelli_Transcriptions");
+  final Musedata r3 = Musedata.of("Schemelli_PianoEdition");
 
   public SchemelliComparison() {
     File myDir = Local.getInstance().dumpOf(getClass());

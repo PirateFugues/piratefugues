@@ -28,8 +28,9 @@ import tpf.gui.win.AboutDialog;
 import usr.dat.ttf.LilypondFontBrowser;
 
 public class GlobalInfoMenu extends StandardMenu {
-  Manager manager = new Manager(getClass());
-  Manager user = Local.getInstance().getUserManager(getClass());
+  final Manager manager = new Manager(getClass());
+  // ObjProp: 1 string
+  final Manager user = Local.getInstance().getUserManager(getClass());
 
   public static JButton createJButton2() {
     JButton jButton = ComponentFactory.getJButton("icon.sh1.png", "support menu");

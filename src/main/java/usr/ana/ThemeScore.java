@@ -19,17 +19,17 @@ import tpf.syn.Torrent;
 import tpf.utl.Normalization;
 
 class ThemeScore {
-  public ThemeScore(Score myScore, Collection<Integer> myCollection) {
-    Normalization.keySignature0(myScore);
-    ScoreChords myScoreChords = ScoreChords.instance(Theory.getChromaticTheory(myScore.keySignature)).updateCoverage(myScore);
+  public ThemeScore(Score score, Collection<Integer> myCollection) {
+    Normalization.keySignature0(score);
+    ScoreChords myScoreChords = ScoreChords.instance(Theory.getChromaticTheory(score.keySignature)).updateCoverage(score);
     for (Entry<Chord, ChordCoverage> myEntry : myScoreChords.map.entrySet()) {
       Chord myChord = myEntry.getKey();
       ChordCoverage myChordCoverage = myEntry.getValue();
       for (int myInt : myChordCoverage.navigableMap.keySet())
-        myScore.triad.put(myInt, myChord.triad);
+        score.triad.put(myInt, myChord.triad);
     }
     // ---
-    for (Voice myVoice : myScore.voices) {
+    for (Voice myVoice : score.voices) {
       myVoice.clef = Clef.TREBLE;
       Iterator<Entry<Integer, Torrent>> myIterator = myVoice.iterator();
       while (myIterator.hasNext()) {

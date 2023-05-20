@@ -6,7 +6,8 @@ import java.io.File;
 import tpf.dat.Musedata;
 import tpf.dat.Tag;
 
-class SchemelliUtils {
+enum SchemelliUtils {
+  ;
   static void someFunc() {
     for (Tag myTag : Musedata.of("user_SchemellisSongs").getTagList()) {
       if (myTag.title.startsWith("bwv")) {

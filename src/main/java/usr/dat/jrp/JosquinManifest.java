@@ -10,7 +10,7 @@ import tpf.dat.ScoreIO;
 import tpf.eng.mus.Score;
 
 class JosquinManifest {
-  JosquinProject myJosquinProject = new JosquinProject();
+  final JosquinProject myJosquinProject = new JosquinProject();
   private int writeCount = 0;
 
   private JosquinManifest() {

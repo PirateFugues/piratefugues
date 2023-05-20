@@ -12,8 +12,9 @@ import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.eng.mus.Score;
 
-class VideoConcat {
-  static File root = new File("/media/datahaki/data/TPF_material/matlab");
+enum VideoConcat {
+  ;
+  static final File root = new File("/media/datahaki/data/TPF_material/matlab");
 
   static void frames(String myTitle) {
     // File myFileA = ;

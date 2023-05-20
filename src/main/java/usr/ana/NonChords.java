@@ -33,10 +33,7 @@ import tpf.utl.Normalization;
 
 // ??? integrate in knowledge base
 class NonChords {
-  Map<Set<Natur>, Integer> myMap = new HashMap<>();
-
-  public NonChords() {
-  }
+  final Map<Set<Natur>, Integer> myMap = new HashMap<>();
 
   void feed(Score myScore) {
     // System.out.println(myScore.title);

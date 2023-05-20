@@ -53,7 +53,8 @@ import tpf.prj.bas.Condition;
 /** does not stop any playing audio */
 public class MatchDialog {
   public static final Set<Plugin> plugin_set = EnumSet.of(Plugin.Editor, Plugin.Tower);
-  Manager manager = Local.getInstance().getUserManager(getClass());
+  // ObjProp: various
+  final Manager manager = Local.getInstance().getUserManager(getClass());
   Plugin plugin;
   public int zoom = manager.getInteger("Zoom", 0);
   final MatchList matchList;
@@ -67,7 +68,11 @@ public class MatchDialog {
 
   private MatchDialog(MatchList matchList) {
     this.matchList = matchList;
-    plugin = EnumUtils.fromString(Plugin.class, manager.getString("Plugin", "Editor"));
+    try {
+      plugin = Plugin.valueOf(manager.getString("Plugin", "Editor"));
+    } catch (Exception e) {
+      // ---
+    }
     if (plugin == null)
       plugin = Plugin.Editor;
     // ---

@@ -9,6 +9,7 @@ import java.awt.Graphics2D;
 import java.awt.font.TextAttribute;
 import java.awt.image.BufferedImage;
 import java.io.File;
+import java.nio.file.Files;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -16,7 +17,6 @@ import java.util.Map;
 import javax.imageio.ImageIO;
 
 import ch.alpine.bridge.awt.RenderQuality;
-import sys.io.BinaryFile;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.eng.mus.Score;
@@ -87,7 +87,7 @@ class SchemelliHeader {
         // Sam2P.appendBatch(myStringBuilder, myFile);
       }
       // System.out.println(myStringBuilder);
-      BinaryFile.write(new File(sub, "convert.bat"), //
+      Files.write(new File(sub, "convert.bat").toPath(), //
           myStringBuilder.toString().getBytes());
       // ---
       ImageIO.write(mySchemelliHeader.produce("Preface"), "png", new File(sub, "preface.png"));

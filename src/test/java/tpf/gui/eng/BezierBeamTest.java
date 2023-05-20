@@ -13,11 +13,11 @@ import ch.alpine.tensor.alg.Subdivide;
 import ch.alpine.tensor.api.ScalarTensorFunction;
 import ch.alpine.tensor.sca.Chop;
 
-class BezierApproximationTest {
+class BezierBeamTest {
   @Test
   void testSimple() {
     List<Double> asList = Arrays.asList(1.0, 2.0, 3.0, 1.0);
-    List<Double> list = BezierApproximation.curve(asList, 8);
+    List<Double> list = BezierBeam.curve(asList, 8);
     Tensor vector = Tensors.vector(asList);
     ScalarTensorFunction scalarTensorFunction = BezierMean.of(RnBiinvariantMean.INSTANCE, vector);
     Tensor tensor = Subdivide.of(0, 1, 8).map(scalarTensorFunction);

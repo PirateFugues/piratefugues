@@ -8,7 +8,6 @@ import tpf.dat.Tag;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreArrays;
-import tpf.eng.mus.ScoreJoint;
 import tpf.gui.TicksRange;
 import tpf.plg.Plugin;
 import tpf.prj.BooleanProjection;
@@ -30,7 +29,7 @@ public class ProjectionMatcher extends ItemMatcher {
     NavigableSet<Integer> myNavigableSet = null;
     for (int ticks : myBooleanProjection.navigableMap.keySet()) {
       if (myNavigableSet == null)
-        myNavigableSet = ScoreJoint.getAlts(myScore.voices);
+        myNavigableSet = ScoreArrays.getAlts(myScore.voices);
       reportMatch(ScoreEntry.ticksMark(ticks), "", new TicksRange(ticks, myNavigableSet.higher(ticks)));
     }
   }

@@ -7,15 +7,15 @@ import sys.ProcessManager;
 
 /** uses MuseScore file conversion to standardize/clean up xml files */
 class JosquinCleanup {
-  JosquinProject myJosquinProject = new JosquinProject();
+  JosquinProject josquinProject = new JosquinProject();
 
   void report() {
-    System.out.println("original  : " + myJosquinProject.streamOriginalXmlFiles().count());
-    System.out.println("translate : " + myJosquinProject.streamOriginalXmlFiles().count());
+    System.out.println("original  : " + josquinProject.streamOriginalXmlFiles().count());
+    System.out.println("translate : " + josquinProject.streamOriginalXmlFiles().count());
   }
 
   void visitAll() {
-    myJosquinProject.streamOriginalXmlFiles() //
+    josquinProject.streamOriginalXmlFiles() //
         .parallel() //
         .forEach(this::mscore);
   }

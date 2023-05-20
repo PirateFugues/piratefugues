@@ -34,7 +34,7 @@ class ThemeBook extends Overview {
   final KeyMode myKeyMode;
   final boolean normalize;
 
-  public ThemeBook(File myFile, String title, KeyMode myKeyMode, boolean normalize) throws Exception {
+  public ThemeBook(File myFile, String title, KeyMode myKeyMode, boolean normalize) {
     this.myFile = myFile;
     LilypondHeader myLilypondHeader = new LilypondHeader();
     myLilypondHeader.title = title;

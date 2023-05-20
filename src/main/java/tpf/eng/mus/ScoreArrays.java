@@ -2,6 +2,8 @@ package tpf.eng.mus;
 
 import java.util.List;
 import java.util.Map.Entry;
+import java.util.NavigableSet;
+import java.util.TreeSet;
 
 import eng.KeySignature;
 import eng.Note;
@@ -51,5 +53,20 @@ public enum ScoreArrays {
         throw new RuntimeException("torrent extraction must start on begin of note");
     }
     return torrent;
+  }
+
+  // ---
+  public static NavigableSet<Integer> getAlts(List<Voice> voices) {
+    NavigableSet<Integer> navigableSet = new TreeSet<>();
+    for (Voice voice : voices)
+      for (Entry<Integer, Torrent> entry : voice) {
+        int ticks = entry.getKey();
+        for (Note note : entry.getValue().list) {
+          navigableSet.add(ticks);
+          ticks += note.getTicks();
+        }
+        navigableSet.add(ticks);
+      }
+    return navigableSet;
   }
 }

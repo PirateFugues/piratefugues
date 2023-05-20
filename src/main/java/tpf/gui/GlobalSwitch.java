@@ -10,6 +10,7 @@ import tpf.eng.sub.GlobalSwitchSubscriber;
 import tpf.eng.sub.SubscriberList;
 
 // icon not used
+// ObjProp: list of booleans
 public enum GlobalSwitch {
   splashScreenNul(null, "hide splash screen at startup"), //
   rootAlwaysOnTop("icon.lko.gif", "main window always on top of desktop"), //

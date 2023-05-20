@@ -34,7 +34,7 @@ public class Textures {
   }
 
   // ---
-  Manager manager = Local.getInstance().getUserManager(getClass());
+  final Manager manager = Local.getInstance().getUserManager(getClass());
   final File root = Local.getInstance().getBranch(LocalItem.USER, "texture");
   final File root_icons = Local.getInstance().getBranch(LocalItem.Transient, "texture_icons");
 
@@ -55,7 +55,7 @@ public class Textures {
         }
   }
 
-  public void install(JPopupMenu jPopupMenu, AbstractPlugin myAbstractPlugin) throws Exception {
+  public void install(JPopupMenu jPopupMenu, AbstractPlugin myAbstractPlugin) {
     List<File> list = Stream.of(root.listFiles()) //
         .filter(file -> !file.isDirectory()) //
         .sorted() //

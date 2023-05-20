@@ -30,7 +30,8 @@ import tpf.prj.bas.Conditioner;
 
 // 16 / 9 = 1.777778
 // 1920 / 1080 = 1.777778
-class PitchNeutralize {
+enum PitchNeutralize {
+  ;
   public static void main(String[] args) throws Exception {
     Tag myTag = Tag.findByTitle("bwv0846_2");
     Score myScore = ChordScoreEmit.neutralize(ScoreIO.read(myTag), PianoteqPreset.getInstance().createChordScore(), 64);

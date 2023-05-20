@@ -12,7 +12,8 @@ import tpf.dat.Tag;
 import tpf.enc.Encoding;
 import tpf.eng.mus.Score;
 
-class SingenImAdventMp3 {
+enum SingenImAdventMp3 {
+  ;
   static final File root = new File("/media/datahaki/data/djtascha_de/singen-im-advent-3");
 
   public static void mp3Copy(Tag myTag) {

@@ -42,7 +42,7 @@ import usr.dat.sum.TagDatabaseOverview;
 import usr.dat.sum.ToneUsageOverview;
 
 public class BulkMenu {
-  Manager manager = Local.getInstance().getUserManager(getClass());
+  final Manager manager = Local.getInstance().getUserManager(getClass());
   private JButton jButton = ComponentFactory.getJButton("icon.bac.gif", "bulk score operations");
   final Set<Musedata> musedataSet;
   final ScoreModel scoreModel;

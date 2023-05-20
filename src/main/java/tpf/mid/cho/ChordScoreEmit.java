@@ -55,7 +55,7 @@ public class ChordScoreEmit {
   public static Score accompaniment(Score score, ChordScore chordScore, boolean filter, int velocity) {
     final boolean excludeCommon = true; // excludes notes(=natur) of chords that already exist in score at the same time
     CoverageBundle coverageBundle = CoverageBundle.fromChords(score.triad); // joins adjacent identical map entries to interval entry
-    ScoreJoint scoreJoint = new ScoreJoint1(score.voices, 0, score.ticks());
+    ScoreJoint scoreJoint = ScoreJoint1.create(score.voices, 0, score.ticks());
     NavigableSet<Integer> navigableSet = new TreeSet<>();
     {
       navigableSet.addAll(scoreJoint.navigableMap.keySet());
@@ -99,7 +99,7 @@ public class ChordScoreEmit {
   public static Score accompanimentFigured(Score score, ChordScore chordScore, int velocity) {
     final boolean excludeCommon = true; // excludes notes(=natur) of chords that already exist in score at the same time
     // CoverageBundle myCoverageBundle = CoverageBundle.fromChords(myScore.triad); // joins adjacent identical map entries to interval entry
-    ScoreJoint scoreJoint = new ScoreJoint1(score.voices, 0, score.ticks());
+    ScoreJoint scoreJoint = ScoreJoint1.create(score.voices, 0, score.ticks());
     NavigableSet<Integer> navigableSet = new TreeSet<>();
     {
       navigableSet.addAll(scoreJoint.navigableMap.keySet());
@@ -154,7 +154,7 @@ public class ChordScoreEmit {
 
   @Deprecated
   private static Score reduction(Score myScore, ChordScore chordScore, int velocity) { // wrong place
-    ScoreJoint myScoreJoint = new ScoreJoint1(myScore.voices, 0, myScore.ticks());
+    ScoreJoint myScoreJoint = ScoreJoint1.create(myScore.voices, 0, myScore.ticks());
     Theory myTheory = TheoryType.uniform.getTheory(myScore.keySignature, myScore.keyMode);
     ScoreChords myScoreChordsAmbience = ScoreChords.instance(myTheory).updateCoverage(myScore);
     CoverageBundle myCoverageBundle = new CoverageBundle(myScoreChordsAmbience);

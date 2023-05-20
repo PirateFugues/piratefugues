@@ -40,7 +40,8 @@ public class CreateDialog {
   public static final ImageIcon iconCreate = ComponentFactory.getIcon("icon.lid.gif");
   public static final ImageIcon iconOpen = ComponentFactory.getIcon("icon.xag.gif");
   // ---
-  Manager manager = Local.getInstance().getUserManager(getClass());
+  // ObjProp: several fields + window bounds
+  final Manager manager = Local.getInstance().getUserManager(getClass());
   final JDialog jDialog;
   MusedataBox musedataBox = new MusedataBox();
   public final JTextField jTextField = new JTextField();

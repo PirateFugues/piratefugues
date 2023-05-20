@@ -9,7 +9,8 @@ import tpf.eng.mus.Repertoire;
 import tpf.eng.mus.Score;
 import tpf.syn.Torrent;
 
-public class RepertoireTest {
+public enum RepertoireTest {
+  ;
   public static void main(String[] args) {
     Score myScore = ScoreIO.read(Tag.findByTitle("scoremotif"));
     Repertoire myRepertoire = myScore.getRepertoire();

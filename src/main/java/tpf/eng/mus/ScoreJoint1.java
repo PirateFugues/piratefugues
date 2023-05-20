@@ -17,8 +17,8 @@ import eng.ScoreArray;
 import sys.mat.IntRange;
 
 public class ScoreJoint1 extends ScoreJoint {
-  public ScoreJoint1(List<Voice> myVoices) {
-    this(myVoices, 0, 0);
+  public static ScoreJoint1 create(List<Voice> myVoices) {
+    return create(myVoices, 0, 0);
   }
 
   /** produces reduced ScoreJoint
@@ -26,9 +26,9 @@ public class ScoreJoint1 extends ScoreJoint {
    * @param myVoices
    * @param beg IGNORED
    * @param end IGNORED */
-  public ScoreJoint1(List<Voice> myVoices, int beg, int end) { // WARNING: beg end are ignored
+  public static ScoreJoint1 create(List<Voice> myVoices, int beg, int end) { // WARNING: beg end are ignored
     Map<Integer, List<Relation>> map = new HashMap<>();
-    NavigableSet<Integer> navigableSet = getAlts(myVoices);
+    NavigableSet<Integer> navigableSet = ScoreArrays.getAlts(myVoices);
     for (int ticks : navigableSet)
       map.put(ticks, new ArrayList<>());
     // myNavigableMap.put(ticks, new Joint());
@@ -54,8 +54,13 @@ public class ScoreJoint1 extends ScoreJoint {
       if (myPrev != null)
         map.get(myPrev.getKey() + myPrev.getValue().getTicks()).add(Relation.kill(myPrev.getValue().getTone().pitch));
     }
+    ScoreJoint1 scoreJoint1 = new ScoreJoint1();
     for (Entry<Integer, List<Relation>> myEntry : map.entrySet())
-      navigableMap.put(myEntry.getKey(), new Joint(myEntry.getValue()));
+      scoreJoint1.navigableMap.put(myEntry.getKey(), new Joint(myEntry.getValue()));
+    return scoreJoint1;
+  }
+
+  public ScoreJoint1() {
   }
 
   /** preserves rests in score, joints only at alts

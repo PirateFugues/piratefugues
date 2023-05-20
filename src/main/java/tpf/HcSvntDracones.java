@@ -27,6 +27,7 @@ public class HcSvntDracones {
   /** max number of tags selected that trigger auto load of db */
   static final int autoload_limit = 500;
   // ---
+  // ObjProp: 1 string
   private static Manager manager = Local.getInstance().getUserManager(HcSvntDracones.class);
   private static VirtualStudio virtualStudio = null;
   private static Map<Tag, TagModel> map = new ConcurrentHashMap<>();

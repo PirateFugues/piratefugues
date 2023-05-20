@@ -79,18 +79,18 @@ class JosquinDownload {
   }
 
   public static void main(String[] args) {
-    JosquinDownload myJosquinDownload = new JosquinDownload();
-    myJosquinDownload.setTargetNoEdit();
-    JosquinIterator.browseAll(myJosquinDownload::tryDownload);
-    myJosquinDownload.setTargetMusicXml();
-    JosquinIterator.browseAll(myJosquinDownload::tryDownload);
-    myJosquinDownload.setTargetHumdrum();
-    JosquinIterator.browseAll(myJosquinDownload::tryDownload);
-    myJosquinDownload.setTargetMp3();
-    JosquinIterator.browseAll(myJosquinDownload::tryDownload);
-    myJosquinDownload.setTargetMei();
-    JosquinIterator.browseAll(myJosquinDownload::tryDownload);
-    myJosquinDownload.setTargetEdit();
-    JosquinIterator.browseAll(myJosquinDownload::tryDownload);
+    JosquinDownload josquinDownload = new JosquinDownload();
+    josquinDownload.setTargetNoEdit();
+    JosquinIterator.browseAll(josquinDownload::tryDownload);
+    josquinDownload.setTargetMusicXml();
+    JosquinIterator.browseAll(josquinDownload::tryDownload);
+    josquinDownload.setTargetHumdrum();
+    JosquinIterator.browseAll(josquinDownload::tryDownload);
+    josquinDownload.setTargetMp3();
+    JosquinIterator.browseAll(josquinDownload::tryDownload);
+    josquinDownload.setTargetMei();
+    JosquinIterator.browseAll(josquinDownload::tryDownload);
+    josquinDownload.setTargetEdit();
+    JosquinIterator.browseAll(josquinDownload::tryDownload);
   }
 }

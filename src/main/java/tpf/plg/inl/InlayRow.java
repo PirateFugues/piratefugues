@@ -9,18 +9,19 @@ import java.awt.Shape;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseWheelEvent;
 import java.awt.geom.Path2D;
-import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.EnumSet;
-import java.util.List;
 import java.util.Map.Entry;
 import java.util.NavigableMap;
 import java.util.NavigableSet;
-import java.util.Stack;
 
+import ch.alpine.bridge.gfx.GeometricLayer;
+import ch.alpine.sophus.hs.r2.ConvexHull2D;
+import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.ext.Integers;
+import ch.alpine.tensor.mat.IdentityMatrix;
 import eng.Note;
 import eng.Relation;
 import eng.ScoreEntry;
@@ -84,33 +85,26 @@ public final class InlayRow extends MultiVoiceRow {
         Torrent torrent = entry.getValue();
         boolean notVisible = ticks + torrent.ticks() < left || right < ticks;
         if (!notVisible) {
-          List<Point2D> list = new ArrayList<>();
+          Tensor list2 = Tensors.empty();
+          // List<Point2D> list = new ArrayList<>();
           for (Note note : torrent) {
             int piy = ivory_zero - ivory_unit * note.getTone().ivory().ivory();
             int pix = ticks * ticks_unit;
             ticks += note.getTicks();
             int pjx = ticks * ticks_unit;
             int lev = 2 * ivory_unit;
-            list.add(new Point2D.Double(pix, piy - lev));
-            list.add(new Point2D.Double(pix, piy + lev));
-            list.add(new Point2D.Double(pjx, piy - lev));
-            list.add(new Point2D.Double(pjx, piy + lev));
+            list2.append(Tensors.vector(pix, piy - lev));
+            list2.append(Tensors.vector(pix, piy + lev));
+            list2.append(Tensors.vector(pjx, piy - lev));
+            list2.append(Tensors.vector(pjx, piy + lev));
           }
-          Stack<Point2D> stack = ConvexHull.grahamScan(list);
-          Path2D path2D = new Path2D.Double();
-          {
-            Point2D point2D = stack.pop();
-            path2D.moveTo(point2D.getX(), point2D.getY());
-          }
-          while (!stack.isEmpty()) {
-            Point2D point2D = stack.pop();
-            path2D.lineTo(point2D.getX(), point2D.getY());
-          }
-          path2D.closePath();
+          Tensor stack = ConvexHull2D.of(list2);
+          GeometricLayer geometricLayer = new GeometricLayer(IdentityMatrix.of(3));
+          Path2D path2d = geometricLayer.toPath2D(stack, true);
           // ---
           graphics.setColor(scoreModel.displayConfiguration.getColor(torrent.attributes, 1, .6, .15));
-          graphics.fill(path2D);
-          addShape(ShapeType.MOTIF_TORRENT, torrent, scoreEntry, path2D);
+          graphics.fill(path2d);
+          addShape(ShapeType.MOTIF_TORRENT, torrent, scoreEntry, path2d);
         }
       }
     }

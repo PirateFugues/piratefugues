@@ -51,7 +51,7 @@ public class PostponedSequence extends MidiSequence {
     Map<Integer, Map<Integer, Set<Integer>>> holdKill = new HashMap<>();
     voices.stream().mapToInt(voice -> voice.channel).distinct().sorted().forEach(channel -> {
       Map<Integer, Set<Integer>> map = new HashMap<>();
-      ScoreJoint scoreJoint = new ScoreJoint1(onlyChannel(voices, channel), 0, ticks_total);
+      ScoreJoint scoreJoint = ScoreJoint1.create(onlyChannel(voices, channel), 0, ticks_total);
       for (Entry<Integer, Joint> entry : scoreJoint.navigableMap.entrySet()) {
         int ticks = entry.getKey();
         Joint joint = entry.getValue();

@@ -34,7 +34,7 @@ import tpf.prj.bas.Conditioner;
 import usr.dat.sum.CanonConstants;
 
 class SchemelliStats {
-  static Manager myManager = Local.getInstance().getUserManager(SchemelliStats.class);
+  static final Manager manager = Local.getInstance().getUserManager(SchemelliStats.class);
   static final Musedata smellis = Musedata.of("Schemelli_Transcriptions");
   // ---
   final KeySignature myKeySignature;
@@ -72,7 +72,7 @@ class SchemelliStats {
       Fraction fraction = new Fraction(oks, myJointProjection.navigableMap.size());
       int myInt = fraction.times(100).round();
       System.out.println(myKey + "=" + myInt);
-      myManager.setProperty(myKey, myInt);
+      manager.setProperty(myKey, myInt);
       // myM
       // System.out.println(oks+"/"+myOrder0ModProjection.myNavigableMap.size());
     }
@@ -87,11 +87,11 @@ class SchemelliStats {
         Fraction myFraction = new Fraction(oks, map.size());
         int myInt = myFraction.times(100).round();
         System.out.println(myKey + "=" + myInt);
-        myManager.setProperty(myKey, myInt);
+        manager.setProperty(myKey, myInt);
       }
     }
     myScoreModel.destroy();
-    myManager.manifest(); //
+    manager.manifest(); //
   }
 
   void hasAcciaccatura() {

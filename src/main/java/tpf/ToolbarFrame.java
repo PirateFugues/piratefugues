@@ -25,6 +25,7 @@ import sys.gui.ComponentFactory;
 import sys.gui.WindowAncestor;
 
 abstract class ToolbarFrame {
+  // ObjProp: 1 window bounds
   Manager manager = Local.getInstance().getUserManager(getClass());
   JFrame jFrame = new JFrame(getClass().getSimpleName());
   JToolBar jToolBar = ComponentFactory.getJToolBar(false);
