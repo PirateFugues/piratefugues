@@ -7,8 +7,8 @@ import java.util.Set;
 
 import javax.swing.ImageIcon;
 
+import eng.Dynamics;
 import sys.col.ImageConvert;
-import tpf.eng.mus.Dynamics;
 import tpf.mid.cho.ChordScore;
 
 public abstract class VirtualStudio {

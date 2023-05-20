@@ -10,9 +10,9 @@ import java.awt.event.MouseWheelEvent;
 import java.util.List;
 
 import eng.Ivory;
+import eng.PitchRange;
 import eng.Scale;
 import tpf.eng.mod.VoiceModel;
-import tpf.eng.mus.PitchRange;
 import tpf.gui.row.FilterTowerRow;
 import tpf.gui.row.ShapeObject;
 import tpf.gui.row.ShapeType;

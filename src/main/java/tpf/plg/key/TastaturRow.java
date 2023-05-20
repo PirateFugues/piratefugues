@@ -13,10 +13,10 @@ import java.util.TreeMap;
 
 import eng.Ivory;
 import eng.KeySignature;
+import eng.PitchRange;
 import eng.Relation;
 import eng.Scale;
 import eng.Tone;
-import tpf.eng.mus.PitchRange;
 import tpf.gui.key.BlackTaste;
 import tpf.gui.key.Taste;
 import tpf.gui.key.WhiteTaste;

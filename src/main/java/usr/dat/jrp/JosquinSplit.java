@@ -7,9 +7,9 @@ import java.io.InputStream;
 import java.util.List;
 import java.util.function.Consumer;
 
+import eng.Clef;
 import sys.Filename;
 import tpf.enc.adv.MusicXmlReader;
-import tpf.eng.mus.Clef;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;
 import tpf.utl.Stylist;

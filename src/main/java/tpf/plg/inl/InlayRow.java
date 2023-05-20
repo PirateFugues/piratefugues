@@ -22,12 +22,13 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.mat.IdentityMatrix;
+import eng.Attributes;
 import eng.Note;
 import eng.Relation;
 import eng.ScoreEntry;
+import eng.Torrent;
 import sys.mat.OrderedTuple;
 import tpf.eng.mod.VoiceModel;
-import tpf.eng.mus.Attributes;
 import tpf.eng.mus.Voice;
 import tpf.gui.TicksRange;
 import tpf.gui.row.MultiVoiceRow;
@@ -36,7 +37,6 @@ import tpf.gui.row.ShapeType;
 import tpf.plg.ScorePlugin;
 import tpf.syn.Inlay;
 import tpf.syn.InlayBuffer;
-import tpf.syn.Torrent;
 
 class InlayPreview {
   ScoreEntry scoreEntry;

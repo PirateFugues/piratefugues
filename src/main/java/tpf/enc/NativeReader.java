@@ -5,23 +5,23 @@ import java.io.File;
 import java.util.Map.Entry;
 import java.util.StringTokenizer;
 
+import eng.Clef;
 import eng.Division;
+import eng.Dynamics;
 import eng.FiguredBass;
 import eng.Hepta;
 import eng.KeyMode;
 import eng.KeySignature;
 import eng.Notes;
 import eng.ScoreEntry;
+import eng.Torrent;
 import eng.Triad;
 import sys.Manager;
 import sys.mat.Fraction;
-import tpf.eng.mus.Clef;
-import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;
 import tpf.plg.edt.UniformFlatten;
-import tpf.syn.Torrent;
 
 class NativeReader {
   Score get(File file) {

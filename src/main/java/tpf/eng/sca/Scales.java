@@ -3,7 +3,7 @@ package tpf.eng.sca;
 import eng.HeptatonicScale;
 import eng.Note;
 import eng.Scale;
-import tpf.syn.Torrent;
+import eng.Torrent;
 
 public enum Scales {
   ;

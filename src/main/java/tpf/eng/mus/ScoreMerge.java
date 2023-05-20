@@ -5,14 +5,15 @@ import java.util.List;
 import java.util.NavigableMap;
 
 import eng.ChromaticScale;
+import eng.Clef;
 import eng.Diatone;
 import eng.Note;
 import eng.Pitch;
 import eng.ScoreArray;
 import eng.Tone;
+import eng.Torrent;
 import sys.mat.IntRange;
 import tpf.eng.sca.Heptas;
-import tpf.syn.Torrent;
 
 public class ScoreMerge { // TODO please document
   final ScoreArray scoreArray;

@@ -2,6 +2,9 @@
 package usr.ana;
 
 import java.util.Map.Entry;
+
+import eng.Torrent;
+
 import java.util.Optional;
 
 import sys.mat.Ratio;
@@ -11,7 +14,6 @@ import tpf.dat.sum.OverviewHtml;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;
 import tpf.gui.MeasureCounter;
-import tpf.syn.Torrent;
 import tpf.utl.Normalization;
 import tpf.utl.fac.MotifExtraction;
 

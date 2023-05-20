@@ -21,6 +21,7 @@ import eng.Joint;
 import eng.Natur;
 import eng.Note;
 import eng.Tone;
+import eng.Torrent;
 import eng.Triad;
 import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.hrm.ScoreChords;
@@ -32,7 +33,6 @@ import tpf.eng.mus.ScoreJoint1;
 import tpf.eng.mus.Voice;
 import tpf.eng.sca.FiguredTones;
 import tpf.eng.sca.HeptaCoverage;
-import tpf.syn.Torrent;
 
 public class ChordScoreEmit {
   /** duration of chord is quarter

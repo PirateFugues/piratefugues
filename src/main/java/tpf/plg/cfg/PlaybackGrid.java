@@ -10,11 +10,11 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JToggleButton;
 
+import eng.Dynamics;
 import sys.gui.ComponentFactory;
 import sys.gui.SpinnerLabel;
 import tpf.eng.mod.AudioModel;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.mus.Dynamics;
 import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
 

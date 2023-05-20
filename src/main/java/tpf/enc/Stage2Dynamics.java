@@ -3,7 +3,7 @@ package tpf.enc;
 
 import java.util.StringTokenizer;
 
-import tpf.eng.mus.Dynamics;
+import eng.Dynamics;
 
 /** valid for {@link Stage2Reader} */
 class Stage2Dynamics {

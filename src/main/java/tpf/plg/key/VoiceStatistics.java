@@ -4,9 +4,9 @@ package tpf.plg.key;
 import java.util.Map;
 
 import eng.Note;
+import eng.Torrent;
 import sys.mat.FrequencyMap;
 import tpf.eng.mus.Voice;
-import tpf.syn.Torrent;
 
 class VoiceStatistics {
   final Map<Integer, Long> map;

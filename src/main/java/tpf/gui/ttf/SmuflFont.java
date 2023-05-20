@@ -3,8 +3,8 @@ package tpf.gui.ttf;
 
 import java.io.File;
 
+import eng.Dynamics;
 import sys.Filename;
-import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Ornament;
 import tpf.gui.eng.HeadType;
 

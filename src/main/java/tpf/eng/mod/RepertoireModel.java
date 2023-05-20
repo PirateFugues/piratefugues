@@ -8,10 +8,10 @@ import java.util.Map.Entry;
 import java.util.NavigableMap;
 
 import eng.ScoreEntry;
+import eng.Torrent;
 import tpf.eng.mus.Repertoire;
 import tpf.eng.mus.Voice;
 import tpf.plg.edt.UniformFlatten;
-import tpf.syn.Torrent;
 import tpf.syn.var.DiatonicVariations;
 import tpf.utl.fac.TorrentEncoder;
 

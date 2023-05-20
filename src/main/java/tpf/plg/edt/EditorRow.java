@@ -4,6 +4,9 @@ package tpf.plg.edt;
 import java.awt.Graphics2D;
 import java.util.Arrays;
 import java.util.Map.Entry;
+
+import eng.Torrent;
+
 import java.util.NavigableMap;
 import java.util.NavigableSet;
 
@@ -12,7 +15,6 @@ import tpf.eng.mus.Score;
 import tpf.gui.TicksRange;
 import tpf.gui.row.TorrentRow;
 import tpf.syn.InlayBuffer;
-import tpf.syn.Torrent;
 import tpf.syn.tan.Tangents;
 import tpf.syn.tan.TangentsBundle;
 import tpf.syn.tan.TangentsGeodesic;

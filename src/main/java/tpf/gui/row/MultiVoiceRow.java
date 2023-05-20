@@ -36,18 +36,19 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import eng.Clef;
+import eng.Dynamics;
 import eng.Ivory;
 import eng.KeySignature;
 import eng.Note;
 import eng.ScoreEntry;
+import eng.Torrent;
 import sys.col.Colors;
 import sys.dat.BivariateMap;
 import sys.gui.ComponentFactory;
 import tpf.eng.mod.AudioConfiguration;
 import tpf.eng.mod.AudioModel;
 import tpf.eng.mod.VoiceModel;
-import tpf.eng.mus.Clef;
-import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Stem;
@@ -62,7 +63,6 @@ import tpf.gui.eng.RenderAttributes;
 import tpf.prj.StalemateProjection;
 import tpf.prj.bas.Condition;
 import tpf.prj.bas.Conditioner;
-import tpf.syn.Torrent;
 
 // FIXME TPF when clicking ornament over free space -> note might be inserted!
 public abstract class MultiVoiceRow extends StaffRow {
@@ -111,8 +111,8 @@ public abstract class MultiVoiceRow extends StaffRow {
         }
       });
       VoiceModel voiceModel = getFirstVoiceModel();
-      voiceModel.clefSubscribers.add(myClef -> jLabel.setIcon(voiceModel.voice.clef.myImageIcon));
-      voiceModel.scoreModel.metaSubscribers.add(myScore -> jLabel.setIcon(voiceModel.voice.clef.myImageIcon));
+      voiceModel.clefSubscribers.add(myClef -> jLabel.setIcon(voiceModel.voice.clef.imageIcon));
+      voiceModel.scoreModel.metaSubscribers.add(myScore -> jLabel.setIcon(voiceModel.voice.clef.imageIcon));
       jPanelEast.add("Center", jLabel);
     }
     // ---

@@ -7,8 +7,8 @@ import java.util.Objects;
 
 import eng.Hepta;
 import eng.HeptatonicScale;
+import eng.Melody;
 import eng.Note;
-import tpf.eng.mus.Melody;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;

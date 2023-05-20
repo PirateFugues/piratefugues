@@ -25,13 +25,13 @@ import javax.sound.midi.Track;
 
 import ch.alpine.owl.math.IntegerLog2;
 import eng.Meter;
+import eng.Torrent;
 import mid.Midi;
 import sys.mat.IntRange;
 import tpf.ThePirateFugues;
 import tpf.eng.mus.LyricsFormatter;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;
-import tpf.syn.Torrent;
 
 /** Sequence.PPQ */
 public abstract class MidiSequence {

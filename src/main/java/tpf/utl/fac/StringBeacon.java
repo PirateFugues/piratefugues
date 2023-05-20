@@ -6,7 +6,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
-import tpf.syn.Torrent;
+import eng.Torrent;
 
 class StringBeacon extends StringAbstract {
   public Map<StringAbstract, Set<Integer>> myMap = new HashMap<>(); // Integer = note occurrance in resp. Abstract

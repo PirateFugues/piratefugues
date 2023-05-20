@@ -4,9 +4,9 @@ package tpf.prj.cmp;
 import java.util.List;
 
 import eng.Pitch;
+import eng.PitchRange;
 import eng.ScoreArray;
 import tpf.eng.mod.VoiceModel;
-import tpf.eng.mus.PitchRange;
 import tpf.syn.Tower;
 
 /** notes outside the pitch range of the voices are subtracted from the rating according to the pitch distance */

@@ -14,6 +14,7 @@ import java.util.Set;
 
 import javax.swing.ImageIcon;
 
+import eng.Clef;
 import eng.Ivory;
 import eng.Link;
 import eng.Relation;
@@ -22,7 +23,6 @@ import sys.col.Colors;
 import sys.gui.ComponentFactory;
 import sys.mat.IntRange;
 import tpf.eng.mod.VoiceModel;
-import tpf.eng.mus.Clef;
 import tpf.eng.mus.Score;
 import tpf.gui.GlobalSwitch;
 import tpf.gui.eng.ModernRender;

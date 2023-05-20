@@ -12,6 +12,7 @@ import java.util.Random;
 import java.util.TreeMap;
 import java.util.function.BiFunction;
 
+import eng.Dynamics;
 import eng.Hepta;
 import eng.HeptatonicScale;
 import eng.Joint;
@@ -19,6 +20,7 @@ import eng.KeySignature;
 import eng.Link;
 import eng.Note;
 import eng.ScoreEntry;
+import eng.Torrent;
 import eng.Triad;
 import mid.Midi;
 import mid.rmi.MidiLocal;
@@ -28,7 +30,6 @@ import sys.mat.IntRange;
 import sys.mat.IntRanges;
 import sys.mat.TwoLists;
 import tpf.HcSvntDracones;
-import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreJoint;
@@ -46,7 +47,6 @@ import tpf.prj.bas.Condition;
 import tpf.prj.bas.Conditioner;
 import tpf.prj.bas.TrackingBaseSummary;
 import tpf.syn.Inlay;
-import tpf.syn.Torrent;
 import tpf.utl.Timescale;
 
 // TODO TPF midi playback in hauptwerk is flawed at the beginning if multi voices use same channel but only one voice defines dynamics at the beginning

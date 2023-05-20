@@ -11,10 +11,10 @@ import javax.swing.JLabel;
 import javax.swing.JToggleButton;
 import javax.swing.JToolBar;
 
+import eng.Clef;
 import sys.gui.ComponentFactory;
 import sys.gui.SpinnerLabel;
 import tpf.eng.mod.VoiceModel;
-import tpf.eng.mus.Clef;
 import tpf.eng.sub.StackSubscriber;
 import tpf.gui.row.FilterTowerRow;
 import tpf.gui.row.StackHeaderRow;

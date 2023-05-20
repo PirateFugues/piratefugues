@@ -11,7 +11,7 @@ import java.util.stream.Stream;
 
 import eng.Note;
 import eng.Scale;
-import tpf.syn.Torrent;
+import eng.Torrent;
 
 abstract class BlurVariation extends ScalarVariation {
   BlurVariation(Scale scale) {

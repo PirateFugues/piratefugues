@@ -7,15 +7,15 @@ import java.util.Iterator;
 import java.util.Map.Entry;
 
 import eng.Chord;
+import eng.Clef;
+import eng.Torrent;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.eng.hrm.ChordCoverage;
 import tpf.eng.hrm.ScoreChords;
 import tpf.eng.hrm.Theory;
-import tpf.eng.mus.Clef;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;
-import tpf.syn.Torrent;
 import tpf.utl.Normalization;
 
 class ThemeScore {

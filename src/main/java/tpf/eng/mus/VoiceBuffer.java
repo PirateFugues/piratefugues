@@ -3,9 +3,10 @@ package tpf.eng.mus;
 
 import java.util.Map.Entry;
 
+import eng.Dynamics;
 import eng.FiguredBass;
 import eng.Note;
-import tpf.syn.Torrent;
+import eng.Torrent;
 
 public class VoiceBuffer {
   private Voice voice = new Voice();

@@ -6,9 +6,9 @@ import java.util.Deque;
 import java.util.concurrent.ConcurrentLinkedDeque;
 
 import ch.alpine.tensor.img.Hue;
+import eng.Attributes;
 import sys.Manager;
 import sys.col.HuePalette;
-import tpf.eng.mus.Attributes;
 import tpf.eng.sub.StringSubscriber;
 import tpf.eng.sub.SubscriberList;
 import tpf.gui.DesignTheme;

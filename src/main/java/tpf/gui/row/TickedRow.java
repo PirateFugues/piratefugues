@@ -29,12 +29,12 @@ import java.util.Set;
 
 import javax.swing.JViewport;
 
+import eng.Attributes;
 import eng.ScoreEntry;
 import sys.col.Colors;
 import sys.gui.MouseUtil;
 import sys.mat.IntRange;
 import tpf.eng.mod.VoiceModel;
-import tpf.eng.mus.Attributes;
 import tpf.eng.mus.Score;
 import tpf.gui.GlobalSwitch;
 import tpf.gui.TicksRange;

@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Set;
 
 import eng.Natur;
-import tpf.syn.Torrent;
+import eng.Torrent;
 
 public class BalancedChordScore extends ChordScore {
   static final double spread = 1 / 12.;

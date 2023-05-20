@@ -8,10 +8,10 @@ import java.awt.geom.Rectangle2D;
 import java.util.Map.Entry;
 
 import eng.Note;
+import eng.Torrent;
 import sys.mat.IntRange;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Voice;
-import tpf.syn.Torrent;
 
 class PitchSystem {
   int transpose = 0;

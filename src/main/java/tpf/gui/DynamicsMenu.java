@@ -6,7 +6,7 @@ import java.util.List;
 
 import javax.swing.ImageIcon;
 
-import tpf.eng.mus.Dynamics;
+import eng.Dynamics;
 
 public abstract class DynamicsMenu extends EnumMenu<Dynamics> {
   @Override

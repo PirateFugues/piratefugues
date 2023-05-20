@@ -12,9 +12,12 @@ import java.util.NavigableSet;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
+import eng.Attributes;
+import eng.Dynamics;
 import eng.FiguredBass;
 import eng.Meter;
 import eng.Note;
+import eng.Torrent;
 import eng.Triad;
 import eng.TriadFormat;
 import sys.col.HuePalette;
@@ -22,15 +25,12 @@ import sys.mat.IntRange;
 import sys.mat.IntegerMath;
 import tpf.enc.ExportOptions;
 import tpf.eng.hrm.CoverageBundle;
-import tpf.eng.mus.Attributes;
-import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.LyricsFormatter;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;
 import tpf.eng.sca.FiguredTones;
 import tpf.eng.tri.ChromaticFormat;
 import tpf.eng.tri.LilypondTriads;
-import tpf.syn.Torrent;
 
 public class LilypondScore {
   public final Score myScore;

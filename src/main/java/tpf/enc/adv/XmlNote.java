@@ -5,12 +5,12 @@ import java.awt.Color;
 import java.util.Arrays;
 import java.util.List;
 
+import eng.Dynamics;
 import eng.Note;
 import eng.Notes;
 import eng.Tone;
 import sys.mat.Fraction;
 import sys.mat.Ratio;
-import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Ornament;
 
 /** presently, used by Xml and LilyPond format

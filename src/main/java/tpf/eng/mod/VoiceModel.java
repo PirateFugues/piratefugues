@@ -10,13 +10,14 @@ import java.util.NavigableSet;
 import java.util.TreeMap;
 
 import eng.DodecatonicScale;
+import eng.Dynamics;
 import eng.Note;
+import eng.PitchRange;
 import eng.Relation;
 import eng.Tone;
+import eng.Torrent;
 import mid.Midi;
-import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Ornament;
-import tpf.eng.mus.PitchRange;
 import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.Stem;
 import tpf.eng.mus.Voice;
@@ -26,7 +27,6 @@ import tpf.eng.sub.SubscriberList;
 import tpf.mid.MidiLive;
 import tpf.plg.key.KeyboardSubscriber;
 import tpf.syn.Inlay;
-import tpf.syn.Torrent;
 
 public class VoiceModel {
   public final ScoreModel scoreModel;

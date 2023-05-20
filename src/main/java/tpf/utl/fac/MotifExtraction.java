@@ -5,6 +5,9 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map.Entry;
+
+import eng.Torrent;
+
 import java.util.Set;
 import java.util.SortedSet;
 import java.util.TreeSet;
@@ -13,7 +16,6 @@ import sys.mat.IntRange;
 import tpf.eng.mus.Repertoire;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;
-import tpf.syn.Torrent;
 import tpf.utl.Analysis;
 
 public class MotifExtraction {

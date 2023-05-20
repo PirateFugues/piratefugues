@@ -7,17 +7,17 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 
+import eng.Attributes;
+import eng.Clef;
 import eng.Division;
 import eng.KeySignature;
 import eng.Natur;
 import eng.Note;
+import eng.Torrent;
 import eng.Triad;
 import sys.mat.IntRange;
-import tpf.eng.mus.Attributes;
-import tpf.eng.mus.Clef;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;
-import tpf.syn.Torrent;
 
 public abstract class ChordScore {
   protected int pitch_mean = 0;

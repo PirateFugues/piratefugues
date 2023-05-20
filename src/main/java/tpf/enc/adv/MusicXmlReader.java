@@ -18,6 +18,7 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.regex.Pattern;
 
+import eng.Clef;
 import eng.Divisions;
 import eng.KeyMode;
 import eng.KeySignature;
@@ -30,7 +31,6 @@ import sys.mat.Fraction;
 import sys.mat.IntegerMath;
 import sys.mat.MapOperations;
 import sys.mat.Ratio;
-import tpf.eng.mus.Clef;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreBuffer;

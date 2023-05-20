@@ -2,7 +2,7 @@
 package tpf.utl.fac;
 
 import eng.ScoreEntry;
-import tpf.syn.Torrent;
+import eng.Torrent;
 
 public class TorrentEntry extends ScoreEntry {
   final Torrent myTorrent;

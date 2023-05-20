@@ -16,6 +16,7 @@ import javax.swing.SwingConstants;
 
 import eng.Chord;
 import eng.Division;
+import eng.Dynamics;
 import eng.Triad;
 import eng.TriadFormat;
 import mid.rmi.MidiLocal;
@@ -24,7 +25,6 @@ import tpf.HcSvntDracones;
 import tpf.dat.cad.CadenceMatcher;
 import tpf.dat.cad.CadenceSheaf;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;
 import tpf.eng.tri.HarmonicType;

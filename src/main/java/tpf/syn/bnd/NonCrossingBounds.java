@@ -1,8 +1,8 @@
 // code by jph
 package tpf.syn.bnd;
 
+import eng.PitchRange;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.mus.PitchRange;
 import tpf.prj.StaticProjection;
 import tpf.prj.bas.Condition;
 import tpf.syn.bld.ConditionBuilder;

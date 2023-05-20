@@ -6,8 +6,8 @@ import java.util.List;
 
 import javax.swing.ImageIcon;
 
+import eng.Clef;
 import tpf.eng.mod.ClefBoundsModel;
-import tpf.eng.mus.Clef;
 
 public abstract class ClefMenu extends EnumMenu<Clef> {
   final ClefBoundsModel clefBoundsModel;
@@ -23,7 +23,7 @@ public abstract class ClefMenu extends EnumMenu<Clef> {
 
   @Override
   protected ImageIcon getImageIcon(Clef clef) {
-    return clef.myImageIcon;
+    return clef.imageIcon;
   }
 
   @Override

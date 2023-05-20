@@ -1,10 +1,10 @@
 // code by jph
 package tpf.enc.adv;
 
+import eng.Clef;
+import eng.Dynamics;
 import eng.KeyMode;
 import eng.Tone;
-import tpf.eng.mus.Clef;
-import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Ornament;
 
 public class XmlMeta {

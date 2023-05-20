@@ -12,16 +12,17 @@ import java.util.Collection;
 import java.util.EnumSet;
 import java.util.Map.Entry;
 
+import eng.Dynamics;
 import eng.Natur;
 import eng.Note;
 import eng.Relation;
 import eng.Tone;
+import eng.Torrent;
 import eng.Triad;
 import sys.col.Colors;
 import sys.mat.IntRange;
 import tpf.eng.mod.ScoreClipboard;
 import tpf.eng.mod.VoiceModel;
-import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Stem;
@@ -34,7 +35,6 @@ import tpf.mid.MidiLive;
 import tpf.plg.edt.NoteEditor;
 import tpf.plg.edt.OrnamentMatcher;
 import tpf.plg.edt.TextMatcher;
-import tpf.syn.Torrent;
 
 public abstract class TorrentRow extends MultiVoiceRow {
   MouseNote mouseNote = null;

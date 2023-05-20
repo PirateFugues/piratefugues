@@ -13,6 +13,7 @@ import java.util.stream.Collectors;
 
 import eng.KeyMode;
 import eng.Pitch;
+import eng.PitchRange;
 import eng.ScoreArray;
 import sys.Filename;
 import sys.Manager;
@@ -26,7 +27,6 @@ import tpf.dat.Tag;
 import tpf.eng.mod.RepertoireModel;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.VoiceModel;
-import tpf.eng.mus.PitchRange;
 import tpf.eng.mus.Repertoire;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreArrays;

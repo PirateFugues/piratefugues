@@ -4,8 +4,8 @@ package tpf.utl.fac;
 import eng.Natur;
 import eng.Note;
 import eng.Tone;
+import eng.Torrent;
 import tpf.gui.TicksRange;
-import tpf.syn.Torrent;
 
 public class TorrentEncoder {
   /** @param myTorrent

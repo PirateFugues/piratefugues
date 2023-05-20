@@ -4,10 +4,10 @@ package tpf.syn.tan;
 import java.util.Map.Entry;
 
 import eng.Note;
+import eng.Torrent;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;
 import tpf.syn.InlayBuffer;
-import tpf.syn.Torrent;
 
 public class TangentsGeodesic {
   final Score myScore;

@@ -1,7 +1,7 @@
 // code by jph
 package tpf.prj;
 
-import tpf.eng.mus.PitchRange;
+import eng.PitchRange;
 import tpf.prj.bas.Condition;
 
 public abstract class Projection {

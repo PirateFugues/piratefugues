@@ -13,12 +13,12 @@ import java.awt.geom.Rectangle2D;
 import java.util.LinkedList;
 import java.util.List;
 
+import eng.Clef;
+import eng.Dynamics;
 import eng.Note;
 import sys.col.Colors;
 import sys.gui.GlyphLayout2;
 import sys.mat.Fraction;
-import tpf.eng.mus.Clef;
-import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Stem;
 

@@ -8,7 +8,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import eng.KeySignature;
-import tpf.syn.Torrent;
+import eng.Torrent;
 
 public class Variations {
   public List<AbstractVariation> list = new LinkedList<>();

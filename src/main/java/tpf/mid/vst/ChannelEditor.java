@@ -20,9 +20,9 @@ import javax.swing.JTextField;
 import javax.swing.JToggleButton;
 import javax.swing.SwingConstants;
 
+import eng.Dynamics;
 import sys.gui.SpinnerLabel;
 import sys.mat.IntRange;
-import tpf.eng.mus.Dynamics;
 import tpf.mid.MidiLive;
 import tpf.plg.LayoutUtils;
 

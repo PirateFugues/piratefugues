@@ -13,8 +13,8 @@ import java.util.stream.Collectors;
 import eng.Note;
 import eng.ScoreEntry;
 import eng.Tone;
+import eng.Torrent;
 import sys.mat.MapOperations;
-import tpf.syn.Torrent;
 import tpf.utl.TimescalePacker;
 import tpf.utl.Timeshift;
 

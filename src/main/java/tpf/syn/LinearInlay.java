@@ -3,6 +3,7 @@ package tpf.syn;
 
 import java.util.stream.Stream;
 
+import eng.Torrent;
 import tpf.plg.Plugin;
 
 @Deprecated

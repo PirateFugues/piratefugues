@@ -7,8 +7,8 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import eng.DiatonicScale;
+import eng.Torrent;
 import tpf.eng.sca.Scales;
-import tpf.syn.Torrent;
 
 public class DiatonicVariations {
   final DiatonicScale diatonicScale;

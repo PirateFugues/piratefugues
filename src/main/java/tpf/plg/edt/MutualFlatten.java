@@ -6,11 +6,11 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.function.Consumer;
 
+import eng.Attributes;
 import eng.Note;
-import tpf.eng.mus.Attributes;
+import eng.Torrent;
 import tpf.eng.mus.Voice;
 import tpf.eng.mus.VoiceBuffer;
-import tpf.syn.Torrent;
 
 /** joins adjacent notes if they have the same {@link Attributes} */
 class MutualFlatten implements Consumer<Voice> {

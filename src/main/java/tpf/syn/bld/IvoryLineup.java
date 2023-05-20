@@ -8,8 +8,8 @@ import eng.Chord;
 import eng.KeySignature;
 import eng.Natur;
 import eng.Note;
+import eng.Torrent;
 import tpf.syn.InlayBuffer;
-import tpf.syn.Torrent;
 
 public class IvoryLineup {
   final KeySignature keySignature;

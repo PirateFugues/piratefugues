@@ -10,8 +10,8 @@ import java.util.Optional;
 import java.util.stream.Stream;
 
 import eng.Note;
+import eng.Torrent;
 import tpf.gui.TicksRange;
-import tpf.syn.Torrent;
 
 public class VoiceScore implements Serializable {
   public List<Voice> voices = new ArrayList<>();

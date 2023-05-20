@@ -3,14 +3,14 @@ package tpf.eng.mod;
 
 import java.util.List;
 
+import eng.Clef;
 import eng.DiatonicScale;
 import eng.KeySignature;
+import eng.Melody;
+import eng.PitchRange;
 import sys.Manager;
 import sys.mat.IntRange;
 import sys.mat.IntegerMath;
-import tpf.eng.mus.Clef;
-import tpf.eng.mus.Melody;
-import tpf.eng.mus.PitchRange;
 
 public abstract class ClefBoundsModel {
   /** 6 means middle-C in included in TREBLE as well as BASS */

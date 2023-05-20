@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import eng.KeySignature;
 import eng.Notes;
-import tpf.syn.Torrent;
+import eng.Torrent;
 
 class DiatonicVariationsTest {
   @Test

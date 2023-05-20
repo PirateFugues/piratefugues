@@ -10,14 +10,18 @@ import java.util.Optional;
 import java.util.TreeMap;
 import java.util.stream.Stream;
 
+import eng.Clef;
+import eng.Dynamics;
 import eng.FiguredBass;
+import eng.Melody;
 import eng.Note;
+import eng.PitchRange;
+import eng.Torrent;
 import sys.Manager;
 import sys.mat.IntRange;
 import sys.mat.MapOperations;
 import sys.mat.Ratio;
 import tpf.eng.mod.ClipboardMap;
-import tpf.syn.Torrent;
 
 public class Voice implements Iterable<Entry<Integer, Torrent>>, Serializable {
   private static final Manager manager = new Manager(Voice.class);

@@ -12,6 +12,7 @@ import java.util.Set;
 
 import eng.KeyMode;
 import eng.Note;
+import eng.Torrent;
 import sys.Manager;
 import sys.col.Colors;
 import sys.gui.ImageExport;
@@ -30,7 +31,6 @@ import tpf.plg.edt.FlattenPolicy;
 import tpf.plg.edt.UniformFlatten;
 import tpf.prj.bas.Condition;
 import tpf.syn.InlayBuffer;
-import tpf.syn.Torrent;
 
 class TangentsEvolution {
   static final File root = Local.getInstance().dumpOf(TangentsEvolution.class);

@@ -1,7 +1,7 @@
 // code by jph
 package tpf.enc.adv;
 
-import tpf.eng.mus.Dynamics;
+import eng.Dynamics;
 
 public class XmlDirection {
   public Dynamics dynamics = null;

@@ -1,9 +1,9 @@
 package tpf.prj;
 
 import eng.Pitch;
+import eng.PitchRange;
 import eng.ScoreArray;
 import sys.mat.IntRange;
-import tpf.eng.mus.PitchRange;
 import tpf.syn.bnd.PitchBounds;
 
 public enum StaticProjection {

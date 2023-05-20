@@ -9,8 +9,8 @@ import eng.KeySignature;
 import eng.Note;
 import eng.Pitch;
 import eng.ScoreArray;
+import eng.Torrent;
 import sys.mat.IntRange;
-import tpf.syn.Torrent;
 
 public enum ScoreArrays {
   ;

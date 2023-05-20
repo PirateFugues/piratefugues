@@ -9,8 +9,8 @@ import org.junit.jupiter.api.Test;
 
 import eng.KeySignature;
 import eng.Notes;
+import eng.Torrent;
 import tpf.eng.mus.Score;
-import tpf.syn.Torrent;
 
 class VariationsTest {
   @Test

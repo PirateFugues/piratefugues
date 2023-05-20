@@ -6,9 +6,9 @@ import java.util.LinkedList;
 import java.util.stream.Stream;
 
 import eng.Scale;
+import eng.Torrent;
 import sys.mat.IntRange;
 import tpf.eng.sca.Scales;
-import tpf.syn.Torrent;
 
 /** shifts all notes by a constant offset along a scale */
 class TransposeVariation extends ScalarVariation {

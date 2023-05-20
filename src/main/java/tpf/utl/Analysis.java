@@ -9,13 +9,13 @@ import java.util.NavigableSet;
 import java.util.stream.Collectors;
 
 import eng.ScoreArray;
+import eng.Torrent;
 import sys.mat.IntRange;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.Voice;
 import tpf.eng.mus.VoiceBuffer;
-import tpf.syn.Torrent;
 
 public class Analysis {
   /** asserts that torrent are not overlapping in one voice

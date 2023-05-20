@@ -1,7 +1,7 @@
 // code by jph
 package tpf.syn.bnd;
 
-import tpf.eng.mus.PitchRange;
+import eng.PitchRange;
 
 public abstract class PitchBounds {
   public static final PitchRange completeRange = new PitchRange(-48, 48 + 1);

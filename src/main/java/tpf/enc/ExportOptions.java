@@ -6,12 +6,12 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import eng.Clef;
 import sys.Manager;
 import sys.mat.IntRange;
 import sys.mat.TokenStream;
 import tpf.dat.Tag;
 import tpf.eng.mod.TagModel;
-import tpf.eng.mus.Clef;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;
 

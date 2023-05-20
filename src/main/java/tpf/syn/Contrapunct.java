@@ -4,8 +4,9 @@ package tpf.syn;
 import java.util.ArrayList;
 import java.util.List;
 
+import eng.Attributes;
+import eng.Torrent;
 import sys.mat.IntRange;
-import tpf.eng.mus.Attributes;
 
 public class Contrapunct {
   public List<Torrent> list = new ArrayList<>();

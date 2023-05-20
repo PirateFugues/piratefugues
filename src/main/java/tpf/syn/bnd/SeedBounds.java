@@ -1,7 +1,7 @@
 // code by jph
 package tpf.syn.bnd;
 
-import tpf.eng.mus.PitchRange;
+import eng.PitchRange;
 import tpf.syn.bld.Seed;
 import tpf.syn.bld.SeedSet;
 

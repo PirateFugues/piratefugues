@@ -12,6 +12,7 @@ import java.util.SortedSet;
 import java.util.TreeMap;
 import java.util.TreeSet;
 
+import eng.Clef;
 import eng.Division;
 import eng.Hepta;
 import eng.KeyMode;
@@ -19,10 +20,10 @@ import eng.KeySignature;
 import eng.Meter;
 import eng.Note;
 import eng.ScoreEntry;
+import eng.Torrent;
 import eng.Triad;
 import sys.mat.Fraction;
 import sys.mat.IntRange;
-import tpf.syn.Torrent;
 
 /** basic information of musical score */
 public class Score extends VoiceScore {

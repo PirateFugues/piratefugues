@@ -8,18 +8,18 @@ import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.util.Map.Entry;
 
+import eng.Dynamics;
 import eng.FiguredBass;
 import eng.Hepta;
 import eng.Note;
 import eng.ScoreEntry;
+import eng.Torrent;
 import eng.Triad;
 import sys.Manager;
 import sys.mat.IntRange;
-import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;
-import tpf.syn.Torrent;
 
 class NativeWriter {
   void put(File file, Score score) throws Exception {

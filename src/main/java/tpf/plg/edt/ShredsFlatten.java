@@ -6,10 +6,10 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.function.Consumer;
 
+import eng.Attributes;
 import eng.Note;
-import tpf.eng.mus.Attributes;
+import eng.Torrent;
 import tpf.eng.mus.Voice;
-import tpf.syn.Torrent;
 
 /** each {@link Note} is installed in a separate {@link Torrent} with {@link Attributes} linked to the instance of the previous torrent */
 public class ShredsFlatten implements Consumer<Voice> {

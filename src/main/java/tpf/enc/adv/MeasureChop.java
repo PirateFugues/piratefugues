@@ -8,12 +8,12 @@ import java.util.List;
 import java.util.Map.Entry;
 import java.util.NavigableSet;
 
+import eng.Attributes;
 import eng.Note;
+import eng.Torrent;
 import sys.col.HuePalette;
 import sys.mat.IntRange;
-import tpf.eng.mus.Attributes;
 import tpf.eng.mus.Voice;
-import tpf.syn.Torrent;
 
 /** XML decomposition requires rest notes & ties, i.e. different from MultiVoiceRow */
 class MeasureChop {

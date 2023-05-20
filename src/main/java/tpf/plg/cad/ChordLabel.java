@@ -17,20 +17,20 @@ import javax.swing.SwingConstants;
 
 import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.awt.LazyMouseListener;
+import eng.Dynamics;
+import eng.Torrent;
 import eng.Triad;
 import sys.col.Colors;
 import sys.gui.ComponentFactory;
 import sys.mat.IntRange;
 import tpf.HcSvntDracones;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;
 import tpf.mid.MidiLive;
 import tpf.mid.cho.ChordScore;
 import tpf.mid.cho.ChordScoreEmit;
 import tpf.mid.vst.VirtualStudio;
-import tpf.syn.Torrent;
 
 class ChordLabel implements LazyMouseListener {
   public static Image image_beg = ComponentFactory.getIcon("icon.twe.png").getImage();

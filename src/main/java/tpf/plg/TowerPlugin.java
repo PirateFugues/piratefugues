@@ -12,12 +12,12 @@ import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 import javax.swing.JToolBar;
 
+import eng.Clef;
 import sys.gui.ComponentFactory;
 import tpf.eng.hrm.ChordCoverage;
 import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.mod.ScoreClipboard;
 import tpf.eng.mod.VoiceModel;
-import tpf.eng.mus.Clef;
 import tpf.eng.mus.Voice;
 import tpf.gui.MeasureCounter;
 import tpf.gui.TicksRange;

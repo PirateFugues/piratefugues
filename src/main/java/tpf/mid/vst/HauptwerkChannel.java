@@ -16,9 +16,9 @@ import java.util.Map.Entry;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import eng.Dynamics;
 import sys.Filename;
 import sys.Manager;
-import tpf.eng.mus.Dynamics;
 
 public class HauptwerkChannel {
   final int channel;

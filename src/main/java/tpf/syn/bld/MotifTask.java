@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Set;
 
 import eng.ScoreArray;
+import eng.Torrent;
 import sys.mat.IntRange;
 import tpf.eng.mod.ScoreModel;
 import tpf.prj.ContainsProjection;
@@ -15,7 +16,6 @@ import tpf.prj.ProjectionAttributes;
 import tpf.prj.ScoreImages;
 import tpf.prj.bas.Condition;
 import tpf.syn.InlayBuffer;
-import tpf.syn.Torrent;
 import tpf.syn.var.Variations;
 
 public class MotifTask extends InlayTask {

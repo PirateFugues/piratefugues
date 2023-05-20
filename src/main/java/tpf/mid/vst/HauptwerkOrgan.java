@@ -11,9 +11,9 @@ import java.util.stream.Stream;
 
 import javax.swing.ImageIcon;
 
+import eng.Dynamics;
 import sys.Filename;
 import sys.Manager;
-import tpf.eng.mus.Dynamics;
 import tpf.mid.MidiLive;
 import tpf.mid.cho.BalancedChordScore;
 import tpf.mid.cho.ChordScore;

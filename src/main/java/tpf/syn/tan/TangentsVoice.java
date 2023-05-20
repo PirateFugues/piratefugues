@@ -9,9 +9,9 @@ import java.util.TreeSet;
 
 import eng.Division;
 import eng.Note;
+import eng.Torrent;
 import tpf.eng.mus.Voice;
 import tpf.plg.edt.UniformFlatten;
-import tpf.syn.Torrent;
 
 public class TangentsVoice {
   public final Voice voice;

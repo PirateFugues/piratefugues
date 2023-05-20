@@ -1,8 +1,8 @@
 // code by jph
 package tpf.syn.bnd;
 
+import eng.PitchRange;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.mus.PitchRange;
 
 public class ClefBounds extends PitchBounds {
   private final ScoreModel scoreModel;

@@ -1,14 +1,14 @@
 // code by jph
 package tpf.eng.mod;
 
+import eng.Dynamics;
 import eng.FiguredBass;
 import eng.Hepta;
 import eng.ScoreArray;
+import eng.Torrent;
 import eng.Triad;
-import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Score;
-import tpf.syn.Torrent;
 
 public class ScoreClipboard {
   public static ScoreClipboard global = new ScoreClipboard();

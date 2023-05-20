@@ -4,8 +4,8 @@ package tpf.syn.var;
 import java.util.stream.Stream;
 
 import eng.Scale;
+import eng.Torrent;
 import tpf.eng.sca.Scales;
-import tpf.syn.Torrent;
 
 class InversionVariation extends ScalarVariation {
   final int mirror = 0;

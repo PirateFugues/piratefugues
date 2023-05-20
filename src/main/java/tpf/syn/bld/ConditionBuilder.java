@@ -6,9 +6,9 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 
+import eng.PitchRange;
 import sys.Manager;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.mus.PitchRange;
 import tpf.prj.bas.Condition;
 import tpf.syn.bnd.PitchBounds;
 import tpf.syn.ins.Spice;

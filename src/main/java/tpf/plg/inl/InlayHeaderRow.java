@@ -5,6 +5,7 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.event.MouseEvent;
 
+import eng.Torrent;
 import sys.col.Colors;
 import sys.gui.MouseUtil;
 import tpf.eng.mod.VoiceModel;
@@ -15,7 +16,6 @@ import tpf.gui.row.StaffHeaderRow;
 import tpf.plg.ScorePlugin;
 import tpf.syn.Inlay;
 import tpf.syn.InlayBuffer;
-import tpf.syn.Torrent;
 
 public class InlayHeaderRow extends StaffHeaderRow {
   public InlayHeaderRow(VoiceModel voiceModel, ScorePlugin scorePlugin) {

@@ -6,6 +6,7 @@ import java.util.SortedMap;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
 
+import eng.Dynamics;
 import eng.FiguredBass;
 import eng.Note;
 import eng.ScoreEntry;

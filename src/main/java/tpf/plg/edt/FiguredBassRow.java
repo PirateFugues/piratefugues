@@ -18,6 +18,7 @@ import java.util.stream.Stream;
 
 import javax.swing.JViewport;
 
+import eng.Attributes;
 import eng.Figure;
 import eng.FiguredBass;
 import eng.Note;
@@ -26,7 +27,6 @@ import eng.Suffix;
 import eng.Tone;
 import sys.col.Colors;
 import tpf.eng.mod.VoiceModel;
-import tpf.eng.mus.Attributes;
 import tpf.eng.sca.FiguredTones;
 import tpf.gui.FiguredBassInsertMenu;
 import tpf.gui.TicksRange;

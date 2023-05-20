@@ -24,6 +24,7 @@ import java.util.stream.Collectors;
 import javax.swing.JOptionPane;
 
 import eng.ChromaticScale;
+import eng.Dynamics;
 import eng.Harmony;
 import eng.KeyMode;
 import eng.KeySignature;
@@ -43,7 +44,6 @@ import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.hrm.ScoreChords;
 import tpf.eng.hrm.Theory;
 import tpf.eng.hrm.TheoryType;
-import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Repertoire;
 import tpf.eng.mus.Score;

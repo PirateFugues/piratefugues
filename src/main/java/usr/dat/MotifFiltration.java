@@ -8,6 +8,9 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map.Entry;
+
+import eng.Torrent;
+
 import java.util.Set;
 
 import tpf.Local;
@@ -16,7 +19,6 @@ import tpf.dat.Tag;
 import tpf.enc.Encoding;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;
-import tpf.syn.Torrent;
 
 /** not sure what this class was originally intended to do */
 class MotifFiltration {

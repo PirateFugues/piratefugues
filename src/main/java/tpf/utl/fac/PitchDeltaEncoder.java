@@ -9,7 +9,7 @@ import eng.Natur;
 import eng.Note;
 import eng.PitchFlow;
 import eng.Relation;
-import tpf.syn.Torrent;
+import eng.Torrent;
 
 public class PitchDeltaEncoder {
   public static int encodeJump(Note myPrev, Note myNote) {

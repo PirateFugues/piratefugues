@@ -9,6 +9,7 @@ import java.io.File;
 import javax.swing.ImageIcon;
 
 import eng.HeptatonicScale;
+import eng.Melody;
 import eng.Note;
 import sys.col.ImageConvert;
 import sys.gui.ComponentFactory;

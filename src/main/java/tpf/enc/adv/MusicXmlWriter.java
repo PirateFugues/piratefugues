@@ -12,6 +12,7 @@ import java.util.Map.Entry;
 import java.util.NavigableMap;
 import java.util.Optional;
 
+import eng.Dynamics;
 import eng.FiguredBass;
 import eng.Meter;
 import eng.Triad;
@@ -22,7 +23,6 @@ import sys.mat.IntRange;
 import tpf.ThePirateFugues;
 import tpf.enc.ExportOptions;
 import tpf.eng.hrm.CoverageBundle;
-import tpf.eng.mus.Dynamics;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;
 import tpf.eng.tri.ChromaticFormat;

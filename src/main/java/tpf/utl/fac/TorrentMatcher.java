@@ -4,6 +4,7 @@ package tpf.utl.fac;
 import java.util.Map.Entry;
 
 import eng.ScoreEntry;
+import eng.Torrent;
 import tpf.dat.Tag;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Score;
@@ -12,7 +13,6 @@ import tpf.gui.TicksRange;
 import tpf.plg.Plugin;
 import tpf.prj.mat.ItemMatcher;
 import tpf.prj.mat.MatchItem;
-import tpf.syn.Torrent;
 
 public abstract class TorrentMatcher extends ItemMatcher {
   /** provides title to matcher */

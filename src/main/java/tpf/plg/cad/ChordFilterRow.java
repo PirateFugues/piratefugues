@@ -21,6 +21,7 @@ import eng.FiguredBass;
 import eng.Joint;
 import eng.Natur;
 import eng.Note;
+import eng.Torrent;
 import eng.Triad;
 import sys.col.Colors;
 import sys.gui.ComponentFactory;
@@ -39,7 +40,6 @@ import tpf.mid.cho.ChordScoreEmit;
 import tpf.plg.ConditionPlugin;
 import tpf.plg.Plugin;
 import tpf.prj.bas.Condition;
-import tpf.syn.Torrent;
 
 /** gui to define chords */
 public class ChordFilterRow extends ChordRow {

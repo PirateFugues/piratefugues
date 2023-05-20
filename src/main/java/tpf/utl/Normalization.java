@@ -10,13 +10,13 @@ import eng.Diatone;
 import eng.Natur;
 import eng.Note;
 import eng.ScoreArray;
+import eng.Torrent;
 import sys.mat.IntRange;
 import sys.mat.Ratio;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.ScoreJoint0;
 import tpf.eng.sca.Transpose;
-import tpf.syn.Torrent;
 
 public class Normalization {
   /** @param myScore to be transposed to C/a

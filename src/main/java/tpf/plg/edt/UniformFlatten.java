@@ -5,9 +5,9 @@ import java.util.Map.Entry;
 import java.util.function.Consumer;
 
 import eng.Note;
+import eng.Torrent;
 import tpf.eng.mus.Voice;
 import tpf.eng.mus.VoiceBuffer;
-import tpf.syn.Torrent;
 
 public class UniformFlatten implements Consumer<Voice> {
   @Override

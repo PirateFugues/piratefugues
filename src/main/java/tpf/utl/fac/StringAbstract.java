@@ -4,8 +4,8 @@ package tpf.utl.fac;
 import java.util.HashMap;
 import java.util.Map;
 
+import eng.Torrent;
 import sys.mat.IntRange;
-import tpf.syn.Torrent;
 
 /** only used by {@link MotifExtraction} */
 class StringAbstract extends TorrentEntry {
