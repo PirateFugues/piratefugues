@@ -6,7 +6,8 @@ import javax.sound.midi.Sequence;
 import mid.rmi.MidiLocal;
 import tpf.eng.mus.Score;
 
-public final class MidiCompiler {
+public enum MidiCompiler {
+  ;
   public static void playMidiSequence(MidiSequence midiSequence) {
     try {
       Sequence sequence = MidiSequence.createFrom(midiSequence);

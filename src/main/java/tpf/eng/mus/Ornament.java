@@ -11,6 +11,7 @@ import javax.swing.ImageIcon;
 import eng.HeptatonicScale;
 import eng.Melody;
 import eng.Note;
+import eng.Stem;
 import sys.col.ImageConvert;
 import sys.gui.ComponentFactory;
 import sys.mat.Fraction;

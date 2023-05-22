@@ -7,7 +7,7 @@ import java.awt.geom.Point2D;
 import java.util.List;
 
 import eng.Note;
-import tpf.eng.mus.Stem;
+import eng.Stem;
 
 final class LinearBeam extends PrintedBeam {
   LinearBeam(AbstractRender abstractRender, RenderAttributes renderAttributes) {

@@ -9,8 +9,8 @@ import java.awt.geom.Rectangle2D;
 
 import eng.KeySignature;
 import eng.Note;
+import eng.Stem;
 import eng.Tone;
-import tpf.eng.mus.Stem;
 
 class MensurRender extends CoreRender {
   static AffineTransform rotation = new AffineTransform();

@@ -16,7 +16,7 @@ import ch.alpine.tensor.alg.Subdivide;
 import ch.alpine.tensor.api.ScalarTensorFunction;
 import ch.alpine.tensor.io.Primitives;
 import eng.Note;
-import tpf.eng.mus.Stem;
+import eng.Stem;
 
 final class BezierBeam extends PrintedBeam {
   /** 3 levels of subdivision mean original domain points are spaced by 8 */

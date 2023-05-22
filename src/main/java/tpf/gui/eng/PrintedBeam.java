@@ -11,7 +11,7 @@ import java.awt.geom.Rectangle2D;
 import java.util.List;
 
 import eng.Note;
-import tpf.eng.mus.Stem;
+import eng.Stem;
 import tpf.gui.GlobalSwitch;
 
 abstract class PrintedBeam extends AbstractBeam {

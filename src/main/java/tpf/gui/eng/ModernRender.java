@@ -13,8 +13,8 @@ import java.awt.geom.Rectangle2D;
 
 import eng.KeySignature;
 import eng.Note;
+import eng.Stem;
 import eng.Tone;
-import tpf.eng.mus.Stem;
 
 public class ModernRender extends CoreRender {
   static final double Math_PI2 = Math.PI * 2;

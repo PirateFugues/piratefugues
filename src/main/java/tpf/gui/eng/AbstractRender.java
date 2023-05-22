@@ -16,11 +16,11 @@ import java.util.List;
 import eng.Clef;
 import eng.Dynamics;
 import eng.Note;
+import eng.Stem;
 import sys.col.Colors;
 import sys.gui.GlyphLayout2;
 import sys.mat.Fraction;
 import tpf.eng.mus.Ornament;
-import tpf.eng.mus.Stem;
 
 public abstract class AbstractRender {
   private static final float[] paint_fractions = { 0.0f, 1.0f };

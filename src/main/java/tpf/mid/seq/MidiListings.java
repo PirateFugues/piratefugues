@@ -3,6 +3,7 @@ package tpf.mid.seq;
 
 import java.io.File;
 
+import mid.MidiListing;
 import sys.Filename;
 
 public enum MidiListings {

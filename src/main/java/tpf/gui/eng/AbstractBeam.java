@@ -14,8 +14,8 @@ import java.util.TreeMap;
 
 import eng.Divisions;
 import eng.Note;
+import eng.Stem;
 import sys.mat.IntRange;
-import tpf.eng.mus.Stem;
 
 public abstract class AbstractBeam {
   protected static final double beamspace = 1.5;
