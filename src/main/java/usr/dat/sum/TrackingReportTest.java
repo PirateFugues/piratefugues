@@ -6,9 +6,9 @@ import java.util.EnumSet;
 
 import eng.KeyMode;
 import eng.Natur;
+import tpf.GlobalSwitch;
 import tpf.dat.Canon;
 import tpf.dat.Musedata;
-import tpf.gui.GlobalSwitch;
 import tpf.prj.bas.Conditioner;
 import tpf.syn.trc.TrackingReport;
 

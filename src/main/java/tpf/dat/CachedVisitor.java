@@ -4,8 +4,8 @@ package tpf.dat;
 import java.util.HashMap;
 import java.util.Map;
 
+import tpf.GlobalSwitch;
 import tpf.eng.mus.Score;
-import tpf.gui.GlobalSwitch;
 
 public abstract class CachedVisitor implements MusedataVisitor {
   private static final Map<Tag, Score> MAP = new HashMap<>();

@@ -42,14 +42,14 @@ public class RatingRow extends AbstractRow {
   private static final String empty = " ";
   // ---
   private final Rating rating;
-  JLabel jLabelTime = new JLabel(empty, SwingConstants.RIGHT);
-  JLabel jLabelIndp = new JLabel(empty, SwingConstants.RIGHT);
+  final JLabel jLabelTime = new JLabel(empty, SwingConstants.RIGHT);
+  final JLabel jLabelIndp = new JLabel(empty, SwingConstants.RIGHT);
   private Tower tower = null;
-  private Dimension dimension = new Dimension(1, 1);
+  private final Dimension dimension = new Dimension(1, 1);
   private final ScalarPanel scalarPanel;
-  JToggleButton jToggleButtonEna = new JToggleButton();
-  JToggleButton jToggleButtonInv = new JToggleButton();
-  public TowerSubscriber towerSubscriber = new TowerSubscriber() {
+  final JToggleButton jToggleButtonEna = new JToggleButton();
+  final JToggleButton jToggleButtonInv = new JToggleButton();
+  public final TowerSubscriber towerSubscriber = new TowerSubscriber() {
     @Override
     public void installedTower(Tower installed) {
       tower = installed;

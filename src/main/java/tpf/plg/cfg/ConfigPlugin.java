@@ -3,9 +3,9 @@ package tpf.plg.cfg;
 
 import javax.swing.JToolBar;
 
+import tpf.GlobalSwitchMenu;
 import tpf.HcSvntDracones;
 import tpf.gui.GlobalInfoMenu;
-import tpf.gui.GlobalSwitchMenu;
 import tpf.plg.PlainPlugin;
 import tpf.plg.TitleRow;
 

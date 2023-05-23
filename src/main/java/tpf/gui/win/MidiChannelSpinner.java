@@ -1,11 +1,12 @@
 // code by jph
-package tpf.mid;
+package tpf.gui.win;
 
 import java.awt.Dimension;
 
 import javax.swing.JComponent;
 import javax.swing.SwingConstants;
 
+import mid.MidiChannel;
 import sys.gui.ComponentFactory;
 import sys.gui.SpinnerLabel;
 

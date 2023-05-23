@@ -1,11 +1,10 @@
 // code by jph
-package tpf.gui;
+package tpf;
 
 import java.io.File;
 
 import sys.DesktopHelper;
 import sys.Manager;
-import tpf.Local;
 import tpf.eng.sub.GlobalSwitchSubscriber;
 import tpf.eng.sub.SubscriberList;
 

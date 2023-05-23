@@ -12,12 +12,12 @@ import java.util.Map.Entry;
 
 import eng.Ivory;
 import eng.PitchRange;
+import mid.MidiChannel;
 import sys.col.Colors;
 import sys.mat.IntRange;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.key.Taste;
-import tpf.mid.MidiChannel;
-import tpf.mid.MidiChannelSpinner;
+import tpf.gui.win.MidiChannelSpinner;
 
 /** Ambitus = Tonumfang von Thema, Stimme, Instrument */
 public final class EnvelopeRow extends TastaturRow {

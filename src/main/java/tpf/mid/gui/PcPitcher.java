@@ -9,8 +9,8 @@ import eng.Notes;
 /** converts key codes "qwe...[]\" and "123...0-=" into pitch
  * while "<" and ">" de-/increment octave */
 public class PcPitcher {
-  private static Integer[] myInteger = new Integer[100]; // addressed using the ASCII code
-  private static Map<Integer, Character> pitch2char = new HashMap<>();
+  private static final Integer[] myInteger = new Integer[100]; // addressed using the ASCII code
+  private static final Map<Integer, Character> pitch2char = new HashMap<>();
 
   private static void put(int myInt, String string) {
     int pitch = Notes.create(string + " 1").getTone().pitch;

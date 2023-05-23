@@ -14,6 +14,7 @@ import eng.KeySignature;
 import eng.Triad;
 import eng.TriadFormat;
 import sys.col.HuePalette;
+import tpf.GlobalSwitch;
 import tpf.Local;
 import tpf.eng.hrm.Theory;
 import tpf.eng.tri.ChromaticFormat;
@@ -24,7 +25,6 @@ import tpf.eng.tri.IntrinsicFormat;
 import tpf.eng.tri.LilypondTriads;
 import tpf.eng.tri.SheafFormat;
 import tpf.eng.tri.VerbatimFormat;
-import tpf.gui.GlobalSwitch;
 
 class TheoryList {
   public File toHtml(Theory myTheory, File myFile) {

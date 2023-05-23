@@ -27,8 +27,8 @@ import javax.swing.JPanel;
 import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.awt.LazyMouseListener;
 import ch.alpine.bridge.awt.RenderQuality;
+import tpf.GlobalSwitch;
 import tpf.eng.mod.ScoreModel;
-import tpf.gui.GlobalSwitch;
 import tpf.plg.AbstractPlugin;
 import tpf.plg.PanelGrid;
 

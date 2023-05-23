@@ -3,7 +3,7 @@ package tpf.mid.vst;
 
 import javax.swing.ImageIcon;
 
-import tpf.mid.MidiChannel;
+import mid.MidiChannel;
 import tpf.mid.cho.BalancedChordScore;
 import tpf.mid.cho.ChordScore;
 

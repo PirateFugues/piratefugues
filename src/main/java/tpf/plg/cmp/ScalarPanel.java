@@ -12,7 +12,7 @@ import javax.swing.SwingConstants;
 
 abstract class ScalarPanel {
   private static final int max = 1000;
-  public JProgressBar jProgressBar = new JProgressBar(SwingConstants.HORIZONTAL, 0, max);
+  public final JProgressBar jProgressBar = new JProgressBar(SwingConstants.HORIZONTAL, 0, max);
 
   public ScalarPanel(double myDouble) {
     setValueEvent(myDouble);

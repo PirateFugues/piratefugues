@@ -17,10 +17,10 @@ import javax.swing.JToggleButton;
 
 import sys.col.Colors;
 import sys.gui.ComponentFactory;
+import tpf.GlobalSwitch;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;
 import tpf.eng.mod.TagModel;
-import tpf.gui.GlobalSwitch;
 import tpf.gui.row.AbstractRow;
 import tpf.prj.bas.Conditioner;
 

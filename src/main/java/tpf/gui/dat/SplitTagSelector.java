@@ -16,7 +16,7 @@ import tpf.dat.Tag;
 
 public abstract class SplitTagSelector implements TagSelector {
   MusedataBox musedataBox = new MusedataBox();
-  public SpinnerLabel<Tag> spinnerLabel = new SpinnerLabel<Tag>() {
+  public SpinnerLabel<Tag> spinnerLabel = new SpinnerLabel<>() {
     // @Override
     // public String stringFormat(Tag tag) {
     // return tag == null ? "" : tag.title;

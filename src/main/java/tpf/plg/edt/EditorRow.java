@@ -4,12 +4,10 @@ package tpf.plg.edt;
 import java.awt.Graphics2D;
 import java.util.Arrays;
 import java.util.Map.Entry;
-
-import eng.Torrent;
-
 import java.util.NavigableMap;
 import java.util.NavigableSet;
 
+import eng.Torrent;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.mus.Score;
 import tpf.gui.TicksRange;

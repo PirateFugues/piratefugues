@@ -28,10 +28,10 @@ public class RatingSummaryRow extends PanelGrid {
   private JButton jButtonFull;
   private JButton jButtonNext;
   private JButton jButtonTriad;
-  private JLabel jLabelTime = new JLabel();
+  private final JLabel jLabelTime = new JLabel();
   private Tower tower;
   // ---
-  TowerSubscriber towerSubscriber = new TowerSubscriber() {
+  final TowerSubscriber towerSubscriber = new TowerSubscriber() {
     @Override
     public void installedTower(Tower tower_) {
       // TODO this is also called when rating is changed!!!

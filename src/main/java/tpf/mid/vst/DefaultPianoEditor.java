@@ -16,15 +16,15 @@ import javax.swing.JSlider;
 import javax.swing.JTextField;
 import javax.swing.JToolBar;
 
+import eng.mid.MidiLive;
 import mid.Midi;
+import mid.MidiChannel;
 import mid.rmi.MidiLocal;
 import sys.gui.ComponentFactory;
 import sys.gui.SpinnerLabel;
 import tpf.eng.mus.Score;
 import tpf.gui.DecorativePanel;
-import tpf.mid.MidiChannel;
-import tpf.mid.MidiChannelSpinner;
-import tpf.mid.MidiLive;
+import tpf.gui.win.MidiChannelSpinner;
 import tpf.mid.cho.ChordScore;
 import tpf.mid.seq.MidiCompiler;
 import tpf.plg.LayoutUtils;

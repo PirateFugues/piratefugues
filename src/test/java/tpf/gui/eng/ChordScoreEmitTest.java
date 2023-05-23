@@ -1,5 +1,5 @@
 // code by jph
-package usr.mid;
+package tpf.gui.eng;
 
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;

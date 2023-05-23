@@ -4,6 +4,7 @@ package tpf.dat.sum;
 import java.io.File;
 
 import sys.Filename;
+import tpf.GlobalSwitch;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.enc.ExportOptions;
@@ -11,7 +12,6 @@ import tpf.enc.adv.LilypondHeader;
 import tpf.enc.adv.LilypondScore;
 import tpf.enc.adv.LilypondWriter;
 import tpf.eng.mus.Score;
-import tpf.gui.GlobalSwitch;
 
 public class MusedataBook extends Overview {
   final File file;

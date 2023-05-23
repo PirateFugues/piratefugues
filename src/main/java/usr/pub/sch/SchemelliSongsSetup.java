@@ -7,6 +7,7 @@ import java.util.Map.Entry;
 import java.util.TreeMap;
 
 import ch.alpine.bridge.io.HtmlUtf8;
+import tpf.GlobalSwitch;
 import tpf.Local;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
@@ -14,7 +15,6 @@ import tpf.dat.Tag;
 import tpf.eng.mus.LyricsFormatter;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;
-import tpf.gui.GlobalSwitch;
 
 class SchemelliSongsSetup {
   final Musedata myDest = Musedata.of("User_SchemellisSongs"); // Misc_SchemellisSongs

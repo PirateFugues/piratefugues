@@ -7,10 +7,10 @@ import java.util.Objects;
 import java.util.Stack;
 
 import ch.alpine.bridge.io.HtmlUtf8;
+import tpf.GlobalSwitch;
 import tpf.Local;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;
-import tpf.gui.GlobalSwitch;
 
 /** framework for overview in html format */
 public abstract class OverviewHtml extends Overview {

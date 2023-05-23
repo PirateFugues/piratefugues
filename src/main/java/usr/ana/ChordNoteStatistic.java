@@ -22,6 +22,7 @@ import eng.Triad;
 import eng.TriadFormat;
 import sys.dat.BivariateMap;
 import sys.mat.Ratio;
+import tpf.GlobalSwitch;
 import tpf.Local;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;
@@ -36,7 +37,6 @@ import tpf.eng.tri.ChromaticAscii;
 import tpf.eng.tri.ChromaticFormat;
 import tpf.eng.tri.ChromaticUnicode;
 import tpf.eng.tri.SheafFormat;
-import tpf.gui.GlobalSwitch;
 import tpf.utl.Normalization;
 
 // TODO make part of analysis

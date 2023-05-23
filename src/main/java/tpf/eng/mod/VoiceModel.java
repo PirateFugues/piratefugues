@@ -17,6 +17,7 @@ import eng.Relation;
 import eng.Stem;
 import eng.Tone;
 import eng.Torrent;
+import eng.mid.MidiLive;
 import mid.Midi;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.ScoreArrays;
@@ -24,7 +25,6 @@ import tpf.eng.mus.Voice;
 import tpf.eng.sub.ClefSubscriber;
 import tpf.eng.sub.InlaySubscriber;
 import tpf.eng.sub.SubscriberList;
-import tpf.mid.MidiLive;
 import tpf.plg.key.KeyboardSubscriber;
 import tpf.syn.Inlay;
 

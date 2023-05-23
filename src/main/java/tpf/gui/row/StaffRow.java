@@ -22,9 +22,9 @@ import eng.Tone;
 import sys.col.Colors;
 import sys.gui.ComponentFactory;
 import sys.mat.IntRange;
+import tpf.GlobalSwitch;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.mus.Score;
-import tpf.gui.GlobalSwitch;
 import tpf.gui.eng.ModernRender;
 import tpf.gui.eng.RenderAttributes;
 

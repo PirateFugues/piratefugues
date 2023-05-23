@@ -27,8 +27,6 @@ import tpf.eng.sub.SaveSubscriber;
 import tpf.gui.DesignThemeBuilder;
 import tpf.gui.DesignThemes;
 import tpf.gui.GlobalInfoMenu;
-import tpf.gui.GlobalSwitch;
-import tpf.gui.GlobalSwitchMenu;
 import tpf.gui.dat.PirateMenu;
 import tpf.gui.dat.SplitTagSelector;
 import tpf.gui.dat.TagSelector;

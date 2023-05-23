@@ -21,9 +21,9 @@ import javax.swing.JToggleButton;
 import javax.swing.SwingConstants;
 
 import eng.Dynamics;
+import eng.mid.MidiLive;
 import sys.gui.SpinnerLabel;
 import sys.mat.IntRange;
-import tpf.mid.MidiLive;
 import tpf.plg.LayoutUtils;
 
 class ChannelEditor {
@@ -33,7 +33,7 @@ class ChannelEditor {
   // ---
   final HauptwerkChannel hauptwerkChannel;
   int nrpnbase;
-  JPanel jPanel = new JPanel(new BorderLayout());
+  final JPanel jPanel = new JPanel(new BorderLayout());
   private JPanel rows = new JPanel(new GridLayout(maxstops, 1));
   private List<JTextField> list = new LinkedList<>();
   private List<SpinnerLabel<Dynamics>> collection = new LinkedList<>();

@@ -8,11 +8,9 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map.Entry;
-
-import eng.Torrent;
-
 import java.util.Set;
 
+import eng.Torrent;
 import tpf.Local;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;

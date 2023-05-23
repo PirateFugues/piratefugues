@@ -13,7 +13,7 @@ import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
-import tpf.gui.GlobalSwitch;
+import tpf.GlobalSwitch;
 import tpf.gui.MeasureCounter;
 import tpf.gui.win.AbstractFrame;
 

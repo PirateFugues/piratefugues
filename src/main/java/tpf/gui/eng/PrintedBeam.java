@@ -12,7 +12,7 @@ import java.util.List;
 
 import eng.Note;
 import eng.Stem;
-import tpf.gui.GlobalSwitch;
+import tpf.GlobalSwitch;
 
 abstract class PrintedBeam extends AbstractBeam {
   protected PrintedBeam(AbstractRender abstractRender, RenderAttributes renderAttributes) {

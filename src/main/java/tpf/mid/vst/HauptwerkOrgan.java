@@ -12,9 +12,9 @@ import java.util.stream.Stream;
 import javax.swing.ImageIcon;
 
 import eng.Dynamics;
+import eng.mid.MidiLive;
 import sys.Filename;
 import sys.Manager;
-import tpf.mid.MidiLive;
 import tpf.mid.cho.BalancedChordScore;
 import tpf.mid.cho.ChordScore;
 

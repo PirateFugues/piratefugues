@@ -42,7 +42,7 @@ class TangentsEvolution {
   final int mInView;
   final int steps;
 
-  TangentsEvolution(final Tag myTag, Score mySrc, Score myDst, KeyMode myKeyMode, int mInView) {
+  TangentsEvolution(final Tag tag, Score mySrc, Score myDst, KeyMode keyMode, int mInView) {
     this.mySrc = mySrc;
     this.myDst = myDst;
     myScoreModel = new ScoreModel(new Manager(), myDst, Condition.scoremodelDefault);

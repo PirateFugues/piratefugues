@@ -2,11 +2,9 @@
 package usr.ana;
 
 import java.util.Map.Entry;
-
-import eng.Torrent;
-
 import java.util.Optional;
 
+import eng.Torrent;
 import sys.mat.Ratio;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;

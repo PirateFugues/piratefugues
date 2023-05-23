@@ -7,6 +7,7 @@ import java.util.Set;
 
 import eng.Natur;
 import eng.Torrent;
+import sys.mat.BasisSpline;
 
 public class BalancedChordScore extends ChordScore {
   static final double spread = 1 / 12.;

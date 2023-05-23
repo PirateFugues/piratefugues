@@ -23,6 +23,7 @@ import javax.swing.event.MenuListener;
 import eng.KeyMode;
 import sys.gui.ComponentFactory;
 import sys.gui.StandardMenu;
+import tpf.GlobalSwitch;
 import tpf.dat.Composer;
 import tpf.dat.KeyModeDatabase;
 import tpf.dat.Musedata;
@@ -32,7 +33,6 @@ import tpf.dat.TempoDatabase;
 import tpf.eng.mod.GitTagModels;
 import tpf.eng.mod.TagModel;
 import tpf.eng.mus.Score;
-import tpf.gui.GlobalSwitch;
 
 public class TagSelectorMenu extends StandardMenu {
   public static JButton createJButton(TagSelector tagSelector, Collection<Composer> composers, Collection<Musedata> list) {

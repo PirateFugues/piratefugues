@@ -1,5 +1,5 @@
 // code by jph
-package tpf.gui;
+package tpf;
 
 import java.awt.Color;
 import java.awt.event.ActionEvent;
@@ -15,8 +15,6 @@ import sys.OperatingSystem;
 import sys.col.Colors;
 import sys.gui.ComponentFactory;
 import sys.gui.StandardMenu;
-import tpf.Local;
-import tpf.LocalizationDialog;
 import tpf.utl.ext.Git;
 import tpf.utl.ext.LameBatch;
 import tpf.utl.ext.Lilypond;
