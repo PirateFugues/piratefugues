@@ -131,7 +131,7 @@ public class StackHeaderRow extends StaffHeaderRow implements StackSubscriber {
       // manualSpice
       graphics.setFont(new Font(Font.SANS_SERIF, Font.BOLD, height));
       NavigableMap<Integer, Instruction> navigableMap = //
-          GlobalSwitch.debugFeaturesOn.isSelected() ? //
+          GlobalSwitch.GLOBAL.debugFeaturesOn ? //
               stackBuilder.getTowerInstructions(0).instructionList.get(voice) : stackBuilder.manualSpice.voiceMap(voice);
       TicksRange ticksRange = abstractPlugin.getTicksRange((NavigableSet<Integer>) navigableMap.keySet());
       for (Entry<Integer, Instruction> entry : ticksRange.capMap(navigableMap).entrySet())

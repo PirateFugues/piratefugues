@@ -85,9 +85,9 @@ public abstract class TagModel extends ScoreModel {
 
   public static TagModel create(Tag myTag, Score myScore, Set<Condition> mySet) throws IOException {
     if (myTag.getEncoding().equals(Encoding.NATIVE)) {
-      if (GlobalSwitch.disableGitUsage.isSelected())
+      if (GlobalSwitch.GLOBAL.disableGitUsage)
         GitTagModels.destroyGit(myTag); // without deletion of history -> sync trouble later
-      if (Git.version() != null && !GlobalSwitch.disableGitUsage.isSelected())
+      if (Git.version() != null && !GlobalSwitch.GLOBAL.disableGitUsage)
         return new GitTagModel(myTag, myScore, mySet);
       return new SaveableTagModel(myTag, myScore, mySet);
     }

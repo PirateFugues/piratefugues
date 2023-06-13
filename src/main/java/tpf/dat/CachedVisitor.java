@@ -9,9 +9,11 @@ import tpf.eng.mus.Score;
 
 public abstract class CachedVisitor implements MusedataVisitor {
   private static final Map<Tag, Score> MAP = new HashMap<>();
+  // TODO cache
+  // Cache<Tag, Score> cache= Cache.of(ScoreIO::read, 300);
 
   static synchronized Score load(Tag tag) {
-    if (GlobalSwitch.cacheMuseScores.isSelected()) {
+    if (GlobalSwitch.GLOBAL.cacheMuseScores) {
       if (!MAP.containsKey(tag))
         MAP.put(tag, ScoreIO.read(tag));
       return MAP.get(tag);

@@ -100,7 +100,7 @@ public abstract class ScrollablePlugin extends AbstractPlugin {
   public final BufferedImage getViewportImage() {
     Dimension dimension = initSizeBasedOnZoom(abstractFrame.zoom);
     final Rectangle rectangle;
-    if (GlobalSwitch.debugFeaturesOn.isSelected()) {
+    if (GlobalSwitch.GLOBAL.debugFeaturesOn) {
       System.out.println("debugFeaturesOn: large ViewportImage");
       rectangle = new Rectangle(0, 0, dimension.width, dimension.height);
     } else

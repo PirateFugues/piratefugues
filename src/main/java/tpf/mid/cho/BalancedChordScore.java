@@ -5,9 +5,10 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 
+import ch.alpine.tensor.RealScalar;
+import ch.alpine.tensor.itp.BSplineBasis;
 import eng.Natur;
 import eng.Torrent;
-import sys.mat.BasisSpline;
 
 public class BalancedChordScore extends ChordScore {
   static final double spread = 1 / 12.;
@@ -20,11 +21,11 @@ public class BalancedChordScore extends ChordScore {
   public BalancedChordScore(int order, int channel) {
     super(channel);
     this.order = order;
-    amplification = 1 / BasisSpline.of[order].at(0);
+    amplification = BSplineBasis.of(order).apply(RealScalar.ZERO).reciprocal().number().doubleValue();
   }
 
   private double eval(int pitch) {
-    return BasisSpline.of[order].at((pitch - pitch_mean) * spread) * amplification;
+    return BSplineBasis.of(order).apply(RealScalar.of((pitch - pitch_mean) * spread)).number().doubleValue() * amplification;
   }
 
   @Override

@@ -6,13 +6,11 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import javax.swing.JButton;
-import javax.swing.JCheckBox;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JPopupMenu;
 
 import sys.OperatingSystem;
-import sys.col.Colors;
 import sys.gui.ComponentFactory;
 import sys.gui.StandardMenu;
 import tpf.utl.ext.Git;
@@ -63,34 +61,6 @@ public class GlobalSwitchMenu extends StandardMenu {
         public void actionPerformed(ActionEvent myActionEvent) {
           displayVersions();
         }
-      });
-      jPopupMenu.add(jMenuItem);
-    }
-    jPopupMenu.addSeparator();
-    // ---
-    for (GlobalSwitch globalSwitch : GlobalSwitch.values()) {
-      JCheckBox jCheckBox = new JCheckBox(globalSwitch.description);
-      Color color = jCheckBox.getBackground();
-      // myJCheckBox.setIcon(myGlobalSwitch.myImageIcon);
-      jCheckBox.setToolTipText(globalSwitch.toString());
-      // Dimension myDimension = myJCheckBox.getPreferredSize();
-      // myDimension.height += height_add;
-      // myJCheckBox.setPreferredSize(myDimension);
-      jCheckBox.setSelected(globalSwitch.isSelected());
-      jCheckBox.addActionListener(myActionEvent -> {
-        jCheckBox.setBackground(jCheckBox.isSelected() ? Colors.selectionBrighter : color);
-        globalSwitch.setBoolean(jCheckBox.isSelected());
-      });
-      jCheckBox.setBackground(jCheckBox.isSelected() ? Colors.selectionBrighter : color);
-      jPopupMenu.add(jCheckBox);
-    }
-    jPopupMenu.addSeparator();
-    {
-      JMenuItem jMenuItem = new JMenuItem("reset to default");
-      jMenuItem.addActionListener(actionEvent -> {
-        for (GlobalSwitch globalSwitch : GlobalSwitch.values())
-          if (globalSwitch.isSelected())
-            globalSwitch.setBoolean(false);
       });
       jPopupMenu.add(jMenuItem);
     }

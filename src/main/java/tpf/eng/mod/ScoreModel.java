@@ -362,7 +362,7 @@ public class ScoreModel {
    * @param beg
    * @param end */
   public void fireChange(final int beg, final int end) {
-    if (GlobalSwitch.debugFeaturesOn.isSelected()) {
+    if (GlobalSwitch.GLOBAL.debugFeaturesOn) {
       System.out.println(" \\- fireChange " + beg + " " + end);
       // new Exception().printStackTrace();
     }
@@ -586,7 +586,7 @@ public class ScoreModel {
 
   public MeasureCounter getMeasureCounter() {
     MeasureCounter myMeasureCounter = MeasureCounter.createFor(myScore);
-    myMeasureCounter.setTraditional(GlobalSwitch.firstMeasureOne.isSelected()); // myDisplayConfiguration.traditionalMeasureCounter
+    myMeasureCounter.setTraditional(GlobalSwitch.GLOBAL.firstMeasureOne); // myDisplayConfiguration.traditionalMeasureCounter
     return myMeasureCounter;
   }
 
@@ -683,7 +683,7 @@ public class ScoreModel {
           towerBuilder.cancel();
           break;
         case 4: // ctrl + d
-          GlobalSwitch.debugFeaturesOn.toggle();
+          GlobalSwitch.GLOBAL.debugFeaturesOn ^= GlobalSwitch.GLOBAL.debugFeaturesOn;
           requestTickedRepaint();
           break;
         case 16: // ctrl + p

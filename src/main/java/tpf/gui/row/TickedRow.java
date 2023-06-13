@@ -317,7 +317,7 @@ public abstract class TickedRow extends AbstractRow {
       graphics.drawLine(ticks, 0, ticks, jComponent_getSize().height - 1);
     }
     // ---
-    if (GlobalSwitch.debugFeaturesOn.isSelected())
+    if (GlobalSwitch.GLOBAL.debugFeaturesOn)
       for (ShapeObject shapeObject : shapeCollection.collection) {
         graphics.setColor(shapeObject.shapeType.getColor(1, .75, .25));
         graphics.draw(shapeObject.shape);

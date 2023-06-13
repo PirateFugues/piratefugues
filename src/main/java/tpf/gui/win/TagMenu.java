@@ -102,7 +102,7 @@ public class TagMenu extends StandardMenu {
         JMenuItem jMenuItem = new JMenuItem("to " + encoding, encoding.imageIcon);
         jMenuItem.setToolTipText("directory " + Exports.getFormatFile(encoding, ""));
         jMenuItem.addActionListener(myActionEvent -> new Thread(() -> {
-          if (GlobalSwitch.hideExportGui.isSelected())
+          if (GlobalSwitch.GLOBAL.hideExportGui)
             Exports.withoutUi(encoding, tagModel.myScore, tagModel.sourceTag);
           else
             Exports.withUi(encoding, tagModel);
@@ -171,7 +171,7 @@ public class TagMenu extends StandardMenu {
       }
       jPopupMenu.add(jMenu);
     }
-    final String myExtension = GlobalSwitch.saveRenderAsJpg.isSelected() ? "jpg" : "png";
+    final String myExtension = GlobalSwitch.GLOBAL.saveRenderAsJpg ? "jpg" : "png";
     {
       JMenu jMenu = new JMenu("export graphics");
       jMenu.setIcon(ComponentFactory.getIcon("icon.pho.gif"));

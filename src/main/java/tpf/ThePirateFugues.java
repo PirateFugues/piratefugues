@@ -81,7 +81,7 @@ public class ThePirateFugues extends ToolbarFrame {
     }
     {
       splitTagSelector.spinnerLabel.addSpinnerListener(tag -> {
-        if (GlobalSwitch.singleScoreMode.isSelected())
+        if (GlobalSwitch.GLOBAL.singleScoreMode)
           openAction();
       });
       jToolBar.add(splitTagSelector.getJComponent());
@@ -115,8 +115,8 @@ public class ThePirateFugues extends ToolbarFrame {
     }
     jToolBar.addSeparator();
     createColumn(jButtonExit, GlobalSwitchMenu.createJButton());
-    jFrame.setAlwaysOnTop(GlobalSwitch.rootAlwaysOnTop.isSelected());
-    GlobalSwitch.rootAlwaysOnTop.subscriberList.add(myBoolean -> jFrame.setAlwaysOnTop(myBoolean));
+    jFrame.setAlwaysOnTop(GlobalSwitch.GLOBAL.rootAlwaysOnTop);
+    // GlobalSwitch.rootAlwaysOnTop.subscriberList.add(myBoolean -> jFrame.setAlwaysOnTop(myBoolean));
     jFrame.setTransferHandler(new TransferHandlerImport());
     jFrame.setVisible(true);
     try {
@@ -134,7 +134,7 @@ public class ThePirateFugues extends ToolbarFrame {
   }
 
   protected void openAction() {
-    if (GlobalSwitch.singleScoreMode.isSelected())
+    if (GlobalSwitch.GLOBAL.singleScoreMode)
       HcSvntDracones.closeAllScoreModels();
     // ---
     splitTagSelector.setEnabled(false);
@@ -215,7 +215,7 @@ public class ThePirateFugues extends ToolbarFrame {
     if (DesignThemes.values().isEmpty())
       DesignThemeBuilder.manifestAll();
     // ---
-    if (!GlobalSwitch.splashScreenNul.isSelected())
+    if (GlobalSwitch.GLOBAL.splashScreenNul)
       SplashScreen.create("icon32/blank.png", new File("get/img/cover/splash_blue.jpg"));
     // SplashScreen.setText("setup...");
     // MidiLocal.getInstance().configure();

@@ -111,7 +111,7 @@ class CoreEmitter {
             break;
         }
         if (myBoolean) {
-          if (GlobalSwitch.debugFeaturesOn.isSelected())
+          if (GlobalSwitch.GLOBAL.debugFeaturesOn)
             for (Condition condition : new Condition[] { //
                 Condition.Order1Div
                 // , Condition.Bounding

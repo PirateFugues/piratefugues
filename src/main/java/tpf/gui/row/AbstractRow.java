@@ -55,7 +55,7 @@ public abstract class AbstractRow implements MouseListener, MouseMotionListener,
         exception.printStackTrace();
       }
       ++repaintCount;
-      if (GlobalSwitch.debugFeaturesOn.isSelected()) {
+      if (GlobalSwitch.GLOBAL.debugFeaturesOn) {
         int sze = Math.min(getSize().height, 20);
         Rectangle myRectangle = abstractPlugin.jViewport_getViewRect();
         graphics.setFont(new Font(Font.MONOSPACED, Font.BOLD, sze));
@@ -103,12 +103,7 @@ public abstract class AbstractRow implements MouseListener, MouseMotionListener,
     Dimension dimension = jComponent_getSize();
     setBackgroundPaint(graphics);
     graphics.fillRect(0, 0, dimension.width, dimension.height);
-    if (GlobalSwitch.renderQualityLo.isSelected()) {
-      // myGraphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_OFF);
-      // myGraphics.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
-      // myGraphics.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_DEFAULT); // slow
-    } else
-      RenderQuality.setQuality(graphics);
+    RenderQuality.setQuality(graphics);
     // ---
     render(graphics);
   }

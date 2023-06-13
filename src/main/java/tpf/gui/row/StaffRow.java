@@ -105,7 +105,7 @@ public abstract class StaffRow extends TickedRow {
    * 
    * @param graphics */
   void staffMeasureHelper(Graphics graphics, Clef clef) {
-    Color[] color = GlobalSwitch.debugFeaturesOn.isSelected() ? measureHelperColor_debug : measureHelperColor;
+    Color[] color = GlobalSwitch.GLOBAL.debugFeaturesOn ? measureHelperColor_debug : measureHelperColor;
     Rectangle rectangle = abstractPlugin.jViewport_getViewRect();
     int width = rectangle.x + rectangle.width;
     Score score = scoreModel.myScore;
