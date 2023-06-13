@@ -15,7 +15,7 @@ public class ZoomSpinner {
   // ---
 
   private ZoomSpinner(JComponent jToolBar, int zoom, SpinnerListener<Integer> spinnerListener) {
-    final SpinnerLabel<Integer> spinnerLabel = new SpinnerLabel<>();
+    SpinnerLabel<Integer> spinnerLabel = new SpinnerLabel<>();
     spinnerLabel.addSpinnerListener(spinnerListener);
     spinnerLabel.setList(zoom_max.toList());
     spinnerLabel.addToComponentReduced(jToolBar, new Dimension(20, 28), "zoom");

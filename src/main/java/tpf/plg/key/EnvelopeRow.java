@@ -34,11 +34,11 @@ public final class EnvelopeRow extends TastaturRow {
     // ---
     {
       MidiChannelSpinner midiChannelSpinner = new MidiChannelSpinner();
-      midiChannelSpinner.getLabelComponent().setToolTipText("instrument group of voice, and midi channel if supported by virtual studio");
-      midiChannelSpinner.addSpinnerListener(myMidiChannel -> voiceModel.voice.channel = myMidiChannel.ordinal());
-      voiceModel.scoreModel.metaSubscribers.add(myScore -> midiChannelSpinner.setValueSafe( //
+      midiChannelSpinner.spinnerLabel.setToolTipText("instrument group of voice, and midi channel if supported by virtual studio");
+      midiChannelSpinner.spinnerLabel.addSpinnerListener(myMidiChannel -> voiceModel.voice.channel = myMidiChannel.ordinal());
+      voiceModel.scoreModel.metaSubscribers.add(myScore -> midiChannelSpinner.spinnerLabel.setValue( //
           MidiChannel.fromOrdinalSafe(voiceModel.voice.channel)));
-      jPanel.add("Center", midiChannelSpinner.getLabelComponent());
+      jPanel.add("Center", midiChannelSpinner.spinnerLabel);
     }
   }
 

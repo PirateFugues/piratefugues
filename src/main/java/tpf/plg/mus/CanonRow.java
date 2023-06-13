@@ -51,8 +51,8 @@ class CanonRow extends PanelGrid {
             .ifPresent(spinnerLabel::setValue);
         // ---
         spinnerLabel.setMenuEnabled(false);
-        spinnerLabel.addSpinnerListener(myCanon -> {
-          musedataPlugin.updateSelection(myCanon.musedataSet);
+        spinnerLabel.addSpinnerListener(canon -> {
+          musedataPlugin.updateSelection(canon.musedataSet);
           musedataPlugin.revalidate();
           musedataPlugin.repaint();
         });

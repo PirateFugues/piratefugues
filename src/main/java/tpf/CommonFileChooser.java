@@ -48,15 +48,15 @@ public abstract class CommonFileChooser {
   public final void action(Component myComponent) {
     // FIXME TPF cannot be here ! bad design depends on tpf specific
     // ObjProp: 1 file
-    Manager myManager = Local.getInstance().getUserManager(CommonFileChooser.class);
+    Manager manager = Local.getInstance().getUserManager(CommonFileChooser.class);
     JFileChooser myJFileChooser = createJFileChooser();
-    myJFileChooser.setCurrentDirectory(new File(myManager.getString("Directory", "")));
+    myJFileChooser.setCurrentDirectory(new File(manager.getString("Directory", "")));
     if (myJFileChooser.showOpenDialog(myComponent) == JFileChooser.APPROVE_OPTION)
       handle(myJFileChooser.getSelectedFile());
     File myFile = myJFileChooser.getCurrentDirectory();
     String myString = myFile.toString().replace('\\', '/');
-    myManager.setProperty("Directory", myString);
-    myManager.manifest();
+    manager.setProperty("Directory", myString);
+    manager.manifest();
   }
 
   abstract void handle(File myFile);

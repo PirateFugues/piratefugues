@@ -3,7 +3,6 @@ package tpf.plg.pia;
 
 import java.awt.Dimension;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Stack;
 
@@ -11,9 +10,9 @@ import javax.swing.JLabel;
 import javax.swing.JToggleButton;
 import javax.swing.JToolBar;
 
+import ch.alpine.bridge.swing.SpinnerLabel;
 import eng.Clef;
 import sys.gui.ComponentFactory;
-import sys.gui.SpinnerLabel;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.sub.StackSubscriber;
 import tpf.gui.row.FilterTowerRow;
@@ -59,9 +58,9 @@ public class PianoPlugin extends StackPlugin {
   public void designDetails(JToolBar jToolBar) {
     final PianoBuilder pianoBuilder = scoreModel.pianoBuilder;
     // ---
-    spinnerDebth = new SpinnerLabel<>(myType -> pianoBuilder.pianoSpice.nudepth = myType);
-    spinnerDebth.setList(Arrays.asList(0, 1, 2, 3, 4)); // IntStream.rangeClosed(0, 4).boxed()
-    spinnerDebth.setValueSafe(pianoBuilder.pianoSpice.nudepth);
+    spinnerDebth = SpinnerLabel.of(0, 1, 2, 3, 4);
+    spinnerDebth.addSpinnerListener(value -> pianoBuilder.pianoSpice.nudepth = value);
+    spinnerDebth.setValue(pianoBuilder.pianoSpice.nudepth);
     spinnerDebth.addToComponentReduced(jToolBar, new Dimension(25, 28), "depth of piano builder");
     // ---
     // myJToolBar.addSeparator();

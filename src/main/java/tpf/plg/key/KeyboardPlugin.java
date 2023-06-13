@@ -9,6 +9,7 @@ import javax.swing.JButton;
 import javax.swing.JToggleButton;
 import javax.swing.JToolBar;
 
+import ch.alpine.bridge.swing.SpinnerLabel;
 import eng.Ivory;
 import eng.Link;
 import eng.Relation;
@@ -17,7 +18,6 @@ import mid.MidiDevices;
 import mid.MidiIn;
 import mid.gui.MidiMenu;
 import sys.gui.ComponentFactory;
-import sys.gui.SpinnerLabel;
 import sys.mat.IntRange;
 import tpf.eng.mod.ClefBoundsModel;
 import tpf.eng.mod.VoiceModel;
@@ -113,14 +113,13 @@ public class KeyboardPlugin extends PlainPlugin {
     }
     jToolBar.addSeparator();
     {
-      SpinnerLabel<Integer> spinnerLabel = new SpinnerLabel<>();
+      SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(ClefBoundsModel.default_margins);
       spinnerLabel.addSpinnerListener(type -> {
         scoreModel.clefBoundsModel.setMargin_ivory(type);
         scoreModel.requestTickedRepaint();
         repaintPluginRows();
       });
-      spinnerLabel.setList(ClefBoundsModel.default_margins);
-      spinnerLabel.setValueSafe(scoreModel.clefBoundsModel.getMargin_ivory());
+      spinnerLabel.setValue(scoreModel.clefBoundsModel.getMargin_ivory());
       spinnerLabel.addToComponentReduced(jToolBar, new Dimension(50, 28), "bounds");
     }
   }

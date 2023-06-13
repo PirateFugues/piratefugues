@@ -6,8 +6,8 @@ import java.awt.Dimension;
 import javax.swing.JPanel;
 import javax.swing.JToggleButton;
 
+import ch.alpine.bridge.swing.SpinnerLabel;
 import sys.gui.ComponentFactory;
-import sys.gui.SpinnerLabel;
 import tpf.eng.mod.ScoreModel;
 import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
@@ -38,9 +38,9 @@ public class SearchGrid extends PanelGrid {
         myJPanel.add(jToggleButton);
       }
       {
-        SpinnerLabel<Integer> spinnerLabel = new SpinnerLabel<>(myType -> scoreModel.matcherLimit = myType);
-        spinnerLabel.setList(ScoreModel.matcherLimits);
-        spinnerLabel.setValueSafe(scoreModel.matcherLimit);
+        SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(ScoreModel.matcherLimits);
+        spinnerLabel.addSpinnerListener(type -> scoreModel.matcherLimit = type);
+        spinnerLabel.setValue(scoreModel.matcherLimit);
         spinnerLabel.addToComponentReduced(myJPanel, new Dimension(50, 28), "limit search results");
       }
     }
