@@ -16,14 +16,15 @@ import javax.sound.midi.Sequence;
 import javax.sound.midi.ShortMessage;
 import javax.sound.midi.Track;
 
+import ch.alpine.tensor.RationalScalar;
+import ch.alpine.tensor.Scalars;
+import ch.alpine.tensor.num.GCD;
 import eng.Divisions;
 import eng.KeySignature;
 import eng.Metric;
 import mid.Midi;
 import sys.dat.UniqueValue;
 import sys.mat.IntRange;
-import sys.mat.IntegerMath;
-import sys.mat.LongMath;
 import sys.mat.Ratio;
 import tpf.eng.mus.Score;
 
@@ -99,7 +100,8 @@ public class MidiStage {
         case ShortMessage.NOTE_OFF: {
           int voice = data[0] & 0x0f;
           voices = Math.max(voice + 1, voices);
-          gcd = LongMath.gcd(gcd, myLong);
+          
+          gcd = GCD.of(gcd  , myLong).number().longValue();
           sortedSet.add(myLong);
           break;
         }
@@ -139,7 +141,8 @@ public class MidiStage {
       if (Metric.quartersList.contains(myInt)) {
         score.quarter = myInt;
         if (meter != null) {
-          int measure = IntegerMath.divideExact(4 * meter.num * score.quarter, meter.den);
+          int measure = Scalars.intValueExact(RationalScalar.of(4 * meter.num * score.quarter, meter.den));
+          // IntegerMath.divideExact(4 * meter.num * score.quarter, meter.den);
           if (Metric.measuresList.contains(measure))
             score.division = Divisions.best(score.quarter, measure, meter.toString());
           else

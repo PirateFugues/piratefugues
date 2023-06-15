@@ -69,7 +69,7 @@ public class LilypondScore {
     writeln("<<");
     writeln(" \\new GrandStaff <<"); // GrandStaff draws vertical bar lines from first staff to last after each measure
     writeln("  \\accidentalStyle Score.piano");
-    Meter myMeter = score.getMeter();
+    Meter meter = score.getMeter();
     final int measure = score.measure();
     XmlDurationMap myXmlDurationMap = new XmlDurationMap(score.division, score.quarter, 2); // support for double dot, etc.
     int entry = 0;
@@ -152,9 +152,9 @@ public class LilypondScore {
           writeln("%    \\tempo 4 = " + Math.round(score.bpm));
         writeln("    \\clef \"" + myFirst.clef.toString().toLowerCase() + "\"");
         writeln("    \\key " + key + " \\" + score.keyMode.toString().toLowerCase());
-        if (myMeter.isValid()) {
+        if (meter.isValid()) {
           // writeln(" \\numericTimeSignature"); // forces 4/4 to appear instead of C
-          writeln("    \\time " + myMeter);
+          writeln("    \\time " + meter);
         }
       }
       writeln("  <<");

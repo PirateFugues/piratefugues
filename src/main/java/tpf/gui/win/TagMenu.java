@@ -255,7 +255,6 @@ public class TagMenu extends StandardMenu {
     try {
       HcSvntDracones.standardFrames(TagModel.create(tagModel.sourceTag, tagModel.myScore, tagModel.conditionMap.keySet()));
     } catch (IOException e) {
-      // TODO Auto-generated catch block
       e.printStackTrace();
     }
   }

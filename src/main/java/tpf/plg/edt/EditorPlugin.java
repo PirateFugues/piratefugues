@@ -380,7 +380,6 @@ public class EditorPlugin extends ScorePlugin {
             try {
               HcSvntDracones.addFrames(tag);
             } catch (IOException e) {
-              // TODO Auto-generated catch block
               e.printStackTrace();
             }
           }

@@ -11,7 +11,7 @@ import java.util.OptionalInt;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import ch.alpine.owl.demo.order.ParentFileRelation;
+import ch.alpine.bridge.io.ParentFileQ;
 import tpf.Local;
 import tpf.LocalItem;
 
@@ -132,7 +132,7 @@ public final class Musedata implements Comparable<Musedata> {
   }
 
   public boolean isOfficial() {
-    return ParentFileRelation.INSTANCE.test(Local.getInstance().getFile(LocalItem.Database), directory);
+    return ParentFileQ.test(Local.getInstance().getFile(LocalItem.Database), directory);
   }
 
   public static Stream<Musedata> official() {

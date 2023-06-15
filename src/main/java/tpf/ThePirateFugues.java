@@ -11,6 +11,7 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 
 import ch.alpine.bridge.io.FileBlock;
+import ch.alpine.bridge.swing.LookAndFeels;
 import ch.alpine.tensor.ext.HomeDirectory;
 import sys.BuildInfo;
 import sys.SpecialDate;
@@ -211,6 +212,7 @@ public class ThePirateFugues extends ToolbarFrame {
     TagModel.deleteInvalidProperties(true);
     // ---
     CanonBuilder.manifestAll();
+    LookAndFeels.LIGHT.updateComponentTreeUI();
     // ---
     if (DesignThemes.values().isEmpty())
       DesignThemeBuilder.manifestAll();

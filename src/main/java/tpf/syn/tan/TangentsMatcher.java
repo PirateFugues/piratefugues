@@ -17,7 +17,9 @@ public class TangentsMatcher extends ItemMatcher {
 
   @Override
   public void protected_visit(Tag tag, Score score) {
-    Fraction fante = tangents.ticks_ante == null ? Fraction.ZERO : tangents.ticks_ante.times(score.measure());
+    Fraction fante = tangents.ticks_ante == null //
+        ? Fraction.ZERO
+        : tangents.ticks_ante.times(score.measure());
     Fraction fpost = tangents.ticks_post.times(score.measure());
     TangentsScore tangentsScore = new TangentsScore(score);
     if (fante.isInteger() && fpost.isInteger()) {

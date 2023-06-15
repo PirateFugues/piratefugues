@@ -6,7 +6,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
-import sys.mat.FriendlyFormat;
+import ch.alpine.tensor.RealScalar;
+import ch.alpine.tensor.sca.Round;
 import sys.mat.IntRange;
 
 public class LilypondConstants {
@@ -57,7 +58,7 @@ public class LilypondConstants {
     StringBuilder stringBuilder = new StringBuilder("#(rgb-color");
     for (int c0 : new IntRange(3)) {
       stringBuilder.append(" ");
-      stringBuilder.append(FriendlyFormat.chop(3, myFloat[c0]));
+      stringBuilder.append(Round._3.apply(RealScalar.of(myFloat[c0])));
     }
     stringBuilder.append(")");
     return stringBuilder.toString();

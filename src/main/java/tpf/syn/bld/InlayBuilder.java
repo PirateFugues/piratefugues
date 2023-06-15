@@ -18,7 +18,7 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
 
-import ch.alpine.subare.util.RandomChoice;
+import ch.alpine.tensor.ext.RandomChoice;
 import eng.ScoreArray;
 import eng.ScoreEntry;
 import sys.Manager;

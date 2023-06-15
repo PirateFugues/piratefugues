@@ -10,9 +10,12 @@ import java.util.stream.Collectors;
 
 import javax.swing.ImageIcon;
 
+import ch.alpine.bridge.lang.FriendlyFormat;
+import ch.alpine.tensor.RealScalar;
+import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.sca.Round;
 import eng.Division;
 import sys.gui.ComponentFactory;
-import sys.mat.FriendlyFormat;
 import sys.mat.IntRange;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
@@ -147,7 +150,8 @@ public class HeaderOverview extends OverviewHtml {
         for (int c1 : new IntRange(myDouble[c0].length)) {
           boolean myBoolean = 0.9 < myDouble[c0][c1];
           hasDuplicates |= myBoolean;
-          String myString = myBoolean ? FriendlyFormat.chop(1, myDouble[c0][c1] * 100) : "";
+          Scalar rnd = Round._1.apply(RealScalar.of(myDouble[c0][c1] * 100));
+          String myString = myBoolean ? rnd.toString() : "";
           myDuplicatesTable.append("<td>" + myString);
         }
         myDuplicatesTable.append("</tr>\n");

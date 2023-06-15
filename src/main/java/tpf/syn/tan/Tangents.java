@@ -4,7 +4,6 @@ package tpf.syn.tan;
 import eng.Division;
 import eng.Note;
 import sys.mat.Fraction;
-import sys.mat.Primes;
 
 /** Tangents encodes the relative difference between a successive Note pair:
  * location of transition
@@ -23,8 +22,8 @@ public final class Tangents {
   }
 
   // ---
-  private static final int PRIME_1 = Primes.lessEq(256);
-  private static final int PRIME_2 = Primes.lessEq(256 * 16);
+  private static final int PRIME_1 = 251;
+  private static final int PRIME_2 = 4093;
   // ---
   public final Fraction location;
   public final Fraction ticks_post;

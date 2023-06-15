@@ -9,7 +9,6 @@ import eng.Joint;
 import eng.KeyMode;
 import eng.Natur;
 import sys.mat.IntRange;
-import sys.mat.Ratio;
 import tpf.dat.Canon;
 import tpf.prj.bas.Conditioner;
 import tpf.prj.bas.Order1DivBase;
@@ -64,12 +63,13 @@ public class SubjointStats {
       }
     // ---
     for (int voices : new IntRange(3, 5)) {
-      Ratio myRatio = new Ratio();
+      int num = 0;
+      int den = 0;
       for (Joint myJoint : myOrder1DivBase.getListJointMap(division, voices).keySet()) {
-        myRatio.num += mySubjointStats.myMap.get(myJoint).isComplete(myJoint.size()) ? 1 : 0;
-        ++myRatio.den;
+        num += mySubjointStats.myMap.get(myJoint).isComplete(myJoint.size()) ? 1 : 0;
+        ++den;
       }
-      System.out.println(voices + " " + myRatio);
+      System.out.println(voices + " " + num + "/" + den);
     }
   }
 }

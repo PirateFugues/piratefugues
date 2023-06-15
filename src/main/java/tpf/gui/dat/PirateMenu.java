@@ -102,7 +102,6 @@ public class PirateMenu extends StandardMenu {
             try {
               HcSvntDracones.standardFrames(TagModel.create(myTag, myScore, Condition.scoremodelDefault));
             } catch (IOException e) {
-              // TODO Auto-generated catch block
               e.printStackTrace();
             }
           }

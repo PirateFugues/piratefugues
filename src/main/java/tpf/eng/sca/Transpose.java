@@ -7,6 +7,8 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import ch.alpine.tensor.RationalScalar;
+import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.ext.Integers;
 import eng.KeySignature;
 import eng.Natur;
@@ -56,7 +58,8 @@ public class Transpose {
 
   Tone apply(Tone tone) {
     Tone next = QuintenZirkel.byOrdinal(QuintenZirkel.ordinalOf(tone) + index_delta);
-    return next.transposeByOctaves(IntegerMath.divideExact(pitch_delta - (next.pitch - tone.pitch), 12));
+    int delta = Scalars.intValueExact(RationalScalar.of(pitch_delta - (next.pitch - tone.pitch), 12));
+    return next.transposeByOctaves(delta);
   }
 
   void noteInstance(Note note) {

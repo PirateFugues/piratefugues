@@ -4,11 +4,12 @@ package tpf.enc;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import ch.alpine.tensor.RationalScalar;
+import ch.alpine.tensor.Scalars;
 import eng.Diatone;
 import eng.Note;
 import eng.Tone;
 import sys.mat.IntRange;
-import sys.mat.IntegerMath;
 
 public class KernMeta {
   static final Pattern PATTERN_NOTE = Pattern.compile("\\d+\\.*[A-Ga-g]+#*-*q*");
@@ -59,7 +60,8 @@ public class KernMeta {
     if (den == 0)
       ticks = 2 * basis; // basis / den;
     else
-      ticks = IntegerMath.divideExact(basis, den); // basis / den;
+      // IntegerMath.divideExact(basis, den); // basis / den;
+      ticks = Scalars.intValueExact(RationalScalar.of(basis, den));
     // if (basis % den != 0)
     // throw new Exception("lcm wrong");
     int incr = ticks;

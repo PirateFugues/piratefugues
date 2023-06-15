@@ -23,7 +23,8 @@ import javax.sound.midi.Sequence;
 import javax.sound.midi.ShortMessage;
 import javax.sound.midi.Track;
 
-import ch.alpine.owl.math.IntegerLog2;
+import ch.alpine.tensor.RealScalar;
+import ch.alpine.tensor.sca.exp.Log;
 import eng.Meter;
 import eng.Torrent;
 import mid.Midi;
@@ -87,7 +88,7 @@ public abstract class MidiSequence {
         // int[] myInt = myScore.myDivision.meter(myScore.quarter);
         byte[] myByte = new byte[4]; // 0 is most significant byte, then 1 and 2
         myByte[0] = (byte) meter.num;// myInt[0];
-        myByte[1] = (byte) IntegerLog2.floor(meter.den);
+        myByte[1] = Log.base(2).apply(RealScalar.of(meter.den)).number().byteValue();
         // The standard MIDI clock ticks every 24 times every quarter note (crotchet).
         // A value of 24 means that the metronome clicks once every quarter note.
         myByte[2] = 24;

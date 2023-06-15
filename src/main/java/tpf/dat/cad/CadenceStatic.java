@@ -7,8 +7,9 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 
+import ch.alpine.bridge.lang.FriendlyFormat;
+import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.io.Export;
-import sys.mat.FriendlyFormat;
 import tpf.Local;
 import tpf.LocalItem;
 import tpf.dat.Canon;
@@ -30,8 +31,8 @@ public class CadenceStatic extends CadenceBuilder {
     if (database == null) { // built automatically if loading of object file fails
       System.out.println("building helper database...");
       MusedataIterator.over(collection_default, getMusedataVisitors());
-      String size = FriendlyFormat.byteSize(file.length(), true);
-      System.out.println(CadenceStatic.class.getSimpleName() + " updated and stored [" + size + "].");
+      Scalar size = FriendlyFormat.of(file.length(), "B");
+      System.out.println(CadenceStatic.class.getSimpleName() + " updated and stored " + size + ".");
     }
   }
 

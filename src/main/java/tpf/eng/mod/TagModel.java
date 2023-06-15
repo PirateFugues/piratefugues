@@ -114,7 +114,6 @@ public abstract class TagModel extends ScoreModel {
       try {
         HcSvntDracones.standardFrames(HcSvntDracones.fromTag(myTag));
       } catch (IOException e) {
-        // TODO Auto-generated catch block
         e.printStackTrace();
       }
       return myTag;
@@ -190,7 +189,6 @@ public abstract class TagModel extends ScoreModel {
           try {
             deleteTagDirectory();
           } catch (IOException e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
           }
           sourceTag.file.delete();
@@ -204,7 +202,6 @@ public abstract class TagModel extends ScoreModel {
     try {
       HcSvntDracones.standardFrames(TagModel.create(sourceTag, ScoreIO.read(sourceTag), conditionMap.keySet()));
     } catch (IOException e) {
-      // TODO Auto-generated catch block
       e.printStackTrace();
     }
   }

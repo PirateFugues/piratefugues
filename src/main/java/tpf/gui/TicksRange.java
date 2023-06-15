@@ -3,7 +3,8 @@ package tpf.gui;
 
 import sys.mat.IntRange;
 
-// TODO consider to use IntRange instead
+// TODO TPF consider to use IntRange/Clip instead
+@Deprecated
 public class TicksRange extends IntRange {
   @SuppressWarnings("unchecked")
   @Override
