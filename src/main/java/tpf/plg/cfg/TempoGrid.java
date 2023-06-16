@@ -7,13 +7,13 @@ import java.util.stream.IntStream;
 import javax.swing.JPanel;
 
 import sys.gui.ComponentFactory;
-import sys.gui.SpinnerLabel;
 import sys.mat.Fraction;
 import tpf.dat.Tag;
 import tpf.eng.mod.AudioModel;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.TagModel;
 import tpf.eng.mus.Score;
+import tpf.gui.SpinnerLabel;
 import tpf.mid.gui.ControlBPM;
 import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;

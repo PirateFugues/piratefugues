@@ -16,7 +16,6 @@ import javax.swing.JLabel;
 import javax.swing.JTextArea;
 import javax.swing.WindowConstants;
 
-import sys.BuildInfo;
 import sys.Manager;
 import sys.gui.ComponentFactory;
 import sys.gui.WindowAncestor;
@@ -51,7 +50,7 @@ public class AboutDialog {
     StringBuilder stringBuilder = new StringBuilder();
     stringBuilder.append(LocalStatics.getCredits() + '\n');
     stringBuilder.append(LocalStatics.getLink() + '\n');
-    stringBuilder.append("package timestamp: " + BuildInfo.INSTANCE.getTimestamp()); // + "\n"
+    // stringBuilder.append("package timestamp: " + BuildInfo.INSTANCE.getTimestamp()); // + "\n"
     JTextArea jTextArea = new JTextArea();
     jTextArea.setFont(new Font(Font.DIALOG, Font.BOLD, 14));
     jTextArea.setOpaque(false);

@@ -35,15 +35,12 @@ import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.awt.ScreenInsets;
 import ch.alpine.bridge.awt.ScreenRectangle;
-import sys.BuildInfo;
 import sys.Manager;
 import sys.OperatingSystem;
 import sys.gui.ComponentFactory;
 import tpf.Local;
-import tpf.LocalItem;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.TagModel;
-import tpf.gui.SplashImage;
 import tpf.gui.Textures;
 import tpf.gui.ZoomSpinner;
 import tpf.plg.AbstractPlugin;
@@ -224,10 +221,11 @@ public abstract class AbstractFrame {
       if ((myKeyEvent.getModifiersEx() & InputEvent.CTRL_DOWN_MASK) == InputEvent.CTRL_DOWN_MASK) {
         switch (myKeyEvent.getKeyChar()) {
         case 16: // ctrl + p
-          if (BuildInfo.INSTANCE.isDevelopmentVersion()) {
-            File splash_file = new File(Local.getInstance().getBranch(LocalItem.USER, "splash"), "oldpaper4.jpg");
-            SplashImage.create("Some", splash_file);
-          }
+          System.out.println("p was pressed");
+          // if (BuildInfo.INSTANCE.isDevelopmentVersion()) {
+          // File splash_file = new File(Local.getInstance().getBranch(LocalItem.USER, "splash"), "oldpaper4.jpg");
+          // SplashImage.create("Some", splash_file);
+          // }
           break;
         }
       }

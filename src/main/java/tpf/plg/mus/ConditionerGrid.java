@@ -15,11 +15,11 @@ import javax.swing.JToggleButton;
 import javax.swing.SwingConstants;
 
 import sys.gui.ComponentFactory;
-import sys.gui.SpinnerLabel;
 import sys.mat.IntRange;
 import tpf.GlobalSwitch;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.sub.ConditionerSubscriber;
+import tpf.gui.SpinnerLabel;
 import tpf.gui.win.PirateBar;
 import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;

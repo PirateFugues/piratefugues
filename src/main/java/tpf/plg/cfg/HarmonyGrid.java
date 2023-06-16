@@ -6,9 +6,9 @@ import java.awt.Dimension;
 import javax.swing.JPanel;
 
 import sys.gui.ComponentFactory;
-import sys.gui.SpinnerLabel;
 import tpf.eng.hrm.TheoryType;
 import tpf.eng.mod.ScoreModel;
+import tpf.gui.SpinnerLabel;
 import tpf.plg.PanelGrid;
 
 class HarmonyGrid extends PanelGrid {

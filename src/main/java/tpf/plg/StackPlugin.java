@@ -10,8 +10,8 @@ import javax.swing.JToggleButton;
 import javax.swing.JToolBar;
 
 import sys.gui.ComponentFactory;
-import sys.gui.SpinnerLabel;
 import tpf.eng.sub.StackSubscriber;
+import tpf.gui.SpinnerLabel;
 import tpf.syn.Tower;
 import tpf.syn.bld.ConditionBuilder;
 import tpf.syn.bld.StackBuilder;

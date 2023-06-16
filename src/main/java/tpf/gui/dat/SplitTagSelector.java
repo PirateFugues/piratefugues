@@ -10,9 +10,9 @@ import javax.swing.JComponent;
 import javax.swing.JPanel;
 
 import ch.alpine.bridge.awt.LazyMouse;
-import sys.gui.SpinnerLabel;
 import tpf.dat.Musedata;
 import tpf.dat.Tag;
+import tpf.gui.SpinnerLabel;
 
 public abstract class SplitTagSelector implements TagSelector {
   MusedataBox musedataBox = new MusedataBox();

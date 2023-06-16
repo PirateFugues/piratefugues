@@ -11,11 +11,11 @@ import javax.swing.JPanel;
 
 import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.awt.LazyMouseListener;
-import sys.gui.SpinnerLabel;
 import tpf.dat.Canon;
 import tpf.dat.CanonMenu;
 import tpf.dat.ScoreIO;
 import tpf.eng.mod.TagModel;
+import tpf.gui.SpinnerLabel;
 import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
 

@@ -10,9 +10,9 @@ import javax.swing.SwingConstants;
 
 import ch.alpine.tensor.img.Hue;
 import sys.gui.ComponentFactory;
-import sys.gui.SpinnerLabel;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.sub.InlaySubscriber;
+import tpf.gui.SpinnerLabel;
 import tpf.plg.ConditionPlugin;
 import tpf.plg.edt.FiguredBassRow;
 import tpf.syn.Inlay;

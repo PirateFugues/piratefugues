@@ -8,8 +8,8 @@ import java.util.stream.IntStream;
 import javax.swing.JPanel;
 
 import sys.gui.ComponentFactory;
-import sys.gui.SpinnerLabel;
 import tpf.eng.mod.AudioModel;
+import tpf.gui.SpinnerLabel;
 import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
 

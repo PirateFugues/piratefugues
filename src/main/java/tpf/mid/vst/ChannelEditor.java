@@ -22,8 +22,8 @@ import javax.swing.SwingConstants;
 
 import eng.Dynamics;
 import eng.mid.MidiLive;
-import sys.gui.SpinnerLabel;
 import sys.mat.IntRange;
+import tpf.gui.SpinnerLabel;
 import tpf.plg.LayoutUtils;
 
 class ChannelEditor {

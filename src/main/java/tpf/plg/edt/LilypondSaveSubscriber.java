@@ -8,13 +8,13 @@ import javax.swing.JComponent;
 
 import sys.DesktopHelper;
 import sys.Filename;
-import sys.gui.SpinnerLabel;
 import tpf.dat.Exports;
 import tpf.dat.Tag;
 import tpf.enc.Encoding;
 import tpf.enc.LilypondFormat;
 import tpf.eng.mod.TagModel;
 import tpf.eng.sub.SaveSubscriber;
+import tpf.gui.SpinnerLabel;
 
 enum PreviewType {
   none, //

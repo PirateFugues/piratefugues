@@ -10,8 +10,8 @@ import javax.swing.JToggleButton;
 
 import sys.gui.ComponentFactory;
 import sys.gui.ConfirmDialog;
-import sys.gui.SpinnerLabel;
 import tpf.eng.mod.ScoreModel;
+import tpf.gui.SpinnerLabel;
 import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
 import tpf.syn.var.Variation;

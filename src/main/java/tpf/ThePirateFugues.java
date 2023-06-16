@@ -13,7 +13,6 @@ import javax.swing.JLabel;
 import ch.alpine.bridge.io.FileBlock;
 import ch.alpine.bridge.swing.LookAndFeels;
 import ch.alpine.tensor.ext.HomeDirectory;
-import sys.BuildInfo;
 import sys.SpecialDate;
 import sys.gui.ComponentFactory;
 import sys.gui.SplashScreen;
@@ -206,7 +205,7 @@ public class ThePirateFugues extends ToolbarFrame {
   public static void main(String[] myStrings) throws IOException {
     if (FileBlock.of(HomeDirectory.file(), ThePirateFugues.class.getSimpleName(), true))
       return;
-    BuildInfo.INSTANCE.getTimestamp();
+//    BuildInfo.INSTANCE.getTimestamp();
     Local.getInstance();
     // ---
     TagModel.deleteInvalidProperties(true);

@@ -17,7 +17,7 @@ import javax.swing.SwingConstants;
 import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.awt.LazyMouseListener;
 import sys.col.Colors;
-import sys.gui.SpinnerLabel;
+import tpf.gui.SpinnerLabel;
 
 public class VirtualStudioChooser {
   static final int spinner_width = 160;

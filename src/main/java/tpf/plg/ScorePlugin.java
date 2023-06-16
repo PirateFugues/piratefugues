@@ -7,8 +7,8 @@ import java.awt.Rectangle;
 import java.util.Arrays;
 import java.util.List;
 
-import sys.gui.SpinnerLabel;
 import tpf.HcSvntDracones;
+import tpf.gui.SpinnerLabel;
 import tpf.gui.row.ConditionRow;
 import tpf.gui.row.NumberRow;
 import tpf.gui.row.SelectionRow;

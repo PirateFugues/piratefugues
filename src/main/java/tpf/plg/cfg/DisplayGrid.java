@@ -10,10 +10,10 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 
 import sys.gui.ComponentFactory;
-import sys.gui.SpinnerLabel;
 import tpf.eng.mod.DisplayConfiguration;
 import tpf.eng.mod.ScoreModel;
 import tpf.gui.DesignTheme;
+import tpf.gui.SpinnerLabel;
 import tpf.gui.eng.AbstractNotation;
 import tpf.gui.eng.BeamType;
 import tpf.gui.eng.NoteFlavor;
