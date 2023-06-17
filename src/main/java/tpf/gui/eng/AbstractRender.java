@@ -19,7 +19,7 @@ import eng.Note;
 import eng.Stem;
 import sys.col.Colors;
 import sys.gui.GlyphLayout2;
-import sys.mat.Fraction;
+import tpf.Fraction;
 import tpf.eng.mus.Ornament;
 
 public abstract class AbstractRender {

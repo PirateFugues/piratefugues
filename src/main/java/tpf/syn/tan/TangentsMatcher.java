@@ -2,7 +2,7 @@
 package tpf.syn.tan;
 
 import eng.ScoreEntry;
-import sys.mat.Fraction;
+import tpf.Fraction;
 import tpf.dat.Tag;
 import tpf.eng.mus.Score;
 import tpf.gui.TicksRange;

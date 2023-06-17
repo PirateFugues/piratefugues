@@ -22,8 +22,8 @@ import eng.Note;
 import eng.ScoreEntry;
 import eng.Torrent;
 import eng.Triad;
-import sys.mat.Fraction;
 import sys.mat.IntRange;
+import tpf.Fraction;
 
 /** basic information of musical score */
 public class Score extends VoiceScore {

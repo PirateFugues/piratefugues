@@ -4,7 +4,7 @@ package tpf.syn.ten;
 import java.util.HashMap;
 import java.util.Map;
 
-import sys.mat.Fraction;
+import tpf.Fraction;
 import tpf.gui.TicksRange;
 
 public class TensionBridge {

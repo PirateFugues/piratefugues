@@ -18,6 +18,10 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.regex.Pattern;
 
+import ch.alpine.tensor.RationalScalar;
+import ch.alpine.tensor.RealScalar;
+import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.Scalars;
 import eng.Clef;
 import eng.Divisions;
 import eng.KeyMode;
@@ -27,7 +31,6 @@ import eng.Note;
 import eng.ScoreEntry;
 import sys.dat.UniqueValue;
 import sys.io.XmlReader;
-import sys.mat.Fraction;
 import sys.mat.IntegerMath;
 import sys.mat.MapOperations;
 import sys.mat.Ratio;
@@ -177,7 +180,7 @@ public class MusicXmlReader extends XmlReader {
           }
         }
         Ratio ratio = ratios.lowerEntry(beg + 1).getValue();
-        final int measure = ratio.toFraction().times(4 * myMvt.quarter).toInteger();
+        final int measure = Scalars.intValueExact(ratio.toFraction().multiply(RealScalar.of(4 * myMvt.quarter)));
         if (!Metric.measuresList.contains(measure))
           System.out.println("measure no good: " + measure);
         myMvt.division = Divisions.best(myMvt.quarter, measure, ratio.toString());
@@ -276,7 +279,7 @@ public class MusicXmlReader extends XmlReader {
   private void processXmlNote() {
     if (Objects.nonNull(xmlNote.type) && !xmlNote.isGrace && xmlNote.hasTimeModification()) {
       try {
-        quarter.set(new Fraction(xmlNote.duration, 4).div(xmlNote.getCombinedFraction()).toInteger());
+        quarter.set(Scalars.intValueExact(RationalScalar.of(xmlNote.duration, 4).divide(xmlNote.getCombinedFraction())));
       } catch (Exception myException) {
         myScore.appendText(ticks, xmlNote.toInfoString(), true);
         xmlNote.step = null; // condemn note to become rest
@@ -291,7 +294,7 @@ public class MusicXmlReader extends XmlReader {
           // the majority of xml files define the attribute "type", but technically "type" is redundant... so we don't require it and check for null:
           if (Objects.nonNull(xmlNote.type) && !xmlNote.isGrace)
             try {
-              quarter.set(new Fraction(xmlNote.duration, 4).div(xmlNote.getCombinedFraction()).toInteger());
+              quarter.set(Scalars.intValueExact(RationalScalar.of(xmlNote.duration, 4).divide(xmlNote.getCombinedFraction())));
             } catch (Exception myException) {
               log(myException.getMessage(), false);
             }
@@ -383,9 +386,9 @@ public class MusicXmlReader extends XmlReader {
       scoreBuffer = null;
       barLine = null;
     } else if (token.equals("time")) {
-      Fraction meter = ratio.toFraction();
-      Fraction whole = new Fraction(4 * quarter.get(), 1);
-      int measure = meter.mul(whole).toInteger();
+      Scalar meter = ratio.toFraction();
+      Scalar whole = RealScalar.of(4 * quarter.get());
+      int measure = Scalars.intValueExact(meter.multiply(whole));
       log("meter: " + meter + " whole: " + whole + " m=" + measure + " t=" + ticks, true);
       int key = ticks / quarter.get();
       Entry<Integer, Ratio> entry = ratios.lowerEntry(key);

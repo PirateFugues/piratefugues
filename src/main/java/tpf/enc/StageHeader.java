@@ -6,7 +6,7 @@ import java.util.Set;
 
 import eng.KeySignature;
 import sys.dat.UniqueValue;
-import sys.mat.Fraction;
+import tpf.Fraction;
 
 class StageHeader {
   String comment;

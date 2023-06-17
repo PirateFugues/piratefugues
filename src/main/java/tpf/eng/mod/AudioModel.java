@@ -13,6 +13,8 @@ import java.util.Random;
 import java.util.TreeMap;
 import java.util.function.BiFunction;
 
+import ch.alpine.tensor.RationalScalar;
+import ch.alpine.tensor.Scalar;
 import eng.Dynamics;
 import eng.Hepta;
 import eng.HeptatonicScale;
@@ -25,10 +27,10 @@ import eng.Torrent;
 import eng.Triad;
 import mid.Midi;
 import mid.rmi.MidiLocal;
-import sys.mat.Fraction;
 import sys.mat.IntRange;
 import sys.mat.IntRanges;
 import sys.mat.TwoLists;
+import tpf.Fraction;
 import tpf.HcSvntDracones;
 import tpf.Manager;
 import tpf.eng.mus.Ornament;
@@ -103,6 +105,7 @@ public class AudioModel {
   public int ritardandoReduction = 0;
 
   public AudioModel(ScoreModel scoreModel) {
+    
     this.scoreModel = scoreModel;
     // myPlaybackScheduler = new PlaybackScheduler(myScoreModel);
     // ---

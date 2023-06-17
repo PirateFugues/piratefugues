@@ -20,7 +20,7 @@ import eng.Notes;
 import eng.ScoreEntry;
 import eng.Torrent;
 import eng.Triad;
-import sys.mat.Fraction;
+import tpf.Fraction;
 import tpf.Manager;
 import tpf.dat.ManagerOp;
 import tpf.eng.mus.Ornament;

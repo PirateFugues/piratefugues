@@ -3,7 +3,7 @@ package tpf.gui;
 
 import java.util.Optional;
 
-import sys.mat.Fraction;
+import tpf.Fraction;
 import tpf.eng.mus.Score;
 
 public class MeasureCounter {

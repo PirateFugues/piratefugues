@@ -12,7 +12,7 @@ import eng.KeyMode;
 import eng.KeySignature;
 import eng.Natur;
 import eng.ScoreEntry;
-import sys.mat.Fraction;
+import tpf.Fraction;
 import tpf.Local;
 import tpf.Manager;
 import tpf.dat.Canon;

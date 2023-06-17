@@ -15,7 +15,7 @@ import java.util.stream.Stream;
 
 import eng.Division;
 import eng.TriadFormat;
-import sys.mat.Fraction;
+import tpf.Fraction;
 import tpf.eng.hrm.ChordCoverage;
 import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.hrm.ScoreChords;

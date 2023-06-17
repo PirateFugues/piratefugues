@@ -17,7 +17,7 @@ import eng.KeySignature;
 import eng.Note;
 import eng.ScoreEntry;
 import eng.Torrent;
-import sys.mat.Fraction;
+import tpf.Fraction;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;
 import tpf.eng.sca.Scales;

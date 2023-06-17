@@ -2,7 +2,7 @@
 package tpf.syn.ten;
 
 import eng.Division;
-import sys.mat.Fraction;
+import tpf.Fraction;
 
 /** fractional location in score
  * the denominator is score.measure

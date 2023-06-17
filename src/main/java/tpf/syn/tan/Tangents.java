@@ -3,7 +3,7 @@ package tpf.syn.tan;
 
 import eng.Division;
 import eng.Note;
-import sys.mat.Fraction;
+import tpf.Fraction;
 
 /** Tangents encodes the relative difference between a successive Note pair:
  * location of transition

@@ -6,20 +6,22 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
+import ch.alpine.tensor.RationalScalar;
+import ch.alpine.tensor.Scalar;
 import eng.Dynamics;
 import eng.Note;
 import eng.Notes;
 import eng.Tone;
-import sys.mat.Fraction;
 import sys.mat.Ratio;
+import tpf.Fraction;
 import tpf.eng.mus.Ornament;
 
 /** presently, used by Xml and LilyPond format
  * for read and write */
 public class XmlNote {
-  public static final List<Fraction> multiplier = Arrays.asList( //
+  public static final List<Scalar> multiplier = Arrays.asList( //
       // 1, 1 + 1/2, 1 + 1/2 + 1/4, ...
-      new Fraction(1, 1), new Fraction(3, 2), new Fraction(7, 4), new Fraction(15, 8));
+      RationalScalar.of(1, 1), RationalScalar.of(3, 2), RationalScalar.of(7, 4), RationalScalar.of(15, 8));
   public static final int MIDDLE_OCTAVE = 4;
   // ---
   /** determined by print-object="no" */
@@ -51,6 +53,7 @@ public class XmlNote {
   }
 
   String getAccidental() {
+    
     switch (alter) {
     case -2:
       return "flat-flat";
@@ -64,7 +67,7 @@ public class XmlNote {
     return null;
   }
 
-  public Fraction getTuplet() {
+  public Scalar getTuplet() {
     return ratio.toFraction();
   }
 
@@ -72,8 +75,8 @@ public class XmlNote {
     return !getTuplet().equals(Fraction.ONE);
   }
 
-  public Fraction getCombinedFraction() {
-    return type.fraction.mul(multiplier.get(dots)).mul(getTuplet());
+  public Scalar getCombinedFraction() {
+    return type.fraction.multiply(multiplier.get(dots)).multiply(getTuplet());
   }
 
   public Note toNote() {

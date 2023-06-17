@@ -8,9 +8,9 @@ import java.util.List;
 import java.util.Map;
 
 import eng.Clef;
-import sys.mat.Fraction;
 import sys.mat.IntRange;
 import sys.mat.Ratio;
+import tpf.Fraction;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;
 

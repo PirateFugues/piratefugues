@@ -7,7 +7,7 @@ import java.util.EnumSet;
 import java.util.LinkedList;
 import java.util.List;
 
-import sys.mat.Fraction;
+import tpf.Fraction;
 import tpf.Manager;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Score;

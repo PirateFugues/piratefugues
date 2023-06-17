@@ -20,12 +20,10 @@ import eng.Torrent;
 import sys.mat.IntRange;
 import sys.mat.MapOperations;
 import sys.mat.Ratio;
-import tpf.Manager;
 import tpf.eng.mod.ClipboardMap;
 
 public class Voice implements Iterable<Entry<Integer, Torrent>>, Serializable {
-  private static final Manager manager = new Manager(Voice.class);
-  public static final int MOTIF_LENGTH_MIN = manager.getInteger("MOTIF_LENGTH_MIN", 4);
+  public static final int MOTIF_LENGTH_MIN = 4;
   // ---
   public NavigableMap<Integer, Torrent> navigableMap = new TreeMap<>();
   public Clef clef = Clef.TREBLE;

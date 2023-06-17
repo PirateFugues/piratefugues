@@ -14,8 +14,8 @@ import eng.Note;
 import eng.Stem;
 import sys.col.ImageConvert;
 import sys.gui.ComponentFactory;
-import sys.mat.Fraction;
 import sys.mat.IntRange;
+import tpf.Fraction;
 
 /** VERZIERUNGEN - Anmerkungen zu Ornamenten in der Klaviermusik by J. Gedan,
  * March 2006, www.pian-e-forte.de

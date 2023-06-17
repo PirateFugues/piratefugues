@@ -11,9 +11,10 @@ import java.util.NavigableMap;
 import java.util.Objects;
 import java.util.TreeMap;
 
+import ch.alpine.tensor.RationalScalar;
+import ch.alpine.tensor.Scalar;
 import eng.Division;
 import eng.Note;
-import sys.mat.Fraction;
 import sys.mat.IntRange;
 import sys.mat.Ratio;
 
@@ -32,7 +33,7 @@ class XmlDurationMap {
     }
     for (XmlType myXmlType : XmlType.values()) {
       for (int dots : new IntRange(maxdots + 1)) {
-        Fraction myMultiplier = XmlNote.multiplier.get(dots);
+        Scalar myMultiplier = XmlNote.multiplier.get(dots);
         if (myXmlType.isAvailable(quarter, myMultiplier)) {
           int duration = myXmlType.duration(quarter, myMultiplier);
           for (int ticks : new IntRange(measure))
@@ -46,7 +47,7 @@ class XmlDurationMap {
         }
       }
       {
-        Fraction multiplier = new Fraction(2, 3); // triole
+        Scalar multiplier = RationalScalar.of(2, 3); // triole
         if (myXmlType.isAvailable(quarter, multiplier)) {
           int duration = myXmlType.duration(quarter, multiplier);
           for (int ticks : new IntRange(measure))
@@ -54,7 +55,7 @@ class XmlDurationMap {
               XmlNote myXmlNote = new XmlNote();
               myXmlNote.duration = duration;
               myXmlNote.type = myXmlType;
-              myXmlNote.ratio = new Ratio(multiplier.num(), multiplier.den());
+              myXmlNote.ratio = Ratio.of(multiplier);
               map.get(ticks).put(duration, myXmlNote);
             }
         }

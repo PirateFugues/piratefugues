@@ -13,7 +13,7 @@ import eng.Divisions;
 import eng.KeySignature;
 import eng.Note;
 import eng.Notes;
-import sys.mat.Fraction;
+import tpf.Fraction;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreBuffer;

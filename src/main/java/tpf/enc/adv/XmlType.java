@@ -1,48 +1,54 @@
 // code by jph
 package tpf.enc.adv;
 
-import sys.mat.Fraction;
+import ch.alpine.tensor.RationalScalar;
+import ch.alpine.tensor.RealScalar;
+import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.Scalars;
+import ch.alpine.tensor.chq.IntegerQ;
+import ch.alpine.tensor.num.Denominator;
+import ch.alpine.tensor.num.Numerator;
 
 /** valid xml note types are specifier at
  * 
  * <a href="http://www.musicxml.com/for-developers/musicxml-dtd/note-elements/">link</a> */
 enum XmlType {
-  _128th(new Fraction(1, 128), 5), //
-  _64th(new Fraction(1, 64), 4), //
-  _32nd(new Fraction(1, 32), 3), //
+  _128th(RationalScalar.of(1, 128), 5), //
+  _64th(RationalScalar.of(1, 64), 4), //
+  _32nd(RationalScalar.of(1, 32), 3), //
   /** semiquaver */
-  _16th(new Fraction(1, 16), 2),
+  _16th(RationalScalar.of(1, 16), 2),
   /** quaver */
-  _eighth(new Fraction(1, 8), 1),
+  _eighth(RationalScalar.of(1, 8), 1),
   /** crochet */
-  _quarter(new Fraction(1, 4), 0),
+  _quarter(RationalScalar.of(1, 4), 0),
   /** minim */
-  _half(new Fraction(1, 2), 0),
+  _half(RationalScalar.of(1, 2), 0),
   /** semibreve */
-  _whole(new Fraction(1, 1), 0),
+  _whole(RationalScalar.of(1, 1), 0),
   /** A double whole note (American), breve (international), or double note is a note lasting two times as long as a whole note. */
-  _breve(new Fraction(2, 1), 0),
+  _breve(RationalScalar.of(2, 1), 0),
   /** A longa or (American) quadruple/sextuple whole note is a musical note that could be either twice or three times as long as a breve. */
-  _long(new Fraction(4, 1), 0), //
-  _maxima(new Fraction(8, 1), 0); // supported by ly
+  _long(RationalScalar.of(4, 1), 0), //
+  _maxima(RationalScalar.of(8, 1), 0); // supported by ly
   // ---
 
-  public final Fraction fraction;
+  public final Scalar fraction;
   final int beams;
 
-  private XmlType(Fraction fraction, int beams) {
+  private XmlType(Scalar fraction, int beams) {
     this.fraction = fraction;
     this.beams = beams;
   }
 
-  public boolean isAvailable(int quarter, Fraction multiplier) {
-    return multiplier.mul(fraction.mul(new Fraction(4 * quarter, 1))).den() == 1;
+  public boolean isAvailable(int quarter, Scalar multiplier) {
+    return IntegerQ.of(multiplier.multiply(fraction.multiply(RealScalar.of(4 * quarter))));
   }
 
-  public int duration(int quarter, Fraction multiplier) {
+  public int duration(int quarter, Scalar multiplier) {
     if (!isAvailable(quarter, multiplier))
       throw new RuntimeException();
-    return multiplier.mul(fraction.mul(new Fraction(4 * quarter, 1))).num();
+    return Scalars.intValueExact(Numerator.FUNCTION.apply(multiplier.multiply(fraction.multiply(RealScalar.of(4 * quarter)))));
   }
 
   @Override
@@ -51,9 +57,11 @@ enum XmlType {
   }
 
   public String toLyString() {
-    if (fraction.num() == 1)
-      return "" + fraction.den();
-    switch (fraction.num()) {
+    int num = Scalars.intValueExact(Numerator.FUNCTION.apply(fraction));
+    int den = Scalars.intValueExact(Denominator.FUNCTION.apply(fraction));
+    if (num == 1)
+      return "" + den;
+    switch (num) {
     case 4:
       return "\\longa";
     default:

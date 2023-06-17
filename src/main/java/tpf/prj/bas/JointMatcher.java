@@ -5,7 +5,7 @@ import java.util.Map.Entry;
 
 import eng.Joint;
 import eng.ScoreEntry;
-import sys.mat.Fraction;
+import tpf.Fraction;
 import tpf.dat.Tag;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreArrays;

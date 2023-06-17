@@ -15,10 +15,13 @@ import java.util.Set;
 import java.util.StringTokenizer;
 import java.util.regex.Matcher;
 
+import ch.alpine.tensor.RationalScalar;
+import ch.alpine.tensor.RealScalar;
+import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.Scalars;
 import eng.Divisions;
 import eng.KeySignature;
 import sys.dat.UniqueValue;
-import sys.mat.Fraction;
 import sys.mat.IntRange;
 import sys.mat.IntegerMath;
 import tpf.eng.mus.Score;
@@ -156,8 +159,8 @@ public class KernFormat extends AbstractFormat implements //
       score.comment = altComment;
     // ---
     final int basis = IntegerMath.lcm(lcmSet);
-    final Fraction meter = Fraction.parseFraction(ratio.get());
-    int measure = meter.times(basis).toInteger();
+    final Scalar meter = Scalars.fromString(ratio.get());
+    int measure = Scalars.intValueExact(meter.multiply(RealScalar.of(basis)));
     if (1 < chunks.size())
       score.process.append("/chunks=" + chunks.size());
     int ticks_offset = 0;
@@ -216,7 +219,7 @@ public class KernFormat extends AbstractFormat implements //
     else
       new RuntimeException("warning: key undefined").printStackTrace();
     // ---
-    score.quarter = new Fraction(measure, 4).div(meter).toInteger();
+    score.quarter = Scalars.intValueExact(RationalScalar.of(measure, 4).divide(meter));
     score.division = Divisions.best(score.quarter, measure, MusedataMeta.getSafeRatio(ratio.get()));
     // ---
     int count = 0;

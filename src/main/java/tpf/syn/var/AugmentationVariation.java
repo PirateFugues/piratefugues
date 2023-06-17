@@ -7,7 +7,7 @@ import java.util.stream.Stream;
 
 import eng.Note;
 import eng.Torrent;
-import sys.mat.Fraction;
+import tpf.Fraction;
 
 /** Augmentation exists in Bach fugues, but occurs relative infrequently.
  * Since an augmented melody has a different number of ticks from the original,
