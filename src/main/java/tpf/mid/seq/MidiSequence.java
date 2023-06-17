@@ -85,11 +85,12 @@ public abstract class MidiSequence {
     // BEGIN: time signature
     {
       Meter meter = myScore.getMeter();
-      if (meter.isValid()) {
+      // if (meter.isValid())
+      {
         // int[] myInt = myScore.myDivision.meter(myScore.quarter);
         byte[] myByte = new byte[4]; // 0 is most significant byte, then 1 and 2
-        myByte[0] = (byte) meter.num;// myInt[0];
-        myByte[1] = Log.base(2).apply(RealScalar.of(meter.den)).number().byteValue();
+        myByte[0] = (byte) meter.num();// myInt[0];
+        myByte[1] = Log.base(2).apply(RealScalar.of(meter.den())).number().byteValue();
         // The standard MIDI clock ticks every 24 times every quarter note (crotchet).
         // A value of 24 means that the metronome clicks once every quarter note.
         myByte[2] = 24;
@@ -99,9 +100,10 @@ public abstract class MidiSequence {
         MetaMessage metaMessage = new MetaMessage();
         metaMessage.setMessage(Midi.TIME_SIGNATURE, myByte, myByte.length);
         track0.add(createMidiEvent(metaMessage, 0)); // at ticks=0
-      } else {
-        System.out.println(MidiSequence.class + " warning: meter " + meter + " invalid, TIME_SIGNATURE not encoded");
       }
+      // else {
+      // System.out.println(MidiSequence.class + " warning: meter " + meter + " invalid, TIME_SIGNATURE not encoded");
+      // }
     }
     // END: time signature
     setTempoAt(myScore.bpm, 0); // at ticks=0

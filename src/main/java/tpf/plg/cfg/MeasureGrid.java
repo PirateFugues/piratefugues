@@ -1,7 +1,6 @@
 // code by jph
 package tpf.plg.cfg;
 
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.Toolkit;
@@ -186,7 +185,7 @@ class MeasureGrid extends PanelGrid {
     spinnerMeasure.setValueSafe(score.measure());
     Meter meter = score.getMeter();
     jLabelMeter.setText(meter.toString());
-    jLabelMeter.setBackground(meter.isValid() ? null : Color.red);
+    // jLabelMeter.setBackground(meter.isValid() ? null : Color.red);
     jLabelDivision.setText(Division.toPlainString(score.division.getList()));
   }
 }

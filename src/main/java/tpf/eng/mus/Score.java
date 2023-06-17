@@ -113,7 +113,7 @@ public class Score extends VoiceScore {
   }
 
   public Meter getMeter() {
-    return new Meter(quarter, division);
+    return Meter.of(quarter, division);
   }
 
   public Repertoire getRepertoire() {

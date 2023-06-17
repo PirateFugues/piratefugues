@@ -152,10 +152,8 @@ public class LilypondScore {
           writeln("%    \\tempo 4 = " + Math.round(score.bpm));
         writeln("    \\clef \"" + myFirst.clef.toString().toLowerCase() + "\"");
         writeln("    \\key " + key + " \\" + score.keyMode.toString().toLowerCase());
-        if (meter.isValid()) {
-          // writeln(" \\numericTimeSignature"); // forces 4/4 to appear instead of C
-          writeln("    \\time " + meter);
-        }
+        // writeln(" \\numericTimeSignature"); // forces 4/4 to appear instead of C
+        writeln("    \\time " + meter);
       }
       writeln("  <<");
       int staff_voice = 0;
