@@ -1,8 +1,12 @@
 // code by jph
 package tpf.syn.tan;
 
+import ch.alpine.tensor.RationalScalar;
+import ch.alpine.tensor.RealScalar;
+import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.Scalars;
+import ch.alpine.tensor.chq.IntegerQ;
 import eng.ScoreEntry;
-import tpf.Fraction;
 import tpf.dat.Tag;
 import tpf.eng.mus.Score;
 import tpf.gui.TicksRange;
@@ -17,14 +21,14 @@ public class TangentsMatcher extends ItemMatcher {
 
   @Override
   public void protected_visit(Tag tag, Score score) {
-    Fraction fante = tangents.ticks_ante == null //
-        ? Fraction.ZERO
-        : tangents.ticks_ante.times(score.measure());
-    Fraction fpost = tangents.ticks_post.times(score.measure());
+    Scalar fante = tangents.ticks_ante == null //
+        ? RationalScalar.ZERO
+        : tangents.ticks_ante.multiply(RealScalar.of(score.measure()));
+    Scalar fpost = tangents.ticks_post.multiply(RealScalar.of(score.measure()));
     TangentsScore tangentsScore = new TangentsScore(score);
-    if (fante.isInteger() && fpost.isInteger()) {
-      int ante = fante.toInteger();
-      int post = fpost.toInteger();
+    if (IntegerQ.of(fante) && IntegerQ.of(fpost)) {
+      int ante = Scalars.intValueExact(fante);
+      int post = Scalars.intValueExact(fpost);
       for (ScoreEntry scoreEntry : tangentsScore.getTransitLocations(tangents)) {
         TicksRange ticksRange = new TicksRange(scoreEntry.ticks() - ante, scoreEntry.ticks() + post);
         reportMatch(scoreEntry, "" + scoreEntry.voice(), ticksRange);

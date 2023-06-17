@@ -6,8 +6,8 @@ import java.util.stream.IntStream;
 
 import javax.swing.JPanel;
 
+import ch.alpine.tensor.Scalar;
 import sys.gui.ComponentFactory;
-import tpf.Fraction;
 import tpf.dat.Tag;
 import tpf.eng.mod.AudioModel;
 import tpf.eng.mod.ScoreModel;
@@ -45,7 +45,7 @@ class TempoGrid extends PanelGrid {
       JPanel jPanel = addPanel();
       jPanel.add(ComponentFactory.getJLabel("Trill", "icon.mor.png", "tempo of ornaments", firstLabelWidth));
       {
-        SpinnerLabel<Fraction> spinnerLabel = new SpinnerLabel<>(type -> {
+        SpinnerLabel<Scalar> spinnerLabel = new SpinnerLabel<>(type -> {
           scoreModel.myScore.atom = type;
           /** notes might be convertible/non-convertible */
           scoreModel.requestTickedRepaint();
@@ -60,7 +60,7 @@ class TempoGrid extends PanelGrid {
       JPanel jPanel = addPanel();
       jPanel.add(ComponentFactory.getJLabel("Fermata", "icon.frm.png", "effect of fermatas on tempo", firstLabelWidth));
       {
-        SpinnerLabel<Fraction> spinnerLabel = new SpinnerLabel<>(myFraction -> audioModel.fermataFraction = myFraction);
+        SpinnerLabel<Scalar> spinnerLabel = new SpinnerLabel<>(myFraction -> audioModel.fermataFraction = myFraction);
         spinnerLabel.setList(AudioModel.fermataFractions);
         spinnerLabel.setValueSafe(audioModel.fermataFraction);
         spinnerLabel.addToComponentReduced(jPanel, new Dimension(35, 28), "effect of fermatas on tempo");

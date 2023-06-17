@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import ch.alpine.tensor.Scalars;
+
 class TransitCount {
   final Tangents tangents;
   final int count;
@@ -37,7 +39,7 @@ public class TangentsReport {
     Comparator<TransitCount> comparator = new Comparator<>() {
       @Override
       public int compare(TransitCount o1, TransitCount o2) {
-        int cmp = o1.tangents.location.compareTo(o2.tangents.location);
+        int cmp = Scalars.compare(o1.tangents.location, o2.tangents.location);
         if (cmp != 0)
           return cmp;
         return -Integer.compare(o1.count, o2.count);

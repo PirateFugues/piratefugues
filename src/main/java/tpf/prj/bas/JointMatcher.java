@@ -3,9 +3,10 @@ package tpf.prj.bas;
 
 import java.util.Map.Entry;
 
+import ch.alpine.tensor.RationalScalar;
+import ch.alpine.tensor.Scalar;
 import eng.Joint;
 import eng.ScoreEntry;
-import tpf.Fraction;
 import tpf.dat.Tag;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreArrays;
@@ -47,7 +48,7 @@ public class JointMatcher extends ItemMatcher {
         // ---
         TicksRange ticksRange = new TicksRange(ante, post);
         int division = score.division.depthAt(ticks);
-        Fraction fraction = new Fraction(score.division.modMeasure(entry.getKey()), score.measure());
+        Scalar fraction = RationalScalar.of(score.division.modMeasure(entry.getKey()), score.measure());
         String string = "@" + division + " " + fraction + " " + ticks;
         reportMatch(ScoreEntry.ticksMark(ticks), string, ticksRange);
       }

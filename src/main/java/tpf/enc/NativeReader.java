@@ -2,13 +2,12 @@
 package tpf.enc;
 
 import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.IOException;
 import java.util.List;
 import java.util.Map.Entry;
 import java.util.Objects;
 import java.util.StringTokenizer;
 
+import ch.alpine.tensor.Scalars;
 import eng.Clef;
 import eng.Division;
 import eng.Dynamics;
@@ -20,7 +19,6 @@ import eng.Notes;
 import eng.ScoreEntry;
 import eng.Torrent;
 import eng.Triad;
-import tpf.Fraction;
 import tpf.Manager;
 import tpf.dat.ManagerOp;
 import tpf.eng.mus.Ornament;
@@ -37,7 +35,7 @@ class NativeReader {
       manager_execute = ManagerOp.lines(file);
     } catch (Exception e) {
       e.printStackTrace();
-    } 
+    }
     score.title = manager.getString("Score.Title", score.title);
     score.comment = manager.getString("Score.Comment", score.comment);
     score.keySignature = KeySignature.fromType(manager.getInteger("Score.KeySignature", score.keySignature.type()));
@@ -48,7 +46,7 @@ class NativeReader {
     }
     score.quarter = manager.getInteger("Score.Quarter", score.quarter);
     try {
-      score.atom = Fraction.parseFraction(manager.getString("Score.Atom", score.atom.toString()));
+      score.atom = Scalars.fromString(manager.getString("Score.Atom", score.atom.toString()));
     } catch (Exception myException) {
       myException.printStackTrace();
     }

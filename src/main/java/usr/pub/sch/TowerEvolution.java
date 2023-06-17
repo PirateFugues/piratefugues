@@ -11,6 +11,11 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import ch.alpine.tensor.RationalScalar;
+import ch.alpine.tensor.RealScalar;
+import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.sca.Floor;
+import ch.alpine.tensor.sca.Round;
 import eng.KeyMode;
 import eng.Pitch;
 import eng.PitchRange;
@@ -19,7 +24,6 @@ import sys.Filename;
 import sys.gui.ImageExport;
 import sys.io.FileUtils;
 import sys.mat.IntRange;
-import tpf.Fraction;
 import tpf.GlobalSwitch;
 import tpf.Manager;
 import tpf.dat.Canon;
@@ -62,7 +66,7 @@ class TowerEvolution {
   static final int imgwidth = 1096; // 1376; // 1096;
   // static final int imgwidth = 1376; // 1376;
   // static final int imgwidth = 1432;
-  Fraction head = new Fraction(7, 2);
+  Scalar head = RationalScalar.of(7, 2);
 
   TowerEvolution(Tag myTag) {
     root = new File("/media/datahaki/data/TPF_material/matlab", myTag.title);
@@ -212,8 +216,8 @@ class TowerEvolution {
       } catch (Exception myException) {
         myException.printStackTrace();
       }
-      Fraction fraction = new Fraction(count * ticks_unit, subsize);
-      int left = Math.max(0, (mouse_ticks - head.times(myScore.measure()).floor()) * ticks_unit + fraction.round());
+      Scalar fraction = RationalScalar.of(count * ticks_unit, subsize);
+      int left = Math.max(0, (mouse_ticks - Floor.intValueExact(head.multiply(RealScalar.of(myScore.measure())))) * ticks_unit + Round.intValueExact(fraction));
       left = Math.min(myScore.ticks() * ticks_unit - imgwidth, left);
       BufferedImage bufferedImage = myAbstractFrame.getAbstractPlugin().getImage(left, imgwidth);
       int width = bufferedImage.getWidth();

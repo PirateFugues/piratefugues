@@ -12,12 +12,16 @@ import java.util.Set;
 import java.util.SortedSet;
 import java.util.TreeSet;
 
+import ch.alpine.tensor.RationalScalar;
+import ch.alpine.tensor.RealScalar;
+import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.Scalars;
+import ch.alpine.tensor.chq.IntegerQ;
 import eng.Division;
 import eng.KeySignature;
 import eng.Note;
 import eng.ScoreEntry;
 import eng.Torrent;
-import tpf.Fraction;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;
 import tpf.eng.sca.Scales;
@@ -56,7 +60,7 @@ public class TangentsScore {
     final Set<Torrent> sortedSet = new HashSet<>(); // use of set prevents duplicates
     if (map.containsKey(tangents)) { // there is hope
       for (ScoreEntry scoreEntry : map.get(tangents)) {
-        final int beg = scoreEntry.ticks() + tangents.ticks_post.times(score.division.measure).toInteger();
+        final int beg = scoreEntry.ticks() + Scalars.intValueExact(tangents.ticks_post.multiply(RealScalar.of(score.division.measure)));
         Entry<Integer, Torrent> entry = tangentsVoices.get(scoreEntry.voice()).voice.getEntryOver(beg);
         if (entry != null) {
           Torrent torrent = entry.getValue().cloneTorrent();
@@ -74,13 +78,13 @@ public class TangentsScore {
             for (Entry<Integer, Note> next : navigableMap.entrySet()) {
               int ticks = next.getKey();
               int modus = score.division.modMeasure(ticks);
-              Fraction myModus = new Fraction(modus * division.measure, score.measure());
-              if (myModus.isInteger() && score.division.depthAt(ticks) == division.depthAt(myModus.toInteger())) {
+              Scalar myModus = RationalScalar.of(modus * division.measure, score.measure());
+              if (IntegerQ.of(myModus) && score.division.depthAt(ticks) == division.depthAt(Scalars.intValueExact(myModus))) {
                 Note note = next.getValue();
-                Fraction myDurat = new Fraction(note.getTicks() * division.measure, score.measure());
-                if (myDurat.isInteger()) {
+                Scalar myDurat = RationalScalar.of(note.getTicks() * division.measure, score.measure());
+                if (IntegerQ.of(myDurat)) {
                   note = keySignature.diatonicScale().projectNote(note); // used to be myScore.myKeyS...
-                  note.setTicks(myDurat.toInteger());
+                  note.setTicks(Scalars.intValueExact(myDurat));
                   torrent.list.add(note);
                 } else
                   break;

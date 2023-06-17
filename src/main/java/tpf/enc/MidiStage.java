@@ -102,8 +102,7 @@ public class MidiStage {
         case ShortMessage.NOTE_OFF: {
           int voice = data[0] & 0x0f;
           voices = Math.max(voice + 1, voices);
-          
-          gcd = GCD.of(gcd  , myLong).number().longValue();
+          gcd = GCD.of(gcd, myLong).number().longValue();
           sortedSet.add(myLong);
           break;
         }

@@ -8,6 +8,9 @@ import java.io.File;
 
 import javax.swing.ImageIcon;
 
+import ch.alpine.tensor.RealScalar;
+import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.sca.Ceiling;
 import eng.HeptatonicScale;
 import eng.Melody;
 import eng.Note;
@@ -15,7 +18,6 @@ import eng.Stem;
 import sys.col.ImageConvert;
 import sys.gui.ComponentFactory;
 import sys.mat.IntRange;
-import tpf.Fraction;
 
 /** VERZIERUNGEN - Anmerkungen zu Ornamenten in der Klaviermusik by J. Gedan,
  * March 2006, www.pian-e-forte.de
@@ -115,18 +117,18 @@ public enum Ornament {
   }
 
   public int getUnit(int factor, Score score) {
-    return getAtom(score).times(score.quarter * 4 * factor).ceiling();
+    return Ceiling.intValueExact(getAtom(score).multiply(RealScalar.of(score.quarter * 4 * factor)));
   }
 
   public boolean isAcciaccatura() {
     return equals(DownAcciaccatura) || equals(UpAcciaccatura);
   }
 
-  private Fraction getAtom(Score score) {
+  private Scalar getAtom(Score score) {
     switch (this) {
     case DownAcciaccatura:
     case UpAcciaccatura:
-      return Fraction.reciprocal(2 * 4 * score.quarter);
+      return RealScalar.of(2 * 4 * score.quarter).reciprocal();
     default:
       return score.atom;
     }

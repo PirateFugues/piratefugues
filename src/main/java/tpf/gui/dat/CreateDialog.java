@@ -11,7 +11,6 @@ import java.awt.Rectangle;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
-import java.util.Arrays;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -45,7 +44,7 @@ public class CreateDialog {
   final JDialog jDialog;
   MusedataBox musedataBox = new MusedataBox();
   public final JTextField jTextField = new JTextField();
-  public final SpinnerLabel<Integer> spinnerVoices = SpinnerLabel.of(1,2,3,4,5,6,7,8,9,10);
+  public final SpinnerLabel<Integer> spinnerVoices = SpinnerLabel.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
   private boolean openOption = true;
   JButton jButton;
   JLabel jLabel = new JLabel(ComponentFactory.getIcon("icon.cau.gif"));
@@ -121,8 +120,8 @@ public class CreateDialog {
       // ---
       {
         jPanef.add(new JLabel(" voices "));
-//        spinnerVoices.setList(Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13)); // setStream(IntStream.rangeClosed(1, 13).boxed());
-//        spinnerVoices.setValueSafe(manager.getInteger("Voices", 3));
+        // spinnerVoices.setList(Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13)); // setStream(IntStream.rangeClosed(1, 13).boxed());
+        // spinnerVoices.setValueSafe(manager.getInteger("Voices", 3));
         spinnerVoices.setValue(3);
         JToolBar myJToolBar = ComponentFactory.getJToolBar(false);
         myJToolBar.setOpaque(false);

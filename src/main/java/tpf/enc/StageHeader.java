@@ -4,9 +4,10 @@ package tpf.enc;
 import java.util.HashSet;
 import java.util.Set;
 
+import ch.alpine.tensor.RealScalar;
+import ch.alpine.tensor.Scalars;
 import eng.KeySignature;
 import sys.dat.UniqueValue;
-import tpf.Fraction;
 
 class StageHeader {
   String comment;
@@ -16,7 +17,7 @@ class StageHeader {
   UniqueValue<String> meter = new UniqueValue<>();
 
   int getMeasure() {
-    return Fraction.parseFraction(meter.get()).times(4 * quarter.get()).toInteger();
+    return Scalars.intValueExact(Scalars.fromString(meter.get()).multiply(RealScalar.of(4 * quarter.get())));
   }
 
   /** only assigned by {@link Stage1Reader} */

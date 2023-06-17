@@ -9,11 +9,12 @@ import java.io.InputStreamReader;
 import java.util.Objects;
 import java.util.StringTokenizer;
 
+import ch.alpine.tensor.RealScalar;
+import ch.alpine.tensor.Scalars;
 import eng.Divisions;
 import eng.KeySignature;
 import eng.Note;
 import eng.Notes;
-import tpf.Fraction;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreBuffer;
@@ -142,7 +143,7 @@ class MusedataReader extends AbstractFormat implements KeyModeDatabaseRequest, T
                 break;
               case 'T':
                 String ratio = MusedataMeta.getSafeRatio(token.substring(2));
-                int measure = Fraction.parseFraction(ratio).times(score.quarter * 4).toInteger();
+                int measure = Scalars.intValueExact(Scalars.fromString(ratio).multiply(RealScalar.of(score.quarter * 4)));
                 score.division = Divisions.best(score.quarter, measure, ratio);
                 break;
               }

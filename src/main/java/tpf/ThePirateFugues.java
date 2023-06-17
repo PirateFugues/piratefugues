@@ -205,7 +205,7 @@ public class ThePirateFugues extends ToolbarFrame {
   public static void main(String[] myStrings) throws IOException {
     if (FileBlock.of(HomeDirectory.file(), ThePirateFugues.class.getSimpleName(), true))
       return;
-//    BuildInfo.INSTANCE.getTimestamp();
+    // BuildInfo.INSTANCE.getTimestamp();
     Local.getInstance();
     // ---
     TagModel.deleteInvalidProperties(true);

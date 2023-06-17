@@ -1,41 +1,47 @@
 // code by jph
 package tpf.syn.ten;
 
+import ch.alpine.tensor.RationalScalar;
+import ch.alpine.tensor.RealScalar;
+import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.Scalars;
+import ch.alpine.tensor.sca.Mod;
 import eng.Division;
-import tpf.Fraction;
 
 /** fractional location in score
  * the denominator is score.measure
  * for instance 10+1/3 means measure 10 + 1/3 measure */
 class AlgebraicTick implements Comparable<AlgebraicTick> {
   /** absolute ticks */
-  public final Fraction fraction;
+  public final Scalar fraction;
   public final int depth;
 
-  static AlgebraicTick mark(Fraction fraction) {
+  static AlgebraicTick mark(Scalar fraction) {
     return new AlgebraicTick(fraction, -1);
   }
 
-  private AlgebraicTick(Fraction fraction, int depth) {
+  private AlgebraicTick(Scalar fraction, int depth) {
     this.fraction = fraction;
     this.depth = depth;
   }
 
   AlgebraicTick(int ticks, Division division) {
-    this(new Fraction(ticks, division.measure), division.depthAt(ticks));
+    this(RationalScalar.of(ticks, division.measure), division.depthAt(ticks));
   }
 
   public boolean equalsModMeasure(AlgebraicTick algebraicTick) {
-    return fraction.fractionalPart().equals(algebraicTick.fraction.fractionalPart()) && depth == algebraicTick.depth;
+    Mod mod = Mod.function(1);
+    // TODO TPF FIXME math correct!?
+    return mod.apply(fraction).equals(mod.apply(algebraicTick.fraction)) && depth == algebraicTick.depth;
   }
 
-  public Fraction getTicks(Division division) {
-    return fraction.times(division.measure);
+  public Scalar getTicks(Division division) {
+    return fraction.multiply(RealScalar.of(division.measure));
   }
 
   @Override
   public int compareTo(AlgebraicTick algebraicTick) {
-    return fraction.compareTo(algebraicTick.fraction);
+    return Scalars.compare(fraction, algebraicTick.fraction);
   }
 
   @Override

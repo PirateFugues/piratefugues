@@ -7,7 +7,10 @@ import java.util.EnumSet;
 import java.util.LinkedList;
 import java.util.List;
 
-import tpf.Fraction;
+import ch.alpine.tensor.RationalScalar;
+import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.sca.Ceiling;
+import ch.alpine.tensor.sca.Floor;
 import tpf.Manager;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Score;
@@ -52,9 +55,9 @@ public enum Offscreen {
     ScoreModel scoreModel = new ScoreModel(new Manager(), score, Condition.scoremodelDefault);
     int measure = score.measure();
     int measures = score.measures();
-    Fraction fraction = new Fraction(measures, measuresPerLine);
-    int f_total = fraction.floor() * measuresPerLine;
-    int c_total = fraction.ceiling() * measuresPerLine;
+    Scalar fraction = RationalScalar.of(measures, measuresPerLine);
+    int f_total = Floor.intValueExact(fraction) * measuresPerLine;
+    int c_total = Ceiling.intValueExact(fraction) * measuresPerLine;
     scoreModel.setBlank(c_total - f_total);
     // ---
     AbstractFrame abstractFrame = WindowType.composer.createAbstractFrame(scoreModel);

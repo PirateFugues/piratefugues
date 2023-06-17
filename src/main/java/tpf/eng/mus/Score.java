@@ -12,6 +12,10 @@ import java.util.SortedSet;
 import java.util.TreeMap;
 import java.util.TreeSet;
 
+import ch.alpine.tensor.RationalScalar;
+import ch.alpine.tensor.RealScalar;
+import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.sca.Ceiling;
 import eng.Clef;
 import eng.Division;
 import eng.Hepta;
@@ -23,13 +27,16 @@ import eng.ScoreEntry;
 import eng.Torrent;
 import eng.Triad;
 import sys.mat.IntRange;
-import tpf.Fraction;
 
 /** basic information of musical score */
 public class Score extends VoiceScore {
-  public static final List<Fraction> atoms = Arrays.asList( //
-      Fraction.reciprocal(64), Fraction.reciprocal(48), Fraction.reciprocal(32), //
-      Fraction.reciprocal(24), Fraction.reciprocal(16), Fraction.reciprocal(8));
+  public static final List<Scalar> atoms = Arrays.asList( //
+      RealScalar.of(64).reciprocal(), //
+      RealScalar.of(48).reciprocal(), //
+      RealScalar.of(32).reciprocal(), //
+      RealScalar.of(24).reciprocal(), //
+      RealScalar.of(16).reciprocal(), //
+      RealScalar.of(8).reciprocal());
   public static final float bpm_fallback = 100f;
   // --- HEADER
   public String title = "untitled"; // Wohl-Temperirtes Clavier I - Fuga 01
@@ -39,7 +46,7 @@ public class Score extends VoiceScore {
   public transient boolean isKeyModeValid = true;
   public transient boolean hasDiatonicPrecision = true;
   public int quarter = 2; // ticks per quarter
-  public Fraction atom = Fraction.reciprocal(32);
+  public Scalar atom = RationalScalar.of(1, 32);
   public Division division = Division.FALLBACK;
   public int period = 1;
   /** bpm = quarters per minute */
@@ -55,7 +62,7 @@ public class Score extends VoiceScore {
 
   public static Score create(final int voices) { // use voice=0 for adaptive scores
     Score score = new Score();
-    int semi = new Fraction(voices, 2).ceiling();
+    int semi = Ceiling.intValueExact(RationalScalar.of(voices, 2));
     for (int _voice : new IntRange(voices)) {
       Voice voice = new Voice();
       if (_voice < semi) {
@@ -82,7 +89,7 @@ public class Score extends VoiceScore {
   }
 
   public int measures() {
-    return new Fraction(ticks(), measure()).ceiling();
+    return Ceiling.intValueExact(RationalScalar.of(ticks(), measure()));
   }
 
   public Integer anyEntry(Integer myInteger) {

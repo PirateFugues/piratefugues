@@ -7,10 +7,11 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
+import ch.alpine.tensor.RationalScalar;
+import ch.alpine.tensor.sca.Ceiling;
 import eng.Clef;
 import sys.mat.IntRange;
 import sys.mat.Ratio;
-import tpf.Fraction;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;
 
@@ -35,7 +36,7 @@ public class Stylist {
     }
     // assign stems (depends on clef assignment
     for (List<Integer> myList : myMap.values()) {
-      int split = new Fraction(myList.size(), 2).ceiling();
+      int split = Ceiling.intValueExact(RationalScalar.of(myList.size(), 2));
       for (int voice : new IntRange(split)) {
         int index = myList.get(voice);
         // myScore.myVoices.get(index).myStem = Stem.UP; // FIXME TPF

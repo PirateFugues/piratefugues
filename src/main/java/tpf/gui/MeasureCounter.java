@@ -3,7 +3,8 @@ package tpf.gui;
 
 import java.util.Optional;
 
-import tpf.Fraction;
+import ch.alpine.tensor.RationalScalar;
+import sys.mat.SomePretty;
 import tpf.eng.mus.Score;
 
 public class MeasureCounter {
@@ -49,12 +50,12 @@ public class MeasureCounter {
     StringBuilder stringBuilder = new StringBuilder();
     stringBuilder.append("measure " + mea);
     if (0 < sub)
-      stringBuilder.append(" at " + new Fraction(sub, measure));
+      stringBuilder.append(" at " + RationalScalar.of(sub, measure));
     return stringBuilder.toString();
   }
 
   public String textLocation(int ticks) {
-    return "m. " + new Fraction(ticks, measure).toHighSchoolString(); // measure
+    return "m. " + SomePretty.toHighSchoolString(RationalScalar.of(ticks, measure));
   }
 
   public String textInterval(TicksRange ticksRange) {

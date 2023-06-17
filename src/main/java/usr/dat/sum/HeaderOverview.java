@@ -10,7 +10,6 @@ import java.util.stream.Collectors;
 
 import javax.swing.ImageIcon;
 
-import ch.alpine.bridge.lang.FriendlyFormat;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.sca.Round;

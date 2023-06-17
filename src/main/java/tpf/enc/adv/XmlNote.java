@@ -7,13 +7,13 @@ import java.util.List;
 import java.util.Objects;
 
 import ch.alpine.tensor.RationalScalar;
+import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import eng.Dynamics;
 import eng.Note;
 import eng.Notes;
 import eng.Tone;
 import sys.mat.Ratio;
-import tpf.Fraction;
 import tpf.eng.mus.Ornament;
 
 /** presently, used by Xml and LilyPond format
@@ -53,7 +53,6 @@ public class XmlNote {
   }
 
   String getAccidental() {
-    
     switch (alter) {
     case -2:
       return "flat-flat";
@@ -72,7 +71,7 @@ public class XmlNote {
   }
 
   public boolean hasTimeModification() {
-    return !getTuplet().equals(Fraction.ONE);
+    return !getTuplet().equals(RealScalar.ONE);
   }
 
   public Scalar getCombinedFraction() {

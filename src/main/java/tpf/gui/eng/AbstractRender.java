@@ -13,13 +13,15 @@ import java.awt.geom.Rectangle2D;
 import java.util.LinkedList;
 import java.util.List;
 
+import ch.alpine.tensor.RationalScalar;
+import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.num.Numerator;
 import eng.Clef;
 import eng.Dynamics;
 import eng.Note;
 import eng.Stem;
 import sys.col.Colors;
 import sys.gui.GlyphLayout2;
-import tpf.Fraction;
 import tpf.eng.mus.Ornament;
 
 public abstract class AbstractRender {
@@ -50,16 +52,17 @@ public abstract class AbstractRender {
     Shape shape = protected_paintHead(graphics, renderAttributes);
     {
       int whole = quarter * 4;
-      Fraction fraction = new Fraction(note.getTicks(), whole);
+      Scalar fraction = RationalScalar.of(note.getTicks(), whole);
       double pfy = point.getY() + (1 - stem.signature * 3) * ivory_unit;
       graphics.setColor(renderAttributes.colorDarker);
-      if (fraction.num() == 3) {
+      int num = Numerator.intValueExact(fraction);
+      if (num == 3) {
         int end = (int) Math.round(ivory_unit * ModernRender.fac[0]);
         graphics.drawString(".", //
             (float) (point.getX() + ivory_unit * 2), //
             (float) (point.getY() + end - 1));
       } else //
-      if (1 < fraction.num() && 2 * whole != note.getTicks())
+      if (1 < num && 2 * whole != note.getTicks())
         graphics.drawString(fraction.toString(), //
             (float) (point.getX() + (note.getTicks() - 3) * renderAttributes.ticks_unit / 2), //
             (float) (pfy));

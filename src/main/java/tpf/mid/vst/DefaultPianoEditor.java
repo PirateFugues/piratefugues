@@ -110,7 +110,7 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
         jToolBar.add(ComponentFactory.getJLabel("CC", "icon.hmr.gif", "send control change", 70));
         // ---
         MidiChannelSpinner midiChannelSpinner = new MidiChannelSpinner();
-//        midiChannelSpinner.setValueSafe(MidiChannel.ch0);
+        // midiChannelSpinner.setValueSafe(MidiChannel.ch0);
         midiChannelSpinner.addToComponentReduced(jToolBar, "channel");
         // ---
         // ---

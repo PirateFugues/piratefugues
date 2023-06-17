@@ -7,12 +7,15 @@ import java.util.NavigableMap;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import ch.alpine.tensor.RationalScalar;
+import ch.alpine.tensor.RealScalar;
+import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.sca.Round;
 import eng.Harmony;
 import eng.KeyMode;
 import eng.KeySignature;
 import eng.Natur;
 import eng.ScoreEntry;
-import tpf.Fraction;
 import tpf.Local;
 import tpf.Manager;
 import tpf.dat.Canon;
@@ -69,8 +72,9 @@ class SchemelliStats {
       JointProjection myJointProjection = (JointProjection) myProjection;
       int oks = (int) myJointProjection.navigableMap.values().stream().filter(i -> i != 0).count();
       final String myKey = myTag.title + "." + myCondition;
-      Fraction fraction = new Fraction(oks, myJointProjection.navigableMap.size());
-      int myInt = fraction.times(100).round();
+      Scalar fraction = RationalScalar.of(oks, myJointProjection.navigableMap.size());
+      // TODO TPF convert to % then round
+      int myInt = Round.intValueExact(fraction.multiply(RealScalar.of(100)));
       System.out.println(myKey + "=" + myInt);
       manager.setProperty(myKey, myInt);
       // myM
@@ -84,8 +88,8 @@ class SchemelliStats {
         NavigableMap<ScoreEntry, Integer> map = myTrackingProjection.navigableMap;
         int oks = (int) (map.values().stream().filter(v -> v != 0).count());
         final String myKey = myTag.title + "." + myCondition;
-        Fraction myFraction = new Fraction(oks, map.size());
-        int myInt = myFraction.times(100).round();
+        Scalar fraction = RationalScalar.of(oks, map.size());
+        int myInt = Round.intValueExact(fraction.multiply(RealScalar.of(100)));
         System.out.println(myKey + "=" + myInt);
         manager.setProperty(myKey, myInt);
       }

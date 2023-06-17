@@ -14,7 +14,9 @@ import java.util.TreeMap;
 import java.util.function.BiFunction;
 
 import ch.alpine.tensor.RationalScalar;
+import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.Scalars;
 import eng.Dynamics;
 import eng.Hepta;
 import eng.HeptatonicScale;
@@ -30,7 +32,6 @@ import mid.rmi.MidiLocal;
 import sys.mat.IntRange;
 import sys.mat.IntRanges;
 import sys.mat.TwoLists;
-import tpf.Fraction;
 import tpf.HcSvntDracones;
 import tpf.Manager;
 import tpf.eng.mus.Ornament;
@@ -59,8 +60,13 @@ public class AudioModel {
   private static final int factor = 12;
   private static final Random RANDOM = new Random();
   // ---
-  public static final List<Fraction> fermataFractions = Arrays.asList( //
-      Fraction.ONE, new Fraction(3, 4), new Fraction(2, 3), new Fraction(1, 2), new Fraction(1, 3), new Fraction(1, 4));
+  public static final List<Scalar> fermataFractions = Arrays.asList( //
+      RealScalar.ONE, //
+      RationalScalar.of(3, 4), //
+      RationalScalar.of(2, 3), //
+      RationalScalar.of(1, 2), //
+      RationalScalar.of(1, 3), //
+      RationalScalar.of(1, 4));
   // ---
   public final ScoreModel scoreModel;
   public int audio_ticks = 0;
@@ -100,12 +106,11 @@ public class AudioModel {
   public int limp = 0;
   // ---
   /** misnomer now */
-  public Fraction fermataFraction = Fraction.ONE;
+  public Scalar fermataFraction = RealScalar.ONE;
   public int ritardandoMeasures = 0;
   public int ritardandoReduction = 0;
 
   public AudioModel(ScoreModel scoreModel) {
-    
     this.scoreModel = scoreModel;
     // myPlaybackScheduler = new PlaybackScheduler(myScoreModel);
     // ---
@@ -147,7 +152,7 @@ public class AudioModel {
     swingDepth = myManager.getInteger(head + "swingDepth", swingDepth);
     swingLevel = myManager.getInteger(head + "swingLevel", swingLevel);
     // ---
-    fermataFraction = Fraction.parseFraction(myManager.getString(head + "fermataFraction", fermataFraction.toString()));
+    fermataFraction = Scalars.fromString(myManager.getString(head + "fermataFraction", fermataFraction.toString()));
     ritardandoMeasures = myManager.getInteger(head + "ritardandoMeasures", ritardandoMeasures);
     ritardandoReduction = myManager.getInteger(head + "ritardandoReduction", ritardandoReduction);
     // ---
@@ -478,7 +483,7 @@ public class AudioModel {
         }
       }
       // if (ritardandoMeasures != 0 || ritardandoReduction != 0 || limp != 0)
-      if (!fermataFraction.equals(Fraction.ONE)) {
+      if (!fermataFraction.equals(RationalScalar.ONE)) {
         // System.out.println("---");
         // IntRanges<IntRange> fermatas = new IntRanges<>(); // TODO take from getPlayScore function
         fermatas.intersect(newAudioFirst, newAudioStops);
@@ -487,7 +492,7 @@ public class AudioModel {
           intRange = intRange.translate(-newAudioFirst);
           for (int ticks : intRange)
             tempoMap.remove(ticks);
-          tempoMap.put(intRange.min, (float) (bpm * fermataFraction.doubleValue()));
+          tempoMap.put(intRange.min, (float) (bpm * fermataFraction.number().doubleValue()));
           tempoMap.put(intRange.max, bpm);
         }
         // myTempoMap.entrySet().stream().forEach(System.out::println);

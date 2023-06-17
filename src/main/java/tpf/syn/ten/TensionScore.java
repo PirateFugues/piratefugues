@@ -13,9 +13,12 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.stream.Stream;
 
+import ch.alpine.tensor.RealScalar;
+import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.Scalars;
+import ch.alpine.tensor.chq.IntegerQ;
 import eng.Division;
 import eng.TriadFormat;
-import tpf.Fraction;
 import tpf.eng.hrm.ChordCoverage;
 import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.hrm.ScoreChords;
@@ -79,20 +82,20 @@ public class TensionScore {
   Collection<TensionBridge> getSolutions(AlgebraicTick beg, AlgebraicTick cue, AlgebraicTick end, String string, Division division) {
     Collection<TensionBridge> collection = new LinkedList<>();
     getWith(string, cue).forEach(match -> {
-      Fraction _beg = match.fraction.add(beg.fraction.sub(cue.fraction));
-      Fraction _end = match.fraction.add(end.fraction.sub(cue.fraction));
+      Scalar _beg = match.fraction.add(beg.fraction.subtract(cue.fraction));
+      Scalar _end = match.fraction.add(end.fraction.subtract(cue.fraction));
       boolean myBoolean = true;
       // Map<Integer, String> myTensionMap = new HashMap<>();
       // requirement: all entries have equivalent AlgebraicTick in myDivision
       // then add string at absolute position
-      TensionBridge tensionBridge = new TensionBridge(_beg.times(myScore.measure()), _end.times(myScore.measure()));
+      TensionBridge tensionBridge = new TensionBridge(_beg.multiply(RealScalar.of(myScore.measure())), _end.multiply(RealScalar.of(myScore.measure())));
       for (Entry<AlgebraicTick, String> entry : navigableMap.subMap(AlgebraicTick.mark(_beg), AlgebraicTick.mark(_end)).entrySet()) {
         AlgebraicTick algebraicTick = entry.getKey();
-        Fraction pos = algebraicTick.fraction.add(cue.fraction.sub(match.fraction));
-        Fraction fraction = pos.times(division.measure);
-        myBoolean &= fraction.isInteger();
+        Scalar pos = algebraicTick.fraction.add(cue.fraction.subtract(match.fraction));
+        Scalar fraction = pos.multiply(RealScalar.of(division.measure));
+        myBoolean &= IntegerQ.of(fraction);
         if (myBoolean) {
-          int ticks = fraction.toInteger();
+          int ticks = Scalars.intValueExact(fraction);
           myBoolean &= division.depthAt(ticks) == algebraicTick.depth;
           tensionBridge.map.put(ticks, entry.getValue());
         } else
