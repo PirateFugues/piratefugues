@@ -9,8 +9,8 @@ import java.util.Set;
 import java.util.Stack;
 import java.util.TreeSet;
 
-import sys.Manager;
 import sys.mat.IntRange;
+import tpf.Manager;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.sub.StackSubscriber;
 import tpf.eng.sub.SubscriberList;

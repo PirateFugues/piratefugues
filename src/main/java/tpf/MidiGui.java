@@ -17,11 +17,11 @@ import javax.swing.JToggleButton;
 import ch.alpine.bridge.io.FileBlock;
 import ch.alpine.tensor.ext.HomeDirectory;
 import mid.MidiOutputServer;
-import mid.gui.MidiIO;
-import mid.gui.MidiMenu;
 import mid.rmi.RemoteMidiOutputServer;
 import sys.gui.ComponentFactory;
 import tpf.gui.win.MeerkatLabel;
+import tpf.mid.gui.MidiIO;
+import tpf.mid.gui.MidiMenu;
 
 // TODO TPF when server is restarted, then client is not notified but becomes invalid...
 public class MidiGui extends ToolbarFrame {

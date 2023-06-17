@@ -7,10 +7,10 @@ import java.io.PrintStream;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import sys.Manager;
 import sys.mat.TokenStream;
 import tpf.Local;
 import tpf.LocalItem;
+import tpf.dat.ManagerOp;
 
 /** configuration required prior use
  * 
@@ -25,7 +25,8 @@ public class Git {
   }
 
   public final File myDirectory;
-  public final Manager myManager;
+  public final File sha;
+  public final List<String> myManager_execute;
 
   public Git(File myDirectory) throws Exception {
     this.myDirectory = myDirectory;
@@ -39,7 +40,8 @@ public class Git {
         myPrintStream.println(".gitignore");
         myPrintStream.println("sha.properties");
       }
-    myManager = new Manager(new File(myDirectory, "sha.properties"));
+    sha = new File(myDirectory, "sha.properties");
+    myManager_execute = ManagerOp.lines(sha);
   }
 
   public static String version() {
@@ -78,10 +80,10 @@ public class Git {
     add_A();
     commit();
     String myNext = revParse();
-    if (!myManager.execute.contains(myNext)) {
-      int index = myManager.execute.indexOf(myPrev);
-      myManager.execute.add(Math.max(0, index), myNext);
-      myManager.manifest();
+    if (!myManager_execute.contains(myNext)) {
+      int index = myManager_execute.indexOf(myPrev);
+      myManager_execute.add(Math.max(0, index), myNext);
+      ManagerOp.manifest(myManager_execute, sha);
     }
   }
 
@@ -95,6 +97,7 @@ public class Git {
     Process process = myProcessBuilder.start();
     process.waitFor();
     // myLong = System.nanoTime() - myLong;
+    // TODO TPF generic
     try (InputStream inputStream = process.getInputStream()) {
       byte[] data = new byte[inputStream.available()];
       inputStream.read(data);

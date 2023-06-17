@@ -6,7 +6,7 @@ import java.util.EnumSet;
 import java.util.Set;
 
 import eng.ScoreArray;
-import sys.Manager;
+import tpf.Manager;
 import tpf.eng.mod.ScoreModel;
 import tpf.prj.bas.Condition;
 import tpf.syn.Tower;

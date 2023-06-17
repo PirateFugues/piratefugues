@@ -4,6 +4,7 @@ package tpf.enc.adv;
 import java.awt.Color;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 import eng.Dynamics;
 import eng.Note;
@@ -90,7 +91,7 @@ public class XmlNote {
     StringBuilder myStringBuffer = new StringBuilder();
     // --- dynamics, and some ornaments require to be prepended before <note>
     {
-      boolean hasDirectionDynamics = dynamics != null;
+      boolean hasDirectionDynamics = Objects.nonNull(dynamics);
       if (hasDirectionDynamics) {
         myStringBuffer.append("<direction>");
         myStringBuffer.append("<direction-type>");

@@ -17,9 +17,9 @@ import javax.swing.ImageIcon;
 import ch.alpine.tensor.img.ImageResize;
 import sys.Filename;
 import sys.Filenames;
-import sys.Manager;
 import sys.gui.ComponentFactory;
 import tpf.Local;
+import tpf.Manager;
 
 /** composer gives a complete partition of Musedata */
 public final class Composer {

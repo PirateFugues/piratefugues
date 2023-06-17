@@ -17,11 +17,11 @@ import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
 import sys.Filename;
-import sys.Manager;
 import sys.gui.ComponentFactory;
 import tpf.GlobalSwitch;
 import tpf.Local;
 import tpf.LocalItem;
+import tpf.Manager;
 import tpf.plg.AbstractPlugin;
 import tpf.plg.Plugin;
 

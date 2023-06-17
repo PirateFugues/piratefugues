@@ -5,7 +5,7 @@ import java.util.Timer;
 import java.util.TimerTask;
 
 import mid.rmi.MidiLocal;
-import sys.Manager;
+import tpf.Manager;
 import tpf.eng.mus.ScoreJoint;
 import tpf.eng.mus.ScoreJoint1;
 import tpf.eng.sub.AudioSubscriber;

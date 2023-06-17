@@ -10,12 +10,14 @@ import java.util.NavigableMap;
 import java.util.TreeMap;
 
 import ch.alpine.bridge.io.HtmlUtf8;
-import sys.Manager;
 import sys.io.FileUtils;
 import sys.mat.IntRange;
 import tpf.Local;
+import tpf.LocalItem;
+import tpf.Manager;
 import tpf.dat.Canon;
 import tpf.dat.Exports;
+import tpf.dat.ManagerOp;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
@@ -40,8 +42,7 @@ class SchemelliHtml {
       l = t;
     return "<a href='" + l + ".htm' target='main'><img src='header/" + t + ".png' height='18px' alt=\"" + t + "\"></a><br/>\n";
   }
-
-  final Manager manager = Local.getInstance().getUserManager(getClass());
+  // final Manager manager = Local.getInstance().getUserManager(getClass());
 
   SchemelliHtml() {
     final Musedata musedata = SchemelliStats.smellis;
@@ -88,7 +89,12 @@ class SchemelliHtml {
       htmlUtf8.append("<style type=\"text/css\">a {text-decoration: none}</style>\n");
       htmlUtf8.append("<h1><img src='header/contents.png'></h1>\n");
       {
-        manager.execute.forEach(s -> htmlUtf8.append(s + "\n"));
+        File file = new File(Local.getInstance().getBranch(LocalItem.USER, "properties"), getClass().getName() + ".properties");
+        try {
+          ManagerOp.lines(file).forEach(s -> htmlUtf8.append(s + "\n"));
+        } catch (Exception exception) {
+          exception.printStackTrace();
+        }
       }
       htmlUtf8.append("<blockquote>\n");
       htmlUtf8.append("<table>\n");

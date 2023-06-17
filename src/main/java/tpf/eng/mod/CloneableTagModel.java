@@ -1,6 +1,7 @@
 // code by jph
 package tpf.eng.mod;
 
+import java.util.Objects;
 import java.util.Set;
 
 import tpf.dat.Tag;
@@ -15,7 +16,7 @@ public class CloneableTagModel extends TagModel {
   @Override
   public final synchronized void saveBlocking() {
     Tag myTag = cloneAction();
-    if (myTag != null)
+    if (Objects.nonNull(myTag))
       saveSubscribers.forEach(saveSubscriber -> saveSubscriber.save(myTag));
   }
 }

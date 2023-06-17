@@ -3,6 +3,7 @@ package tpf.eng.hrm;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 import ch.alpine.tensor.ext.Integers;
 import eng.Chord;
@@ -59,6 +60,6 @@ public class ScoreChords {
   }
 
   public boolean isCovering(int ticks, Chord chord) {
-    return map.get(chord).coveringEntry(ticks) != null;
+    return Objects.nonNull(map.get(chord).coveringEntry(ticks));
   }
 }

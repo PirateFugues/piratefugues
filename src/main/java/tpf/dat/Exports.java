@@ -8,6 +8,7 @@ import java.io.FileOutputStream;
 import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
@@ -118,7 +119,7 @@ public enum Exports {
           LilypondScore lilypondScore = new LilypondScore(score, exportOptions);
           lilypondWriter.tocItem(score);
           lilypondWriter.append(lilypondScore);
-          try (Writer myWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(file), Charset.forName("UTF-8")))) {
+          try (Writer myWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(file), StandardCharsets.UTF_8))) {
             myWriter.write(lilypondWriter.getString());
           }
         }

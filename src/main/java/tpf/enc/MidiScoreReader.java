@@ -5,6 +5,7 @@ import java.io.File;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.NavigableMap;
+import java.util.Objects;
 import java.util.TreeMap;
 
 import javax.sound.midi.MidiEvent;
@@ -57,7 +58,7 @@ class MidiScoreReader {
           relation = Relation.kill(myByte[1] - 60);
           break;
         }
-        if (relation != null) {
+        if (Objects.nonNull(relation)) {
           ScoreEntry scoreEntry = new ScoreEntry(midiStage.getTicks(myLong), myByte[0] & 0x0f);
           if (navigableMap.containsKey(scoreEntry)) {
             Relation terminator = navigableMap.get(scoreEntry);
@@ -109,7 +110,7 @@ class MidiScoreReader {
     }
     midiStage.equip(score);
     // ---
-    if (midiProperties != null)
+    if (Objects.nonNull(midiProperties))
       midiProperties.equip(score);
     // ---
     ScoreArray scoreArray = ScoreJoint1.toScoreArray(jointMap, midiStage.voices, jointMap.lastKey());

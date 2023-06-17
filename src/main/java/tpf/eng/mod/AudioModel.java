@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.NavigableMap;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Random;
 import java.util.TreeMap;
@@ -24,12 +25,12 @@ import eng.Torrent;
 import eng.Triad;
 import mid.Midi;
 import mid.rmi.MidiLocal;
-import sys.Manager;
 import sys.mat.Fraction;
 import sys.mat.IntRange;
 import sys.mat.IntRanges;
 import sys.mat.TwoLists;
 import tpf.HcSvntDracones;
+import tpf.Manager;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreJoint;
@@ -213,13 +214,13 @@ public class AudioModel {
           double vel = master.volume();
           if (dynamics) {
             Entry<Integer, Dynamics> entry = scoreModel.myScore.voices.get(voice).press.lowerEntry(noteEntry.prev_ticks + 1);
-            if (entry != null)
+            if (Objects.nonNull(entry))
               vel = entry.getValue().volume();
           }
           // ---
           {
             Ornament ornament = scoreModel.myScore.voices.get(voice).shake.get(noteEntry.prev_ticks);
-            if (ornament != null)
+            if (Objects.nonNull(ornament))
               vel += ornament.velocity_delta;
           }
           // ---
@@ -257,10 +258,10 @@ public class AudioModel {
               vel += heptaDisrupt * 0.02;
           }
           // ---
-          if (trackingProjection != null) {
+          if (Objects.nonNull(trackingProjection)) {
             TrackingBaseSummary trackingBaseSummary = Conditioner.getInstance().getSummary().myTrackingBaseSummary;
             Integer myInteger = trackingProjection.navigableMap.get(new ScoreEntry(noteEntry.prev_ticks, voice));
-            if (myInteger != null) {
+            if (Objects.nonNull(myInteger)) {
               double value = trackingBaseSummary.getOrdinal(myInteger) - TrackingBaseSummary.buckets * 0.5;
               vel += sequenceTracking / (5.0 * TrackingBaseSummary.buckets) * value * 0.2;
             }
@@ -310,7 +311,7 @@ public class AudioModel {
     if (audioConfiguration.accompany || audioConfiguration.figuredbass) {
       Entry<Integer, Triad> myPrev = null;
       for (Entry<Integer, Triad> entry : scoreModel.myScore.triad.entrySet()) {
-        if (myPrev != null && //
+        if (Objects.nonNull(myPrev) && //
             myPrev.getKey() + 1 == entry.getKey() && //
             myPrev.getValue().equals(entry.getValue())) {
           int offset = myPrev.getKey() * factor;

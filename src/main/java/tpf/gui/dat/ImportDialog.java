@@ -10,10 +10,10 @@ import javax.swing.JComponent;
 import javax.swing.JFileChooser;
 import javax.swing.JTextArea;
 
-import sys.Manager;
 import sys.col.Colors;
 import sys.gui.WindowAncestor;
 import tpf.Local;
+import tpf.Manager;
 import tpf.dat.ImportFileFilter;
 import tpf.dat.ScoreIO;
 import tpf.eng.mus.Score;

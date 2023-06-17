@@ -5,14 +5,13 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.InputStreamReader;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import sys.Manager;
 import sys.ProcessManager;
 import tpf.Local;
 import tpf.LocalItem;
+import tpf.dat.ManagerOp;
 import tpf.mid.vst.PianoteqPreset;
 
 // pianoteq command line to convert midi:
@@ -42,8 +41,7 @@ import tpf.mid.vst.PianoteqPreset;
  * --play-and-quit : start playing the midi file, and quit when it ends
  * Example of use: Pianoteq --preset "U4 Small" --midi foo.mid --wav foo.wav */
 public class Pianoteq {
-  static Manager manager = new Manager(Pianoteq.class);
-
+  // ---
   public static File getExecutableFile() {
     return Local.getInstance().getFile(LocalItem.Pianoteq);
   }
@@ -53,7 +51,13 @@ public class Pianoteq {
   }
 
   public static List<String> getPresets() {
-    return Collections.unmodifiableList(manager.execute);
+    File file = new File("get" + File.separator + "properties", Pianoteq.class.getName() + ".properties");
+    try {
+      return ManagerOp.lines(file);
+    } catch (Exception exception) {
+      exception.printStackTrace();
+    }
+    return List.of();
   }
 
   static String getExecutable() {
@@ -91,9 +95,9 @@ public class Pianoteq {
   // myProcessManager.executeSafe(myFile);
   // }
   public void manifestPresets() throws Exception {
-    manager.execute.clear();
-    manager.execute.addAll(list_presets());
-    manager.manifest();
+    // manager.execute.clear();
+    // manager.execute.addAll(list_presets());
+    // manager.manifest();
   }
 
   /** @param myFile in midi format

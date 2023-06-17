@@ -8,7 +8,6 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 import mid.rmi.MidiLocal;
-import sys.Manager;
 import tpf.dat.MusedataIterator;
 import tpf.dat.MusedataVisitor;
 import tpf.dat.ScoreIO;

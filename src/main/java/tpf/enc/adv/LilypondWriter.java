@@ -7,6 +7,7 @@ import java.io.FileOutputStream;
 import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 
 import tpf.eng.mus.Score;
 
@@ -74,7 +75,7 @@ public class LilypondWriter {
   }
 
   public void toFile(File file) throws Exception {
-    try (Writer myWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(file), Charset.forName("UTF-8")))) {
+    try (Writer myWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(file), StandardCharsets.UTF_8))) {
       myWriter.write(getString());
     }
   }

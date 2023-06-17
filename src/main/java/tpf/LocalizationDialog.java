@@ -22,7 +22,6 @@ import javax.swing.SwingConstants;
 import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.awt.ScreenRectangle;
-import sys.Manager;
 import sys.gui.ActionLabel;
 import sys.gui.ComponentFactory;
 import sys.gui.FileField;

@@ -25,10 +25,10 @@ import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
 import sys.DesktopHelper;
-import sys.Manager;
 import sys.gui.ComponentFactory;
 import sys.gui.WindowAncestor;
 import tpf.Local;
+import tpf.Manager;
 import tpf.dat.Musedata;
 import tpf.dat.Tag;
 import tpf.eng.mus.Score;

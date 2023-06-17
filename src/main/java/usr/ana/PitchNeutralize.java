@@ -8,10 +8,10 @@ import java.io.File;
 import java.util.EnumSet;
 
 import eng.KeyMode;
-import sys.Manager;
 import sys.col.Colors;
 import sys.gui.ImageExport;
 import sys.mat.IntRange;
+import tpf.Manager;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.eng.mod.ScoreModel;

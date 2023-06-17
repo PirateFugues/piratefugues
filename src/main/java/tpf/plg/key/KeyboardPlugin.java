@@ -16,11 +16,11 @@ import eng.Relation;
 import eng.mid.RelationReceiver;
 import mid.MidiDevices;
 import mid.MidiIn;
-import mid.gui.MidiMenu;
 import sys.gui.ComponentFactory;
 import sys.mat.IntRange;
 import tpf.eng.mod.ClefBoundsModel;
 import tpf.eng.mod.VoiceModel;
+import tpf.mid.gui.MidiMenu;
 import tpf.plg.PlainPlugin;
 
 public class KeyboardPlugin extends PlainPlugin {

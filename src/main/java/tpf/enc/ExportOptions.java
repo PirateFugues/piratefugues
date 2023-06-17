@@ -4,12 +4,13 @@ package tpf.enc;
 import java.io.File;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 import eng.Clef;
-import sys.Manager;
 import sys.mat.IntRange;
 import sys.mat.TokenStream;
+import tpf.Manager;
 import tpf.dat.Tag;
 import tpf.eng.mod.TagModel;
 import tpf.eng.mus.Score;
@@ -52,8 +53,8 @@ public class ExportOptions {
     return new Manager(new File(TagModel.getTagDirectory(myTag), ExportOptions.class.getSimpleName() + ".properties"));
   }
 
-  public void load(Tag myTag) {
-    Manager manager = getManager(myTag);
+  public void load(Tag tag) {
+    Manager manager = getManager(tag);
     partition = manager.getString("partition", partition_default);
     partial = manager.getBoolean("partial", partial);
     color = manager.getBoolean("color", color);
@@ -62,9 +63,9 @@ public class ExportOptions {
     lyric = manager.getBoolean("lyric", lyric);
   }
 
-  public void manifest(Tag myTag) {
-    if (myTag != null) {
-      Manager manager = getManager(myTag);
+  public void manifest(Tag tag) {
+    if (Objects.nonNull(tag)) {
+      Manager manager = getManager(tag);
       manager.clear();
       manager.setProperty("partition", partition);
       manager.setProperty("partial", "" + partial);

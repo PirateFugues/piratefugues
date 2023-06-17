@@ -8,7 +8,6 @@ import java.util.Set;
 
 import javax.swing.ImageIcon;
 
-import sys.Manager;
 import sys.OperatingSystem;
 import sys.gui.ComponentFactory;
 

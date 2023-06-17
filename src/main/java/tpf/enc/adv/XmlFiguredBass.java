@@ -1,6 +1,8 @@
 // code by jph
 package tpf.enc.adv;
 
+import java.util.Objects;
+
 import eng.Figure;
 import eng.FiguredBass;
 
@@ -29,7 +31,7 @@ class XmlFiguredBass {
         break;
       default:
       }
-      final boolean hasSuffix = value != null;
+      final boolean hasSuffix = Objects.nonNull(value);
       if (figure.number == 3 && hasSuffix) {
         // figure-number can also be omitted (in case of 3)
       } else

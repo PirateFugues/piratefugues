@@ -10,6 +10,7 @@ import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.StringTokenizer;
 import java.util.regex.Matcher;
@@ -81,7 +82,7 @@ public class KernFormat extends AbstractFormat implements //
       try (BufferedReader bufferedReader = new BufferedReader(new FileReader(file))) {
         String myString;
         int tabs = 0;
-        while ((myString = bufferedReader.readLine()) != null)
+        while (Objects.nonNull(myString = bufferedReader.readLine()))
           if (myString.startsWith("!!!")) { // properties
             if (myString.startsWith("!!!OTL")) { // title
               int beg = myString.indexOf(':');
@@ -131,7 +132,7 @@ public class KernFormat extends AbstractFormat implements //
                 ratio.set(tab.substring(2));
               } else if (tab.matches("\\*MM\\d+")) { // tempo
                 bpm.add(Float.parseFloat(tab.substring(3)));
-              } else if (chunk != null) {
+              } else if (Objects.nonNull(chunk)) {
                 if (!tab.equals("."))
                   chunk.list.get(col).add(tab);
                 String[] splitSpace = tab.split(" ");
@@ -181,7 +182,7 @@ public class KernFormat extends AbstractFormat implements //
         voice += chunk.myInt[count];
         ++count;
       }
-      if (ticks.get() != null) {
+      if (Objects.nonNull(ticks.get())) {
         Score scoreTemp = new Score();
         scoreTemp.voices.addAll(scoreBuffer.getVoices());
         Collections.reverse(scoreTemp.voices);

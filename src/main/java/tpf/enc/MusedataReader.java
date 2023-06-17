@@ -6,6 +6,7 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.util.Objects;
 import java.util.StringTokenizer;
 
 import eng.Divisions;
@@ -38,7 +39,7 @@ class MusedataReader extends AbstractFormat implements KeyModeDatabaseRequest, T
       // charset ascii
       String string;
       boolean print_flag = true;
-      while ((string = bufferedReader.readLine()) != null) {
+      while (Objects.nonNull(string = bufferedReader.readLine())) {
         if (string.startsWith("/FINE") || string.startsWith("/END"))
           break;
         if (string.startsWith("/CUTOFF")) {
@@ -87,7 +88,7 @@ class MusedataReader extends AbstractFormat implements KeyModeDatabaseRequest, T
                 }
                 try {
                   Ornament ornament = Stage2Ornaments.getFromLine(string);
-                  if (ornament != null)
+                  if (Objects.nonNull(ornament))
                     scoreBuffer.getVoice(voice).shake.put(ticks, ornament);
                 } catch (Exception exception) {
                   if (print_flag) {

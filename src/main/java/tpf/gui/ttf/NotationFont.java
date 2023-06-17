@@ -9,10 +9,10 @@ import java.util.Map;
 
 import eng.Dynamics;
 import sys.Filename;
-import sys.Manager;
 import sys.gui.GlyphLayout2;
 import sys.mat.IntRange;
 import sys.svg.SvgFont;
+import tpf.Manager;
 import tpf.eng.mus.Ornament;
 import tpf.gui.eng.HeadType;
 

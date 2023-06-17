@@ -6,9 +6,9 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
-import sys.Manager;
 import tpf.Local;
 import tpf.LocalItem;
+import tpf.Manager;
 import tpf.enc.Encoding;
 import tpf.eng.mus.Score;
 

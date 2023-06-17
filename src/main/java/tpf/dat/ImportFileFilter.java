@@ -4,6 +4,7 @@ package tpf.dat;
 import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 import javax.swing.filechooser.FileFilter;
 
@@ -31,7 +32,7 @@ public class ImportFileFilter extends FileFilter implements java.io.FileFilter {
   }
 
   public static boolean static_accept(File file) {
-    return file != null //
+    return Objects.nonNull(file) //
         && MAP.containsKey(getMarker(file));
   }
 

@@ -11,9 +11,9 @@ import java.util.Stack;
 import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
-import sys.Manager;
 import sys.gui.ComponentFactory;
 import sys.gui.ConfirmDialog;
+import tpf.Manager;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.enc.Encoding;

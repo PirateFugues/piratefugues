@@ -21,10 +21,10 @@ import javax.swing.JTextField;
 import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
 
-import sys.Manager;
 import sys.gui.ComponentFactory;
 import sys.gui.WindowAncestor;
 import tpf.Local;
+import tpf.Manager;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.enc.Encoding;

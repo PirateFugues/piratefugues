@@ -4,8 +4,8 @@ package tpf.syn.sel;
 import java.util.EnumMap;
 import java.util.Map;
 
-import sys.Manager;
 import tpf.Local;
+import tpf.Manager;
 import tpf.prj.cmp.Rating;
 
 public abstract class WeightedSelector implements TowerSelector {

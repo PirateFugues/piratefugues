@@ -2,10 +2,12 @@
 package tpf.enc;
 
 import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map.Entry;
 import java.util.NavigableMap;
+import java.util.Objects;
 import java.util.SortedSet;
 import java.util.TreeMap;
 import java.util.TreeSet;
@@ -29,7 +31,7 @@ import sys.mat.Ratio;
 import tpf.eng.mus.Score;
 
 public class MidiStage {
-  static final Charset CHARSET = Charset.forName("UTF-8");
+  static final Charset CHARSET = StandardCharsets.UTF_8;
   // ---
   private Integer quarterStretched = null;
   final SortedSet<Long> sortedSet = new TreeSet<>();
@@ -115,7 +117,7 @@ public class MidiStage {
     long delta_max = -1;
     Entry<Long, Float> ante = null;
     for (Entry<Long, Float> post : tempo.entrySet()) {
-      if (ante != null) {
+      if (Objects.nonNull(ante)) {
         long delta = post.getKey() - ante.getKey();
         if (delta_max < delta) {
           bpm = ante.getValue();
@@ -140,7 +142,7 @@ public class MidiStage {
       final int myInt = getTicks(quarterStretched);
       if (Metric.quartersList.contains(myInt)) {
         score.quarter = myInt;
-        if (meter != null) {
+        if (Objects.nonNull(meter)) {
           int measure = Scalars.intValueExact(RationalScalar.of(4 * meter.num * score.quarter, meter.den));
           // IntegerMath.divideExact(4 * meter.num * score.quarter, meter.den);
           if (Metric.measuresList.contains(measure))
@@ -154,7 +156,7 @@ public class MidiStage {
     }
     // ---
     score.bpm = bpm;
-    if (bpm != null)
+    if (Objects.nonNull(bpm))
       score.process.append(String.format("/tempo%6.1f", bpm));
     // ---
     text.entrySet().forEach(myEntry -> score.text.put(getTicks(myEntry.getKey()), myEntry.getValue()));

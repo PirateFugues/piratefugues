@@ -10,7 +10,6 @@ import java.util.Set;
 import javax.swing.JOptionPane;
 
 import ch.alpine.tensor.ext.DeleteDirectory;
-import sys.Manager;
 
 /** The class provides absolute directory locations for important folders such as packet and parameter storage. */
 public class Local {
@@ -62,6 +61,10 @@ public class Local {
     myFile.mkdir();
     return myFile;
   }
+  // public <T> T load(T object) {
+  // ObjectProperties.load(object, properties);
+  // return ObjectProperties.wrap(object).tryLoad(file(object));
+  // }
 
   public Manager getUserManager(String string) {
     return new Manager(new File(getBranch(LocalItem.USER, "properties"), string + ".properties"));

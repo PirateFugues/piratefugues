@@ -17,10 +17,10 @@ import eng.Melody;
 import eng.Note;
 import eng.PitchRange;
 import eng.Torrent;
-import sys.Manager;
 import sys.mat.IntRange;
 import sys.mat.MapOperations;
 import sys.mat.Ratio;
+import tpf.Manager;
 import tpf.eng.mod.ClipboardMap;
 
 public class Voice implements Iterable<Entry<Integer, Torrent>>, Serializable {

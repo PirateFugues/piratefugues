@@ -4,6 +4,7 @@
 package tpf.mid.seq;
 
 import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -36,7 +37,7 @@ import tpf.eng.mus.Voice;
 
 /** Sequence.PPQ */
 public abstract class MidiSequence {
-  static final Charset charset = Charset.forName("UTF-8");
+  static final Charset charset = StandardCharsets.UTF_8;
 
   // pretty bad design
   public static Sequence createFrom(MidiSequence midiSequence) throws InvalidMidiDataException {

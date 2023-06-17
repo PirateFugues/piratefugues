@@ -10,7 +10,6 @@ import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
 import sys.Filename;
-import sys.Manager;
 import sys.gui.ComponentFactory;
 import sys.gui.ConfirmDialog;
 import sys.io.DeleteDirectoryWrap;
@@ -18,6 +17,7 @@ import tpf.GlobalSwitch;
 import tpf.HcSvntDracones;
 import tpf.Local;
 import tpf.LocalItem;
+import tpf.Manager;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.enc.Encoding;

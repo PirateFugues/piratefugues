@@ -12,9 +12,9 @@ import java.util.regex.Pattern;
 
 import sys.Filename;
 import sys.Filenames;
-import sys.Manager;
 import tpf.Local;
 import tpf.LocalItem;
+import tpf.Manager;
 
 /** a canon is a collection of {@link Musedata} */
 public class Canon {

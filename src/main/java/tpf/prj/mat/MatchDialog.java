@@ -34,10 +34,10 @@ import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.awt.ScreenRectangle;
 import mid.rmi.MidiLocal;
-import sys.Manager;
 import sys.gui.ComponentFactory;
 import sys.gui.WindowAncestor;
 import tpf.Local;
+import tpf.Manager;
 import tpf.dat.ScoreIO;
 import tpf.enc.adv.LilypondWriter;
 import tpf.eng.mod.AudioConfiguration;

@@ -8,6 +8,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.NavigableSet;
+import java.util.Objects;
 import java.util.TreeSet;
 
 import eng.Triad;
@@ -31,7 +32,7 @@ public class HarmonicSequence implements Serializable {
     if (map.containsKey(myBeg))
       for (int head : map.get(myBeg)) {
         Integer tail = map.containsKey(myEnd) ? map.get(myEnd).higher(head) : null;
-        if (tail != null && tail - head < maxLength)
+        if (Objects.nonNull(tail) && tail - head < maxLength)
           myReturn.add(list.subList(head, tail + 1));
       }
     return myReturn;

@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.NavigableMap;
+import java.util.Objects;
 import java.util.TreeMap;
 
 import eng.Division;
@@ -106,7 +107,7 @@ class XmlDurationMap {
       ticks += entry.getKey();
       duration -= entry.getKey();
     }
-    if (xmlNote != null)
+    if (Objects.nonNull(xmlNote))
       xmlNote.tie = false;
     return list;
   }

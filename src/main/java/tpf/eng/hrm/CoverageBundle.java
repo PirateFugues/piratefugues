@@ -7,6 +7,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map.Entry;
 import java.util.NavigableMap;
+import java.util.Objects;
 import java.util.TreeMap;
 
 import eng.Chord;
@@ -78,7 +79,7 @@ public class CoverageBundle implements Serializable {
     ScoreChords scoreChords = ScoreChords.ambience(Theory.uniform);
     if (!triad.isEmpty()) {
       Integer ticks = triad.firstKey();
-      while (ticks != null) {
+      while (Objects.nonNull(ticks)) {
         Triad myTriad = triad.get(ticks);
         int count = ticks + 1;
         while (triad.containsKey(count) && triad.get(count).equals(myTriad))

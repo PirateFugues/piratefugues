@@ -13,10 +13,10 @@ import javax.swing.JOptionPane;
 import javax.swing.JPopupMenu;
 
 import ch.alpine.bridge.awt.LazyMouse;
-import sys.Manager;
 import sys.gui.ComponentFactory;
 import tpf.GlobalSwitch;
 import tpf.Local;
+import tpf.Manager;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;

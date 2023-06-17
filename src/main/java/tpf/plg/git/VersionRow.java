@@ -93,9 +93,9 @@ class VersionRow extends AbstractRow implements SaveSubscriber {
     set.clear();
     try {
       set.addAll(gitTagModel.git.revList());
-      gitTagModel.git.myManager.execute.forEach(defaultListModel::addElement);
+      gitTagModel.git.myManager_execute.forEach(defaultListModel::addElement);
       String current = gitTagModel.git.revParse();
-      int index = gitTagModel.git.myManager.execute.indexOf(current);
+      int index = gitTagModel.git.myManager_execute.indexOf(current);
       if (0 <= index) {
         jList.ensureIndexIsVisible(index);
         jList.setSelectedIndex(index);
@@ -115,7 +115,7 @@ class VersionRow extends AbstractRow implements SaveSubscriber {
   @Override
   public int getPreferredRowHeight(int zoom) {
     jList.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 11 + zoom));
-    return gitTagModel.git.myManager.execute.size() * (16 + zoom);
+    return gitTagModel.git.myManager_execute.size() * (16 + zoom);
     // return Math.min(Math.max(10, myTagModel.myGit.myManager.myExecute.size()), 35) * 17;
   }
 }

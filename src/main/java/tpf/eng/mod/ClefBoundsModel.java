@@ -8,9 +8,9 @@ import eng.DiatonicScale;
 import eng.KeySignature;
 import eng.Melody;
 import eng.PitchRange;
-import sys.Manager;
 import sys.mat.IntRange;
 import sys.mat.IntegerMath;
+import tpf.Manager;
 
 public abstract class ClefBoundsModel {
   /** 6 means middle-C in included in TREBLE as well as BASS */

@@ -13,7 +13,6 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
-import sys.Manager;
 import sys.col.Colors;
 import sys.gui.ComponentFactory;
 import sys.gui.ImageExport;
@@ -25,6 +24,7 @@ import tpf.GlobalSwitch;
 import tpf.HcSvntDracones;
 import tpf.Local;
 import tpf.LocalItem;
+import tpf.Manager;
 import tpf.dat.Exports;
 import tpf.enc.Encoding;
 import tpf.eng.mod.TagModel;

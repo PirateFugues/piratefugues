@@ -2,7 +2,11 @@
 package tpf.enc;
 
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.util.List;
 import java.util.Map.Entry;
+import java.util.Objects;
 import java.util.StringTokenizer;
 
 import eng.Clef;
@@ -16,8 +20,9 @@ import eng.Notes;
 import eng.ScoreEntry;
 import eng.Torrent;
 import eng.Triad;
-import sys.Manager;
 import sys.mat.Fraction;
+import tpf.Manager;
+import tpf.dat.ManagerOp;
 import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.Voice;
@@ -27,6 +32,12 @@ class NativeReader {
   Score get(File file) {
     Score score = new Score();
     Manager manager = new Manager(file);
+    List<String> manager_execute = List.of();
+    try {
+      manager_execute = ManagerOp.lines(file);
+    } catch (Exception e) {
+      e.printStackTrace();
+    } 
     score.title = manager.getString("Score.Title", score.title);
     score.comment = manager.getString("Score.Comment", score.comment);
     score.keySignature = KeySignature.fromType(manager.getInteger("Score.KeySignature", score.keySignature.type()));
@@ -62,17 +73,17 @@ class NativeReader {
     }
     {
       Torrent torrent = null;
-      for (String myLine : manager.execute)
+      for (String myLine : manager_execute)
         if (myLine.startsWith("VoiceInstance ")) {
-          StringTokenizer myStringTokenizer = new StringTokenizer(myLine);
-          myStringTokenizer.nextToken(); // drop first
-          int voice = Integer.parseInt(myStringTokenizer.nextToken());
-          int ticks = Integer.parseInt(myStringTokenizer.nextToken());
+          StringTokenizer stringTokenizer = new StringTokenizer(myLine);
+          stringTokenizer.nextToken(); // drop first
+          int voice = Integer.parseInt(stringTokenizer.nextToken());
+          int ticks = Integer.parseInt(stringTokenizer.nextToken());
           torrent = new Torrent();
           if (0 < score.voices.get(voice).freeAt(ticks))
             score.voices.get(voice).navigableMap.put(ticks, torrent);
         } else //
-        if (torrent != null)
+        if (Objects.nonNull(torrent))
           torrent.list.add(Notes.create(myLine));
     }
     for (Entry<String, String> myEntry : manager.entrySet())

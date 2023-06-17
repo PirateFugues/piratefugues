@@ -1,5 +1,5 @@
 // code by jph
-package mid.gui;
+package tpf.mid.gui;
 
 import java.util.Objects;
 import java.util.function.Predicate;
@@ -8,8 +8,8 @@ import javax.sound.midi.MidiDevice.Info;
 
 import mid.MidiDevices;
 import mid.MidiOut;
-import sys.Manager;
 import tpf.Local;
+import tpf.Manager;
 
 public enum MidiIO {
   INSTANCE;

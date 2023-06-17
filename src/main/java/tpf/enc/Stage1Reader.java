@@ -5,6 +5,7 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.util.Map.Entry;
+import java.util.Objects;
 import java.util.SortedMap;
 import java.util.StringTokenizer;
 
@@ -83,7 +84,7 @@ class Stage1Reader extends StageReader {
         // ---
         int count = skip + 3;
         String string;
-        while ((string = bufferedReader.readLine()) != null) {
+        while (Objects.nonNull(string = bufferedReader.readLine())) {
           ++count;
           if (string.startsWith("END")) {
             if (ticks % measure != 0)

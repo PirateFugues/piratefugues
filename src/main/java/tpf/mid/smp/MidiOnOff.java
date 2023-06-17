@@ -1,5 +1,5 @@
 // code by jph
-package mid.smp;
+package tpf.mid.smp;
 
 import java.awt.Font;
 import java.util.Objects;

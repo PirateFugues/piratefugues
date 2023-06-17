@@ -4,6 +4,7 @@ package tpf.eng.hrm;
 import java.io.Serializable;
 import java.util.Map.Entry;
 import java.util.NavigableMap;
+import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
 
@@ -26,11 +27,11 @@ public class ChordCoverage implements Serializable {
       int ticks = entry.getKey();
       Set<Natur> set = entry.getValue();
       Integer myInteger = chordEmitter.digest(ticks, set);
-      if (myInteger != null)
+      if (Objects.nonNull(myInteger))
         put(myInteger, ticks);
     }
     Integer myInteger = chordEmitter.finish();
-    if (myInteger != null)
+    if (Objects.nonNull(myInteger))
       put(myInteger, ticks_total);
   }
 
@@ -42,7 +43,7 @@ public class ChordCoverage implements Serializable {
 
   public Entry<Integer, Integer> coveringEntry(int ticks) {
     Entry<Integer, Integer> entry = navigableMap.lowerEntry(ticks + 1);
-    return entry != null && ticks < entry.getValue() ? entry : null;
+    return Objects.nonNull(entry) && ticks < entry.getValue() ? entry : null;
   }
 
   public Chord getChord() {

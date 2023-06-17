@@ -5,6 +5,7 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.util.Map.Entry;
+import java.util.Objects;
 import java.util.SortedMap;
 import java.util.SortedSet;
 import java.util.StringTokenizer;
@@ -30,7 +31,7 @@ class Stage2Reader extends StageReader {
     try (BufferedReader bufferedReader = new BufferedReader(new FileReader(file))) {
       String string = null;
       int header_count = 0;
-      while ((string = bufferedReader.readLine()) != null)
+      while (Objects.nonNull(string = bufferedReader.readLine()))
         if (string.startsWith("$"))
           if (0 < string.indexOf(" K:") || 0 < string.indexOf(" Q:") || 0 < string.indexOf("T:")) {
             ++header_count;
@@ -97,7 +98,7 @@ class Stage2Reader extends StageReader {
         int ticks_sink = -1;
         boolean print_flag = true;
         Integer fbass_forward = null;
-        while ((string = myBufferedReader.readLine()) != null) {
+        while (Objects.nonNull(string = myBufferedReader.readLine())) {
           if (string.startsWith("/FINE") || string.startsWith("/END"))
             break;
           if (string.startsWith("/CUTOFF")) {

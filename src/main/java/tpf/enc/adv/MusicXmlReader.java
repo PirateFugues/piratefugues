@@ -274,7 +274,7 @@ public class MusicXmlReader extends XmlReader {
   Note graceNote = null;
 
   private void processXmlNote() {
-    if (xmlNote.type != null && !xmlNote.isGrace && xmlNote.hasTimeModification()) {
+    if (Objects.nonNull(xmlNote.type) && !xmlNote.isGrace && xmlNote.hasTimeModification()) {
       try {
         quarter.set(new Fraction(xmlNote.duration, 4).div(xmlNote.getCombinedFraction()).toInteger());
       } catch (Exception myException) {
@@ -289,7 +289,7 @@ public class MusicXmlReader extends XmlReader {
       if (!xmlNote.isHidden)
         try { // necessary in case myXmlNote is corrupt so that calls such as toNote, or toInfoString cause an exception
           // the majority of xml files define the attribute "type", but technically "type" is redundant... so we don't require it and check for null:
-          if (xmlNote.type != null && !xmlNote.isGrace)
+          if (Objects.nonNull(xmlNote.type) && !xmlNote.isGrace)
             try {
               quarter.set(new Fraction(xmlNote.duration, 4).div(xmlNote.getCombinedFraction()).toInteger());
             } catch (Exception myException) {
@@ -304,7 +304,7 @@ public class MusicXmlReader extends XmlReader {
             log(String.format("buffer grace %s", xmlNote.toInfoString()), true);
           } else { //
             if (scoreBuffer.isFreeAt(ticks, xmlNote.voice)) {
-              if (graceNote != null && xmlNote.ornament == null) {
+              if (Objects.nonNull(graceNote) && xmlNote.ornament == null) {
                 try {
                   Note myNote = xmlNote.toNote();
                   int delta = myNote.getTone().ivory().ivory() - graceNote.getTone().ivory().ivory();
@@ -389,7 +389,7 @@ public class MusicXmlReader extends XmlReader {
       log("meter: " + meter + " whole: " + whole + " m=" + measure + " t=" + ticks, true);
       int key = ticks / quarter.get();
       Entry<Integer, Ratio> entry = ratios.lowerEntry(key);
-      if (entry != null) {
+      if (Objects.nonNull(entry)) {
         barLine.changeTo(ticks, measure);
         log("barline change " + measure, true);
       }
@@ -403,7 +403,7 @@ public class MusicXmlReader extends XmlReader {
 
   @Override
   public void string(String token, String string) throws Exception {
-    if (xmlNote != null) {
+    if (Objects.nonNull(xmlNote)) {
       // System.out.println(myToken+" ");
       if (token.equals("step"))
         xmlNote.step = string;
@@ -447,7 +447,7 @@ public class MusicXmlReader extends XmlReader {
             }
           }
       }
-      if (xmlDirection != null) {
+      if (Objects.nonNull(xmlDirection)) {
         if (token.equals("voice"))
           xmlDirection.voice = Integer.parseInt(string);
       } else // else inserted but needs testing
@@ -471,7 +471,7 @@ public class MusicXmlReader extends XmlReader {
             myKeySignatures.put(ticks, KeySignature.fromType(Integer.parseInt(string)));
         } else if (token.equals("mode")) {
           KeyMode myKeyMode = KeyMode.fromModernName(string);
-          if (myKeyMode != null)
+          if (Objects.nonNull(myKeyMode))
             myScore.keyMode = myKeyMode;
         } else if (token.equals("beats"))
           ratio.num = Integer.parseInt(string);
@@ -531,7 +531,7 @@ public class MusicXmlReader extends XmlReader {
   }
 
   public void log(String string, boolean myBoolean) {
-    if (printStream != null && (logAll || !myBoolean))
+    if (Objects.nonNull(printStream) && (logAll || !myBoolean))
       printStream.println(String.format("%5d @=%6d %s%s", getLine(), ticks, myBoolean ? "" : "[ERROR] ", string));
   }
 }

@@ -4,6 +4,7 @@ package tpf.enc;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.SortedSet;
 import java.util.TreeSet;
 
@@ -68,7 +69,7 @@ class KernColumn {
         }
         ++voice;
       }
-      if (uniqueValue.get() != null)
+      if (Objects.nonNull(uniqueValue.get()))
         ticks += uniqueValue.get();
     }
   }

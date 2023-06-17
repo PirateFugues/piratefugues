@@ -19,9 +19,9 @@ import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.awt.ScreenRectangle;
-import sys.Manager;
 import sys.gui.ComponentFactory;
 import tpf.Local;
+import tpf.Manager;
 
 abstract class VirtualStudioEditor {
   // BEGIN: manage the editors

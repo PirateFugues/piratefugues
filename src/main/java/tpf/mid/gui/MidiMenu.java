@@ -1,5 +1,5 @@
 // code by jph
-package mid.gui;
+package tpf.mid.gui;
 
 import java.awt.Color;
 import java.awt.event.ActionEvent;

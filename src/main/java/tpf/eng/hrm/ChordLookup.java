@@ -5,6 +5,7 @@ import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.NavigableMap;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.TreeMap;
@@ -56,7 +57,7 @@ public class ChordLookup {
       Set<Natur> set = EnumSet.noneOf(Natur.class);
       for (int voice : new IntRange(scoreArray.voices())) {
         Pitch myPitch = scoreArray.getPitchUnsafe(voice, ticks);
-        if (myPitch != null)
+        if (Objects.nonNull(myPitch))
           set.add(Natur.fromPitch(myPitch.pitch()));
       }
       Optional<Triad> optional = matchesTriad(set);

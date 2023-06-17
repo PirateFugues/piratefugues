@@ -8,6 +8,7 @@ import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 
 import javax.swing.ImageIcon;
 
@@ -19,7 +20,7 @@ import tpf.dat.sum.Overview;
 import tpf.eng.mus.Score;
 
 public abstract class XspfPlaylist extends Overview {
-  static final Charset charset = Charset.forName("UTF-8");
+  static final Charset charset = StandardCharsets.UTF_8;
   // ---
   final File myFile;
   Writer myWriter;

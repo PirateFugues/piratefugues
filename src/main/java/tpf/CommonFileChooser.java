@@ -13,7 +13,6 @@ import javax.swing.JMenuItem;
 import javax.swing.filechooser.FileFilter;
 
 import sys.Filename;
-import sys.Manager;
 
 // class is almost general except for user dependent manager file:
 // use user.home+"/Documents/.ThePirateFugues

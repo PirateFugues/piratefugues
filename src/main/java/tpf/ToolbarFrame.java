@@ -20,7 +20,6 @@ import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.awt.ScreenInsets;
 import ch.alpine.bridge.awt.ScreenRectangle;
-import sys.Manager;
 import sys.gui.ComponentFactory;
 import sys.gui.WindowAncestor;
 

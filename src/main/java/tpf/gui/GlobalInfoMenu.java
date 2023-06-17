@@ -16,19 +16,20 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
 import sys.DesktopHelper;
-import sys.Manager;
 import sys.gui.ComponentFactory;
 import sys.gui.StandardMenu;
 import tpf.Local;
+import tpf.Manager;
 import tpf.ThePirateFugues;
 import tpf.dat.Canon;
 import tpf.dat.CanonListing;
+import tpf.dat.ManagerOp;
 import tpf.gui.ttf.NotationFonts;
 import tpf.gui.win.AboutDialog;
 import usr.dat.ttf.LilypondFontBrowser;
 
 public class GlobalInfoMenu extends StandardMenu {
-  final Manager manager = new Manager(getClass());
+  // final Manager manager = new Manager(getClass());
   // ObjProp: 1 string
   final Manager user = Local.getInstance().getUserManager(getClass());
 
@@ -85,12 +86,13 @@ public class GlobalInfoMenu extends StandardMenu {
         user.setProperty("Keywords", text);
         user.manifest();
         final String search = text.replace(' ', '+');
-        for (String string : manager.execute)
-          try {
+        File file = new File("get" + File.separator + "properties", GlobalInfoMenu.class.getName() + ".properties");
+        try {
+          for (String string : ManagerOp.lines(file))
             DesktopHelper.browse(string.replace("@STRING", search));
-          } catch (Exception exception) {
-            // ---
-          }
+        } catch (Exception exception) {
+          // ---
+        }
         jPopupMenu.setVisible(false);
       });
       jPopupMenu.add(jTextField);

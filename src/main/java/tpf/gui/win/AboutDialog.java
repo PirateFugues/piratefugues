@@ -16,11 +16,11 @@ import javax.swing.JLabel;
 import javax.swing.JTextArea;
 import javax.swing.WindowConstants;
 
-import sys.Manager;
 import sys.gui.ComponentFactory;
 import sys.gui.WindowAncestor;
 import tpf.Local;
 import tpf.LocalStatics;
+import tpf.Manager;
 import tpf.ThePirateFugues;
 import tpf.gui.DecorativePanel;
 

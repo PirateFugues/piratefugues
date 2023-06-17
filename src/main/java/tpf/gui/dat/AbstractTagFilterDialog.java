@@ -20,10 +20,10 @@ import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingConstants;
 import javax.swing.WindowConstants;
 
-import sys.Manager;
 import sys.gui.ComponentFactory;
 import sys.gui.WindowAncestor;
 import tpf.Local;
+import tpf.Manager;
 import tpf.dat.Musedata;
 import tpf.dat.Tag;
 import tpf.gui.DecorativePanel;

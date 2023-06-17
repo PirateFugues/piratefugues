@@ -9,7 +9,7 @@ import java.io.Writer;
 import eng.Division;
 import eng.KeyMode;
 import eng.KeySignature;
-import sys.Manager;
+import tpf.Manager;
 import tpf.eng.mus.Score;
 
 public class MidiProperties {
