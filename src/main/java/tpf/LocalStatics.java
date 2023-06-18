@@ -5,9 +5,10 @@ import java.io.File;
 
 import ch.alpine.tensor.ext.HomeDirectory;
 
-public class LocalStatics {
+public enum LocalStatics {
+  ;
   public static String getCredits() {
-    return "code by jph, artwork and sound by mm, 2003\u20132016";
+    return "code by jph, artwork and sound by mm, 2003\u20132016\u20132023";
   }
 
   public static String getLink() {

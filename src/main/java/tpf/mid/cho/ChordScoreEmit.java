@@ -23,6 +23,7 @@ import eng.Note;
 import eng.Tone;
 import eng.Torrent;
 import eng.Triad;
+import eng.Voice;
 import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.hrm.ScoreChords;
 import tpf.eng.hrm.Theory;
@@ -30,7 +31,6 @@ import tpf.eng.hrm.TheoryType;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreJoint;
 import tpf.eng.mus.ScoreJoint1;
-import tpf.eng.mus.Voice;
 import tpf.eng.sca.FiguredTones;
 import tpf.eng.sca.HeptaCoverage;
 

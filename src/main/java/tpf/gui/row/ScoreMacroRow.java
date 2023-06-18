@@ -9,9 +9,9 @@ import java.util.Map.Entry;
 
 import eng.Note;
 import eng.Torrent;
+import eng.Voice;
 import sys.mat.IntRange;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.mus.Voice;
 
 class PitchSystem {
   int transpose = 0;

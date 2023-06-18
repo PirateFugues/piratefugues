@@ -5,10 +5,10 @@ import java.util.Map.Entry;
 
 import eng.ScoreEntry;
 import eng.Torrent;
+import eng.Voice;
 import tpf.dat.Tag;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.Voice;
 import tpf.gui.TicksRange;
 import tpf.plg.Plugin;
 import tpf.prj.mat.ItemMatcher;

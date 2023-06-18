@@ -13,10 +13,10 @@ import eng.Division;
 import eng.Natur;
 import eng.Note;
 import eng.ScoreArray;
+import eng.Voice;
 import sys.mat.IntRange;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreArrays;
-import tpf.eng.mus.Voice;
 import tpf.eng.mus.VoiceBuffer;
 
 public class Duplicates {

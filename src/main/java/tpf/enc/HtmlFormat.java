@@ -8,12 +8,12 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 
 import ch.alpine.bridge.io.HtmlUtf8;
+import eng.Voice;
 import sys.col.Colors;
 import sys.gui.ImageExport;
 import sys.mat.IntRange;
 import tpf.LocalStatics;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.Voice;
 import tpf.gui.Offscreen;
 import tpf.plg.Plugin;
 

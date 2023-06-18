@@ -27,7 +27,7 @@ public class TagDatabaseOverview extends OverviewHtml {
     appendln("<tr>"); // border=1
     appendln("<td>format");
     appendln("<td>tag");
-    for (TagDatabase tagDatabase : TagDatabases.values()) {
+    for (TagDatabase tagDatabase : TagDatabases.all()) {
       String myString = tagDatabase.getClass().getSimpleName();
       appendln("<td>" + myString.substring(0, myString.length() - 8));
     }
@@ -39,7 +39,7 @@ public class TagDatabaseOverview extends OverviewHtml {
     appendln("<tr>");
     appendln("<td width='100px;'>" + tag.getEncoding());
     appendln("<td width='150px;'><b>" + tag.title + "</b>");
-    for (TagDatabase tagDatabase : TagDatabases.values()) {
+    for (TagDatabase tagDatabase : TagDatabases.all()) {
       String string = "";
       boolean flag = false;
       double sat = 0.33;

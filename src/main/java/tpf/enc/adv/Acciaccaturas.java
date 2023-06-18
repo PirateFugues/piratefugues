@@ -9,9 +9,9 @@ import eng.Hepta;
 import eng.HeptatonicScale;
 import eng.Melody;
 import eng.Note;
-import tpf.eng.mus.Ornament;
+import eng.Ornament;
+import eng.Voice;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.Voice;
 import tpf.eng.sca.HeptaCoverage;
 import tpf.utl.Timescale;
 

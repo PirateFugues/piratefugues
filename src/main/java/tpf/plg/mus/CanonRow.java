@@ -14,13 +14,13 @@ import ch.alpine.bridge.awt.LazyMouseListener;
 import tpf.dat.Canon;
 import tpf.dat.CanonMenu;
 import tpf.dat.ScoreIO;
+import tpf.dep.SpinnerLabelOld;
 import tpf.eng.mod.TagModel;
-import tpf.gui.SpinnerLabel;
 import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
 
 class CanonRow extends PanelGrid {
-  SpinnerLabel<Canon> spinnerLabel = new SpinnerLabel<>();
+  SpinnerLabelOld<Canon> spinnerLabel = new SpinnerLabelOld<>();
 
   CanonRow(MusedataPlugin musedataPlugin) {
     super(1);

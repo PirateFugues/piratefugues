@@ -3,9 +3,9 @@ package tpf.utl;
 
 import java.util.Optional;
 
+import eng.Voice;
 import sys.mat.MapOperations;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.Voice;
 
 public class Timeshift {
   /** shifts all torrents in voice by ticks

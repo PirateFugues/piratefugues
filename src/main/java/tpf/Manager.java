@@ -214,6 +214,7 @@ public class Manager {
     return myDefault;
   }
 
+  @Deprecated
   public Dimension getDimension(String string, Dimension myDimension) {
     List<Integer> list = getListInteger(string, new ArrayList<>());
     try {

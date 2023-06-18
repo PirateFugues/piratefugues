@@ -9,7 +9,7 @@ import javax.swing.JPanel;
 import javax.swing.JToolBar;
 
 import sys.gui.ComponentFactory;
-import tpf.gui.SpinnerLabel;
+import tpf.dep.SpinnerLabelOld;
 import tpf.utl.ext.Pianoteq;
 
 public class PianoteqPresetEditor extends DefaultPianoEditor {
@@ -38,7 +38,7 @@ public class PianoteqPresetEditor extends DefaultPianoEditor {
       jToolBar.addSeparator();
       {
         jToolBar.add(ComponentFactory.getJLabel("", "icon.fqs.png", "sampling rate", 16));
-        SpinnerLabel<Integer> spinnerLabel = new SpinnerLabel<>(myType -> getPianoteqPreset().rate = myType);
+        SpinnerLabelOld<Integer> spinnerLabel = new SpinnerLabelOld<>(myType -> getPianoteqPreset().rate = myType);
         spinnerLabel.setArray(41000, 48000);
         spinnerLabel.setValueSafe(getPianoteqPreset().rate);
         spinnerLabel.addToComponentReduced(jToolBar, new Dimension(55, 28), "sampling rate");

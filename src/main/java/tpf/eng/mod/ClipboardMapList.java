@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
+import eng.ClipboardMap;
+
 public class ClipboardMapList<Type> {
   private final List<ClipboardMap<Type>> list = new ArrayList<>();
 

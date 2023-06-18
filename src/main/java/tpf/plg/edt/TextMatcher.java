@@ -5,12 +5,12 @@ import java.awt.Point;
 import java.util.NavigableMap;
 
 import eng.ScoreEntry;
+import eng.Voice;
 import tpf.dat.Tag;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.LyricString;
 import tpf.eng.mus.LyricsFormatter;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.Voice;
 import tpf.gui.StringInputDialog;
 import tpf.gui.TicksRange;
 import tpf.prj.mat.ItemMatcher;

@@ -5,12 +5,12 @@ import java.util.Map.Entry;
 import java.util.Optional;
 
 import eng.Torrent;
+import eng.Voice;
 import sys.mat.Ratio;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.sum.OverviewHtml;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.Voice;
 import tpf.gui.MeasureCounter;
 import tpf.utl.Normalization;
 import tpf.utl.fac.MotifExtraction;

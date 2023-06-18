@@ -17,6 +17,7 @@ import eng.FiguredBass;
 import eng.Meter;
 import eng.Triad;
 import eng.TriadFormat;
+import eng.Voice;
 import sys.io.XmlReader;
 import sys.io.XmlWriter;
 import sys.mat.IntRange;
@@ -24,7 +25,6 @@ import tpf.ThePirateFugues;
 import tpf.enc.ExportOptions;
 import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.Voice;
 import tpf.eng.tri.ChromaticFormat;
 import tpf.eng.tri.MusicXmlChords;
 

@@ -16,14 +16,14 @@ import eng.Hepta;
 import eng.KeyMode;
 import eng.KeySignature;
 import eng.Notes;
+import eng.Ornament;
 import eng.ScoreEntry;
 import eng.Torrent;
 import eng.Triad;
+import eng.Voice;
 import tpf.Manager;
 import tpf.dat.ManagerOp;
-import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.Voice;
 import tpf.plg.edt.UniformFlatten;
 
 class NativeReader {

@@ -6,7 +6,7 @@ import java.util.function.Consumer;
 
 import eng.Note;
 import eng.Torrent;
-import tpf.eng.mus.Voice;
+import eng.Voice;
 import tpf.eng.mus.VoiceBuffer;
 
 public class UniformFlatten implements Consumer<Voice> {

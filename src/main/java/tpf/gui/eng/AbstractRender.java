@@ -19,10 +19,10 @@ import ch.alpine.tensor.num.Numerator;
 import eng.Clef;
 import eng.Dynamics;
 import eng.Note;
+import eng.Ornament;
 import eng.Stem;
 import sys.col.Colors;
 import sys.gui.GlyphLayout2;
-import tpf.eng.mus.Ornament;
 
 public abstract class AbstractRender {
   private static final float[] paint_fractions = { 0.0f, 1.0f };

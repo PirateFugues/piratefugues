@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map.Entry;
 
 import eng.Torrent;
-import tpf.eng.mus.Voice;
+import eng.Voice;
 import tpf.syn.Tower;
 
 /** helps to detect onset of material from the repertoire */

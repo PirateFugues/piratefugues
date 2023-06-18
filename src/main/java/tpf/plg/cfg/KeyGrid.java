@@ -16,6 +16,7 @@ import javax.swing.JPopupMenu;
 import javax.swing.JToggleButton;
 import javax.swing.SwingConstants;
 
+import ch.alpine.bridge.swing.SpinnerLabel;
 import ch.alpine.bridge.swing.SpinnerListener;
 import eng.KeyMode;
 import eng.KeySignature;
@@ -27,22 +28,22 @@ import sys.gui.StandardMenu;
 import tpf.dat.DiatonicDatabase;
 import tpf.dat.KeyModeDatabase;
 import tpf.dat.Tag;
+import tpf.dep.SpinnerLabelOld;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.TagModel;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreOps;
 import tpf.eng.sca.Transpose;
-import tpf.gui.SpinnerLabel;
 import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
 import tpf.prj.bas.Conditioner;
 
 class KeyGrid extends PanelGrid {
-  SpinnerLabel<KeySignature> spinnerKeySignature = new SpinnerLabel<>();
+  SpinnerLabel<KeySignature> spinnerKeySignature = SpinnerLabel.of(KeySignature.values());
   JLabel jLabelAccidentals = new JLabel("", SwingConstants.CENTER);
-  SpinnerLabel<KeyMode> spinnerKeyMode = new SpinnerLabel<>();
+  SpinnerLabel<KeyMode> spinnerKeyMode = SpinnerLabel.of(KeyMode.values());
   // ---
-  SpinnerLabel<Integer> spinnerTranspose = new SpinnerLabel<>(myType -> {
+  SpinnerLabelOld<Integer> spinnerTranspose = new SpinnerLabelOld<>(myType -> {
     scoreModel.transpose = myType;
     updateLabels();
     scoreModel.requestTickedRepaint();
@@ -77,7 +78,6 @@ class KeyGrid extends PanelGrid {
           }
         });
         spinnerKeySignature.setCyclic(true);
-        spinnerKeySignature.setArray(KeySignature.values());
         spinnerKeySignature.addToComponentReduced(jPanel, new Dimension(25, 28), "key signature");
       }
       {
@@ -98,7 +98,6 @@ class KeyGrid extends PanelGrid {
           scoreModel.updateCadenceLabels();
           scoreModel.requestTickedRepaint();
         });
-        spinnerKeyMode.setArray(KeyMode.values());
         spinnerKeyMode.addToComponentReduced(jPanel, new Dimension(65, 28), "key modus");
       }
       jPanel.add(LayoutUtils.getSeparator());
@@ -176,8 +175,8 @@ class KeyGrid extends PanelGrid {
   }
 
   private void updateLabels() {
-    spinnerKeySignature.setValueSafe(scoreModel.myScore.keySignature);
-    spinnerKeyMode.setValueSafe(scoreModel.myScore.keyMode);
+    spinnerKeySignature.setValue(scoreModel.myScore.keySignature);
+    spinnerKeyMode.setValue(scoreModel.myScore.keyMode);
     jLabelAccidentals.setText(scoreModel.myScore.keySignature.getAccidentalsUnicode());
     spinnerTranspose.setValueSafe(scoreModel.transpose);
   }

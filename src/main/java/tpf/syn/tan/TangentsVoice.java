@@ -10,7 +10,7 @@ import java.util.TreeSet;
 import eng.Division;
 import eng.Note;
 import eng.Torrent;
-import tpf.eng.mus.Voice;
+import eng.Voice;
 import tpf.plg.edt.UniformFlatten;
 
 public class TangentsVoice {

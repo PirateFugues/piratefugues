@@ -4,6 +4,7 @@ package tpf.mid.gui;
 import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
 
 import javax.sound.midi.MidiDevice;
 import javax.sound.midi.MidiSystem;
@@ -14,6 +15,9 @@ import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 import javax.swing.JRadioButtonMenuItem;
 
+import ch.alpine.bridge.awt.WindowClosed;
+import ch.alpine.bridge.ref.util.DialogFieldsEditor;
+import ch.alpine.bridge.ref.util.ObjectProperties;
 import mid.MidiDevices;
 import mid.MidiIn;
 import mid.MidiOut;
@@ -22,6 +26,9 @@ import sys.gui.ComponentFactory;
 import sys.gui.StandardMenu;
 import tpf.CommonFileChooser;
 import tpf.GlobalSwitch;
+import tpf.Local;
+import tpf.LocalItem;
+import tpf.MidiFileSelection;
 import tpf.ThePirateFugues;
 import tpf.mid.seq.MidiListings;
 import tpf.mid.seq.MidiSafemode;
@@ -121,15 +128,25 @@ public class MidiMenu extends StandardMenu {
     {
       JMenuItem jMenuItem = new JMenuItem("playback file", ComponentFactory.getIcon("icon.mid.png"));
       jMenuItem.setToolTipText("send midi sequence of file to midi out device");
-      CommonFileChooser commonFileChooser = CommonFileChooser.forMidi(file -> {
-        MidiLocal.INSTANCE.getMidiOutput().stopSequencers();
-        try {
-          MidiLocal.INSTANCE.getMidiOutput().startSequence(MidiSystem.getSequence(file));
-        } catch (Exception myException) {
-          myException.printStackTrace();
-        }
+      jMenuItem.addActionListener(action -> {
+        File propFile = new File(Local.getInstance().getBranch(LocalItem.USER, "properties"), "playmidi.properties");
+        MidiFileSelection midiFileSelection = ObjectProperties.tryLoad(new MidiFileSelection(), propFile);
+        DialogFieldsEditor dialogFieldsEditor = DialogFieldsEditor.show(jMenuItem, "MidiFileSelection", midiFileSelection);
+        WindowClosed.runs(dialogFieldsEditor, () -> {
+          if (dialogFieldsEditor.getSelection().isPresent()) {
+            File file = midiFileSelection.file;
+            if (file.isFile()) {
+              ObjectProperties.trySave(midiFileSelection, propFile);
+              MidiLocal.INSTANCE.getMidiOutput().stopSequencers();
+              try {
+                MidiLocal.INSTANCE.getMidiOutput().startSequence(MidiSystem.getSequence(file));
+              } catch (Exception exception) {
+                exception.printStackTrace();
+              }
+            }
+          }
+        });
       });
-      commonFileChooser.addActionListenerTo(jMenuItem);
       jPopupMenu.add(jMenuItem);
     }
     {

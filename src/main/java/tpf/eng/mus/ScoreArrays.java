@@ -10,6 +10,7 @@ import eng.Note;
 import eng.Pitch;
 import eng.ScoreArray;
 import eng.Torrent;
+import eng.Voice;
 import sys.mat.IntRange;
 
 public enum ScoreArrays {

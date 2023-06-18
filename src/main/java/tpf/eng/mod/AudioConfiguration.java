@@ -3,7 +3,7 @@ package tpf.eng.mod;
 
 import java.util.List;
 
-import tpf.eng.mus.Voice;
+import eng.Voice;
 
 // class design still not optimal !
 public class AudioConfiguration {

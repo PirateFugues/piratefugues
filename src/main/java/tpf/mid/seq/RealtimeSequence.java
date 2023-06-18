@@ -9,9 +9,9 @@ import javax.sound.midi.Track;
 
 import eng.Note;
 import eng.Torrent;
+import eng.Voice;
 import mid.Midi;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.Voice;
 
 public class RealtimeSequence extends MidiSequence {
   public static RealtimeSequence create(Score score, List<Voice> voices) {

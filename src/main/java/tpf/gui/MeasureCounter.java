@@ -3,8 +3,8 @@ package tpf.gui;
 
 import java.util.Optional;
 
+import ch.alpine.bridge.lang.FriendlyFormat;
 import ch.alpine.tensor.RationalScalar;
-import sys.mat.SomePretty;
 import tpf.eng.mus.Score;
 
 public class MeasureCounter {
@@ -55,7 +55,7 @@ public class MeasureCounter {
   }
 
   public String textLocation(int ticks) {
-    return "m. " + SomePretty.toHighSchoolString(RationalScalar.of(ticks, measure));
+    return "m. " + FriendlyFormat.toHighSchoolString(RationalScalar.of(ticks, measure));
   }
 
   public String textInterval(TicksRange ticksRange) {

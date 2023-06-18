@@ -10,9 +10,9 @@ import javax.swing.SwingConstants;
 
 import ch.alpine.tensor.img.Hue;
 import sys.gui.ComponentFactory;
+import tpf.dep.SpinnerLabelOld;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.sub.InlaySubscriber;
-import tpf.gui.SpinnerLabel;
 import tpf.plg.ConditionPlugin;
 import tpf.plg.edt.FiguredBassRow;
 import tpf.syn.Inlay;
@@ -120,7 +120,7 @@ public class InlayPlugin extends ConditionPlugin {
     // }
     {
       // "melody search type"
-      SpinnerLabel<TorrentMatchers> spinnerLabel = new SpinnerLabel<>(myTorrentMatchers -> scoreModel.torrentMatchers = myTorrentMatchers);
+      SpinnerLabelOld<TorrentMatchers> spinnerLabel = new SpinnerLabelOld<>(myTorrentMatchers -> scoreModel.torrentMatchers = myTorrentMatchers);
       spinnerLabel.addSpinnerListener(myTorrentMatchers -> spinnerLabel.setToolTipText(myTorrentMatchers.myToolTip));
       spinnerLabel.setArray(TorrentMatchers.values());
       spinnerLabel.setValueSafe(scoreModel.torrentMatchers);

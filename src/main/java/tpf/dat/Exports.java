@@ -19,6 +19,7 @@ import java.util.function.BiFunction;
 import javax.imageio.ImageIO;
 import javax.sound.midi.Sequence;
 
+import eng.Voice;
 import sys.Filename;
 import sys.ProcessManager;
 import sys.col.ImageConvert;
@@ -36,7 +37,6 @@ import tpf.eng.mod.AudioConfiguration;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.TagModel;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.Voice;
 import tpf.gui.dat.ExportOptionsDialog;
 import tpf.mid.seq.MidiListings;
 import tpf.mid.seq.MidiSequence;

@@ -15,9 +15,9 @@ import eng.Natur;
 import eng.Note;
 import eng.Torrent;
 import eng.Triad;
+import eng.Voice;
 import sys.mat.IntRange;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.Voice;
 
 public abstract class ChordScore {
   protected int pitch_mean = 0;

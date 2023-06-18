@@ -8,12 +8,12 @@ import java.util.HashMap;
 import java.util.Map;
 
 import eng.Dynamics;
+import eng.Ornament;
 import sys.Filename;
 import sys.gui.GlyphLayout2;
 import sys.mat.IntRange;
 import sys.svg.SvgFont;
 import tpf.Manager;
-import tpf.eng.mus.Ornament;
 import tpf.gui.eng.HeadType;
 
 public abstract class NotationFont extends SvgFont {

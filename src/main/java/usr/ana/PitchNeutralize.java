@@ -8,6 +8,7 @@ import java.io.File;
 import java.util.EnumSet;
 
 import eng.KeyMode;
+import eng.Voice;
 import sys.col.Colors;
 import sys.gui.ImageExport;
 import sys.mat.IntRange;
@@ -16,7 +17,6 @@ import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.Voice;
 import tpf.gui.eng.NoteFlavor;
 import tpf.gui.win.AbstractFrame;
 import tpf.gui.win.WindowType;

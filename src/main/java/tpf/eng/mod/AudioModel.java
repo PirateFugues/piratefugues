@@ -24,9 +24,11 @@ import eng.Joint;
 import eng.KeySignature;
 import eng.Link;
 import eng.Note;
+import eng.Ornament;
 import eng.ScoreEntry;
 import eng.Torrent;
 import eng.Triad;
+import eng.Voice;
 import mid.Midi;
 import mid.rmi.MidiLocal;
 import sys.mat.IntRange;
@@ -34,11 +36,9 @@ import sys.mat.IntRanges;
 import sys.mat.TwoLists;
 import tpf.HcSvntDracones;
 import tpf.Manager;
-import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreJoint;
 import tpf.eng.mus.ScoreJoint1;
-import tpf.eng.mus.Voice;
 import tpf.eng.sub.AudioSubscriber;
 import tpf.eng.sub.InlaySubscriber;
 import tpf.gui.TicksRange;
@@ -356,7 +356,7 @@ public class AudioModel {
             if (playshake && ornament != null) {
               if (ornament.equals(Ornament.Fermata))
                 fermatas.union(new IntRange(noteEntry.next_ticks, noteEntry.next_ticks + noteEntry.next_note.getTicks()));
-              final int unit = ornament.getUnit(factor, scoreModel.myScore);
+              final int unit = ornament.getUnit(factor, scoreModel.myScore.quarter, scoreModel.myScore.atom);
               if (canConvert(scoreModel.myScore, noteEntry.next_note.getTicks(), ornament))
                 try {
                   HeptatonicScale heptatonicScale = scoreModel.myScore.keySignature.diatonicScale();
@@ -552,7 +552,7 @@ public class AudioModel {
   }
 
   private static boolean canConvert(Score score, int ticks, Ornament ornament) {
-    final int unit = ornament.getUnit(factor, score);
+    final int unit = ornament.getUnit(factor, score.quarter, score.atom);
     return ornament.canConvert(ticks, unit);
   }
 

@@ -4,13 +4,13 @@ package usr.pub.sch;
 import java.util.Set;
 import java.util.TreeSet;
 
+import eng.Ornament;
+import eng.Voice;
 import sys.mat.IntRange;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.Voice;
 
 class SchemelliSongsIndex {
   final Musedata myBwv = Musedata.of("Bach_SchemellisSongs");

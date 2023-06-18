@@ -9,11 +9,11 @@ import javax.swing.JPanel;
 import ch.alpine.tensor.Scalar;
 import sys.gui.ComponentFactory;
 import tpf.dat.Tag;
+import tpf.dep.SpinnerLabelOld;
 import tpf.eng.mod.AudioModel;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.TagModel;
 import tpf.eng.mus.Score;
-import tpf.gui.SpinnerLabel;
 import tpf.mid.gui.ControlBPM;
 import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
@@ -45,7 +45,7 @@ class TempoGrid extends PanelGrid {
       JPanel jPanel = addPanel();
       jPanel.add(ComponentFactory.getJLabel("Trill", "icon.mor.png", "tempo of ornaments", firstLabelWidth));
       {
-        SpinnerLabel<Scalar> spinnerLabel = new SpinnerLabel<>(type -> {
+        SpinnerLabelOld<Scalar> spinnerLabel = new SpinnerLabelOld<>(type -> {
           scoreModel.myScore.atom = type;
           /** notes might be convertible/non-convertible */
           scoreModel.requestTickedRepaint();
@@ -60,7 +60,7 @@ class TempoGrid extends PanelGrid {
       JPanel jPanel = addPanel();
       jPanel.add(ComponentFactory.getJLabel("Fermata", "icon.frm.png", "effect of fermatas on tempo", firstLabelWidth));
       {
-        SpinnerLabel<Scalar> spinnerLabel = new SpinnerLabel<>(myFraction -> audioModel.fermataFraction = myFraction);
+        SpinnerLabelOld<Scalar> spinnerLabel = new SpinnerLabelOld<>(myFraction -> audioModel.fermataFraction = myFraction);
         spinnerLabel.setList(AudioModel.fermataFractions);
         spinnerLabel.setValueSafe(audioModel.fermataFraction);
         spinnerLabel.addToComponentReduced(jPanel, new Dimension(35, 28), "effect of fermatas on tempo");
@@ -69,13 +69,13 @@ class TempoGrid extends PanelGrid {
       // ---
       jPanel.add(ComponentFactory.getJLabel("Ritard.", "icon.pc2.png", "ritardando", firstLabelWidth));
       {
-        SpinnerLabel<Integer> spinnerLabel = new SpinnerLabel<>(myInteger -> audioModel.ritardandoMeasures = myInteger);
+        SpinnerLabelOld<Integer> spinnerLabel = new SpinnerLabelOld<>(myInteger -> audioModel.ritardandoMeasures = myInteger);
         spinnerLabel.setStream(IntStream.range(0, 10 + 1).boxed()); // setStream(IntStream.rangeClosed(0, 10).boxed());
         spinnerLabel.setValueSafe(audioModel.ritardandoMeasures);
         spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), "ritardando (counting half measures)");
       }
       {
-        SpinnerLabel<Integer> spinnerLabel = new SpinnerLabel<>(myInteger -> audioModel.ritardandoReduction = myInteger);
+        SpinnerLabelOld<Integer> spinnerLabel = new SpinnerLabelOld<>(myInteger -> audioModel.ritardandoReduction = myInteger);
         spinnerLabel.setStream(IntStream.range(0, 10 + 1).boxed()); // setStream(IntStream.rangeClosed(0, 10).boxed());
         spinnerLabel.setValueSafe(audioModel.ritardandoReduction);
         spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), "rate of tempo reduction");

@@ -11,12 +11,12 @@ import javax.swing.JButton;
 import javax.swing.JToggleButton;
 import javax.swing.JToolBar;
 
+import ch.alpine.bridge.swing.SpinnerLabel;
 import ch.alpine.bridge.swing.SpinnerListener;
 import sys.gui.ComponentFactory;
 import sys.mat.IntRange;
 import tpf.dat.cad.CadenceSheaf;
 import tpf.eng.hrm.Theory;
-import tpf.gui.SpinnerLabel;
 import tpf.plg.PlainPlugin;
 
 public final class CadencePlugin extends PlainPlugin {
@@ -42,7 +42,7 @@ public final class CadencePlugin extends PlainPlugin {
       jToolBar.add(jToggleButton);
     }
     {
-      SpinnerLabel<Integer> spinnerLabel = new SpinnerLabel<>();
+      SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.range(3, CadenceSheaf.maxlength + 1).boxed().toList());
       {
         SpinnerListener<Integer> spinnerListener = new SpinnerListener<>() {
           @Override
@@ -53,9 +53,8 @@ public final class CadencePlugin extends PlainPlugin {
         };
         spinnerLabel.addSpinnerListener(spinnerListener);
       }
-      spinnerLabel.setStream(IntStream.range(3, CadenceSheaf.maxlength + 1).boxed()); // setStream(IntStream.rangeClosed(3,
-                                                                                      // CadenceSheaf.maxlength).boxed());
-      spinnerLabel.setValueSafe(scoreModel.cadenceModel.maxLength);
+      // CadenceSheaf.maxlength).boxed());
+      spinnerLabel.setValue(scoreModel.cadenceModel.maxLength);
       spinnerLabel.addToComponentReduced(jToolBar, new Dimension(35, 28), "max. length of cadences in search result");
     }
     {

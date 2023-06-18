@@ -20,11 +20,11 @@ import eng.Joint;
 import eng.Link;
 import eng.Note;
 import eng.Torrent;
+import eng.Voice;
 import mid.Midi;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreJoint;
 import tpf.eng.mus.ScoreJoint1;
-import tpf.eng.mus.Voice;
 
 /** sequencing optimized for playback with
  * 1) Propellerhead Reason 5;

@@ -10,10 +10,10 @@ import java.util.Map;
 import ch.alpine.tensor.RationalScalar;
 import ch.alpine.tensor.sca.Ceiling;
 import eng.Clef;
+import eng.Voice;
 import sys.mat.IntRange;
 import sys.mat.Ratio;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.Voice;
 
 public class Stylist {
   public static void defaultStyle(Score myScore) {

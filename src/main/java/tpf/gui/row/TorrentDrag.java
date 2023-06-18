@@ -4,8 +4,8 @@ package tpf.gui.row;
 import java.util.Map.Entry;
 
 import eng.Torrent;
+import eng.Voice;
 import sys.mat.IntRange;
-import tpf.eng.mus.Voice;
 
 class TorrentDrag {
   final Torrent torrent;

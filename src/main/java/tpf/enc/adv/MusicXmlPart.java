@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-import tpf.eng.mus.Voice;
+import eng.Voice;
 
 class MusicXmlPart {
   final MeasureChop myMeasureChop;

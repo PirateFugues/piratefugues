@@ -11,10 +11,10 @@ import javax.sound.midi.Track;
 
 import eng.Note;
 import eng.Torrent;
+import eng.Voice;
 import mid.Midi;
 import tpf.enc.MidiFormat;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.Voice;
 
 /** Each voice has own track and channel for convenient sheet reconstruction.
  * Note off events are stored in same track as note on events.

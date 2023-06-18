@@ -12,6 +12,7 @@ import eng.Pitch;
 import eng.ScoreArray;
 import eng.Tone;
 import eng.Torrent;
+import eng.Voice;
 import sys.mat.IntRange;
 import tpf.eng.sca.Heptas;
 

@@ -6,7 +6,7 @@ import java.util.List;
 
 import javax.swing.ImageIcon;
 
-import tpf.eng.mus.Ornament;
+import eng.Ornament;
 
 public abstract class OrnamentMenu extends EnumMenu<Ornament> {
   @Override

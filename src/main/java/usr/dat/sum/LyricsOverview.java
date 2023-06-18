@@ -7,6 +7,7 @@ import java.util.NavigableMap;
 
 import javax.swing.ImageIcon;
 
+import eng.Voice;
 import sys.gui.ComponentFactory;
 import sys.io.XmlWriter;
 import sys.mat.IntRange;
@@ -17,7 +18,6 @@ import tpf.dat.Tag;
 import tpf.dat.sum.OverviewHtml;
 import tpf.eng.mus.LyricsFormatter;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.Voice;
 import tpf.gui.dat.MusedataProgressBar;
 
 public class LyricsOverview extends CommonOverviewHtml {

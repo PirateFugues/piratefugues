@@ -12,11 +12,11 @@ import java.util.TreeMap;
 import eng.Note;
 import eng.ScoreArray;
 import eng.Torrent;
+import eng.Voice;
 import sys.mat.IntRange;
 import tpf.enc.Encoding;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreMerge;
-import tpf.eng.mus.Voice;
 
 /** arrangement for my friend Mathias Mueller, according to his idea
  * "[...] also zb 32+16tel midikanal1, 8tel+4tel midikanal2, halbe+ganze noten kanal3" */

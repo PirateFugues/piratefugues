@@ -9,7 +9,7 @@ import java.util.function.Consumer;
 import eng.Attributes;
 import eng.Note;
 import eng.Torrent;
-import tpf.eng.mus.Voice;
+import eng.Voice;
 import tpf.eng.mus.VoiceBuffer;
 
 /** joins adjacent notes if they have the same {@link Attributes} */

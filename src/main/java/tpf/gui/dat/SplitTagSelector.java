@@ -12,11 +12,11 @@ import javax.swing.JPanel;
 import ch.alpine.bridge.awt.LazyMouse;
 import tpf.dat.Musedata;
 import tpf.dat.Tag;
-import tpf.gui.SpinnerLabel;
+import tpf.dep.SpinnerLabelOld;
 
 public abstract class SplitTagSelector implements TagSelector {
   MusedataBox musedataBox = new MusedataBox();
-  public SpinnerLabel<Tag> spinnerLabel = new SpinnerLabel<>() {
+  public SpinnerLabelOld<Tag> spinnerLabel = new SpinnerLabelOld<>() {
     // @Override
     // public String stringFormat(Tag tag) {
     // return tag == null ? "" : tag.title;

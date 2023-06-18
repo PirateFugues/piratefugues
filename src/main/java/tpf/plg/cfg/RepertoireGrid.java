@@ -10,8 +10,8 @@ import javax.swing.JToggleButton;
 
 import sys.gui.ComponentFactory;
 import sys.gui.ConfirmDialog;
+import tpf.dep.SpinnerLabelOld;
 import tpf.eng.mod.ScoreModel;
-import tpf.gui.SpinnerLabel;
 import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
 import tpf.syn.var.Variation;
@@ -25,7 +25,7 @@ class RepertoireGrid extends PanelGrid {
       jPanel.add(ComponentFactory.getJLabel("Material", "plugin/icon.material.png", null, firstLabelWidth));
       {
         String toolTip = "material period depth";
-        SpinnerLabel<Integer> spinnerLabel = new SpinnerLabel<>(myType -> {
+        SpinnerLabelOld<Integer> spinnerLabel = new SpinnerLabelOld<>(myType -> {
           scoreModel.myScore.period = myType;
           // TODO this too much, but tangents has to be updated
           scoreModel.fireChange(0, scoreModel.myScore.ticks());
@@ -38,7 +38,7 @@ class RepertoireGrid extends PanelGrid {
       {
         // TODO material minimum length should be configurable
         String toolTip = "material minimum length/minimum entropy";
-        SpinnerLabel<Integer> spinnerLabel = new SpinnerLabel<>(myType -> {
+        SpinnerLabelOld<Integer> spinnerLabel = new SpinnerLabelOld<>(myType -> {
           // myScoreModel.myScore.period = myType;
           // myScoreModel.fireChange(0, myScoreModel.myScore.ticks());
         });

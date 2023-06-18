@@ -21,28 +21,28 @@ import eng.Divisions;
 import eng.Meter;
 import eng.Metric;
 import sys.gui.ComponentFactory;
+import tpf.dep.SpinnerLabelOld;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Score;
-import tpf.gui.SpinnerLabel;
 import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
 import tpf.utl.Timescale;
 import tpf.utl.TimescalePacker;
 
 class MeasureGrid extends PanelGrid {
-  SpinnerLabel<Integer> spinnerQuarter = new SpinnerLabel<>(type -> {
+  SpinnerLabelOld<Integer> spinnerQuarter = new SpinnerLabelOld<>(type -> {
     scoreModel.myScore.quarter = type;
     scoreModel.notifyMeasureSubscribers();
     scoreModel.fireChange(0, 0);
   });
-  SpinnerLabel<Integer> spinnerMeasure = new SpinnerLabel<>(type -> {
+  SpinnerLabelOld<Integer> spinnerMeasure = new SpinnerLabelOld<>(type -> {
     recomputeDivision(type);
     scoreModel.notifyMeasureSubscribers();
     scoreModel.fireChange(0, 0);
   });
   final List<String> allDivisionsString = new ArrayList<>(); // filled based on measure
   List<Division> allDivisions; // filled based on measure
-  SpinnerLabel<String> spinnerDivision = new SpinnerLabel<>();
+  SpinnerLabelOld<String> spinnerDivision = new SpinnerLabelOld<>();
   // ---
   final JLabel jLabelMeter = new JLabel("", SwingConstants.CENTER);
   final JLabel jLabelDivision = new JLabel();
@@ -102,7 +102,7 @@ class MeasureGrid extends PanelGrid {
       jPanel.add(ComponentFactory.getJLabel("Append", "icon.bon.png", "number of measures to append", firstLabelWidth));
       {
         // calls setZoom probably because of scroll bar
-        SpinnerLabel<Integer> spinnerLabel = new SpinnerLabel<>(myInteger -> {
+        SpinnerLabelOld<Integer> spinnerLabel = new SpinnerLabelOld<>(myInteger -> {
           scoreModel.setBlank(myInteger);
           abstractPlugin.abstractFrame.setZoom(abstractPlugin.abstractFrame.zoom);
         });

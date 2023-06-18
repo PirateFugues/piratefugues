@@ -9,7 +9,9 @@ import java.util.stream.Collectors;
 import eng.Dynamics;
 import eng.FiguredBass;
 import eng.Note;
+import eng.Ornament;
 import eng.ScoreEntry;
+import eng.Voice;
 
 public class ScoreBuffer {
   private SortedMap<Integer, VoiceBuffer> sortedMap = new TreeMap<>();

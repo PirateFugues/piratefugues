@@ -5,11 +5,11 @@ import java.util.Map.Entry;
 import java.util.Set;
 
 import eng.Note;
+import eng.Ornament;
 import eng.ScoreEntry;
+import eng.Voice;
 import tpf.dat.Tag;
-import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.Voice;
 import tpf.gui.TicksRange;
 import tpf.prj.mat.ItemMatcher;
 

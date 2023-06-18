@@ -6,6 +6,7 @@ import java.awt.Dimension;
 import javax.swing.JComponent;
 import javax.swing.JToolBar;
 
+import ch.alpine.bridge.swing.SpinnerLabel;
 import ch.alpine.bridge.swing.SpinnerListener;
 import sys.mat.IntRange;
 
@@ -14,11 +15,10 @@ public class ZoomSpinner {
   // ---
 
   private ZoomSpinner(JComponent jToolBar, int zoom, SpinnerListener<Integer> spinnerListener) {
-    SpinnerLabel<Integer> spinnerLabel = new SpinnerLabel<>();
+    SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(zoom_max.toList());
     spinnerLabel.addSpinnerListener(spinnerListener);
-    spinnerLabel.setList(zoom_max.toList());
-    spinnerLabel.addToComponentReduced(jToolBar, new Dimension(20, 28), "zoom");
-    spinnerLabel.setValueSafe(zoom);
+    spinnerLabel.addToComponentReduced(jToolBar, new Dimension(40, 28), "zoom");
+    spinnerLabel.setValue(zoom);
   }
 
   public static void install(JToolBar jToolBar, int zoom, SpinnerListener<Integer> spinnerListener) {

@@ -15,7 +15,7 @@ import eng.Divisions;
 import eng.KeySignature;
 import eng.Note;
 import eng.Notes;
-import tpf.eng.mus.Ornament;
+import eng.Ornament;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreBuffer;
 import tpf.utl.Stylist;

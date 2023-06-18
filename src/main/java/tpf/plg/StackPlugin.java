@@ -3,15 +3,16 @@ package tpf.plg;
 
 import java.awt.Dimension;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Stack;
 
 import javax.swing.JButton;
 import javax.swing.JToggleButton;
 import javax.swing.JToolBar;
 
+import ch.alpine.bridge.swing.SpinnerLabel;
 import sys.gui.ComponentFactory;
 import tpf.eng.sub.StackSubscriber;
-import tpf.gui.SpinnerLabel;
 import tpf.syn.Tower;
 import tpf.syn.bld.ConditionBuilder;
 import tpf.syn.bld.StackBuilder;
@@ -59,9 +60,10 @@ public abstract class StackPlugin extends ConditionPlugin {
     getStackBuilder().stackSubscribers.add(stackSubscriber);
     // ---
     {
-      SpinnerLabel<Integer> spinnerLabel = new SpinnerLabel<>(myInteger -> getStackBuilder().abort_on = myInteger);
-      spinnerLabel.setList(Arrays.asList(1000, 2000, 4000, 8000, 16000, 32000));
-      spinnerLabel.setValueSafe(getStackBuilder().abort_on);
+      List<Integer> list = Arrays.asList(1000, 2000, 4000, 8000, 16000, 32000);
+      SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(list);
+      spinnerLabel.addSpinnerListener(myInteger -> getStackBuilder().abort_on = myInteger);
+      spinnerLabel.setValue(getStackBuilder().abort_on);
       spinnerLabel.addToComponentReduced(jToolBar, new Dimension(55, 28), "threshold");
     }
     {

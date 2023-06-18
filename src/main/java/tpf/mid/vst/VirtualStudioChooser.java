@@ -16,8 +16,8 @@ import javax.swing.SwingConstants;
 
 import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.awt.LazyMouseListener;
+import ch.alpine.bridge.swing.SpinnerLabel;
 import sys.col.Colors;
-import tpf.gui.SpinnerLabel;
 
 public class VirtualStudioChooser {
   static final int spinner_width = 160;
@@ -32,7 +32,7 @@ public class VirtualStudioChooser {
       super.paintComponent(graphics);
     }
   };
-  public SpinnerLabel<VirtualStudio> spinnerLabel = new SpinnerLabel<>();
+  public SpinnerLabel<VirtualStudio> spinnerLabel = SpinnerLabel.of(VirtualStudios.values());
   JLabel description = new JLabel();
   JLabel subtext = new JLabel();
   private final int gap;
@@ -87,7 +87,7 @@ public class VirtualStudioChooser {
       {
         spinnerLabel.setMenuEnabled(false);
         spinnerLabel.addSpinnerListener(myType -> updateGui());
-        spinnerLabel.setList(VirtualStudios.values());
+        // spinnerLabel.setList(VirtualStudios.values());
         spinnerLabel.addToComponentReduced(jPanel, new Dimension(spinner_width, 28), "instrument selector");
         // ---
         new LazyMouse(new LazyMouseListener() {
@@ -102,7 +102,7 @@ public class VirtualStudioChooser {
             };
             virtualStudioMenu.south(jLabel, spinnerLabel.getValue());
           }
-        }).addListenersTo(spinnerLabel.getLabelComponent());
+        }).addListenersTo(spinnerLabel);
       }
     }
     {

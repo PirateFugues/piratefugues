@@ -14,6 +14,7 @@ import eng.Joint;
 import eng.Note;
 import eng.Relation;
 import eng.ScoreArray;
+import eng.Voice;
 import sys.mat.IntRange;
 
 public class ScoreJoint1 extends ScoreJoint {

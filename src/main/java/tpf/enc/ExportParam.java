@@ -4,8 +4,8 @@ package tpf.enc;
 import java.util.EnumSet;
 import java.util.Set;
 
+import eng.Voice;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.Voice;
 
 public enum ExportParam {
   PARTITION, //

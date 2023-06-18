@@ -4,8 +4,8 @@ package tpf.enc.adv;
 import eng.Clef;
 import eng.Dynamics;
 import eng.KeyMode;
+import eng.Ornament;
 import eng.Tone;
-import tpf.eng.mus.Ornament;
 
 public class XmlMeta {
   public static Ornament fromXmlNotationOrnament(String token) {

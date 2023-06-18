@@ -43,7 +43,6 @@ import tpf.enc.adv.LilypondWriter;
 import tpf.eng.mod.AudioConfiguration;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.Score;
-import tpf.gui.PluginSpinner;
 import tpf.gui.ZoomSpinner;
 import tpf.gui.win.AbstractFrame;
 import tpf.gui.win.WindowType;

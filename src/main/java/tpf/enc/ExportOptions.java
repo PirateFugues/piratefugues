@@ -8,13 +8,13 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 import eng.Clef;
+import eng.Voice;
 import sys.mat.IntRange;
 import sys.mat.TokenStream;
 import tpf.Manager;
 import tpf.dat.Tag;
 import tpf.eng.mod.TagModel;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.Voice;
 
 public class ExportOptions {
   private static final String separator = " | ";

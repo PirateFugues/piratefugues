@@ -1,5 +1,5 @@
 // code by jph
-package tpf.gui;
+package tpf.dep;
 
 import java.awt.Dimension;
 import java.awt.event.MouseAdapter;
@@ -17,10 +17,10 @@ import sys.gui.StandardMenu;
 
 class SpinnerMenu<Type> extends StandardMenu {
   final Map<Type, JMenuItem> map = new LinkedHashMap<>();
-  final SpinnerLabel<Type> spinnerLabel;
+  final SpinnerLabelOld<Type> spinnerLabel;
   final boolean hover;
 
-  SpinnerMenu(SpinnerLabel<Type> mySpinnerLabel, boolean hover) {
+  SpinnerMenu(SpinnerLabelOld<Type> mySpinnerLabel, boolean hover) {
     this.spinnerLabel = mySpinnerLabel;
     this.hover = hover;
   }

@@ -7,13 +7,14 @@ import javax.swing.ImageIcon;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.tensor.ext.HomeDirectory;
 import sys.gui.ComponentFactory;
 import tpf.enc.Encoding;
 
 class EncodingTest {
   @Test
   void testSimple() {
-    File file = new File("/home/datahaki/ThePirateFugues/Project/get/img/format");
+    File file = HomeDirectory.file("Projects/PirateFugues/piratefugues/get/img/format");
     for (File f : file.listFiles()) {
       // ---
     }

@@ -12,14 +12,14 @@ import eng.Dynamics;
 import eng.FiguredBass;
 import eng.Hepta;
 import eng.Note;
+import eng.Ornament;
 import eng.ScoreEntry;
 import eng.Torrent;
 import eng.Triad;
+import eng.Voice;
 import sys.mat.IntRange;
 import tpf.Manager;
-import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.Voice;
 
 class NativeWriter {
   void put(File file, Score score) throws Exception {

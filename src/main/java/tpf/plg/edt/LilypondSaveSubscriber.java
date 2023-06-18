@@ -10,11 +10,11 @@ import sys.DesktopHelper;
 import sys.Filename;
 import tpf.dat.Exports;
 import tpf.dat.Tag;
+import tpf.dep.SpinnerLabelOld;
 import tpf.enc.Encoding;
 import tpf.enc.LilypondFormat;
 import tpf.eng.mod.TagModel;
 import tpf.eng.sub.SaveSubscriber;
-import tpf.gui.SpinnerLabel;
 
 enum PreviewType {
   none, //
@@ -26,7 +26,7 @@ enum PreviewType {
 class LilypondSaveSubscriber implements SaveSubscriber {
   final TagModel tagModel;
   boolean open_fused = true;
-  SpinnerLabel<PreviewType> spinnerLabel = new SpinnerLabel<>();
+  SpinnerLabelOld<PreviewType> spinnerLabel = new SpinnerLabelOld<>();
 
   LilypondSaveSubscriber(TagModel tagModel) {
     this.tagModel = tagModel;

@@ -6,7 +6,9 @@ import java.util.Map.Entry;
 import eng.Dynamics;
 import eng.FiguredBass;
 import eng.Note;
+import eng.Ornament;
 import eng.Torrent;
+import eng.Voice;
 
 public class VoiceBuffer {
   private Voice voice = new Voice();

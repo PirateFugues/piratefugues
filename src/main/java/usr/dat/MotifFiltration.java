@@ -11,12 +11,12 @@ import java.util.Map.Entry;
 import java.util.Set;
 
 import eng.Torrent;
+import eng.Voice;
 import tpf.Local;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.enc.Encoding;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.Voice;
 
 /** not sure what this class was originally intended to do */
 class MotifFiltration {

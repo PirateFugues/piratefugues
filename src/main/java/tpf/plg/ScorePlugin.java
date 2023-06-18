@@ -7,8 +7,8 @@ import java.awt.Rectangle;
 import java.util.Arrays;
 import java.util.List;
 
+import ch.alpine.bridge.swing.SpinnerLabel;
 import tpf.HcSvntDracones;
-import tpf.gui.SpinnerLabel;
 import tpf.gui.row.ConditionRow;
 import tpf.gui.row.NumberRow;
 import tpf.gui.row.SelectionRow;
@@ -42,9 +42,9 @@ public abstract class ScorePlugin extends SheetPlugin {
   }
 
   protected void appendNoteEditorSpinner() {
-    SpinnerLabel<NoteEditor> spinnerLabel = new SpinnerLabel<>(scoreModel::setNoteEditor);
-    spinnerLabel.setArray(NoteEditor.values());
-    spinnerLabel.setValueSafe(scoreModel.displayConfiguration.noteEditor);
+    SpinnerLabel<NoteEditor> spinnerLabel = SpinnerLabel.of(NoteEditor.values());
+    spinnerLabel.addSpinnerListener(scoreModel::setNoteEditor);
+    spinnerLabel.setValue(scoreModel.displayConfiguration.noteEditor);
     // mySpinnerLabel.setMenuHover(true);
     scoreModel.editorSubscribers.add(spinnerLabel::setValue);
     spinnerLabel.addToComponentReduced(jToolBar, new Dimension(75, 28), "type of action when note is clicked");

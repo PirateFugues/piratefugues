@@ -11,6 +11,7 @@ import java.util.stream.Stream;
 
 import eng.Note;
 import eng.Torrent;
+import eng.Voice;
 import tpf.gui.TicksRange;
 
 public class VoiceScore implements Serializable {

@@ -4,9 +4,9 @@ package tpf.gui.ttf;
 import java.io.File;
 
 import eng.Dynamics;
+import eng.Ornament;
 import sys.Filename;
 import tpf.GlobalSwitch;
-import tpf.eng.mus.Ornament;
 import tpf.gui.eng.HeadType;
 
 public class LilypondFont extends NotationFont {

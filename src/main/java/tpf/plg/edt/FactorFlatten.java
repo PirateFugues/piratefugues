@@ -3,8 +3,8 @@ package tpf.plg.edt;
 
 import java.util.function.Consumer;
 
+import eng.Voice;
 import tpf.eng.mus.Repertoire;
-import tpf.eng.mus.Voice;
 
 class FactorFlatten implements Consumer<Voice> {
   final Repertoire repertoire;

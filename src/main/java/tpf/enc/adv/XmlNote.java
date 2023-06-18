@@ -12,9 +12,9 @@ import ch.alpine.tensor.Scalar;
 import eng.Dynamics;
 import eng.Note;
 import eng.Notes;
+import eng.Ornament;
 import eng.Tone;
 import sys.mat.Ratio;
-import tpf.eng.mus.Ornament;
 
 /** presently, used by Xml and LilyPond format
  * for read and write */

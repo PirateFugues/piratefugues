@@ -3,8 +3,8 @@ package tpf.plg.edt;
 
 import java.util.function.Consumer;
 
+import eng.Voice;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.mus.Voice;
 
 public enum FlattenPolicy {
   none, //

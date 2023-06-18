@@ -5,7 +5,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.StringTokenizer;
 
-import tpf.eng.mus.Ornament;
+import eng.Ornament;
 
 /** used in {@link MusedataReader} and {@link Stage2Reader} */
 class Stage2Ornaments {

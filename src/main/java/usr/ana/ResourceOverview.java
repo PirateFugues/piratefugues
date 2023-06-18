@@ -9,6 +9,7 @@ import java.util.Set;
 
 import javax.swing.ImageIcon;
 
+import eng.Voice;
 import sys.gui.ComponentFactory;
 import sys.io.XmlWriter;
 import sys.mat.IntRange;
@@ -23,7 +24,6 @@ import tpf.enc.ExportOptions;
 import tpf.enc.MidiFormat;
 import tpf.eng.mus.LyricsFormatter;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.Voice;
 import tpf.gui.dat.MusedataProgressBar;
 
 public class ResourceOverview extends OverviewHtml {

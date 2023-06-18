@@ -17,9 +17,9 @@ import javax.swing.SwingConstants;
 import sys.gui.ComponentFactory;
 import sys.mat.IntRange;
 import tpf.GlobalSwitch;
+import tpf.dep.SpinnerLabelOld;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.sub.ConditionerSubscriber;
-import tpf.gui.SpinnerLabel;
 import tpf.gui.win.PirateBar;
 import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
@@ -67,7 +67,7 @@ class ConditionerGrid extends PanelGrid {
         String toolTip = "number of subsequent notes in a voice to be checked for consistency";
         jPanel.add(ComponentFactory.getJLabel("Tracking", "condition/icon.Tracking.png", toolTip, extendedLabelWidth));
         // ---
-        SpinnerLabel<Integer> spinnerLabel = new SpinnerLabel<>();
+        SpinnerLabelOld<Integer> spinnerLabel = new SpinnerLabelOld<>();
         spinnerLabel.setList(TrackingBase.valid_rangeL);
         spinnerLabel.addSpinnerListener(myType -> {
           projectionAttributes.tracking_maxlength = myType;
@@ -103,7 +103,7 @@ class ConditionerGrid extends PanelGrid {
         String toolTip = "number of subsequent chords to be checked for consistency";
         jPanel.add(ComponentFactory.getJLabel("Momentum", "condition/icon.Momentum.png", toolTip, extendedLabelWidth));
         // ---
-        SpinnerLabel<Integer> spinnerLabel = new SpinnerLabel<>();
+        SpinnerLabelOld<Integer> spinnerLabel = new SpinnerLabelOld<>();
         spinnerLabel.addSpinnerListener(myType -> MomentumBase.max_sequence_length = myType);
         spinnerLabel.setList(Arrays.asList(3, 4)); // .setStream(IntStream.rangeClosed(3, 4).boxed());
         spinnerLabel.setValueSafe(MomentumBase.max_sequence_length);
@@ -143,7 +143,7 @@ class ConditionerGrid extends PanelGrid {
         String toolTip = "voice crossing threshold";
         jPanel.add(ComponentFactory.getJLabel("Crossing", "condition/icon.Crossing.png", toolTip, extendedLabelWidth));
         // ---
-        SpinnerLabel<Integer> spinnerLabel = new SpinnerLabel<>();
+        SpinnerLabelOld<Integer> spinnerLabel = new SpinnerLabelOld<>();
         spinnerLabel.addSpinnerListener(myType -> {
           projectionAttributes.crossing_threshold = myType;
           // TODO need to recompute score projection!
@@ -195,7 +195,7 @@ class ConditionerGrid extends PanelGrid {
         String toolTip = "voice hovering threshold";
         jPanel.add(ComponentFactory.getJLabel("Hovering", "condition/icon.Hovering.png", toolTip, extendedLabelWidth));
         // ---
-        SpinnerLabel<Integer> spinnerLabel = new SpinnerLabel<>();
+        SpinnerLabelOld<Integer> spinnerLabel = new SpinnerLabelOld<>();
         spinnerLabel.addSpinnerListener(myType -> {
           projectionAttributes.hovering_threshold = myType;
           scoreModel.requestTickedRepaint();
@@ -211,7 +211,7 @@ class ConditionerGrid extends PanelGrid {
         String toolTip = "assumed span of hand of piano player";
         jPanel.add(ComponentFactory.getJLabel("Handling", "condition/icon.Handling.png", toolTip, extendedLabelWidth));
         // ---
-        SpinnerLabel<Integer> spinnerLabel = new SpinnerLabel<>();
+        SpinnerLabelOld<Integer> spinnerLabel = new SpinnerLabelOld<>();
         spinnerLabel.addSpinnerListener(type -> {
           projectionAttributes.handling_threshold = type;
           // myScoreModel.requestTickedRepaint();

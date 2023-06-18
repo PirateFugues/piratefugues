@@ -21,9 +21,9 @@ import mid.Midi;
 import mid.MidiChannel;
 import mid.rmi.MidiLocal;
 import sys.gui.ComponentFactory;
+import tpf.dep.SpinnerLabelOld;
 import tpf.eng.mus.Score;
 import tpf.gui.DecorativePanel;
-import tpf.gui.SpinnerLabel;
 import tpf.gui.win.MidiChannelSpinner;
 import tpf.mid.cho.ChordScore;
 import tpf.mid.seq.MidiCompiler;
@@ -41,7 +41,7 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
       JToolBar jToolBar = ComponentFactory.getJToolBar(true);
       jToolBar.setOpaque(false);
       jToolBar.add(ComponentFactory.getJLabel("Chords", "icon.hrp.png", "polyphony for chord playback", 70));
-      SpinnerLabel<Integer> spinnerLabelOrder = new SpinnerLabel<>(myType -> defaultPiano.order = myType);
+      SpinnerLabelOld<Integer> spinnerLabelOrder = new SpinnerLabelOld<>(myType -> defaultPiano.order = myType);
       spinnerLabelOrder.setList(Arrays.asList(0, 1, 2, 3, 4)); // setStream(IntStream.range(0, 4).boxed());
       spinnerLabelOrder.setValue(defaultPiano.order);
       spinnerLabelOrder.addToComponentReduced(jToolBar, new Dimension(25, 28), "order/polyphony (default is 1)");
@@ -49,13 +49,13 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
       // ---
       jToolBar.add(ComponentFactory.getJLabel("Testing", null, "listening settings for test", 45));
       jToolBar.add(ComponentFactory.getJLabel("", "icon.arg.gif", "pitch mean of chords", 16));
-      SpinnerLabel<Integer> spinnerLabelLevel = new SpinnerLabel<>();
+      SpinnerLabelOld<Integer> spinnerLabelLevel = new SpinnerLabelOld<>();
       spinnerLabelLevel.setStream(IntStream.range(-12, 13).boxed()); // setStream(IntStream.rangeClosed(-12, 12).boxed());
       spinnerLabelLevel.setValue(0);
       spinnerLabelLevel.addToComponentReduced(jToolBar, new Dimension(35, 28), "pitch mean of chords");
       // ---
       jToolBar.add(ComponentFactory.getJLabel("", "icon.spk.gif", "velocity", 16));
-      SpinnerLabel<Integer> spinnerLabelVeloc = new SpinnerLabel<>();
+      SpinnerLabelOld<Integer> spinnerLabelVeloc = new SpinnerLabelOld<>();
       List<Integer> list = new ArrayList<>();
       for (int vel = 10; vel <= 125; vel += 5)
         list.add(vel);

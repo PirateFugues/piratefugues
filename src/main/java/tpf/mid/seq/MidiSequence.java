@@ -28,12 +28,12 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.sca.exp.Log;
 import eng.Meter;
 import eng.Torrent;
+import eng.Voice;
 import mid.Midi;
 import sys.mat.IntRange;
 import tpf.ThePirateFugues;
 import tpf.eng.mus.LyricsFormatter;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.Voice;
 
 /** Sequence.PPQ */
 public abstract class MidiSequence {

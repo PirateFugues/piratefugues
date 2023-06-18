@@ -6,9 +6,9 @@ import java.awt.Dimension;
 import javax.swing.JPanel;
 
 import sys.gui.ComponentFactory;
+import tpf.dep.SpinnerLabelOld;
 import tpf.eng.hrm.TheoryType;
 import tpf.eng.mod.ScoreModel;
-import tpf.gui.SpinnerLabel;
 import tpf.plg.PanelGrid;
 
 class HarmonyGrid extends PanelGrid {
@@ -19,7 +19,7 @@ class HarmonyGrid extends PanelGrid {
       JPanel jPanel = addPanel();
       jPanel.add(ComponentFactory.getJLabel("Method", "icon.men.png", null, firstLabelWidth));
       {
-        SpinnerLabel<TheoryType> spinnerLabel = new SpinnerLabel<>(theoryType -> {
+        SpinnerLabelOld<TheoryType> spinnerLabel = new SpinnerLabelOld<>(theoryType -> {
           scoreModel.theoryType = theoryType;
           scoreModel.fireChange(0, scoreModel.myScore.ticks());
         });

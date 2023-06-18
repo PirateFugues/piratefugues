@@ -23,7 +23,7 @@ import javax.swing.SwingConstants;
 import eng.Dynamics;
 import eng.mid.MidiLive;
 import sys.mat.IntRange;
-import tpf.gui.SpinnerLabel;
+import tpf.dep.SpinnerLabelOld;
 import tpf.plg.LayoutUtils;
 
 class ChannelEditor {
@@ -36,7 +36,7 @@ class ChannelEditor {
   final JPanel jPanel = new JPanel(new BorderLayout());
   private JPanel rows = new JPanel(new GridLayout(maxstops, 1));
   private List<JTextField> list = new LinkedList<>();
-  private List<SpinnerLabel<Dynamics>> collection = new LinkedList<>();
+  private List<SpinnerLabelOld<Dynamics>> collection = new LinkedList<>();
 
   ChannelEditor(HauptwerkChannel hauptwerkChannel) {
     this.hauptwerkChannel = hauptwerkChannel;
@@ -63,7 +63,7 @@ class ChannelEditor {
       }
       {
         JTextField jTextField = new JTextField();
-        SpinnerLabel<Dynamics> spinnerLabel = new SpinnerLabel<>(type -> updateData());
+        SpinnerLabelOld<Dynamics> spinnerLabel = new SpinnerLabelOld<>(type -> updateData());
         jTextField.addKeyListener(new KeyAdapter() {
           @Override
           public void keyReleased(KeyEvent keyEvent) {
@@ -97,7 +97,7 @@ class ChannelEditor {
         Dynamics dynamics = hauptwerkChannel.getDynamics(string);
         if (dynamics != null) {
           list.get(index).setText(string);
-          SpinnerLabel<Dynamics> spinnerLabel = collection.get(index);
+          SpinnerLabelOld<Dynamics> spinnerLabel = collection.get(index);
           spinnerLabel.setValueSafe(dynamics);
         } else {
           System.out.println("dynamics null for " + string);
@@ -128,7 +128,7 @@ class ChannelEditor {
         jTextField.setToolTipText("duplicate");
       } else
         jTextField.setToolTipText(null);
-      SpinnerLabel<Dynamics> spinnerLabel = collection.get(index);
+      SpinnerLabelOld<Dynamics> spinnerLabel = collection.get(index);
       spinnerLabel.setVisible(myBoolean);
     }
   }

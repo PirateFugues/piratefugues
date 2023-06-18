@@ -19,14 +19,14 @@ import sys.Filename;
 public abstract class CommonFileChooser {
   final Collection<String> collection;
 
-  CommonFileChooser(Collection<String> myCollection) {
-    this.collection = myCollection;
+  public CommonFileChooser(Collection<String> collection) {
+    this.collection = collection;
   }
 
   private JFileChooser createJFileChooser() {
-    JFileChooser myJFileChooser = new JFileChooser();
-    myJFileChooser.setPreferredSize(new Dimension(800, 600));
-    myJFileChooser.setFileFilter(new FileFilter() {
+    JFileChooser jFileChooser = new JFileChooser();
+    jFileChooser.setPreferredSize(new Dimension(800, 600));
+    jFileChooser.setFileFilter(new FileFilter() {
       @Override
       public String getDescription() {
         return protected_getDescription();
@@ -34,31 +34,32 @@ public abstract class CommonFileChooser {
 
       @Override
       public boolean accept(File file) {
-        return file.isDirectory() || collection.contains(new Filename(file).extension().toLowerCase());
+        return file.isDirectory() //
+            || collection.contains(new Filename(file).extension().toLowerCase());
       }
     });
-    return myJFileChooser;
+    return jFileChooser;
   }
 
-  public final void addActionListenerTo(JMenuItem myJMenuItem) {
-    myJMenuItem.addActionListener(myActionEvent -> action(myJMenuItem));
+  public final void addActionListenerTo(JMenuItem jMenuItem) {
+    jMenuItem.addActionListener(actionEvent -> action(jMenuItem));
   }
 
   public final void action(Component myComponent) {
     // FIXME TPF cannot be here ! bad design depends on tpf specific
     // ObjProp: 1 file
     Manager manager = Local.getInstance().getUserManager(CommonFileChooser.class);
-    JFileChooser myJFileChooser = createJFileChooser();
-    myJFileChooser.setCurrentDirectory(new File(manager.getString("Directory", "")));
-    if (myJFileChooser.showOpenDialog(myComponent) == JFileChooser.APPROVE_OPTION)
-      handle(myJFileChooser.getSelectedFile());
-    File myFile = myJFileChooser.getCurrentDirectory();
-    String myString = myFile.toString().replace('\\', '/');
-    manager.setProperty("Directory", myString);
+    JFileChooser jFileChooser = createJFileChooser();
+    jFileChooser.setCurrentDirectory(new File(manager.getString("Directory", "")));
+    if (jFileChooser.showOpenDialog(myComponent) == JFileChooser.APPROVE_OPTION)
+      handle(jFileChooser.getSelectedFile());
+    File file = jFileChooser.getCurrentDirectory();
+    String string = file.toString().replace('\\', '/');
+    manager.setProperty("Directory", string);
     manager.manifest();
   }
 
-  abstract void handle(File myFile);
+  abstract void handle(File file);
 
   abstract String protected_getDescription();
 

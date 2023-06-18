@@ -13,7 +13,7 @@ import tpf.eng.mus.Score;
 class MusedataReaderTest {
   @Test
   void testSimple() throws Exception {
-    File file = HomeDirectory.file("PirateFugues/Database/Bach/WellTemperedClavier1/bwv0846_1.md");
+    File file = HomeDirectory.file("Projects/PirateFugues/database/Bach/WellTemperedClavier1/bwv0846_1.md");
     Score score = new MusedataReader().get(file);
     long count = score.allNotes().count();
     assertEquals(544, count);

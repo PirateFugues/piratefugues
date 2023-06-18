@@ -10,6 +10,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import eng.Voice;
 import tpf.Local;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
@@ -20,7 +21,6 @@ import tpf.enc.adv.LilypondHeader;
 import tpf.enc.adv.LilypondScore;
 import tpf.enc.adv.LilypondWriter;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.Voice;
 
 /** \change Staff = "s2"
  * \stemUp

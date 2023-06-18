@@ -9,10 +9,10 @@ import eng.Clef;
 import eng.Dynamics;
 import eng.KeySignature;
 import eng.Note;
+import eng.Ornament;
 import eng.Stem;
 import eng.Tone;
 import sys.col.Colors;
-import tpf.eng.mus.Ornament;
 
 public final class RenderAttributes {
   public int zoom;

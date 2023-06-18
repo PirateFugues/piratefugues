@@ -9,11 +9,12 @@ import java.util.stream.IntStream;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
+import ch.alpine.bridge.swing.SpinnerLabel;
 import sys.gui.ComponentFactory;
+import tpf.dep.SpinnerLabelOld;
 import tpf.eng.mod.DisplayConfiguration;
 import tpf.eng.mod.ScoreModel;
 import tpf.gui.DesignTheme;
-import tpf.gui.SpinnerLabel;
 import tpf.gui.eng.AbstractNotation;
 import tpf.gui.eng.BeamType;
 import tpf.gui.eng.NoteFlavor;
@@ -27,12 +28,12 @@ import tpf.utl.lin.ParallelMatcher;
 import tpf.utl.lin.SequenceMatcher;
 
 class DisplayGrid extends PanelGrid {
-  SpinnerLabel<StaffTerminator> spinnerStaffTerminator = new SpinnerLabel<>();
-  SpinnerLabel<AbstractNotation> spinnerAbstractNotation = new SpinnerLabel<>();
-  SpinnerLabel<NoteFlavor> spinnerNoteFlavor = new SpinnerLabel<>();
-  SpinnerLabel<BeamType> spinnerBeamType = new SpinnerLabel<>();
-  SpinnerLabel<Integer> spinnerDamping = new SpinnerLabel<>();
-  SpinnerLabel<LyricsFont> spinnerLyricsFont = new SpinnerLabel<>();
+  SpinnerLabelOld<StaffTerminator> spinnerStaffTerminator = new SpinnerLabelOld<>();
+  SpinnerLabelOld<AbstractNotation> spinnerAbstractNotation = new SpinnerLabelOld<>();
+  SpinnerLabelOld<NoteFlavor> spinnerNoteFlavor = new SpinnerLabelOld<>();
+  SpinnerLabelOld<BeamType> spinnerBeamType = new SpinnerLabelOld<>();
+  SpinnerLabelOld<Integer> spinnerDamping = new SpinnerLabelOld<>();
+  SpinnerLabelOld<LyricsFont> spinnerLyricsFont = new SpinnerLabelOld<>();
   // ---
   JButton jButtonSequence = LayoutUtils.getJButton("icon.lgn.gif"); // ... sequence search
 
@@ -120,36 +121,37 @@ class DisplayGrid extends PanelGrid {
       }
       jPanel.add(LayoutUtils.getSeparator());
       {
-        SpinnerLabel<Integer> spinnerLabel = new SpinnerLabel<>(myInteger -> {
+        SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(Arrays.asList(0, 1, 2));
+        spinnerLabel.addSpinnerListener(myInteger -> {
           displayConfiguration.beamDepth = myInteger;
           scoreModel.requestTickedRepaint();
         });
-        spinnerLabel.setList(Arrays.asList(0, 1, 2)); // setStream(IntStream.rangeClosed(0, 2).boxed());
-        spinnerLabel.setValueSafe(displayConfiguration.beamDepth);
+        spinnerLabel.setValue(displayConfiguration.beamDepth);
         spinnerLabel.setMenuHover(true);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), "beam depth");
+        spinnerLabel.addToComponentReduced(jPanel, new Dimension(30, 28), "beam depth");
       }
       {
-        SpinnerLabel<Integer> spinnerLabel = new SpinnerLabel<>(integer -> {
+        List<Integer> list = Arrays.asList(5, 6, 7, 8);
+        SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(list);
+        spinnerLabel.addSpinnerListener(integer -> {
           displayConfiguration.stemHeight = integer;
           scoreModel.requestTickedRepaint();
         });
-        spinnerLabel.setList(Arrays.asList(5, 6, 7, 8)); // setStream(new IntRange(5, 9).stream().boxed());
-        spinnerLabel.setValueSafe(displayConfiguration.stemHeight);
+        spinnerLabel.setValue(displayConfiguration.stemHeight);
         spinnerLabel.setMenuHover(true);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), "stem height");
+        spinnerLabel.addToComponentReduced(jPanel, new Dimension(30, 28), "stem height");
       }
     }
     {
       JPanel jPanel = addPanel();
       jPanel.add(ComponentFactory.getJLabel("Palette", "icon.pal.png", null, firstLabelWidth));
       {
-        SpinnerLabel<Integer> spinnerLabel = new SpinnerLabel<>(myInteger -> {
+        SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.range(0, displayConfiguration.palette.length()).boxed().toList());
+        spinnerLabel.addSpinnerListener(myInteger -> {
           displayConfiguration.colorOffset = myInteger;
           scoreModel.requestTickedRepaint();
         });
-        spinnerLabel.setStream(IntStream.range(0, displayConfiguration.palette.length()).boxed());
-        spinnerLabel.setValueSafe(displayConfiguration.colorOffset);
+        spinnerLabel.setValue(displayConfiguration.colorOffset);
         spinnerLabel.setMenuHover(true);
         spinnerLabel.setCyclic(true);
         spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), "palette roll");
@@ -157,34 +159,35 @@ class DisplayGrid extends PanelGrid {
       jPanel.add(LayoutUtils.getSeparator());
       jPanel.add(ComponentFactory.getJLabel("Contrast", "icon.cwh.png", "adjust hsv", firstLabelWidth));
       {
-        SpinnerLabel<Integer> spinnerLabel = new SpinnerLabel<>(myInteger -> {
+        SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.range(0, DisplayConfiguration.COLOR_MAX).boxed().toList());
+        spinnerLabel.addSpinnerListener(myInteger -> {
           displayConfiguration.colorSaturation = myInteger;
           scoreModel.requestTickedRepaint();
         });
-        spinnerLabel.setStream(IntStream.range(0, DisplayConfiguration.COLOR_MAX).boxed());
-        spinnerLabel.setValueSafe(displayConfiguration.colorSaturation);
+        spinnerLabel.setValue(displayConfiguration.colorSaturation);
         spinnerLabel.setMenuHover(true);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), "saturation");
+        spinnerLabel.addToComponentReduced(jPanel, new Dimension(30, 28), "saturation");
       }
       {
-        SpinnerLabel<Integer> spinnerLabel = new SpinnerLabel<>(myInteger -> {
+        SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.range(0, DisplayConfiguration.COLOR_MAX).boxed().toList());
+        spinnerLabel.addSpinnerListener(myInteger -> {
           displayConfiguration.colorValue = myInteger;
           scoreModel.requestTickedRepaint();
         });
-        spinnerLabel.setStream(IntStream.range(0, DisplayConfiguration.COLOR_MAX).boxed()); // setStream(IntStream.rangeClosed(0,
-                                                                                            // DisplayConfiguration.colorMax).boxed());
-        spinnerLabel.setValueSafe(displayConfiguration.colorValue);
+        // setStream(IntStream.rangeClosed(0,
+        // DisplayConfiguration.colorMax).boxed());
+        spinnerLabel.setValue(displayConfiguration.colorValue);
         spinnerLabel.setMenuHover(true);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), "value");
+        spinnerLabel.addToComponentReduced(jPanel, new Dimension(30, 28), "value");
       }
       {
-        SpinnerLabel<Integer> spinnerLabel = new SpinnerLabel<>(myInteger -> {
+        SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.range(0, DisplayConfiguration.COLOR_MAX).boxed().toList());
+        spinnerLabel.addSpinnerListener(myInteger -> {
           displayConfiguration.colorGradient = myInteger;
           scoreModel.requestTickedRepaint();
         });
-        spinnerLabel.setStream(IntStream.range(0, DisplayConfiguration.COLOR_MAX).boxed()); // setStream(IntStream.rangeClosed(0,
-                                                                                            // DisplayConfiguration.colorMax).boxed());
-        spinnerLabel.setValueSafe(displayConfiguration.colorGradient);
+        // DisplayConfiguration.colorMax).boxed());
+        spinnerLabel.setValue(displayConfiguration.colorGradient);
         spinnerLabel.setMenuHover(true);
         spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), "gradient");
       }
@@ -219,7 +222,7 @@ class DisplayGrid extends PanelGrid {
       JPanel jPanel = addPanel();
       jPanel.add(ComponentFactory.getJLabel("Slopes", "icon.lad.png", null, firstLabelWidth));
       {
-        SpinnerLabel<List<Integer>> spinnerLabel = new SpinnerLabel<>(list -> {
+        SpinnerLabelOld<List<Integer>> spinnerLabel = new SpinnerLabelOld<>(list -> {
           scoreModel.ivoryProgression.setDeltaIvoryList(list);
           updateGui();
           scoreModel.fireChange(0, 0);

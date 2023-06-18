@@ -8,13 +8,13 @@ import java.util.Map.Entry;
 import java.util.NavigableSet;
 import java.util.stream.Collectors;
 
+import eng.Ornament;
 import eng.ScoreArray;
 import eng.Torrent;
+import eng.Voice;
 import sys.mat.IntRange;
-import tpf.eng.mus.Ornament;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreArrays;
-import tpf.eng.mus.Voice;
 import tpf.eng.mus.VoiceBuffer;
 
 public class Analysis {

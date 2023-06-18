@@ -13,6 +13,7 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
+import eng.Voice;
 import sys.col.Colors;
 import sys.gui.ComponentFactory;
 import sys.gui.ImageExport;
@@ -29,7 +30,6 @@ import tpf.dat.Exports;
 import tpf.enc.Encoding;
 import tpf.eng.mod.TagModel;
 import tpf.eng.mus.Score;
-import tpf.eng.mus.Voice;
 import tpf.gui.Offscreen;
 import tpf.gui.Textures;
 import tpf.plg.AbstractPlugin;

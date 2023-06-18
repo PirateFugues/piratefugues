@@ -15,11 +15,11 @@ import eng.Clef;
 import eng.Dynamics;
 import eng.KeySignature;
 import eng.Note;
+import eng.Ornament;
 import eng.Stem;
 import sys.col.Colors;
 import sys.gui.GlyphLayout2;
 import tpf.ThePirateFugues;
-import tpf.eng.mus.Ornament;
 import tpf.gui.ttf.NotationFont;
 
 /** class that limits the notation fonts to the specific needs of {@link ThePirateFugues} */

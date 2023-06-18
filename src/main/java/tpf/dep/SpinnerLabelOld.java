@@ -1,5 +1,5 @@
 // code by jph
-package tpf.gui;
+package tpf.dep;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -26,10 +26,8 @@ import ch.alpine.bridge.awt.LazyMouseListener;
 import ch.alpine.bridge.swing.SpinnerListener;
 import sys.col.Colors;
 
-/** selector in gui for easy scrolling through a list with mouse-wheel but no pull-down menu
- * 
- * @param <Type> */
-public class SpinnerLabel<Type> {
+/** selector in gui for easy scrolling through a list with mouse-wheel but no pull-down menu */
+public class SpinnerLabelOld<Type> {
   public static final Color background1 = new Color(248, 248, 248, 128);
   public static final Color background0 = new Color(248, 248, 248, 64);
   private static final int border_width_min = 9;
@@ -150,7 +148,7 @@ public class SpinnerLabel<Type> {
     return mouseInside && myDimension.width - border_width < myPoint.x;
   }
 
-  public SpinnerLabel() {
+  public SpinnerLabelOld() {
     // myJLabel.setOpaque(true);
     // myJLabel.setBackground(background);
     myJLabel.setHorizontalAlignment(SwingConstants.CENTER);
@@ -192,7 +190,7 @@ public class SpinnerLabel<Type> {
     });
   }
 
-  public SpinnerLabel(SpinnerListener<Type> mySpinnerListener) {
+  public SpinnerLabelOld(SpinnerListener<Type> mySpinnerListener) {
     this();
     addSpinnerListener(mySpinnerListener);
   }

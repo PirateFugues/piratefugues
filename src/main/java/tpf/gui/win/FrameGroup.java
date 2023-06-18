@@ -8,9 +8,9 @@ import java.util.Map.Entry;
 import java.util.Optional;
 
 import eng.Note;
+import eng.Voice;
 import tpf.eng.mod.TagModel;
 import tpf.eng.mod.VoiceModel;
-import tpf.eng.mus.Voice;
 import tpf.gui.MeasureCounter;
 import tpf.gui.StringInput;
 import tpf.gui.TicksRange;

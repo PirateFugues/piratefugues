@@ -19,11 +19,13 @@ import javax.swing.JToolBar;
 import eng.ChromaticScale;
 import eng.DiatonicScale;
 import eng.Note;
+import eng.Voice;
 import sys.gui.ComponentFactory;
 import sys.mat.IntRange;
 import tpf.HcSvntDracones;
 import tpf.dat.Exports;
 import tpf.dat.Tag;
+import tpf.dep.SpinnerLabelOld;
 import tpf.enc.Encoding;
 import tpf.enc.ExportParam;
 import tpf.eng.mod.ScoreClipboard;
@@ -31,9 +33,7 @@ import tpf.eng.mod.TagModel;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreOps;
-import tpf.eng.mus.Voice;
 import tpf.gui.MeasureCounter;
-import tpf.gui.SpinnerLabel;
 import tpf.gui.TicksRange;
 import tpf.gui.dat.CreateDialog;
 import tpf.gui.row.TextRow;
@@ -101,7 +101,7 @@ public class EditorPlugin extends ScorePlugin {
     // }
     // ---
     {
-      SpinnerLabel<BundleInfo> spinnerLabel = new SpinnerLabel<>(myBundleInfo -> {
+      SpinnerLabelOld<BundleInfo> spinnerLabel = new SpinnerLabelOld<>(myBundleInfo -> {
         scoreModel.displayConfiguration.bundleInfo = myBundleInfo;
         scoreModel.requestTickedRepaint();
       });
