@@ -5,8 +5,8 @@ import java.io.File;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dep.Score;
 import tpf.enc.Encoding;
-import tpf.eng.mus.Score;
 
 public class GitHubIf {
   public static File dest = new File("/home/datahaki/Documents/tpf-database");

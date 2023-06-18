@@ -12,6 +12,7 @@ import java.util.NavigableSet;
 import java.util.Set;
 
 import sys.col.HuePalette;
+import sys.mat.IntRange;
 import tpf.gui.eng.ModernRender;
 import tpf.gui.row.MultiVoiceRow;
 import tpf.utl.lin.Bridge;
@@ -27,7 +28,7 @@ public class BridgesRender {
   public static void renderBridge(Graphics2D graphics, MultiVoiceRow multiVoiceRow, Set<Integer> set, Bridges bridges) {
     Color color = HuePalette.LUMA.getColor(Math.abs(bridges.type), .8, 1, 0.75);
     Color colorL = HuePalette.LUMA.getColor(Math.abs(bridges.type), .8, 1, 0.5);
-    TicksRange ticksRange = multiVoiceRow.abstractPlugin.getTicksRange((NavigableSet<Integer>) bridges.navigableMap.keySet());
+    IntRange ticksRange = multiVoiceRow.abstractPlugin.getTicksRange((NavigableSet<Integer>) bridges.navigableMap.keySet());
     for (Entry<Integer, List<Bridge>> entry : bridges.navigableMap.subMap(0, ticksRange.max).entrySet()) {
       final int ticks = entry.getKey();
       for (Bridge bridge : entry.getValue())

@@ -22,7 +22,7 @@ import eng.Note;
 import eng.Torrent;
 import eng.Voice;
 import mid.Midi;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.eng.mus.ScoreJoint;
 import tpf.eng.mus.ScoreJoint1;
 
@@ -98,9 +98,9 @@ public class PostponedSequence extends MidiSequence {
   protected void play(int voice, int ticks, Torrent torrent) throws InvalidMidiDataException {
     Track track = tracks.get(voice);
     int channel = voices.get(voice).channel; // between 0 ... 15
-    int vel = Midi.crop(torrent.attributes.velocity);
+    int vel = Midi.clip7bit(torrent.attributes.velocity);
     for (Note note : torrent) {
-      int pitch = Midi.crop(Midi.MIDDLE_C4 + note.getTone().pitch); // + myScore.transpose valid range taken from MidiChannel.noteOn
+      int pitch = Midi.clip7bit(Midi.MIDDLE_C4 + note.getTone().pitch); // + myScore.transpose valid range taken from MidiChannel.noteOn
       track.add(createMidiEvent(new ShortMessage(ShortMessage.NOTE_ON, channel, pitch, vel), //
           ticks)); // into track of voice
       track0.add(noteOffEvent(channel, pitch, vel, noteOff.get(channel).get(note.getTone().pitch).higher(ticks))); // into track 0

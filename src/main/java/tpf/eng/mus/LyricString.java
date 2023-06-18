@@ -1,11 +1,11 @@
 // code by jph
 package tpf.eng.mus;
 
-import tpf.gui.TicksRange;
+import sys.mat.IntRange;
 
 public class LyricString {
   public final int pass;
-  public TicksRange myTicksRange;
+  public IntRange myTicksRange;
   public String myString = "";
 
   public LyricString(int pass) {

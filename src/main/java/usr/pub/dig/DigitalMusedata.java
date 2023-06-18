@@ -19,9 +19,9 @@ import sys.dat.CharsetGerman;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dep.Score;
 import tpf.enc.Encoding;
 import tpf.enc.ExportOptions;
-import tpf.eng.mus.Score;
 
 class DigitalMusedata {
   public static final File ROOT_schemelli = new File("/media/datahaki/data/djtascha_de", "schemellis-gesangbuch");

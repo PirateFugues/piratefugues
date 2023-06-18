@@ -7,13 +7,13 @@ import java.util.Map;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.sca.Ceiling;
 import ch.alpine.tensor.sca.Floor;
-import tpf.gui.TicksRange;
+import sys.mat.IntRange;
 
 public class TensionBridge {
-  final TicksRange ticksRange;
+  final IntRange ticksRange;
   final Map<Integer, String> map = new HashMap<>();
 
   public TensionBridge(Scalar beg, Scalar end) {
-    ticksRange = new TicksRange(Floor.intValueExact(beg), Ceiling.intValueExact(end));
+    ticksRange = new IntRange(Floor.intValueExact(beg), Ceiling.intValueExact(end));
   }
 }

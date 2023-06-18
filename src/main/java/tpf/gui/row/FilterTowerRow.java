@@ -17,8 +17,8 @@ import eng.Pitch;
 import eng.PitchRange;
 import eng.ScoreEntry;
 import sys.col.Colors;
+import sys.mat.IntRange;
 import tpf.eng.mod.VoiceModel;
-import tpf.gui.TicksRange;
 import tpf.syn.Tower;
 import tpf.syn.bld.StackBuilder;
 
@@ -54,7 +54,7 @@ public class FilterTowerRow extends TowerRow { // for manual click to fix pitch
     getIvory_zero();
     // BEGIN: shading of pitch range
     {
-      TicksRange ticksRange = abstractPlugin.getTicksRange();
+      IntRange ticksRange = abstractPlugin.getTicksRange();
       ChromaticScale chromaticScale = scoreModel.myScore.keySignature.chromaticScale();
       final int height = 1 * ivory_unit;
       for (VoiceModel voiceModel : voiceModelList) {

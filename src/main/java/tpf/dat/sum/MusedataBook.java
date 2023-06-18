@@ -7,11 +7,11 @@ import sys.Filename;
 import tpf.GlobalSwitch;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dep.Score;
 import tpf.enc.ExportOptions;
 import tpf.enc.adv.LilypondHeader;
 import tpf.enc.adv.LilypondScore;
 import tpf.enc.adv.LilypondWriter;
-import tpf.eng.mus.Score;
 
 public class MusedataBook extends Overview {
   final File file;

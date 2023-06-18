@@ -5,7 +5,8 @@ import java.util.Optional;
 
 import ch.alpine.bridge.lang.FriendlyFormat;
 import ch.alpine.tensor.RationalScalar;
-import tpf.eng.mus.Score;
+import sys.mat.IntRange;
+import tpf.dep.Score;
 
 public class MeasureCounter {
   /** number of ticks per measure */
@@ -58,7 +59,7 @@ public class MeasureCounter {
     return "m. " + FriendlyFormat.toHighSchoolString(RationalScalar.of(ticks, measure));
   }
 
-  public String textInterval(TicksRange ticksRange) {
+  public String textInterval(IntRange ticksRange) {
     return "from " + textLocation(ticksRange.min) + " to " + textLocation(ticksRange.max);
   }
 }

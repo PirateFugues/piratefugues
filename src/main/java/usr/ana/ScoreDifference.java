@@ -8,7 +8,7 @@ import eng.Joint;
 import eng.ScoreArray;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.ScoreJoint;
 import tpf.eng.mus.ScoreJoint1;

@@ -27,10 +27,10 @@ import tpf.Local;
 import tpf.Manager;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dep.Score;
 import tpf.enc.Encoding;
 import tpf.enc.ExportOptions;
 import tpf.enc.ExportParam;
-import tpf.eng.mus.Score;
 import tpf.gui.DecorativePanel;
 
 public class ExportOptionsDialog {

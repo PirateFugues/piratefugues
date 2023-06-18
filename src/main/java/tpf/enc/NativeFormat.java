@@ -4,7 +4,7 @@ package tpf.enc;
 import java.io.File;
 
 import tpf.ThePirateFugues;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 /** {@link ThePirateFugues} native encoding */
 class NativeFormat extends AbstractFormat implements DiatonicPrecision {

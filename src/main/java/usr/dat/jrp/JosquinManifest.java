@@ -7,7 +7,7 @@ import java.util.List;
 import sys.Filename;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 class JosquinManifest {
   final JosquinProject myJosquinProject = new JosquinProject();

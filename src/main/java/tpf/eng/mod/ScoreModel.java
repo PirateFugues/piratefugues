@@ -36,6 +36,7 @@ import eng.ScoreArray;
 import eng.Triad;
 import eng.Voice;
 import snd.smp.Metronome;
+import sys.mat.IntRange;
 import tpf.GlobalSwitch;
 import tpf.Manager;
 import tpf.dat.Musedata;
@@ -43,12 +44,12 @@ import tpf.dat.MusedataIterator;
 import tpf.dat.MusedataVisitor;
 import tpf.dat.cad.CadenceSheaf;
 import tpf.dat.cad.CadenceStatic;
+import tpf.dep.Repertoire;
+import tpf.dep.Score;
 import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.hrm.ScoreChords;
 import tpf.eng.hrm.Theory;
 import tpf.eng.hrm.TheoryType;
-import tpf.eng.mus.Repertoire;
-import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.ScoreMerge;
 import tpf.eng.sca.AdaptedDiatonic;
@@ -62,7 +63,6 @@ import tpf.eng.sub.MetaSubscriber;
 import tpf.eng.sub.SubscriberList;
 import tpf.eng.sub.TextSubscriber;
 import tpf.gui.MeasureCounter;
-import tpf.gui.TicksRange;
 import tpf.gui.win.FrameGroup;
 import tpf.plg.Plugin;
 import tpf.plg.cad.CadenceModel;
@@ -409,7 +409,7 @@ public class ScoreModel {
     heptaCoverage = new HeptaCoverage(myScore);
     // myHeptaModel.update();
     // ---
-    inlayBuilder.queue(new TicksRange(lo, hi), snapshot, repertoire); // because called from
+    inlayBuilder.queue(new IntRange(lo, hi), snapshot, repertoire); // because called from
                                                                       // voice
     // myMacroSubscribers.forEach(s -> s.fireChange(new IntRange(beg, end)));
     requestTickedRepaint();

@@ -17,12 +17,12 @@ import eng.Triad;
 import eng.TriadTransition;
 import sys.dat.BivariateMap;
 import sys.mat.MapComparator;
+import tpf.dep.Score;
 import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.hrm.HarmonicProjection;
 import tpf.eng.hrm.HarmonicSequence;
 import tpf.eng.hrm.ScoreChords;
 import tpf.eng.hrm.Theory;
-import tpf.eng.mus.Score;
 import tpf.eng.tri.SheafFormat;
 
 /** class stores sequences of chords and statistics about the collection */

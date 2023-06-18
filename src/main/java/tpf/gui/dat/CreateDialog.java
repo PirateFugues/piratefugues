@@ -30,7 +30,7 @@ import tpf.Local;
 import tpf.Manager;
 import tpf.dat.Musedata;
 import tpf.dat.Tag;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.gui.DecorativePanel;
 
 public class CreateDialog {

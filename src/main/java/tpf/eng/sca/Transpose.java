@@ -15,7 +15,7 @@ import eng.Natur;
 import eng.Note;
 import eng.QuintenZirkel;
 import eng.Tone;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 public class Transpose {
   /** potentially unsafe since tones are not checked

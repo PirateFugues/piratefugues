@@ -9,7 +9,7 @@ import eng.DodecatonicScale;
 import eng.Hepta;
 import eng.HeptatonicScale;
 import eng.Tone;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 public class HeptaModel {
   final Score myScore;

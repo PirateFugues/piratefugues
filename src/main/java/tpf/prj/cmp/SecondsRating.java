@@ -4,7 +4,7 @@ package tpf.prj.cmp;
 import java.util.List;
 
 import eng.ScoreArray;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.eng.mus.ScoreMerge;
 import tpf.syn.Tower;
 import tpf.utl.lin.Bridge;

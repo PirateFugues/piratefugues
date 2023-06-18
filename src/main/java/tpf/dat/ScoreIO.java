@@ -6,9 +6,9 @@ import java.util.Collections;
 import java.util.List;
 
 import sys.Filename;
+import tpf.dep.Score;
 import tpf.enc.Encoding;
 import tpf.enc.ExportOptions;
-import tpf.eng.mus.Score;
 
 public class ScoreIO {
   /** @param tag

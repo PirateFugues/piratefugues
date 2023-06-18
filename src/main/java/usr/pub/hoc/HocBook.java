@@ -15,12 +15,12 @@ import tpf.Local;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dep.Score;
 import tpf.enc.ExportOptions;
 import tpf.enc.adv.LilypondConstants;
 import tpf.enc.adv.LilypondHeader;
 import tpf.enc.adv.LilypondScore;
 import tpf.enc.adv.LilypondWriter;
-import tpf.eng.mus.Score;
 
 /** \change Staff = "s2"
  * \stemUp

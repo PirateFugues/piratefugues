@@ -10,7 +10,7 @@ import sys.mat.Ratio;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.sum.OverviewHtml;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.gui.MeasureCounter;
 import tpf.utl.Normalization;
 import tpf.utl.fac.MotifExtraction;

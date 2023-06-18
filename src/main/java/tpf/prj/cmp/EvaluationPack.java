@@ -2,8 +2,8 @@
 package tpf.prj.cmp;
 
 import eng.ScoreArray;
+import tpf.dep.Score;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreJoint;
 import tpf.eng.mus.ScoreJoint1;
 import tpf.prj.ScoreImages;

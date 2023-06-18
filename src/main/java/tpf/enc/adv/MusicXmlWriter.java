@@ -22,9 +22,9 @@ import sys.io.XmlReader;
 import sys.io.XmlWriter;
 import sys.mat.IntRange;
 import tpf.ThePirateFugues;
+import tpf.dep.Score;
 import tpf.enc.ExportOptions;
 import tpf.eng.hrm.CoverageBundle;
-import tpf.eng.mus.Score;
 import tpf.eng.tri.ChromaticFormat;
 import tpf.eng.tri.MusicXmlChords;
 

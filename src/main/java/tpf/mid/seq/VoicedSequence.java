@@ -13,8 +13,8 @@ import eng.Note;
 import eng.Torrent;
 import eng.Voice;
 import mid.Midi;
+import tpf.dep.Score;
 import tpf.enc.MidiFormat;
-import tpf.eng.mus.Score;
 
 /** Each voice has own track and channel for convenient sheet reconstruction.
  * Note off events are stored in same track as note on events.
@@ -34,7 +34,7 @@ public class VoicedSequence extends MidiSequence {
     Track track = tracks.get(voice); // voice==0 retrieves track1 etc. (because track0 is reserved)
     final int channel = voice;
     for (Note note : torrent) {
-      int pitch = Midi.crop(Midi.MIDDLE_C4 + note.getTone().pitch); // + myScore.transpose valid range taken from MidiChannel.noteOn
+      int pitch = Midi.clip7bit(Midi.MIDDLE_C4 + note.getTone().pitch); // + myScore.transpose valid range taken from MidiChannel.noteOn
       int vel = 64; // ??? myTorrent.myAttributes.velocity;
       track.add(createMidiEvent(new ShortMessage(ShortMessage.NOTE_ON, channel, pitch, vel), ticks));
       ticks += note.getTicks();

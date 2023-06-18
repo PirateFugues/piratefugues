@@ -17,8 +17,8 @@ import eng.Torrent;
 import mid.rmi.MidiLocal;
 import sys.col.Colors;
 import sys.mat.IntRange;
+import tpf.dep.Score;
 import tpf.eng.mod.VoiceModel;
-import tpf.eng.mus.Score;
 import tpf.mid.seq.MidiCompiler;
 import tpf.utl.Normalization;
 

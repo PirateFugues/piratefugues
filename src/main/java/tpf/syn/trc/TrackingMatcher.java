@@ -8,11 +8,11 @@ import eng.KeySignature;
 import eng.ScoreArray;
 import eng.ScoreEntry;
 import eng.Tone;
+import sys.mat.IntRange;
 import tpf.dat.Tag;
+import tpf.dep.Score;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreArrays;
-import tpf.gui.TicksRange;
 import tpf.plg.Plugin;
 import tpf.prj.mat.ItemMatcher;
 import tpf.prj.mat.MatchItem;
@@ -42,7 +42,7 @@ public class TrackingMatcher extends ItemMatcher {
           int ticks = scoreEntry.ticks();
           int voice = scoreEntry.voice();
           int start = scoreArray.ticksOfNoteBack(voice, ticks, list.size() - 1);
-          reportMatch(new ScoreEntry(start, voice), "" + voice, new TicksRange( //
+          reportMatch(new ScoreEntry(start, voice), "" + voice, new IntRange( //
               start, ticks + scoreArray.getDuration(voice, ticks, 1)));
         });
   }

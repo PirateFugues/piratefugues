@@ -10,7 +10,7 @@ import java.util.NavigableMap;
 import eng.ScoreEntry;
 import eng.Torrent;
 import eng.Voice;
-import tpf.eng.mus.Repertoire;
+import tpf.dep.Repertoire;
 import tpf.plg.edt.UniformFlatten;
 import tpf.syn.var.DiatonicVariations;
 import tpf.utl.fac.TorrentEncoder;

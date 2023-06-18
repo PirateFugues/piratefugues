@@ -5,7 +5,7 @@ import java.util.Objects;
 import java.util.Set;
 
 import tpf.dat.Tag;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.prj.bas.Condition;
 
 public class CloneableTagModel extends TagModel {

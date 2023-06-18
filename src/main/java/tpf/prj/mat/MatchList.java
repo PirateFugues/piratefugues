@@ -7,11 +7,11 @@ import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 import eng.ScoreEntry;
+import sys.mat.IntRange;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.eng.mus.Score;
-import tpf.gui.TicksRange;
+import tpf.dep.Score;
 
 public class MatchList {
   public String title = "untitled";
@@ -40,7 +40,7 @@ public class MatchList {
             .filter(myPredicate) //
             .map(myTag -> {
               Score myScore = ScoreIO.read(myTag);
-              TicksRange myTicksRange = myScore.getAudibleRange();
+              IntRange myTicksRange = myScore.getAudibleRange();
               return new MatchItem(myTag, ScoreEntry.ticksMark(myTicksRange.min), myTicksRange, "");
             }).collect(Collectors.toList()));
   }

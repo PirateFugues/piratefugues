@@ -33,12 +33,12 @@ import eng.ScoreEntry;
 import eng.Voice;
 import sys.dat.UniqueValue;
 import sys.io.XmlReader;
+import sys.mat.IntRange;
 import sys.mat.IntegerMath;
 import sys.mat.MapOperations;
 import sys.mat.Ratio;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.eng.mus.ScoreBuffer;
-import tpf.gui.TicksRange;
 import tpf.utl.Stylist;
 import tpf.utl.Timescale;
 import tpf.utl.TimescalePacker;
@@ -158,7 +158,7 @@ public class MusicXmlReader extends XmlReader {
       if (end == null)
         end = myScore.ticks();
       // ---
-      TicksRange myTicksRange = new TicksRange(beg, end);
+      IntRange myTicksRange = new IntRange(beg, end);
       if (!myTicksRange.isEmpty()) {
         Score myMvt = new Score();
         myMvt.takesHeaderFrom(myScore);

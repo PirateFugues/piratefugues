@@ -29,13 +29,13 @@ import eng.Triad;
 import eng.Voice;
 import sys.col.Colors;
 import sys.gui.ComponentFactory;
+import sys.mat.IntRange;
 import tpf.eng.hrm.ChordCoverage;
 import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.sca.ChromaticHeptaUnicode;
 import tpf.eng.sca.HeptaFormat;
 import tpf.eng.sca.HeptaMatcher;
 import tpf.eng.sca.TriadScale;
-import tpf.gui.TicksRange;
 import tpf.gui.eng.TriadTextMenu;
 import tpf.gui.row.ShapeObject;
 import tpf.gui.row.ShapeType;
@@ -73,7 +73,7 @@ public class ChordCoverageRow extends ChordRow {
     // BEGIN: render diatoneMaps
     graphics.setFont(new Font(Font.DIALOG, Font.PLAIN, row_height));
     FontMetrics fontMetrics = graphics.getFontMetrics();
-    TicksRange ticksRange = abstractPlugin.getTicksRange((NavigableSet<Integer>) scoreModel.heptaCoverage.navigableMap.keySet());
+    IntRange ticksRange = abstractPlugin.getTicksRange((NavigableSet<Integer>) scoreModel.heptaCoverage.navigableMap.keySet());
     final int ref = scoreModel.myScore.keySignature.type();
     HeptaFormat heptaFormat = new ChromaticHeptaUnicode(ref);
     for (Entry<Integer, Hepta> entry //
@@ -84,7 +84,7 @@ public class ChordCoverageRow extends ChordRow {
       boolean isUnique = hepta.isTypeCandidateUnique();
       int index = hepta.getType(ref) - ref;
       {
-        TicksRange myRange = scoreModel.heptaCoverage.getTicksRange(ticks);
+        IntRange myRange = scoreModel.heptaCoverage.getTicksRange(ticks);
         // final Color myColor = myScoreModel.myDisplayConfiguration.myPalette.getColorCyclic(index, 1, 1, 1);
         final Color color = scoreModel.displayConfiguration.getColor(index, 1, 1, 1);
         Rectangle rectangle = new Rectangle(pix, 0, (myRange.max - myRange.min) * ticks_unit - 1, 2 * row_height);

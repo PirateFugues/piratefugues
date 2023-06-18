@@ -12,6 +12,7 @@ import eng.ScoreArray;
 import eng.Torrent;
 import eng.Voice;
 import sys.mat.IntRange;
+import tpf.dep.Score;
 
 public enum ScoreArrays {
   ;

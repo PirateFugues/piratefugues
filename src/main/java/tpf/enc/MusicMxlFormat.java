@@ -9,8 +9,8 @@ import java.util.zip.ZipFile;
 import java.util.zip.ZipOutputStream;
 
 import sys.Filename;
+import tpf.dep.Score;
 import tpf.enc.adv.MusicXmlWriter;
-import tpf.eng.mus.Score;
 
 /** information about content is contained in
  * META-INF/container.xml (if present)

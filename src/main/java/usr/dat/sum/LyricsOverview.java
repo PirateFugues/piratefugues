@@ -16,8 +16,8 @@ import tpf.dat.MusedataIterator;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.sum.OverviewHtml;
+import tpf.dep.Score;
 import tpf.eng.mus.LyricsFormatter;
-import tpf.eng.mus.Score;
 import tpf.gui.dat.MusedataProgressBar;
 
 public class LyricsOverview extends CommonOverviewHtml {

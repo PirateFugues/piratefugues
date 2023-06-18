@@ -13,7 +13,7 @@ import eng.Clef;
 import eng.Voice;
 import sys.mat.IntRange;
 import sys.mat.Ratio;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 public class Stylist {
   public static void defaultStyle(Score myScore) {

@@ -17,6 +17,7 @@ import eng.KeySignature;
 import eng.Natur;
 import eng.Note;
 import eng.Voice;
+import tpf.dep.Score;
 import tpf.eng.sca.FiguredTones;
 
 /** purpose of class is to help compute chord coverage

@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import sys.mat.TokenStream;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 /** methods are valid for {@link MusedataReader} and {@link Stage2Reader} */
 public class MusedataMeta {

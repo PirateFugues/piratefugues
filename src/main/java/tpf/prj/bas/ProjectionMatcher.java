@@ -4,11 +4,11 @@ package tpf.prj.bas;
 import java.util.NavigableSet;
 
 import eng.ScoreEntry;
+import sys.mat.IntRange;
 import tpf.dat.Tag;
+import tpf.dep.Score;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreArrays;
-import tpf.gui.TicksRange;
 import tpf.plg.Plugin;
 import tpf.prj.BooleanProjection;
 import tpf.prj.ScoreImages;
@@ -30,7 +30,7 @@ public class ProjectionMatcher extends ItemMatcher {
     for (int ticks : myBooleanProjection.navigableMap.keySet()) {
       if (myNavigableSet == null)
         myNavigableSet = ScoreArrays.getAlts(myScore.voices);
-      reportMatch(ScoreEntry.ticksMark(ticks), "", new TicksRange(ticks, myNavigableSet.higher(ticks)));
+      reportMatch(ScoreEntry.ticksMark(ticks), "", new IntRange(ticks, myNavigableSet.higher(ticks)));
     }
   }
 

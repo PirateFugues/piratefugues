@@ -10,7 +10,7 @@ import eng.Division;
 import eng.KeyMode;
 import eng.KeySignature;
 import tpf.Manager;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 public class MidiProperties {
   public static final String key_title = "Score.Title";

@@ -21,7 +21,6 @@ import tpf.GlobalSwitch;
 import tpf.dep.SpinnerButton;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.sub.StackSubscriber;
-import tpf.gui.TicksRange;
 import tpf.syn.PitchOptions;
 import tpf.syn.Tower;
 import tpf.syn.bld.StackBuilder;
@@ -121,7 +120,7 @@ public class StackHeaderRow extends StaffHeaderRow implements StackSubscriber {
       int depth = stackBuilder.beatSpice.getDepth(voice);
       int duration = scoreModel.myScore.division.valueAtSafe(scoreModel.myScore.division.maxDepth - depth);
       if (1 < duration) {
-        TicksRange ticksRange = abstractPlugin.getTicksRange();
+        IntRange ticksRange = abstractPlugin.getTicksRange();
         graphics.setColor(Colors.alpha064(Color.lightGray));
         for (int ticks = Math.floorDiv(ticksRange.min, duration) * duration; //
             ticks < ticksRange.max; ticks += duration)
@@ -133,7 +132,7 @@ public class StackHeaderRow extends StaffHeaderRow implements StackSubscriber {
       NavigableMap<Integer, Instruction> navigableMap = //
           GlobalSwitch.GLOBAL.debugFeaturesOn ? //
               stackBuilder.getTowerInstructions(0).instructionList.get(voice) : stackBuilder.manualSpice.voiceMap(voice);
-      TicksRange ticksRange = abstractPlugin.getTicksRange((NavigableSet<Integer>) navigableMap.keySet());
+      IntRange ticksRange = abstractPlugin.getTicksRange((NavigableSet<Integer>) navigableMap.keySet());
       for (Entry<Integer, Instruction> entry : ticksRange.capMap(navigableMap).entrySet())
         renderInstruction(graphics, new ScoreEntry(entry.getKey(), voice), entry.getValue());
     }

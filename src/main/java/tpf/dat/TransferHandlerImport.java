@@ -13,8 +13,8 @@ import javax.swing.JOptionPane;
 import javax.swing.TransferHandler;
 
 import tpf.HcSvntDracones;
+import tpf.dep.Score;
 import tpf.eng.mod.TagModel;
-import tpf.eng.mus.Score;
 import tpf.gui.dat.TagImportDialog;
 import tpf.prj.bas.Condition;
 

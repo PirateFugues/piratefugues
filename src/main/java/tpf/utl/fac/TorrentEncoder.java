@@ -5,7 +5,7 @@ import eng.Natur;
 import eng.Note;
 import eng.Tone;
 import eng.Torrent;
-import tpf.gui.TicksRange;
+import sys.mat.IntRange;
 
 public class TorrentEncoder {
   /** @param myTorrent
@@ -61,8 +61,8 @@ public class TorrentEncoder {
     return new String(myChar);
   }
 
-  public static TicksRange locate(int ticks, Torrent myTorrent, int index, int length) {
-    return new TicksRange( //
+  public static IntRange locate(int ticks, Torrent myTorrent, int index, int length) {
+    return new IntRange( //
         ticks + myTorrent.ticksBeforeNote(index), //
         ticks + myTorrent.ticksBeforeNote(index + length));
   }

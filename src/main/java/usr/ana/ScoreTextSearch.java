@@ -8,7 +8,7 @@ import tpf.dat.MusedataIterator;
 import tpf.dat.MusedataVisitor;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.gui.dat.MusedataProgressBar;
 
 class ScoreTextSearch {

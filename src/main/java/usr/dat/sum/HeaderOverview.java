@@ -21,7 +21,7 @@ import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.sum.OverviewHtml;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.eng.mus.ScoreArrays;
 import tpf.prj.BooleanProjection;
 import tpf.prj.CrossingProjection;

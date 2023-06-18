@@ -28,7 +28,7 @@ import mid.Midi;
 import sys.dat.UniqueValue;
 import sys.mat.IntRange;
 import sys.mat.Ratio;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 public class MidiStage {
   static final Charset CHARSET = StandardCharsets.UTF_8;

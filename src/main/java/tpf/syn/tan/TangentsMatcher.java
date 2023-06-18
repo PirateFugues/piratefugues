@@ -7,9 +7,9 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.chq.IntegerQ;
 import eng.ScoreEntry;
+import sys.mat.IntRange;
 import tpf.dat.Tag;
-import tpf.eng.mus.Score;
-import tpf.gui.TicksRange;
+import tpf.dep.Score;
 import tpf.prj.mat.ItemMatcher;
 
 public class TangentsMatcher extends ItemMatcher {
@@ -30,7 +30,7 @@ public class TangentsMatcher extends ItemMatcher {
       int ante = Scalars.intValueExact(fante);
       int post = Scalars.intValueExact(fpost);
       for (ScoreEntry scoreEntry : tangentsScore.getTransitLocations(tangents)) {
-        TicksRange ticksRange = new TicksRange(scoreEntry.ticks() - ante, scoreEntry.ticks() + post);
+        IntRange ticksRange = new IntRange(scoreEntry.ticks() - ante, scoreEntry.ticks() + post);
         reportMatch(scoreEntry, "" + scoreEntry.voice(), ticksRange);
       }
     }

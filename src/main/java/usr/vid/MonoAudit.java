@@ -14,7 +14,7 @@ import eng.Voice;
 import mid.Midi;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.utl.lin.Bridge;
 import tpf.utl.lin.Bridges;
 import tpf.utl.lin.IvoryProgression;
@@ -44,7 +44,7 @@ enum MonoAudit {
                 throw new RuntimeException();
               NoteVelocity myNoteVelocity = new NoteVelocity();
               myNoteVelocity.myNote = myNote;
-              myNoteVelocity.velocity = Midi.crop(Math.max(myNoteVelocity.velocity, 70 + span));
+              myNoteVelocity.velocity = Midi.clip7bit(Math.max(myNoteVelocity.velocity, 70 + span));
               ScoreEntry myScoreEntry = new ScoreEntry(ticks, voice);
               if (mySortedMap.containsKey(myScoreEntry)) {
                 NoteVelocity myExist = mySortedMap.get(myScoreEntry);

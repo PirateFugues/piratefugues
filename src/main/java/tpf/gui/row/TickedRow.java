@@ -35,9 +35,8 @@ import sys.col.Colors;
 import sys.gui.MouseUtil;
 import sys.mat.IntRange;
 import tpf.GlobalSwitch;
+import tpf.dep.Score;
 import tpf.eng.mod.VoiceModel;
-import tpf.eng.mus.Score;
-import tpf.gui.TicksRange;
 import tpf.gui.ttf.LyricsFont;
 import tpf.plg.ScorePlugin;
 import tpf.syn.Tower;
@@ -233,7 +232,7 @@ public abstract class TickedRow extends AbstractRow {
     final Color color = scoreModel.displayConfiguration.getColor(new Attributes(), 1, .5, .82); // previously a=0.9
     int max_texth = 0;
     // ---
-    TicksRange ticksRange = abstractPlugin.getTicksRange((NavigableSet<Integer>) navigableMap.keySet());
+    IntRange ticksRange = abstractPlugin.getTicksRange((NavigableSet<Integer>) navigableMap.keySet());
     for (Entry<Integer, String> entry : ticksRange.capMap(navigableMap).entrySet()) {
       final int ticks = entry.getKey();
       String[] splits = entry.getValue().split("\\|");
@@ -286,7 +285,7 @@ public abstract class TickedRow extends AbstractRow {
   protected final void render(Graphics2D graphics) {
     int height = jComponent_getSize().height;
     {
-      TicksRange ticksRange = scoreModel.displayConfiguration.matchRange;
+      IntRange ticksRange = scoreModel.displayConfiguration.matchRange;
       if (ticksRange != null) {
         Color color = new Color(245, 245, 245, 96);
         graphics.setColor(color); // Colors.alpha064(Colors.panel) selection

@@ -12,9 +12,9 @@ import java.util.NavigableMap;
 
 import eng.ScoreEntry;
 import sys.col.Colors;
+import sys.mat.IntRange;
 import sys.mat.OrderedTuple;
 import tpf.eng.mod.VoiceModel;
-import tpf.gui.TicksRange;
 import tpf.syn.InlayBuffer;
 
 /** row displays information associated to single voice */
@@ -54,7 +54,7 @@ public abstract class StaffHeaderRow extends TickedRow {
   protected void renderInlayBufferSize(Graphics2D graphics, Color color) {
     final int height = jComponent_getSize().height;
     graphics.setFont(new Font(Font.DIALOG, Font.PLAIN, height));
-    TicksRange ticksRange = abstractPlugin.getTicksRange();
+    IntRange ticksRange = abstractPlugin.getTicksRange();
     NavigableMap<Integer, InlayBuffer> navigableMap = OrderedTuple.cutMap( //
         scoreModel.inlayBuilder.injectionMap.subMap( //
             ScoreEntry.ticksMark(ticksRange.min), //

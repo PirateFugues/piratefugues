@@ -10,7 +10,7 @@ import java.awt.geom.Rectangle2D;
 import java.util.SortedSet;
 
 import sys.col.Colors;
-import tpf.gui.TicksRange;
+import sys.mat.IntRange;
 import tpf.gui.eng.RenderAttributes;
 import tpf.prj.BooleanProjection;
 import tpf.prj.bas.Condition;
@@ -69,7 +69,7 @@ public final class TowerBuilderRow extends StackBuilderRow {
       // float width = ticks_unit * 0.333f;
       BooleanProjection booleanProjection = (BooleanProjection) scoreModel.conditionMap.get(Condition.Contains);
       if (booleanProjection.isMeaningful()) {
-        TicksRange ticksRange = abstractPlugin.getTicksRange();
+        IntRange ticksRange = abstractPlugin.getTicksRange();
         graphics.setColor(Colors.alpha064(Color.red));
         for (int ticks : ticksRange.capSet((SortedSet<Integer>) booleanProjection.navigableMap.keySet())) {
           float pix = (float) (ticks * ticks_unit - line_width + 1);

@@ -10,7 +10,7 @@ import eng.Division;
 import eng.Divisions;
 import eng.ScoreArray;
 import sys.mat.IntRange;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.eng.mus.ScoreArrays;
 
 // ??? many functions require 5, 7

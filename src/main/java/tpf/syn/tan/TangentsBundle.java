@@ -4,7 +4,7 @@ package tpf.syn.tan;
 import java.util.Collection;
 import java.util.LinkedList;
 
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 public class TangentsBundle {
   final Collection<TangentsScore> collection = new LinkedList<>();

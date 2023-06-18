@@ -10,7 +10,7 @@ import javax.sound.midi.Sequence;
 
 import mid.Midi;
 import sys.Filename;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.mid.seq.MidiListings;
 import tpf.mid.seq.MidiSequence;
 import tpf.mid.seq.VoicedSequence;

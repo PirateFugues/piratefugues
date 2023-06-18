@@ -9,11 +9,11 @@ import java.util.Optional;
 
 import eng.Note;
 import eng.Voice;
+import sys.mat.IntRange;
 import tpf.eng.mod.TagModel;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.MeasureCounter;
 import tpf.gui.StringInput;
-import tpf.gui.TicksRange;
 import tpf.gui.row.AbstractRow;
 import tpf.gui.row.TickedRow;
 import tpf.plg.AbstractPlugin;
@@ -128,7 +128,7 @@ public class FrameGroup {
   /** used by inlay search task
    * 
    * @return */
-  public Optional<TicksRange> getTicksRangeHint() {
+  public Optional<IntRange> getTicksRangeHint() {
     for (AbstractFrame abstractFrame : list)
       if (abstractFrame.getAbstractPlugin() instanceof ScorePlugin) // EditorPlugin, ConditionPlugin, ...
         return Optional.of(abstractFrame.getAbstractPlugin().getTicksRange());

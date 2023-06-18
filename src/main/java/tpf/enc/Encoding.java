@@ -8,7 +8,7 @@ import java.util.Set;
 import javax.swing.ImageIcon;
 
 import sys.gui.ComponentFactory;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 // {Native=4453, MUSEDATA=123, STAGE1=1425, STAGE2=1423, MUSIC_MXL=148, MUSIC_XML=49, MIDI=96, KERN=472}
 public enum Encoding {

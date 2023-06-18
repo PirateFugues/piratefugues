@@ -11,7 +11,7 @@ import eng.Melody;
 import eng.Note;
 import eng.Ornament;
 import eng.Voice;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.eng.sca.HeptaCoverage;
 import tpf.utl.Timescale;
 

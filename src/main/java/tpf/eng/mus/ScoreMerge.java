@@ -14,6 +14,7 @@ import eng.Tone;
 import eng.Torrent;
 import eng.Voice;
 import sys.mat.IntRange;
+import tpf.dep.Score;
 import tpf.eng.sca.Heptas;
 
 public class ScoreMerge { // TODO please document

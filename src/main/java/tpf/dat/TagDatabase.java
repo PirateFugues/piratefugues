@@ -9,8 +9,8 @@ import java.util.Set;
 import tpf.Local;
 import tpf.LocalItem;
 import tpf.Manager;
+import tpf.dep.Score;
 import tpf.enc.Encoding;
-import tpf.eng.mus.Score;
 
 public abstract class TagDatabase {
   private final Manager manager = new Manager( //

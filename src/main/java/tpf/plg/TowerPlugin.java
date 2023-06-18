@@ -15,12 +15,12 @@ import javax.swing.JToolBar;
 import eng.Clef;
 import eng.Voice;
 import sys.gui.ComponentFactory;
+import sys.mat.IntRange;
 import tpf.eng.hrm.ChordCoverage;
 import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.mod.ScoreClipboard;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.MeasureCounter;
-import tpf.gui.TicksRange;
 import tpf.gui.row.FilterTowerRow;
 import tpf.gui.row.StackHeaderRow;
 import tpf.gui.row.TowerBuilderRow;
@@ -65,7 +65,7 @@ public final class TowerPlugin extends StackPlugin {
   @Override
   public void completePopupMenu(JPopupMenu jPopupMenu, final int beg, final int end) {
     final MeasureCounter measureCounter = scoreModel.getMeasureCounter();
-    TicksRange ticksRange = new TicksRange(beg, end);
+    IntRange ticksRange = new IntRange(beg, end);
     // {
     // JMenuItem myJMenuItem = new JMenuItem("transpose " + myMeasureCounter.textInterval(beg, end), icon_view);
     // myJMenuItem.addActionListener(new ActionListener() {

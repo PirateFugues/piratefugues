@@ -14,7 +14,7 @@ import eng.Natur;
 import eng.QuintenZirkel;
 import eng.Scale;
 import eng.Tone;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 public class Heptas {
   public static ChromaticScale cover(final int type, Hepta myHepta) {

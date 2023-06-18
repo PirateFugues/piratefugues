@@ -29,7 +29,7 @@ import mid.rmi.MidiLocal;
 import sys.gui.ComponentFactory;
 import tpf.dat.Tag;
 import tpf.dat.TempoDatabase;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 public abstract class ControlBPM {
   private static final int RES = 10;

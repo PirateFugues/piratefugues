@@ -13,7 +13,7 @@ import sys.io.DeleteDirectoryWrap;
 import sys.mat.IntRange;
 import tpf.Local;
 import tpf.dat.Tag;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.utl.ext.Lilypond;
 
 class LilypondFrames {

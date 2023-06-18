@@ -32,8 +32,8 @@ import eng.Voice;
 import mid.Midi;
 import sys.mat.IntRange;
 import tpf.ThePirateFugues;
+import tpf.dep.Score;
 import tpf.eng.mus.LyricsFormatter;
-import tpf.eng.mus.Score;
 
 /** Sequence.PPQ */
 public abstract class MidiSequence {

@@ -7,8 +7,8 @@ import java.util.Set;
 import javax.swing.JOptionPane;
 
 import tpf.dat.Tag;
+import tpf.dep.Score;
 import tpf.enc.Encoding;
-import tpf.eng.mus.Score;
 import tpf.prj.bas.Condition;
 
 class SaveableTagModel extends TagModel {

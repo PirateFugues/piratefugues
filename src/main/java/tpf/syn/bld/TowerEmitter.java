@@ -15,7 +15,7 @@ import java.util.stream.Collectors;
 
 import eng.ScoreArray;
 import eng.ScoreEntry;
-import tpf.gui.TicksRange;
+import sys.mat.IntRange;
 import tpf.prj.bas.Condition;
 import tpf.prj.bas.Conditioner;
 import tpf.syn.PitchOptions;
@@ -104,7 +104,7 @@ public class TowerEmitter extends CoreEmitter {
       for (final int lo : towerInstruction.canSubSet(lastMust, nextMust)) { // myTowerInstruction.limit_ticks is in the must set
         final int hi = towerInstruction.canHigher(lo); // because nextMust is in the set, hi is never null
         stackBuilder.towerProgress(new TowerEvent( //
-            new TicksRange(ticks_offset, ticks_offset + hi), //
+            new IntRange(ticks_offset, ticks_offset + hi), //
             new PitchOptions(scoreArrayCopy, set, hi), //
             set.size()));
         // ---

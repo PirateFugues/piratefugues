@@ -20,7 +20,7 @@ import sys.col.Colors;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 public class TagFilterDialog extends AbstractTagFilterDialog implements TagSelector {
   private Tag tag = null;

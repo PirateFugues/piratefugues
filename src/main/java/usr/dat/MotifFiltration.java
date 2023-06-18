@@ -15,8 +15,8 @@ import eng.Voice;
 import tpf.Local;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dep.Score;
 import tpf.enc.Encoding;
-import tpf.eng.mus.Score;
 
 /** not sure what this class was originally intended to do */
 class MotifFiltration {

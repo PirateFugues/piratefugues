@@ -13,8 +13,8 @@ import sys.mat.IntRange;
 import sys.mat.TokenStream;
 import tpf.Manager;
 import tpf.dat.Tag;
+import tpf.dep.Score;
 import tpf.eng.mod.TagModel;
-import tpf.eng.mus.Score;
 
 public class ExportOptions {
   private static final String separator = " | ";

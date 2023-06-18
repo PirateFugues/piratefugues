@@ -9,7 +9,7 @@ import eng.Division;
 import eng.Note;
 import eng.ScoreEntry;
 import sys.mat.IntegerMath;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.eng.mus.ScoreOps;
 
 public class TimescalePacker {

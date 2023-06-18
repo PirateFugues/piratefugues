@@ -3,7 +3,7 @@ package usr.dat;
 
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 enum TextLyric0Convert {
   ;

@@ -8,11 +8,11 @@ import javax.swing.JOptionPane;
 import sys.mat.IntegerMath;
 import tpf.Local;
 import tpf.dat.ScoreIO;
+import tpf.dep.Score;
 import tpf.enc.ExportOptions;
 import tpf.enc.adv.LilypondHeader;
 import tpf.enc.adv.LilypondScore;
 import tpf.enc.adv.LilypondWriter;
-import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreOps;
 import tpf.utl.ExploreExternal;
 

@@ -9,7 +9,7 @@ import eng.Divisions;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.utl.Rhythm;
 
 enum RelaxVsDivision {

@@ -6,7 +6,7 @@ import java.util.List;
 
 import eng.Voice;
 import sys.mat.IntPermutations;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.eng.mus.ScoreArrays;
 import tpf.prj.BooleanProjection;
 import tpf.prj.CrossingProjection;

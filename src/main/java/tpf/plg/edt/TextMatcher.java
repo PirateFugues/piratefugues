@@ -6,13 +6,13 @@ import java.util.NavigableMap;
 
 import eng.ScoreEntry;
 import eng.Voice;
+import sys.mat.IntRange;
 import tpf.dat.Tag;
+import tpf.dep.Score;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.LyricString;
 import tpf.eng.mus.LyricsFormatter;
-import tpf.eng.mus.Score;
 import tpf.gui.StringInputDialog;
-import tpf.gui.TicksRange;
 import tpf.prj.mat.ItemMatcher;
 
 public class TextMatcher extends ItemMatcher {
@@ -39,11 +39,11 @@ public class TextMatcher extends ItemMatcher {
   protected void protected_visit(Tag tag, Score score) {
     if (0 <= score.title.toLowerCase().indexOf(string)) {
       int ticks = score.entry().orElse(0);
-      reportMatch(ScoreEntry.ticksMark(ticks), "[in title]", new TicksRange(ticks, ticks + 1));
+      reportMatch(ScoreEntry.ticksMark(ticks), "[in title]", new IntRange(ticks, ticks + 1));
     }
     if (0 <= score.comment.toLowerCase().indexOf(string)) {
       int ticks = score.entry().orElse(0);
-      reportMatch(ScoreEntry.ticksMark(ticks), "[in comment]", new TicksRange(ticks, ticks + 1));
+      reportMatch(ScoreEntry.ticksMark(ticks), "[in comment]", new IntRange(ticks, ticks + 1));
     }
     int _voice = 0;
     for (Voice voice : score.voices) {

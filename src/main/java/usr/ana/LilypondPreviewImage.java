@@ -6,9 +6,9 @@ import java.io.File;
 import tpf.Local;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dep.Score;
 import tpf.enc.ExportOptions;
 import tpf.enc.LilypondFormat;
-import tpf.eng.mus.Score;
 import tpf.utl.ExploreExternal;
 import tpf.utl.ext.Lilypond;
 

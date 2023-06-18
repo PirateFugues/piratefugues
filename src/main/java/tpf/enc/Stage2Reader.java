@@ -18,7 +18,7 @@ import eng.Notes;
 import eng.ScoreEntry;
 import eng.Suffix;
 import sys.mat.TokenStream;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.eng.mus.ScoreBuffer;
 import tpf.utl.Timeshift;
 

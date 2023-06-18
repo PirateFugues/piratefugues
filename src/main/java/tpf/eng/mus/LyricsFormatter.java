@@ -13,7 +13,6 @@ import java.util.TreeMap;
 import java.util.stream.Stream;
 
 import sys.mat.IntRange;
-import tpf.gui.TicksRange;
 
 public class LyricsFormatter {
   public int max_pass = 0;
@@ -37,13 +36,13 @@ public class LyricsFormatter {
             map.remove(pass);
         } else {
           myLyricString = new LyricString(pass);
-          myLyricString.myTicksRange = new TicksRange(ticks, ticks + 1); // max will be updated
+          myLyricString.myTicksRange = new IntRange(ticks, ticks + 1); // max will be updated
           list.add(myLyricString);
           if (append)
             map.put(pass, myLyricString);
         }
         int myInteger = Optional.ofNullable(navigableMap.higherKey(ticks)).orElse(ticks + 1);
-        myLyricString.myTicksRange = new TicksRange(myLyricString.myTicksRange.min, myInteger);
+        myLyricString.myTicksRange = new IntRange(myLyricString.myTicksRange.min, myInteger);
         myLyricString.myString += append ? myString.substring(0, myString.length() - 1) : myString;
       }
     }

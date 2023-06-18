@@ -8,9 +8,9 @@ import eng.Note;
 import eng.Ornament;
 import eng.ScoreEntry;
 import eng.Voice;
+import sys.mat.IntRange;
 import tpf.dat.Tag;
-import tpf.eng.mus.Score;
-import tpf.gui.TicksRange;
+import tpf.dep.Score;
 import tpf.prj.mat.ItemMatcher;
 
 /** selected range is note with ornament */
@@ -31,7 +31,7 @@ public class OrnamentMatcher extends ItemMatcher {
           Note note = voice.getNote(ticks, true);
           if (note != null) {
             String string = "m" + (ticks / score.division.measure);
-            reportMatch(new ScoreEntry(ticks, _voice), string, new TicksRange(ticks, ticks + note.getTicks()));
+            reportMatch(new ScoreEntry(ticks, _voice), string, new IntRange(ticks, ticks + note.getTicks()));
           }
         }
       }

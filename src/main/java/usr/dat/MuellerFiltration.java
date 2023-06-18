@@ -14,8 +14,8 @@ import eng.ScoreArray;
 import eng.Torrent;
 import eng.Voice;
 import sys.mat.IntRange;
+import tpf.dep.Score;
 import tpf.enc.Encoding;
-import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreMerge;
 
 /** arrangement for my friend Mathias Mueller, according to his idea

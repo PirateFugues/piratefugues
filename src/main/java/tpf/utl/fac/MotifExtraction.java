@@ -12,8 +12,8 @@ import java.util.TreeSet;
 import eng.Torrent;
 import eng.Voice;
 import sys.mat.IntRange;
-import tpf.eng.mus.Repertoire;
-import tpf.eng.mus.Score;
+import tpf.dep.Repertoire;
+import tpf.dep.Score;
 import tpf.utl.Analysis;
 
 public class MotifExtraction {

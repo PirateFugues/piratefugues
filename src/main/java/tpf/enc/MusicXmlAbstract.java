@@ -5,8 +5,8 @@ import java.io.InputStream;
 import java.util.EnumSet;
 import java.util.Set;
 
+import tpf.dep.Score;
 import tpf.enc.adv.MusicXmlReader;
-import tpf.eng.mus.Score;
 
 /** provides common functionality for MusicXML based encoding */
 abstract class MusicXmlAbstract extends AbstractFormat implements DiatonicPrecision {

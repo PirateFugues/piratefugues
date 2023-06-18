@@ -18,7 +18,6 @@ import eng.ScoreEntry;
 import sys.col.Colors;
 import sys.mat.IntRange;
 import tpf.eng.mus.ScoreJoint;
-import tpf.gui.TicksRange;
 import tpf.prj.JointProjection;
 import tpf.prj.ScoreImages;
 import tpf.prj.Super1SetProjection;
@@ -66,7 +65,7 @@ public class NumberRow extends TickedRow {
       int height = jComponent_getSize().height;
       // myTicksProjection.e
       NavigableSet<Integer> navigableSet = getKeySet();
-      TicksRange ticksRange = abstractPlugin.getTicksRange(navigableSet);
+      IntRange ticksRange = abstractPlugin.getTicksRange(navigableSet);
       Collection<Integer> collection = new LinkedList<>(ticksRange.capSet(navigableSet));
       for (int ticks : collection) {
         Integer myInteger = navigableSet.higher(ticks); // rename

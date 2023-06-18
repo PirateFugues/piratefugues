@@ -15,21 +15,21 @@ import eng.KeySignature;
 import eng.Triad;
 import eng.TriadFormat;
 import sys.dat.BivariateMap;
+import sys.mat.IntRange;
 import sys.mat.MapComparator;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.sum.Overview;
+import tpf.dep.Score;
 import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.hrm.ScoreChords;
 import tpf.eng.hrm.TheoryType;
-import tpf.eng.mus.Score;
 import tpf.eng.sca.ChromaticHeptaAscii;
 import tpf.eng.sca.HeptaCoverage;
 import tpf.eng.sca.HeptaFormat;
 import tpf.eng.tri.ChromaticAscii;
 import tpf.eng.tri.ChromaticFormat;
 import tpf.eng.tri.VerbatimFormat;
-import tpf.gui.TicksRange;
 
 @Deprecated
 class DiatoneStats {
@@ -106,7 +106,7 @@ public class DiatoneCombinedStats extends Overview {
             if (myPrev != null)
               myDiatoneStats.myTransition.incr(myPrev, myEntryValue);
             int ticks = myEntry.getKey();
-            TicksRange myTicksRange = myHeptaCoverage.getTicksRange(ticks);
+            IntRange myTicksRange = myHeptaCoverage.getTicksRange(ticks);
             for (Entry<Integer, Triad> mySubEntry : myNavigableMap.subMap(myTicksRange.min, myTicksRange.max).entrySet()) {
               Triad myString = mySubEntry.getValue();
               myDiatoneStats.myChordCount.incr(myEntryValue, myString);
@@ -127,7 +127,7 @@ public class DiatoneCombinedStats extends Overview {
             if (myPrev != null)
               myDiatoneStats.myTransition.incr(myPrev, myEntryValue);
             int ticks = myEntry.getKey();
-            TicksRange myTicksRange = myHeptaCoverage.getTicksRange(ticks);
+            IntRange myTicksRange = myHeptaCoverage.getTicksRange(ticks);
             for (Entry<Integer, Triad> mySubEntry : myNavigableMap.subMap(myTicksRange.min, myTicksRange.max).entrySet()) {
               Triad myString = mySubEntry.getValue();
               myDiatoneStats.myChordCount.incr(myEntryValue, myString);

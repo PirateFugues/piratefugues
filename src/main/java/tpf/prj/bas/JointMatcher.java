@@ -7,11 +7,11 @@ import ch.alpine.tensor.RationalScalar;
 import ch.alpine.tensor.Scalar;
 import eng.Joint;
 import eng.ScoreEntry;
+import sys.mat.IntRange;
 import tpf.dat.Tag;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.ScoreJoint;
-import tpf.gui.TicksRange;
 import tpf.prj.JointProjection;
 import tpf.prj.Order1DivProjection;
 import tpf.prj.ScoreImages;
@@ -46,7 +46,7 @@ public class JointMatcher extends ItemMatcher {
             ante = lo;
         }
         // ---
-        TicksRange ticksRange = new TicksRange(ante, post);
+        IntRange ticksRange = new IntRange(ante, post);
         int division = score.division.depthAt(ticks);
         Scalar fraction = RationalScalar.of(score.division.modMeasure(entry.getKey()), score.measure());
         String string = "@" + division + " " + fraction + " " + ticks;

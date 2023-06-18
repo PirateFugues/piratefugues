@@ -10,11 +10,11 @@ import eng.Joint;
 import eng.Link;
 import eng.ScoreEntry;
 import sys.mat.FrequencyMap;
+import sys.mat.IntRange;
 import tpf.dat.Tag;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.eng.mus.ScoreJoint;
 import tpf.eng.mus.ScoreJoint1;
-import tpf.gui.TicksRange;
 import tpf.prj.mat.ItemMatcher;
 
 /** parallel perfect intervals
@@ -49,7 +49,7 @@ public class ParallelMatcher extends ItemMatcher {
               myBoolean |= Math.floorMod(delta, 12) == 0;
               myBoolean |= Math.floorMod(delta, 12) == 7;
               if (myBoolean) {
-                reportMatch(ScoreEntry.ticksMark(ticks), delta + "+" + interval + "", new TicksRange(ticks - 1, ticks + 1));
+                reportMatch(ScoreEntry.ticksMark(ticks), delta + "+" + interval + "", new IntRange(ticks - 1, ticks + 1));
                 break;
               }
             }

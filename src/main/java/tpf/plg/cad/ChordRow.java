@@ -30,7 +30,6 @@ import tpf.eng.hrm.ChordCoverage;
 import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.tri.HarmonicType;
 import tpf.eng.tri.VerbatimFormat;
-import tpf.gui.TicksRange;
 import tpf.gui.row.ShapeObject;
 import tpf.gui.row.ShapeType;
 import tpf.gui.row.TickedRow;
@@ -91,8 +90,8 @@ public abstract class ChordRow extends TickedRow {
     // ---
     graphics.setFont(new Font(Font.DIALOG, Font.BOLD, row_height * 3 / 2 - 3));
     CoverageBundle coverageBundle = getCoverageBundle();
-    TicksRange ticksRange = abstractPlugin.getTicksRange((NavigableSet<Integer>) coverageBundle.navigableMap.keySet());
-    ticksRange = new TicksRange(ticksRange.min - scoreModel.myScore.measure() * 2, ticksRange.max);
+    IntRange ticksRange = abstractPlugin.getTicksRange((NavigableSet<Integer>) coverageBundle.navigableMap.keySet());
+    ticksRange = new IntRange(ticksRange.min - scoreModel.myScore.measure() * 2, ticksRange.max);
     int[] blocked = new int[rows];
     for (Entry<Integer, NavigableMap<Integer, List<ChordCoverage>>> myEntry : //
     coverageBundle.navigableMap.subMap(ticksRange.min, ticksRange.max).entrySet()) {

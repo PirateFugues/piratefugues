@@ -18,12 +18,12 @@ import eng.ScoreEntry;
 import eng.Torrent;
 import sys.col.Colors;
 import sys.gui.MouseUtil;
+import sys.mat.IntRange;
+import tpf.dep.Score;
 import tpf.eng.mod.ScoreClipboard;
 import tpf.eng.mod.VoiceModel;
-import tpf.eng.mus.Score;
 import tpf.eng.sca.AdaptedDiatonic;
 import tpf.eng.sca.Scales;
-import tpf.gui.TicksRange;
 import tpf.gui.row.ShapeObject;
 import tpf.gui.row.ShapeType;
 import tpf.gui.row.StaffHeaderRow;
@@ -58,7 +58,7 @@ public class HooksHeaderRow extends StaffHeaderRow {
     final int height = jComponent_getSize().height;
     final int dense = 2 + abstractPlugin.zoom();
     // ---
-    TicksRange ticksRange = abstractPlugin.getTicksRange((NavigableSet<Integer>) voiceModel.voice.navigableMap.keySet());
+    IntRange ticksRange = abstractPlugin.getTicksRange((NavigableSet<Integer>) voiceModel.voice.navigableMap.keySet());
     for (Entry<Integer, Torrent> entry : ticksRange.capMap(voiceModel.voice.navigableMap).entrySet()) {
       int ticks = entry.getKey();
       Torrent torrent = entry.getValue();

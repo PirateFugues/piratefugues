@@ -10,8 +10,8 @@ import java.util.function.Consumer;
 import eng.Clef;
 import eng.Voice;
 import sys.Filename;
+import tpf.dep.Score;
 import tpf.enc.adv.MusicXmlReader;
-import tpf.eng.mus.Score;
 import tpf.utl.Stylist;
 
 class JosquinSplit {

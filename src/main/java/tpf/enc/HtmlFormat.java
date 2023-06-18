@@ -13,7 +13,7 @@ import sys.col.Colors;
 import sys.gui.ImageExport;
 import sys.mat.IntRange;
 import tpf.LocalStatics;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.gui.Offscreen;
 import tpf.plg.Plugin;
 

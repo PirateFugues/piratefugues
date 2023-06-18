@@ -13,7 +13,7 @@ import eng.ScoreArray;
 import eng.Torrent;
 import eng.Voice;
 import sys.mat.IntRange;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.VoiceBuffer;
 

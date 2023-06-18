@@ -1,5 +1,5 @@
 // code by jph
-package tpf.eng.mus;
+package tpf.dep;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -12,7 +12,7 @@ import java.util.stream.Stream;
 import eng.Note;
 import eng.Torrent;
 import eng.Voice;
-import tpf.gui.TicksRange;
+import sys.mat.IntRange;
 
 public class VoiceScore implements Serializable {
   public List<Voice> voices = new ArrayList<>();
@@ -43,11 +43,11 @@ public class VoiceScore implements Serializable {
     return Optional.ofNullable(myInteger);
   }
 
-  public TicksRange getAudibleRange() {
+  public IntRange getAudibleRange() {
     Optional<Integer> optional = entry();
     if (!optional.isPresent())
-      return new TicksRange(0, 0);
-    return new TicksRange(optional.get(), ticks());
+      return new IntRange(0, 0);
+    return new IntRange(optional.get(), ticks());
   }
 
   public Stream<Note> allNotes() {

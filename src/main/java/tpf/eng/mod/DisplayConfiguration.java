@@ -8,11 +8,11 @@ import java.util.concurrent.ConcurrentLinkedDeque;
 import ch.alpine.tensor.img.Hue;
 import eng.Attributes;
 import sys.col.HuePalette;
+import sys.mat.IntRange;
 import tpf.Manager;
 import tpf.eng.sub.StringSubscriber;
 import tpf.eng.sub.SubscriberList;
 import tpf.gui.DesignTheme;
-import tpf.gui.TicksRange;
 import tpf.gui.eng.AbstractNotation;
 import tpf.gui.eng.BeamType;
 import tpf.gui.eng.NoteFlavor;
@@ -46,7 +46,7 @@ public class DisplayConfiguration {
   public StaffTerminator staffTerminator = StaffTerminators.getDefault();
   /** if value of redline_ticks is negative, no additional drawing occurs */
   public transient double redline_ticks = -1; // for search results
-  public transient TicksRange matchRange = null;
+  public transient IntRange matchRange = null;
   public int colorOffset = 0;
   public int colorSaturation = COLOR_MAX;
   public int colorValue = 8;

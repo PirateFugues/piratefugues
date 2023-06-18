@@ -1,18 +1,18 @@
 // code by jph
 package tpf.syn.bld;
 
-import tpf.gui.TicksRange;
+import sys.mat.IntRange;
 import tpf.syn.PitchOptions;
 
 /** immutable
  * 
  * edited 2013.02.27 and then left alone until 2014.12.27 */
 public class TowerEvent {
-  public final TicksRange ticksRange;
+  public final IntRange ticksRange;
   public final PitchOptions pitchOptions;
   private final int size;
 
-  public TowerEvent(TicksRange ticksRange, PitchOptions pitchOptions, int size) {
+  public TowerEvent(IntRange ticksRange, PitchOptions pitchOptions, int size) {
     this.ticksRange = ticksRange;
     this.pitchOptions = pitchOptions;
     this.size = size;

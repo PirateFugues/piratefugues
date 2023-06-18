@@ -5,7 +5,7 @@ import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.sum.CadenceDatabaseHtml;
 import tpf.dat.sum.Overview;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.utl.Normalization;
 
 /** dynamically available component of {@link CadenceStatic} */

@@ -30,9 +30,9 @@ import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.TempoDatabase;
+import tpf.dep.Score;
 import tpf.eng.mod.GitTagModels;
 import tpf.eng.mod.TagModel;
-import tpf.eng.mus.Score;
 
 public class TagSelectorMenu extends StandardMenu {
   public static JButton createJButton(TagSelector tagSelector, Collection<Composer> composers, Collection<Musedata> list) {

@@ -14,7 +14,7 @@ import eng.Divisions;
 import eng.KeySignature;
 import sys.dat.UniqueValue;
 import sys.mat.IntegerMath;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.utl.Analysis;
 import tpf.utl.Stylist;
 import tpf.utl.TimescalePacker;

@@ -10,7 +10,7 @@ import sys.mat.IntRange;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 class SchemelliSongsIndex {
   final Musedata myBwv = Musedata.of("Bach_SchemellisSongs");

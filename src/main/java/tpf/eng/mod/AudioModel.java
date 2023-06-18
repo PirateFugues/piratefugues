@@ -36,12 +36,11 @@ import sys.mat.IntRanges;
 import sys.mat.TwoLists;
 import tpf.HcSvntDracones;
 import tpf.Manager;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.eng.mus.ScoreJoint;
 import tpf.eng.mus.ScoreJoint1;
 import tpf.eng.sub.AudioSubscriber;
 import tpf.eng.sub.InlaySubscriber;
-import tpf.gui.TicksRange;
 import tpf.mid.cho.ChordScore;
 import tpf.mid.cho.ChordScoreEmit;
 import tpf.mid.seq.MidiSequence;
@@ -540,7 +539,7 @@ public class AudioModel {
   }
 
   public int getChordVelocity() {
-    return Midi.crop(master.velocity + chordVelocity);
+    return Midi.clip7bit(master.velocity + chordVelocity);
   }
 
   public static long getTicks(long tickPosition) {
@@ -556,8 +555,8 @@ public class AudioModel {
     return ornament.canConvert(ticks, unit);
   }
 
-  public TicksRange getSelectedRange() {
-    return new TicksRange(audio_ticks, audio_stops);
+  public IntRange getSelectedRange() {
+    return new IntRange(audio_ticks, audio_stops);
   }
 
   public AudioConfiguration getAudioConfiguration(List<Voice> voices) {

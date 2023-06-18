@@ -8,9 +8,9 @@ import java.util.NavigableMap;
 import java.util.NavigableSet;
 
 import eng.Torrent;
+import sys.mat.IntRange;
+import tpf.dep.Score;
 import tpf.eng.mod.VoiceModel;
-import tpf.eng.mus.Score;
-import tpf.gui.TicksRange;
 import tpf.gui.row.TorrentRow;
 import tpf.syn.InlayBuffer;
 import tpf.syn.tan.Tangents;
@@ -29,7 +29,7 @@ final class EditorRow extends TorrentRow {
     // ---
     if (scoreModel.displayConfiguration.extension) {
       NavigableMap<Integer, Torrent> navigableMap = getFirstVoiceModel().voice.navigableMap;
-      TicksRange myTicksRange = abstractPlugin.getTicksRange((NavigableSet<Integer>) navigableMap.keySet());
+      IntRange myTicksRange = abstractPlugin.getTicksRange((NavigableSet<Integer>) navigableMap.keySet());
       for (Entry<Integer, Torrent> myEntry : myTicksRange.capMap(navigableMap).entrySet()) {
         final int ticks = myEntry.getKey() + myEntry.getValue().ticks();
         if (!navigableMap.containsKey(ticks))

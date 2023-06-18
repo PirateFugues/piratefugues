@@ -2,17 +2,17 @@
 package tpf.prj.mat;
 
 import eng.ScoreEntry;
+import sys.mat.IntRange;
 import tpf.dat.Tag;
-import tpf.gui.TicksRange;
 
 /** used as item in the list of {@link MatchDialog} */
 public class MatchItem {
   final Tag myTag;
   public final ScoreEntry myScoreEntry;
-  public final TicksRange myTicksRange; // not so powerful, but ok until more functionality is required
+  public final IntRange myTicksRange; // not so powerful, but ok until more functionality is required
   final String myString;
 
-  public MatchItem(Tag myTag, ScoreEntry myScoreEntry, TicksRange myTicksRange, String myString) {
+  public MatchItem(Tag myTag, ScoreEntry myScoreEntry, IntRange myTicksRange, String myString) {
     this.myTag = myTag;
     this.myScoreEntry = myScoreEntry;
     this.myTicksRange = myTicksRange;

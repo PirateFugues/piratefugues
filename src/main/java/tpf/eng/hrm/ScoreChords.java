@@ -9,7 +9,7 @@ import ch.alpine.tensor.ext.Integers;
 import eng.Chord;
 import eng.KeySignature;
 import eng.Triad;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.eng.mus.ScoreJoint1;
 import tpf.eng.mus.ScoreNatur;
 

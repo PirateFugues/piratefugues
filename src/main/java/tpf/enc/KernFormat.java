@@ -25,7 +25,7 @@ import eng.Voice;
 import sys.dat.UniqueValue;
 import sys.mat.IntRange;
 import sys.mat.IntegerMath;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.eng.mus.ScoreBuffer;
 import tpf.plg.edt.UniformFlatten;
 import tpf.utl.Duplicates;

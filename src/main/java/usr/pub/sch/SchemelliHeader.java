@@ -19,7 +19,7 @@ import javax.imageio.ImageIO;
 import ch.alpine.bridge.awt.RenderQuality;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.gui.ttf.LyricsFont;
 import tpf.gui.ttf.LyricsFonts;
 

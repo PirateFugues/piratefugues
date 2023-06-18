@@ -12,7 +12,7 @@ import java.util.StringTokenizer;
 import eng.Note;
 import eng.Notes;
 import sys.mat.IntRange;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.eng.mus.ScoreBuffer;
 
 class Stage1Reader extends StageReader {

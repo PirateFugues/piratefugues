@@ -9,8 +9,8 @@ import tpf.dat.Exports;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dep.Score;
 import tpf.enc.Encoding;
-import tpf.eng.mus.Score;
 
 enum SingenImAdventMp3 {
   ;

@@ -10,7 +10,7 @@ import eng.Division;
 import sys.DesktopHelper;
 import sys.Filename;
 import tpf.Local;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 public class JosquinListing {
   final HtmlUtf8 myHtmlUtf8 = HtmlUtf8.page(new File(Local.getInstance().dumpOf(getClass()), "index.html"));

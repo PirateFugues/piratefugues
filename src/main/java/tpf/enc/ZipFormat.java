@@ -10,7 +10,7 @@ import javax.sound.midi.Sequence;
 import ch.alpine.bridge.io.ZipDirectory;
 import sys.Filename;
 import sys.io.DeleteDirectoryWrap;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.mid.cho.ChordScoreEmit;
 import tpf.mid.seq.MidiSequence;
 import tpf.mid.seq.PostponedSequence;

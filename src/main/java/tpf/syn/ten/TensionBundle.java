@@ -6,7 +6,7 @@ import java.util.LinkedList;
 import java.util.stream.Stream;
 
 import eng.KeyMode;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 public class TensionBundle {
   final Collection<TensionScore> collection = new LinkedList<>();

@@ -4,7 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 class ScoreIOTest {
   @Test

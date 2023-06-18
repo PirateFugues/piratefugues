@@ -14,7 +14,7 @@ import sys.mat.IntegerMath;
 import tpf.dat.CachedVisitor;
 import tpf.dat.Musedata;
 import tpf.dat.Tag;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.ScoreOps;
 import tpf.eng.sca.Transpose;

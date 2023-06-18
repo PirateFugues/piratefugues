@@ -9,8 +9,8 @@ import java.util.Locale;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dep.Score;
 import tpf.enc.Encoding;
-import tpf.eng.mus.Score;
 
 class CreateInfo {
   final Musedata musedata;

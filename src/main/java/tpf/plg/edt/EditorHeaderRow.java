@@ -22,10 +22,10 @@ import eng.ScoreEntry;
 import eng.Torrent;
 import eng.Triad;
 import sys.col.Colors;
+import sys.mat.IntRange;
+import tpf.dep.Score;
 import tpf.eng.hrm.Theory;
 import tpf.eng.mod.VoiceModel;
-import tpf.eng.mus.Score;
-import tpf.gui.TicksRange;
 import tpf.gui.row.ConditionRow;
 import tpf.gui.row.NumberRow;
 import tpf.gui.row.ShapeType;
@@ -76,7 +76,7 @@ public class EditorHeaderRow extends HooksHeaderRow {
     final int height = jComponent_getSize().height;
     graphics.setFont(new Font(Font.DIALOG, Font.PLAIN, height));
     FontMetrics fontMetrics = graphics.getFontMetrics();
-    TicksRange ticksRange = abstractPlugin.getTicksRange((NavigableSet<Integer>) voiceModel.voice.navigableMap.keySet());
+    IntRange ticksRange = abstractPlugin.getTicksRange((NavigableSet<Integer>) voiceModel.voice.navigableMap.keySet());
     for (Entry<Integer, Torrent> entry : ticksRange.capMap(voiceModel.voice.navigableMap).entrySet()) {
       final Torrent torrent = entry.getValue();
       int pix = entry.getKey() * ticks_unit;
@@ -99,7 +99,7 @@ public class EditorHeaderRow extends HooksHeaderRow {
     graphics.setFont(new Font(Font.DIALOG, Font.PLAIN, height + 8 + zoom));
     FontMetrics fontMetrics = graphics.getFontMetrics();
     // NavigableSet<Integer> myNavigableSet = TangentsVoice.extendables(myVoiceModel.myVoice);
-    TicksRange ticksRange = abstractPlugin.getTicksRange();
+    IntRange ticksRange = abstractPlugin.getTicksRange();
     TangentsVoice tangentsVoice = new TangentsVoice(scoreModel.myScore.division, voiceModel.voice); // here, so that updated while dragging note
     NavigableSet<Integer> navigableSet = tangentsVoice.extendables();
     for (int ticks : navigableSet.subSet(ticksRange.min, ticksRange.max)) {
@@ -120,7 +120,7 @@ public class EditorHeaderRow extends HooksHeaderRow {
       final int height = NumberRow.rowHeight(abstractPlugin.zoom()); // myJComponent_getSize().height;
       graphics.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, height + 2));
       int voice = voiceModel.getIndex();
-      TicksRange ticksRange = abstractPlugin.getTicksRange();
+      IntRange ticksRange = abstractPlugin.getTicksRange();
       for (Entry<Integer, Tangents> entry : scoreModel.tangentsScore.tangentsVoices.get(voice) //
           .navigableMap.subMap(ticksRange.min, ticksRange.max).entrySet()) {
         final int ticks = entry.getKey();
@@ -145,7 +145,7 @@ public class EditorHeaderRow extends HooksHeaderRow {
       graphics.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, height + 2));
       int voice = voiceModel.getIndex();
       // ScoreEntryProjection<?> myScoreEntryProjection = (TrackingProjection) myScoreModel.myConditionMap.get(Condition.Tracking);
-      TicksRange ticksRange = abstractPlugin.getTicksRange();
+      IntRange ticksRange = abstractPlugin.getTicksRange();
       Collection<ScoreEntry> collection;
       synchronized (scoreEntryProjection.navigableMap) { // this needs equivalent elsewhere
         collection = new LinkedList<>( //
@@ -182,7 +182,7 @@ public class EditorHeaderRow extends HooksHeaderRow {
         FontMetrics fontMetrics = graphics.getFontMetrics();
         int voice = voiceModel.getIndex();
         TrackingProjection trackingProjection = (TrackingProjection) scoreModel.conditionMap.get(Condition.Tracking);
-        TicksRange ticksRange = abstractPlugin.getTicksRange();
+        IntRange ticksRange = abstractPlugin.getTicksRange();
         Collection<Entry<ScoreEntry, Integer>> collection;
         synchronized (trackingProjection.navigableMap) { // this needs equivalent elsewhere
           collection = new LinkedList<>( //

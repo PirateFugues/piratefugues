@@ -49,13 +49,13 @@ import eng.Voice;
 import sys.col.Colors;
 import sys.dat.BivariateMap;
 import sys.gui.ComponentFactory;
+import sys.mat.IntRange;
+import tpf.dep.Score;
 import tpf.eng.mod.AudioConfiguration;
 import tpf.eng.mod.AudioModel;
 import tpf.eng.mod.VoiceModel;
-import tpf.eng.mus.Score;
 import tpf.gui.BridgesRender;
 import tpf.gui.ClefMenu;
-import tpf.gui.TicksRange;
 import tpf.gui.eng.AbstractBeam;
 import tpf.gui.eng.AbstractRender;
 import tpf.gui.eng.ModernRender;
@@ -263,7 +263,7 @@ public abstract class MultiVoiceRow extends StaffRow {
   protected void renderDynamics(Graphics2D graphics, VoiceModel voiceModel, boolean alignTop, int height) {
     Voice voice = voiceModel.voice;
     final int _voice = voiceModel.getIndex();
-    TicksRange ticksRange = abstractPlugin.getTicksRange();
+    IntRange ticksRange = abstractPlugin.getTicksRange();
     RenderAttributes renderAttributes = createRenderAttributes(voiceModel);
     renderAttributes.height = height;
     renderAttributes.dynamics_alignTop = alignTop;
@@ -294,7 +294,7 @@ public abstract class MultiVoiceRow extends StaffRow {
     final int _voice = voiceModel.getIndex();
     final int height = jComponent_getSize().height;
     Map<Integer, Integer> groupMap = groupingMap();
-    TicksRange ticksRange = abstractPlugin.getTicksRange((NavigableSet<Integer>) voice.navigableMap.keySet());
+    IntRange ticksRange = abstractPlugin.getTicksRange((NavigableSet<Integer>) voice.navigableMap.keySet());
     final Font fontAccid = new Font(Font.DIALOG_INPUT, Font.PLAIN, ivory_unit * 4);
     // final Font myFontChord = new Font(Font.DIALOG_INPUT, Font.PLAIN, 3 + pitch_unit * 2);
     graphics.setFont(fontAccid);
@@ -398,7 +398,7 @@ public abstract class MultiVoiceRow extends StaffRow {
     if (!Conditioner.getInstance().isEmpty())
       if (scoreModel.conditionMap.containsKey(Condition.Stalemate)) {
         StalemateProjection myStalemateProjection = (StalemateProjection) scoreModel.conditionMap.get(Condition.Stalemate);
-        TicksRange myTicksRange = abstractPlugin.getTicksRange((NavigableSet<Integer>) myVoice.navigableMap.keySet());
+        IntRange myTicksRange = abstractPlugin.getTicksRange((NavigableSet<Integer>) myVoice.navigableMap.keySet());
         myGraphics.setColor(Colors.withAlpha(Color.red, 96));
         for (int ticks : myTicksRange) {
           ScoreEntry myScoreEntry = new ScoreEntry(ticks, voice);

@@ -25,16 +25,15 @@ import sys.mat.IntRange;
 import tpf.HcSvntDracones;
 import tpf.dat.Exports;
 import tpf.dat.Tag;
+import tpf.dep.Score;
 import tpf.dep.SpinnerLabelOld;
 import tpf.enc.Encoding;
 import tpf.enc.ExportParam;
 import tpf.eng.mod.ScoreClipboard;
 import tpf.eng.mod.TagModel;
 import tpf.eng.mod.VoiceModel;
-import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreOps;
 import tpf.gui.MeasureCounter;
-import tpf.gui.TicksRange;
 import tpf.gui.dat.CreateDialog;
 import tpf.gui.row.TextRow;
 import tpf.plg.ScorePlugin;
@@ -152,7 +151,7 @@ public class EditorPlugin extends ScorePlugin {
   public void completePopupMenu(JPopupMenu jPopupMenu, final int beg, final int end) {
     int measure = scoreModel.myScore.measure();
     MeasureCounter myMeasureCounter = scoreModel.getMeasureCounter();
-    final TicksRange ticksRange = new TicksRange(beg, end);
+    final IntRange ticksRange = new IntRange(beg, end);
     // myJPopupMenu.add(new JLabel("ticks range "+myMeasureCounter.textInterval(beg, end)));
     {
       JMenuItem jMenuItem = new JMenuItem("insert canvas " + myMeasureCounter.textInterval(ticksRange), ComponentFactory.getIcon("icon.ins.png"));

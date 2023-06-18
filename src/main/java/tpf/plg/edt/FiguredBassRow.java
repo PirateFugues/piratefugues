@@ -26,10 +26,10 @@ import eng.ScoreEntry;
 import eng.Suffix;
 import eng.Tone;
 import sys.col.Colors;
+import sys.mat.IntRange;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.sca.FiguredTones;
 import tpf.gui.FiguredBassInsertMenu;
-import tpf.gui.TicksRange;
 import tpf.gui.row.ShapeObject;
 import tpf.gui.row.ShapeType;
 import tpf.gui.row.TickedRow;
@@ -88,7 +88,7 @@ public class FiguredBassRow extends TickedRow {
     int height = jComponent_getSize().height;
     graphics.setFont(new Font(Font.DIALOG, Font.BOLD, 1 + height / 3));
     FontMetrics fontMetrics = graphics.getFontMetrics();
-    TicksRange ticksRange = abstractPlugin.getTicksRange((NavigableSet<Integer>) voiceModel.voice.fbass.keySet());
+    IntRange ticksRange = abstractPlugin.getTicksRange((NavigableSet<Integer>) voiceModel.voice.fbass.keySet());
     for (Entry<Integer, FiguredBass> entry : ticksRange.capMap(voiceModel.voice.fbass).entrySet()) {
       final int ticks = entry.getKey();
       int pix = ticks * ticks_unit + 2;

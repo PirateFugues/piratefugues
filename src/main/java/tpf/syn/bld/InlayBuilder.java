@@ -23,11 +23,10 @@ import eng.ScoreArray;
 import eng.ScoreEntry;
 import sys.mat.IntRange;
 import tpf.Manager;
+import tpf.dep.Repertoire;
+import tpf.dep.Score;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.Snapshot;
-import tpf.eng.mus.Repertoire;
-import tpf.eng.mus.Score;
-import tpf.gui.TicksRange;
 import tpf.prj.bas.Condition;
 import tpf.prj.bas.Conditioner;
 import tpf.syn.InlayBuffer;
@@ -89,8 +88,8 @@ public class InlayBuilder extends ConditionBuilder {
             !navigableSet.isEmpty()) {
           // does this copying may give inconsistencies!?
           ScoreArray scoreArray = scoreModel.snapshot.scoreArray.completeClone(); // not very efficient
-          TicksRange ticksRange = scoreModel.frameGroup.getTicksRangeHint() //
-              .orElse(new TicksRange(0, scoreModel.ticksWithBlank()));
+          IntRange ticksRange = scoreModel.frameGroup.getTicksRangeHint() //
+              .orElse(new IntRange(0, scoreModel.ticksWithBlank()));
           // ---
           List<Integer> list = new ArrayList<>(ticksRange.capSet(navigableSet));
           if (!list.isEmpty()) {
@@ -133,7 +132,7 @@ public class InlayBuilder extends ConditionBuilder {
     myScore = scoreModel.myScore;
   }
 
-  public void queue(TicksRange ticksRange, Snapshot snapshot, Repertoire repertoire) { // this could go in a timer task
+  public void queue(IntRange ticksRange, Snapshot snapshot, Repertoire repertoire) { // this could go in a timer task
     ticksRange = ticksRange.withMin( //
         Math.max(0, ticksRange.min - repertoire.getMaximumTicks().orElse(0)));
     // probably not thread safe:
@@ -193,7 +192,7 @@ public class InlayBuilder extends ConditionBuilder {
   }
 
   public void resetAll() {
-    queue(new TicksRange(0, scoreModel.myScore.ticks()), //
+    queue(new IntRange(0, scoreModel.myScore.ticks()), //
         scoreModel.snapshot, scoreModel.repertoire);
   }
 

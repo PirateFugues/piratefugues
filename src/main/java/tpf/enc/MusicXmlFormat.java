@@ -7,8 +7,8 @@ import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 
+import tpf.dep.Score;
 import tpf.enc.adv.MusicXmlWriter;
-import tpf.eng.mus.Score;
 
 /** MusicXML is for score interchange between music notation softwares.
  * Import and Export tested with

@@ -18,11 +18,10 @@ import sys.mat.IntRange;
 import tpf.Manager;
 import tpf.dat.Canon;
 import tpf.dat.Tag;
+import tpf.dep.Score;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.ScoreOps;
-import tpf.gui.TicksRange;
 import tpf.plg.Plugin;
 import tpf.prj.mat.ItemMatcher;
 import tpf.prj.mat.MatchItem;
@@ -81,7 +80,7 @@ public class SequenceMatcher extends ItemMatcher {
             myBoolean |= myString.charAt(0) == 'h' && myString.startsWith(myString.substring(width));
           }
           if (myBoolean) {
-            if (!reportMatch(ScoreEntry.ticksMark(ticks), depth + "." + median, new TicksRange(ticks, ticks + length)))
+            if (!reportMatch(ScoreEntry.ticksMark(ticks), depth + "." + median, new IntRange(ticks, ticks + length)))
               return;
             ticks += length - 1; // higher will be evoked, maybe next is at ticks + length
           }

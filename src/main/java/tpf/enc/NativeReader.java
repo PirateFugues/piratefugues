@@ -23,7 +23,7 @@ import eng.Triad;
 import eng.Voice;
 import tpf.Manager;
 import tpf.dat.ManagerOp;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.plg.edt.UniformFlatten;
 
 class NativeReader {

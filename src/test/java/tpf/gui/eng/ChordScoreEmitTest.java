@@ -3,7 +3,7 @@ package tpf.gui.eng;
 
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.mid.cho.ChordScoreEmit;
 import tpf.mid.seq.MidiCompiler;
 import tpf.mid.vst.PianoteqPreset;

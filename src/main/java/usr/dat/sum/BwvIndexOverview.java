@@ -21,7 +21,7 @@ import tpf.dat.MusedataIterator;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.sum.OverviewHtml;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.gui.dat.MusedataProgressBar;
 
 public class BwvIndexOverview extends OverviewHtml {

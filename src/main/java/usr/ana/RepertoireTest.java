@@ -6,8 +6,8 @@ import java.util.Map.Entry;
 import eng.Torrent;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.eng.mus.Repertoire;
-import tpf.eng.mus.Score;
+import tpf.dep.Repertoire;
+import tpf.dep.Score;
 
 public enum RepertoireTest {
   ;

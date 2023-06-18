@@ -5,7 +5,7 @@ import java.util.EnumSet;
 import java.util.Set;
 
 import eng.Voice;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 public enum ExportParam {
   PARTITION, //

@@ -1,8 +1,8 @@
 // code by jph
 package tpf.dat;
 
+import tpf.dep.Score;
 import tpf.enc.Encoding;
-import tpf.eng.mus.Score;
 
 public class TempoDatabase extends TagDatabase {
   private static TempoDatabase instance;

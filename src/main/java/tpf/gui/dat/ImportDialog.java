@@ -16,7 +16,7 @@ import tpf.Local;
 import tpf.Manager;
 import tpf.dat.ImportFileFilter;
 import tpf.dat.ScoreIO;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 class DialogFileFilter extends ImportFileFilter {
   @Override

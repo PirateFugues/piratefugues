@@ -14,7 +14,7 @@ import eng.Note;
 import eng.Torrent;
 import eng.Voice;
 import sys.mat.MapOperations;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 public class Timescale {
   /** modification of myScore.division is not handled, but has to be managed outside function

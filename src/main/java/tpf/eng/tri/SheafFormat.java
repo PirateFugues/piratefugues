@@ -8,7 +8,7 @@ import eng.Natur;
 import eng.Triad;
 import eng.TriadFormat;
 import tpf.dat.cad.CadenceStatic;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 /** Upon changing the {@link SheafFormat}, {@link CadenceStatic} rebuilds the CadenceDatabase. */
 public class SheafFormat extends TriadFormat {

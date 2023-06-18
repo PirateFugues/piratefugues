@@ -2,11 +2,11 @@
 package tpf.prj.mat;
 
 import eng.ScoreEntry;
+import sys.mat.IntRange;
 import tpf.dat.CachedVisitor;
 import tpf.dat.Tag;
+import tpf.dep.Score;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.mus.Score;
-import tpf.gui.TicksRange;
 import tpf.plg.Plugin;
 
 /** base class for searches; handles the limitation of matches per score. */
@@ -26,7 +26,7 @@ public abstract class ItemMatcher extends CachedVisitor {
    * @param string
    * @param ticksRange
    * @return if next match from same score will be added */
-  protected final boolean reportMatch(ScoreEntry scoreEntry, String string, TicksRange ticksRange) {
+  protected final boolean reportMatch(ScoreEntry scoreEntry, String string, IntRange ticksRange) {
     return append(new MatchItem(tag, scoreEntry, ticksRange, string));
   }
 

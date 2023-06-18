@@ -11,7 +11,7 @@ import sys.ProcessManager;
 import sys.dat.CharsetGerman;
 import tpf.Local;
 import tpf.LocalItem;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 /** LAME 64bits version 3.99.5 (http://lame.sf.net) */
 public class LameBatch extends AbstractBatch {

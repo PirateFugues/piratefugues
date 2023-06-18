@@ -28,9 +28,9 @@ import eng.Relation;
 import eng.ScoreEntry;
 import eng.Torrent;
 import eng.Voice;
+import sys.mat.IntRange;
 import sys.mat.OrderedTuple;
 import tpf.eng.mod.VoiceModel;
-import tpf.gui.TicksRange;
 import tpf.gui.row.MultiVoiceRow;
 import tpf.gui.row.ShapeObject;
 import tpf.gui.row.ShapeType;
@@ -115,7 +115,7 @@ public final class InlayRow extends MultiVoiceRow {
     final int boxInterval = getAttributeBoxHeight();
     graphics.setFont(new Font(Font.DIALOG, Font.PLAIN, boxInterval));
     FontMetrics fontMetrics = graphics.getFontMetrics();
-    TicksRange ticksRange = abstractPlugin.getTicksRange();
+    IntRange ticksRange = abstractPlugin.getTicksRange();
     NavigableMap<Integer, InlayBuffer> navigableMap = OrderedTuple.cutMap( //
         scoreModel.inlayBuilder.injectionMap.subMap( //
             ScoreEntry.ticksMark(ticksRange.min), //

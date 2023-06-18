@@ -21,7 +21,7 @@ import sys.gui.ComponentFactory;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.sum.OverviewHtml;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 class DiatonicEntry {
   final Tag myTag;

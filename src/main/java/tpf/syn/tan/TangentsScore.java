@@ -23,7 +23,7 @@ import eng.Note;
 import eng.ScoreEntry;
 import eng.Torrent;
 import eng.Voice;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.eng.sca.Scales;
 
 public class TangentsScore {

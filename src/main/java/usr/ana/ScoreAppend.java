@@ -3,7 +3,7 @@ package usr.ana;
 
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 class ScoreAppend {
   public static void main(String[] args) {

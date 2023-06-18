@@ -19,8 +19,8 @@ import javax.swing.JViewport;
 
 import sys.col.Colors;
 import sys.gui.ComponentFactory;
+import sys.mat.IntRange;
 import tpf.eng.mod.ScoreModel;
-import tpf.gui.TicksRange;
 import tpf.gui.row.AbstractRow;
 import tpf.gui.row.SelectionRow;
 import tpf.gui.win.AbstractFrame;
@@ -125,20 +125,20 @@ public abstract class AbstractPlugin {
     abstractFrame.setZoom(abstractFrame.zoom); // probably because of scroll bar
   }
 
-  public final TicksRange getTicksRange() {
+  public final IntRange getTicksRange() {
     if (abstractFrame.jDialog.isVisible()) {
       int ticks_unit = getTicks_unit();
       Rectangle rectangle = jViewport.getViewRect();
-      return new TicksRange(rectangle.x / ticks_unit, //
+      return new IntRange(rectangle.x / ticks_unit, //
           (rectangle.x + rectangle.width + ticks_unit - 1) / ticks_unit);
     }
-    return new TicksRange(0, scoreModel.ticksWithBlank());
+    return new IntRange(0, scoreModel.ticksWithBlank());
   }
 
   /** @param navigableSet may also be null
    * @return */
-  public final TicksRange getTicksRange(NavigableSet<Integer> navigableSet) {
-    TicksRange ticksRange = getTicksRange();
+  public final IntRange getTicksRange(NavigableSet<Integer> navigableSet) {
+    IntRange ticksRange = getTicksRange();
     Integer ticks_lower = navigableSet.lower(ticksRange.min + 1);
     return ticks_lower != null ? ticksRange.withMin(ticks_lower) : ticksRange;
   }

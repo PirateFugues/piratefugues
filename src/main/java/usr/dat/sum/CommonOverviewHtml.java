@@ -3,7 +3,7 @@ package usr.dat.sum;
 
 import tpf.dat.Tag;
 import tpf.dat.sum.OverviewHtml;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 abstract class CommonOverviewHtml extends OverviewHtml {
   protected final void appendTagScoreLine(Tag myTag, Score myScore) {

@@ -8,14 +8,14 @@ import java.util.stream.Collectors;
 
 import eng.ScoreEntry;
 import eng.Triad;
+import sys.mat.IntRange;
 import tpf.dat.Tag;
+import tpf.dep.Score;
 import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.hrm.ScoreChords;
 import tpf.eng.hrm.Theory;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.mus.Score;
 import tpf.eng.tri.TriadText;
-import tpf.gui.TicksRange;
 import tpf.plg.Plugin;
 import tpf.prj.mat.ItemMatcher;
 import tpf.prj.mat.MatchItem;
@@ -43,7 +43,7 @@ public class CadenceMatcher extends ItemMatcher {
       List<Entry<Integer, Triad>> sub = entries.subList(count - size, count);
       List<Triad> check = sub.stream().map(myEntry -> myEntry.getValue()).collect(Collectors.toList());
       if (check.equals(list)) {
-        TicksRange ticksRange = new TicksRange(sub.get(0).getKey(), sub.get(size - 1).getKey());
+        IntRange ticksRange = new IntRange(sub.get(0).getKey(), sub.get(size - 1).getKey());
         reportMatch(ScoreEntry.ticksMark(ticksRange.min), "s", ticksRange);
       }
     }

@@ -23,9 +23,9 @@ import sys.gui.ImageExport;
 import sys.mat.IntRange;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dep.Score;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.TagModel;
-import tpf.eng.mus.Score;
 import tpf.gui.eng.NoteFlavor;
 import tpf.gui.win.AbstractFrame;
 import tpf.gui.win.WindowType;
@@ -80,7 +80,7 @@ class MonoEvolution {
               {
                 NoteVelocity myNoteVelocity = new NoteVelocity();
                 myNoteVelocity.myNote = myNote;
-                myNoteVelocity.velocity = Midi.crop(Math.max(myNoteVelocity.velocity, 70 + span));
+                myNoteVelocity.velocity = Midi.clip7bit(Math.max(myNoteVelocity.velocity, 70 + span));
                 // myNoteVelocity.myColor = something was deleted here!
                 if (mySortedMap.containsKey(myScoreEntry)) {
                   NoteVelocity myExist = mySortedMap.get(myScoreEntry);

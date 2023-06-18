@@ -16,7 +16,6 @@ import sys.col.Colors;
 import sys.gui.MouseUtil;
 import sys.mat.IntRange;
 import tpf.eng.sub.StackSubscriber;
-import tpf.gui.TicksRange;
 import tpf.syn.Tower;
 import tpf.syn.bld.StackBuilder;
 import tpf.syn.bld.TowerBuilder;
@@ -125,8 +124,8 @@ public class StackBuilderRow extends BuilderRow implements StackSubscriber {
       graphics.setColor(Colors.withAlpha(Color.lightGray, 192));
       NavigableSet<Integer> navigableSet = towerInstruction.mustSet();
       if (!navigableSet.isEmpty()) {
-        TicksRange ticksRange = abstractPlugin.getTicksRange(navigableSet);
-        ticksRange = new TicksRange(ticksRange.min, Math.min(ticksRange.max, navigableSet.last()));
+        IntRange ticksRange = abstractPlugin.getTicksRange(navigableSet);
+        ticksRange = new IntRange(ticksRange.min, Math.min(ticksRange.max, navigableSet.last()));
         for (int myInt : ticksRange.capSet(navigableSet)) {
           int pix = myInt * ticks_unit + 1;
           int piw = (navigableSet.higher(myInt) - myInt) * ticks_unit - 2;
@@ -138,7 +137,7 @@ public class StackBuilderRow extends BuilderRow implements StackSubscriber {
       {
         NavigableSet<Integer> set = new TreeSet<>(towerInstruction.canSet());
         set.removeAll(towerInstruction.mustSet());
-        TicksRange ticksRange = abstractPlugin.getTicksRange(navigableSet);
+        IntRange ticksRange = abstractPlugin.getTicksRange(navigableSet);
         for (int ticks : ticksRange.capSet(set))
           graphics.fill3DRect(ticks * ticks_unit, 0, 3, 6, false);
       }

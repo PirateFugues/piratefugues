@@ -9,7 +9,7 @@ import tpf.Local;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.sum.Overview;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 // intention is to make musical dictionary: which words occur on which "chords"
 class WordHarmony extends Overview {

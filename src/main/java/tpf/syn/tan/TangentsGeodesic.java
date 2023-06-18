@@ -6,7 +6,7 @@ import java.util.Map.Entry;
 import eng.Note;
 import eng.Torrent;
 import eng.Voice;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.syn.InlayBuffer;
 
 public class TangentsGeodesic {

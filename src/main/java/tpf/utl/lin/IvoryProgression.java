@@ -16,7 +16,7 @@ import eng.Note;
 import eng.ScoreEntry;
 import eng.Voice;
 import sys.dat.BivariateMap;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 public class IvoryProgression {
   public static final List<Integer> empty = Arrays.asList(new Integer[] {});

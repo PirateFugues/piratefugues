@@ -26,10 +26,9 @@ import eng.Relation;
 import eng.ScoreArray;
 import sys.mat.IntRange;
 import tpf.Manager;
+import tpf.dep.Score;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreArrays;
-import tpf.gui.TicksRange;
 import tpf.prj.Projection;
 import tpf.prj.ProjectionAttributes;
 import tpf.prj.ScoreImages;
@@ -246,7 +245,7 @@ public class FugalBuilder extends StackBuilder {
 
   private TowerEvent createTowerEvent(Vector<Contrapunct> vector) {
     return new TowerEvent( //
-        new TicksRange(seedSet.first().scoreEntry.ticks(), seedSet.last().scoreEntry.ticks() + vector.get(0).list.get(0).ticks()), //
+        new IntRange(seedSet.first().scoreEntry.ticks(), seedSet.last().scoreEntry.ticks() + vector.get(0).list.get(0).ticks()), //
         null, // PitchOptions missing !?
         vector.size()); //
   }

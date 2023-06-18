@@ -9,7 +9,7 @@ import eng.Ornament;
 import eng.ScoreArray;
 import eng.Torrent;
 import eng.Triad;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 public class ScoreClipboard {
   public static ScoreClipboard global = new ScoreClipboard();

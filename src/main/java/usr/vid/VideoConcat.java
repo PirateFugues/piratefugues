@@ -10,7 +10,7 @@ import sys.io.FileUtils;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 enum VideoConcat {
   ;

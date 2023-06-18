@@ -15,9 +15,9 @@ import eng.ScoreEntry;
 import eng.Tone;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
+import tpf.dep.Score;
 import tpf.eng.hrm.AmbienceScaleEmitter;
 import tpf.eng.hrm.ScaleEmitter;
-import tpf.eng.mus.Score;
 import tpf.eng.mus.ScoreOps;
 
 @Deprecated

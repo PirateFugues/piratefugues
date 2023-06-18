@@ -14,12 +14,12 @@ import eng.Hepta;
 import eng.Note;
 import eng.ScoreEntry;
 import eng.Tone;
-import tpf.eng.mus.Score;
+import sys.mat.IntRange;
+import tpf.dep.Score;
 import tpf.eng.mus.ScoreOps;
-import tpf.gui.TicksRange;
 
 public class HeptaCoverage {
-  private TicksRange scoreRange;
+  private IntRange scoreRange;
   public final NavigableMap<Integer, Hepta> navigableMap = new TreeMap<>();
   public final Map<ScoreEntry, Note> disrupt = new HashMap<>();
   /** traverse in reverse until incompatible note is found
@@ -29,7 +29,7 @@ public class HeptaCoverage {
   public HeptaCoverage(Score score) {
     {
       int entry = score.entry().orElse(0);
-      scoreRange = new TicksRange(entry, score.ticks());
+      scoreRange = new IntRange(entry, score.ticks());
     }
     // ---
     Map<Diatone, Tone> myMap = new EnumMap<>(Diatone.class); // local info
@@ -60,13 +60,13 @@ public class HeptaCoverage {
         : entry.getValue();
   }
 
-  public TicksRange getTicksRange(int ticks) {
-    return new TicksRange( //
+  public IntRange getTicksRange(int ticks) {
+    return new IntRange( //
         Optional.ofNullable(navigableMap.lowerKey(ticks + 1)).orElse(scoreRange.min), //
         Optional.ofNullable(navigableMap.higherKey(ticks)).orElse(scoreRange.max));
   }
 
-  public TicksRange getTicksRangeMax(int ticks) {
+  public IntRange getTicksRangeMax(int ticks) {
     int min = ticks;
     Entry<Integer, Hepta> myLowerEntry = navigableMap.lowerEntry(ticks + 1);
     Hepta hepta = myLowerEntry.getValue();
@@ -83,6 +83,6 @@ public class HeptaCoverage {
       min = Math.min(min, end - entry.getValue().getTicks()); // advance to note onset
       seed = entry.getKey();
     }
-    return new TicksRange(min, Optional.ofNullable(navigableMap.higherKey(ticks)).orElse(scoreRange.max));
+    return new IntRange(min, Optional.ofNullable(navigableMap.higherKey(ticks)).orElse(scoreRange.max));
   }
 }

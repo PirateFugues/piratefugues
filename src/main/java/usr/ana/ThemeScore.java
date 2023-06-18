@@ -12,10 +12,10 @@ import eng.Torrent;
 import eng.Voice;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dep.Score;
 import tpf.eng.hrm.ChordCoverage;
 import tpf.eng.hrm.ScoreChords;
 import tpf.eng.hrm.Theory;
-import tpf.eng.mus.Score;
 import tpf.utl.Normalization;
 
 class ThemeScore {

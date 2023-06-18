@@ -9,7 +9,7 @@ import tpf.Local;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 public class SchemelliComparison {
   final Musedata r1 = Musedata.of("Bach_SchemellisSongs");

@@ -23,6 +23,6 @@ class NoteEntry {
   }
 
   int getMidiVelocity() {
-    return Midi.crop((int) Math.round(velocity * 127));
+    return Midi.clip7bit((int) Math.round(velocity * 127));
   }
 }

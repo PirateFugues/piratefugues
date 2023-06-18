@@ -24,11 +24,10 @@ import sys.mat.IntRange;
 import sys.mat.MapComparator;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.eng.sca.ChromaticHeptaUnicode;
 import tpf.eng.sca.HeptaCoverage;
 import tpf.eng.sca.HeptaFormat;
-import tpf.gui.TicksRange;
 import tpf.utl.Normalization;
 
 class HeptaStats {
@@ -69,7 +68,7 @@ public class HeptaOverview extends CommonOverviewHtml {
     for (Entry<Integer, Hepta> entry : heptaCoverage.navigableMap.entrySet()) {
       final int ticks = entry.getKey();
       Hepta hepta = entry.getValue();
-      TicksRange ticksRange = heptaCoverage.getTicksRangeMax(ticks);
+      IntRange ticksRange = heptaCoverage.getTicksRangeMax(ticks);
       // reportMatch(ScoreEntry.ticksMark(ticks), "" + myTicksRange.getWidth(), myTicksRange);
       int width = ticksRange.getWidth();
       map.put(hepta, map.containsKey(hepta) ? map.get(hepta) + width : width);

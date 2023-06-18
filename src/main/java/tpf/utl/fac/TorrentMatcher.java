@@ -6,10 +6,10 @@ import java.util.Map.Entry;
 import eng.ScoreEntry;
 import eng.Torrent;
 import eng.Voice;
+import sys.mat.IntRange;
 import tpf.dat.Tag;
+import tpf.dep.Score;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.mus.Score;
-import tpf.gui.TicksRange;
 import tpf.plg.Plugin;
 import tpf.prj.mat.ItemMatcher;
 import tpf.prj.mat.MatchItem;
@@ -41,7 +41,7 @@ public abstract class TorrentMatcher extends ItemMatcher {
         int index = torrent.indexOf(pattern);
         if (0 <= index) {
           String myString = "in " + voice;
-          TicksRange myTicksRange = TorrentEncoder.locate(ticks, myTorrent, index, getLength());
+          IntRange myTicksRange = TorrentEncoder.locate(ticks, myTorrent, index, getLength());
           reportMatch(new ScoreEntry(myTicksRange.min, voice), myString, myTicksRange);
         }
       }

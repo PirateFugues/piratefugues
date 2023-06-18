@@ -17,7 +17,7 @@ import tpf.GlobalSwitch;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.sum.Overview;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 public abstract class XspfPlaylist extends Overview {
   static final Charset charset = StandardCharsets.UTF_8;

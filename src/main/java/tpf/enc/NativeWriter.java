@@ -19,7 +19,7 @@ import eng.Triad;
 import eng.Voice;
 import sys.mat.IntRange;
 import tpf.Manager;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 class NativeWriter {
   void put(File file, Score score) throws Exception {

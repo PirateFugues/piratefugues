@@ -4,7 +4,7 @@ package tpf.mid.seq;
 import javax.sound.midi.Sequence;
 
 import mid.rmi.MidiLocal;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 public enum MidiCompiler {
   ;

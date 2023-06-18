@@ -5,10 +5,10 @@ import java.util.Map.Entry;
 
 import eng.Hepta;
 import eng.ScoreEntry;
+import sys.mat.IntRange;
 import tpf.dat.Tag;
+import tpf.dep.Score;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.mus.Score;
-import tpf.gui.TicksRange;
 import tpf.plg.Plugin;
 import tpf.prj.mat.ItemMatcher;
 import tpf.prj.mat.MatchItem;
@@ -26,7 +26,7 @@ public class HeptaMatcher extends ItemMatcher {
     for (Entry<Integer, Hepta> myEntry : myHeptaCoverage.navigableMap.entrySet())
       if (myEntry.getValue().equals(hepta)) {
         final int ticks = myEntry.getKey();
-        TicksRange myTicksRange = myHeptaCoverage.getTicksRangeMax(ticks);
+        IntRange myTicksRange = myHeptaCoverage.getTicksRangeMax(ticks);
         reportMatch(ScoreEntry.ticksMark(ticks), "" + myTicksRange.getWidth(), myTicksRange);
       }
   }

@@ -25,7 +25,6 @@ import sys.col.Colors;
 import sys.mat.IntRange;
 import tpf.eng.mus.JointDecomposition;
 import tpf.eng.mus.ScoreJoint;
-import tpf.gui.TicksRange;
 import tpf.prj.BooleanProjection;
 import tpf.prj.Order1DivProjection;
 import tpf.prj.Projection;
@@ -57,7 +56,7 @@ public class ConditionRow extends TickedRow {
       if (myProjection instanceof BooleanProjection) {
         BooleanProjection booleanProjection = (BooleanProjection) myProjection;
         if (booleanProjection.isMeaningful()) {
-          TicksRange ticksRange = abstractPlugin.getTicksRange( //
+          IntRange ticksRange = abstractPlugin.getTicksRange( //
               (NavigableSet<Integer>) booleanProjection.navigableMap.keySet());
           for (int ticks : new LinkedList<>(ticksRange.capMap(booleanProjection.navigableMap).keySet())) {
             int pix = pixMap.containsKey(ticks) ? pixMap.get(ticks) : ticks * ticks_unit;

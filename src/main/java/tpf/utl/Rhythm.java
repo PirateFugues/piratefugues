@@ -7,7 +7,7 @@ import java.util.SortedMap;
 import eng.Division;
 import eng.Joint;
 import eng.ScoreArray;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.ScoreJoint;
 import tpf.eng.mus.ScoreJoint1;

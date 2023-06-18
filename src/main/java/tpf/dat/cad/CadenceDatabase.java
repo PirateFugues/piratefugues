@@ -6,7 +6,7 @@ import java.util.EnumMap;
 import java.util.Map;
 
 import eng.KeyMode;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 public class CadenceDatabase implements Serializable {
   /** complete map of {@link KeyMode}s */

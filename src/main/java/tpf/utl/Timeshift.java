@@ -5,7 +5,7 @@ import java.util.Optional;
 
 import eng.Voice;
 import sys.mat.MapOperations;
-import tpf.eng.mus.Score;
+import tpf.dep.Score;
 
 public class Timeshift {
   /** shifts all torrents in voice by ticks
