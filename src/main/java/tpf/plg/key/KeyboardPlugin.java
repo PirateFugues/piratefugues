@@ -9,6 +9,7 @@ import javax.swing.JButton;
 import javax.swing.JToggleButton;
 import javax.swing.JToolBar;
 
+import ch.alpine.bridge.ref.FieldsEditorParam;
 import ch.alpine.bridge.swing.SpinnerLabel;
 import eng.Ivory;
 import eng.Link;
@@ -54,7 +55,7 @@ public class KeyboardPlugin extends PlainPlugin {
   public void design(JToolBar jToolBar) {
     {
       JButton jButton = new JButton(ComponentFactory.getIcon("icon.bnd.png"));
-      jButton.setPreferredSize(ComponentFactory.standard_button);
+      FieldsEditorParam.GLOBAL.minHeight(jButton);
       jButton.setToolTipText("pitchrange from clef of voice");
       jButton.addActionListener(myActionEvent -> {
         for (VoiceModel voiceModel : scoreModel.voiceModelList)

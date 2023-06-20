@@ -4,6 +4,7 @@ package tpf.plg.git;
 import javax.swing.JToggleButton;
 import javax.swing.JToolBar;
 
+import ch.alpine.bridge.ref.FieldsEditorParam;
 import sys.gui.ComponentFactory;
 import tpf.eng.mod.GitTagModel;
 import tpf.plg.PlainPlugin;
@@ -16,7 +17,7 @@ public class VersionPlugin extends PlainPlugin {
       GitTagModel gitTagModel = (GitTagModel) scoreModel;
       {
         JToggleButton jToggleButton = ComponentFactory.getJToggleButton("icon.ste.png", "auto-save tower insertions"); // icon.tre.gif
-        jToggleButton.setPreferredSize(ComponentFactory.standard_button);
+        FieldsEditorParam.GLOBAL.minHeight(jToggleButton);
         jToggleButton.setSelected(gitTagModel.saveTowerActions);
         jToggleButton.addActionListener(myActionEvent -> gitTagModel.saveTowerActions = jToggleButton.isSelected());
         jToolBar.add(jToggleButton);
