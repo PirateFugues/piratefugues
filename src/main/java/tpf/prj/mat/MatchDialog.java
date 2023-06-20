@@ -33,7 +33,7 @@ import javax.swing.ScrollPaneConstants;
 import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.awt.ScreenRectangle;
-import mid.rmi.MidiLocal;
+import mid.put.rmi.RuntimeMidiPut;
 import sys.gui.ComponentFactory;
 import sys.gui.WindowAncestor;
 import tpf.Local;
@@ -134,7 +134,7 @@ public class MatchDialog {
     jDialog.addWindowListener(new WindowAdapter() {
       @Override
       public void windowClosing(WindowEvent windowEvent) { // when the window close "x" is pressed
-        MidiLocal.INSTANCE.getMidiOutput().stopSequencers();
+        RuntimeMidiPut.INSTANCE.getMidiPut().stopSequencers();
         Rectangle rectangle = jDialog.getBounds();
         manager.setProperty("Bounds", rectangle.x + " " + rectangle.y + " " + rectangle.width + " " + rectangle.height);
         manager.manifest();

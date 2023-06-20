@@ -19,7 +19,7 @@ import javax.swing.JToolBar;
 import eng.mid.MidiLive;
 import mid.Midi;
 import mid.MidiChannel;
-import mid.rmi.MidiLocal;
+import mid.put.rmi.RuntimeMidiPut;
 import sys.gui.ComponentFactory;
 import sys.gui.WindowAncestor;
 import tpf.dep.Score;
@@ -68,8 +68,8 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
         JButton jButton = LayoutUtils.getJButton("icon.pls.png");
         jButton.setToolTipText("play scale");
         jButton.addActionListener(actionEvent -> {
-          if (MidiLocal.INSTANCE.getMidiOutput().isRunning())
-            MidiLocal.INSTANCE.getMidiOutput().stopSequencers();
+          if (RuntimeMidiPut.INSTANCE.getMidiPut().isRunning())
+            RuntimeMidiPut.INSTANCE.getMidiPut().stopSequencers();
           else
             try {
               ChordScore chordScore = defaultPiano.createChordScore();
@@ -86,8 +86,8 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
         JButton jButton = LayoutUtils.getJButton("icon.pls.png");
         jButton.setToolTipText("play chords");
         jButton.addActionListener(actionEvent -> {
-          if (MidiLocal.INSTANCE.getMidiOutput().isRunning())
-            MidiLocal.INSTANCE.getMidiOutput().stopSequencers();
+          if (RuntimeMidiPut.INSTANCE.getMidiPut().isRunning())
+            RuntimeMidiPut.INSTANCE.getMidiPut().stopSequencers();
           else
             try {
               ChordScore chordScore = defaultPiano.createChordScore();

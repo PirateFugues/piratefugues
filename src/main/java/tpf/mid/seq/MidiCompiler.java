@@ -3,7 +3,7 @@ package tpf.mid.seq;
 
 import javax.sound.midi.Sequence;
 
-import mid.rmi.MidiLocal;
+import mid.put.rmi.RuntimeMidiPut;
 import tpf.dep.Score;
 
 public enum MidiCompiler {
@@ -11,7 +11,7 @@ public enum MidiCompiler {
   public static void playMidiSequence(MidiSequence midiSequence) {
     try {
       Sequence sequence = MidiSequence.createFrom(midiSequence);
-      MidiLocal.INSTANCE.getMidiOutput().startSequence(sequence);
+      RuntimeMidiPut.INSTANCE.getMidiPut().startSequence(sequence);
     } catch (Exception exception) {
       exception.printStackTrace();
     }

@@ -30,7 +30,7 @@ import eng.Torrent;
 import eng.Triad;
 import eng.Voice;
 import mid.Midi;
-import mid.rmi.MidiLocal;
+import mid.put.rmi.RuntimeMidiPut;
 import sys.mat.IntRange;
 import sys.mat.IntRanges;
 import sys.mat.TwoLists;
@@ -172,8 +172,8 @@ public class AudioModel {
 
   // TODO limp and ritardando don't go together
   public void togglePlay(final AudioConfiguration audioConfiguration) {
-    if (MidiLocal.INSTANCE.getMidiOutput().isRunning()) {
-      MidiLocal.INSTANCE.getMidiOutput().stopSequencers();
+    if (RuntimeMidiPut.INSTANCE.getMidiPut().isRunning()) {
+      RuntimeMidiPut.INSTANCE.getMidiPut().stopSequencers();
       if (dynamics)
         HcSvntDracones.getVirtualStudio().sendAllNrpnOff();
     } else {

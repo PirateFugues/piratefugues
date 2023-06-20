@@ -26,7 +26,7 @@ import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.awt.LazyMouseListener;
 import ch.alpine.tensor.qty.Quantity;
 import eng.TpfStatics;
-import mid.rmi.MidiLocal;
+import mid.put.rmi.RuntimeMidiPut;
 import sys.gui.ComponentFactory;
 import tpf.dat.Tag;
 import tpf.dat.TempoDatabase;
@@ -132,7 +132,7 @@ public abstract class ControlBPM {
       score.bpm = bpm;
       TempoDatabase.getInstance().setTempo(getTag(), bpm);
     }
-    MidiLocal.INSTANCE.getMidiOutput().setTempoInBPM(Quantity.of(bpm, "min^-1")); // a bit slow when audio is not yet active
+    RuntimeMidiPut.INSTANCE.getMidiPut().setTempoInBPM(Quantity.of(bpm, "min^-1")); // a bit slow when audio is not yet active
     updateString();
   }
 

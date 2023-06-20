@@ -4,7 +4,7 @@ package tpf.eng.mod;
 import java.util.Timer;
 import java.util.TimerTask;
 
-import mid.rmi.MidiLocal;
+import mid.put.rmi.RuntimeMidiPut;
 import tpf.Manager;
 import tpf.eng.mus.ScoreJoint;
 import tpf.eng.mus.ScoreJoint1;
@@ -57,7 +57,7 @@ public class PlaybackScheduler {
   void playSequence(MidiSequence midiSequence, AudioConfiguration audioConfiguration, int audio_first) {
     MidiCompiler.playMidiSequence(midiSequence);
     // ---
-    if (MidiLocal.INSTANCE.getMidiOutput().isRunning()) {
+    if (RuntimeMidiPut.INSTANCE.getMidiPut().isRunning()) {
       subscriberList.forEach(audioSubscriber -> audioSubscriber.playbackStarted(audio_first));
       final Timer timer = new Timer();
       timer.schedule(new TimerTask() {
@@ -65,9 +65,9 @@ public class PlaybackScheduler {
 
         @Override
         public void run() {
-          if (MidiLocal.INSTANCE.getMidiOutput().isRunning()) {
+          if (RuntimeMidiPut.INSTANCE.getMidiPut().isRunning()) {
             // MidiLocal.getInstance().getMidiOutput().getTickPosition() / AudioModel.factor;
-            long pos = AudioModel.getTicks(MidiLocal.INSTANCE.getMidiOutput().getTickPosition());
+            long pos = AudioModel.getTicks(RuntimeMidiPut.INSTANCE.getMidiPut().getTickPosition());
             if (ticks != pos) {
               ticks = (int) pos;
               int true_ticks = audio_first + ticks;
@@ -93,9 +93,9 @@ public class PlaybackScheduler {
 
           @Override
           public void run() {
-            if (MidiLocal.INSTANCE.getMidiOutput().isRunning()) {
+            if (RuntimeMidiPut.INSTANCE.getMidiPut().isRunning()) {
               // MidiLocal.getInstance().getMidiOutput().getTickPosition() / AudioModel.factor
-              long pos = AudioModel.getTicks(MidiLocal.INSTANCE.getMidiOutput().getTickPosition());
+              long pos = AudioModel.getTicks(RuntimeMidiPut.INSTANCE.getMidiPut().getTickPosition());
               if (ticks != pos) {
                 ticks = (int) pos;
                 int true_ticks = audio_first + ticks;

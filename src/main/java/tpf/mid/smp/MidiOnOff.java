@@ -22,7 +22,7 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.qty.Quantity;
 import ch.alpine.tensor.qty.QuantityMagnitude;
 import mid.MidiDevices;
-import mid.io.put.MidiPutPredicate;
+import mid.put.MidiPutPredicate;
 
 @ReflectionMarker
 public class MidiOnOff {

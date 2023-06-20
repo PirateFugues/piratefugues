@@ -16,6 +16,7 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
+import ch.alpine.tensor.io.ResourceData;
 import sys.Filename;
 import sys.gui.ComponentFactory;
 import tpf.GlobalSwitch;
@@ -114,12 +115,15 @@ public class Textures {
       if (!file.exists())
         file = null;
     }
-    if (file == null)
-      file = new File("get/img/cover/decorative.jpg");
     try {
       return ImageIO.read(file);
     } catch (Exception exception) {
       System.out.println("failed with " + file);
+    }
+    try {
+      return ResourceData.bufferedImage("/tpf/img/cover/decorative.jpg");
+    } catch (Exception e) {
+      e.printStackTrace();
     }
     return null;
   }

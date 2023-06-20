@@ -7,7 +7,7 @@ import java.util.function.Predicate;
 import javax.sound.midi.MidiDevice.Info;
 
 import mid.MidiDevices;
-import mid.io.put.MidiPutPredicate;
+import mid.put.MidiPutPredicate;
 import tpf.Local;
 import tpf.Manager;
 

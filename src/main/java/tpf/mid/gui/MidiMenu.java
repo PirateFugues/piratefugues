@@ -19,9 +19,9 @@ import ch.alpine.bridge.awt.WindowClosed;
 import ch.alpine.bridge.ref.util.DialogFieldsEditor;
 import ch.alpine.bridge.ref.util.ObjectProperties;
 import mid.MidiDevices;
-import mid.io.get.MidiGetPredicate;
-import mid.io.put.MidiPutPredicate;
-import mid.rmi.MidiLocal;
+import mid.get.MidiGetPredicate;
+import mid.put.MidiPutPredicate;
+import mid.put.rmi.RuntimeMidiPut;
 import sys.gui.ComponentFactory;
 import sys.gui.StandardMenu;
 import tpf.CommonFileChooser;
@@ -137,9 +137,9 @@ public class MidiMenu extends StandardMenu {
             File file = midiFileSelection.file;
             if (file.isFile()) {
               ObjectProperties.trySave(midiFileSelection, propFile);
-              MidiLocal.INSTANCE.getMidiOutput().stopSequencers();
+              RuntimeMidiPut.INSTANCE.getMidiPut().stopSequencers();
               try {
-                MidiLocal.INSTANCE.getMidiOutput().startSequence(MidiSystem.getSequence(file));
+                RuntimeMidiPut.INSTANCE.getMidiPut().startSequence(MidiSystem.getSequence(file));
               } catch (Exception exception) {
                 exception.printStackTrace();
               }
@@ -155,8 +155,8 @@ public class MidiMenu extends StandardMenu {
       CommonFileChooser commonFileChooser = CommonFileChooser.forMidi(file -> {
         try {
           MidiSafemode.defaultExport(file);
-          MidiLocal.INSTANCE.getMidiOutput().stopSequencers();
-          MidiLocal.INSTANCE.getMidiOutput().startSequence(MidiSafemode.getSequence(file));
+          RuntimeMidiPut.INSTANCE.getMidiPut().stopSequencers();
+          RuntimeMidiPut.INSTANCE.getMidiPut().startSequence(MidiSafemode.getSequence(file));
         } catch (Exception exception) {
           exception.printStackTrace();
         }

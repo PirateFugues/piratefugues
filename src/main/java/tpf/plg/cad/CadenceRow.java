@@ -20,7 +20,7 @@ import eng.Dynamics;
 import eng.Triad;
 import eng.TriadFormat;
 import eng.Voice;
-import mid.rmi.MidiLocal;
+import mid.put.rmi.RuntimeMidiPut;
 import sys.col.Colors;
 import tpf.HcSvntDracones;
 import tpf.dat.cad.CadenceMatcher;
@@ -168,7 +168,7 @@ public final class CadenceRow extends AbstractRow {
             score.triad.put(ticks, triad);
             ++ticks;
           }
-          MidiLocal.INSTANCE.getMidiOutput().stopSequencers();
+          RuntimeMidiPut.INSTANCE.getMidiPut().stopSequencers();
           Score myEmit = ChordScoreEmit.accompaniment( //
               score, HcSvntDracones.getVirtualStudio().createChordScore(), //
               false, scoreModel.audioModel.getNormalVelocity());

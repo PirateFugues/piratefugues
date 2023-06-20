@@ -14,7 +14,7 @@ import eng.KeySignature;
 import eng.Note;
 import eng.PitchRange;
 import eng.Torrent;
-import mid.rmi.MidiLocal;
+import mid.put.rmi.RuntimeMidiPut;
 import sys.col.Colors;
 import sys.mat.IntRange;
 import tpf.dep.Score;
@@ -131,8 +131,8 @@ public class IvoryMacroRow extends TickedRow {
       break;
     }
     case MouseEvent.BUTTON2:
-      if (MidiLocal.INSTANCE.getMidiOutput().isRunning())
-        MidiLocal.INSTANCE.getMidiOutput().stopSequencers();
+      if (RuntimeMidiPut.INSTANCE.getMidiPut().isRunning())
+        RuntimeMidiPut.INSTANCE.getMidiPut().stopSequencers();
       else {
         Entry<Integer, Torrent> entry = voiceModel.voice.getEntryOver(mouse_ticks);
         if (entry != null) {

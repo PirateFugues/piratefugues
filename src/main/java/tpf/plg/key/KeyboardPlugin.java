@@ -16,7 +16,7 @@ import eng.Link;
 import eng.Relation;
 import eng.mid.RelationReceiver;
 import mid.MidiDevices;
-import mid.io.get.MidiGetPredicate;
+import mid.get.MidiGetPredicate;
 import sys.gui.ComponentFactory;
 import sys.mat.IntRange;
 import tpf.eng.mod.ClefBoundsModel;

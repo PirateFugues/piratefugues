@@ -15,9 +15,9 @@ import javax.swing.JToggleButton;
 
 import ch.alpine.bridge.io.FileBlock;
 import ch.alpine.tensor.ext.HomeDirectory;
-import mid.io.put.MidiPutWrap;
-import mid.rmi.RemoteMidiGlobalSingleton;
-import mid.rmi.RemoteMidiPutServer;
+import mid.put.DirectMidiPut;
+import mid.put.rmi.RemoteMidiPutSingleton;
+import mid.put.rmi.RemoteMidiPutServer;
 import sys.gui.ComponentFactory;
 import tpf.gui.win.MeerkatLabel;
 import tpf.mid.gui.MidiIO;
@@ -37,7 +37,7 @@ public class MidiGui extends ToolbarFrame {
   final int label_width = 60;
 
   public MidiGui() {
-    RemoteMidiGlobalSingleton.INSTANCE.name();
+    RemoteMidiPutSingleton.INSTANCE.name();
     // ---
     jFrame.setIconImage(ComponentFactory.getIcon("icon32/midigui.png").getImage());
     // ---
@@ -99,7 +99,7 @@ public class MidiGui extends ToolbarFrame {
         try {
           MidiDevice midiDevice = MidiIO.INSTANCE.midiDeviceInfoAutoCloseable_O.getMidiDevice();
           // System.out.println(myMidiDevice + " open:" + myMidiDevice.isOpen());
-          remoteMidiOutputServer = new RemoteMidiPutServer(MidiPutWrap.of(midiDevice));
+          remoteMidiOutputServer = new RemoteMidiPutServer(DirectMidiPut.of(midiDevice));
           System.out.println("server ready...");
           manager.setProperty(keyMidiOut, "" + true);
           manager.manifest();
