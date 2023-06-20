@@ -19,8 +19,8 @@ import ch.alpine.bridge.awt.WindowClosed;
 import ch.alpine.bridge.ref.util.DialogFieldsEditor;
 import ch.alpine.bridge.ref.util.ObjectProperties;
 import mid.MidiDevices;
-import mid.MidiIn;
-import mid.MidiOut;
+import mid.io.get.MidiGetPredicate;
+import mid.io.put.MidiPutPredicate;
 import mid.rmi.MidiLocal;
 import sys.gui.ComponentFactory;
 import sys.gui.StandardMenu;
@@ -52,7 +52,7 @@ public class MidiMenu extends StandardMenu {
       jMenu.setToolTipText("device to receive playback for sound synthesis");
       jMenu.setIcon(ComponentFactory.getIcon("icon.mdp.png"));
       ButtonGroup buttonGroup = new ButtonGroup();
-      for (MidiDevice.Info midiDeviceInfo : MidiDevices.getList(MidiOut.INSTANCE, DEVICES_LIMIT)) {
+      for (MidiDevice.Info midiDeviceInfo : MidiDevices.getList(MidiPutPredicate.INSTANCE, DEVICES_LIMIT)) {
         JRadioButtonMenuItem jRadioButtonMenuItem = new JRadioButtonMenuItem(midiDeviceInfo.toString());
         jRadioButtonMenuItem.setSelected( //
             midiDeviceInfo.equals(MidiIO.INSTANCE.midiDeviceInfoAutoCloseable_O.getMidiDeviceInfo()));
@@ -83,7 +83,7 @@ public class MidiMenu extends StandardMenu {
       jMenu.setToolTipText("not relevant for " + ThePirateFugues.class.getSimpleName());
       jMenu.setIcon(ComponentFactory.getIcon("icon.mdp.png"));
       ButtonGroup buttonGroup = new ButtonGroup();
-      for (MidiDevice.Info midiDeviceInfo : MidiDevices.getList(MidiIn.INSTANCE, DEVICES_LIMIT)) {
+      for (MidiDevice.Info midiDeviceInfo : MidiDevices.getList(MidiGetPredicate.INSTANCE, DEVICES_LIMIT)) {
         JRadioButtonMenuItem jRadioButtonMenuItem = new JRadioButtonMenuItem(midiDeviceInfo.toString());
         jRadioButtonMenuItem.setSelected( //
             midiDeviceInfo.equals(MidiIO.INSTANCE.midiDeviceInfoAutoCloseable_I.getMidiDeviceInfo()));

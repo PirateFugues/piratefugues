@@ -15,7 +15,7 @@ import eng.Link;
 import eng.Relation;
 import eng.mid.RelationReceiver;
 import mid.MidiDevices;
-import mid.MidiIn;
+import mid.io.get.MidiGetPredicate;
 import sys.gui.ComponentFactory;
 import sys.mat.IntRange;
 import tpf.eng.mod.ClefBoundsModel;
@@ -92,7 +92,7 @@ public class KeyboardPlugin extends PlainPlugin {
           if (myBoolean) {
             // MidiIn.instance.linkTransmitterWith(myRelationReceiver);
           } else
-            MidiIn.INSTANCE.resetTransmitter();
+            MidiGetPredicate.INSTANCE.resetTransmitter();
         } catch (Exception exception) {
           jToggleButton.setSelected(!myBoolean);
           exception.printStackTrace();
@@ -101,7 +101,7 @@ public class KeyboardPlugin extends PlainPlugin {
       jToggleButton.addMouseListener(new MouseAdapter() {
         @Override
         public void mouseEntered(MouseEvent mouseEvent) {
-          jToggleButton.setEnabled(!MidiDevices.getList(MidiIn.INSTANCE, MidiMenu.DEVICES_LIMIT).isEmpty());
+          jToggleButton.setEnabled(!MidiDevices.getList(MidiGetPredicate.INSTANCE, MidiMenu.DEVICES_LIMIT).isEmpty());
         }
 
         @Override

@@ -6,7 +6,6 @@ import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.Rectangle;
 import java.rmi.RemoteException;
-import java.rmi.registry.LocateRegistry;
 
 import javax.sound.midi.MidiDevice;
 import javax.swing.JButton;
@@ -16,8 +15,8 @@ import javax.swing.JToggleButton;
 
 import ch.alpine.bridge.io.FileBlock;
 import ch.alpine.tensor.ext.HomeDirectory;
-import mid.MidiOutputServer;
-import mid.rmi.RemoteMidiOutputServer;
+import mid.io.put.MidiPutWrap;
+import mid.rmi.RemoteMidiPutServer;
 import sys.gui.ComponentFactory;
 import tpf.gui.win.MeerkatLabel;
 import tpf.mid.gui.MidiIO;
@@ -30,14 +29,13 @@ public class MidiGui extends ToolbarFrame {
   final JToggleButton jToggleButtonPianoteq = ComponentFactory.getJToggleButton( //
       LocalItem.Pianoteq.getIconString(), "icon.pt1.png", "start/stop pianoteq in --headless mode");
   // JToggleButton myJToggleButtonIn = ComponentFactory.getJToggleButton("icon.mi3.png", "in");
-  RemoteMidiOutputServer remoteMidiOutputServer = null;
+  RemoteMidiPutServer remoteMidiOutputServer = null;
   final String keyMidiOut = "MidiOut.isSelected";
   final String keyPianoteq = "Pianoteq.isSelected";
   public JPanel jPanel = new JPanel(new GridLayout(2, 1));
   final int label_width = 60;
 
-  public MidiGui() throws RemoteException {
-    LocateRegistry.createRegistry(RemoteMidiOutputServer.OBJECT_SERVER_PORT);
+  public MidiGui() {
     // ---
     jFrame.setIconImage(ComponentFactory.getIcon("icon32/midigui.png").getImage());
     // ---
@@ -99,7 +97,7 @@ public class MidiGui extends ToolbarFrame {
         try {
           MidiDevice midiDevice = MidiIO.INSTANCE.midiDeviceInfoAutoCloseable_O.getMidiDevice();
           // System.out.println(myMidiDevice + " open:" + myMidiDevice.isOpen());
-          remoteMidiOutputServer = new RemoteMidiOutputServer(new MidiOutputServer(midiDevice));
+          remoteMidiOutputServer = new RemoteMidiPutServer(MidiPutWrap.of(midiDevice));
           System.out.println("server ready...");
           manager.setProperty(keyMidiOut, "" + true);
           manager.manifest();

@@ -22,7 +22,7 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.qty.Quantity;
 import ch.alpine.tensor.qty.QuantityMagnitude;
 import mid.MidiDevices;
-import mid.MidiOut;
+import mid.io.put.MidiPutPredicate;
 
 @ReflectionMarker
 public class MidiOnOff {
@@ -40,7 +40,7 @@ public class MidiOnOff {
     FieldsEditorParam.GLOBAL.textFieldFont_override = true;
     // ---
     MidiDevice midiDevice = null;
-    for (Info info : MidiDevices.getList(MidiOut.INSTANCE, 100)) {
+    for (Info info : MidiDevices.getList(MidiPutPredicate.INSTANCE, 100)) {
       if (info.getName().equals("eX [hw:2,0,0]"))
         midiDevice = MidiSystem.getMidiDevice(info);
     }

@@ -7,7 +7,7 @@ import java.util.function.Predicate;
 import javax.sound.midi.MidiDevice.Info;
 
 import mid.MidiDevices;
-import mid.MidiOut;
+import mid.io.put.MidiPutPredicate;
 import tpf.Local;
 import tpf.Manager;
 
@@ -24,7 +24,7 @@ public enum MidiIO {
   private MidiIO() {
     String string = manager.getString("MidiOut", "");
     System.out.println("MidiOut=" + string);
-    MidiDevices.getList(MidiOut.INSTANCE, MidiMenu.DEVICES_LIMIT).stream() //
+    MidiDevices.getList(MidiPutPredicate.INSTANCE, MidiMenu.DEVICES_LIMIT).stream() //
         .filter(createPredicate(string)) //
         .findFirst() //
         .ifPresent(midiDeviceInfoAutoCloseable_O::switchInfo);

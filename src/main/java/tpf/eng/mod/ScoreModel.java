@@ -410,7 +410,7 @@ public class ScoreModel {
     // myHeptaModel.update();
     // ---
     inlayBuilder.queue(new IntRange(lo, hi), snapshot, repertoire); // because called from
-                                                                      // voice
+                                                                    // voice
     // myMacroSubscribers.forEach(s -> s.fireChange(new IntRange(beg, end)));
     requestTickedRepaint();
   }
