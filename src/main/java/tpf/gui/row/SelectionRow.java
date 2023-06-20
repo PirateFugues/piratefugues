@@ -181,7 +181,7 @@ public class SelectionRow extends TickedRow {
     if (isRunning)
       graphics.drawImage(icon_star.getImage(), ticksRunning * ticks_unit, icony, jComponent);
     // BEGIN: measure numbers 0, 4, 8, ... (other sequences such as 0, 2, 4, ... are also possible)
-    graphics.setColor(Colors.alpha192(Color.black));
+    graphics.setColor(Colors.alpha192(Color.BLACK));
     graphics.setFont(new Font(Font.DIALOG, Font.PLAIN, height + 3)); // 19
     FontMetrics fontMetrics = graphics.getFontMetrics();
     Rectangle rectangle = abstractPlugin.jViewport_getViewRect();

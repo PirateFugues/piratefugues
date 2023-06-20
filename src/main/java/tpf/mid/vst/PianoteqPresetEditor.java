@@ -20,7 +20,7 @@ public class PianoteqPresetEditor extends DefaultPianoEditor {
   @Override
   protected void protected_insert(JPanel jPanel) {
     {
-      JToolBar jToolBar = ComponentFactory.getJToolBar(true);
+      JToolBar jToolBar = ComponentFactory.createJToolBar();
       jToolBar.setOpaque(false);
       jToolBar.add(ComponentFactory.getJLabel("Batch", "icon.ptq.png", "preset for batch command", 70));
       {

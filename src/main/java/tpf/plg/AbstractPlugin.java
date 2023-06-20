@@ -31,7 +31,7 @@ import tpf.plg.edt.EditorPlugin;
 public abstract class AbstractPlugin {
   /** button switches to this plugin and indicates if user can switch to another plugin */
   public final JToggleButton jToggleButtonPlugin = new JToggleButton(getPlugin().imageIcon);
-  public final JToolBar jToolBar = ComponentFactory.getJToolBar(true);
+  public final JToolBar jToolBar = ComponentFactory.createJToolBar();
   /** texture */
   private BufferedImage bufferedImage = null;
   public final RowPanel rowPanelHeader = new RowPanel();

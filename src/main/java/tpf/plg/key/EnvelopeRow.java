@@ -76,7 +76,7 @@ public final class EnvelopeRow extends TastaturRow {
         }
       }
       {
-        graphics.setColor(Colors.withAlpha(Color.white, 32));
+        graphics.setColor(Colors.withAlpha(Color.WHITE, 32));
         IntRange intRange = getPixelRange(clefRange);
         graphics.fillRect(intRange.min, 0, intRange.getWidth(), height);
       }

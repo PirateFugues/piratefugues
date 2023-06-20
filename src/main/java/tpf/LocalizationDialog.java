@@ -25,7 +25,6 @@ import ch.alpine.bridge.awt.ScreenRectangle;
 import sys.gui.ActionLabel;
 import sys.gui.ComponentFactory;
 import sys.gui.FileField;
-import sys.gui.WindowAncestor;
 import tpf.gui.DecorativePanel;
 
 public class LocalizationDialog {
@@ -46,7 +45,6 @@ public class LocalizationDialog {
     jDialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     JPanel container = DecorativePanel.create(new BorderLayout());
     jDialog.setContentPane(container);
-    WindowAncestor.movesBy(container);
     final int rows = LocalItem.configurable.size() + 1;
     {
       int text_height = content_height / rows - line_height;

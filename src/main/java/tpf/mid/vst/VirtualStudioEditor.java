@@ -59,7 +59,7 @@ abstract class VirtualStudioEditor {
   final Manager manager = Local.getInstance().getUserManager(getClass());
   private JDialog jDialog;
   final Container container;
-  JToolBar jToolBar = ComponentFactory.getJToolBar(true);
+  JToolBar jToolBar = ComponentFactory.createJToolBar();
 
   VirtualStudioEditor(VirtualStudio virtualStudio) {
     this.virtualStudio = virtualStudio;

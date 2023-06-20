@@ -73,7 +73,7 @@ public abstract class StaffHeaderRow extends TickedRow {
     int value = inlayBuffer.upperBoundSize();
     Shape shape = new Rectangle(pix, 0, ticks_unit, height);
     addShape(ShapeType.INLAY_SIZE, inlayBuffer, new ScoreEntry(ticks, voiceModel.getIndex()), shape);
-    graphics.setPaint(new GradientPaint(pix, 0, Colors.alpha064(Color.gray), pix + ticks_unit, height, Colors.alpha064(Color.white)));
+    graphics.setPaint(new GradientPaint(pix, 0, Colors.alpha064(Color.gray), pix + ticks_unit, height, Colors.alpha064(Color.WHITE)));
     graphics.fill(shape);
     graphics.setColor(color);
     String string = "" + value;

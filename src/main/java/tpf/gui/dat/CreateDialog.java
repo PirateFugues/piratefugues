@@ -63,7 +63,6 @@ public class CreateDialog {
     jDialog.setTitle(string);
     jDialog.setContentPane(DecorativePanel.create(new BorderLayout()));
     Container container = jDialog.getContentPane();
-    WindowAncestor.movesBy(container);
     container.add("North", new JLabel(ComponentFactory.getIcon("cover/create.jpg")));
     // ---
     ActionListener actionListener = actionEvent -> {
@@ -123,7 +122,7 @@ public class CreateDialog {
         // spinnerVoices.setList(Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13)); // setStream(IntStream.rangeClosed(1, 13).boxed());
         // spinnerVoices.setValueSafe(manager.getInteger("Voices", 3));
         spinnerVoices.setValue(3);
-        JToolBar myJToolBar = ComponentFactory.getJToolBar(false);
+        JToolBar myJToolBar = ComponentFactory.createJToolBar();
         myJToolBar.setOpaque(false);
         spinnerVoices.addToComponent(myJToolBar, new Dimension(25, 28), "number of voices");
         jPanel.add(myJToolBar);
@@ -137,7 +136,8 @@ public class CreateDialog {
       JPanel jPanel = new JPanel(new GridLayout(2, 1));
       jPanel.setOpaque(false);
       {
-        JToolBar jToolBar = ComponentFactory.getJToolBar(true);
+        JToolBar jToolBar = ComponentFactory.createJToolBar();
+        WindowAncestor.movesBy(jToolBar);
         jToolBar.setOpaque(false);
         jLabel.setEnabled(false);
         jLabel.setHorizontalAlignment(SwingConstants.LEFT);
@@ -146,7 +146,8 @@ public class CreateDialog {
         jPanel.add(jToolBar);
       }
       {
-        JToolBar jToolBar = ComponentFactory.getJToolBar(true);
+        JToolBar jToolBar = ComponentFactory.createJToolBar();
+        WindowAncestor.movesBy(jToolBar);
         jToolBar.setOpaque(false);
         jToolBar.setLayout(new FlowLayout(FlowLayout.RIGHT, 3, 0));
         jButton = new JButton("create", ComponentFactory.getIcon("icon.ok-.png"));

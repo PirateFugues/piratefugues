@@ -72,7 +72,7 @@ class ChordLabel implements LazyMouseListener {
         if (triad.equals(scoreModel.cadenceModel.myEnd))
           graphics.drawImage(image_end, dimension.width - 16, (dimension.height - 16) / 2, jComponent);
         // ---
-        graphics.setColor(Colors.alpha064(Color.white));
+        graphics.setColor(Colors.alpha064(Color.WHITE));
         graphics.drawLine(0, dimension.height - 1, dimension.width, dimension.height - 1);
       }
     }
@@ -105,7 +105,7 @@ class ChordLabel implements LazyMouseListener {
     graphics.setColor(Color.gray);
     // myGraphics.drawString(myString, pix - 1, piy - 1);
     renderChars(graphics, string, new Rectangle(pix - 1, piy - 1, 0, 1), SwingConstants.LEFT);
-    graphics.setColor(Color.white);
+    graphics.setColor(Color.WHITE);
     // myGraphics.drawString(myString, pix, piy);
     renderChars(graphics, string, new Rectangle(pix, piy, 0, 1), SwingConstants.LEFT);
   }

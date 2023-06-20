@@ -162,7 +162,7 @@ public abstract class TorrentRow extends MultiVoiceRow {
       }
     // ---
     if (mouseNote != null) {
-      graphics.setColor(Colors.alpha128(Color.black));
+      graphics.setColor(Colors.alpha128(Color.BLACK));
       Point point = getPoint(mouseNote.mouse_ticks, mouseNote.note.getTone().ivory().ivory());
       Polygon polygon = ModernRender.getHeadPolygon(ivory_unit, point.x, point.y);
       graphics.drawPolygon(polygon);

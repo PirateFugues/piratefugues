@@ -108,7 +108,7 @@ public class MatchDialog {
           ScrollPaneConstants.HORIZONTAL_SCROLLBAR_AS_NEEDED);
       jPanel.add("Center", jScrollPane);
       {
-        JToolBar jToolBar = ComponentFactory.getJToolBar(true);
+        JToolBar jToolBar = ComponentFactory.createJToolBar();
         new PluginSpinner(jToolBar, new LinkedList<>(plugin_set), plugin, this::setPlugin);
         ZoomSpinner.install(jToolBar, zoom, this::setZoom);
         JButton jButton = ComponentFactory.getJButton("icon.lyb.png", "export matches to " + LilypondWriter.class.getSimpleName());
@@ -208,7 +208,7 @@ public class MatchDialog {
       JLabel jLabel = new JLabel(stringBuilder.toString());
       jLabel.setIcon(matchItem.myTag.getEncoding().imageIcon);
       jLabel.setPreferredSize(new Dimension(400, 28));
-      jLabel.setBackground(Color.white);
+      jLabel.setBackground(Color.WHITE);
       jLabel.setOpaque(true);
       WindowAncestor.movesBy(jLabel);
       jPanel.add("North", jLabel);

@@ -36,9 +36,9 @@ public abstract class StaffRow extends TickedRow {
   static final Color variation_hold = new Color(0, 0, 255, 128);
   // ---
   private static final Color[] measureHelperColor = new Color[] { //
-      Color.black, new Color(128, 128, 128, 64), new Color(176, 176, 176, 64) };
+      Color.BLACK, new Color(128, 128, 128, 64), new Color(176, 176, 176, 64) };
   private static final Color[] measureHelperColor_debug = new Color[] { //
-      Color.black, new Color(0, 0, 255, 64), new Color(255, 0, 0, 64), new Color(128, 128, 128, 64), measureHelperColor[2] };
+      Color.BLACK, new Color(0, 0, 255, 64), new Color(255, 0, 0, 64), new Color(128, 128, 128, 64), measureHelperColor[2] };
   // ---
   /** macroRow uses this as pitch unit */
   public int ivory_unit = 1;
@@ -183,7 +183,7 @@ public abstract class StaffRow extends TickedRow {
     int ivory = scoreModel.myScore.keySignature.chromaticScale().getIvoryOfPitch(pitch).ivory();
     Point myPoint = getPoint(ticks, ivory);
     Polygon myPolygon = ModernRender.getHeadPolygon(ivory_unit, myPoint.x, myPoint.y);
-    myGraphics.setColor(Colors.alpha064(Color.white));
+    myGraphics.setColor(Colors.alpha064(Color.WHITE));
     myGraphics.fillPolygon(myPolygon);
     renderLedgerLines(myGraphics, getStaffClef(), ticks, ivory); // TODO use AbstractRender.drawLedgerLines...
     myGraphics.setColor(Color.darkGray);

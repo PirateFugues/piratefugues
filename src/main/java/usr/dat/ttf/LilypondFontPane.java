@@ -114,7 +114,7 @@ class LilypondFontPane<Type extends NotationFont> {
     BufferedImage myBufferedImage = new BufferedImage(myDimension.width, myDimension.height, BufferedImage.TYPE_INT_ARGB);
     {
       Graphics2D myGraphics = (Graphics2D) myBufferedImage.getGraphics();
-      myGraphics.setColor(Color.white);
+      myGraphics.setColor(Color.WHITE);
       myGraphics.fillRect(0, 0, myDimension.width, myDimension.height);
       RenderQuality.setQuality(myGraphics);
       myGraphics.setFont(new Font(Font.DIALOG, Font.PLAIN, textsize));
@@ -143,7 +143,7 @@ class LilypondFontPane<Type extends NotationFont> {
         myGraphics.setFont(myFont);
         for (String myString : myList) {
           Point2D myPoint = getPoint(myType, myString);
-          myGraphics.setColor(Colors.withAlpha(Color.black, 192));
+          myGraphics.setColor(Colors.withAlpha(Color.BLACK, 192));
           String key = prefix + myString;
           if (myType.svgFontIndex().hasGlyphName(key)) {
             String myDraw = myType.svgFontIndex().getGlyphName(key).string;

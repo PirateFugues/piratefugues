@@ -85,7 +85,7 @@ public abstract class AbstractRow implements MouseListener, MouseMotionListener,
   private void setBackgroundPaint(Graphics2D graphics) {
     BufferedImage bufferedImage = abstractPlugin.getBufferedImage();
     if (bufferedImage == null)
-      graphics.setColor(Color.white);
+      graphics.setColor(Color.WHITE);
     else {
       int width = bufferedImage.getWidth();
       int height = bufferedImage.getHeight();

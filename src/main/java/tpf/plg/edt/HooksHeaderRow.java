@@ -40,7 +40,7 @@ import tpf.syn.trc.TrackingCurve;
 import tpf.syn.trc.TrackingMatcher;
 
 public class HooksHeaderRow extends StaffHeaderRow {
-  protected static final Color drawground = Colors.alpha128(Color.white);
+  protected static final Color drawground = Colors.alpha128(Color.WHITE);
 
   public HooksHeaderRow(VoiceModel voiceModel) {
     super(voiceModel);

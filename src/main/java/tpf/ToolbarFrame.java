@@ -27,7 +27,7 @@ abstract class ToolbarFrame {
   // ObjProp: 1 window bounds
   Manager manager = Local.getInstance().getUserManager(getClass());
   JFrame jFrame = new JFrame(getClass().getSimpleName());
-  JToolBar jToolBar = ComponentFactory.getJToolBar(false);
+  JToolBar jToolBar = ComponentFactory.createJToolBar();
   JButton jButtonExit = ComponentFactory.getJButton("icon.red.png", "terminate " + getClass().getSimpleName());
 
   ToolbarFrame() {

@@ -251,7 +251,7 @@ public class RatingRow extends AbstractRow {
     int width = fontMetrics.stringWidth(string) + 2;
     int pix = (dimension.width - width) / 2 - 1;
     int piy = 10 + zoom; // baseline
-    graphics.setColor(Colors.alpha128(Color.white));
+    graphics.setColor(Colors.alpha128(Color.WHITE));
     graphics.drawString(string, pix - 1, piy);
     graphics.drawString(string, pix + 1, piy);
     graphics.drawString(string, pix, piy - 1);

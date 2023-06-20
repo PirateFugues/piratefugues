@@ -31,7 +31,7 @@ class SvgFontDump {
   final Font font;
   // ---
   public double margin = 0;
-  public Color color = Color.black; // Colors.label;
+  public Color color = Color.BLACK; // Colors.label;
 
   public SvgFontDump(SvgFont svgFont, int fontsize) {
     this.svgFont = svgFont;

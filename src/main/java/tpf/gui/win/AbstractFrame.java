@@ -56,9 +56,9 @@ public abstract class AbstractFrame {
   // public static final IntRange zoom_max = new IntRange(0, 7);
   public int zoom = manager.getInteger(getScreenProperty("Zoom"), 0);
   final JPanel centerTop = new JPanel(new BorderLayout()); // only holds toolbar of plugin
-  public final JToolBar jToolBarWest = ComponentFactory.getJToolBar(true);
+  public final JToolBar jToolBarWest = ComponentFactory.createJToolBar();
   public final ButtonGroup buttonGroup = new ButtonGroup();
-  final JToolBar jToolBarEast = ComponentFactory.getJToolBar(true);
+  final JToolBar jToolBarEast = ComponentFactory.createJToolBar();
   // final SpinnerLabel<Integer> mySpinnerLabelZoom;
   public final JPanel centerPanel = new JPanel(new BorderLayout());
   private Integer height_max = null;

@@ -47,7 +47,7 @@ class InlayBuilderRow extends BuilderRow {
     // ---
     final boolean active = scoreModel.inlayBuilder.isSearching();
     if (active) {
-      graphics.setPaint(new GradientPaint(0, 0, Colors.alpha064(Color.white), 0, dimension.height, Colors.alpha128(Color.green)));
+      graphics.setPaint(new GradientPaint(0, 0, Colors.alpha064(Color.WHITE), 0, dimension.height, Colors.alpha128(Color.green)));
       for (int ticks : abstractPlugin.getTicksRange().capSet(lastSet))
         graphics.fillRect(ticks * ticks_unit, 0, ticks_unit, dimension.height);
       // ---

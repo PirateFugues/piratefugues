@@ -28,7 +28,7 @@ class SchemelliHeader {
   public static final int plusbnot = 18; // 8
   public static final int webheight = 28 + 8;
   private static final int height = baseline + plusbnot;
-  public static final Color color = Color.black; // Colors.label;
+  public static final Color color = Color.BLACK; // Colors.label;
   // ---
   LyricsFont myLyricsFont;
   Font myFont;
@@ -63,7 +63,7 @@ class SchemelliHeader {
     int totalwidth = width + 2 * marginx + 2;
     BufferedImage myBufferedImage = new BufferedImage(totalwidth, height, BufferedImage.TYPE_INT_ARGB); // BufferedImage.TYPE_BYTE_GRAY
     Graphics2D myGraphics = (Graphics2D) myBufferedImage.getGraphics();
-    myGraphics.setColor(Color.white);
+    myGraphics.setColor(Color.WHITE);
     myGraphics.fillRect(0, 0, totalwidth, height);
     RenderQuality.setQuality(myGraphics);
     myGraphics.setFont(myFont);

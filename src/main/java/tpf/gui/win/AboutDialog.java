@@ -17,7 +17,6 @@ import javax.swing.JTextArea;
 import javax.swing.WindowConstants;
 
 import sys.gui.ComponentFactory;
-import sys.gui.WindowAncestor;
 import tpf.Local;
 import tpf.LocalStatics;
 import tpf.Manager;
@@ -37,8 +36,7 @@ public class AboutDialog {
     jDialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     Container container = DecorativePanel.create(new BorderLayout());
     jDialog.setContentPane(container);
-    container.setBackground(Color.white);
-    WindowAncestor.movesBy(container);
+    container.setBackground(Color.WHITE);
     container.add("North", new JLabel(ComponentFactory.getIcon("cover/splash_blue.jpg")));
     {
       MeerkatLabel meerkatLabel = new MeerkatLabel();

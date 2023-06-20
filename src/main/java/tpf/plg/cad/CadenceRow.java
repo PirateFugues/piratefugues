@@ -74,7 +74,7 @@ public final class CadenceRow extends AbstractRow {
         graphics.setColor(color);
         graphics.fillRect(pix, 0, box, dimension.height);
         if (isSelected() && scoreModel.cadenceModel.chordSelector.selectedIndexMatches(index)) { // draw white frame
-          graphics.setColor(Color.white);
+          graphics.setColor(Color.WHITE);
           graphics.drawRect(pix, 0, box - 1, dimension.height - 1);
         }
         // myGraphics.setColor(Colors.alpha192(Color.darkGray));

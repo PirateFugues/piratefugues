@@ -42,7 +42,7 @@ public class XmlNote {
   int dots;
   /** time-modification */
   Ratio ratio = new Ratio(1, 1);
-  Color color = Color.black; // ignored by Finale 2011, as well as Sibelius 7
+  Color color = Color.BLACK; // ignored by Finale 2011, as well as Sibelius 7
   Ornament ornament = null;
   Dynamics dynamics = null;
   boolean lyric_dash = false;

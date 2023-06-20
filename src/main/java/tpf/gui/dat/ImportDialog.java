@@ -11,7 +11,6 @@ import javax.swing.JFileChooser;
 import javax.swing.JTextArea;
 
 import sys.col.Colors;
-import sys.gui.WindowAncestor;
 import tpf.Local;
 import tpf.Manager;
 import tpf.dat.ImportFileFilter;
@@ -39,7 +38,6 @@ abstract class ImportDialog implements PropertyChangeListener {
       jTextArea.setEditable(false);
       jTextArea.setBackground(Colors.panel);
       jTextArea.setPreferredSize(new Dimension(150, 100));
-      WindowAncestor.movesBy(jTextArea);
       jFileChooser.setAccessory(jTextArea);
     }
     jFileChooser.setDialogTitle("Selection of score resource");

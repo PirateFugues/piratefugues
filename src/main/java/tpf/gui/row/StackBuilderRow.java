@@ -97,7 +97,7 @@ public class StackBuilderRow extends BuilderRow implements StackSubscriber {
       int pix = towerEventCopy.ticksRange.max * ticks_unit;
       graphics.setColor(stackShading);
       graphics.fill3DRect(pin, 0, pix - pin, height, true);
-      graphics.setColor(Color.black);
+      graphics.setColor(Color.BLACK);
       graphics.setFont(new Font(Font.DIALOG, Font.PLAIN, 12));
       graphics.drawString("" + towerEventCopy.size(), pix, height - 2);
     }
@@ -108,7 +108,7 @@ public class StackBuilderRow extends BuilderRow implements StackSubscriber {
       int pix = towerInstruction.limit_ticks * ticks_unit;
       int piy = 5;
       int width = ticks_unit / 6;
-      graphics.setColor(Colors.alpha128(Color.black));
+      graphics.setColor(Colors.alpha128(Color.BLACK));
       Polygon polygon = new Polygon();
       polygon.addPoint(0, piy + 0);
       polygon.addPoint(-width, piy + width);

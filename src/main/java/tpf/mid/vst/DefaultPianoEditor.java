@@ -21,6 +21,7 @@ import mid.Midi;
 import mid.MidiChannel;
 import mid.rmi.MidiLocal;
 import sys.gui.ComponentFactory;
+import sys.gui.WindowAncestor;
 import tpf.dep.Score;
 import tpf.dep.SpinnerLabelOld;
 import tpf.gui.DecorativePanel;
@@ -38,7 +39,8 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
     rows = 5 + rows_add;
     JPanel jPanel = DecorativePanel.create(new GridLayout(rows, 1));
     {
-      JToolBar jToolBar = ComponentFactory.getJToolBar(true);
+      JToolBar jToolBar = ComponentFactory.createJToolBar();
+      WindowAncestor.movesBy(jToolBar);
       jToolBar.setOpaque(false);
       jToolBar.add(ComponentFactory.getJLabel("Chords", "icon.hrp.png", "polyphony for chord playback", 70));
       SpinnerLabelOld<Integer> spinnerLabelOrder = new SpinnerLabelOld<>(myType -> defaultPiano.order = myType);
@@ -104,7 +106,7 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
     protected_insert(jPanel);
     final JTextField jTextFieldCommand = new JTextField();
     {
-      JToolBar jToolBar = ComponentFactory.getJToolBar(true);
+      JToolBar jToolBar = ComponentFactory.createJToolBar();
       jToolBar.setOpaque(false);
       {
         jToolBar.add(ComponentFactory.getJLabel("CC", "icon.hmr.gif", "send control change", 70));
@@ -156,7 +158,7 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
       jPanel.add(jToolBar);
     }
     {
-      JToolBar jToolBar = ComponentFactory.getJToolBar(true);
+      JToolBar jToolBar = ComponentFactory.createJToolBar();
       jToolBar.setOpaque(false);
       {
         jToolBar.add(ComponentFactory.getJLabel("Pedals", "icon.nul.png", "send control change", 70));
@@ -184,7 +186,7 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
       jPanel.add(jToolBar);
     }
     {
-      JToolBar jToolBar = ComponentFactory.getJToolBar(true);
+      JToolBar jToolBar = ComponentFactory.createJToolBar();
       jToolBar.setOpaque(false);
       {
         jToolBar.add(ComponentFactory.getJLabel("Bend", "icon.bea.png", "send pitch bend", 70));
@@ -227,7 +229,7 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
       jPanel.add(jToolBar);
     }
     {
-      JToolBar jToolBar = ComponentFactory.getJToolBar(true);
+      JToolBar jToolBar = ComponentFactory.createJToolBar();
       jToolBar.setOpaque(false);
       {
         jToolBar.add(ComponentFactory.getJLabel("Tune", "icon.tfr.png", "Tune key", 70)); // icon.cho.png

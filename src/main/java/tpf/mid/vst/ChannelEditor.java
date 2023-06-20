@@ -122,7 +122,7 @@ class ChannelEditor {
       JTextField jTextField = list.get(index);
       String string = jTextField.getText();
       boolean myBoolean = !string.isEmpty();
-      jTextField.setBackground(myBoolean ? Color.white : new Color(240, 240, 240));
+      jTextField.setBackground(myBoolean ? Color.WHITE : new Color(240, 240, 240));
       if (myBoolean && !set.add(string)) {
         jTextField.setBackground(new Color(240, 140, 140));
         jTextField.setToolTipText("duplicate");

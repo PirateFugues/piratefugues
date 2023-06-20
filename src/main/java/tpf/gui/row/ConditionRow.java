@@ -47,7 +47,7 @@ public class ConditionRow extends TickedRow {
     int height = jComponent_getSize().height;
     graphics.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, height + 2));
     FontMetrics fontMetrics = graphics.getFontMetrics();
-    Paint paint = new GradientPaint(0, 0, Colors.alpha064(Color.white), 0, height, issueColor);
+    Paint paint = new GradientPaint(0, 0, Colors.alpha064(Color.WHITE), 0, height, issueColor);
     // ---
     NavigableMap<Integer, Integer> pixMap = new TreeMap<>();
     // ---

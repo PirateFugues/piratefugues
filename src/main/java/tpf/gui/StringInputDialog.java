@@ -56,12 +56,12 @@ public abstract class StringInputDialog {
     Container container = jDialog.getContentPane();
     container.setLayout(new BorderLayout());
     JPanel jPanel = new JPanel(new GridLayout((transparent ? 1 : 0) + 1, 1));
-    WindowAncestor.movesBy(jLabel);
     jLabel.setOpaque(true);
     if (transparent)
       jPanel.add(jLabel);
     {
-      JToolBar jToolBar = ComponentFactory.getJToolBar(true);
+      JToolBar jToolBar = ComponentFactory.createJToolBar();
+      WindowAncestor.movesBy(jToolBar);
       jToolBar.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 0));
       for (char chr : new char[] { //
           // small German

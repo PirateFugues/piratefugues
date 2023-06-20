@@ -62,7 +62,7 @@ public class HauptwerkEditor extends VirtualStudioEditor {
       container.add("Center", jScrollPane);
     }
     {
-      JToolBar jToolBar = ComponentFactory.getJToolBar(true);
+      JToolBar jToolBar = ComponentFactory.createJToolBar();
       {
         JToggleButton jToggleButton = new JToggleButton();
         jToggleButton.setFocusable(false);

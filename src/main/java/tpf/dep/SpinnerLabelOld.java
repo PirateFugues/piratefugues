@@ -56,7 +56,7 @@ public class SpinnerLabelOld<Type> {
       myGraphics.fillRect(0, 0, myDimension.width, myDimension.height);
       // ---
       if (isOverArrows(myLastMouse) && enabled) {
-        myGraphics.setColor(Color.white);
+        myGraphics.setColor(Color.WHITE);
         myGraphics.fillRect(myDimension.width - border_width, 0, border_width, myDimension.height);
       } else {
         myGraphics.setColor(Colors.alpha128(Color.gray));

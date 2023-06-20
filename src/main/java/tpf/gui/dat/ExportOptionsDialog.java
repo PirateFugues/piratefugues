@@ -22,7 +22,6 @@ import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
 
 import sys.gui.ComponentFactory;
-import sys.gui.WindowAncestor;
 import tpf.Local;
 import tpf.Manager;
 import tpf.dat.ScoreIO;
@@ -141,12 +140,12 @@ public class ExportOptionsDialog {
     controls.add("East", jPaneE);
     // ---
     JToolBar jToolBar;
-    jToolBar = ComponentFactory.getJToolBar(true);
+    jToolBar = ComponentFactory.createJToolBar();
     jToolBar.setLayout(new FlowLayout(FlowLayout.CENTER, 3, 5));
     jToolBar.add(new JLabel(string));
     controls.add("North", jToolBar);
     // ---
-    jToolBar = ComponentFactory.getJToolBar(true);
+    jToolBar = ComponentFactory.createJToolBar();
     jToolBar.setOpaque(false);
     jToolBar.setLayout(new FlowLayout(FlowLayout.RIGHT, 3, 0));
     JButton myJButton = new JButton("ok", ComponentFactory.getIcon("icon.ok-.png")); // changed from "export" -> "ok"
@@ -156,7 +155,6 @@ public class ExportOptionsDialog {
     // ---
     jDialog.setContentPane(DecorativePanel.create(new BorderLayout()));
     Container container = jDialog.getContentPane();
-    WindowAncestor.movesBy(container);
     {
       JLabel jLabel = new JLabel(ComponentFactory.getIcon("cover/publish.jpg"));
       container.add("West", jLabel);

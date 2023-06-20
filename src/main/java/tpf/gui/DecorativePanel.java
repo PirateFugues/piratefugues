@@ -8,20 +8,13 @@ import java.awt.LayoutManager;
 import java.awt.TexturePaint;
 import java.awt.geom.Rectangle2D;
 import java.awt.image.BufferedImage;
-import java.io.File;
 
-import javax.imageio.ImageIO;
 import javax.swing.JPanel;
 
+import ch.alpine.tensor.io.ResourceData;
+
 public class DecorativePanel {
-  static BufferedImage bufferedImage = null;
-  static {
-    try {
-      bufferedImage = ImageIO.read(new File("get/img/cover/decorative.jpg"));
-    } catch (Exception myException) {
-      myException.printStackTrace();
-    }
-  }
+  private static final BufferedImage bufferedImage = ResourceData.bufferedImage("/tpf/img/cover/decorative.jpg");
 
   /** @return JPanel with a decorative tiled background texture */
   public static JPanel create(LayoutManager layoutManager) {

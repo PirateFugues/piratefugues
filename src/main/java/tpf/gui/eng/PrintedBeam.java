@@ -23,7 +23,7 @@ abstract class PrintedBeam extends AbstractBeam {
     double norm = (unit * beamspace * flags) / Math.sqrt(inclination * inclination + ticks_unit * ticks_unit);
     Point2D point = new Point2D.Double(pointTip.getX() + inclination * norm, pointTip.getY() + ticks_unit * norm);
     if (GlobalSwitch.GLOBAL.debugFeaturesOn) {
-      graphics.setColor(Color.black);
+      graphics.setColor(Color.BLACK);
       Shape shape = new Line2D.Double(point, pointTip);
       graphics.draw(shape);
     }
