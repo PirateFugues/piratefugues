@@ -17,7 +17,7 @@ import ch.alpine.bridge.io.FileBlock;
 import ch.alpine.tensor.ext.HomeDirectory;
 import mid.io.put.MidiPutWrap;
 import mid.rmi.RemoteMidiPutServer;
-import mid.rmi.RemoteMidiStatic;
+import mid.rmi.RemoteMidiGlobalSingleton;
 import sys.gui.ComponentFactory;
 import tpf.gui.win.MeerkatLabel;
 import tpf.mid.gui.MidiIO;
@@ -37,7 +37,7 @@ public class MidiGui extends ToolbarFrame {
   final int label_width = 60;
 
   public MidiGui() {
-    RemoteMidiStatic.register();
+    RemoteMidiGlobalSingleton.INSTANCE.name();
     // ---
     jFrame.setIconImage(ComponentFactory.getIcon("icon32/midigui.png").getImage());
     // ---
@@ -129,7 +129,7 @@ public class MidiGui extends ToolbarFrame {
 
   @Override
   public int getWidth() {
-    return 240;
+    return 240+30;
   }
 
   @Override
