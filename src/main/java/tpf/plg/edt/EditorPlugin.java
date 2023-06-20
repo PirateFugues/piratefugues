@@ -111,8 +111,7 @@ public class EditorPlugin extends ScorePlugin {
     }
     jToolBar.addSeparator();
     {
-      if (scoreModel instanceof TagModel) {
-        TagModel tagModel = (TagModel) scoreModel;
+      if (scoreModel instanceof TagModel tagModel) {
         {
           JButton jButton = ComponentFactory.getJButton("icon.sty.png", "configure export parameters");
           jButton.addActionListener(myActionEvent -> {
@@ -360,8 +359,7 @@ public class EditorPlugin extends ScorePlugin {
       // ---
       jPopupMenu.addSeparator();
     }
-    if (scoreModel instanceof TagModel) {
-      TagModel tagModel = (TagModel) scoreModel;
+    if (scoreModel instanceof TagModel tagModel) {
       final String myTitle = String.format("%s_%03d_%03d", //
           tagModel.sourceTag.title, //
           myMeasureCounter.measureOf(beg), //

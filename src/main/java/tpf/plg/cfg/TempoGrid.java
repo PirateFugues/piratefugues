@@ -34,7 +34,7 @@ class TempoGrid extends PanelGrid {
 
         @Override
         public Tag getTag() {
-          return scoreModel instanceof TagModel ? ((TagModel) scoreModel).sourceTag : null;
+          return scoreModel instanceof TagModel tagModel ? tagModel.sourceTag : null;
         }
       };
       controlBPM.setPanelAlwaysVisible(true);

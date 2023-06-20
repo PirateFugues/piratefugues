@@ -104,8 +104,7 @@ public class NumberRow extends TickedRow {
     if (shapeObject != null) {
       final int ticks = shapeObject.getTicks();
       // Order0Mod Order0Raw Order1Div
-      if (ticksProjection instanceof JointProjection) {
-        JointProjection jointProjection = (JointProjection) ticksProjection;
+      if (ticksProjection instanceof JointProjection jointProjection) {
         ScoreImages scoreImages = new ScoreImages(scoreModel.myScore, scoreModel.snapshot.scoreArray, null);
         ScoreJoint scoreJoint = jointProjection.project(scoreImages, Math.max(0, ticks - 1), ticks + 1);
         if (scoreJoint.navigableMap.containsKey(ticks)) {
@@ -114,8 +113,7 @@ public class NumberRow extends TickedRow {
         }
       }
       // Super1SetProjection is not accounted for yet
-      if (ticksProjection instanceof Super1SetProjection) {
-        Super1SetProjection super1SetProjection = (Super1SetProjection) ticksProjection;
+      if (ticksProjection instanceof Super1SetProjection super1SetProjection) {
         Collection<Relation> collection = super1SetProjection.navigableMap.get(ticks);
         if (collection != null) {
           collection.forEach(System.out::println);

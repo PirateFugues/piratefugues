@@ -125,8 +125,8 @@ class MusedataRow extends AbstractRow {
         int min = Math.min(dimension.height, 16);
         graphics.drawImage(consistent.getImage(), cut + 2, icon_y + 1, min, min, jPanel);
       }
-      if (scoreModel instanceof TagModel)
-        if (((TagModel) scoreModel).sourceTag.musedata.equals(musedata)) {
+      if (scoreModel instanceof TagModel tagModel)
+        if (tagModel.sourceTag.musedata.equals(musedata)) {
           int min = Math.min(dimension.height, 16);
           int piy = (dimension.height - min) / 2; // icon_y;
           graphics.drawImage(pinned.getImage(), 2 + 16 + head + name + baseline - 8, piy, min, min, jPanel);// cut
@@ -194,8 +194,7 @@ class MusedataRow extends AbstractRow {
     count = (int) musedata.getTagStream().count();
     jComponent.repaint();
     // ---
-    if (abstractPlugin instanceof MusedataPlugin) {
-      MusedataPlugin musedataPlugin = (MusedataPlugin) abstractPlugin;
+    if (abstractPlugin instanceof MusedataPlugin musedataPlugin) {
       musedataPlugin.updateToolbar();
     }
   }

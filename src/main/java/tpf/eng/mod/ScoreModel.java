@@ -485,9 +485,8 @@ public class ScoreModel {
     if (scale.containsAll(collection.stream().map(myNote -> myNote.getTone()))) {
       for (Note myNote : collection)
         scale.transposeInstance(myNote, delta);
-      if (scale instanceof ChromaticScale) {
-        ChromaticScale myChromaticScale = (ChromaticScale) scale;
-        myChromaticScale.transposeChords(myScore.triad, myScore.triad.subMap(beg, end), delta);
+      if (scale instanceof ChromaticScale chromaticScale) {
+        chromaticScale.transposeChords(myScore.triad, myScore.triad.subMap(beg, end), delta);
       }
       // Factorization.factor(myRepertoire, myScore.myVoices);
       fireChange(beg, end);

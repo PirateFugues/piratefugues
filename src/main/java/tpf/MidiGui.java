@@ -16,8 +16,8 @@ import javax.swing.JToggleButton;
 import ch.alpine.bridge.io.FileBlock;
 import ch.alpine.tensor.ext.HomeDirectory;
 import mid.io.put.MidiPutWrap;
-import mid.rmi.RemoteMidiPutServer;
 import mid.rmi.RemoteMidiGlobalSingleton;
+import mid.rmi.RemoteMidiPutServer;
 import sys.gui.ComponentFactory;
 import tpf.gui.win.MeerkatLabel;
 import tpf.mid.gui.MidiIO;
@@ -129,7 +129,7 @@ public class MidiGui extends ToolbarFrame {
 
   @Override
   public int getWidth() {
-    return 240+30;
+    return 240 + 30;
   }
 
   @Override

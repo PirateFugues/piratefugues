@@ -53,8 +53,7 @@ public class ConditionRow extends TickedRow {
     // ---
     for (Entry<Condition, Projection> entry : scoreModel.conditionMap.entrySet()) {
       Projection myProjection = entry.getValue();
-      if (myProjection instanceof BooleanProjection) {
-        BooleanProjection booleanProjection = (BooleanProjection) myProjection;
+      if (myProjection instanceof BooleanProjection booleanProjection) {
         if (booleanProjection.isMeaningful()) {
           IntRange ticksRange = abstractPlugin.getTicksRange( //
               (NavigableSet<Integer>) booleanProjection.navigableMap.keySet());

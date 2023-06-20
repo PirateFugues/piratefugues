@@ -31,8 +31,8 @@ class CanonRow extends PanelGrid {
         jButton.setToolTipText("toggle empty/single selection");
         jButton.addActionListener(myActionEvent -> {
           if (scoreModel.musedataSet.isEmpty()) {
-            if (scoreModel instanceof TagModel)
-              scoreModel.musedataSet.add(((TagModel) scoreModel).sourceTag.musedata);
+            if (scoreModel instanceof TagModel tagModel)
+              scoreModel.musedataSet.add(tagModel.sourceTag.musedata);
           } else
             scoreModel.musedataSet.clear();
           musedataPlugin.updateSelection(scoreModel.musedataSet);

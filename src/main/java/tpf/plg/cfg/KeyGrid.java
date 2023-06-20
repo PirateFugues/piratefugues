@@ -91,8 +91,8 @@ class KeyGrid extends PanelGrid {
         spinnerKeyMode.setMenuHover(true);
         spinnerKeyMode.addSpinnerListener(myKeyMode -> {
           scoreModel.myScore.keyMode = myKeyMode;
-          if (scoreModel instanceof TagModel)
-            KeyModeDatabase.INSTANCE.setKeyMode(((TagModel) scoreModel).sourceTag, myKeyMode);
+          if (scoreModel instanceof TagModel tagModel)
+            KeyModeDatabase.INSTANCE.setKeyMode(tagModel.sourceTag, myKeyMode);
           scoreModel.cadenceModel.buildMap();
           scoreModel.cadenceModel.updateAll();
           scoreModel.updateCadenceLabels();
@@ -107,10 +107,9 @@ class KeyGrid extends PanelGrid {
         jPanel.add(myJButton);
       }
       jPanel.add(LayoutUtils.getSeparator());
-      if (scoreModel instanceof TagModel) {
-        TagModel myTagModel = (TagModel) scoreModel;
+      if (scoreModel instanceof TagModel tagModel) {
         DiatonicDatabase myDiatonicDatabase = DiatonicDatabase.getInstance();
-        Tag myTag = myTagModel.sourceTag;
+        Tag myTag = tagModel.sourceTag;
         if (myDiatonicDatabase.hasRequest(myTag)) {
           JToggleButton myJToggleButton = ComponentFactory.getJToggleButton("icon.ok-.png", "select if notes in score are diatonically correct");
           myJToggleButton.setPreferredSize(new Dimension(28, 28));

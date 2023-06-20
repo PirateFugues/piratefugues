@@ -12,10 +12,10 @@ import eng.Scale;
 import sys.gui.ComponentFactory;
 
 public enum Variation {
-  TRANSPOSE(myScale -> new TransposeVariation(myScale)), // TransposeVariation
+  TRANSPOSE(scale -> new TransposeVariation(scale)), // TransposeVariation
   /** TODO the following is not very elegant !!! use ChromaticBlur for non-diatonic scales! */
-  SWAP45(myScale -> myScale instanceof DiatonicScale ? new Swap45Variation(myScale) : new ChromaticVariation((ChromaticScale) myScale)), // HarmonyVariation
-  INVERSION(myScale -> new InversionVariation(myScale)), // InversionVariation
+  SWAP45(scale -> scale instanceof DiatonicScale ? new Swap45Variation(scale) : new ChromaticVariation((ChromaticScale) scale)), // HarmonyVariation
+  INVERSION(scale -> new InversionVariation(scale)), // InversionVariation
   // RETROGRADE, // = reverse // not yet implemented
   // AUGMENTATION, // Augmentation // not yet implemented
   ;
