@@ -47,18 +47,14 @@ public class GlobalSwitchMenu extends StandardMenu {
   public void design(JPopupMenu jPopupMenu) {
     {
       JMenuItem jMenuItem = new JMenuItem("resource locator", ComponentFactory.getIcon("icon.cogs.png"));
-      // Local local = Local.getInstance();
-      // jMenuItem.addActionListener(myActionEvent -> new LocalizationDialog(local).showBlocking());
-      // if (!local.isConsistent())
-      {
-        jMenuItem.setBackground(new Color(255, 224, 192));
-      }
+      jMenuItem.addActionListener(actionEvent -> //
+      DialogFieldsEditor.show(jPopupMenu, Local.GLOBAL, null, false, LocalStatic.INSTANCE.resourceLocator::trySave));
       jPopupMenu.add(jMenuItem);
     }
     {
       JMenuItem jMenuItem = new JMenuItem("global switches", ComponentFactory.getIcon("icon.cogs.png"));
       jMenuItem.addActionListener(actionEvent -> //
-      DialogFieldsEditor.show(jPopupMenu, null, GlobalSwitch.GLOBAL, LocalStatic.INSTANCE.resourceLocator::trySave));
+      DialogFieldsEditor.show(jPopupMenu, GlobalSwitch.GLOBAL, null, false, LocalStatic.INSTANCE.resourceLocator::trySave));
       jPopupMenu.add(jMenuItem);
     }
     if (OperatingSystem.isLinux()) {

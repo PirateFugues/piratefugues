@@ -13,7 +13,6 @@ import ch.alpine.bridge.ref.util.ObjectProperties;
 
 import sys.Filename;
 import sys.Filenames;
-import tpf.Local;
 import tpf.LocalStatic;
 
 public class DesignThemes {

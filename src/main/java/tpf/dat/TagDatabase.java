@@ -6,7 +6,6 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
-import tpf.Local;
 import tpf.LocalStatic;
 import tpf.Manager;
 import tpf.dep.Score;

@@ -2,7 +2,6 @@
 package tpf;
 
 import java.awt.Color;
-import java.io.File;
 import java.io.IOException;
 import java.util.List;
 
@@ -10,12 +9,11 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 
-import ch.alpine.bridge.awt.WindowClosed;
 import ch.alpine.bridge.io.FileBlock;
-import ch.alpine.bridge.io.ResourceLocator;
 import ch.alpine.bridge.ref.util.ReflectionMarkers;
 import ch.alpine.bridge.swing.LookAndFeels;
 import ch.alpine.tensor.ext.HomeDirectory;
+import ch.alpine.tensor.io.ResourceData;
 import sys.SpecialDate;
 import sys.gui.ComponentFactory;
 import sys.gui.SplashScreen;
@@ -121,13 +119,8 @@ public class ThePirateFugues extends ToolbarFrame {
     jFrame.setAlwaysOnTop(GlobalSwitch.GLOBAL.rootAlwaysOnTop);
     // GlobalSwitch.rootAlwaysOnTop.subscriberList.add(myBoolean -> jFrame.setAlwaysOnTop(myBoolean));
     jFrame.setTransferHandler(new TransferHandlerImport());
+    SplashScreen.hide();
     jFrame.setVisible(true);
-    try {
-      Thread.sleep(2000);
-      SplashScreen.hide();
-    } catch (Exception myException) {
-      myException.printStackTrace();
-    }
   }
 
   /** @param tag does not have to be in the previous collection as index will be rebuilt */
@@ -210,18 +203,20 @@ public class ThePirateFugues extends ToolbarFrame {
     ReflectionMarkers.INSTANCE.enableDebugPrint();
     LookAndFeels.LIGHT.updateComponentTreeUI();
     // ---
-    TagModel.deleteInvalidProperties(true);
-    // ---
-    CanonBuilder.manifestAll();
-    // ---
-    if (DesignThemes.values().isEmpty())
-      DesignThemeBuilder.manifestAll();
-    // ---
-    if (GlobalSwitch.GLOBAL.splashScreenNul)
-      SplashScreen.create("icon32/blank.png", new File("get/img/cover/splash_blue.jpg"));
-    // SplashScreen.setText("setup...");
-    // MidiLocal.getInstance().configure();
-    HcSvntDracones.thePirateFugues = new ThePirateFugues();
+    if (Local.check()) {
+      TagModel.deleteInvalidProperties(true);
+      // ---
+      CanonBuilder.manifestAll();
+      // ---
+      if (DesignThemes.values().isEmpty())
+        DesignThemeBuilder.manifestAll();
+      // ---
+      if (!GlobalSwitch.GLOBAL.splashScreenNul)
+        SplashScreen.create(ResourceData.bufferedImage("/tpf/img/cover/splash_blue.jpg"));
+      // SplashScreen.setText("setup...");
+      // MidiLocal.getInstance().configure();
+      HcSvntDracones.thePirateFugues = new ThePirateFugues();
+    }
   }
 }
 // 529 505 492 466 417 300 344 435 405 436 297 302 317 301 293 289 260 231 -> 221

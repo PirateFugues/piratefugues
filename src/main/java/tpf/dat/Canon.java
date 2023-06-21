@@ -12,7 +12,6 @@ import java.util.regex.Pattern;
 
 import sys.Filename;
 import sys.Filenames;
-import tpf.Local;
 import tpf.LocalStatic;
 import tpf.Manager;
 

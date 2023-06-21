@@ -12,7 +12,6 @@ import java.util.TreeMap;
 import ch.alpine.bridge.io.HtmlUtf8;
 import sys.io.FileUtils;
 import sys.mat.IntRange;
-import tpf.Local;
 import tpf.LocalStatic;
 import tpf.Manager;
 import tpf.dat.Canon;

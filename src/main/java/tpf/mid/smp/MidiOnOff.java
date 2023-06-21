@@ -53,7 +53,7 @@ public class MidiOnOff {
       midiDevice.open();
     // ---
     MidiOnOff midiOnOff = new MidiOnOff();
-    DialogFieldsEditor dialogFieldsEditor = DialogFieldsEditor.show(null, "title", midiOnOff);
+    DialogFieldsEditor dialogFieldsEditor = DialogFieldsEditor.show(null, midiOnOff, "title");
     FieldsEditor fieldsEditor = dialogFieldsEditor.fieldsEditor();
     fieldsEditor.addUniversalListener(() -> {
       if (midiOnOff.play) {

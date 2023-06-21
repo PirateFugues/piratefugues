@@ -26,7 +26,6 @@ import sys.gui.ComponentFactory;
 import sys.gui.StandardMenu;
 import tpf.CommonFileChooser;
 import tpf.GlobalSwitch;
-import tpf.Local;
 import tpf.LocalStatic;
 import tpf.MidiFileSelection;
 import tpf.ThePirateFugues;
@@ -131,7 +130,7 @@ public class MidiMenu extends StandardMenu {
       jMenuItem.addActionListener(action -> {
         File propFile = new File(LocalStatic.INSTANCE.getBranch("properties"), "playmidi.properties");
         MidiFileSelection midiFileSelection = ObjectProperties.tryLoad(new MidiFileSelection(), propFile);
-        DialogFieldsEditor dialogFieldsEditor = DialogFieldsEditor.show(jMenuItem, "MidiFileSelection", midiFileSelection);
+        DialogFieldsEditor dialogFieldsEditor = DialogFieldsEditor.show(jMenuItem, midiFileSelection, "MidiFileSelection");
         WindowClosed.runs(dialogFieldsEditor, () -> {
           if (dialogFieldsEditor.getSelection().isPresent()) {
             File file = midiFileSelection.file;

@@ -5,8 +5,8 @@ import java.util.Arrays;
 import java.util.List;
 
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
+import ch.alpine.bridge.ref.util.DialogFieldsEditor;
 import ch.alpine.tensor.ext.DeleteDirectory;
-import ch.alpine.tensor.ext.HomeDirectory;
 
 @ReflectionMarker
 public class Local {
@@ -15,13 +15,11 @@ public class Local {
   public final BaseDirectory database = new BaseDirectory();
   public final BaseDirectory scores = new BaseDirectory();
   // ---
-  // ---
   public File git;
   public File lilypond;
   public File pianoteq;
   public File lame;
 
-  
   public boolean isValid() {
     return database.isValid() //
         && scores.isValid(); //
@@ -31,9 +29,7 @@ public class Local {
     return Arrays.asList(database.directory, scores.directory);
   }
 
-
   public Manager getUserManager(String string) {
-    
     return new Manager(new File(LocalStatic.INSTANCE.getBranch("properties"), string + ".properties"));
   }
 
@@ -78,5 +74,11 @@ public class Local {
     }
     myFile.mkdir();
     return myFile;
+  }
+
+  public static boolean check() {
+    if (!GLOBAL.isValid())
+      DialogFieldsEditor.show(null, GLOBAL, null, true, LocalStatic.INSTANCE.resourceLocator::trySave);
+    return GLOBAL.isValid();
   }
 }

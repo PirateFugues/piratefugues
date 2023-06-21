@@ -15,7 +15,6 @@ import sys.gui.ConfirmDialog;
 import sys.io.DeleteDirectoryWrap;
 import tpf.GlobalSwitch;
 import tpf.HcSvntDracones;
-import tpf.Local;
 import tpf.LocalStatic;
 import tpf.Manager;
 import tpf.dat.ScoreIO;

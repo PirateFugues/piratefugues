@@ -10,7 +10,6 @@ import java.util.List;
 import ch.alpine.bridge.lang.FriendlyFormat;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.io.Export;
-import tpf.Local;
 import tpf.LocalStatic;
 import tpf.dat.Canon;
 import tpf.dat.Musedata;

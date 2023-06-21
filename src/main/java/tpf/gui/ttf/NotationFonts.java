@@ -14,7 +14,6 @@ import java.util.stream.Collectors;
 
 import sys.gui.GlyphLayout2;
 import sys.mat.IntRange;
-import tpf.Local;
 import tpf.LocalStatic;
 import tpf.gui.eng.HeadType;
 

@@ -1,10 +1,6 @@
 // code by jph
 package tpf;
 
-import java.io.File;
-
-import ch.alpine.tensor.ext.HomeDirectory;
-
 public enum LocalStatics {
   ;
   public static String getCredits() {
@@ -13,11 +9,5 @@ public enum LocalStatics {
 
   public static String getLink() {
     return "http://djtascha.de/the-pirate-fugues/";
-  }
-
-  static File user_home_documents_tpf() {
-    File file = HomeDirectory.Documents(ThePirateFugues.class.getSimpleName());
-    file.mkdir();
-    return file;
   }
 }
