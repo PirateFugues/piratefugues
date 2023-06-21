@@ -13,7 +13,7 @@ import tpf.enc.Encoding;
 
 public abstract class TagDatabase {
   private final Manager manager = new Manager( //
-      new File(new File(Local.GLOBAL.user, "tagdatabase"), //
+      new File(Local.GLOBAL.user.getBranch("tagdatabase"), //
           getClass().getSimpleName() + ".properties"));
   private final int size;
   // ---

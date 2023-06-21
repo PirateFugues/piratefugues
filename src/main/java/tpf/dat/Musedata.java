@@ -131,7 +131,7 @@ public final class Musedata implements Comparable<Musedata> {
   }
 
   public boolean isOfficial() {
-    return ParentFileQ.test(Local.GLOBAL.database, directory);
+    return ParentFileQ.test(Local.GLOBAL.database.directory, directory);
   }
 
   public static Stream<Musedata> official() {

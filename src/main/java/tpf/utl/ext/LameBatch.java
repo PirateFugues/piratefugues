@@ -24,7 +24,7 @@ public class LameBatch extends AbstractBatch {
   public String version() {
     ProcessManager processManager = new ProcessManager(new ProcessBuilder(Arrays.asList(getExecutableFile().toString(), "--help")));
     try {
-      Process process = processManager.executeSafeWaitFor(Local.GLOBAL.getProcessFile(LameBatch.class));
+      Process process = processManager.executeSafeWaitFor(Local.GLOBAL._transient.getProcessFile(LameBatch.class));
       try (BufferedReader myBufferedReader = new BufferedReader(new InputStreamReader(process.getInputStream()))) {
         return myBufferedReader.lines().findFirst().get();
       }

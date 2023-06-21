@@ -9,7 +9,7 @@ import tpf.Local;
 import tpf.prj.bas.TrackingBase;
 
 public class TrackingReport {
-  final File root = Local.GLOBAL.massiveDumpOf(getClass());
+  final File root = Local.GLOBAL._transient.massiveDumpOf(getClass());
   final TrackingBase trackingBase;
 
   public TrackingReport(TrackingBase trackingBase) {

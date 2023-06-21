@@ -21,7 +21,7 @@ class LilypondPreviewImage {
   private final File myPreviewPng;
 
   public LilypondPreviewImage(String myTitle, Score myScore, ExportOptions myExportOptions) throws Exception {
-    File myDirectory = Local.GLOBAL.dumpOf(getClass());
+    File myDirectory = Local.GLOBAL._transient.dumpOf(getClass());
     final File myFile;
     {
       float bpm = myScore.bpm;

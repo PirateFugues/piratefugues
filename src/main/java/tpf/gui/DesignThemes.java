@@ -16,7 +16,7 @@ import sys.Filenames;
 import tpf.Local;
 
 public class DesignThemes {
-  private static File root = new File(Local.GLOBAL.user, "designthemes");
+  private static File root = Local.GLOBAL.user.getBranch("designthemes");
 
   public static List<DesignTheme> values() {
     List<DesignTheme> list = new ArrayList<>();

@@ -33,11 +33,11 @@ public class NotationFonts {
   }
 
   static {
-    final File myDirLilypond = new File(Local.GLOBAL.user, "notation-lilypond");
+    final File myDirLilypond = Local.GLOBAL.user.getBranch("notation-lilypond");
     System.out.println(myDirLilypond);
     // TODO remove after next release
     {
-      File file = new File(Local.GLOBAL.user, "notation");
+      File file = Local.GLOBAL.user.getBranch("notation");
       if (file.exists()) {
         file.renameTo(myDirLilypond);
         System.out.println("renaming lilypond font folder...");
@@ -55,7 +55,7 @@ public class NotationFonts {
         }
     }
     {
-      for (File file : getFilenames(new File(Local.GLOBAL.user, "notation-smufl")))
+      for (File file : getFilenames(Local.GLOBAL.user.getBranch("notation-smufl")))
         try {
           NotationFont notationFont = new SmuflFont(file);
           map.put(notationFont.toString(), notationFont);

@@ -38,7 +38,7 @@ class IndexCheck {
   final Set<Integer> myBWV = new TreeSet<>(range(1, 1128));
 
   public IndexCheck() {
-    recur(Local.GLOBAL.database);
+    recur(Local.GLOBAL.database.directory);
     myCollisions = new TreeMap<>();
     Musedata.toTagStream(Musedata.values()).forEach(myTag -> {
       if (!myCollisions.containsKey(myTag.title))

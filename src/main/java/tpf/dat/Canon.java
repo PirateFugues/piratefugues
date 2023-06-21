@@ -17,7 +17,7 @@ import tpf.Manager;
 
 /** a canon is a collection of {@link Musedata} */
 public class Canon {
-  private static File root = new File(Local.GLOBAL.user, "canons");
+  private static File root = Local.GLOBAL.user.getBranch("canons");
   private static final Pattern prefixPattern = Pattern.compile("[A-Z][a-z]+");
 
   public static List<Canon> values() {

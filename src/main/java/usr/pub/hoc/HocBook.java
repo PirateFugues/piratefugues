@@ -86,7 +86,7 @@ class HocBook {
       myLilypondWriter.append(myLilypondScore);
     }
     try {
-      final File myFile = new File(Local.GLOBAL.getExportBranch("books"), "schemelli.ly");
+      final File myFile = new File(Local.GLOBAL.user.getExportBranch("books"), "schemelli.ly");
       myLilypondWriter.toFile(myFile);
     } catch (Exception myException) {
       myException.printStackTrace();

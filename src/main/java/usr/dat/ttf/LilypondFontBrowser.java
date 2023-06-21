@@ -17,7 +17,7 @@ import tpf.gui.ttf.NotationFonts;
 
 /** only makes sense for Type == {@link LilypondFont} */
 public class LilypondFontBrowser {
-  final File root = Local.GLOBAL.massiveDumpOf(getClass());
+  final File root = Local.GLOBAL._transient.massiveDumpOf(getClass());
   final List<LilypondFont> myList;
 
   public LilypondFontBrowser(List<LilypondFont> myList) {
@@ -139,7 +139,7 @@ public class LilypondFontBrowser {
     List<LilypondFont> list = NotationFonts.valuesLilypondFont();
     // myList = NotationFonts.valuesSmuflFont();
     try {
-      list.add(new LilypondFont(new File(new File(Local.GLOBAL.user, "notation-lilypond"), "incomplete/Gonville-20.all")));
+      list.add(new LilypondFont(new File(Local.GLOBAL.user.getBranch("notation-lilypond"), "incomplete/Gonville-20.all")));
     } catch (Exception exception) {
       exception.printStackTrace();
     }

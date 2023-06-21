@@ -58,7 +58,7 @@ public class GlobalSwitchMenu extends StandardMenu {
     {
       JMenuItem jMenuItem = new JMenuItem("global switches", ComponentFactory.getIcon("icon.cogs.png"));
       jMenuItem.addActionListener(actionEvent -> //
-      DialogFieldsEditor.showBlocking(jPopupMenu, null, GlobalSwitch.GLOBAL, ThePirateFugues.RESOURCE_LOCATOR::trySave));
+      DialogFieldsEditor.show(jPopupMenu, null, GlobalSwitch.GLOBAL, ThePirateFugues.RESOURCE_LOCATOR::trySave));
       jPopupMenu.add(jMenuItem);
     }
     if (OperatingSystem.isLinux()) {

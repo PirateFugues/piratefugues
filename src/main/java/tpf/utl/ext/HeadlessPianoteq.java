@@ -17,7 +17,7 @@ class HeadlessPianoteq {
     if (myProcess == null) {
       ProcessManager myProcessManager = new ProcessManager(new Pianoteq().headless());
       myProcessManager.setSilent();
-      myProcess = myProcessManager.executeSafe(Local.GLOBAL.getProcessFile(getClass()));
+      myProcess = myProcessManager.executeSafe(Local.GLOBAL._transient.getProcessFile(getClass()));
     }
     return myProcess != null;
   }

@@ -146,11 +146,11 @@ public enum Exports {
   }
 
   public static File getFormatFile(Encoding encoding, String string) {
-    return new File(Local.GLOBAL.getExportBranch(encoding.toString()), string);
+    return new File(Local.GLOBAL.user.getExportBranch(encoding.toString()), string);
   }
 
   public static File getImageFile(String string) {
-    return new File(Local.GLOBAL.getExportBranch("images"), string);
+    return new File(Local.GLOBAL.user.getExportBranch("images"), string);
   }
 
   public static void pianoteq(ScoreModel scoreModel, String folder, String title) {

@@ -35,9 +35,9 @@ public class Textures {
   }
 
   // ---
-  final Manager manager = Local.GLOBAL.getUserManager(getClass());
-  final File root = new File(Local.GLOBAL.user, "texture");
-  final File root_icons = new File(Local.GLOBAL._transient, "texture_icons");
+  final Manager manager = Local.GLOBAL.user.getUserManager(getClass());
+  final File root = Local.GLOBAL.user.getBranch("texture");
+  final File root_icons = Local.GLOBAL._transient.getBranch("texture_icons");
 
   /** generates icons for texture images for preview in menu */
   void generateTextureIcons() {

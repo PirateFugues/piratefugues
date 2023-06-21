@@ -56,7 +56,7 @@ abstract class VirtualStudioEditor {
   // ---
   final VirtualStudio virtualStudio;
   // ObjProp: window bounds
-  final Manager manager = Local.GLOBAL.getUserManager(getClass());
+  final Manager manager = Local.GLOBAL.user.getUserManager(getClass());
   private JDialog jDialog;
   final Container container;
   JToolBar jToolBar = ComponentFactory.createJToolBar();

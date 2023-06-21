@@ -31,7 +31,7 @@ import tpf.utl.ext.Git;
 /** score plus resource location for saving */
 public abstract class TagModel extends ScoreModel {
   private static File getRoot() {
-    return new File(Local.GLOBAL._transient, "tagmodel");
+    return Local.GLOBAL._transient.getBranch("tagmodel");
   }
 
   public static File getTagDirectory(Tag myTag) {

@@ -17,7 +17,7 @@ import tpf.Local;
 import tpf.gui.ttf.NotationFonts;
 
 public class SvgFontBrowser<Type extends SvgFont> {
-  final File root = Local.GLOBAL.massiveDumpOf(getClass());
+  final File root = Local.GLOBAL._transient.massiveDumpOf(getClass());
   NavigableSet<Character> myNavigableSet = new TreeSet<>();
   final List<Type> myList;
 
@@ -92,7 +92,7 @@ public class SvgFontBrowser<Type extends SvgFont> {
   public static void main(String[] args) {
     List<SvgFont> myList = NotationFonts.valuesSmuflFont().stream().map(f -> (SvgFont) f).collect(Collectors.toList());
     try {
-      myList.add(new SvgFont(new File(new File(Local.GLOBAL.user, "notation-smufl"), "incomplete/Leipzig.all")));
+      myList.add(new SvgFont(new File(Local.GLOBAL.user.getBranch("notation-smufl"), "incomplete/Leipzig.all")));
     } catch (Exception myException) {
       myException.printStackTrace();
     }

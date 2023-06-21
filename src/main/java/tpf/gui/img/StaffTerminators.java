@@ -19,7 +19,7 @@ public class StaffTerminators {
   private static final Map<String, StaffTerminator> map = new LinkedHashMap<>();
   static {
     put(StaffTerminator.default_instance);
-    File root = new File(Local.GLOBAL.user, "terminators");
+    File root = Local.GLOBAL.user.getBranch("terminators");
     for (Filename filename : Filenames.listFiles(root, Arrays.asList("png"))) {
       try {
         BufferedImage bufferedImage = ImageIO.read(filename.file());

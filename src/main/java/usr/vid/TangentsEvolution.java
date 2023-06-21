@@ -33,7 +33,7 @@ import tpf.prj.bas.Condition;
 import tpf.syn.InlayBuffer;
 
 class TangentsEvolution {
-  static final File root = Local.GLOBAL.dumpOf(TangentsEvolution.class);
+  static final File root = Local.GLOBAL._transient.dumpOf(TangentsEvolution.class);
   // ---
   final Score mySrc;
   final Score myDst;

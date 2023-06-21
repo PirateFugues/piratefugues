@@ -80,7 +80,7 @@ public class JointCompleteness {
     Conditioner.quickStaticBuild(EnumSet.allOf(KeyMode.class), EnumSet.of(Natur.c), collection); // false
     Order1DivBase order1DivBase = Conditioner.getInstance().getOrder1DivBase();
     // ---
-    File myDir = Local.GLOBAL.dumpOf(JointCompleteness.class);
+    File myDir = Local.GLOBAL._transient.dumpOf(JointCompleteness.class);
     System.out.println(myDir);
     // MapComparator.
     for (int division : new IntRange(1, 5)) {

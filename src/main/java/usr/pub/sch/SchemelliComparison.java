@@ -17,7 +17,7 @@ public class SchemelliComparison {
   final Musedata r3 = Musedata.of("Schemelli_PianoEdition");
 
   public SchemelliComparison() {
-    File myDir = Local.GLOBAL.dumpOf(getClass());
+    File myDir = Local.GLOBAL._transient.dumpOf(getClass());
     File file = new File(myDir, "index.html");
     try (HtmlUtf8 myHtmlUtf8 = HtmlUtf8.page(file)) {
       myHtmlUtf8.append("<table border=1>\n");

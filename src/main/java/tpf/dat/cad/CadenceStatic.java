@@ -24,7 +24,7 @@ public class CadenceStatic extends CadenceBuilder {
     return Arrays.asList(new CadenceStatic(), new MusedataProgressBar());
   }
 
-  private static final File file = new File(new File(Local.GLOBAL._transient, "object"), CadenceStatic.class.getSimpleName() + ".object");
+  private static final File file = new File(Local.GLOBAL._transient.getBranch("object"), CadenceStatic.class.getSimpleName() + ".object");
   private static CadenceDatabase database = (CadenceDatabase) ObjectExchange.readObject(file, null);
   static {
     if (database == null) { // built automatically if loading of object file fails
