@@ -10,6 +10,7 @@ import java.util.Set;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;
 import tpf.dat.MusedataVisitor;
+import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.enc.Encoding;
@@ -69,8 +70,8 @@ class DatabaseCheck implements MusedataVisitor {
   public DatabaseCheck() {
     // vivaldi_opus01
     // vivaldi_HarmonicInspiration
-    Collection<Musedata> mySet = Collections.singleton(Musedata.of("vivaldi_HarmonicInspiration")); // Bach_OrganPreludesFugues
-    mySet = Musedata.values();
+    Collection<Musedata> mySet = Collections.singleton(Musedatas.of("vivaldi_HarmonicInspiration")); // Bach_OrganPreludesFugues
+    mySet = Musedatas.allValues();
     MusedataIterator.over(mySet, Arrays.asList(this));
   }
 
@@ -122,7 +123,7 @@ class DatabaseCheck implements MusedataVisitor {
   public static void main(String[] args) {
     // new DatabaseCheck();
     // Composer.byInitials("JSB").myList.forEach(System.out::println);
-    for (Musedata myMusedata : Musedata.values()) {
+    for (Musedata myMusedata : Musedatas.allValues()) {
       System.out.println(myMusedata.toString() + "\t" + myMusedata.getTagList().size());
     }
   }

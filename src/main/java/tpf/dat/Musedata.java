@@ -3,10 +3,7 @@ package tpf.dat;
 
 import java.io.File;
 import java.util.Collection;
-import java.util.Collections;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.OptionalInt;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -15,53 +12,13 @@ import ch.alpine.bridge.io.ParentFileQ;
 import tpf.cfg.Local;
 
 public final class Musedata implements Comparable<Musedata> {
-  /** keys are lowerCase! use mapKey for consistency */
-  private static final Map<String, Musedata> map = new LinkedHashMap<>(); // for lookup by name
-
-  // not case-sensitive
-  private static String mapKey(String string) {
-    return string.toLowerCase();
-  }
-
-  static {
-    new DatabaseIndex(Local.GLOBAL.getDataRoots()) {
-      @Override
-      public void invokeMusedata(String string, File directory, String description) {
-        if (!map.containsKey(mapKey(string))) {
-          map.put(mapKey(string), //
-              new Musedata(string, directory, description, map.size()));
-        } else
-          new RuntimeException("duplicate index " + directory.toString()).printStackTrace();
-      }
-    };
-  }
-
-  public static Musedata of(String string) {
-    return map.get(mapKey(string));
-  }
-
-  public static List<Musedata> valuesOf(Collection<String> collection) {
-    collection.stream() //
-        .filter(myString -> !map.containsKey(mapKey(myString))) //
-        .map(myString -> "unavailable musedata " + myString) //
-        .forEach(System.out::println);
-    return map.values().stream() //
-        .filter(myMusedata -> collection.contains(myMusedata.toString())) //
-        .collect(Collectors.toList());
-  }
-
-  public static Collection<Musedata> values() {
-    return Collections.unmodifiableCollection(map.values());
-  }
-
-  // ---
   /** accessed via toString() */
   private final String string;
   public final File directory;
   private final String description;
   private final int ordinal; // for fast sorting
 
-  private Musedata(String string, File directory, String description, int ordinal) {
+  Musedata(String string, File directory, String description, int ordinal) {
     this.string = string;
     this.directory = directory;
     if (!directory.isDirectory())
@@ -132,9 +89,5 @@ public final class Musedata implements Comparable<Musedata> {
 
   public boolean isOfficial() {
     return ParentFileQ.test(Local.GLOBAL.database.directory, directory);
-  }
-
-  public static Stream<Musedata> official() {
-    return values().stream().filter(Musedata::isOfficial);
   }
 }

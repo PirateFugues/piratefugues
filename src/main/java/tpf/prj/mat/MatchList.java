@@ -9,6 +9,7 @@ import java.util.stream.Collectors;
 import eng.ScoreEntry;
 import sys.mat.IntRange;
 import tpf.dat.Musedata;
+import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dep.Score;
@@ -36,7 +37,7 @@ public class MatchList {
   // ---
   public static MatchList fromTagPredicate(Predicate<Tag> myPredicate) {
     return new MatchList( //
-        Musedata.toTagStream(Musedata.values()) //
+        Musedata.toTagStream(Musedatas.allValues()) //
             .filter(myPredicate) //
             .map(myTag -> {
               Score myScore = ScoreIO.read(myTag);

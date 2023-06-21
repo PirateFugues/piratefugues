@@ -118,7 +118,7 @@ public class GlobalInfoMenu extends StandardMenu {
     {
       JMenuItem jMenuItem = new JMenuItem(CanonListing.class.getSimpleName(), ComponentFactory.ICON_NULL);
       jMenuItem.addActionListener(myActionEvent -> {
-        CanonListing myCanonListing = new CanonListing(Canon.values());
+        CanonListing myCanonListing = new CanonListing(Canon.allValues());
         DesktopHelper.open(myCanonListing.file);
       });
       jPopupMenu.add(jMenuItem); // TODO test

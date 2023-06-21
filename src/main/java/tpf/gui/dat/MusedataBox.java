@@ -20,6 +20,7 @@ import eng.gui.ComponentFactory;
 import sys.col.Colors;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;
+import tpf.dat.Musedatas;
 
 public class MusedataBox {
   static final ImageIcon nulicon = ComponentFactory.ICON_NULL;
@@ -31,7 +32,7 @@ public class MusedataBox {
 
   public MusedataBox() {
     jComboBox.setMaximumRowCount(30);
-    Musedata.values().forEach(musedata -> {
+    Musedatas.allValues().forEach(musedata -> {
       appendJPanel(musedata);
       jComboBox.addItem(musedata);
     });

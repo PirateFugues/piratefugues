@@ -7,7 +7,6 @@ import java.awt.Dialog;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
-import java.awt.Rectangle;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
@@ -22,6 +21,7 @@ import javax.swing.JToolBar;
 import javax.swing.SwingConstants;
 import javax.swing.WindowConstants;
 
+import ch.alpine.bridge.awt.WindowBounds;
 import ch.alpine.bridge.swing.SpinnerLabel;
 import eng.gui.ComponentFactory;
 import sys.DesktopHelper;
@@ -29,6 +29,7 @@ import sys.gui.WindowAncestor;
 import tpf.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
+import tpf.dat.Musedatas;
 import tpf.dat.Tag;
 import tpf.dep.Score;
 import tpf.gui.DecorativePanel;
@@ -57,6 +58,7 @@ public class CreateDialog {
   /** @param string is title of window */
   public CreateDialog(String string) {
     jDialog = new JDialog(null, Dialog.ModalityType.APPLICATION_MODAL);
+    WindowBounds.persistent(jDialog, LocalStatic.resourceLocator().properties("bounds." + getClass().getSimpleName()));
     jDialog.setIconImage(myImageIcon.getImage());
     jDialog.setResizable(false);
     jDialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
@@ -70,9 +72,6 @@ public class CreateDialog {
       manager.setProperty("Musedata", getMusedataSelected().toString());
       manager.setProperty("Title", jTextField.getText());
       manager.setProperty("Voices", "" + spinnerVoices.getValue());
-      Rectangle myRectangle = jDialog.getBounds();
-      manager.setProperty("Bounds.x", "" + myRectangle.x);
-      manager.setProperty("Bounds.y", "" + myRectangle.y);
       manager.manifest();
       jDialog.setVisible(false);
       jDialog.dispose();
@@ -89,7 +88,7 @@ public class CreateDialog {
         jPanef.add(new JLabel(" directory "));
         // ComponentFactory.getIcon("icon.fld.gif"),
         // SwingConstants.CENTER)
-        Musedata musedata = Musedata.of(manager.getString("Musedata", ""));
+        Musedata musedata = Musedatas.of(manager.getString("Musedata", ""));
         if (musedata != null)
           musedataBox.jComboBox.setSelectedItem(musedata);
         musedataBox.jComboBox.addActionListener(myActionEvent -> updateGui());
@@ -124,7 +123,7 @@ public class CreateDialog {
         spinnerVoices.setValue(3);
         JToolBar myJToolBar = ComponentFactory.createJToolBar();
         myJToolBar.setOpaque(false);
-        spinnerVoices.addToComponent(myJToolBar, new Dimension(25, 28), "number of voices");
+        spinnerVoices.addToComponent(myJToolBar, new Dimension(25 + 20, 28), "number of voices");
         jPanel.add(myJToolBar);
       }
       // ---
@@ -162,10 +161,8 @@ public class CreateDialog {
     }
     // ---
     // myJDialog.setLocationRelativeTo(null);
-    jDialog.setBounds( //
-        manager.getInteger("Bounds.x", 400), //
-        manager.getInteger("Bounds.y", 400), //
-        320, 240 + rows * 30 + 30 + 30 + 36);
+    Dimension dimension = new Dimension(320, 240 + rows * 30 + 30 + 30 + 36);
+    jDialog.setSize(dimension);
     updateGui();
     jTextField.requestFocus();
   }

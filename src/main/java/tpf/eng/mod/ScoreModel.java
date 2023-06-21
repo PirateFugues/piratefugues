@@ -42,6 +42,7 @@ import tpf.cfg.GlobalSwitch;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;
 import tpf.dat.MusedataVisitor;
+import tpf.dat.Musedatas;
 import tpf.dat.cad.CadenceSheaf;
 import tpf.dat.cad.CadenceStatic;
 import tpf.dep.Repertoire;
@@ -193,7 +194,7 @@ public class ScoreModel {
     this.myScore = score;
     this.manager = manager;
     transpose = manager.getInteger("Transpose", transpose);
-    musedataSet.addAll(Musedata.valuesOf(manager.getListString("Musedata.Set", "", ",")));
+    musedataSet.addAll(Musedatas.valuesOf(manager.getListString("Musedata.Set", "", ",")));
     // ---
     clefBoundsModel.init(manager);
     displayConfiguration = new DisplayConfiguration(manager);

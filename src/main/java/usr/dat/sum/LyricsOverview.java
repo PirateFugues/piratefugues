@@ -11,8 +11,8 @@ import eng.Voice;
 import eng.gui.ComponentFactory;
 import sys.io.XmlWriter;
 import sys.mat.IntRange;
-import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;
+import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.sum.OverviewHtml;
@@ -49,7 +49,7 @@ public class LyricsOverview extends CommonOverviewHtml {
     // quickTest(new LyricsOverview());
     OverviewHtml myOverviewHtml = new LyricsOverview();
     myOverviewHtml.setOpenWhenDone();
-    MusedataIterator.over(Collections.singleton(Musedata.of("Bach_SchemellisSongs")), // Bach_Cantatas Haendel_Ariodant Haendel_Clori
+    MusedataIterator.over(Collections.singleton(Musedatas.of("Bach_SchemellisSongs")), // Bach_Cantatas Haendel_Ariodant Haendel_Clori
         Arrays.asList(myOverviewHtml, new MusedataProgressBar()));
   }
 }

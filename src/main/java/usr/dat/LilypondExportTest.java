@@ -4,7 +4,7 @@ package usr.dat;
 import java.io.File;
 
 import sys.DesktopHelper;
-import tpf.dat.Musedata;
+import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dep.Score;
@@ -17,7 +17,7 @@ import tpf.utl.ext.Lilypond;
 
 public class LilypondExportTest {
   public static void main(String[] args) {
-    Tag myTag = Tag.from(Musedata.of("Schemelli_PianoEdition"), "sch0499");
+    Tag myTag = Tag.from(Musedatas.of("Schemelli_PianoEdition"), "sch0499");
     Score myScore = ScoreIO.read(myTag);
     {
       ExportOptions myExportOptions = ExportOptions.natural(myScore);

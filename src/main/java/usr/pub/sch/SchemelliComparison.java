@@ -7,14 +7,15 @@ import sys.DesktopHelper;
 import sys.mat.IntRange;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
+import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dep.Score;
 
 public class SchemelliComparison {
-  final Musedata r1 = Musedata.of("Bach_SchemellisSongs");
-  final Musedata r2 = Musedata.of("Schemelli_Transcriptions");
-  final Musedata r3 = Musedata.of("Schemelli_PianoEdition");
+  final Musedata r1 = Musedatas.of("Bach_SchemellisSongs");
+  final Musedata r2 = Musedatas.of("Schemelli_Transcriptions");
+  final Musedata r3 = Musedatas.of("Schemelli_PianoEdition");
 
   public SchemelliComparison() {
     File myDir = LocalStatic.dumpOf(getClass());

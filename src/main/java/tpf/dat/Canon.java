@@ -20,7 +20,7 @@ public class Canon {
   private static File root = LocalStatic.getBranch("canons");
   private static final Pattern prefixPattern = Pattern.compile("[A-Z][a-z]+");
 
-  public static List<Canon> values() {
+  public static List<Canon> allValues() {
     List<Canon> list = new ArrayList<>();
     for (Filename filename : Filenames.listFiles(root, Arrays.asList("properties"))) {
       Canon canon = new Canon(filename.title());
@@ -58,7 +58,7 @@ public class Canon {
     manager = new Manager(getFile(string));
     List<String> list = manager.getListString("Musedata.Set", "", ",");
     isSynthetic = manager.getBoolean("isSynthetic", isSynthetic);
-    musedataSet.addAll(Musedata.valuesOf(list));
+    musedataSet.addAll(Musedatas.valuesOf(list));
     if (musedataSet.size() != list.size()) {
       System.out.println("update canon " + string);
       manifest();

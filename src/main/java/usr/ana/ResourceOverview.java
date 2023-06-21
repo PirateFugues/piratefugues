@@ -16,6 +16,7 @@ import sys.mat.IntRange;
 import tpf.dat.Canon;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;
+import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.sum.OverviewHtml;
@@ -106,7 +107,7 @@ public class ResourceOverview extends OverviewHtml {
   public static void exportJans() {
     OverviewHtml myOverviewHtml = new ResourceOverview();
     myOverviewHtml.setOpenWhenDone();
-    Set<Musedata> mySet = Collections.singleton(Musedata.of("Bach_SchemellisSongs"));
+    Set<Musedata> mySet = Collections.singleton(Musedatas.of("Bach_SchemellisSongs"));
     mySet = new Canon("ScriptHakenberg").musedataSet;
     MusedataIterator.over(mySet, //
         Arrays.asList(myOverviewHtml, new MusedataProgressBar()));

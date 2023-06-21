@@ -13,6 +13,7 @@ import java.util.Set;
 import eng.Voice;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
+import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dep.Score;
@@ -29,7 +30,7 @@ import tpf.enc.adv.LilypondWriter;
  * \stemDown */
 class HocBook {
   public static void main(String[] args) {
-    Musedata myMusedata = Musedata.of("Schemelli_PianoEdition");
+    Musedata myMusedata = Musedatas.of("Schemelli_PianoEdition");
     List<Score> myList = new ArrayList<>();
     Set<String> threeLiner = new HashSet<>(Arrays.asList("456", "490", "464", "492" //
         , "507",

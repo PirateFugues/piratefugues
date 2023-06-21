@@ -17,7 +17,7 @@ public class Tag implements Comparable<Tag> {
     int index = string.indexOf('.');
     try {
       return Tag.from( //
-          Musedata.of(string.substring(0, index)), //
+          Musedatas.of(string.substring(0, index)), //
           string.substring(index + 1));
     } catch (Exception myException) {
       System.out.println("tag creation failed: " + string);
@@ -26,7 +26,7 @@ public class Tag implements Comparable<Tag> {
   }
 
   public static Optional<Tag> from(File file) {
-    return Musedata.values().stream() // some redundancy going on here
+    return Musedatas.allValues().stream() // some redundancy going on here
         .filter(musedata -> musedata.directory.equals(file.getParentFile())) //
         .map(musedata -> from(musedata, new Filename(file).title())) //
         .findFirst();
@@ -52,7 +52,7 @@ public class Tag implements Comparable<Tag> {
   }
 
   public static List<Tag> findAllByTitle(String title) {
-    return Musedata.toTagStream(Musedata.values()) //
+    return Musedata.toTagStream(Musedatas.allValues()) //
         .filter(tag -> tag.title.equalsIgnoreCase(title)) //
         .collect(Collectors.toList());
   }

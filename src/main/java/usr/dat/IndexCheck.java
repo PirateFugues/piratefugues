@@ -19,6 +19,7 @@ import tpf.HcSvntDracones;
 import tpf.cfg.Local;
 import tpf.dat.ImportFileFilter;
 import tpf.dat.Musedata;
+import tpf.dat.Musedatas;
 import tpf.dat.Tag;
 
 class IndexCheck {
@@ -40,7 +41,7 @@ class IndexCheck {
   public IndexCheck() {
     recur(Local.GLOBAL.database.directory);
     myCollisions = new TreeMap<>();
-    Musedata.toTagStream(Musedata.values()).forEach(myTag -> {
+    Musedata.toTagStream(Musedatas.allValues()).forEach(myTag -> {
       if (!myCollisions.containsKey(myTag.title))
         myCollisions.put(myTag.title, new LinkedList<>());
       myCollisions.get(myTag.title).add(myTag);

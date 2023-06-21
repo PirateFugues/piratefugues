@@ -8,6 +8,7 @@ import java.util.List;
 
 import sys.io.FileUtils;
 import tpf.dat.Musedata;
+import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dep.Score;
@@ -45,7 +46,7 @@ enum VideoConcat {
     System.out.println(myT1);
     Score myScore = ScoreIO.read(myT0);
     myScore.appendScore(ScoreIO.read(myT1));
-    Musedata myMusedata = Musedata.of("user_SchemellisStage");
+    Musedata myMusedata = Musedatas.of("user_SchemellisStage");
     System.out.println(myMusedata);
     ScoreIO.write(new File(myMusedata.directory, myTitle + "c.nvm"), myScore);
   }

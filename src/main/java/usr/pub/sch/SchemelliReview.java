@@ -4,6 +4,7 @@ import java.io.File;
 
 import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
+import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dep.Score;
@@ -14,7 +15,7 @@ import tpf.enc.adv.LilypondWriter;
 
 public class SchemelliReview {
   public static void main(String[] args) {
-    Musedata myMusedata = Musedata.of("User_SchemelliReview");
+    Musedata myMusedata = Musedatas.of("User_SchemelliReview");
     LilypondHeader myLilypondHeader = new LilypondHeader();
     myLilypondHeader.title = myMusedata.get2ndPart();
     LilypondWriter myLilypondWriter = new LilypondWriter(myLilypondHeader);

@@ -3,6 +3,7 @@ package usr.dat.hub;
 import java.io.File;
 
 import tpf.dat.Musedata;
+import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dep.Score;
@@ -12,9 +13,9 @@ public class GitHubIf {
   public static File dest = new File("/home/datahaki/Documents/tpf-database");
 
   public GitHubIf() {
-    process(Musedata.of("Bach_SchemelliSongbook"));
-    process(Musedata.of("Bach_AnnaMagdalenaBook"));
-    process(Musedata.of("Bach_Anhang"));
+    process(Musedatas.of("Bach_SchemelliSongbook"));
+    process(Musedatas.of("Bach_AnnaMagdalenaBook"));
+    process(Musedatas.of("Bach_Anhang"));
   }
 
   void process(Musedata musedata) {

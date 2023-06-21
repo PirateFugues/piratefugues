@@ -22,6 +22,7 @@ import tpf.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Canon;
 import tpf.dat.Musedata;
+import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dep.Score;
@@ -38,7 +39,7 @@ import usr.dat.sum.CanonConstants;
 
 class SchemelliStats {
   static final Manager manager = LocalStatic.getUserManager(SchemelliStats.class);
-  static final Musedata smellis = Musedata.of("Schemelli_Transcriptions");
+  static final Musedata smellis = Musedatas.of("Schemelli_Transcriptions");
   // ---
   final KeySignature myKeySignature;
 

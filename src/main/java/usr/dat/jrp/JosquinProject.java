@@ -8,6 +8,7 @@ import java.util.stream.Stream;
 
 import sys.Filename;
 import tpf.dat.Musedata;
+import tpf.dat.Musedatas;
 
 class JosquinProject {
   // TODO TPF NONO
@@ -19,7 +20,7 @@ class JosquinProject {
   int limit = 2000;
 
   JosquinProject() {
-    for (Musedata myMusedata : Musedata.values())
+    for (Musedata myMusedata : Musedatas.allValues())
       if (myMusedata.get1stPart().equalsIgnoreCase(prefix))
         myMap.put(myMusedata.get2ndPart().substring(0, 3).toLowerCase(), myMusedata);
   }

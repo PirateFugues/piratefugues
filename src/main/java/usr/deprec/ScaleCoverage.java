@@ -13,7 +13,7 @@ import eng.Note;
 import eng.Scale;
 import eng.ScoreEntry;
 import eng.Tone;
-import tpf.dat.Musedata;
+import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dep.Score;
 import tpf.eng.hrm.AmbienceScaleEmitter;
@@ -60,7 +60,7 @@ class ScaleCoverage implements Serializable {
   }
 
   public static void main(String[] args) {
-    Musedata.of("Bach_WellTemperedClavier1").getTagStream().forEach(myTag -> {
+    Musedatas.of("Bach_WellTemperedClavier1").getTagStream().forEach(myTag -> {
       Score myScore = ScoreIO.read(myTag);
       System.out.println(myScore.keySignature + " --- " + myTag);
       for (KeySignature myKeySignature : KeySignature.values()) {

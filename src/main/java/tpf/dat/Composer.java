@@ -101,7 +101,7 @@ public final class Composer {
           exception.printStackTrace();
         }
       }
-    list = Collections.unmodifiableList(Musedata.values().stream() //
+    list = Collections.unmodifiableList(Musedatas.allValues().stream() //
         .filter(musedata -> musedata.directory.getParentFile().equals(directory)) //
         .collect(Collectors.toList()));
   }

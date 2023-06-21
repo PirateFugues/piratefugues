@@ -8,14 +8,15 @@ import eng.Ornament;
 import eng.Voice;
 import sys.mat.IntRange;
 import tpf.dat.Musedata;
+import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dep.Score;
 
 class SchemelliSongsIndex {
-  final Musedata myBwv = Musedata.of("Bach_SchemellisSongs");
-  final Musedata myArr = Musedata.of("Misc_SchemellisSongs");
-  final Musedata myTow = Musedata.of("User_SchemellisSongs");
+  final Musedata myBwv = Musedatas.of("Bach_SchemellisSongs");
+  final Musedata myArr = Musedatas.of("Misc_SchemellisSongs");
+  final Musedata myTow = Musedatas.of("User_SchemellisSongs");
 
   void compareNo(int index) {
     try {

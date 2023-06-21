@@ -11,17 +11,18 @@ import eng.Voice;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
+import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dep.Score;
 import tpf.eng.mus.LyricsFormatter;
 
 class SchemelliSongsSetup {
-  final Musedata myDest = Musedata.of("User_SchemellisSongs"); // Misc_SchemellisSongs
+  final Musedata myDest = Musedatas.of("User_SchemellisSongs"); // Misc_SchemellisSongs
   Map<Tag, Tag> myMap = new TreeMap<>();
 
   SchemelliSongsSetup() {
-    Musedata myMusedata = Musedata.of("Bach_SchemellisSongs");
+    Musedata myMusedata = Musedatas.of("Bach_SchemellisSongs");
     myMusedata.getTagStream().forEach(key -> myMap.put(key, Tag.from(myDest, "tow" + key.title.substring(3))));
   }
 

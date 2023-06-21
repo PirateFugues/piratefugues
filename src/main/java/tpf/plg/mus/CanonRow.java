@@ -45,7 +45,7 @@ class CanonRow extends PanelGrid {
       {
         updateGui();
         // ---
-        Canon.values().stream()//
+        Canon.allValues().stream()//
             .filter(myCanon -> myCanon.musedataSet.equals(musedataPlugin.scoreModel.musedataSet)) //
             .findFirst() //
             .ifPresent(spinnerLabel::setValue);
@@ -123,7 +123,7 @@ class CanonRow extends PanelGrid {
 
   void updateGui() {
     Canon canon = spinnerLabel.getValue();
-    List<Canon> list = Canon.values();
+    List<Canon> list = Canon.allValues();
     spinnerLabel.setList(list);
     if (canon != null && list.contains(canon))
       spinnerLabel.setValueSafe(canon);

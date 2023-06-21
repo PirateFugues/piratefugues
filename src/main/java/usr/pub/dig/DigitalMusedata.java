@@ -17,6 +17,7 @@ import java.util.stream.Stream;
 import ch.alpine.bridge.io.HtmlUtf8;
 import sys.dat.CharsetGerman;
 import tpf.dat.Musedata;
+import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dep.Score;
@@ -138,7 +139,7 @@ class DigitalMusedata {
   }
 
   private static DigitalMusedata bwv0439() {
-    Musedata myMusedata = Musedata.of("Bach_SchemellisSongs");
+    Musedata myMusedata = Musedatas.of("Bach_SchemellisSongs");
     DigitalMusedata myMusedataTable = new DigitalMusedata(myMusedata);
     myMusedataTable.myMp3Function = DigitalMusedata::bwv0439Mp3s; //
     dump(myMusedataTable);
@@ -157,19 +158,19 @@ class DigitalMusedata {
       htmlUtf8.append("<body background=\"images/oldpaper.jpg\">");
       htmlUtf8.append("<h1>Singletons</h1>\n");
       // Tag myTag = Tag.from(Musedata.of("bach_Cantatas"), "bwv0208");
-      htmlUtf8.append(append(Musedata.of("bach_Cantatas").getTagStream(), "bwv0208").toString());
-      htmlUtf8.append(append(Musedata.of("bach_Motets").getTagStream(), "bwv0231").toString());
-      htmlUtf8.append(append(Musedata.of("bach_PreludesFuges").getTagStream(), "bwv0895").toString());
-      htmlUtf8.append(append(Musedata.of("bach_PreludesFuges").getTagStream(), "bwv0898").toString());
-      htmlUtf8.append(append(Musedata.of("bach_PreludesFuges").getTagStream(), "bwv0899").toString());
-      htmlUtf8.append(append(Musedata.of("bach_PreludesFuges").getTagStream(), "bwv0900").toString());
-      htmlUtf8.append(append(Musedata.of("bach_PreludesFuges").getTagStream(), "bwv0902").toString());
-      htmlUtf8.append(append(Musedata.of("Bach_Fugues").getTagStream(), "bwv0944").toString());
-      htmlUtf8.append(append(Musedata.of("Bach_Fugues").getTagStream(), "bwv0953").toString());
-      htmlUtf8.append(append(Musedata.of("Bach_SonataMovements").getTagStream(), "bwv0968").toString());
-      htmlUtf8.append(append(Musedata.of("Bach_SonataMovements").getTagStream(), "bwv0969").toString());
-      htmlUtf8.append(append(Musedata.of("bach_LuteSolo").getTagStream(), "bwv0998").toString());
-      htmlUtf8.append(append(Musedata.of("bach_LuteSolo").getTagStream(), "bwv0999").toString());
+      htmlUtf8.append(append(Musedatas.of("bach_Cantatas").getTagStream(), "bwv0208").toString());
+      htmlUtf8.append(append(Musedatas.of("bach_Motets").getTagStream(), "bwv0231").toString());
+      htmlUtf8.append(append(Musedatas.of("bach_PreludesFuges").getTagStream(), "bwv0895").toString());
+      htmlUtf8.append(append(Musedatas.of("bach_PreludesFuges").getTagStream(), "bwv0898").toString());
+      htmlUtf8.append(append(Musedatas.of("bach_PreludesFuges").getTagStream(), "bwv0899").toString());
+      htmlUtf8.append(append(Musedatas.of("bach_PreludesFuges").getTagStream(), "bwv0900").toString());
+      htmlUtf8.append(append(Musedatas.of("bach_PreludesFuges").getTagStream(), "bwv0902").toString());
+      htmlUtf8.append(append(Musedatas.of("Bach_Fugues").getTagStream(), "bwv0944").toString());
+      htmlUtf8.append(append(Musedatas.of("Bach_Fugues").getTagStream(), "bwv0953").toString());
+      htmlUtf8.append(append(Musedatas.of("Bach_SonataMovements").getTagStream(), "bwv0968").toString());
+      htmlUtf8.append(append(Musedatas.of("Bach_SonataMovements").getTagStream(), "bwv0969").toString());
+      htmlUtf8.append(append(Musedatas.of("bach_LuteSolo").getTagStream(), "bwv0998").toString());
+      htmlUtf8.append(append(Musedatas.of("bach_LuteSolo").getTagStream(), "bwv0999").toString());
       htmlUtf8.append("<div style=\"height:40px;\"></div>\n");
     }
   }
@@ -208,16 +209,16 @@ class DigitalMusedata {
 
   public static void main(String[] args) {
     bwv0439();
-    bwv(Musedata.of("Bach_AnnaMagdalenaBook"));
-    bwv(Musedata.of("Bach_SacredSongs"));
-    bwv(Musedata.of("Bach_LittlePreludes"));
-    bwv(Musedata.of("Bach_SchueblerChorales"));
+    bwv(Musedatas.of("Bach_AnnaMagdalenaBook"));
+    bwv(Musedatas.of("Bach_SacredSongs"));
+    bwv(Musedatas.of("Bach_LittlePreludes"));
+    bwv(Musedatas.of("Bach_SchueblerChorales"));
     // bwv(Musedata.of("Bach_SixLittlePreludes"));
-    bwv(Musedata.of("Bach_LittlePreludesFugues"));
-    bwv(Musedata.of("Bach_Capriccios"));
-    bwv(Musedata.of("Bach_AriaVariations"));
-    bwv(Musedata.of("Bach_ViolinKeyboardSonatas"));
-    bwv(Musedata.of("Bach_MusicalOffering"));
+    bwv(Musedatas.of("Bach_LittlePreludesFugues"));
+    bwv(Musedatas.of("Bach_Capriccios"));
+    bwv(Musedatas.of("Bach_AriaVariations"));
+    bwv(Musedatas.of("Bach_ViolinKeyboardSonatas"));
+    bwv(Musedatas.of("Bach_MusicalOffering"));
     bwvSingletons();
   }
 }

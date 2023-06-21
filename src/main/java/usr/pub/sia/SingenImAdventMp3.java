@@ -7,6 +7,7 @@ import sys.dat.CharsetGerman;
 import sys.io.FileUtils;
 import tpf.dat.Exports;
 import tpf.dat.Musedata;
+import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dep.Score;
@@ -44,7 +45,7 @@ enum SingenImAdventMp3 {
   }
 
   public static void main(String[] args) {
-    Musedata myMusedata = Musedata.of("Misc_SingenImAdvent3");
+    Musedata myMusedata = Musedatas.of("Misc_SingenImAdvent3");
     myMusedata.getTagStream().forEach(SingenImAdventMp3::mp3Copy);
     myMusedata.getTagStream().forEach(SingenImAdventMp3::trDump);
   }

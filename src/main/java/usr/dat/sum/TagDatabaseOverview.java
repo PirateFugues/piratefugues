@@ -10,6 +10,7 @@ import ch.alpine.tensor.img.Hue;
 import eng.gui.ComponentFactory;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;
+import tpf.dat.Musedatas;
 import tpf.dat.Tag;
 import tpf.dat.TagDatabase;
 import tpf.dat.TagDatabases;
@@ -85,7 +86,7 @@ public class TagDatabaseOverview extends OverviewHtml {
   public static void listAll() {
     Overview myOverview = new TagDatabaseOverview();
     myOverview.setOpenWhenDone();
-    MusedataIterator.over(Musedata.values(), //
+    MusedataIterator.over(Musedatas.allValues(), //
         Arrays.asList(myOverview, new MusedataProgressBar()));
   }
 

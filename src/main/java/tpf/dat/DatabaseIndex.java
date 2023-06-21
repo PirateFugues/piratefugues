@@ -6,9 +6,10 @@ import java.util.Collection;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import sys.Filename;
-import sys.Filenames;
 
 /** class discovers folder structure of scores
  * example use in {@link Musedata} and {@link Composer} */
@@ -21,15 +22,17 @@ abstract class DatabaseIndex {
     // System.out.println(base);
     File index = new File(base, "index.properties");
     try {
-      List<String> lines = ManagerOp.lines(index);
-      // ---
       Set<Filename> set = new LinkedHashSet<>();
-      for (String string : lines) {
-        File file = new File(base, string);
-        if (file.isDirectory())
-          set.add(new Filename(file));
+      {
+        List<String> lines = ManagerOp.lines(index);
+        // ---
+        for (String string : lines) {
+          File file = new File(base, string);
+          if (file.isDirectory())
+            set.add(new Filename(file));
+        }
+        set.addAll(listFolders(base));
       }
-      set.addAll(Filenames.listFolders(base));
       for (Filename filename : set) {
         enterFolder(filename.file());
         visitFolder(filename.file());
@@ -60,7 +63,7 @@ abstract class DatabaseIndex {
             invokeMusedata(directory.getName() + "_" + filename.title(), myFile, description);
         }
       }
-      for (Filename filename : Filenames.listFolders(directory))
+      for (Filename filename : listFolders(directory))
         if (!set.contains(filename))
           invokeMusedata(directory.getName() + "_" + filename.title(), filename.file(), null);
     } catch (Exception exception) {
@@ -74,5 +77,14 @@ abstract class DatabaseIndex {
    * @return */
   void invokeMusedata(String string, File directory, String description) {
     // empty by design, override if necessary
+  }
+
+  public static List<Filename> listFolders(File directory) {
+    return Stream.of(directory.listFiles()) //
+        .filter(File::isDirectory) //
+        .filter(f -> !f.getName().startsWith(".")) //
+        .map(Filename::new) //
+        .sorted() //
+        .collect(Collectors.toList());
   }
 }

@@ -5,6 +5,7 @@ import java.io.File;
 
 import tpf.dat.Exports;
 import tpf.dat.Musedata;
+import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dep.Score;
@@ -12,7 +13,7 @@ import tpf.enc.Encoding;
 
 public class WtcReadable {
   public static void main(String[] args) {
-    Musedata myMusedata = Musedata.of("User_WtcReadable");
+    Musedata myMusedata = Musedatas.of("User_WtcReadable");
     System.out.println(myMusedata);
     for (Tag myTag : myMusedata.getTagList()) {
       System.out.println(myTag);

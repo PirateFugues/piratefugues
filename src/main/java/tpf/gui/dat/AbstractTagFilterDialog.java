@@ -25,6 +25,7 @@ import sys.gui.WindowAncestor;
 import tpf.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
+import tpf.dat.Musedatas;
 import tpf.dat.Tag;
 import tpf.gui.DecorativePanel;
 
@@ -114,7 +115,7 @@ abstract class AbstractTagFilterDialog {
     String string = jTextField.getText().toLowerCase();
     if (!string.isEmpty()) {
       defaultListModel.removeAllElements();
-      Musedata.toTagStream(Musedata.values()) //
+      Musedata.toTagStream(Musedatas.allValues()) //
           .filter(myTag -> 0 <= myTag.toString().toLowerCase().indexOf(string)) //
           .limit(limit) //
           .forEach(defaultListModel::addElement);

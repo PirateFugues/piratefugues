@@ -24,7 +24,7 @@ public abstract class CanonMenu extends StandardMenu {
   @Override
   protected void design(JPopupMenu jPopupMenu) {
     Map<String, List<JMenuItem>> mapList = new TreeMap<>();
-    for (Canon canon : Canon.values()) {
+    for (Canon canon : Canon.allValues()) {
       JMenuItem jMenuItem = new JMenuItem(canon.toString() + " (" + canon.musedataSet.size() + ")");
       jMenuItem.addActionListener(myActionEvent -> action(canon));
       map.put(canon, jMenuItem);

@@ -3,7 +3,7 @@ package usr.dat;
 
 import java.io.File;
 
-import tpf.dat.Musedata;
+import tpf.dat.Musedatas;
 
 /** duplicates database folder tree, useful for placing sheet music, etc. */
 class MirrorMusedata {
@@ -11,7 +11,7 @@ class MirrorMusedata {
     File myDirectory = new File(root, "bach");
     myDirectory.mkdir();
     // Composer.byInitials("JSB").myList
-    Musedata.official().forEach(md -> {
+    Musedatas.official().forEach(md -> {
       if (md.get1stPart().equals("Bach")) {
         // System.out.println(md.get1stPart());
         File myFile = new File(myDirectory, md.get2ndPart());
