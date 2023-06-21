@@ -62,7 +62,6 @@ abstract class ToolbarFrame {
     // ---
     protected_shutdown();
     manager.manifest();
-    System.exit(0);
   }
 
   abstract void protected_shutdown();

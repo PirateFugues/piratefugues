@@ -10,6 +10,7 @@ import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JPopupMenu;
 
+import ch.alpine.bridge.ref.util.DialogFieldsEditor;
 import sys.OperatingSystem;
 import sys.gui.ComponentFactory;
 import sys.gui.StandardMenu;
@@ -51,6 +52,11 @@ public class GlobalSwitchMenu extends StandardMenu {
       if (!local.isConsistent()) {
         jMenuItem.setBackground(new Color(255, 224, 192));
       }
+      jPopupMenu.add(jMenuItem);
+    }
+    {
+      JMenuItem jMenuItem = new JMenuItem("global switches", ComponentFactory.getIcon("icon.cogs.png"));
+      jMenuItem.addActionListener(myActionEvent -> DialogFieldsEditor.show(jPopupMenu, null, GlobalSwitch.GLOBAL));
       jPopupMenu.add(jMenuItem);
     }
     if (OperatingSystem.isLinux()) {

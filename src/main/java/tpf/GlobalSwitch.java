@@ -9,8 +9,7 @@ import sys.DesktopHelper;
 
 @ReflectionMarker
 public class GlobalSwitch {
-  // TODO AppResources
-  public static final GlobalSwitch GLOBAL = new GlobalSwitch();
+  public static final GlobalSwitch GLOBAL = ThePirateFugues.RESOURCE_LOCATOR.tryLoad(new GlobalSwitch());
   // ---
   @FieldLabel("hide splash screen at startup")
   public Boolean splashScreenNul = false;

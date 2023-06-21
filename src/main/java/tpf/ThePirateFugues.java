@@ -10,7 +10,10 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 
+import ch.alpine.bridge.awt.WindowClosed;
 import ch.alpine.bridge.io.FileBlock;
+import ch.alpine.bridge.io.ResourceLocator;
+import ch.alpine.bridge.ref.util.ReflectionMarkers;
 import ch.alpine.bridge.swing.LookAndFeels;
 import ch.alpine.tensor.ext.HomeDirectory;
 import sys.SpecialDate;
@@ -38,6 +41,8 @@ import tpf.mid.vst.VirtualStudioChooser;
 // FIXME TPF check all serializable implementations and motivations
 /** main entry point for ThePirateFugues */
 public class ThePirateFugues extends ToolbarFrame {
+  public static final ResourceLocator RESOURCE_LOCATOR = //
+      new ResourceLocator(HomeDirectory.file(".datahaki", "piratefugues"));
   List<String> recent = manager.getListString("RecentTags", "", ",");
   final PirateLogo pirateLogo = new PirateLogo();
   SplitTagSelector splitTagSelector = new SplitTagSelector(true) { // TODO TPF receive imported/created notification
@@ -118,6 +123,7 @@ public class ThePirateFugues extends ToolbarFrame {
     jFrame.setAlwaysOnTop(GlobalSwitch.GLOBAL.rootAlwaysOnTop);
     // GlobalSwitch.rootAlwaysOnTop.subscriberList.add(myBoolean -> jFrame.setAlwaysOnTop(myBoolean));
     jFrame.setTransferHandler(new TransferHandlerImport());
+    WindowClosed.runs(jFrame, () -> ThePirateFugues.RESOURCE_LOCATOR.trySave(GlobalSwitch.GLOBAL));
     jFrame.setVisible(true);
     try {
       Thread.sleep(2000);
@@ -198,20 +204,19 @@ public class ThePirateFugues extends ToolbarFrame {
     HcSvntDracones.closeAllScoreModels();
     // ---
     HcSvntDracones.shutdownPeripherals();
-    // call to system.exit is not necessarily mandatory, but the call is
-    // the best chance to trigger the shutdown hook if something went wrong
   }
 
   public static void main(String[] myStrings) throws IOException {
     if (FileBlock.of(HomeDirectory.file(), ThePirateFugues.class.getSimpleName(), true))
       return;
     // BuildInfo.INSTANCE.getTimestamp();
+    ReflectionMarkers.INSTANCE.enableDebugPrint();
+    LookAndFeels.LIGHT.updateComponentTreeUI();
     Local.getInstance();
     // ---
     TagModel.deleteInvalidProperties(true);
     // ---
     CanonBuilder.manifestAll();
-    LookAndFeels.LIGHT.updateComponentTreeUI();
     // ---
     if (DesignThemes.values().isEmpty())
       DesignThemeBuilder.manifestAll();

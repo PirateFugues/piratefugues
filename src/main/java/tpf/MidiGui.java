@@ -14,10 +14,12 @@ import javax.swing.JPanel;
 import javax.swing.JToggleButton;
 
 import ch.alpine.bridge.io.FileBlock;
+import ch.alpine.bridge.ref.util.ReflectionMarkers;
+import ch.alpine.bridge.swing.LookAndFeels;
 import ch.alpine.tensor.ext.HomeDirectory;
 import mid.put.DirectMidiPut;
-import mid.put.rmi.RemoteMidiPutSingleton;
 import mid.put.rmi.RemoteMidiPutServer;
+import mid.put.rmi.RemoteMidiPutSingleton;
 import sys.gui.ComponentFactory;
 import tpf.gui.win.MeerkatLabel;
 import tpf.mid.gui.MidiIO;
@@ -145,6 +147,8 @@ public class MidiGui extends ToolbarFrame {
   public static void main(String[] args) throws RemoteException {
     if (FileBlock.of(HomeDirectory.file(), MidiGui.class.getSimpleName(), true))
       return;
+    ReflectionMarkers.INSTANCE.enableDebugPrint();
+    LookAndFeels.LIGHT.updateComponentTreeUI();
     new MidiGui();
   }
 }
