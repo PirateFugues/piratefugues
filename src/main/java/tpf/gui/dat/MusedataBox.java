@@ -16,8 +16,8 @@ import javax.swing.JPanel;
 import javax.swing.ListCellRenderer;
 import javax.swing.SwingConstants;
 
+import eng.gui.ComponentFactory;
 import sys.col.Colors;
-import sys.gui.ComponentFactory;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;
 

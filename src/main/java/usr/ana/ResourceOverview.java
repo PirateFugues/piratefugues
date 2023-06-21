@@ -10,7 +10,7 @@ import java.util.Set;
 import javax.swing.ImageIcon;
 
 import eng.Voice;
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import sys.io.XmlWriter;
 import sys.mat.IntRange;
 import tpf.dat.Canon;

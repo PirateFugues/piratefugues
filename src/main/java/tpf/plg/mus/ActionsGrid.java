@@ -6,7 +6,7 @@ import java.awt.Dimension;
 import javax.swing.JPanel;
 import javax.swing.JToggleButton;
 
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import tpf.eng.mod.ScoreModel;
 import tpf.plg.PanelGrid;
 

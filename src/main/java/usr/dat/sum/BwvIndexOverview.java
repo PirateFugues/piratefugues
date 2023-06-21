@@ -12,7 +12,7 @@ import javax.swing.ImageIcon;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import ch.alpine.tensor.img.Hue;
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import sys.mat.IntRange;
 import tpf.dat.Canon;
 import tpf.dat.CanonBuilder;

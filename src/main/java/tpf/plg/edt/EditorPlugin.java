@@ -20,7 +20,7 @@ import eng.ChromaticScale;
 import eng.DiatonicScale;
 import eng.Note;
 import eng.Voice;
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import sys.mat.IntRange;
 import tpf.HcSvntDracones;
 import tpf.dat.Exports;

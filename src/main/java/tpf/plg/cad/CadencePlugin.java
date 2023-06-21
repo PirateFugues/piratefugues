@@ -13,7 +13,7 @@ import javax.swing.JToolBar;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
 import ch.alpine.bridge.swing.SpinnerListener;
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import sys.mat.IntRange;
 import tpf.dat.cad.CadenceSheaf;
 import tpf.eng.hrm.Theory;

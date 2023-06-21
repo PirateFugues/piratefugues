@@ -7,7 +7,7 @@ import javax.swing.JPanel;
 import javax.swing.JToggleButton;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import tpf.eng.mod.ScoreModel;
 import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;

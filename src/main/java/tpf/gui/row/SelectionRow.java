@@ -22,9 +22,9 @@ import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
 import eng.ScoreEntry;
+import eng.gui.ComponentFactory;
 import mid.put.rmi.RuntimeMidiPut;
 import sys.col.Colors;
-import sys.gui.ComponentFactory;
 import tpf.eng.mod.AudioConfiguration;
 import tpf.eng.mod.AudioModel;
 import tpf.eng.mus.ScoreOps;

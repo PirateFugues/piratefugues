@@ -8,7 +8,7 @@ import javax.swing.ImageIcon;
 import org.junit.jupiter.api.Test;
 
 import ch.alpine.tensor.ext.HomeDirectory;
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import tpf.enc.Encoding;
 
 class EncodingTest {

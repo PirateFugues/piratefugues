@@ -9,7 +9,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPopupMenu;
 
 import ch.alpine.bridge.ref.util.DialogFieldsEditor;
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import sys.gui.StandardMenu;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.Local;

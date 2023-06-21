@@ -11,8 +11,8 @@ import javax.swing.ImageIcon;
 import eng.Joint;
 import eng.Link;
 import eng.Relation;
+import eng.gui.ComponentFactory;
 import sys.col.Colors;
-import sys.gui.ComponentFactory;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.ScoreJoint0;
 

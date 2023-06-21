@@ -15,8 +15,8 @@ import javax.swing.JLabel;
 import javax.swing.JToolBar;
 import javax.swing.SwingConstants;
 
+import eng.gui.ComponentFactory;
 import sys.col.Colors;
-import sys.gui.ComponentFactory;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataVisitor;

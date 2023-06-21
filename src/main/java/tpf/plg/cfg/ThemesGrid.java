@@ -11,7 +11,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import tpf.dat.ScoreIO;
 import tpf.eng.mod.DisplayConfiguration;
 import tpf.eng.mod.ScoreModel;

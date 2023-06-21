@@ -25,8 +25,8 @@ import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.awt.ScreenRectangle;
+import eng.gui.ComponentFactory;
 import sys.dat.CharsetGerman;
-import sys.gui.ComponentFactory;
 import sys.gui.WindowAncestor;
 import tpf.Manager;
 import tpf.cfg.LocalStatic;

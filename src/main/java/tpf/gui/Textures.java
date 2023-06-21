@@ -17,8 +17,8 @@ import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
 import ch.alpine.tensor.io.ResourceData;
+import eng.gui.ComponentFactory;
 import sys.Filename;
-import sys.gui.ComponentFactory;
 import tpf.Manager;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;

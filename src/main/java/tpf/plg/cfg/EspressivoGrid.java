@@ -6,7 +6,7 @@ import java.util.stream.IntStream;
 
 import javax.swing.JPanel;
 
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import tpf.dep.SpinnerLabelOld;
 import tpf.eng.mod.AudioModel;
 import tpf.plg.LayoutUtils;

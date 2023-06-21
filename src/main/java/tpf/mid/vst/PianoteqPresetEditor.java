@@ -8,7 +8,7 @@ import javax.swing.JComboBox;
 import javax.swing.JPanel;
 import javax.swing.JToolBar;
 
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import tpf.dep.SpinnerLabelOld;
 import tpf.utl.ext.Pianoteq;
 

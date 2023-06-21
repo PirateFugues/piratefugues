@@ -23,7 +23,7 @@ import eng.KeySignature;
 import eng.Note;
 import eng.ScoreEntry;
 import eng.Tone;
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import sys.gui.StandardMenu;
 import tpf.dat.DiatonicDatabase;
 import tpf.dat.KeyModeDatabase;

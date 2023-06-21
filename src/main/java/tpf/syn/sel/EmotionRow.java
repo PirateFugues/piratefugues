@@ -10,8 +10,8 @@ import java.awt.event.MouseEvent;
 
 import javax.swing.ImageIcon;
 
+import eng.gui.ComponentFactory;
 import sys.col.Colors;
-import sys.gui.ComponentFactory;
 import sys.gui.MouseUtil;
 import tpf.eng.sub.SelectorSubscriber;
 import tpf.gui.row.AbstractRow;

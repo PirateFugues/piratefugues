@@ -15,8 +15,8 @@ import java.awt.event.MouseEvent;
 import javax.swing.ImageIcon;
 import javax.swing.JToggleButton;
 
+import eng.gui.ComponentFactory;
 import sys.col.Colors;
-import sys.gui.ComponentFactory;
 import tpf.cfg.GlobalSwitch;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;

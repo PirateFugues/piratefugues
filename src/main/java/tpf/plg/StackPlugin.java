@@ -11,7 +11,7 @@ import javax.swing.JToggleButton;
 import javax.swing.JToolBar;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import tpf.eng.sub.StackSubscriber;
 import tpf.syn.Tower;
 import tpf.syn.bld.ConditionBuilder;

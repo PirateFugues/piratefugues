@@ -15,8 +15,8 @@ import javax.swing.JPopupMenu;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
+import eng.gui.ComponentFactory;
 import sys.DesktopHelper;
-import sys.gui.ComponentFactory;
 import sys.gui.StandardMenu;
 import tpf.Manager;
 import tpf.ThePirateFugues;

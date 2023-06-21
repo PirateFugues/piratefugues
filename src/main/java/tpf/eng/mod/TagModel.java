@@ -9,8 +9,8 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
+import eng.gui.ComponentFactory;
 import sys.Filename;
-import sys.gui.ComponentFactory;
 import sys.gui.ConfirmDialog;
 import sys.io.DeleteDirectoryWrap;
 import tpf.HcSvntDracones;

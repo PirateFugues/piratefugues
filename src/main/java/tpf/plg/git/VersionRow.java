@@ -16,7 +16,7 @@ import javax.swing.ListSelectionModel;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import tpf.dat.Tag;
 import tpf.eng.mod.GitTagModel;
 import tpf.eng.sub.SaveSubscriber;

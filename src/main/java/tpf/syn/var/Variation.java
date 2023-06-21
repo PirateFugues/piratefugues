@@ -9,7 +9,7 @@ import javax.swing.ImageIcon;
 import eng.ChromaticScale;
 import eng.DiatonicScale;
 import eng.Scale;
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 
 public enum Variation {
   TRANSPOSE(scale -> new TransposeVariation(scale)), // TransposeVariation

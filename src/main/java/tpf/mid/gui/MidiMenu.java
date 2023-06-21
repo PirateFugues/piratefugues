@@ -18,13 +18,13 @@ import javax.swing.JRadioButtonMenuItem;
 import ch.alpine.bridge.awt.WindowClosed;
 import ch.alpine.bridge.ref.util.DialogFieldsEditor;
 import ch.alpine.bridge.ref.util.ObjectProperties;
+import eng.gui.ComponentFactory;
 import mid.MidiDevices;
 import mid.get.MidiGetPredicate;
 import mid.put.MidiPutPredicate;
 import mid.put.rmi.RuntimeMidiPut;
 import sys.gui.CommonFileChooser;
 import sys.gui.CommonFileChooser.FileSelection;
-import sys.gui.ComponentFactory;
 import sys.gui.StandardMenu;
 import tpf.ThePirateFugues;
 import tpf.cfg.GlobalSwitch;
@@ -161,7 +161,7 @@ public class MidiMenu extends StandardMenu {
         }
       });
       // };
-      commonFileChooser.addActionListenerTo(jMenuItem, LocalStatic.resourceLocator());
+      commonFileChooser.addActionListenerTo(jMenuItem, LocalStatic.resourceLocator().properties("midi_file_selection"));
       jPopupMenu.add(jMenuItem);
     }
     {
@@ -175,7 +175,7 @@ public class MidiMenu extends StandardMenu {
         }
       });
       // };
-      commonFileChooser.addActionListenerTo(jMenuItem, LocalStatic.resourceLocator());
+      commonFileChooser.addActionListenerTo(jMenuItem, LocalStatic.resourceLocator().properties("midi_file_selection"));
       jPopupMenu.add(jMenuItem);
     }
     jPopupMenu.addSeparator();

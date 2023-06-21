@@ -15,9 +15,9 @@ import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 
 import ch.alpine.tensor.img.ImageResize;
+import eng.gui.ComponentFactory;
 import sys.Filename;
 import sys.Filenames;
-import sys.gui.ComponentFactory;
 import tpf.Manager;
 import tpf.cfg.Local;
 

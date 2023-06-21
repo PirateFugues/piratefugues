@@ -14,7 +14,7 @@ import javax.swing.JPanel;
 import javax.swing.JToggleButton;
 import javax.swing.SwingConstants;
 
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import sys.mat.IntRange;
 import tpf.cfg.GlobalSwitch;
 import tpf.dep.SpinnerLabelOld;

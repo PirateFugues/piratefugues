@@ -23,8 +23,8 @@ import javax.swing.SwingConstants;
 import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
+import eng.gui.ComponentFactory;
 import sys.DesktopHelper;
-import sys.gui.ComponentFactory;
 import sys.gui.WindowAncestor;
 import tpf.Manager;
 import tpf.cfg.LocalStatic;

@@ -4,7 +4,7 @@ package tpf.gui.dat;
 import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import sys.gui.StandardMenu;
 import tpf.enc.ExportOptions;
 

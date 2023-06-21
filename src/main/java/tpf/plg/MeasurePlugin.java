@@ -10,7 +10,7 @@ import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JToolBar;
 
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import sys.mat.IntRange;
 import tpf.eng.sub.MeasureSubscriber;
 import tpf.gui.row.MeasureRow;

@@ -21,7 +21,7 @@ import javax.swing.event.MenuEvent;
 import javax.swing.event.MenuListener;
 
 import eng.KeyMode;
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import sys.gui.StandardMenu;
 import tpf.cfg.GlobalSwitch;
 import tpf.dat.Composer;

@@ -20,17 +20,7 @@ import tpf.gui.StringInputDialog;
 import tpf.plg.PanelGrid;
 
 abstract class AdvancedTextField {
-  JTextField jTextField = new JTextField() {
-    @Override
-    protected void paintComponent(Graphics _graphics) {
-      Graphics2D graphics = (Graphics2D) _graphics;
-      Dimension dimension = getSize();
-      graphics.setColor(Colors.BACKGROUND_1);
-      graphics.fillRect(0, 0, dimension.width, dimension.height);
-      // ---
-      super.paintComponent(graphics);
-    }
-  };
+  JTextField jTextField = new JTextField();
 
   AdvancedTextField(String string, String toolTip) {
     jTextField.setText(string);

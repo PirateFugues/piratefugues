@@ -6,8 +6,8 @@ import java.util.List;
 
 import javax.swing.JComponent;
 
-import sys.gui.ActionLabel;
-import sys.gui.ComponentFactory;
+import eng.gui.ActionLabel;
+import eng.gui.ComponentFactory;
 import tpf.cfg.LocalStatic;
 import tpf.dat.MusedataVisitor;
 

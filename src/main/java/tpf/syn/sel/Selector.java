@@ -5,7 +5,7 @@ import java.io.File;
 
 import javax.swing.ImageIcon;
 
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 
 public enum Selector {
   CONFIG, //

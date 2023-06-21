@@ -15,7 +15,7 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.sca.Round;
 import eng.Division;
 import eng.Voice;
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import sys.mat.IntRange;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;

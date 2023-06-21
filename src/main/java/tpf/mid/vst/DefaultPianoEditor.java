@@ -16,11 +16,11 @@ import javax.swing.JSlider;
 import javax.swing.JTextField;
 import javax.swing.JToolBar;
 
+import eng.gui.ComponentFactory;
 import eng.mid.MidiLive;
 import mid.Midi;
 import mid.MidiChannel;
 import mid.put.rmi.RuntimeMidiPut;
-import sys.gui.ComponentFactory;
 import sys.gui.WindowAncestor;
 import tpf.dep.Score;
 import tpf.dep.SpinnerLabelOld;

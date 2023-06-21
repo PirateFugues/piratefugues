@@ -7,7 +7,7 @@ import java.util.TimerTask;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import tpf.eng.mod.ScoreModel;
 import tpf.plg.PanelGrid;
 

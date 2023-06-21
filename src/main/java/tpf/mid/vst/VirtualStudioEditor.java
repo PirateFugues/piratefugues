@@ -19,7 +19,7 @@ import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.awt.ScreenRectangle;
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import tpf.Manager;
 import tpf.cfg.LocalStatic;
 

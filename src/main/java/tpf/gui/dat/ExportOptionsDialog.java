@@ -21,7 +21,7 @@ import javax.swing.JTextField;
 import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
 
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import tpf.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.dat.ScoreIO;

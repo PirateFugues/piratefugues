@@ -13,7 +13,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPopupMenu;
 
 import ch.alpine.bridge.awt.LazyMouse;
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import tpf.Manager;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;

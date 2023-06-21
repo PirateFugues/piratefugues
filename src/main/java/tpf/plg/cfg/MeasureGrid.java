@@ -20,7 +20,7 @@ import eng.Division;
 import eng.Divisions;
 import eng.Meter;
 import eng.Metric;
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import tpf.dep.Score;
 import tpf.dep.SpinnerLabelOld;
 import tpf.eng.mod.ScoreModel;

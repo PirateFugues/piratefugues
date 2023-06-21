@@ -5,7 +5,6 @@ import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
-import java.awt.Graphics;
 import java.awt.GridLayout;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -17,21 +16,12 @@ import javax.swing.SwingConstants;
 import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.awt.LazyMouseListener;
 import ch.alpine.bridge.swing.SpinnerLabel;
-import sys.col.Colors;
 
 public class VirtualStudioChooser {
   static final int spinner_width = 160;
   static final Color approvedColor = new Color(0, 128, 0);
   public JPanel jPanel = new JPanel(new GridLayout(2, 1));
-  JLabel jLabel = new JLabel() {
-    @Override
-    protected void paintComponent(Graphics graphics) {
-      Dimension dimension = getSize();
-      graphics.setColor(Colors.BACKGROUND_1);
-      graphics.fillRect(0, 0, dimension.width, dimension.height);
-      super.paintComponent(graphics);
-    }
-  };
+  JLabel jLabel = new JLabel();
   public SpinnerLabel<VirtualStudio> spinnerLabel = SpinnerLabel.of(VirtualStudios.values());
   JLabel description = new JLabel();
   JLabel subtext = new JLabel();

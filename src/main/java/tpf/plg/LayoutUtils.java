@@ -13,7 +13,7 @@ import javax.swing.JLabel;
 import javax.swing.JToggleButton;
 import javax.swing.SwingConstants;
 
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 
 public class LayoutUtils {
   public static Component getSeparator() {

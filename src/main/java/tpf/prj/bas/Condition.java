@@ -9,7 +9,7 @@ import java.util.function.Supplier;
 
 import javax.swing.ImageIcon;
 
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import tpf.prj.ContainsProjection;
 import tpf.prj.CrossingProjection;
 import tpf.prj.ExchangeProjection;

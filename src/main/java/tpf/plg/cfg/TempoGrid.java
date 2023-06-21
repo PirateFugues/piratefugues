@@ -7,7 +7,7 @@ import java.util.stream.IntStream;
 import javax.swing.JPanel;
 
 import ch.alpine.tensor.Scalar;
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import tpf.dat.Tag;
 import tpf.dep.Score;
 import tpf.dep.SpinnerLabelOld;

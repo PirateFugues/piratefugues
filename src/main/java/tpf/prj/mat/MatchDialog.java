@@ -33,8 +33,8 @@ import javax.swing.ScrollPaneConstants;
 import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.awt.ScreenRectangle;
+import eng.gui.ComponentFactory;
 import mid.put.rmi.RuntimeMidiPut;
-import sys.gui.ComponentFactory;
 import sys.gui.WindowAncestor;
 import tpf.Manager;
 import tpf.cfg.LocalStatic;

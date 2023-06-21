@@ -35,8 +35,8 @@ import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.awt.ScreenInsets;
 import ch.alpine.bridge.awt.ScreenRectangle;
+import eng.gui.ComponentFactory;
 import sys.OperatingSystem;
-import sys.gui.ComponentFactory;
 import tpf.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.eng.mod.ScoreModel;

@@ -17,7 +17,7 @@ import eng.KeySignature;
 import eng.Note;
 import eng.QuintenZirkel;
 import eng.Tone;
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.sum.OverviewHtml;

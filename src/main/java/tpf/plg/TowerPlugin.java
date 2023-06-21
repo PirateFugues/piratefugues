@@ -14,7 +14,7 @@ import javax.swing.JToolBar;
 
 import eng.Clef;
 import eng.Voice;
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import sys.mat.IntRange;
 import tpf.eng.hrm.ChordCoverage;
 import tpf.eng.hrm.CoverageBundle;

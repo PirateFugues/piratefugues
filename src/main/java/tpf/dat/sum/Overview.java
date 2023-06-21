@@ -6,7 +6,7 @@ import java.util.Arrays;
 import javax.swing.ImageIcon;
 import javax.swing.JMenuItem;
 
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import tpf.dat.Canon;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;

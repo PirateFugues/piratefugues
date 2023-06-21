@@ -14,8 +14,8 @@ import javax.swing.JTextField;
 import javax.swing.JToggleButton;
 import javax.swing.JToolBar;
 
+import eng.gui.ComponentFactory;
 import eng.mid.MidiLive;
-import sys.gui.ComponentFactory;
 
 public class HauptwerkEditor extends VirtualStudioEditor {
   private static final int displayStops = 16;

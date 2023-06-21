@@ -5,7 +5,7 @@ import java.awt.Dimension;
 
 import javax.swing.JPanel;
 
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import tpf.dep.SpinnerLabelOld;
 import tpf.eng.hrm.TheoryType;
 import tpf.eng.mod.ScoreModel;

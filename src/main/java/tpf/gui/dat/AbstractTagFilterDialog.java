@@ -20,7 +20,7 @@ import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingConstants;
 import javax.swing.WindowConstants;
 
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import sys.gui.WindowAncestor;
 import tpf.Manager;
 import tpf.cfg.LocalStatic;

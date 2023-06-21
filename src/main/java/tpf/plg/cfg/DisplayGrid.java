@@ -10,7 +10,7 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import tpf.dep.SpinnerLabelOld;
 import tpf.eng.mod.DisplayConfiguration;
 import tpf.eng.mod.ScoreModel;

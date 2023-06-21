@@ -11,7 +11,7 @@ import javax.swing.JPanel;
 import javax.swing.JToggleButton;
 
 import eng.Dynamics;
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import tpf.dep.SpinnerLabelOld;
 import tpf.eng.mod.AudioModel;
 import tpf.eng.mod.ScoreModel;

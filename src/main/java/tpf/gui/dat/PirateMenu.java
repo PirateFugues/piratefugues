@@ -14,7 +14,7 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import sys.gui.StandardMenu;
 import tpf.HcSvntDracones;
 import tpf.dat.Musedata;

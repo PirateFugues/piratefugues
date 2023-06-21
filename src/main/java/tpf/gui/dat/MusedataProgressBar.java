@@ -10,7 +10,7 @@ import javax.swing.JLabel;
 import javax.swing.JProgressBar;
 
 import ch.alpine.bridge.awt.ScreenRectangle;
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import tpf.dat.MusedataVisitor;
 import tpf.dat.Tag;
 

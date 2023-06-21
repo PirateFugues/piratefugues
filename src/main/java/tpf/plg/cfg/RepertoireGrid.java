@@ -8,7 +8,7 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.JToggleButton;
 
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import sys.gui.ConfirmDialog;
 import tpf.dep.SpinnerLabelOld;
 import tpf.eng.mod.ScoreModel;

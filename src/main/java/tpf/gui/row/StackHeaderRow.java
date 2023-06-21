@@ -13,9 +13,9 @@ import java.util.Stack;
 
 import eng.Relation;
 import eng.ScoreEntry;
+import eng.gui.ComponentFactory;
 import sys.col.Colors;
 import sys.col.HuePalette;
-import sys.gui.ComponentFactory;
 import sys.mat.IntRange;
 import tpf.cfg.GlobalSwitch;
 import tpf.dep.SpinnerButton;

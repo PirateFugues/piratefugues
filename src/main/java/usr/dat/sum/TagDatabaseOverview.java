@@ -7,7 +7,7 @@ import javax.swing.ImageIcon;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import ch.alpine.tensor.img.Hue;
-import sys.gui.ComponentFactory;
+import eng.gui.ComponentFactory;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;
 import tpf.dat.Tag;
