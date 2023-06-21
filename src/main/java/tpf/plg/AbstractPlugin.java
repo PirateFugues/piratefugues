@@ -18,7 +18,6 @@ import javax.swing.JToolBar;
 import javax.swing.JViewport;
 
 import eng.gui.ComponentFactory;
-import sys.col.Colors;
 import sys.mat.IntRange;
 import tpf.eng.mod.ScoreModel;
 import tpf.gui.row.AbstractRow;
@@ -49,7 +48,7 @@ public abstract class AbstractPlugin {
     jToggleButtonPlugin.setBorderPainted(false);
     jToggleButtonPlugin.setOpaque(false);
     jToggleButtonPlugin.addActionListener(actionEvent -> abstractFrame.setPlugin(getPlugin()));
-    jToolBar.setBackground(Colors.selection);
+    // jToolBar.setBackground(Colors.selection);
   }
 
   private Dimension rowPanelCenter_getSize;

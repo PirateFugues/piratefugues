@@ -50,7 +50,6 @@ public class ChordCoverageRow extends ChordRow {
     JPanel jPanelE = new JPanel(new BorderLayout());
     {
       JButton jButton = createSmallButton(ComponentFactory.getIcon("icon.hrp.png"), "chord label type");
-      jButton.setBackground(Color.WHITE);
       jButton.addActionListener(myActionEvent -> //
       new TriadTextMenu(scoreModel).showRight(jButton, jButton.getBounds(), scoreModel.cadenceModel.triadText));
       jPanelE.add("Center", jButton);

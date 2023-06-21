@@ -1,7 +1,6 @@
 // code by jph
 package tpf.gui.dat;
 
-import java.awt.Color;
 import java.awt.Dimension;
 import java.io.IOException;
 import java.util.Collection;
@@ -28,8 +27,7 @@ import tpf.prj.mat.MatchList;
 public class PirateMenu extends StandardMenu {
   public static JButton createJButton(TagSelector tagSelector, List<String> recent) {
     JButton jButton = ComponentFactory.getJButton("icon.pl1.png", "create new, open, import, ...");
-    jButton.setBackground(Color.gray);
-    jButton.addActionListener(myActionEvent -> new PirateMenu(tagSelector, recent).south(jButton));
+    jButton.addActionListener(actionEvent -> new PirateMenu(tagSelector, recent).south(jButton));
     return jButton;
   }
 

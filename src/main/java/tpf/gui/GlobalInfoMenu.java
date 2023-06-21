@@ -1,7 +1,6 @@
 // code by jph
 package tpf.gui;
 
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -35,7 +34,7 @@ public class GlobalInfoMenu extends StandardMenu {
 
   public static JButton createJButton2() {
     JButton jButton = ComponentFactory.getJButton("icon.sh1.png", "support menu");
-    jButton.setBackground(Color.gray); // only relevant when opaque (?)
+    // jButton.setBackground(Color.gray); // only relevant when opaque (?)
     // JToggleButton myJToggleButton = ComponentFactory.getJToggleButton("icon.sh1.png", "support menu");
     // myJToggleButton.setPreferredSize(new Dimension(28, 28));
     return jButton;
@@ -43,7 +42,7 @@ public class GlobalInfoMenu extends StandardMenu {
 
   public static JButton createJButton() {
     JButton jButton = ComponentFactory.getJButton("icon.sh1.png", "support menu");
-    jButton.setBackground(Color.gray); // only relevant when opaque (?)
+    // jButton.setBackground(Color.gray); // only relevant when opaque (?)
     jButton.addActionListener(new ActionListener() {
       @Override
       public void actionPerformed(ActionEvent myActionEvent) {

@@ -11,9 +11,9 @@ class DefaultPiano extends VirtualStudio {
   protected final Manager manager;
   int order;
 
-  DefaultPiano(String myName, String myIcon) {
-    super(myName, ComponentFactory.getIcon("virtualstudio/thumb." + myIcon + ".png"));
-    manager = LocalStatic.getUserManager(getClass().getCanonicalName() + "." + myIcon);
+  DefaultPiano(String name, String icon) {
+    super(name, ComponentFactory.getIcon("virtualstudio/thumb." + icon + ".png"));
+    manager = LocalStatic.getUserManager(getClass().getCanonicalName() + "." + icon);
     order = manager.getInteger("order", 1);
   }
 

@@ -2,7 +2,6 @@
 package tpf.prj.mat;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Container;
 import java.awt.Dialog;
 import java.awt.Dimension;
@@ -208,7 +207,7 @@ public class MatchDialog {
       JLabel jLabel = new JLabel(stringBuilder.toString());
       jLabel.setIcon(matchItem.myTag.getEncoding().imageIcon);
       jLabel.setPreferredSize(new Dimension(400, 28));
-      jLabel.setBackground(Color.WHITE);
+      // jLabel.setBackground(Color.WHITE);
       jLabel.setOpaque(true);
       WindowAncestor.movesBy(jLabel);
       jPanel.add("North", jLabel);

@@ -39,7 +39,6 @@ public class MidiMenu extends StandardMenu {
 
   public static JButton createJButton() {
     JButton jButton = ComponentFactory.getJButton("icon.mdq.png", "midi configuration");
-    jButton.setBackground(Color.gray);
     jButton.addActionListener(myActionEvent -> new MidiMenu().southEast(jButton));
     return jButton;
   }

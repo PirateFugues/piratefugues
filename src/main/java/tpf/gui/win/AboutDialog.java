@@ -2,7 +2,6 @@
 package tpf.gui.win;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Container;
 import java.awt.Dialog;
 import java.awt.Dimension;
@@ -35,7 +34,7 @@ public class AboutDialog {
     jDialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     Container container = DecorativePanel.create(new BorderLayout());
     jDialog.setContentPane(container);
-    container.setBackground(Color.WHITE);
+    // container.setBackground(Color.WHITE);
     container.add("North", new JLabel(ComponentFactory.getIcon("cover/splash_blue.jpg")));
     {
       MeerkatLabel meerkatLabel = new MeerkatLabel();

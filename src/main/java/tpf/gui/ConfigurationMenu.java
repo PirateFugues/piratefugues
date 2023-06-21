@@ -1,8 +1,6 @@
 // code by jph
 package tpf.gui;
 
-import java.awt.Color;
-
 import javax.swing.JButton;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
@@ -22,7 +20,7 @@ import tpf.utl.ext.Pianoteq;
 public class ConfigurationMenu extends StandardMenu {
   public static JButton createJButton() {
     JButton jButton = ComponentFactory.getJButton("icon.swi.png", "configuration menu");
-    jButton.setBackground(Color.gray); // only relevant when opaque (?)
+    // jButton.setBackground(Color.gray); // only relevant when opaque (?)
     jButton.addActionListener(myActionEvent -> new ConfigurationMenu().southEast(jButton));
     return jButton;
   }

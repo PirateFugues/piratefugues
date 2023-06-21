@@ -2,13 +2,13 @@
 package tpf.gui.win;
 
 import java.awt.BorderLayout;
-import java.awt.Dialog;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Insets;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.Toolkit;
+import java.awt.Window;
 import java.awt.event.InputEvent;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
@@ -48,7 +48,7 @@ import tpf.plg.Plugin;
 
 public abstract class AbstractFrame {
   public final Manager manager = LocalStatic.getUserManager(WindowType.class.getSimpleName() + "." + getWindowName().toLowerCase());
-  public final JDialog jDialog = new JDialog(null, Dialog.ModalityType.MODELESS);
+  public final JDialog jDialog = new JDialog((Window) null);
   public final ScoreModel scoreModel;
   public final JPanel contentPane = new JPanel(new BorderLayout());
   public int myViewportX = 0;

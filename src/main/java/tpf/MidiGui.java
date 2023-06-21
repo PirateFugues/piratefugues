@@ -4,7 +4,6 @@ package tpf;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
-import java.awt.Rectangle;
 import java.rmi.RemoteException;
 
 import javax.sound.midi.MidiDevice;
@@ -16,17 +15,18 @@ import javax.swing.JToggleButton;
 import ch.alpine.bridge.io.FileBlock;
 import ch.alpine.bridge.ref.util.ReflectionMarkers;
 import ch.alpine.bridge.swing.LookAndFeels;
-import ch.alpine.tensor.ext.HomeDirectory;
 import eng.gui.ComponentFactory;
 import mid.put.DirectMidiPut;
 import mid.put.rmi.RemoteMidiPutServer;
 import mid.put.rmi.RemoteMidiPutSingleton;
+import tpf.cfg.LocalStatic;
 import tpf.gui.win.MeerkatLabel;
 import tpf.mid.gui.MidiIO;
 import tpf.mid.gui.MidiMenu;
 
 // TODO TPF when server is restarted, then client is not notified but becomes invalid...
 public class MidiGui extends ToolbarFrame {
+  final Manager manager = LocalStatic.getUserManager(getClass());
   final JToggleButton jToggleButtonMidiOut = ComponentFactory.getJToggleButton( //
       "icon.co0.png", "icon.co1.png", "start/stop midi out server");
   final JToggleButton jToggleButtonPianoteq = ComponentFactory.getJToggleButton( //
@@ -123,8 +123,8 @@ public class MidiGui extends ToolbarFrame {
       try {
         remoteMidiOutputServer.close();
         remoteMidiOutputServer = null;
-      } catch (Exception myException) {
-        myException.printStackTrace();
+      } catch (Exception exception) {
+        exception.printStackTrace();
       }
     }
   }
@@ -137,15 +137,10 @@ public class MidiGui extends ToolbarFrame {
   @Override
   public void protected_shutdown() {
     closeServer();
-    // ---
-    Rectangle rectangle = jFrame.getBounds();
-    manager.setProperty("Bounds", rectangle.x + " " + rectangle.y + " " + rectangle.width + " " + rectangle.height);
-    manager.manifest();
-    jFrame.dispose();
   }
 
   public static void main(String[] args) throws RemoteException {
-    if (FileBlock.of(HomeDirectory.file(), MidiGui.class.getSimpleName(), true))
+    if (FileBlock.of(LocalStatic.resourceLocator().root(), MidiGui.class.getSimpleName(), true))
       return;
     ReflectionMarkers.INSTANCE.enableDebugPrint();
     LookAndFeels.LIGHT.updateComponentTreeUI();

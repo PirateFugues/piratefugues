@@ -2,10 +2,7 @@
 package tpf.plg.cfg;
 
 import java.awt.BorderLayout;
-import java.awt.Dimension;
 import java.awt.Font;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
 import java.awt.event.MouseEvent;
 
 import javax.swing.JPanel;
@@ -14,7 +11,6 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
 import ch.alpine.bridge.awt.LazyMouse;
-import sys.col.Colors;
 import tpf.eng.mod.ScoreModel;
 import tpf.gui.StringInputDialog;
 import tpf.plg.PanelGrid;

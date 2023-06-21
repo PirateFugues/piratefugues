@@ -33,22 +33,22 @@ public enum LocalStatic {
   }
 
   public static Manager getUserManager(String string) {
-    return new Manager(new File(LocalStatic.getBranch("properties"), string + ".properties"));
+    return new Manager(new File(getBranch("properties"), string + ".properties"));
   }
 
   public static Manager getUserManager(Class<?> cls) {
-    return new Manager(LocalStatic.getBranch("properties"), cls);
+    return new Manager(getBranch("properties"), cls);
   }
 
   public static File getExportBranch(String string) {
-    File file = new File(LocalStatic.getBranch("export"), string);
+    File file = new File(getBranch("export"), string);
     file.mkdir();
     return file;
   }
 
   public static File getProcessFile(Class<?> cls) {
     String myString = String.format("%08x_%s.all", System.nanoTime(), cls.getCanonicalName());
-    File myFile = new File(LocalStatic.getBranch("process"), myString);
+    File myFile = new File(getBranch("process"), myString);
     myFile.deleteOnExit();
     return myFile;
   }
@@ -69,7 +69,7 @@ public enum LocalStatic {
   }
 
   private static File dumpOfMax(Class<?> cls, final int max) {
-    File myFile = new File(LocalStatic.getBranch("dump"), cls.getSimpleName());
+    File myFile = new File(getBranch("dump"), cls.getSimpleName());
     try {
       System.out.println("deleted " + DeleteDirectory.of(myFile, 1, max).fileCount());
     } catch (Exception exception) {

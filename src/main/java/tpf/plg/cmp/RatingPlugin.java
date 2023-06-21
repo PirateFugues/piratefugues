@@ -7,7 +7,6 @@ import javax.swing.JLabel;
 import javax.swing.JToolBar;
 import javax.swing.SwingConstants;
 
-import sys.col.Colors;
 import tpf.eng.sub.TowerSubscriber;
 import tpf.plg.PlainPlugin;
 import tpf.prj.cmp.Rating;
@@ -20,7 +19,6 @@ public class RatingPlugin extends PlainPlugin {
       JLabel jLabel = new JLabel();
       jLabel.setHorizontalAlignment(SwingConstants.RIGHT);
       jLabel.setPreferredSize(new Dimension(100, 28));
-      jLabel.setBackground(Colors.selectionBrighter);
       jLabel.setOpaque(true);
       scoreModel.towerModel.towerSubscribers.add(new TowerSubscriber() {
         @Override

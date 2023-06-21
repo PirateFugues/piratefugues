@@ -1,7 +1,6 @@
 // code by jph
 package tpf;
 
-import java.awt.Color;
 import java.io.IOException;
 import java.util.List;
 
@@ -20,6 +19,7 @@ import sys.gui.SplashScreen;
 import sys.gui.StandardMenu;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.dat.CanonBuilder;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;
@@ -42,6 +42,7 @@ import tpf.mid.vst.VirtualStudioChooser;
 // FIXME TPF check all serializable implementations and motivations
 /** main entry point for ThePirateFugues */
 public class ThePirateFugues extends ToolbarFrame {
+  final Manager manager = LocalStatic.getUserManager(getClass());
   List<String> recent = manager.getListString("RecentTags", "", ",");
   final PirateLogo pirateLogo = new PirateLogo();
   SplitTagSelector splitTagSelector = new SplitTagSelector(true) { // TODO TPF receive imported/created notification
@@ -97,7 +98,7 @@ public class ThePirateFugues extends ToolbarFrame {
     }
     {
       jButtonOpen.setToolTipText("open score");
-      jButtonOpen.setBackground(Color.gray);
+      // jButtonOpen.setBackground(Color.gray);
       jButtonOpen.addActionListener(actionEvent -> openAction());
       JButton jButton = GlobalInfoMenu.createJButton2();
       StandardMenu.bind(jButton, () -> new GlobalInfoMenu());
