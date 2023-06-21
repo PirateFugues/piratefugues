@@ -19,13 +19,12 @@ import javax.swing.WindowConstants;
 import sys.gui.ComponentFactory;
 import tpf.Manager;
 import tpf.ThePirateFugues;
-import tpf.cfg.Local;
 import tpf.cfg.LocalStatic;
 import tpf.gui.DecorativePanel;
 
 public class AboutDialog {
   // ObjProp: window bounds
-  final Manager manager = Local.GLOBAL.getUserManager(getClass());
+  final Manager manager = LocalStatic.getUserManager(getClass());
   JDialog jDialog;
 
   public AboutDialog() {

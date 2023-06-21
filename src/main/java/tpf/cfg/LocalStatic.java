@@ -4,7 +4,9 @@ package tpf.cfg;
 import java.io.File;
 
 import ch.alpine.bridge.io.ResourceLocator;
+import ch.alpine.tensor.ext.DeleteDirectory;
 import ch.alpine.tensor.ext.HomeDirectory;
+import tpf.Manager;
 import tpf.ThePirateFugues;
 
 public enum LocalStatic {
@@ -25,9 +27,56 @@ public enum LocalStatic {
     file.mkdir();
     return file;
   }
-  
+
   public static ResourceLocator resourceLocator() {
     return LazyHolder.INSTANCE.resourceLocator;
+  }
+
+  public static Manager getUserManager(String string) {
+    return new Manager(new File(LocalStatic.getBranch("properties"), string + ".properties"));
+  }
+
+  public static Manager getUserManager(Class<?> cls) {
+    return new Manager(LocalStatic.getBranch("properties"), cls);
+  }
+
+  public static File getExportBranch(String string) {
+    File file = new File(LocalStatic.getBranch("export"), string);
+    file.mkdir();
+    return file;
+  }
+
+  public static File getProcessFile(Class<?> cls) {
+    String myString = String.format("%08x_%s.all", System.nanoTime(), cls.getCanonicalName());
+    File myFile = new File(LocalStatic.getBranch("process"), myString);
+    myFile.deleteOnExit();
+    return myFile;
+  }
+
+  /** max number of files to be deleted for normal dump */
+  private static final int dumpOf_normal = 2000;
+  /** max number of files to be deleted for massive dump */
+  private static final int dumpOf_massive = 10000;
+
+  /** @param cls
+   * @return empty directory */
+  public static File dumpOf(Class<?> cls) {
+    return dumpOfMax(cls, dumpOf_normal);
+  }
+
+  public static File massiveDumpOf(Class<?> cls) {
+    return dumpOfMax(cls, dumpOf_massive);
+  }
+
+  private static File dumpOfMax(Class<?> cls, final int max) {
+    File myFile = new File(LocalStatic.getBranch("dump"), cls.getSimpleName());
+    try {
+      System.out.println("deleted " + DeleteDirectory.of(myFile, 1, max).fileCount());
+    } catch (Exception exception) {
+      exception.printStackTrace();
+    }
+    myFile.mkdir();
+    return myFile;
   }
 
   public static String getCredits() {

@@ -16,12 +16,12 @@ import eng.KeySignature;
 import eng.Triad;
 import eng.TriadFormat;
 import sys.mat.MapComparator;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.eng.tri.ChromaticFormat;
 import tpf.eng.tri.ChromaticUnicode;
 
 public class MomentumReport {
-  File root = Local.GLOBAL.dumpOf(getClass());
+  File root = LocalStatic.dumpOf(getClass());
   final NavigableMap<Momentum, Integer> baseMap;
   TriadFormat triadFormat = new ChromaticFormat(KeySignature.C, new ChromaticUnicode());
 

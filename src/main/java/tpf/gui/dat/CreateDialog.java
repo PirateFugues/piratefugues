@@ -27,7 +27,7 @@ import sys.DesktopHelper;
 import sys.gui.ComponentFactory;
 import sys.gui.WindowAncestor;
 import tpf.Manager;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
 import tpf.dat.Tag;
 import tpf.dep.Score;
@@ -40,7 +40,7 @@ public class CreateDialog {
   public static final ImageIcon iconOpen = ComponentFactory.getIcon("icon.xag.gif");
   // ---
   // ObjProp: several fields + window bounds
-  final Manager manager = Local.GLOBAL.getUserManager(getClass());
+  final Manager manager = LocalStatic.getUserManager(getClass());
   final JDialog jDialog;
   MusedataBox musedataBox = new MusedataBox();
   public final JTextField jTextField = new JTextField();

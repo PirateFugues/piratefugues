@@ -8,7 +8,7 @@ import java.util.Stack;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import tpf.cfg.GlobalSwitch;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;
 
@@ -21,7 +21,7 @@ public abstract class OverviewHtml extends Overview {
 
   @Override
   public final void start(int total) {
-    directory = Local.GLOBAL.dumpOf(getClass());
+    directory = LocalStatic.dumpOf(getClass());
     index = new File(directory, "index.html");
     // ---
     stack.push(HtmlUtf8.page(new File(directory, "list.html")));

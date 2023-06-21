@@ -9,7 +9,7 @@ import java.util.TreeMap;
 import ch.alpine.bridge.io.HtmlUtf8;
 import eng.Voice;
 import tpf.cfg.GlobalSwitch;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
@@ -55,7 +55,7 @@ class SchemelliSongsSetup {
   }
 
   public File toHtml() {
-    File root = Local.GLOBAL.dumpOf(getClass());
+    File root = LocalStatic.dumpOf(getClass());
     try (HtmlUtf8 myHtmlUtf8 = HtmlUtf8.page(new File(root, "index.htm"))) {
       myHtmlUtf8.append("<table>");
       for (Entry<Tag, Tag> myEntry : myMap.entrySet()) {

@@ -24,14 +24,13 @@ import sys.DesktopHelper;
 import sys.col.Colors;
 import sys.dat.BivariateMap;
 import sys.gui.GlyphLayout2;
-import tpf.cfg.Local;
 import tpf.cfg.LocalStatic;
 import tpf.gui.ttf.LilypondFont;
 import tpf.gui.ttf.NotationFont;
 import tpf.gui.ttf.NotationFonts;
 
 class LilypondFontPane<Type extends NotationFont> {
-  final File root = Local.GLOBAL.dumpOf(getClass());
+  final File root = LocalStatic.dumpOf(getClass());
   NotationFont emmentaler = NotationFonts.getDefault();
   final List<Type> myNotationFonts;
   final List<List<String>> myPairs = new LinkedList<>();

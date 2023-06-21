@@ -8,7 +8,7 @@ import java.util.TreeMap;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import tpf.cfg.GlobalSwitch;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
@@ -22,7 +22,7 @@ class MetaDump extends Overview {
 
   @Override
   public void start(int total) {
-    htmlUtf8 = HtmlUtf8.page(new File(Local.GLOBAL.dumpOf(getClass()), "index.html"));
+    htmlUtf8 = HtmlUtf8.page(new File(LocalStatic.dumpOf(getClass()), "index.html"));
     htmlUtf8.append("<table border=1>\n");
   }
 

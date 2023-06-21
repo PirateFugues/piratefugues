@@ -2,7 +2,7 @@ package usr.pub.sch;
 
 import java.io.File;
 
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
@@ -27,7 +27,7 @@ public class SchemelliReview {
       myLilypondWriter.append(new LilypondScore(myScore, myExportOptions));
     }
     try {
-      final File myFile = new File(Local.GLOBAL.getExportBranch("books"), myMusedata.get2ndPart() + ".ly");
+      final File myFile = new File(LocalStatic.getExportBranch("books"), myMusedata.get2ndPart() + ".ly");
       myLilypondWriter.toFile(myFile);
     } catch (Exception myException) {
       myException.printStackTrace();

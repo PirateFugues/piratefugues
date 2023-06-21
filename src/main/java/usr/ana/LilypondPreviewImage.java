@@ -3,7 +3,7 @@ package usr.ana;
 
 import java.io.File;
 
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dep.Score;
@@ -21,7 +21,7 @@ class LilypondPreviewImage {
   private final File myPreviewPng;
 
   public LilypondPreviewImage(String myTitle, Score myScore, ExportOptions myExportOptions) throws Exception {
-    File myDirectory = Local.GLOBAL.dumpOf(getClass());
+    File myDirectory = LocalStatic.dumpOf(getClass());
     final File myFile;
     {
       float bpm = myScore.bpm;

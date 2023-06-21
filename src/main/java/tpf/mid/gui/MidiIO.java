@@ -9,7 +9,7 @@ import javax.sound.midi.MidiDevice.Info;
 import mid.MidiDevices;
 import mid.put.MidiPutPredicate;
 import tpf.Manager;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 
 public enum MidiIO {
   INSTANCE;
@@ -17,7 +17,7 @@ public enum MidiIO {
   // ---
   // FIXME TPF cannot be here ! bad design depends on tpf specific
   // ObjProp: 2 strings
-  private Manager manager = Local.GLOBAL.getUserManager(getClass());
+  private Manager manager = LocalStatic.getUserManager(getClass());
   public final MidiDeviceInfoAutoCloseable midiDeviceInfoAutoCloseable_O = new MidiDeviceInfoAutoCloseable();
   public final MidiDeviceInfoAutoCloseable midiDeviceInfoAutoCloseable_I = new MidiDeviceInfoAutoCloseable();
 

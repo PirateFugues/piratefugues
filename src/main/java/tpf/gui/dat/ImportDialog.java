@@ -12,7 +12,7 @@ import javax.swing.JTextArea;
 
 import sys.col.Colors;
 import tpf.Manager;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.dat.ImportFileFilter;
 import tpf.dat.ScoreIO;
 import tpf.dep.Score;
@@ -26,7 +26,7 @@ class DialogFileFilter extends ImportFileFilter {
 
 abstract class ImportDialog implements PropertyChangeListener {
   // ObjProp: window bounds + dimensions
-  final Manager manager = Local.GLOBAL.getUserManager(getClass());
+  final Manager manager = LocalStatic.getUserManager(getClass());
   JTextArea jTextArea = new JTextArea();
 
   public void show(JComponent jComponent) {

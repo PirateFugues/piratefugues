@@ -5,9 +5,9 @@ import ch.alpine.bridge.ref.ann.ReflectionMarker;
 
 @ReflectionMarker
 public enum NoteFlavor {
-  MODERN, //
+  MODERN,
   /** Mensural, Neomensural, Petrucci */
-  MENSUR, //
+  MENSUR,
   /** Editio Vaticana, Editio Medicaea, Hufnagel */
   // Gregorian chant
   /** only one style */

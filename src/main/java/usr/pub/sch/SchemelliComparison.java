@@ -5,7 +5,7 @@ import java.io.File;
 import ch.alpine.bridge.io.HtmlUtf8;
 import sys.DesktopHelper;
 import sys.mat.IntRange;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
@@ -17,7 +17,7 @@ public class SchemelliComparison {
   final Musedata r3 = Musedata.of("Schemelli_PianoEdition");
 
   public SchemelliComparison() {
-    File myDir = Local.GLOBAL.dumpOf(getClass());
+    File myDir = LocalStatic.dumpOf(getClass());
     File file = new File(myDir, "index.html");
     try (HtmlUtf8 myHtmlUtf8 = HtmlUtf8.page(file)) {
       myHtmlUtf8.append("<table border=1>\n");

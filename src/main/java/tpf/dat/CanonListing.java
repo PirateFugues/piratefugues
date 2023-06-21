@@ -5,11 +5,11 @@ import java.io.File;
 import java.util.List;
 
 import ch.alpine.bridge.io.HtmlUtf8;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 
 /** produces html page with canon contents */
 public class CanonListing {
-  private File root = Local.GLOBAL.dumpOf(getClass());
+  private File root = LocalStatic.dumpOf(getClass());
   public final File file;
 
   public CanonListing(List<Canon> list) {

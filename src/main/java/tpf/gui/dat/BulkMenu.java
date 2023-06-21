@@ -16,7 +16,7 @@ import ch.alpine.bridge.awt.LazyMouse;
 import sys.gui.ComponentFactory;
 import tpf.Manager;
 import tpf.cfg.GlobalSwitch;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;
@@ -42,7 +42,7 @@ import usr.dat.sum.TagDatabaseOverview;
 import usr.dat.sum.ToneUsageOverview;
 
 public class BulkMenu {
-  final Manager manager = Local.GLOBAL.getUserManager(getClass());
+  final Manager manager = LocalStatic.getUserManager(getClass());
   private JButton jButton = ComponentFactory.getJButton("icon.bac.gif", "bulk score operations");
   final Set<Musedata> musedataSet;
   final ScoreModel scoreModel;
@@ -154,7 +154,7 @@ public class BulkMenu {
       ExportOptionsDialog exportOptionsDialog = new ExportOptionsDialog( //
           exportOptions, Encoding.LILYPOND.getExportParams(), "layout of scores in book");
       if (exportOptionsDialog.accepted) {
-        final File file = new File(Local.GLOBAL.getExportBranch("books"), ScoreIO.reduce(string) + ".ly");
+        final File file = new File(LocalStatic.getExportBranch("books"), ScoreIO.reduce(string) + ".ly");
         manager.setProperty("LilypondBook.Title", string);
         manager.manifest();
         try {
@@ -167,7 +167,7 @@ public class BulkMenu {
   }
 
   private void queryXspfPlaylist() {
-    final File file = new File(Local.GLOBAL.getExportBranch("playlist"), "playlist" + ".xml");
+    final File file = new File(LocalStatic.getExportBranch("playlist"), "playlist" + ".xml");
     try {
       Overview overview = new XspfPlaylist(file) {
         @Override
@@ -196,7 +196,7 @@ public class BulkMenu {
     }
     if (accepted)
       inThread(new Overview() {
-        File root = Local.GLOBAL.getExportBranch(encoding.toString().toLowerCase());
+        File root = LocalStatic.getExportBranch(encoding.toString().toLowerCase());
 
         @Override
         public void start(int total) {

@@ -24,7 +24,7 @@ import sys.Filename;
 import sys.ProcessManager;
 import sys.col.ImageConvert;
 import tpf.cfg.GlobalSwitch;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.dep.Score;
 import tpf.enc.Encoding;
 import tpf.enc.ExportOptions;
@@ -146,11 +146,11 @@ public enum Exports {
   }
 
   public static File getFormatFile(Encoding encoding, String string) {
-    return new File(Local.GLOBAL.getExportBranch(encoding.toString()), string);
+    return new File(LocalStatic.getExportBranch(encoding.toString()), string);
   }
 
   public static File getImageFile(String string) {
-    return new File(Local.GLOBAL.getExportBranch("images"), string);
+    return new File(LocalStatic.getExportBranch("images"), string);
   }
 
   public static void pianoteq(ScoreModel scoreModel, String folder, String title) {

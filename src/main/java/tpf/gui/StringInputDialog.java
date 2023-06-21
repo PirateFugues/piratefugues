@@ -29,11 +29,11 @@ import sys.dat.CharsetGerman;
 import sys.gui.ComponentFactory;
 import sys.gui.WindowAncestor;
 import tpf.Manager;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 
 public abstract class StringInputDialog {
   // ObjProp: window bounds
-  final Manager manager = Local.GLOBAL.getUserManager(getClass());
+  final Manager manager = LocalStatic.getUserManager(getClass());
   final boolean transparent;
   private final JDialog jDialog;
   JLabel jLabel = new JLabel();

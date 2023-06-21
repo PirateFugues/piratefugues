@@ -5,7 +5,7 @@ import java.io.File;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import tpf.cfg.GlobalSwitch;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.sum.Overview;
@@ -13,7 +13,7 @@ import tpf.dep.Score;
 
 // intention is to make musical dictionary: which words occur on which "chords"
 class WordHarmony extends Overview {
-  File myRoot = Local.GLOBAL.dumpOf(getClass());
+  File myRoot = LocalStatic.dumpOf(getClass());
   HtmlUtf8 myHtmlUtf8 = HtmlUtf8.page(new File(myRoot, "wordharmony.html"));
 
   @Override

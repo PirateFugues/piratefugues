@@ -191,7 +191,7 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
       {
         jToolBar.add(ComponentFactory.getJLabel("Bend", "icon.bea.png", "send pitch bend", 70));
         MidiChannelSpinner midiChannelSpinner = new MidiChannelSpinner();
-        midiChannelSpinner.spinnerLabel.setValue(MidiChannel.ch0);
+        midiChannelSpinner.spinnerLabel.setValue(MidiChannel._0);
         midiChannelSpinner.addToComponentReduced(jToolBar, "channel");
         JTextField jTextFieldValue = new JTextField();
         JButton jButton = LayoutUtils.getJButton("icon.nul.png");

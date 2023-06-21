@@ -10,6 +10,7 @@ import java.util.stream.Collectors;
 
 import sys.ProcessManager;
 import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.dat.ManagerOp;
 import tpf.mid.vst.PianoteqPreset;
 
@@ -66,7 +67,7 @@ public class Pianoteq {
   public static String version() {
     ProcessManager myProcessManager = new ProcessManager(new ProcessBuilder(Arrays.asList(getExecutable(), "--version")));
     try {
-      Process myProcess = myProcessManager.executeSafeWaitFor(Local.GLOBAL.getProcessFile(Pianoteq.class));
+      Process myProcess = myProcessManager.executeSafeWaitFor(LocalStatic.getProcessFile(Pianoteq.class));
       String string = null;
       try (BufferedReader myBufferedReader = new BufferedReader(new InputStreamReader(myProcess.getInputStream()))) {
         string = myBufferedReader.lines().findFirst().get();
@@ -82,7 +83,7 @@ public class Pianoteq {
   /** only works under Linux */
   public List<String> list_presets() throws Exception {
     ProcessManager myProcessManager = new ProcessManager(new ProcessBuilder(getExecutable(), "--list-presets"));
-    Process myProcess = myProcessManager.executeSafeWaitFor(Local.GLOBAL.getProcessFile(getClass()));
+    Process myProcess = myProcessManager.executeSafeWaitFor(LocalStatic.getProcessFile(getClass()));
     try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(myProcess.getInputStream()))) {
       return bufferedReader.lines().collect(Collectors.toList());
     }

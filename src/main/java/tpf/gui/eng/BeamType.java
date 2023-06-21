@@ -5,11 +5,9 @@ import ch.alpine.bridge.ref.ann.ReflectionMarker;
 
 @ReflectionMarker
 public enum BeamType {
-  LINEAR, //
-  BEZIER, //
-  SINGLE, //
-  ; //
-  // ---
+  LINEAR,
+  BEZIER,
+  SINGLE;
 
   public AbstractBeam supplyBeam(AbstractRender abstractRender, RenderAttributes renderAttributes) {
     switch (this) {

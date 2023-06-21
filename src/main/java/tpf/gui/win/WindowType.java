@@ -10,10 +10,9 @@ import tpf.eng.mod.ScoreModel;
 import tpf.plg.Plugin;
 
 public enum WindowType {
-  composer(EnumSet.of(Plugin.Editor, Plugin.Inlay, Plugin.Tower, Plugin.Fugal, Plugin.Piano)), //
-  macro(EnumSet.of(Plugin.Keyboard, Plugin.Public, Plugin.Macro)), //
-  library(EnumSet.of(Plugin.Config, Plugin.Style, Plugin.Musedata, Plugin.Criteria, Plugin.Cadence, Plugin.Rating, Plugin.Version)), //
-  ;
+  composer(EnumSet.of(Plugin.Editor, Plugin.Inlay, Plugin.Tower, Plugin.Fugal, Plugin.Piano)),
+  macro(EnumSet.of(Plugin.Keyboard, Plugin.Public, Plugin.Macro)),
+  library(EnumSet.of(Plugin.Config, Plugin.Style, Plugin.Musedata, Plugin.Criteria, Plugin.Cadence, Plugin.Rating, Plugin.Version));
 
   /** unmodifiable */
   final Set<Plugin> set;

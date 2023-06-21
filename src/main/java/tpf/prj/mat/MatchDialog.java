@@ -37,7 +37,7 @@ import mid.put.rmi.RuntimeMidiPut;
 import sys.gui.ComponentFactory;
 import sys.gui.WindowAncestor;
 import tpf.Manager;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.dat.ScoreIO;
 import tpf.dep.Score;
 import tpf.enc.adv.LilypondWriter;
@@ -53,7 +53,7 @@ import tpf.prj.bas.Condition;
 public class MatchDialog {
   public static final Set<Plugin> plugin_set = EnumSet.of(Plugin.Editor, Plugin.Tower);
   // ObjProp: various
-  final Manager manager = Local.GLOBAL.getUserManager(getClass());
+  final Manager manager = LocalStatic.getUserManager(getClass());
   Plugin plugin;
   public int zoom = manager.getInteger("Zoom", 0);
   final MatchList matchList;

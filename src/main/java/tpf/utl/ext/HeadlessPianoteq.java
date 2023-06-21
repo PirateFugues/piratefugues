@@ -2,7 +2,7 @@
 package tpf.utl.ext;
 
 import sys.ProcessManager;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 
 @Deprecated
 class HeadlessPianoteq {
@@ -17,7 +17,7 @@ class HeadlessPianoteq {
     if (myProcess == null) {
       ProcessManager myProcessManager = new ProcessManager(new Pianoteq().headless());
       myProcessManager.setSilent();
-      myProcess = myProcessManager.executeSafe(Local.GLOBAL.getProcessFile(getClass()));
+      myProcess = myProcessManager.executeSafe(LocalStatic.getProcessFile(getClass()));
     }
     return myProcess != null;
   }

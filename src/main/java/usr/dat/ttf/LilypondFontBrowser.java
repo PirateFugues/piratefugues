@@ -10,7 +10,6 @@ import ch.alpine.bridge.io.HtmlUtf8;
 import sys.mat.IntRange;
 import sys.svg.SvgGlyph;
 import tpf.cfg.GlobalSwitch;
-import tpf.cfg.Local;
 import tpf.cfg.LocalStatic;
 import tpf.gui.ttf.LilypondFont;
 import tpf.gui.ttf.NotationFont;
@@ -18,7 +17,7 @@ import tpf.gui.ttf.NotationFonts;
 
 /** only makes sense for Type == {@link LilypondFont} */
 public class LilypondFontBrowser {
-  final File root = Local.GLOBAL.massiveDumpOf(getClass());
+  final File root = LocalStatic.massiveDumpOf(getClass());
   final List<LilypondFont> myList;
 
   public LilypondFontBrowser(List<LilypondFont> myList) {

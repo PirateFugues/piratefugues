@@ -22,7 +22,7 @@ import sys.col.Colors;
 import sys.gui.GlyphLayout2;
 import sys.mat.IntRange;
 import sys.svg.SvgFont;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.gui.ttf.NotationFont;
 import tpf.gui.ttf.NotationFonts;
 
@@ -89,7 +89,7 @@ class SvgFontDump {
     NotationFont notationFont = NotationFonts.fromString("Bravura120").get();
     // System.out.println(myNotationFont);
     SvgFontDump svgFontDump = new SvgFontDump(notationFont, 64); // Bravura120
-    File file = Local.GLOBAL.massiveDumpOf(svgFontDump.getClass());
+    File file = LocalStatic.massiveDumpOf(svgFontDump.getClass());
     // System.out.println(myFile);
     List<Character> list = svgFontDump.exportRange(file, new IntRange(256 * 256));
     {

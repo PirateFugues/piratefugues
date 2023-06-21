@@ -11,7 +11,7 @@ import java.util.List;
 
 import sys.io.DeleteDirectoryWrap;
 import sys.mat.IntRange;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.dat.Tag;
 import tpf.dep.Score;
 import tpf.utl.ext.Lilypond;
@@ -78,7 +78,7 @@ class LilypondFrames {
       throw new RuntimeException("array does not match map size");
     int page = 0;
     int frame = 0;
-    File directory = new File(Local.GLOBAL.getExportBranch("lilypond"), "frames");
+    File directory = new File(LocalStatic.getExportBranch("lilypond"), "frames");
     DeleteDirectoryWrap.of(directory, 0, 10000);
     directory.mkdir();
     for (File file : collection) {

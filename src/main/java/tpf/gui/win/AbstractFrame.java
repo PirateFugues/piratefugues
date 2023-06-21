@@ -38,7 +38,7 @@ import ch.alpine.bridge.awt.ScreenRectangle;
 import sys.OperatingSystem;
 import sys.gui.ComponentFactory;
 import tpf.Manager;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.TagModel;
 import tpf.gui.Textures;
@@ -47,7 +47,7 @@ import tpf.plg.AbstractPlugin;
 import tpf.plg.Plugin;
 
 public abstract class AbstractFrame {
-  public final Manager manager = Local.GLOBAL.getUserManager(WindowType.class.getSimpleName() + "." + getWindowName().toLowerCase());
+  public final Manager manager = LocalStatic.getUserManager(WindowType.class.getSimpleName() + "." + getWindowName().toLowerCase());
   public final JDialog jDialog = new JDialog(null, Dialog.ModalityType.MODELESS);
   public final ScoreModel scoreModel;
   public final JPanel contentPane = new JPanel(new BorderLayout());

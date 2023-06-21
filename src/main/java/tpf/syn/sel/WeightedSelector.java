@@ -5,11 +5,11 @@ import java.util.EnumMap;
 import java.util.Map;
 
 import tpf.Manager;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.prj.cmp.Rating;
 
 public abstract class WeightedSelector implements TowerSelector {
-  protected final Manager manager = Local.GLOBAL.getUserManager(getClass());
+  protected final Manager manager = LocalStatic.getUserManager(getClass());
   /** weights are between -1...1 */
   public Map<Rating, Double> weights = new EnumMap<>(Rating.class);
 

@@ -15,7 +15,7 @@ import eng.Triad;
 import eng.TriadFormat;
 import sys.col.HuePalette;
 import tpf.cfg.GlobalSwitch;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.eng.hrm.Theory;
 import tpf.eng.tri.ChromaticFormat;
 import tpf.eng.tri.ChromaticUnicode;
@@ -100,6 +100,6 @@ class TheoryList {
   public static void main(String[] args) {
     Theory myTheory = Theory.getChromaticTheory(KeySignature.C);
     myTheory = Theory.uniform;
-    GlobalSwitch.open(new TheoryList().toHtml(myTheory, new File(Local.GLOBAL.dumpOf(TheoryList.class), "index.html")));
+    GlobalSwitch.open(new TheoryList().toHtml(myTheory, new File(LocalStatic.dumpOf(TheoryList.class), "index.html")));
   }
 }

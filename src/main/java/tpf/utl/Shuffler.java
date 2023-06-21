@@ -16,12 +16,14 @@ import tpf.prj.ScoreImages;
 /** determines permutation of voices with the smallest crossing */
 public enum Shuffler {
   ;
+  private static final int IntPermutations_max = 6;
+
   public static int arrange(Score score, List<Integer> myResult) {
     int ticks = score.ticks();
     int voices = score.voices();
     int cmp = Integer.MAX_VALUE;
     int index = 0;
-    if (voices < IntPermutations.max()) {
+    if (voices < IntPermutations_max) {
       int count = 0;
       for (List<Integer> list : IntPermutations.get(voices)) {
         List<Voice> myVoices = new ArrayList<>();
@@ -47,7 +49,7 @@ public enum Shuffler {
   public static boolean arrange(Score score) {
     boolean myBoolean = false;
     int voices = score.voices();
-    if (voices < IntPermutations.max()) {
+    if (voices < IntPermutations_max) {
       int index = arrange(score, null);
       myBoolean = 0 < index;
       if (myBoolean) {

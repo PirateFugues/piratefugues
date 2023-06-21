@@ -23,7 +23,7 @@ import javax.swing.WindowConstants;
 import sys.gui.ComponentFactory;
 import sys.gui.WindowAncestor;
 import tpf.Manager;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
 import tpf.dat.Tag;
 import tpf.gui.DecorativePanel;
@@ -33,7 +33,7 @@ abstract class AbstractTagFilterDialog {
   public static final String default_title = "type part of tagname";
   private static final int limit = 300;
   // ---
-  final Manager manager = Local.GLOBAL.getUserManager(getClass());
+  final Manager manager = LocalStatic.getUserManager(getClass());
   JDialog jDialog;
   JPanel container = DecorativePanel.create(new BorderLayout());
   final JPanel jPanel = new JPanel(new BorderLayout());

@@ -21,7 +21,7 @@ import javax.swing.WindowConstants;
 import ch.alpine.bridge.awt.ScreenRectangle;
 import sys.gui.ComponentFactory;
 import tpf.Manager;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 
 abstract class VirtualStudioEditor {
   // BEGIN: manage the editors
@@ -56,7 +56,7 @@ abstract class VirtualStudioEditor {
   // ---
   final VirtualStudio virtualStudio;
   // ObjProp: window bounds
-  final Manager manager = Local.GLOBAL.getUserManager(getClass());
+  final Manager manager = LocalStatic.getUserManager(getClass());
   private JDialog jDialog;
   final Container container;
   JToolBar jToolBar = ComponentFactory.createJToolBar();

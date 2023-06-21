@@ -19,7 +19,7 @@ import eng.Ornament;
 import eng.ScoreEntry;
 import eng.Voice;
 import tpf.Manager;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.dat.Canon;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
@@ -37,7 +37,7 @@ import tpf.prj.bas.Conditioner;
 import usr.dat.sum.CanonConstants;
 
 class SchemelliStats {
-  static final Manager manager = Local.GLOBAL.getUserManager(SchemelliStats.class);
+  static final Manager manager = LocalStatic.getUserManager(SchemelliStats.class);
   static final Musedata smellis = Musedata.of("Schemelli_Transcriptions");
   // ---
   final KeySignature myKeySignature;

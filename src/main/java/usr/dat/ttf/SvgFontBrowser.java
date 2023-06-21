@@ -13,12 +13,11 @@ import ch.alpine.bridge.io.HtmlUtf8;
 import sys.DesktopHelper;
 import sys.mat.IntRange;
 import sys.svg.SvgFont;
-import tpf.cfg.Local;
 import tpf.cfg.LocalStatic;
 import tpf.gui.ttf.NotationFonts;
 
 public class SvgFontBrowser<Type extends SvgFont> {
-  final File root = Local.GLOBAL.massiveDumpOf(getClass());
+  final File root = LocalStatic.massiveDumpOf(getClass());
   NavigableSet<Character> myNavigableSet = new TreeSet<>();
   final List<Type> myList;
 

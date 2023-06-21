@@ -21,7 +21,6 @@ import sys.Filename;
 import sys.gui.ComponentFactory;
 import tpf.Manager;
 import tpf.cfg.GlobalSwitch;
-import tpf.cfg.Local;
 import tpf.cfg.LocalStatic;
 import tpf.plg.AbstractPlugin;
 import tpf.plg.Plugin;
@@ -36,7 +35,7 @@ public class Textures {
   }
 
   // ---
-  final Manager manager = Local.GLOBAL.getUserManager(getClass());
+  final Manager manager = LocalStatic.getUserManager(getClass());
   final File root = LocalStatic.getBranch("texture");
   final File root_icons = LocalStatic.getBranch("texture_icons");
 

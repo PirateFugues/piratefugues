@@ -6,7 +6,7 @@ import java.io.File;
 import javax.swing.JOptionPane;
 
 import sys.mat.IntegerMath;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.dat.ScoreIO;
 import tpf.dep.Score;
 import tpf.enc.ExportOptions;
@@ -40,7 +40,7 @@ class MatchExport {
           myLilypondWriter.append(new LilypondScore(myScore, myExportOptions));
         }
         try {
-          File myFile = new File(Local.GLOBAL.getExportBranch("books"), myString + ".ly");
+          File myFile = new File(LocalStatic.getExportBranch("books"), myString + ".ly");
           myLilypondWriter.toFile(myFile);
           ExploreExternal.navigateTo(myFile);
         } catch (Exception myException) {

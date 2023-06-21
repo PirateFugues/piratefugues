@@ -23,7 +23,7 @@ import javax.swing.WindowConstants;
 
 import sys.gui.ComponentFactory;
 import tpf.Manager;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dep.Score;
@@ -36,7 +36,7 @@ public class ExportOptionsDialog {
   static final int rows = 7;
   // ---
   // ObjProp: window bounds
-  final Manager manager = Local.GLOBAL.getUserManager(getClass());
+  final Manager manager = LocalStatic.getUserManager(getClass());
   final JDialog jDialog;
   final ExportOptions myExportOptions;
   JPanel jPaneW = new JPanel(new GridLayout(rows, 1));

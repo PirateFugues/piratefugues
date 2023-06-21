@@ -9,11 +9,11 @@ import ch.alpine.bridge.io.HtmlUtf8;
 import eng.Division;
 import sys.DesktopHelper;
 import sys.Filename;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.dep.Score;
 
 public class JosquinListing {
-  final HtmlUtf8 myHtmlUtf8 = HtmlUtf8.page(new File(Local.GLOBAL.dumpOf(getClass()), "index.html"));
+  final HtmlUtf8 myHtmlUtf8 = HtmlUtf8.page(new File(LocalStatic.dumpOf(getClass()), "index.html"));
   final JosquinProject myJosquinProject = new JosquinProject();
 
   void accept(List<Score> myList) {

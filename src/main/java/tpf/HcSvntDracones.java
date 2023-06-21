@@ -8,7 +8,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 import mid.put.rmi.RuntimeMidiPut;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.dat.MusedataIterator;
 import tpf.dat.MusedataVisitor;
 import tpf.dat.ScoreIO;
@@ -28,7 +28,7 @@ public class HcSvntDracones {
   static final int autoload_limit = 500;
   // ---
   // ObjProp: 1 string
-  private static Manager manager = Local.GLOBAL.getUserManager(HcSvntDracones.class);
+  private static Manager manager = LocalStatic.getUserManager(HcSvntDracones.class);
   private static VirtualStudio virtualStudio = null;
   private static Map<Tag, TagModel> map = new ConcurrentHashMap<>();
   static ThePirateFugues thePirateFugues = null; // design is crappy

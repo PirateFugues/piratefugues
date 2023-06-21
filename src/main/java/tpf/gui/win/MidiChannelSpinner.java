@@ -12,7 +12,7 @@ public class MidiChannelSpinner {
   public final SpinnerLabel<MidiChannel> spinnerLabel = SpinnerLabel.of(MidiChannel.values());
 
   public MidiChannelSpinner() {
-    spinnerLabel.setValue(MidiChannel.ch0);
+    spinnerLabel.setValue(MidiChannel._0);
     // setArray(MidiChannel.values());
     // getLabelComponent().setHorizontalAlignment(SwingConstants.LEFT);
     // getLabelComponent().setIcon(ComponentFactory.getIcon("icon.mdq_small.png"));

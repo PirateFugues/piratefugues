@@ -6,7 +6,7 @@ import java.io.File;
 import ch.alpine.bridge.io.HtmlUtf8;
 import eng.KeyMode;
 import tpf.cfg.GlobalSwitch;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.dat.cad.CadenceDatabase;
 import tpf.dat.cad.CadenceSheaf;
 
@@ -14,7 +14,7 @@ public class CadenceDatabaseHtml {
   final File myFile;
 
   public CadenceDatabaseHtml(CadenceDatabase cadenceDatabase) {
-    final File root = Local.GLOBAL.dumpOf(cadenceDatabase.getClass());
+    final File root = LocalStatic.dumpOf(cadenceDatabase.getClass());
     myFile = new File(root, "index.html");
     HtmlUtf8.index(myFile, getClass().getSimpleName(), "cols=\"100,*\"", "modes.html", "modes", KeyMode.Ionian.toString() + "/index.html", "list");
     try (HtmlUtf8 menuUtf8 = HtmlUtf8.page(new File(root, "modes.html"))) {

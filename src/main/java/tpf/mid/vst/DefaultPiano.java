@@ -3,7 +3,7 @@ package tpf.mid.vst;
 
 import sys.gui.ComponentFactory;
 import tpf.Manager;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.mid.cho.BalancedChordScore;
 import tpf.mid.cho.ChordScore;
 
@@ -13,7 +13,7 @@ class DefaultPiano extends VirtualStudio {
 
   DefaultPiano(String myName, String myIcon) {
     super(myName, ComponentFactory.getIcon("virtualstudio/thumb." + myIcon + ".png"));
-    manager = Local.GLOBAL.getUserManager(getClass().getCanonicalName() + "." + myIcon);
+    manager = LocalStatic.getUserManager(getClass().getCanonicalName() + "." + myIcon);
     order = manager.getInteger("order", 1);
   }
 

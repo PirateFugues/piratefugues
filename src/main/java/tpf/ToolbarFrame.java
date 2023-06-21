@@ -22,11 +22,11 @@ import ch.alpine.bridge.awt.ScreenInsets;
 import ch.alpine.bridge.awt.ScreenRectangle;
 import sys.gui.ComponentFactory;
 import sys.gui.WindowAncestor;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 
 abstract class ToolbarFrame {
   // ObjProp: 1 window bounds
-  Manager manager = Local.GLOBAL.getUserManager(getClass());
+  Manager manager = LocalStatic.getUserManager(getClass());
   JFrame jFrame = new JFrame(getClass().getSimpleName());
   JToolBar jToolBar = ComponentFactory.createJToolBar();
   JButton jButtonExit = ComponentFactory.getJButton("icon.red.png", "terminate " + getClass().getSimpleName());

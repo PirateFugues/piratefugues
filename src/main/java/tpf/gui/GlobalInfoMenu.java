@@ -20,7 +20,7 @@ import sys.gui.ComponentFactory;
 import sys.gui.StandardMenu;
 import tpf.Manager;
 import tpf.ThePirateFugues;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.dat.Canon;
 import tpf.dat.CanonListing;
 import tpf.dat.ManagerOp;
@@ -31,7 +31,7 @@ import usr.dat.ttf.LilypondFontBrowser;
 public class GlobalInfoMenu extends StandardMenu {
   // final Manager manager = new Manager(getClass());
   // ObjProp: 1 string
-  final Manager user = Local.GLOBAL.getUserManager(getClass());
+  final Manager user = LocalStatic.getUserManager(getClass());
 
   public static JButton createJButton2() {
     JButton jButton = ComponentFactory.getJButton("icon.sh1.png", "support menu");

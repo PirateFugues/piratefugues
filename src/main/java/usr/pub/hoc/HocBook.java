@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Set;
 
 import eng.Voice;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
@@ -86,7 +86,7 @@ class HocBook {
       myLilypondWriter.append(myLilypondScore);
     }
     try {
-      final File myFile = new File(Local.GLOBAL.getExportBranch("books"), "schemelli.ly");
+      final File myFile = new File(LocalStatic.getExportBranch("books"), "schemelli.ly");
       myLilypondWriter.toFile(myFile);
     } catch (Exception myException) {
       myException.printStackTrace();

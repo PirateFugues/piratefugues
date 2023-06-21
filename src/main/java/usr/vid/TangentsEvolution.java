@@ -18,7 +18,7 @@ import sys.col.Colors;
 import sys.gui.ImageExport;
 import sys.mat.IntRange;
 import tpf.Manager;
-import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dep.Score;
@@ -33,7 +33,7 @@ import tpf.prj.bas.Condition;
 import tpf.syn.InlayBuffer;
 
 class TangentsEvolution {
-  static final File root = Local.GLOBAL.dumpOf(TangentsEvolution.class);
+  static final File root = LocalStatic.dumpOf(TangentsEvolution.class);
   // ---
   final Score mySrc;
   final Score myDst;
