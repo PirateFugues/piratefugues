@@ -55,8 +55,8 @@ class ChannelEditor {
           try {
             int value = jToggleButton.isSelected() ? 0x7f : 0;
             MidiLive.sendNrpnAndData(1, nrpn, value); // TODO nrpn channel should come from elsewhere
-          } catch (Exception myException) {
-            System.out.println(myException.getMessage());
+          } catch (Exception exception) {
+            System.out.println(exception.getMessage());
           }
         });
         column.add(jToggleButton);

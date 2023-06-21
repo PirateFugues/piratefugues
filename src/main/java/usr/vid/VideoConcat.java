@@ -33,8 +33,8 @@ enum VideoConcat {
         FileUtils.copyFileIfDifferent(myFile, myDest);
         System.out.println(myDest);
         ++count;
-      } catch (Exception myException) {
-        myException.printStackTrace();
+      } catch (Exception exception) {
+        exception.printStackTrace();
       }
     }
   }

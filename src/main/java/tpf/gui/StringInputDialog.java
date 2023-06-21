@@ -140,8 +140,8 @@ public abstract class StringInputDialog {
       try {
         // AWTUtilities.setWindowOpaque(jDialog, false);
         // AWTUtilities.setWindowOpacity(jDialog, 0.75f);
-      } catch (Exception myException) {
-        myException.printStackTrace();
+      } catch (Exception exception) {
+        exception.printStackTrace();
       }
   }
 

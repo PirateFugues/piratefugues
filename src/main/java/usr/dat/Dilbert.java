@@ -38,8 +38,8 @@ class Dilbert {
         }
       }
       // myBufferedReader.close();
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
   }
 

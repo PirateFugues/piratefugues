@@ -60,8 +60,8 @@ class ThemeBook extends Overview {
             int start = myVoice.navigableMap.firstKey();
             if (!myStart.containsKey(start))
               myStart.put(start, myVoice);
-          } catch (Exception myException) {
-            myException.printStackTrace();
+          } catch (Exception exception) {
+            exception.printStackTrace();
           }
         myScore.voices.clear();
         myScore.text.clear();
@@ -71,8 +71,8 @@ class ThemeBook extends Overview {
           int second = myStart.higherKey(myFirst.getKey());
           cut = Math.max(cut, second);
           myScore.text.put(second, "2.");
-        } catch (Exception myException) {
-          myException.printStackTrace();
+        } catch (Exception exception) {
+          exception.printStackTrace();
         }
         Voice myVoice = myFirst.getValue();
         NavigableMap<Integer, Note> myNavigableMap = myVoice.getNoteMapAbsolute();
@@ -106,8 +106,8 @@ class ThemeBook extends Overview {
   protected void close() {
     try {
       myLilypondWriter.toFile(myFile);
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
   }
 

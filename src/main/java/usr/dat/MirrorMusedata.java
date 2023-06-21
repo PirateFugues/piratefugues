@@ -33,8 +33,8 @@ class MirrorMusedata {
               // System.out.println(bwv0);
               myNew = String.format("%04d_%s", bwv0, md.get2ndPart());
             }
-          } catch (Exception myException) {
-            myException.printStackTrace();
+          } catch (Exception exception) {
+            exception.printStackTrace();
           }
           if (myNew != null) {
             System.out.println(myNew);

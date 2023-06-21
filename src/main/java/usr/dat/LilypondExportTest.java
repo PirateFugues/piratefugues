@@ -50,8 +50,8 @@ public class LilypondExportTest {
         myLilypond.png = true;
         myLilypond.compile(); // ideally the compilation process should happen in a separate thread with
         DesktopHelper.navigateTo(myLyFile);
-      } catch (Exception myException) {
-        myException.printStackTrace();
+      } catch (Exception exception) {
+        exception.printStackTrace();
       }
     }
     // System.out.println("--- " + myFile);

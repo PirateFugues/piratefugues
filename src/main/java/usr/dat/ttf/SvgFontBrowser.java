@@ -93,8 +93,8 @@ public class SvgFontBrowser<Type extends SvgFont> {
     List<SvgFont> myList = NotationFonts.valuesSmuflFont().stream().map(f -> (SvgFont) f).collect(Collectors.toList());
     try {
       myList.add(new SvgFont(new File(LocalStatic.getBranch("notation-smufl"), "incomplete/Leipzig.all")));
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
     new SvgFontBrowser<>(myList);
   }

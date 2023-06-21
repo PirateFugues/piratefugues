@@ -221,9 +221,9 @@ public class BulkMenu {
             exportOptions.partition = exportSpec.partition;
             encoding.putScore(root, //
                 tag.title, score, exportOptions);
-          } catch (Exception myException) {
+          } catch (Exception exception) {
             System.out.println("problem with " + tag);
-            myException.printStackTrace();
+            exception.printStackTrace();
           }
         }
 

@@ -63,8 +63,8 @@ public class BwvIndexOverview extends OverviewHtml {
               Score myScore = ScoreIO.read(myTag);
               append("<td>" + myScore.comment);
               append("<td>" + myScore.title);
-            } catch (Exception myException) {
-              append("<td>FAIL" + myException.getMessage());
+            } catch (Exception exception) {
+              append("<td>FAIL" + exception.getMessage());
             }
             appendln("</tr>");
           }

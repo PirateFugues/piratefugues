@@ -27,8 +27,8 @@ class JosquinCleanup {
       ProcessManager myProcessManager = new ProcessManager(myProcessBuilder);
       myProcessManager.setSilent();
       myProcessManager.executeSafeWaitFor(myFile);
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
   }
 

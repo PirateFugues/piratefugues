@@ -60,8 +60,8 @@ public abstract class XspfPlaylist extends Overview {
   private void writeln(String myString) {
     try {
       myWriter.write(myString + "\n");
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
   }
 
@@ -71,8 +71,8 @@ public abstract class XspfPlaylist extends Overview {
       writeln("</trackList>");
       writeln("</playlist>");
       myWriter.close();
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
   }
 

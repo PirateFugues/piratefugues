@@ -10,8 +10,8 @@ enum ObjectExchange {
   public static Object readObject(File file, Object object) {
     try {
       return Import.object(file);
-    } catch (Exception myException) {
-      System.out.println("ObjectExchange.readObject(" + file + ", ...) error: " + myException.getMessage());
+    } catch (Exception exception) {
+      System.out.println("ObjectExchange.readObject(" + file + ", ...) error: " + exception.getMessage());
       // myException.printStackTrace();
     }
     return object;

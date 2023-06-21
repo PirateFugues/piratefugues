@@ -234,8 +234,8 @@ public class ScoreModel {
       for (String myString : manager.getListString("KeyMode.Set", "", ","))
         try {
           keyModeSet.add(KeyMode.valueOf(myString));
-        } catch (Exception myException) {
-          myException.printStackTrace();
+        } catch (Exception exception) {
+          exception.printStackTrace();
         }
     else {
       keyModeSet.addAll(EnumSet.of(KeyMode.Ionian, KeyMode.Aeolian));
@@ -246,14 +246,14 @@ public class ScoreModel {
     for (String myString : manager.getListString("Rating.Block", "", ","))
       try {
         ratingBlock.add(Rating.valueOf(myString));
-      } catch (Exception myException) {
-        myException.printStackTrace();
+      } catch (Exception exception) {
+        exception.printStackTrace();
       }
     // ---
     try {
       torrentMatchers = TorrentMatchers.valueOf(manager.getString("TorrentMatchers", torrentMatchers.toString()));
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
     {
       matcherEnabled = manager.getBoolean("matcherEnabled", matcherEnabled);
@@ -480,8 +480,8 @@ public class ScoreModel {
     if (diatonic)
       try {
         scale = AdaptedDiatonic.create(keySignature.diatonicScale(), collection.stream().map(myNote -> myNote.getTone()));
-      } catch (Exception myException) {
-        System.out.println(myException.getMessage());
+      } catch (Exception exception) {
+        System.out.println(exception.getMessage());
       }
     if (scale.containsAll(collection.stream().map(myNote -> myNote.getTone()))) {
       for (Note myNote : collection)
@@ -701,8 +701,8 @@ public class ScoreModel {
               frameGroup.requestTicksVisible(ticks);
               audioModel.setSelectionStart(ticks);
             }
-          } catch (Exception myException) {
-            myException.printStackTrace();
+          } catch (Exception exception) {
+            exception.printStackTrace();
           }
           break;
         case 23: // ctrl + w

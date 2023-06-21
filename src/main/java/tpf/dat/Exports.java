@@ -82,8 +82,8 @@ public enum Exports {
       exportOptions.load(sourceTag);
     try {
       return encoding.putScore(getFormatFile(encoding, ""), sourceTag.title, score, exportOptions);
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
     return null;
   }
@@ -135,8 +135,8 @@ public enum Exports {
             try {
               BufferedImage bufferedImage = ImageConvert.apply(ImageIO.read(myOut), ImageConvert.makeWhiteTransparent(.5));
               ImageIO.write(bufferedImage, "PNG", filename.withExtension("alpha.png"));
-            } catch (Exception myException) {
-              myException.printStackTrace();
+            } catch (Exception exception) {
+              exception.printStackTrace();
             }
         }
         ExploreExternal.navigateTo(lyFile);

@@ -38,8 +38,8 @@ public class MusedataProgressBar implements MusedataVisitor {
       try {
         // AWTUtilities.setWindowOpaque(jFrame, false);
         // AWTUtilities.setWindowOpacity(jFrame, 0.75f);
-      } catch (Exception myException) {
-        myException.printStackTrace();
+      } catch (Exception exception) {
+        exception.printStackTrace();
       }
       jFrame.setVisible(true);
       jProgressBar.setMinimum(0);

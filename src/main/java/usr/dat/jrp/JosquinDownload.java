@@ -64,8 +64,8 @@ class JosquinDownload {
       Path myPath = FileSystems.getDefault().getPath(dst.getPath());
       Files.copy(myURL.openStream(), myPath, StandardCopyOption.REPLACE_EXISTING);
       System.out.println(" done.");
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
   }
 

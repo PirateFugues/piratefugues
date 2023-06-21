@@ -44,8 +44,8 @@ public class HeaderOverview extends OverviewHtml {
       Score myScore = ScoreIO.read(myTag);
       String myString = rowOf(myTag, myScore);
       append(myString);
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
   }
 

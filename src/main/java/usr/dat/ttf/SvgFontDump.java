@@ -55,8 +55,8 @@ class SvgFontDump {
           try {
             ImageIO.write(charImage(myString), "png", new File(myDir, String.format("%04x.png", (int) myChar)));
             myList.add(myChar);
-          } catch (Exception myException) {
-            myException.printStackTrace();
+          } catch (Exception exception) {
+            exception.printStackTrace();
           }
       }
     }

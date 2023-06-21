@@ -19,7 +19,7 @@ public class Tag implements Comparable<Tag> {
       return Tag.from( //
           Musedatas.of(string.substring(0, index)), //
           string.substring(index + 1));
-    } catch (Exception myException) {
+    } catch (Exception exception) {
       System.out.println("tag creation failed: " + string);
     }
     return null;

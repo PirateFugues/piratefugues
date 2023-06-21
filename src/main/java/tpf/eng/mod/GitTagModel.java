@@ -91,8 +91,8 @@ public final class GitTagModel extends SaveableTagModel {
       byte[] byteA = Files.readAllBytes(getGitScoreFile().toPath());
       byte[] byteB = Files.readAllBytes(sourceTag.file.toPath());
       System.out.println("SYNC? FILES EQUAL " + Arrays.equals(byteA, byteB));
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
   }
 
@@ -104,8 +104,8 @@ public final class GitTagModel extends SaveableTagModel {
     try {
       ScoreIO.write(getGitScoreFile(), myScore);
       git.manifest();
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
   }
 

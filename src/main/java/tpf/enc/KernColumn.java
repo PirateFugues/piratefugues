@@ -38,7 +38,7 @@ class KernColumn {
           myMeasure.toLowerCase(); // dummy to prevent warning
           try {
             modulus.set(abs % measure);
-          } catch (Exception myException) {
+          } catch (Exception exception) {
             throw new Exception("ticks " + modulus.get() + " vs. " + (abs % measure) + " at measure " + string + " absolute " + abs);
           }
         } else {
@@ -57,7 +57,7 @@ class KernColumn {
             boolean tie = tieMap.containsKey(myNote.getTone().pitch) && tieMap.get(myNote.getTone().pitch) == voice;
             try {
               scoreBuffer.put(myNote, tie, ticks, voice_offset + voice);
-            } catch (Exception myException) {
+            } catch (Exception exception) {
               scoreBuffer.untie(voice_offset + voice);
               scoreBuffer.put(myNote, tie, ticks, voice_offset + voice);
             }

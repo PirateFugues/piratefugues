@@ -44,8 +44,8 @@ public class MusedataBook extends Overview {
   protected void close() {
     try {
       lilypondWriter.toFile(file);
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
   }
 

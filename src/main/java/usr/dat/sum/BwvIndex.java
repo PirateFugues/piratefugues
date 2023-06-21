@@ -45,8 +45,8 @@ public class BwvIndex {
             bwv0 = getInt(myString.substring(beg + 5, end));
             bwv1 = bwv0;
           }
-        } catch (Exception myException) {
-          myException.printStackTrace();
+        } catch (Exception exception) {
+          exception.printStackTrace();
         }
         if (0 < bwv0 && 0 < bwv1) {
           // String myNew = String.format("%04d-%04d_%s", bwv0, bwv1, myMusedata.get2ndPart());

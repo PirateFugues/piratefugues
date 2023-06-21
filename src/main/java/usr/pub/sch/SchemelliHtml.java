@@ -191,8 +191,8 @@ class SchemelliHtml {
           boolean write = FileUtils.copyFileIfDifferent(mySrc, myDst);
           if (write)
             System.out.println(myDst);
-        } catch (Exception myException) {
-          myException.printStackTrace();
+        } catch (Exception exception) {
+          exception.printStackTrace();
         }
     }
     final File lyroot = new File("d:\\TPF_user\\_export\\schemelli", myTag.title);
@@ -204,8 +204,8 @@ class SchemelliHtml {
           boolean write = FileUtils.copyFileIfDifferent(mySrc, myDst);
           if (write)
             System.out.println(myDst);
-        } catch (Exception myException) {
-          myException.printStackTrace();
+        } catch (Exception exception) {
+          exception.printStackTrace();
         }
       else
         System.out.println("missing " + mySrc);
@@ -218,8 +218,8 @@ class SchemelliHtml {
           boolean write = FileUtils.copyFileIfDifferent(mySrc, myDst);
           if (write)
             System.out.println(myDst);
-        } catch (Exception myException) {
-          myException.printStackTrace();
+        } catch (Exception exception) {
+          exception.printStackTrace();
         }
       else
         System.out.println("missing " + mySrc);
@@ -235,8 +235,8 @@ class SchemelliHtml {
           boolean write = FileUtils.copyFileIfDifferent(mySrc, myDst);
           if (write)
             System.out.println(myDst);
-        } catch (Exception myException) {
-          myException.printStackTrace();
+        } catch (Exception exception) {
+          exception.printStackTrace();
         }
       }
     }

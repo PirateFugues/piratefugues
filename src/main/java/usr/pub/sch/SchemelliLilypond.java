@@ -31,8 +31,8 @@ public class SchemelliLilypond {
         File dst = new File(targ, String.format("pdf/sch0%d.pdf", index));
         FileUtils.copyFileIfDifferent(src, dst);
       }
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
   }
 

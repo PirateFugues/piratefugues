@@ -134,8 +134,8 @@ public abstract class StackBuilder extends ConditionBuilder implements Iterable<
     isComputing = true;
     try {
       stepForward(mouse_ticks, max_iteration);
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
     isComputing = false;
     continueComputing = false;

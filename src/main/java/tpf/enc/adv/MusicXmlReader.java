@@ -209,8 +209,8 @@ public class MusicXmlReader extends XmlReader {
     } else if (myToken.equals("measure")) {
       try {
         ticks = barLine.markAt(ticks, false);
-      } catch (Exception myException) {
-        log(myException.getMessage(), false);
+      } catch (Exception exception) {
+        log(exception.getMessage(), false);
       }
       log(String.format("measure count=%4d", barLine.getBarCount()), true);
     } else if (myToken.equals("direction")) { // this does not always imply dynamics, but also just <words>
@@ -263,7 +263,7 @@ public class MusicXmlReader extends XmlReader {
         int end = group.indexOf("\"", beg);
         try {
           myTempo.set(Float.parseFloat(group.substring(beg, end)));
-        } catch (Exception myException) {
+        } catch (Exception exception) {
           myScore.appendText(ticks, "tempo " + group.substring(beg, end), true);
           // System.out.println("tempo: " + myException.getMessage());
         }
@@ -280,10 +280,10 @@ public class MusicXmlReader extends XmlReader {
     if (Objects.nonNull(xmlNote.type) && !xmlNote.isGrace && xmlNote.hasTimeModification()) {
       try {
         quarter.set(Scalars.intValueExact(RationalScalar.of(xmlNote.duration, 4).divide(xmlNote.getCombinedFraction())));
-      } catch (Exception myException) {
+      } catch (Exception exception) {
         myScore.appendText(ticks, xmlNote.toInfoString(), true);
         xmlNote.step = null; // condemn note to become rest
-        log(xmlNote.getCombinedFraction() + " note discarded: " + myException.getMessage(), false);
+        log(xmlNote.getCombinedFraction() + " note discarded: " + exception.getMessage(), false);
       }
     }
     if (xmlNote.isRest()) {
@@ -295,8 +295,8 @@ public class MusicXmlReader extends XmlReader {
           if (Objects.nonNull(xmlNote.type) && !xmlNote.isGrace)
             try {
               quarter.set(Scalars.intValueExact(RationalScalar.of(xmlNote.duration, 4).divide(xmlNote.getCombinedFraction())));
-            } catch (Exception myException) {
-              log(myException.getMessage(), false);
+            } catch (Exception exception) {
+              log(exception.getMessage(), false);
             }
           if (xmlNote.isChord) {
             myScore.appendText(ticks, xmlNote.toInfoString(), true);
@@ -323,14 +323,14 @@ public class MusicXmlReader extends XmlReader {
                     break;
                   }
                   log("grace " + graceNote + " to " + myNote + " => " + xmlNote.ornament, true);
-                } catch (Exception myException) {
-                  log(myException.getMessage(), false);
+                } catch (Exception exception) {
+                  log(exception.getMessage(), false);
                 }
               }
               try {
                 scoreBuffer.put(xmlNote.toNote(), xmlNote.tie, ticks, xmlNote.voice);
-              } catch (Exception myException) {
-                log(myException.getMessage(), false);
+              } catch (Exception exception) {
+                log(exception.getMessage(), false);
                 log("untie", false);
                 scoreBuffer.untie(xmlNote.voice);
                 try {
@@ -350,8 +350,8 @@ public class MusicXmlReader extends XmlReader {
             }
             graceNote = null;
           }
-        } catch (Exception myException) {
-          myException.printStackTrace();
+        } catch (Exception exception) {
+          exception.printStackTrace();
         }
       // fi: note is hidden
     }

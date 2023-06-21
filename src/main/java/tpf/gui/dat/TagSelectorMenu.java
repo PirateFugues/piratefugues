@@ -160,8 +160,8 @@ public class TagSelectorMenu extends StandardMenu {
               stringBuilder.append("git=" + GitTagModels.gitDirectoryExists(tag));
               jMenuItem.setToolTipText(stringBuilder.toString());
             }
-          } catch (Exception myException) {
-            myException.printStackTrace();
+          } catch (Exception exception) {
+            exception.printStackTrace();
           }
         }).start();
       }

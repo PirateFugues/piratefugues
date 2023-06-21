@@ -68,8 +68,8 @@ public class DisplayConfiguration {
       bundleInfo = BundleInfo.valueOf(manager.getString(myKey + "bundleInfo", "" + bundleInfo));
       lyricsFont = LyricsFonts.valueOf(manager.getString(myKey + "lyricsFont", LyricsFonts.getDefault().toString()));
       staffTerminator = StaffTerminators.valueOfSafe(manager.getString(myKey + "staffTerminator", "none"));
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
     beamDepth = manager.getInteger(myKey + "beamDepth", beamDepth);
     stemHeight = manager.getInteger(myKey + "stemHeight", stemHeight);
@@ -148,8 +148,8 @@ public class DisplayConfiguration {
       public void run() {
         try {
           Thread.sleep(1600);
-        } catch (Exception myException) {
-          myException.printStackTrace();
+        } catch (Exception exception) {
+          exception.printStackTrace();
         }
         deque.poll();
         String myTitle = getDequeString();

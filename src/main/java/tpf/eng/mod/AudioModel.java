@@ -129,8 +129,8 @@ public class AudioModel {
     dynamics = myManager.getBoolean(head + "dynamics", dynamics);
     try {
       master = Dynamics.valueOf(myManager.getString(head + "master", master.toString()));
-    } catch (Exception myException) {
-      System.out.println(myException);
+    } catch (Exception exception) {
+      System.out.println(exception);
     }
     {
       chordVelocity = -16 * Math.min(Math.max(0, 4 - scoreModel.myScore.voices()), 2);

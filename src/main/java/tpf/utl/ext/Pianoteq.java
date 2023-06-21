@@ -74,8 +74,8 @@ public class Pianoteq {
       }
       int index = string.indexOf("--");
       return string.substring(0, index).trim();
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
     return null;
   }

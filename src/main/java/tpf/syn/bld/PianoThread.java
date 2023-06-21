@@ -1,6 +1,7 @@
 // code by jph
 package tpf.syn.bld;
 
+import sys.ThreadSleep;
 import tpf.eng.mod.ScoreModel;
 
 public abstract class PianoThread {

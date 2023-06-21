@@ -22,7 +22,7 @@ import tpf.dat.Tag;
         try {
           // Score myScore =
           ScoreIO.read(tag);
-        } catch (Exception myException) {
+        } catch (Exception exception) {
           System.out.println(tag.file);
           Filename filename = new Filename(tag.file);
           File dest = filename.withExtension(filename.extension() + "_");

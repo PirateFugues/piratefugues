@@ -81,8 +81,8 @@ abstract class ImportDialog implements PropertyChangeListener {
                 stringBuffer.append("mode: " + score.keyMode + '\n');
               stringBuffer.append("meter: " + score.getMeter() + "\n");
               stringBuffer.append(score.division + "\n");
-            } catch (Exception myException) {
-              stringBuffer.append(myException.getMessage());
+            } catch (Exception exception) {
+              stringBuffer.append(exception.getMessage());
             }
             jTextArea.setText(stringBuffer.toString());
           }

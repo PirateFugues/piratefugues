@@ -87,8 +87,8 @@ class ZipFormat extends AbstractFormat implements DiatonicPrecision {
         ZipDirectory.of(directory, filename.withExtension("zip"));
         System.out.println("delete files in " + directory);
         DeleteDirectoryWrap.of(directory, 1, max_count);
-      } catch (Exception myException) {
-        myException.printStackTrace();
+      } catch (Exception exception) {
+        exception.printStackTrace();
       }
   }
 

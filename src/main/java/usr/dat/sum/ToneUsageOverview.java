@@ -62,8 +62,8 @@ public class ToneUsageOverview extends OverviewHtml {
       // myDiatonicEntry.increment(myNote);
       add(myTotal, myScore.keySignature, myDiatonicEntry);
       add(myLocal, myScore.keySignature, myDiatonicEntry);
-    } catch (Exception myException) {
-      System.out.println(myException);
+    } catch (Exception exception) {
+      System.out.println(exception);
     }
     List<Tag> myList = myTag.musedata.getTagStream().collect(Collectors.toList());
     if (myTag.equals(myList.get(myList.size() - 1))) {

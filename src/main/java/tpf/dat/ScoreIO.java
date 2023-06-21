@@ -20,8 +20,8 @@ public class ScoreIO {
       score = encoding.getScore(tag.file);
       TagDatabases.report(tag, score);
       return score;
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
     throw new RuntimeException("fail " + tag);
   }

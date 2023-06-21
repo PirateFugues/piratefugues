@@ -46,8 +46,8 @@ public class Git {
   public static String version() {
     try {
       return static_process(new ProcessBuilder(getExecutable(), "--version"));
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
     return null;
   }

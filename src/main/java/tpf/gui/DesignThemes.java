@@ -8,9 +8,6 @@ import java.util.Arrays;
 import java.util.List;
 
 import ch.alpine.bridge.ref.util.ObjectProperties;
-
-// import javax.xml.bind.JAXB;
-
 import sys.Filename;
 import sys.Filenames;
 import tpf.cfg.LocalStatic;
@@ -36,9 +33,8 @@ public class DesignThemes {
     DesignTheme designTheme = new DesignTheme();
     try {
       ObjectProperties.load(designTheme, getFile(string));
-      // return JAXB.unmarshal(, DesignTheme.class);
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
     return designTheme;
   }
@@ -49,7 +45,6 @@ public class DesignThemes {
     } catch (IOException e) {
       e.printStackTrace();
     }
-    // JAXB.marshal(designTheme, getFile(designTheme.string));
   }
 
   public static File delete(DesignTheme designTheme) {

@@ -39,9 +39,9 @@ class MetaDump extends Overview {
       htmlUtf8.append("<td>" + myScore.process);
       htmlUtf8.append("<td>" + myScore.voices());
       htmlUtf8.append("<td>" + myScore.keySignature);
-    } catch (Exception myException) {
-      myException.printStackTrace();
-      htmlUtf8.append("<td bgcolor='#ffa0a0'>" + myException.getMessage());
+    } catch (Exception exception) {
+      exception.printStackTrace();
+      htmlUtf8.append("<td bgcolor='#ffa0a0'>" + exception.getMessage());
     }
     htmlUtf8.append("</tr>\n");
   }

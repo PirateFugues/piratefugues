@@ -78,8 +78,8 @@ public abstract class ControlBPM {
           if (string != null)
             try {
               setBPM(Float.parseFloat(string));
-            } catch (Exception myException) {
-              myException.printStackTrace();
+            } catch (Exception exception) {
+              exception.printStackTrace();
             }
           break;
         }

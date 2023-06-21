@@ -74,8 +74,8 @@ public class Manager {
             remark.add(myString.substring(1).trim());
         }
       }
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
   }
 
@@ -133,8 +133,8 @@ public class Manager {
   public boolean getBoolean(String string, boolean myBoolean) {
     try {
       return Boolean.parseBoolean(properties.getProperty(string).trim());
-    } catch (Exception myException) {
-      error(string, myException);
+    } catch (Exception exception) {
+      error(string, exception);
     }
     return myBoolean;
   }
@@ -142,8 +142,8 @@ public class Manager {
   public int getInteger(String string, int myInteger) {
     try {
       return Integer.parseInt(properties.getProperty(string).trim());
-    } catch (Exception myException) {
-      error(string, myException);
+    } catch (Exception exception) {
+      error(string, exception);
     }
     return myInteger;
   }
@@ -151,8 +151,8 @@ public class Manager {
   public long getLong(String string, long myLong) {
     try {
       return Long.parseLong(properties.getProperty(string).trim());
-    } catch (Exception myException) {
-      error(string, myException);
+    } catch (Exception exception) {
+      error(string, exception);
     }
     return myLong;
   }
@@ -160,8 +160,8 @@ public class Manager {
   public float getFloat(String string, float myFloat) {
     try {
       return Float.parseFloat(properties.getProperty(string).trim());
-    } catch (Exception myException) {
-      error(string, myException);
+    } catch (Exception exception) {
+      error(string, exception);
     }
     return myFloat;
   }
@@ -169,8 +169,8 @@ public class Manager {
   public double getDouble(String string, double myDouble) {
     try {
       return Double.parseDouble(properties.getProperty(string).trim());
-    } catch (Exception myException) {
-      error(string, myException);
+    } catch (Exception exception) {
+      error(string, exception);
     }
     return myDouble;
   }
@@ -180,8 +180,8 @@ public class Manager {
       if (properties.getProperty(string) == null)
         throw new Exception("null");
       return properties.getProperty(string).trim();
-    } catch (Exception myException) {
-      error(string, myException);
+    } catch (Exception exception) {
+      error(string, exception);
     }
     return myDefault.trim();
   }
@@ -203,8 +203,8 @@ public class Manager {
         string = myStringTokenizer.nextToken();
         try {
           list.add(Integer.parseInt(string));
-        } catch (Exception myException) {
-          error(string, myException);
+        } catch (Exception exception) {
+          error(string, exception);
           myBoolean = false;
         }
       }
@@ -219,17 +219,17 @@ public class Manager {
     List<Integer> list = getListInteger(string, new ArrayList<>());
     try {
       return new Dimension(list.get(0), list.get(1));
-    } catch (Exception myException) {
-      error(string, myException);
+    } catch (Exception exception) {
+      error(string, exception);
     }
     return myDimension;
   }
 
   static Set<String> error = new HashSet<>();
 
-  private void error(String string, Exception myException) {
+  private void error(String string, Exception exception) {
     if (debug_display && error.add(string)) {
-      System.out.println(string + '@' + file + " error: " + myException);
+      System.out.println(string + '@' + file + " error: " + exception);
       // myException.printStackTrace();
     }
   }

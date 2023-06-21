@@ -176,9 +176,9 @@ public class KernFormat extends AbstractFormat implements //
         for (int myInt : kernColumn.sortedSet)
           try {
             entry.set((ticks_offset + myInt) % measure);
-          } catch (Exception myException) {
+          } catch (Exception exception) {
             // this is usually not severe
-            new Exception("measures are irregular intervals " + measure + ": " + myException.getMessage()).printStackTrace();
+            new Exception("measures are irregular intervals " + measure + ": " + exception.getMessage()).printStackTrace();
           }
         if (0 < kernColumn.ticks)
           ticks.set(kernColumn.ticks);

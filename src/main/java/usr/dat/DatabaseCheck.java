@@ -87,8 +87,8 @@ class DatabaseCheck implements MusedataVisitor {
           System.out.println(myTag + " <---");
           // Score myScore =
           ScoreIO.read(myTag);
-        } catch (Exception myException) {
-          myException.printStackTrace();
+        } catch (Exception exception) {
+          exception.printStackTrace();
           flag = false;
           System.out.println("stop at " + myTag + " " + myTag.getEncoding());
         }

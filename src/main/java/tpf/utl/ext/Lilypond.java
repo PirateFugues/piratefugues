@@ -194,8 +194,8 @@ public class Lilypond {
     ProcessManager processManager = new ProcessManager(new ProcessBuilder(list));
     try {
       processManager.executeSafeWaitFor(lyFile);
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
     // myProcessBuilder.redirectError(myFilename.withExtension("log"));
   }

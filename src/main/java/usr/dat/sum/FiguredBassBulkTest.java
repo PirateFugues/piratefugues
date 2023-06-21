@@ -19,8 +19,8 @@ class FiguredBassBulkTest {
             System.out.println(" " + myTag);
             try {
               ScoreIO.read(myTag);
-            } catch (Exception myException) {
-              myException.printStackTrace();
+            } catch (Exception exception) {
+              exception.printStackTrace();
             }
           }
         }

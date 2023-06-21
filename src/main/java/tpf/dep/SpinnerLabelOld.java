@@ -279,8 +279,8 @@ public class SpinnerLabelOld<Type> {
   public void setValueSafe(Type myType) {
     try {
       setValue(myType);
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
       if (!myList.isEmpty())
         setValue(myList.get(0));
     }

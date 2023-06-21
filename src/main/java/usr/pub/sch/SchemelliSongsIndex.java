@@ -63,7 +63,7 @@ class SchemelliSongsIndex {
           comparePress(index, myScoreBwv.voices.get(1), myScoreTow.voices.get(3), "TOW3");
         }
       }
-    } catch (Exception myException) {
+    } catch (Exception exception) {
       // myException.printStackTrace();
       System.out.println(index + " === missing");
     }

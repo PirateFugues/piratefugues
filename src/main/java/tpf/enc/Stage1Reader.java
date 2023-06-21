@@ -124,7 +124,7 @@ class Stage1Reader extends StageReader {
               boolean tie = 7 < string.length() && string.charAt(7) == '-';
               try {
                 scoreBuffer.put(note, tie, ticks * score.measure() / measure, voice + voice_offset);
-              } catch (Exception myException) {
+              } catch (Exception exception) {
                 scoreBuffer.untie(voice + voice_offset);
                 scoreBuffer.put(note, tie, ticks * score.measure() / measure, voice + voice_offset);
                 // try {

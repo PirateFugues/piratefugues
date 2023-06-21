@@ -35,8 +35,8 @@ public class StatusSelector extends ParetoSelector {
       try {
         active = list.get(0);
         active = list.get(manager.getInteger("Active", 0));
-      } catch (Exception myException) {
-        myException.printStackTrace();
+      } catch (Exception exception) {
+        exception.printStackTrace();
       }
   }
 

@@ -111,8 +111,8 @@ public class HauptwerkOrgan extends VirtualStudio {
       MidiLive.sendNrpnAndData(nrpn_channel, nrpn, 0);
       try {
         Thread.sleep(3);
-      } catch (Exception myException) {
-        myException.printStackTrace();
+      } catch (Exception exception) {
+        exception.printStackTrace();
       }
     });
   }

@@ -155,8 +155,8 @@ class LilypondFontPane<Type extends NotationFont> {
       File myFile = new File(root, apx + "res_" + prefix + myTriple.get(1).substring(0, 0) + "" + myTriple.get(2) + ".png");
       ImageIO.write(myBufferedImage, "png", myFile);
       System.out.println(" width " + myBufferedImage.getWidth() + " " + prefix);
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
   }
 

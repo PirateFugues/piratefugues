@@ -41,14 +41,14 @@ class NativeReader {
     score.keySignature = KeySignature.fromType(manager.getInteger("Score.KeySignature", score.keySignature.type()));
     try {
       score.keyMode = KeyMode.valueOf(manager.getString("Score.KeyMode", score.keyMode.toString()));
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
     score.quarter = manager.getInteger("Score.Quarter", score.quarter);
     try {
       score.atom = Scalars.fromString(manager.getString("Score.Atom", score.atom.toString()));
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
     score.division = new Division(manager.getListInteger("Score.Division", Division.FALLBACK.getList()));
     score.period = manager.getInteger("Score.Period", score.period);
@@ -61,8 +61,8 @@ class NativeReader {
         try {
           myVoice.clef = Clef.valueOf(manager.getString(myKey + "Clef", "TREBLE"));
           // myVoice.myStem = Stem.valueOf(myManager.getString(myKey + "Stem", "UP"));
-        } catch (Exception myException) {
-          myException.printStackTrace();
+        } catch (Exception exception) {
+          exception.printStackTrace();
         }
         myVoice.channel = manager.getInteger(myKey + "Channel", myVoice.channel);
         score.voices.add(myVoice);
@@ -128,8 +128,8 @@ class NativeReader {
         } else //
         if (myKey.startsWith("Text@"))
           score.text.put(Integer.parseInt(myKey.substring(5)), myValue);
-      } catch (Exception myException) {
-        myException.printStackTrace();
+      } catch (Exception exception) {
+        exception.printStackTrace();
       }
     // like all formats: voices are guaranteed to be flattened (assumed by Conditioner)
     for (Voice myVoice : score.voices)

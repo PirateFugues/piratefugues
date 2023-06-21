@@ -98,8 +98,8 @@ class SchemelliHeader {
       ImageIO.write(mySchemelliHeader.produce("Feedback"), "png", new File(sub, "feedback.png"));
       ImageIO.write(mySchemelliHeader.produce("Breitkopf Fraktur"), "png", new File(sub, "breitkopf-fraktur.png"));
       // ImageIO.write(mySchemelliHeader.produce("Chor"), "png", new File(SchemelliHtml.root, "images/inst.chor_large.png"));
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
   }
 }

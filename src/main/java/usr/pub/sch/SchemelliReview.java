@@ -30,8 +30,8 @@ public class SchemelliReview {
     try {
       final File myFile = new File(LocalStatic.getExportBranch("books"), myMusedata.get2ndPart() + ".ly");
       myLilypondWriter.toFile(myFile);
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
   }
 }

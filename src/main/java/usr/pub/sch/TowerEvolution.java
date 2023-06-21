@@ -175,8 +175,8 @@ class TowerEvolution {
         myTower.stackBuilder.stack_push(myTower.createFromFilter());
         myScoreModel.towerBuilder.abort_on = 32000;
         myScoreModel.towerBuilder.blockForward(Integer.MIN_VALUE, null);
-      } catch (Exception myException) {
-        myException.printStackTrace();
+      } catch (Exception exception) {
+        exception.printStackTrace();
       }
     }
     // ---
@@ -213,8 +213,8 @@ class TowerEvolution {
             if (myVoiceModel.myInlayMap.isEmpty())
               myRepertoireModel.factor(myVoiceModel.voice); // this flattens
         }
-      } catch (Exception myException) {
-        myException.printStackTrace();
+      } catch (Exception exception) {
+        exception.printStackTrace();
       }
       Scalar fraction = RationalScalar.of(count * ticks_unit, subsize);
       int left = Math.max(0, (mouse_ticks - Floor.intValueExact(head.multiply(RealScalar.of(myScore.measure())))) * ticks_unit + Round.intValueExact(fraction));

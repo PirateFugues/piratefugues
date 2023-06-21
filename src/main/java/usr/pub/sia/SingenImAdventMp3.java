@@ -27,8 +27,8 @@ enum SingenImAdventMp3 {
       boolean write = FileUtils.copyFileIfDifferent(mySrc, myDst);
       if (write)
         System.out.println(myDst);
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
   }
 

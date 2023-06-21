@@ -22,7 +22,7 @@ public class VirtualStudios {
       if (file.isDirectory() && !file.getName().endsWith("_"))
         try {
           list.add(HauptwerkOrgan.fromDirectory(file));
-        } catch (Exception myException) {
+        } catch (Exception exception) {
           System.out.println("not valid: " + file);
         }
   }

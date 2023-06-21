@@ -62,8 +62,8 @@ public class VoiceModel {
               if (0 < sleep) // might be negative if there is lag
                 try {
                   Thread.sleep(sleep);
-                } catch (Exception myException) {
-                  myException.printStackTrace();
+                } catch (Exception exception) {
+                  exception.printStackTrace();
                 }
             }
           }
@@ -191,8 +191,8 @@ public class VoiceModel {
             try {
               long myLong = (long) (scoreModel.myScore.seconds(myNote.getTicks()) * 1000);
               Thread.sleep(Math.min(myLong, 800));
-            } catch (Exception myException) {
-              myException.printStackTrace();
+            } catch (Exception exception) {
+              exception.printStackTrace();
             }
             if (playLive_final == scoreModel.playbackModel.playLive_index)
               scoreModel.playbackModel.restoreSilence();

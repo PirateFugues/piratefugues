@@ -72,15 +72,15 @@ class MusedataReader extends AbstractFormat implements KeyModeDatabaseRequest, T
                 if (scoreBuffer.isFreeAt(ticks, voice))
                   try {
                     scoreBuffer.put(note, string.charAt(8) == '-', ticks, voice);
-                  } catch (Exception myException) {
+                  } catch (Exception exception) {
                     try {
                       /** when ties connect notes from different voices they have to be dropped */
                       scoreBuffer.untie(voice);
                       scoreBuffer.put(note, string.charAt(8) == '-', ticks, voice);
                       score.appendText(ticks, "tie miss", true);
                     } catch (Exception myException2) {
-                      System.out.println("problem in line=" + line_count + " " + string + " " + myException.getMessage());
-                      throw new RuntimeException(myException.getMessage());
+                      System.out.println("problem in line=" + line_count + " " + string + " " + exception.getMessage());
+                      throw new RuntimeException(exception.getMessage());
                     }
                   }
                 else {
