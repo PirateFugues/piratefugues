@@ -5,7 +5,7 @@ import java.io.File;
 import ch.alpine.bridge.io.HtmlUtf8;
 import sys.DesktopHelper;
 import sys.mat.IntRange;
-import tpf.Local;
+import tpf.cfg.Local;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;

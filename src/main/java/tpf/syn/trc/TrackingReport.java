@@ -5,7 +5,7 @@ import java.io.File;
 import java.util.NavigableMap;
 
 import ch.alpine.bridge.io.HtmlUtf8;
-import tpf.Local;
+import tpf.cfg.Local;
 import tpf.prj.bas.TrackingBase;
 
 public class TrackingReport {

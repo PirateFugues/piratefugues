@@ -16,7 +16,7 @@ import java.util.TreeSet;
 
 import sys.Filename;
 import tpf.HcSvntDracones;
-import tpf.Local;
+import tpf.cfg.Local;
 import tpf.dat.ImportFileFilter;
 import tpf.dat.Musedata;
 import tpf.dat.Tag;

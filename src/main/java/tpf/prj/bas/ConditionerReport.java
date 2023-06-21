@@ -7,7 +7,7 @@ import ch.alpine.bridge.io.HtmlUtf8;
 import eng.Division;
 import sys.mat.IntRange;
 import sys.mat.PartitionMap;
-import tpf.Local;
+import tpf.cfg.Local;
 import tpf.dat.Musedata;
 
 public class ConditionerReport {

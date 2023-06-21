@@ -34,7 +34,7 @@ import eng.ScoreEntry;
 import sys.col.Colors;
 import sys.gui.MouseUtil;
 import sys.mat.IntRange;
-import tpf.GlobalSwitch;
+import tpf.cfg.GlobalSwitch;
 import tpf.dep.Score;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.ttf.LyricsFont;

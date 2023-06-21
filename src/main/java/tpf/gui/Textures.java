@@ -19,10 +19,10 @@ import javax.swing.JPopupMenu;
 import ch.alpine.tensor.io.ResourceData;
 import sys.Filename;
 import sys.gui.ComponentFactory;
-import tpf.GlobalSwitch;
-import tpf.Local;
-import tpf.LocalStatic;
 import tpf.Manager;
+import tpf.cfg.GlobalSwitch;
+import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.plg.AbstractPlugin;
 import tpf.plg.Plugin;
 
@@ -37,8 +37,8 @@ public class Textures {
 
   // ---
   final Manager manager = Local.GLOBAL.getUserManager(getClass());
-  final File root = LocalStatic.INSTANCE.getBranch("texture");
-  final File root_icons = LocalStatic.INSTANCE.getBranch("texture_icons");
+  final File root = LocalStatic.getBranch("texture");
+  final File root_icons = LocalStatic.getBranch("texture_icons");
 
   /** generates icons for texture images for preview in menu */
   void generateTextureIcons() {

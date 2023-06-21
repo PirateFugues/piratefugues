@@ -1,4 +1,4 @@
-package tpf;
+package tpf.cfg;
 
 import java.io.File;
 import java.util.Arrays;
@@ -7,13 +7,14 @@ import java.util.List;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.ref.util.DialogFieldsEditor;
 import ch.alpine.tensor.ext.DeleteDirectory;
+import tpf.Manager;
 
 @ReflectionMarker
 public class Local {
-  public static final Local GLOBAL = LocalStatic.INSTANCE.resourceLocator.tryLoad(new Local());
+  public static final Local GLOBAL = LocalStatic.resourceLocator().tryLoad(new Local());
   // ---
-  public final BaseDirectory database = new BaseDirectory();
-  public final BaseDirectory scores = new BaseDirectory();
+  public final ScoreDirectory database = new ScoreDirectory();
+  public final ScoreDirectory scores = new ScoreDirectory();
   // ---
   public File git;
   public File lilypond;
@@ -30,22 +31,22 @@ public class Local {
   }
 
   public Manager getUserManager(String string) {
-    return new Manager(new File(LocalStatic.INSTANCE.getBranch("properties"), string + ".properties"));
+    return new Manager(new File(LocalStatic.getBranch("properties"), string + ".properties"));
   }
 
   public Manager getUserManager(Class<?> cls) {
-    return new Manager(LocalStatic.INSTANCE.getBranch("properties"), cls);
+    return new Manager(LocalStatic.getBranch("properties"), cls);
   }
 
   public File getExportBranch(String string) {
-    File file = new File(LocalStatic.INSTANCE.getBranch("export"), string);
+    File file = new File(LocalStatic.getBranch("export"), string);
     file.mkdir();
     return file;
   }
 
   public File getProcessFile(Class<?> cls) {
     String myString = String.format("%08x_%s.all", System.nanoTime(), cls.getCanonicalName());
-    File myFile = new File(LocalStatic.INSTANCE.getBranch("process"), myString);
+    File myFile = new File(LocalStatic.getBranch("process"), myString);
     myFile.deleteOnExit();
     return myFile;
   }
@@ -66,7 +67,7 @@ public class Local {
   }
 
   private static File dumpOfMax(Class<?> cls, final int max) {
-    File myFile = new File(LocalStatic.INSTANCE.getBranch("dump"), cls.getSimpleName());
+    File myFile = new File(LocalStatic.getBranch("dump"), cls.getSimpleName());
     try {
       System.out.println("deleted " + DeleteDirectory.of(myFile, 1, max).fileCount());
     } catch (Exception exception) {
@@ -78,7 +79,7 @@ public class Local {
 
   public static boolean check() {
     if (!GLOBAL.isValid())
-      DialogFieldsEditor.show(null, GLOBAL, null, true, LocalStatic.INSTANCE.resourceLocator::trySave);
+      DialogFieldsEditor.show(null, GLOBAL, null, true, LocalStatic.resourceLocator()::trySave);
     return GLOBAL.isValid();
   }
 }

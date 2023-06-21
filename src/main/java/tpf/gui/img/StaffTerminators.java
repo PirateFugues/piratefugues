@@ -13,13 +13,13 @@ import javax.imageio.ImageIO;
 
 import sys.Filename;
 import sys.Filenames;
-import tpf.LocalStatic;
+import tpf.cfg.LocalStatic;
 
 public class StaffTerminators {
   private static final Map<String, StaffTerminator> map = new LinkedHashMap<>();
   static {
     put(StaffTerminator.default_instance);
-    File root = LocalStatic.INSTANCE.getBranch("terminators");
+    File root = LocalStatic.getBranch("terminators");
     for (Filename filename : Filenames.listFiles(root, Arrays.asList("png"))) {
       try {
         BufferedImage bufferedImage = ImageIO.read(filename.file());

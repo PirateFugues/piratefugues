@@ -5,7 +5,7 @@ import java.io.File;
 import java.util.List;
 
 import ch.alpine.bridge.io.HtmlUtf8;
-import tpf.Local;
+import tpf.cfg.Local;
 
 /** produces html page with canon contents */
 public class CanonListing {

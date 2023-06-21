@@ -28,8 +28,8 @@ import ch.alpine.bridge.awt.ScreenRectangle;
 import sys.dat.CharsetGerman;
 import sys.gui.ComponentFactory;
 import sys.gui.WindowAncestor;
-import tpf.Local;
 import tpf.Manager;
+import tpf.cfg.Local;
 
 public abstract class StringInputDialog {
   // ObjProp: window bounds

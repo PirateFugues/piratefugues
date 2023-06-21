@@ -8,13 +8,13 @@ import javax.swing.JComponent;
 
 import sys.gui.ActionLabel;
 import sys.gui.ComponentFactory;
-import tpf.LocalStatics;
+import tpf.cfg.LocalStatic;
 import tpf.dat.MusedataVisitor;
 
 public class PirateLogo {
   final MeerkatLabel meerkatLabel = new MeerkatLabel();
   ActionLabel actionLabel = new ActionLabel( //
-      "cover/pics.tpf_0.png", "cover/pics.tpf_1.png", LocalStatics.getCredits(), LocalStatics.getLink());
+      "cover/pics.tpf_0.png", "cover/pics.tpf_1.png", LocalStatic.getCredits(), LocalStatic.getLink());
   PirateBar pirateBar = new PirateBar();
 
   public PirateLogo() {

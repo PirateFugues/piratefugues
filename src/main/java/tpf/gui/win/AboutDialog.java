@@ -17,10 +17,10 @@ import javax.swing.JTextArea;
 import javax.swing.WindowConstants;
 
 import sys.gui.ComponentFactory;
-import tpf.Local;
-import tpf.LocalStatics;
 import tpf.Manager;
 import tpf.ThePirateFugues;
+import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.gui.DecorativePanel;
 
 public class AboutDialog {
@@ -46,8 +46,8 @@ public class AboutDialog {
       container.add("West", meerkatLabel.jLabel);
     }
     StringBuilder stringBuilder = new StringBuilder();
-    stringBuilder.append(LocalStatics.getCredits() + '\n');
-    stringBuilder.append(LocalStatics.getLink() + '\n');
+    stringBuilder.append(LocalStatic.getCredits() + '\n');
+    stringBuilder.append(LocalStatic.getLink() + '\n');
     // stringBuilder.append("package timestamp: " + BuildInfo.INSTANCE.getTimestamp()); // + "\n"
     JTextArea jTextArea = new JTextArea();
     jTextArea.setFont(new Font(Font.DIALOG, Font.BOLD, 14));

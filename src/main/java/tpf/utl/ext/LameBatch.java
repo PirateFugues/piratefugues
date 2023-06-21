@@ -9,7 +9,7 @@ import java.util.Arrays;
 import sys.OperatingSystem;
 import sys.ProcessManager;
 import sys.dat.CharsetGerman;
-import tpf.Local;
+import tpf.cfg.Local;
 import tpf.dep.Score;
 
 /** LAME 64bits version 3.99.5 (http://lame.sf.net) */

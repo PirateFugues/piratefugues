@@ -3,7 +3,7 @@ package usr.ana;
 
 import java.io.File;
 
-import tpf.Local;
+import tpf.cfg.Local;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dep.Score;

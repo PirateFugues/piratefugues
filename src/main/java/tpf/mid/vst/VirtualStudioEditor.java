@@ -20,8 +20,8 @@ import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.awt.ScreenRectangle;
 import sys.gui.ComponentFactory;
-import tpf.Local;
 import tpf.Manager;
+import tpf.cfg.Local;
 
 abstract class VirtualStudioEditor {
   // BEGIN: manage the editors

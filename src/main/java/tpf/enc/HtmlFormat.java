@@ -12,7 +12,7 @@ import eng.Voice;
 import sys.col.Colors;
 import sys.gui.ImageExport;
 import sys.mat.IntRange;
-import tpf.LocalStatics;
+import tpf.cfg.LocalStatic;
 import tpf.dep.Score;
 import tpf.gui.Offscreen;
 import tpf.plg.Plugin;
@@ -45,7 +45,7 @@ class HtmlFormat extends AbstractFormat {
       htmlUtf8.append("<h2>" + score.title + "</h2>\n");
       htmlUtf8.append("<p>" + score.comment + "</p>\n");
       htmlUtf8.append("<img src=\"material.png\">\n");
-      htmlUtf8.append("<p>exported by <a href=\"" + LocalStatics.getLink() + "\" target=\"_top\">The Pirate Fugues</a></p>\n");
+      htmlUtf8.append("<p>exported by <a href=\"" + LocalStatic.getLink() + "\" target=\"_top\">The Pirate Fugues</a></p>\n");
     }
     try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(file, "score.html"))) {
       htmlUtf8.append("<p>");

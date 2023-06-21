@@ -7,8 +7,8 @@ import java.util.SortedMap;
 import java.util.TreeMap;
 
 import ch.alpine.bridge.io.HtmlUtf8;
-import tpf.GlobalSwitch;
-import tpf.Local;
+import tpf.cfg.GlobalSwitch;
+import tpf.cfg.Local;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;

@@ -3,7 +3,7 @@ package tpf.utl;
 
 import java.io.File;
 
-import tpf.GlobalSwitch;
+import tpf.cfg.GlobalSwitch;
 
 public class ExploreExternal {
   /** prevents folders to open multiple times */

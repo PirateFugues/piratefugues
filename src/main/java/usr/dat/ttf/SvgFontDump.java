@@ -22,7 +22,7 @@ import sys.col.Colors;
 import sys.gui.GlyphLayout2;
 import sys.mat.IntRange;
 import sys.svg.SvgFont;
-import tpf.Local;
+import tpf.cfg.Local;
 import tpf.gui.ttf.NotationFont;
 import tpf.gui.ttf.NotationFonts;
 

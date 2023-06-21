@@ -2,7 +2,7 @@ package usr.pub.sch;
 
 import java.io.File;
 
-import tpf.Local;
+import tpf.cfg.Local;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;

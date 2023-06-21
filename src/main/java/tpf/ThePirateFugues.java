@@ -18,6 +18,8 @@ import sys.SpecialDate;
 import sys.gui.ComponentFactory;
 import sys.gui.SplashScreen;
 import sys.gui.StandardMenu;
+import tpf.cfg.GlobalSwitch;
+import tpf.cfg.Local;
 import tpf.dat.CanonBuilder;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;
@@ -25,6 +27,7 @@ import tpf.dat.Tag;
 import tpf.dat.TransferHandlerImport;
 import tpf.eng.mod.TagModel;
 import tpf.eng.sub.SaveSubscriber;
+import tpf.gui.ConfigurationMenu;
 import tpf.gui.DesignThemeBuilder;
 import tpf.gui.DesignThemes;
 import tpf.gui.GlobalInfoMenu;
@@ -115,7 +118,7 @@ public class ThePirateFugues extends ToolbarFrame {
       jToolBar.add(virtualStudioChooser.jPanel);
     }
     jToolBar.addSeparator();
-    createColumn(jButtonExit, GlobalSwitchMenu.createJButton());
+    createColumn(jButtonExit, ConfigurationMenu.createJButton());
     jFrame.setAlwaysOnTop(GlobalSwitch.GLOBAL.rootAlwaysOnTop);
     // GlobalSwitch.rootAlwaysOnTop.subscriberList.add(myBoolean -> jFrame.setAlwaysOnTop(myBoolean));
     jFrame.setTransferHandler(new TransferHandlerImport());

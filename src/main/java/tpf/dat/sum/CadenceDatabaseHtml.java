@@ -5,8 +5,8 @@ import java.io.File;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import eng.KeyMode;
-import tpf.GlobalSwitch;
-import tpf.Local;
+import tpf.cfg.GlobalSwitch;
+import tpf.cfg.Local;
 import tpf.dat.cad.CadenceDatabase;
 import tpf.dat.cad.CadenceSheaf;
 

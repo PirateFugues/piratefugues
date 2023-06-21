@@ -13,7 +13,7 @@ import java.nio.charset.StandardCharsets;
 import javax.swing.ImageIcon;
 
 import sys.gui.ComponentFactory;
-import tpf.GlobalSwitch;
+import tpf.cfg.GlobalSwitch;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.sum.Overview;

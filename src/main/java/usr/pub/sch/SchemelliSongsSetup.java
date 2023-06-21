@@ -8,8 +8,8 @@ import java.util.TreeMap;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import eng.Voice;
-import tpf.GlobalSwitch;
-import tpf.Local;
+import tpf.cfg.GlobalSwitch;
+import tpf.cfg.Local;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;

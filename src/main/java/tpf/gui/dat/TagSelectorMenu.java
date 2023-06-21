@@ -23,7 +23,7 @@ import javax.swing.event.MenuListener;
 import eng.KeyMode;
 import sys.gui.ComponentFactory;
 import sys.gui.StandardMenu;
-import tpf.GlobalSwitch;
+import tpf.cfg.GlobalSwitch;
 import tpf.dat.Composer;
 import tpf.dat.KeyModeDatabase;
 import tpf.dat.Musedata;

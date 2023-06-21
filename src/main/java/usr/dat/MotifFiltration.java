@@ -12,7 +12,7 @@ import java.util.Set;
 
 import eng.Torrent;
 import eng.Voice;
-import tpf.Local;
+import tpf.cfg.Local;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dep.Score;

@@ -2,8 +2,8 @@
 package tpf.mid.vst;
 
 import sys.gui.ComponentFactory;
-import tpf.Local;
 import tpf.Manager;
+import tpf.cfg.Local;
 import tpf.mid.cho.BalancedChordScore;
 import tpf.mid.cho.ChordScore;
 

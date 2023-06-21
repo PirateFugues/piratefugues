@@ -6,14 +6,14 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
-import tpf.LocalStatic;
 import tpf.Manager;
+import tpf.cfg.LocalStatic;
 import tpf.dep.Score;
 import tpf.enc.Encoding;
 
 public abstract class TagDatabase {
   private final Manager manager = new Manager( //
-      new File(LocalStatic.INSTANCE.getBranch("tagdatabase"), //
+      new File(LocalStatic.getBranch("tagdatabase"), //
           getClass().getSimpleName() + ".properties"));
   private final int size;
   // ---

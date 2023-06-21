@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
 
 import sys.gui.GlyphLayout2;
 import sys.mat.IntRange;
-import tpf.LocalStatic;
+import tpf.cfg.LocalStatic;
 import tpf.gui.eng.HeadType;
 
 public class NotationFonts {
@@ -33,11 +33,11 @@ public class NotationFonts {
   }
 
   static {
-    final File myDirLilypond = LocalStatic.INSTANCE.getBranch("notation-lilypond");
+    final File myDirLilypond = LocalStatic.getBranch("notation-lilypond");
     System.out.println(myDirLilypond);
     // TODO remove after next release
     {
-      File file = LocalStatic.INSTANCE.getBranch("notation");
+      File file = LocalStatic.getBranch("notation");
       if (file.exists()) {
         file.renameTo(myDirLilypond);
         System.out.println("renaming lilypond font folder...");
@@ -55,7 +55,7 @@ public class NotationFonts {
         }
     }
     {
-      for (File file : getFilenames(LocalStatic.INSTANCE.getBranch("notation-smufl")))
+      for (File file : getFilenames(LocalStatic.getBranch("notation-smufl")))
         try {
           NotationFont notationFont = new SmuflFont(file);
           map.put(notationFont.toString(), notationFont);

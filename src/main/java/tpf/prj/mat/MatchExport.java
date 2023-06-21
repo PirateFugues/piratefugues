@@ -6,7 +6,7 @@ import java.io.File;
 import javax.swing.JOptionPane;
 
 import sys.mat.IntegerMath;
-import tpf.Local;
+import tpf.cfg.Local;
 import tpf.dat.ScoreIO;
 import tpf.dep.Score;
 import tpf.enc.ExportOptions;

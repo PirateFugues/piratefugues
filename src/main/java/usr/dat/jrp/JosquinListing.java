@@ -9,7 +9,7 @@ import ch.alpine.bridge.io.HtmlUtf8;
 import eng.Division;
 import sys.DesktopHelper;
 import sys.Filename;
-import tpf.Local;
+import tpf.cfg.Local;
 import tpf.dep.Score;
 
 public class JosquinListing {

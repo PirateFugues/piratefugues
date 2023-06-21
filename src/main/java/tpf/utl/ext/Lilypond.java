@@ -18,8 +18,8 @@ import java.util.TreeMap;
 import sys.Filename;
 import sys.OperatingSystem;
 import sys.ProcessManager;
-import tpf.Local;
 import tpf.ThePirateFugues;
+import tpf.cfg.Local;
 
 /** We write "Lilypond" since it represents a single concept (the official spelling is "LilyPond").
  * 

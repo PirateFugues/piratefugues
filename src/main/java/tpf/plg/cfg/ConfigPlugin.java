@@ -3,8 +3,8 @@ package tpf.plg.cfg;
 
 import javax.swing.JToolBar;
 
-import tpf.GlobalSwitchMenu;
 import tpf.HcSvntDracones;
+import tpf.gui.ConfigurationMenu;
 import tpf.gui.GlobalInfoMenu;
 import tpf.plg.PlainPlugin;
 import tpf.plg.TitleRow;
@@ -14,7 +14,7 @@ public class ConfigPlugin extends PlainPlugin {
   public void design(JToolBar jToolBar) {
     if (!HcSvntDracones.hasRoot()) {
       jToolBar.add(GlobalInfoMenu.createJButton());
-      jToolBar.add(GlobalSwitchMenu.createJButton());
+      jToolBar.add(ConfigurationMenu.createJButton());
     }
   }
 

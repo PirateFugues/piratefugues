@@ -4,7 +4,7 @@ package tpf.dat.sum;
 import java.io.File;
 
 import sys.Filename;
-import tpf.GlobalSwitch;
+import tpf.cfg.GlobalSwitch;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dep.Score;

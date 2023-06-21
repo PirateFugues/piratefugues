@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Set;
 
 import eng.Voice;
-import tpf.Local;
+import tpf.cfg.Local;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;

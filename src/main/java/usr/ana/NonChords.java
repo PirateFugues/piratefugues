@@ -18,7 +18,7 @@ import eng.KeyMode;
 import eng.Link;
 import eng.Natur;
 import sys.mat.MapComparator;
-import tpf.Local;
+import tpf.cfg.Local;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;

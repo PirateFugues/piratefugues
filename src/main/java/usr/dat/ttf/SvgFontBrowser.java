@@ -13,8 +13,8 @@ import ch.alpine.bridge.io.HtmlUtf8;
 import sys.DesktopHelper;
 import sys.mat.IntRange;
 import sys.svg.SvgFont;
-import tpf.Local;
-import tpf.LocalStatic;
+import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.gui.ttf.NotationFonts;
 
 public class SvgFontBrowser<Type extends SvgFont> {
@@ -93,7 +93,7 @@ public class SvgFontBrowser<Type extends SvgFont> {
   public static void main(String[] args) {
     List<SvgFont> myList = NotationFonts.valuesSmuflFont().stream().map(f -> (SvgFont) f).collect(Collectors.toList());
     try {
-      myList.add(new SvgFont(new File(LocalStatic.INSTANCE.getBranch("notation-smufl"), "incomplete/Leipzig.all")));
+      myList.add(new SvgFont(new File(LocalStatic.getBranch("notation-smufl"), "incomplete/Leipzig.all")));
     } catch (Exception myException) {
       myException.printStackTrace();
     }

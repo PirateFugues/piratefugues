@@ -4,7 +4,7 @@ package tpf.dat;
 import java.util.HashMap;
 import java.util.Map;
 
-import tpf.GlobalSwitch;
+import tpf.cfg.GlobalSwitch;
 import tpf.dep.Score;
 
 public abstract class CachedVisitor implements MusedataVisitor {

@@ -25,10 +25,10 @@ import mid.put.rmi.RuntimeMidiPut;
 import sys.gui.ComponentFactory;
 import sys.gui.StandardMenu;
 import tpf.CommonFileChooser;
-import tpf.GlobalSwitch;
-import tpf.LocalStatic;
 import tpf.MidiFileSelection;
 import tpf.ThePirateFugues;
+import tpf.cfg.GlobalSwitch;
+import tpf.cfg.LocalStatic;
 import tpf.mid.seq.MidiListings;
 import tpf.mid.seq.MidiSafemode;
 
@@ -128,7 +128,7 @@ public class MidiMenu extends StandardMenu {
       JMenuItem jMenuItem = new JMenuItem("playback file", ComponentFactory.getIcon("icon.mid.png"));
       jMenuItem.setToolTipText("send midi sequence of file to midi out device");
       jMenuItem.addActionListener(action -> {
-        File propFile = new File(LocalStatic.INSTANCE.getBranch("properties"), "playmidi.properties");
+        File propFile = new File(LocalStatic.getBranch("properties"), "playmidi.properties");
         MidiFileSelection midiFileSelection = ObjectProperties.tryLoad(new MidiFileSelection(), propFile);
         DialogFieldsEditor dialogFieldsEditor = DialogFieldsEditor.show(jMenuItem, midiFileSelection, "MidiFileSelection");
         WindowClosed.runs(dialogFieldsEditor, () -> {

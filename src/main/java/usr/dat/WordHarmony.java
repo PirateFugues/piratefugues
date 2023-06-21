@@ -4,8 +4,8 @@ package usr.dat;
 import java.io.File;
 
 import ch.alpine.bridge.io.HtmlUtf8;
-import tpf.GlobalSwitch;
-import tpf.Local;
+import tpf.cfg.GlobalSwitch;
+import tpf.cfg.Local;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.sum.Overview;

@@ -1,9 +1,7 @@
 // code by jph
-package tpf;
+package tpf.gui;
 
 import java.awt.Color;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
 import javax.swing.JButton;
 import javax.swing.JMenuItem;
@@ -11,19 +9,21 @@ import javax.swing.JOptionPane;
 import javax.swing.JPopupMenu;
 
 import ch.alpine.bridge.ref.util.DialogFieldsEditor;
-import sys.OperatingSystem;
 import sys.gui.ComponentFactory;
 import sys.gui.StandardMenu;
+import tpf.cfg.GlobalSwitch;
+import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.utl.ext.Git;
 import tpf.utl.ext.LameBatch;
 import tpf.utl.ext.Lilypond;
 import tpf.utl.ext.Pianoteq;
 
-public class GlobalSwitchMenu extends StandardMenu {
+public class ConfigurationMenu extends StandardMenu {
   public static JButton createJButton() {
     JButton jButton = ComponentFactory.getJButton("icon.swi.png", "configuration menu");
     jButton.setBackground(Color.gray); // only relevant when opaque (?)
-    jButton.addActionListener(myActionEvent -> new GlobalSwitchMenu().southEast(jButton));
+    jButton.addActionListener(myActionEvent -> new ConfigurationMenu().southEast(jButton));
     return jButton;
   }
 
@@ -40,7 +40,7 @@ public class GlobalSwitchMenu extends StandardMenu {
         "External software", JOptionPane.INFORMATION_MESSAGE);
   }
 
-  private GlobalSwitchMenu() {
+  private ConfigurationMenu() {
   }
 
   @Override
@@ -48,24 +48,13 @@ public class GlobalSwitchMenu extends StandardMenu {
     {
       JMenuItem jMenuItem = new JMenuItem("resource locator", ComponentFactory.getIcon("icon.cogs.png"));
       jMenuItem.addActionListener(actionEvent -> //
-      DialogFieldsEditor.show(jPopupMenu, Local.GLOBAL, null, false, LocalStatic.INSTANCE.resourceLocator::trySave));
+      DialogFieldsEditor.show(jPopupMenu, Local.GLOBAL, null, false, LocalStatic.resourceLocator()::trySave));
       jPopupMenu.add(jMenuItem);
     }
     {
       JMenuItem jMenuItem = new JMenuItem("global switches", ComponentFactory.getIcon("icon.cogs.png"));
       jMenuItem.addActionListener(actionEvent -> //
-      DialogFieldsEditor.show(jPopupMenu, GlobalSwitch.GLOBAL, null, false, LocalStatic.INSTANCE.resourceLocator::trySave));
-      jPopupMenu.add(jMenuItem);
-    }
-    if (OperatingSystem.isLinux()) {
-      jPopupMenu.addSeparator();
-      JMenuItem jMenuItem = new JMenuItem("external software versions", ComponentFactory.getIcon("icon.ver.png"));
-      jMenuItem.addActionListener(new ActionListener() {
-        @Override
-        public void actionPerformed(ActionEvent myActionEvent) {
-          displayVersions();
-        }
-      });
+      DialogFieldsEditor.show(jPopupMenu, GlobalSwitch.GLOBAL, null, false, LocalStatic.resourceLocator()::trySave));
       jPopupMenu.add(jMenuItem);
     }
     jPopupMenu.addSeparator();

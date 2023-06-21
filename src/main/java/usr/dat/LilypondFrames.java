@@ -11,7 +11,7 @@ import java.util.List;
 
 import sys.io.DeleteDirectoryWrap;
 import sys.mat.IntRange;
-import tpf.Local;
+import tpf.cfg.Local;
 import tpf.dat.Tag;
 import tpf.dep.Score;
 import tpf.utl.ext.Lilypond;

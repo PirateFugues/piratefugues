@@ -22,8 +22,8 @@ import javax.swing.WindowConstants;
 
 import sys.gui.ComponentFactory;
 import sys.gui.WindowAncestor;
-import tpf.Local;
 import tpf.Manager;
+import tpf.cfg.Local;
 import tpf.dat.Musedata;
 import tpf.dat.Tag;
 import tpf.gui.DecorativePanel;

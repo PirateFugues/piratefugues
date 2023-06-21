@@ -22,8 +22,8 @@ import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
 
 import sys.gui.ComponentFactory;
-import tpf.Local;
 import tpf.Manager;
+import tpf.cfg.Local;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dep.Score;

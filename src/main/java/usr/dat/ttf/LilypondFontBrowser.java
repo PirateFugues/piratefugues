@@ -9,9 +9,9 @@ import java.util.Map;
 import ch.alpine.bridge.io.HtmlUtf8;
 import sys.mat.IntRange;
 import sys.svg.SvgGlyph;
-import tpf.GlobalSwitch;
-import tpf.Local;
-import tpf.LocalStatic;
+import tpf.cfg.GlobalSwitch;
+import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.gui.ttf.LilypondFont;
 import tpf.gui.ttf.NotationFont;
 import tpf.gui.ttf.NotationFonts;
@@ -140,7 +140,7 @@ public class LilypondFontBrowser {
     List<LilypondFont> list = NotationFonts.valuesLilypondFont();
     // myList = NotationFonts.valuesSmuflFont();
     try {
-      list.add(new LilypondFont(new File(LocalStatic.INSTANCE.getBranch("notation-lilypond"), "incomplete/Gonville-20.all")));
+      list.add(new LilypondFont(new File(LocalStatic.getBranch("notation-lilypond"), "incomplete/Gonville-20.all")));
     } catch (Exception exception) {
       exception.printStackTrace();
     }

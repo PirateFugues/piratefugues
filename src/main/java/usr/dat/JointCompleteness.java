@@ -18,7 +18,7 @@ import eng.KeyMode;
 import eng.Natur;
 import eng.Relation;
 import sys.mat.IntRange;
-import tpf.Local;
+import tpf.cfg.Local;
 import tpf.dat.Canon;
 import tpf.dat.Musedata;
 import tpf.prj.bas.Conditioner;

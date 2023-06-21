@@ -17,7 +17,7 @@ import sys.col.Colors;
 import sys.col.HuePalette;
 import sys.gui.ComponentFactory;
 import sys.mat.IntRange;
-import tpf.GlobalSwitch;
+import tpf.cfg.GlobalSwitch;
 import tpf.dep.SpinnerButton;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.sub.StackSubscriber;

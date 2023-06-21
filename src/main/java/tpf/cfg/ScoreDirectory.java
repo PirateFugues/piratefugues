@@ -1,5 +1,5 @@
 // code by jph
-package tpf;
+package tpf.cfg;
 
 import java.io.File;
 
@@ -7,7 +7,7 @@ import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.ext.HomeDirectory;
 
 @ReflectionMarker
-public class BaseDirectory {
+public class ScoreDirectory {
   public File directory = HomeDirectory.file();
 
   public boolean isValid() {

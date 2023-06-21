@@ -16,7 +16,7 @@ import eng.KeySignature;
 import eng.Triad;
 import eng.TriadFormat;
 import sys.mat.MapComparator;
-import tpf.Local;
+import tpf.cfg.Local;
 import tpf.eng.tri.ChromaticFormat;
 import tpf.eng.tri.ChromaticUnicode;
 

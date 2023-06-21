@@ -8,8 +8,8 @@ import javax.sound.midi.MidiDevice.Info;
 
 import mid.MidiDevices;
 import mid.put.MidiPutPredicate;
-import tpf.Local;
 import tpf.Manager;
+import tpf.cfg.Local;
 
 public enum MidiIO {
   INSTANCE;

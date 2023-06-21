@@ -16,7 +16,7 @@ import javax.swing.SwingConstants;
 
 import sys.gui.ComponentFactory;
 import sys.mat.IntRange;
-import tpf.GlobalSwitch;
+import tpf.cfg.GlobalSwitch;
 import tpf.dep.SpinnerLabelOld;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.sub.ConditionerSubscriber;

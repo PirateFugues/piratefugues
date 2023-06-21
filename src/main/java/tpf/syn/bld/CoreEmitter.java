@@ -23,7 +23,7 @@ import eng.ScoreArray;
 import sys.mat.IntPermutations;
 import sys.mat.IntRange;
 import sys.mat.IntegerMath;
-import tpf.GlobalSwitch;
+import tpf.cfg.GlobalSwitch;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.JointDecomposition;
 import tpf.eng.mus.ScoreJoint1;

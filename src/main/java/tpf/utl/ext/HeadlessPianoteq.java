@@ -2,7 +2,7 @@
 package tpf.utl.ext;
 
 import sys.ProcessManager;
-import tpf.Local;
+import tpf.cfg.Local;
 
 @Deprecated
 class HeadlessPianoteq {

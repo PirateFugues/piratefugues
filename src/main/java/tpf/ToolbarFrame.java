@@ -22,6 +22,7 @@ import ch.alpine.bridge.awt.ScreenInsets;
 import ch.alpine.bridge.awt.ScreenRectangle;
 import sys.gui.ComponentFactory;
 import sys.gui.WindowAncestor;
+import tpf.cfg.Local;
 
 abstract class ToolbarFrame {
   // ObjProp: 1 window bounds
