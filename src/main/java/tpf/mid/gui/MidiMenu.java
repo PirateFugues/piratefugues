@@ -22,10 +22,10 @@ import mid.MidiDevices;
 import mid.get.MidiGetPredicate;
 import mid.put.MidiPutPredicate;
 import mid.put.rmi.RuntimeMidiPut;
+import sys.gui.CommonFileChooser;
 import sys.gui.ComponentFactory;
 import sys.gui.StandardMenu;
-import tpf.CommonFileChooser;
-import tpf.MidiFileSelection;
+import sys.gui.CommonFileChooser.FileSelection;
 import tpf.ThePirateFugues;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
@@ -129,7 +129,7 @@ public class MidiMenu extends StandardMenu {
       jMenuItem.setToolTipText("send midi sequence of file to midi out device");
       jMenuItem.addActionListener(action -> {
         File propFile = new File(LocalStatic.getBranch("properties"), "playmidi.properties");
-        MidiFileSelection midiFileSelection = ObjectProperties.tryLoad(new MidiFileSelection(), propFile);
+        FileSelection midiFileSelection = ObjectProperties.tryLoad(new FileSelection(), propFile);
         DialogFieldsEditor dialogFieldsEditor = DialogFieldsEditor.show(jMenuItem, midiFileSelection, "MidiFileSelection");
         WindowClosed.runs(dialogFieldsEditor, () -> {
           if (dialogFieldsEditor.getSelection().isPresent()) {
@@ -161,7 +161,7 @@ public class MidiMenu extends StandardMenu {
         }
       });
       // };
-      commonFileChooser.addActionListenerTo(jMenuItem);
+      commonFileChooser.addActionListenerTo(jMenuItem, LocalStatic.resourceLocator());
       jPopupMenu.add(jMenuItem);
     }
     {
@@ -175,7 +175,7 @@ public class MidiMenu extends StandardMenu {
         }
       });
       // };
-      commonFileChooser.addActionListenerTo(jMenuItem);
+      commonFileChooser.addActionListenerTo(jMenuItem, LocalStatic.resourceLocator());
       jPopupMenu.add(jMenuItem);
     }
     jPopupMenu.addSeparator();

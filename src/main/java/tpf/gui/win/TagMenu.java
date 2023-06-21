@@ -15,16 +15,17 @@ import javax.swing.JPopupMenu;
 
 import eng.Voice;
 import sys.col.Colors;
+import sys.gui.CommonFileChooser;
 import sys.gui.ComponentFactory;
 import sys.gui.ImageExport;
 import sys.gui.StandardMenu;
 import sys.io.FileUtils;
 import sys.mat.IntRange;
-import tpf.CommonFileChooser;
 import tpf.HcSvntDracones;
 import tpf.Manager;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.Local;
+import tpf.cfg.LocalStatic;
 import tpf.dat.Exports;
 import tpf.dep.Score;
 import tpf.enc.Encoding;
@@ -151,7 +152,7 @@ public class TagMenu extends StandardMenu {
             exception.printStackTrace();
           }
         });
-        commonFileChooser.addActionListenerTo(jMenuItem);
+        commonFileChooser.addActionListenerTo(jMenuItem, LocalStatic.resourceLocator());
         jMenu.add(jMenuItem);
       }
       {
@@ -165,7 +166,7 @@ public class TagMenu extends StandardMenu {
           WavUtils.cropSilence(file, new File(directory, title + ".wav"));
           // finishBatch(myDir, myTitle); // not final design
         });
-        commonFileChooser.addActionListenerTo(jMenuItem);
+        commonFileChooser.addActionListenerTo(jMenuItem, LocalStatic.resourceLocator());
         jMenu.add(jMenuItem);
       }
       jPopupMenu.add(jMenu);

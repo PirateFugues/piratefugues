@@ -21,8 +21,6 @@ public class GlobalSwitch {
   public Boolean saveRenderAsJpg = false;
   @FieldLabel("start counting measures from 1 instead of 0")
   public Boolean firstMeasureOne = false;
-  @FieldLabel("midi channels range from 1 or 16, instead of 0 to 15")
-  public Boolean firstChannelOne = false;
   @FieldLabel("cache scores from database for faster loading")
   public Boolean cacheMuseScores = false;
   @FieldLabel("don't show export options dialog")
