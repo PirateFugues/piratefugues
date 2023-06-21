@@ -9,7 +9,7 @@ import java.util.TreeMap;
 import ch.alpine.bridge.io.HtmlUtf8;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
-import tpf.dat.Composer;
+import tpf.dat.Composers;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
@@ -61,7 +61,7 @@ class MetaDump extends Overview {
     overview.setOpenWhenDone();
     // ---
     SortedMap<String, Tag> sortedMap = new TreeMap<>();
-    Musedata.toTagStream(Composer.fromString("Bach").getList()).forEach(myTag -> {
+    Musedata.toTagStream(Composers.fromString("Bach").getList()).forEach(myTag -> {
       final String key = myTag.title;
       if (sortedMap.containsKey(key)) {
         String string = "duplicate " + myTag.toString() + " " + sortedMap.get(key);

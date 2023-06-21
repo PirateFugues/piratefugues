@@ -6,7 +6,7 @@ import java.util.List;
 
 import eng.Division;
 import eng.Divisions;
-import tpf.dat.Composer;
+import tpf.dat.Composers;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dep.Score;
@@ -16,7 +16,7 @@ enum RelaxVsDivision {
   ;
   public static void main(String[] args) {
     // Musedata myMusedata = Musedata.Misc_Buxtehude;
-    for (Musedata myMusedata : Composer.fromString("Bach").getList())
+    for (Musedata myMusedata : Composers.fromString("Bach").getList())
       myMusedata.getTagStream().forEach(myTag -> {
         Score myScore = ScoreIO.read(myTag);
         final int measure = myScore.measure();

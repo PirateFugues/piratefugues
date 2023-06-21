@@ -10,6 +10,7 @@ import ch.alpine.bridge.io.HtmlUtf8;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Composer;
+import tpf.dat.Composers;
 import tpf.dat.Musedata;
 
 /** framework for overview in html format */
@@ -54,7 +55,7 @@ public abstract class OverviewHtml extends Overview {
     push(HtmlUtf8.page(file));
     if (useDefaultHeader()) {
       appendln("<h1>" + musedata.getDescription(musedata.toString()) + "</h1>");
-      Composer composer = Composer.of(musedata);
+      Composer composer = Composers.of(musedata);
       if (Objects.nonNull(composer))
         appendln("<p>by " + composer.getName() + "</p>");
     }

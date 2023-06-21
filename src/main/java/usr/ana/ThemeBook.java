@@ -15,6 +15,7 @@ import eng.Torrent;
 import eng.Voice;
 import tpf.dat.Canon;
 import tpf.dat.Composer;
+import tpf.dat.Composers;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;
 import tpf.dat.ScoreIO;
@@ -92,7 +93,7 @@ class ThemeBook extends Overview {
         myScore.voices.add(myVoice);
         // ---
         // myScore.mySourceTag = null;
-        Composer myComposer = Composer.of(myTag.musedata);
+        Composer myComposer = Composers.of(myTag.musedata);
         myScore.title = myScore.title; // TODO TPF "myComposer.myInitials" + " "
         ExportOptions myExportOptions = new ExportOptions(myScore);
         myExportOptions.lyric = true;

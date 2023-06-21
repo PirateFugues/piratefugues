@@ -12,7 +12,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import sys.mat.IntRange;
-import tpf.dat.Composer;
+import tpf.dat.Composers;
 import tpf.dat.Musedata;
 import tpf.dat.Tag;
 
@@ -24,12 +24,12 @@ public class BwvIndex {
   final NavigableMap<Musedata, IntRange> myMusedataMap = new TreeMap<>();
 
   public BwvIndex() {
-    myIndexMap = Composer.fromString("Bach").getList().stream() //
+    myIndexMap = Composers.fromString("Bach").getList().stream() //
         .flatMap(myMusedata -> myMusedata.getTagStream()) //
         .filter(myTag -> myTag.title.startsWith("bwv")) //
         .collect(Collectors.groupingBy(myTag -> getInt(myTag.title.substring(3)), Collectors.toList()));
     // ---
-    for (Musedata myMusedata : Composer.fromString("Bach").getList()) {
+    for (Musedata myMusedata : Composers.fromString("Bach").getList()) {
       String myString = myMusedata.getDescription(null);
       int beg = myString.indexOf("(BWV");
       int end = myString.indexOf(")");

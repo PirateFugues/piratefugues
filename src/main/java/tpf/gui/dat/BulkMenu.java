@@ -18,6 +18,7 @@ import tpf.Manager;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Composer;
+import tpf.dat.Composers;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;
 import tpf.dat.ScoreIO;
@@ -207,7 +208,7 @@ public class BulkMenu {
         public void visit(Tag tag) {
           try {
             Score score = ScoreIO.read(tag);
-            Composer composer = Composer.of(tag.musedata);
+            Composer composer = Composers.of(tag.musedata);
             if (composer != null) {
               score.comment = composer.getFullname();
               String string = tag.musedata.getDescription("");

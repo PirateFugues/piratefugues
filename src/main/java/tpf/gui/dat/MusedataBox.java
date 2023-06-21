@@ -19,6 +19,7 @@ import javax.swing.SwingConstants;
 import eng.gui.ComponentFactory;
 import sys.col.Colors;
 import tpf.dat.Composer;
+import tpf.dat.Composers;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
 
@@ -58,7 +59,7 @@ public class MusedataBox {
 
   private void appendJPanel(Musedata musedata) {
     musedatas.add(musedata);
-    Composer composer = Composer.of(musedata);
+    Composer composer = Composers.of(musedata);
     JLabel jLabel = new JLabel(musedata.toString().replace('_', ' '), composer == null ? nulicon : composer.getImageIcon(), SwingConstants.LEFT);
     jLabel.setFont(new Font(Font.DIALOG, Font.PLAIN, 12));
     jLabel.setToolTipText(musedata.getDescription(null)); // this alone has no effect

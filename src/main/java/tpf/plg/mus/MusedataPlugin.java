@@ -18,6 +18,7 @@ import javax.swing.SwingConstants;
 import eng.gui.ComponentFactory;
 import sys.col.Colors;
 import tpf.dat.Composer;
+import tpf.dat.Composers;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataVisitor;
 import tpf.dat.Tag;
@@ -124,7 +125,7 @@ public class MusedataPlugin extends PlainPlugin {
   public void designRows() {
     {
       addAbstractRow(new CanonRow(this));
-      for (Composer composer : Composer.values())
+      for (Composer composer : Composers.allValues())
         for (Musedata musedata : composer.getList())
           appendRow(composer, musedata);
     }
@@ -170,7 +171,7 @@ public class MusedataPlugin extends PlainPlugin {
       scoreModel.musedataSet.addAll(set);
     }
     // ---
-    for (Composer composer : Composer.values()) {
+    for (Composer composer : Composers.allValues()) {
       List<Musedata> myCopy = new LinkedList<>(composer.getList());
       myCopy.retainAll(set);
       boolean isListed = !myCopy.isEmpty();

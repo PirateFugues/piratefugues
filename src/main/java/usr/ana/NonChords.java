@@ -19,7 +19,7 @@ import eng.Link;
 import eng.Natur;
 import sys.mat.MapComparator;
 import tpf.cfg.LocalStatic;
-import tpf.dat.Composer;
+import tpf.dat.Composers;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dep.Score;
@@ -84,7 +84,7 @@ class NonChords {
     KeyMode keyMode = KeyMode.Ionian;
     NonChords myNonChords = new NonChords();
     // Score myScore = ScoreIO.read(Tag.findByTitle("bwv0874_2"));
-    for (Musedata myMusedata : Composer.fromString("Bach").getList())
+    for (Musedata myMusedata : Composers.fromString("Bach").getList())
       myMusedata.getTagStream().forEach(myTag -> {
         Score myScore = ScoreIO.read(myTag);
         if (myScore.isKeyModeValid && myScore.keyMode.equals(keyMode))

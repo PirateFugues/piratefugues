@@ -4,11 +4,8 @@ package tpf.dat;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.util.Arrays;
-import java.util.Collection;
 import java.util.Collections;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.stream.Collectors;
 
 import javax.imageio.ImageIO;
@@ -19,39 +16,9 @@ import eng.gui.ComponentFactory;
 import sys.Filename;
 import sys.Filenames;
 import tpf.Manager;
-import tpf.cfg.Local;
 
 /** composer gives a complete partition of Musedata */
 public final class Composer {
-  private static final Map<File, Composer> MAP = new LinkedHashMap<>();
-  static {
-    new DatabaseIndex(Local.GLOBAL.getDataRoots()) {
-      @Override
-      public void enterFolder(File directory) {
-        MAP.put(directory, new Composer(directory));
-      }
-    };
-  }
-
-  /** @param musedata
-   * @return composer of myMusedata or null, if composer is not among the enumeration */
-  public static Composer of(Musedata musedata) {
-    return MAP.get(musedata.directory.getParentFile());
-  }
-
-  /** unmodifiable */
-  public static Collection<Composer> values() {
-    return Collections.unmodifiableCollection(MAP.values());
-  }
-
-  public static Composer fromString(String string) {
-    for (Composer composer : values())
-      if (composer.toString().equals(string))
-        return composer;
-    return null;
-  }
-
-  // ---
   public final File directory;
   private String fullname;
   private ImageIcon imageIcon = ComponentFactory.ICON_NULL;
@@ -79,7 +46,7 @@ public final class Composer {
     return list;
   }
 
-  private Composer(File directory) {
+  Composer(File directory) {
     this.directory = directory;
     {
       fullname = directory.getName();

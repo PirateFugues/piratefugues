@@ -31,7 +31,7 @@ public class CanonBuilder {
     Encoding.IMPORTABLE //
         .forEach(CanonBuilder::anyWith);
     // ---
-    for (Composer composer : Composer.values())
+    for (Composer composer : Composers.allValues())
       if (canon_threshold <= composer.getList().size())
         byComposer(composer);
   }

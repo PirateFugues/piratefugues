@@ -21,7 +21,7 @@ import tpf.cfg.GlobalSwitch;
 import tpf.cfg.Local;
 import tpf.cfg.LocalStatic;
 import tpf.dat.CanonBuilder;
-import tpf.dat.Composer;
+import tpf.dat.Composers;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
 import tpf.dat.Tag;
@@ -82,7 +82,7 @@ public class ThePirateFugues extends ToolbarFrame {
     };
     {
       createColumn( //
-          TagSelectorMenu.createJButton(tagSelector, Composer.values(), Musedatas.allValues()), //
+          TagSelectorMenu.createJButton(tagSelector, Composers.allValues(), Musedatas.allValues()), //
           PirateMenu.createJButton(tagSelector, recent));
     }
     {

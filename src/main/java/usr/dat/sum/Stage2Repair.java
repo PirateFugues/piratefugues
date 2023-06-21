@@ -5,6 +5,7 @@ import java.io.File;
 
 import sys.Filename;
 import tpf.dat.Composer;
+import tpf.dat.Composers;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
@@ -13,7 +14,7 @@ import tpf.dat.Tag;
 /* package */ enum Stage2Repair {
   ;
   public static void main(String[] args) {
-    Composer composer = Composer.fromString("Haendel");
+    Composer composer = Composers.fromString("Haendel");
     for (Musedata musedata : composer.getList()) {
       System.out.println(musedata);
       for (Tag tag : musedata.getTagList()) {

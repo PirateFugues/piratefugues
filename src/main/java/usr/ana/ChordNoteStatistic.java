@@ -25,7 +25,7 @@ import sys.dat.BivariateMap;
 import sys.mat.Ratio;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
-import tpf.dat.Composer;
+import tpf.dat.Composers;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dep.Score;
@@ -168,7 +168,7 @@ class ChordNoteStatistic {
   public static File separate() {
     ChordNoteStatistic myChordNoteIonian = new ChordNoteStatistic(new SheafFormat(KeySignature.C, KeyMode.Ionian));
     // ChordNoteStatistic myChordNoteAeolian = new ChordNoteStatistic(new SheafFormat(KeySignature.C, KeyMode.Aeolian));
-    Musedata.toTagStream(Composer.fromString("Bach").getList()).forEach(myTag -> {
+    Musedata.toTagStream(Composers.fromString("Bach").getList()).forEach(myTag -> {
       Score myScore = ScoreIO.read(myTag);
       if (myScore.isKeyModeValid)
         switch (myScore.keyMode) {
@@ -187,7 +187,7 @@ class ChordNoteStatistic {
 
   public static File joint() {
     ChordNoteStatistic myChordNoteIonian = new ChordNoteStatistic(new ChromaticFormat(KeySignature.C, new ChromaticAscii()));
-    Musedata.toTagStream(Composer.fromString("Bach").getList()).forEach(myTag -> {
+    Musedata.toTagStream(Composers.fromString("Bach").getList()).forEach(myTag -> {
       Score myScore = ScoreIO.read(myTag);
       if (myScore.isKeyModeValid)
         myChordNoteIonian.feed(myScore);

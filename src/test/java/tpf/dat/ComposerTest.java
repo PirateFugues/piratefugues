@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 class ComposerTest {
   @Test
   void testSimple() {
-    for (Composer composer : Composer.values()) {
+    for (Composer composer : Composers.allValues()) {
       System.out.println(composer);
     }
   }
