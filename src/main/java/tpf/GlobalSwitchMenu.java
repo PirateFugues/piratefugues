@@ -47,16 +47,18 @@ public class GlobalSwitchMenu extends StandardMenu {
   public void design(JPopupMenu jPopupMenu) {
     {
       JMenuItem jMenuItem = new JMenuItem("resource locator", ComponentFactory.getIcon("icon.cogs.png"));
-      Local local = Local.getInstance();
-      jMenuItem.addActionListener(myActionEvent -> new LocalizationDialog(local).showBlocking());
-      if (!local.isConsistent()) {
+      // Local local = Local.getInstance();
+      // jMenuItem.addActionListener(myActionEvent -> new LocalizationDialog(local).showBlocking());
+      // if (!local.isConsistent())
+      {
         jMenuItem.setBackground(new Color(255, 224, 192));
       }
       jPopupMenu.add(jMenuItem);
     }
     {
       JMenuItem jMenuItem = new JMenuItem("global switches", ComponentFactory.getIcon("icon.cogs.png"));
-      jMenuItem.addActionListener(myActionEvent -> DialogFieldsEditor.show(jPopupMenu, null, GlobalSwitch.GLOBAL));
+      jMenuItem.addActionListener(actionEvent -> //
+      DialogFieldsEditor.showBlocking(jPopupMenu, null, GlobalSwitch.GLOBAL, ThePirateFugues.RESOURCE_LOCATOR::trySave));
       jPopupMenu.add(jMenuItem);
     }
     if (OperatingSystem.isLinux()) {

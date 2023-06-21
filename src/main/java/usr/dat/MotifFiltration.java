@@ -74,7 +74,7 @@ class MotifFiltration {
   public void exportMidi(String myString) {
     int count = 0;
     for (Score myScore : list)
-      Encoding.MIDI.putScore(Local.getInstance().getExportBranch("midi"), myString + ++count, myScore, null);
+      Encoding.MIDI.putScore(Local.GLOBAL.getExportBranch("midi"), myString + ++count, myScore, null);
   }
 
   public static void preprogram(String myString, Integer[][] myInteger) {

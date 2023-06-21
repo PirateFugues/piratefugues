@@ -212,7 +212,6 @@ public class ThePirateFugues extends ToolbarFrame {
     // BuildInfo.INSTANCE.getTimestamp();
     ReflectionMarkers.INSTANCE.enableDebugPrint();
     LookAndFeels.LIGHT.updateComponentTreeUI();
-    Local.getInstance();
     // ---
     TagModel.deleteInvalidProperties(true);
     // ---

@@ -100,6 +100,6 @@ class TheoryList {
   public static void main(String[] args) {
     Theory myTheory = Theory.getChromaticTheory(KeySignature.C);
     myTheory = Theory.uniform;
-    GlobalSwitch.open(new TheoryList().toHtml(myTheory, new File(Local.getInstance().dumpOf(TheoryList.class), "index.html")));
+    GlobalSwitch.open(new TheoryList().toHtml(myTheory, new File(Local.GLOBAL.dumpOf(TheoryList.class), "index.html")));
   }
 }

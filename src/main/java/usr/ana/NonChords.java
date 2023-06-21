@@ -69,7 +69,7 @@ class NonChords {
     List<Set<Natur>> myList = new ArrayList<>(myMap.keySet());
     Collections.sort(myList, MapComparator.integer(myMap));
     Collections.reverse(myList);
-    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(Local.getInstance().dumpOf(getClass()), myKeyMode.toString() + ".html"))) {
+    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(Local.GLOBAL.dumpOf(getClass()), myKeyMode.toString() + ".html"))) {
       htmlUtf8.append("<table>\n");
       for (Set<Natur> mySet : myList) {
         int myInt = myMap.get(mySet);

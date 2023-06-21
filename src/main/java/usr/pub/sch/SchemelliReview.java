@@ -27,7 +27,7 @@ public class SchemelliReview {
       myLilypondWriter.append(new LilypondScore(myScore, myExportOptions));
     }
     try {
-      final File myFile = new File(Local.getInstance().getExportBranch("books"), myMusedata.get2ndPart() + ".ly");
+      final File myFile = new File(Local.GLOBAL.getExportBranch("books"), myMusedata.get2ndPart() + ".ly");
       myLilypondWriter.toFile(myFile);
     } catch (Exception myException) {
       myException.printStackTrace();

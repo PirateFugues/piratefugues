@@ -13,7 +13,6 @@ import java.util.stream.Stream;
 
 import ch.alpine.bridge.io.ParentFileQ;
 import tpf.Local;
-import tpf.LocalItem;
 
 public final class Musedata implements Comparable<Musedata> {
   /** keys are lowerCase! use mapKey for consistency */
@@ -25,7 +24,7 @@ public final class Musedata implements Comparable<Musedata> {
   }
 
   static {
-    new DatabaseIndex(Local.getInstance().getDataRoots()) {
+    new DatabaseIndex(Local.GLOBAL.getDataRoots()) {
       @Override
       public void invokeMusedata(String string, File directory, String description) {
         if (!map.containsKey(mapKey(string))) {
@@ -132,7 +131,7 @@ public final class Musedata implements Comparable<Musedata> {
   }
 
   public boolean isOfficial() {
-    return ParentFileQ.test(Local.getInstance().getFile(LocalItem.Database), directory);
+    return ParentFileQ.test(Local.GLOBAL.database, directory);
   }
 
   public static Stream<Musedata> official() {

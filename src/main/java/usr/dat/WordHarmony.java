@@ -13,7 +13,7 @@ import tpf.dep.Score;
 
 // intention is to make musical dictionary: which words occur on which "chords"
 class WordHarmony extends Overview {
-  File myRoot = Local.getInstance().dumpOf(getClass());
+  File myRoot = Local.GLOBAL.dumpOf(getClass());
   HtmlUtf8 myHtmlUtf8 = HtmlUtf8.page(new File(myRoot, "wordharmony.html"));
 
   @Override

@@ -25,7 +25,7 @@ import sys.gui.WindowAncestor;
 
 abstract class ToolbarFrame {
   // ObjProp: 1 window bounds
-  Manager manager = Local.getInstance().getUserManager(getClass());
+  Manager manager = Local.GLOBAL.getUserManager(getClass());
   JFrame jFrame = new JFrame(getClass().getSimpleName());
   JToolBar jToolBar = ComponentFactory.createJToolBar();
   JButton jButtonExit = ComponentFactory.getJButton("icon.red.png", "terminate " + getClass().getSimpleName());

@@ -14,10 +14,9 @@ import ch.alpine.bridge.ref.util.ObjectProperties;
 import sys.Filename;
 import sys.Filenames;
 import tpf.Local;
-import tpf.LocalItem;
 
 public class DesignThemes {
-  private static File root = Local.getInstance().getBranch(LocalItem.USER, "designthemes");
+  private static File root = new File(Local.GLOBAL.user, "designthemes");
 
   public static List<DesignTheme> values() {
     List<DesignTheme> list = new ArrayList<>();

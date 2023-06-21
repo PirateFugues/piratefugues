@@ -13,12 +13,11 @@ import java.util.regex.Pattern;
 import sys.Filename;
 import sys.Filenames;
 import tpf.Local;
-import tpf.LocalItem;
 import tpf.Manager;
 
 /** a canon is a collection of {@link Musedata} */
 public class Canon {
-  private static File root = Local.getInstance().getBranch(LocalItem.USER, "canons");
+  private static File root = new File(Local.GLOBAL.user, "canons");
   private static final Pattern prefixPattern = Pattern.compile("[A-Z][a-z]+");
 
   public static List<Canon> values() {

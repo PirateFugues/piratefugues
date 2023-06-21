@@ -25,13 +25,12 @@ import sys.col.Colors;
 import sys.dat.BivariateMap;
 import sys.gui.GlyphLayout2;
 import tpf.Local;
-import tpf.LocalItem;
 import tpf.gui.ttf.LilypondFont;
 import tpf.gui.ttf.NotationFont;
 import tpf.gui.ttf.NotationFonts;
 
 class LilypondFontPane<Type extends NotationFont> {
-  final File root = Local.getInstance().dumpOf(getClass());
+  final File root = Local.GLOBAL.dumpOf(getClass());
   NotationFont emmentaler = NotationFonts.getDefault();
   final List<Type> myNotationFonts;
   final List<List<String>> myPairs = new LinkedList<>();
@@ -242,7 +241,7 @@ class LilypondFontPane<Type extends NotationFont> {
   public static void main(String[] args) throws Exception {
     List<LilypondFont> myList = NotationFonts.valuesLilypondFont();
     try {
-      myList.add(new LilypondFont(new File(Local.getInstance().getBranch(LocalItem.USER, "notation-lilypond"), "incomplete/Gonville-20.all")));
+      myList.add(new LilypondFont(new File(new File(Local.GLOBAL.user, "notation-lilypond"), "incomplete/Gonville-20.all")));
     } catch (Exception myException) {
       myException.printStackTrace();
     }

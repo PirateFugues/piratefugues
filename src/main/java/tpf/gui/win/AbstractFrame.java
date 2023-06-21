@@ -47,7 +47,7 @@ import tpf.plg.AbstractPlugin;
 import tpf.plg.Plugin;
 
 public abstract class AbstractFrame {
-  public final Manager manager = Local.getInstance().getUserManager(WindowType.class.getSimpleName() + "." + getWindowName().toLowerCase());
+  public final Manager manager = Local.GLOBAL.getUserManager(WindowType.class.getSimpleName() + "." + getWindowName().toLowerCase());
   public final JDialog jDialog = new JDialog(null, Dialog.ModalityType.MODELESS);
   public final ScoreModel scoreModel;
   public final JPanel contentPane = new JPanel(new BorderLayout());

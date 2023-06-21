@@ -4,13 +4,12 @@ package usr.gui;
 import java.io.IOException;
 
 import tpf.HcSvntDracones;
-import tpf.Local;
 import tpf.dat.Tag;
 
 enum LaunchSingleton {
   ;
   static void fireUp() throws IOException {
-    Local.getInstance();
+    // Local.getInstance();
     // DesignThemeBuilder.manifestAll();
     // MidiLocal.getInstance().configure();
     // sch0483p bwv0442 bwv0791 bwv0849_1 bwv0719b prc39_3motif bwv1051_02 prc39_3m prc39_3motif chordtest audiomodel scoremotif

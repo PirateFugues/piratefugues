@@ -25,7 +25,7 @@ import tpf.Manager;
 public final class Composer {
   private static final Map<File, Composer> MAP = new LinkedHashMap<>();
   static {
-    new DatabaseIndex(Local.getInstance().getDataRoots()) {
+    new DatabaseIndex(Local.GLOBAL.getDataRoots()) {
       @Override
       public void enterFolder(File directory) {
         MAP.put(directory, new Composer(directory));

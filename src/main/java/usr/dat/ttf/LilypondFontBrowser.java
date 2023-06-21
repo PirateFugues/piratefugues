@@ -11,14 +11,13 @@ import sys.mat.IntRange;
 import sys.svg.SvgGlyph;
 import tpf.GlobalSwitch;
 import tpf.Local;
-import tpf.LocalItem;
 import tpf.gui.ttf.LilypondFont;
 import tpf.gui.ttf.NotationFont;
 import tpf.gui.ttf.NotationFonts;
 
 /** only makes sense for Type == {@link LilypondFont} */
 public class LilypondFontBrowser {
-  final File root = Local.getInstance().massiveDumpOf(getClass());
+  final File root = Local.GLOBAL.massiveDumpOf(getClass());
   final List<LilypondFont> myList;
 
   public LilypondFontBrowser(List<LilypondFont> myList) {
@@ -140,7 +139,7 @@ public class LilypondFontBrowser {
     List<LilypondFont> list = NotationFonts.valuesLilypondFont();
     // myList = NotationFonts.valuesSmuflFont();
     try {
-      list.add(new LilypondFont(new File(Local.getInstance().getBranch(LocalItem.USER, "notation-lilypond"), "incomplete/Gonville-20.all")));
+      list.add(new LilypondFont(new File(new File(Local.GLOBAL.user, "notation-lilypond"), "incomplete/Gonville-20.all")));
     } catch (Exception exception) {
       exception.printStackTrace();
     }

@@ -16,7 +16,6 @@ import sys.io.DeleteDirectoryWrap;
 import tpf.GlobalSwitch;
 import tpf.HcSvntDracones;
 import tpf.Local;
-import tpf.LocalItem;
 import tpf.Manager;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
@@ -32,7 +31,7 @@ import tpf.utl.ext.Git;
 /** score plus resource location for saving */
 public abstract class TagModel extends ScoreModel {
   private static File getRoot() {
-    return Local.getInstance().getBranch(LocalItem.Transient, "tagmodel");
+    return new File(Local.GLOBAL._transient, "tagmodel");
   }
 
   public static File getTagDirectory(Tag myTag) {

@@ -9,7 +9,6 @@ import java.util.stream.Collectors;
 
 import sys.mat.TokenStream;
 import tpf.Local;
-import tpf.LocalItem;
 import tpf.dat.ManagerOp;
 
 /** configuration required prior use
@@ -21,7 +20,7 @@ import tpf.dat.ManagerOp;
  * </pre> */
 public class Git {
   private static String getExecutable() {
-    return Local.getInstance().getFile(LocalItem.Git).toString();
+    return Local.GLOBAL.git.toString();
   }
 
   public final File myDirectory;

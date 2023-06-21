@@ -21,7 +21,7 @@ public abstract class OverviewHtml extends Overview {
 
   @Override
   public final void start(int total) {
-    directory = Local.getInstance().dumpOf(getClass());
+    directory = Local.GLOBAL.dumpOf(getClass());
     index = new File(directory, "index.html");
     // ---
     stack.push(HtmlUtf8.page(new File(directory, "list.html")));

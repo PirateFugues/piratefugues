@@ -13,7 +13,7 @@ import tpf.Local;
 import tpf.dep.Score;
 
 public class JosquinListing {
-  final HtmlUtf8 myHtmlUtf8 = HtmlUtf8.page(new File(Local.getInstance().dumpOf(getClass()), "index.html"));
+  final HtmlUtf8 myHtmlUtf8 = HtmlUtf8.page(new File(Local.GLOBAL.dumpOf(getClass()), "index.html"));
   final JosquinProject myJosquinProject = new JosquinProject();
 
   void accept(List<Score> myList) {

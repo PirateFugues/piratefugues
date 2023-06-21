@@ -21,7 +21,6 @@ import sys.Filename;
 import sys.gui.ComponentFactory;
 import tpf.GlobalSwitch;
 import tpf.Local;
-import tpf.LocalItem;
 import tpf.Manager;
 import tpf.plg.AbstractPlugin;
 import tpf.plg.Plugin;
@@ -36,9 +35,9 @@ public class Textures {
   }
 
   // ---
-  final Manager manager = Local.getInstance().getUserManager(getClass());
-  final File root = Local.getInstance().getBranch(LocalItem.USER, "texture");
-  final File root_icons = Local.getInstance().getBranch(LocalItem.Transient, "texture_icons");
+  final Manager manager = Local.GLOBAL.getUserManager(getClass());
+  final File root = new File(Local.GLOBAL.user, "texture");
+  final File root_icons = new File(Local.GLOBAL._transient, "texture_icons");
 
   /** generates icons for texture images for preview in menu */
   void generateTextureIcons() {

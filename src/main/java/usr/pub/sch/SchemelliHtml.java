@@ -13,7 +13,6 @@ import ch.alpine.bridge.io.HtmlUtf8;
 import sys.io.FileUtils;
 import sys.mat.IntRange;
 import tpf.Local;
-import tpf.LocalItem;
 import tpf.Manager;
 import tpf.dat.Canon;
 import tpf.dat.Exports;
@@ -89,7 +88,7 @@ class SchemelliHtml {
       htmlUtf8.append("<style type=\"text/css\">a {text-decoration: none}</style>\n");
       htmlUtf8.append("<h1><img src='header/contents.png'></h1>\n");
       {
-        File file = new File(Local.getInstance().getBranch(LocalItem.USER, "properties"), getClass().getName() + ".properties");
+        File file = new File(new File(Local.GLOBAL.user, "properties"), getClass().getName() + ".properties");
         try {
           ManagerOp.lines(file).forEach(s -> htmlUtf8.append(s + "\n"));
         } catch (Exception exception) {

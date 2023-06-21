@@ -30,7 +30,7 @@ public class MidiGui extends ToolbarFrame {
   final JToggleButton jToggleButtonMidiOut = ComponentFactory.getJToggleButton( //
       "icon.co0.png", "icon.co1.png", "start/stop midi out server");
   final JToggleButton jToggleButtonPianoteq = ComponentFactory.getJToggleButton( //
-      LocalItem.Pianoteq.getIconString(), "icon.pt1.png", "start/stop pianoteq in --headless mode");
+      "icon.pt1.png", "icon.pt1.png", "start/stop pianoteq in --headless mode");
   // JToggleButton myJToggleButtonIn = ComponentFactory.getJToggleButton("icon.mi3.png", "in");
   RemoteMidiPutServer remoteMidiOutputServer = null;
   final String keyMidiOut = "MidiOut.isSelected";

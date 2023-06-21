@@ -19,7 +19,6 @@ import sys.Filename;
 import sys.OperatingSystem;
 import sys.ProcessManager;
 import tpf.Local;
-import tpf.LocalItem;
 import tpf.ThePirateFugues;
 
 /** We write "Lilypond" since it represents a single concept (the official spelling is "LilyPond").
@@ -67,13 +66,13 @@ public class Lilypond {
   static final Set<String> extensions = new HashSet<>(Arrays.asList("bat", "log", "svg", "png", "pdf"));
 
   private static String getExecutable() {
-    return Local.getInstance().getFile(LocalItem.Lilypond).toString();
+    return Local.GLOBAL.lilypond.toString();
   }
 
   public static String version() {
     ProcessManager processManager = new ProcessManager(new ProcessBuilder(Arrays.asList(getExecutable(), "--version")));
     try {
-      Process process = processManager.executeSafeWaitFor(Local.getInstance().getProcessFile(Lilypond.class));
+      Process process = processManager.executeSafeWaitFor(Local.GLOBAL.getProcessFile(Lilypond.class));
       try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(process.getInputStream()))) {
         return bufferedReader.lines().findFirst().get();
       }
@@ -89,7 +88,7 @@ public class Lilypond {
   public static Collection<File> getPageFiles(String myTitle, final String myExt) {
     final String string = myTitle + "-page";
     NavigableMap<Integer, File> navigableMap = new TreeMap<>();
-    for (File file : Local.getInstance().getExportBranch("lilypond").listFiles(new FileFilter() {
+    for (File file : Local.GLOBAL.getExportBranch("lilypond").listFiles(new FileFilter() {
       @Override
       public boolean accept(File file) {
         Filename filename = new Filename(file);

@@ -10,7 +10,6 @@ import sys.OperatingSystem;
 import sys.ProcessManager;
 import sys.dat.CharsetGerman;
 import tpf.Local;
-import tpf.LocalItem;
 import tpf.dep.Score;
 
 /** LAME 64bits version 3.99.5 (http://lame.sf.net) */
@@ -19,13 +18,13 @@ public class LameBatch extends AbstractBatch {
 
   @Override
   public File getExecutableFile() {
-    return Local.getInstance().getFile(LocalItem.Lame);
+    return Local.GLOBAL.lame;
   }
 
   public String version() {
     ProcessManager processManager = new ProcessManager(new ProcessBuilder(Arrays.asList(getExecutableFile().toString(), "--help")));
     try {
-      Process process = processManager.executeSafeWaitFor(Local.getInstance().getProcessFile(LameBatch.class));
+      Process process = processManager.executeSafeWaitFor(Local.GLOBAL.getProcessFile(LameBatch.class));
       try (BufferedReader myBufferedReader = new BufferedReader(new InputStreamReader(process.getInputStream()))) {
         return myBufferedReader.lines().findFirst().get();
       }

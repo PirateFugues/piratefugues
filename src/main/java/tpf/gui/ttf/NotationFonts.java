@@ -15,7 +15,6 @@ import java.util.stream.Collectors;
 import sys.gui.GlyphLayout2;
 import sys.mat.IntRange;
 import tpf.Local;
-import tpf.LocalItem;
 import tpf.gui.eng.HeadType;
 
 public class NotationFonts {
@@ -34,11 +33,11 @@ public class NotationFonts {
   }
 
   static {
-    final File myDirLilypond = new File(Local.getInstance().getFile(LocalItem.USER), "notation-lilypond");
+    final File myDirLilypond = new File(Local.GLOBAL.user, "notation-lilypond");
     System.out.println(myDirLilypond);
     // TODO remove after next release
     {
-      File file = new File(Local.getInstance().getFile(LocalItem.USER), "notation");
+      File file = new File(Local.GLOBAL.user, "notation");
       if (file.exists()) {
         file.renameTo(myDirLilypond);
         System.out.println("renaming lilypond font folder...");
@@ -56,7 +55,7 @@ public class NotationFonts {
         }
     }
     {
-      for (File file : getFilenames(Local.getInstance().getBranch(LocalItem.USER, "notation-smufl")))
+      for (File file : getFilenames(new File(Local.GLOBAL.user, "notation-smufl")))
         try {
           NotationFont notationFont = new SmuflFont(file);
           map.put(notationFont.toString(), notationFont);

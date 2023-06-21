@@ -24,7 +24,6 @@ import tpf.CommonFileChooser;
 import tpf.GlobalSwitch;
 import tpf.HcSvntDracones;
 import tpf.Local;
-import tpf.LocalItem;
 import tpf.Manager;
 import tpf.dat.Exports;
 import tpf.dep.Score;
@@ -126,7 +125,7 @@ public class TagMenu extends StandardMenu {
         jMenu.add(jMenuItem);
       }
       {
-        JMenuItem jMenuItem = new JMenuItem("Pianoteq conversion", LocalItem.Pianoteq.getImageIcon());
+        JMenuItem jMenuItem = new JMenuItem("Pianoteq conversion");
         // File myFile = Exports.getFormatFile(myFormat, myTagModel.mySourceTag.myTitle + "_" + myEntry.getKey() + ".mid");
         // myJMenuItem.setToolTipText("target " + myFile);
         jMenuItem.addActionListener(actionEvent -> {
@@ -143,7 +142,7 @@ public class TagMenu extends StandardMenu {
         lameCheck(jMenuItem);
         CommonFileChooser commonFileChooser = CommonFileChooser.forWav(file -> {
           String title = tagModel.sourceTag.title;
-          File directory = new File(Local.getInstance().getExportBranch("lame"), title);
+          File directory = new File(Local.GLOBAL.getExportBranch("lame"), title);
           directory.mkdir();
           try {
             FileUtils.copyFileIfDifferent(file, new File(directory, title + ".wav"));
@@ -161,7 +160,7 @@ public class TagMenu extends StandardMenu {
         lameCheck(jMenuItem);
         CommonFileChooser commonFileChooser = CommonFileChooser.forWav(file -> {
           String title = tagModel.sourceTag.title;
-          File directory = new File(Local.getInstance().getExportBranch("lame"), title);
+          File directory = new File(Local.GLOBAL.getExportBranch("lame"), title);
           directory.mkdir();
           WavUtils.cropSilence(file, new File(directory, title + ".wav"));
           // finishBatch(myDir, myTitle); // not final design
