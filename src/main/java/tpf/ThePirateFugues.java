@@ -41,8 +41,6 @@ import tpf.mid.vst.VirtualStudioChooser;
 // FIXME TPF check all serializable implementations and motivations
 /** main entry point for ThePirateFugues */
 public class ThePirateFugues extends ToolbarFrame {
-  public static final ResourceLocator RESOURCE_LOCATOR = //
-      new ResourceLocator(HomeDirectory.file(".datahaki", "piratefugues"));
   List<String> recent = manager.getListString("RecentTags", "", ",");
   final PirateLogo pirateLogo = new PirateLogo();
   SplitTagSelector splitTagSelector = new SplitTagSelector(true) { // TODO TPF receive imported/created notification
@@ -123,7 +121,6 @@ public class ThePirateFugues extends ToolbarFrame {
     jFrame.setAlwaysOnTop(GlobalSwitch.GLOBAL.rootAlwaysOnTop);
     // GlobalSwitch.rootAlwaysOnTop.subscriberList.add(myBoolean -> jFrame.setAlwaysOnTop(myBoolean));
     jFrame.setTransferHandler(new TransferHandlerImport());
-    WindowClosed.runs(jFrame, () -> ThePirateFugues.RESOURCE_LOCATOR.trySave(GlobalSwitch.GLOBAL));
     jFrame.setVisible(true);
     try {
       Thread.sleep(2000);

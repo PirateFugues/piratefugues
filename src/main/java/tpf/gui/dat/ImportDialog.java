@@ -26,7 +26,7 @@ class DialogFileFilter extends ImportFileFilter {
 
 abstract class ImportDialog implements PropertyChangeListener {
   // ObjProp: window bounds + dimensions
-  final Manager manager = Local.GLOBAL.user.getUserManager(getClass());
+  final Manager manager = Local.GLOBAL.getUserManager(getClass());
   JTextArea jTextArea = new JTextArea();
 
   public void show(JComponent jComponent) {

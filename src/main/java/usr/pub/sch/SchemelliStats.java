@@ -37,7 +37,7 @@ import tpf.prj.bas.Conditioner;
 import usr.dat.sum.CanonConstants;
 
 class SchemelliStats {
-  static final Manager manager = Local.GLOBAL.user.getUserManager(SchemelliStats.class);
+  static final Manager manager = Local.GLOBAL.getUserManager(SchemelliStats.class);
   static final Musedata smellis = Musedata.of("Schemelli_Transcriptions");
   // ---
   final KeySignature myKeySignature;

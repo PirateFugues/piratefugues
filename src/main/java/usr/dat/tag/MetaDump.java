@@ -22,7 +22,7 @@ class MetaDump extends Overview {
 
   @Override
   public void start(int total) {
-    htmlUtf8 = HtmlUtf8.page(new File(Local.GLOBAL._transient.dumpOf(getClass()), "index.html"));
+    htmlUtf8 = HtmlUtf8.page(new File(Local.GLOBAL.dumpOf(getClass()), "index.html"));
     htmlUtf8.append("<table border=1>\n");
   }
 

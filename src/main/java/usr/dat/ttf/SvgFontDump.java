@@ -89,7 +89,7 @@ class SvgFontDump {
     NotationFont notationFont = NotationFonts.fromString("Bravura120").get();
     // System.out.println(myNotationFont);
     SvgFontDump svgFontDump = new SvgFontDump(notationFont, 64); // Bravura120
-    File file = Local.GLOBAL._transient.massiveDumpOf(svgFontDump.getClass());
+    File file = Local.GLOBAL.massiveDumpOf(svgFontDump.getClass());
     // System.out.println(myFile);
     List<Character> list = svgFontDump.exportRange(file, new IntRange(256 * 256));
     {

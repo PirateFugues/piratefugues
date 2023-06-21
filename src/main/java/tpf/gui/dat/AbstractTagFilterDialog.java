@@ -33,7 +33,7 @@ abstract class AbstractTagFilterDialog {
   public static final String default_title = "type part of tagname";
   private static final int limit = 300;
   // ---
-  final Manager manager = Local.GLOBAL.user.getUserManager(getClass());
+  final Manager manager = Local.GLOBAL.getUserManager(getClass());
   JDialog jDialog;
   JPanel container = DecorativePanel.create(new BorderLayout());
   final JPanel jPanel = new JPanel(new BorderLayout());

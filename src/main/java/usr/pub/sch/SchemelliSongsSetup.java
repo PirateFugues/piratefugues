@@ -55,7 +55,7 @@ class SchemelliSongsSetup {
   }
 
   public File toHtml() {
-    File root = Local.GLOBAL._transient.dumpOf(getClass());
+    File root = Local.GLOBAL.dumpOf(getClass());
     try (HtmlUtf8 myHtmlUtf8 = HtmlUtf8.page(new File(root, "index.htm"))) {
       myHtmlUtf8.append("<table>");
       for (Entry<Tag, Tag> myEntry : myMap.entrySet()) {

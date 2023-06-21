@@ -18,7 +18,7 @@ public class ConditionerReport {
   }
 
   public File asHtml() {
-    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(Local.GLOBAL._transient.dumpOf(ConditionerReport.class), "index.html"))) {
+    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(Local.GLOBAL.dumpOf(ConditionerReport.class), "index.html"))) {
       htmlUtf8.append("<h1>Report</h1>\n");
       // ---
       for (Musedata myMusedata : myConditioner.getMusedataSet())

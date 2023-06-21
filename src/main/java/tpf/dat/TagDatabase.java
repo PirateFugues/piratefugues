@@ -7,13 +7,14 @@ import java.util.Objects;
 import java.util.Set;
 
 import tpf.Local;
+import tpf.LocalStatic;
 import tpf.Manager;
 import tpf.dep.Score;
 import tpf.enc.Encoding;
 
 public abstract class TagDatabase {
   private final Manager manager = new Manager( //
-      new File(Local.GLOBAL.user.getBranch("tagdatabase"), //
+      new File(LocalStatic.INSTANCE.getBranch("tagdatabase"), //
           getClass().getSimpleName() + ".properties"));
   private final int size;
   // ---

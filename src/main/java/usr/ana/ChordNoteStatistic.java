@@ -41,7 +41,7 @@ import tpf.utl.Normalization;
 
 // TODO make part of analysis
 class ChordNoteStatistic {
-  static final File root = Local.GLOBAL._transient.dumpOf(ChordNoteStatistic.class);
+  static final File root = Local.GLOBAL.dumpOf(ChordNoteStatistic.class);
   // ---
   final TriadFormat triadFormat;
   final BivariateMap<Triad, Natur, Integer> bivariateMap = new BivariateMap<>(0);

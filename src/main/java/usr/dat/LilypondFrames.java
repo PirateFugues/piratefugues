@@ -78,7 +78,7 @@ class LilypondFrames {
       throw new RuntimeException("array does not match map size");
     int page = 0;
     int frame = 0;
-    File directory = new File(Local.GLOBAL.user.getExportBranch("lilypond"), "frames");
+    File directory = new File(Local.GLOBAL.getExportBranch("lilypond"), "frames");
     DeleteDirectoryWrap.of(directory, 0, 10000);
     directory.mkdir();
     for (File file : collection) {

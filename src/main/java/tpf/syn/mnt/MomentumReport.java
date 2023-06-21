@@ -21,7 +21,7 @@ import tpf.eng.tri.ChromaticFormat;
 import tpf.eng.tri.ChromaticUnicode;
 
 public class MomentumReport {
-  File root = Local.GLOBAL._transient.dumpOf(getClass());
+  File root = Local.GLOBAL.dumpOf(getClass());
   final NavigableMap<Momentum, Integer> baseMap;
   TriadFormat triadFormat = new ChromaticFormat(KeySignature.C, new ChromaticUnicode());
 

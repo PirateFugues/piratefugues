@@ -142,7 +142,7 @@ public class TagMenu extends StandardMenu {
         lameCheck(jMenuItem);
         CommonFileChooser commonFileChooser = CommonFileChooser.forWav(file -> {
           String title = tagModel.sourceTag.title;
-          File directory = new File(Local.GLOBAL.user.getExportBranch("lame"), title);
+          File directory = new File(Local.GLOBAL.getExportBranch("lame"), title);
           directory.mkdir();
           try {
             FileUtils.copyFileIfDifferent(file, new File(directory, title + ".wav"));
@@ -160,7 +160,7 @@ public class TagMenu extends StandardMenu {
         lameCheck(jMenuItem);
         CommonFileChooser commonFileChooser = CommonFileChooser.forWav(file -> {
           String title = tagModel.sourceTag.title;
-          File directory = new File(Local.GLOBAL.user.getExportBranch("lame"), title);
+          File directory = new File(Local.GLOBAL.getExportBranch("lame"), title);
           directory.mkdir();
           WavUtils.cropSilence(file, new File(directory, title + ".wav"));
           // finishBatch(myDir, myTitle); // not final design

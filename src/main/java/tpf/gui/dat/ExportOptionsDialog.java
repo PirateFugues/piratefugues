@@ -36,7 +36,7 @@ public class ExportOptionsDialog {
   static final int rows = 7;
   // ---
   // ObjProp: window bounds
-  final Manager manager = Local.GLOBAL.user.getUserManager(getClass());
+  final Manager manager = Local.GLOBAL.getUserManager(getClass());
   final JDialog jDialog;
   final ExportOptions myExportOptions;
   JPanel jPaneW = new JPanel(new GridLayout(rows, 1));

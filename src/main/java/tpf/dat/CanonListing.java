@@ -9,7 +9,7 @@ import tpf.Local;
 
 /** produces html page with canon contents */
 public class CanonListing {
-  private File root = Local.GLOBAL._transient.dumpOf(getClass());
+  private File root = Local.GLOBAL.dumpOf(getClass());
   public final File file;
 
   public CanonListing(List<Canon> list) {

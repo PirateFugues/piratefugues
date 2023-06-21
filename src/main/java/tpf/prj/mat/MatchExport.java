@@ -40,7 +40,7 @@ class MatchExport {
           myLilypondWriter.append(new LilypondScore(myScore, myExportOptions));
         }
         try {
-          File myFile = new File(Local.GLOBAL.user.getExportBranch("books"), myString + ".ly");
+          File myFile = new File(Local.GLOBAL.getExportBranch("books"), myString + ".ly");
           myLilypondWriter.toFile(myFile);
           ExploreExternal.navigateTo(myFile);
         } catch (Exception myException) {

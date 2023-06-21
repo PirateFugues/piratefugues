@@ -25,7 +25,7 @@ import tpf.gui.DecorativePanel;
 
 public class AboutDialog {
   // ObjProp: window bounds
-  final Manager manager = Local.GLOBAL.user.getUserManager(getClass());
+  final Manager manager = Local.GLOBAL.getUserManager(getClass());
   JDialog jDialog;
 
   public AboutDialog() {
