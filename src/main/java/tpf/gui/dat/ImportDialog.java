@@ -41,7 +41,7 @@ abstract class ImportDialog implements PropertyChangeListener {
       jFileChooser.setAccessory(jTextArea);
     }
     jFileChooser.setDialogTitle("Selection of score resource");
-    jFileChooser.setPreferredSize(manager.getDimension("Dimension", new Dimension(800, 600)));
+    jFileChooser.setPreferredSize(new Dimension(800, 600));
     jFileChooser.setCurrentDirectory(new File(manager.getString("Directory", "")));
     jFileChooser.setFileView(new ImportFileView());
     jFileChooser.setFileSelectionMode(JFileChooser.FILES_AND_DIRECTORIES);

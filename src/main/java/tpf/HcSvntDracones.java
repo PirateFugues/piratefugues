@@ -28,9 +28,9 @@ public class HcSvntDracones {
   static final int autoload_limit = 500;
   // ---
   // ObjProp: 1 string
-  private static Manager manager = LocalStatic.getUserManager(HcSvntDracones.class);
+  private static final Manager manager = LocalStatic.getUserManager(HcSvntDracones.class);
+  private static final Map<Tag, TagModel> map = new ConcurrentHashMap<>();
   private static VirtualStudio virtualStudio = null;
-  private static Map<Tag, TagModel> map = new ConcurrentHashMap<>();
   static ThePirateFugues thePirateFugues = null; // design is crappy
 
   public static boolean hasRoot() {

@@ -1,7 +1,6 @@
 // code by jph
 package tpf;
 
-import java.awt.Dimension;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -13,9 +12,7 @@ import java.io.Writer;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -27,55 +24,40 @@ import java.util.StringTokenizer;
 import java.util.TreeSet;
 
 public class Manager {
-  private Properties properties = new Properties();
-  private File file = null; // place to read and possibly update properties
-  public boolean debug_display = true;
-
-  public Manager(File folder, Class<?> myClass) {
-    List<String> myList = new ArrayList<>();
-    while (myClass != Object.class) {
-      myList.add(myClass.getName());
-      myClass = myClass.getSuperclass();
-    }
-    Collections.reverse(myList);
-    for (String myString : myList)
-      load(new File(folder, myString + ".properties"));
-  }
-
-  public Manager(Class<?> myClass) {
-    this(new File("get", "properties"), myClass);
-  }
-
-  public Manager(File myFile) {
-    load(myFile);
-  }
-
-  public Manager() {
-  }
-
   public static final Charset CHARSET = StandardCharsets.UTF_8;
+  // ---
+  private final Properties properties = new Properties();
+  private final File file; // place to read and possibly update properties
 
-  private void load(File myFile) {
+  public Manager(File folder, Class<?> cls) {
+    this(new File(folder, cls.getSimpleName() + ".properties"));
+  }
+
+  public Manager(File file) {
+    this.file = file;
     try {
-      this.file = myFile;
-      boolean myBoolean = myFile.createNewFile();
+      boolean myBoolean = file.createNewFile();
       if (myBoolean)
-        System.out.println("created " + myFile);
-      try (BufferedReader myBufferedReader = new BufferedReader(new InputStreamReader(new FileInputStream(myFile), CHARSET))) {
-        properties.load(myBufferedReader);
+        System.out.println("created " + file);
+      try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(new FileInputStream(file), CHARSET))) {
+        properties.load(bufferedReader);
       }
     } catch (Exception exception) {
       exception.printStackTrace();
     }
   }
 
+  public Manager() {
+    file = null;
+  }
+
   public void manifest() {
     if (Objects.nonNull(file))
       try (Writer writer = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(file), CHARSET))) {
-        SortedSet<String> mySortedSet = new TreeSet<>(properties.stringPropertyNames());
-        if (!mySortedSet.isEmpty()) {
-          for (String myString : mySortedSet)
-            writer.write(myString.trim() + "=" + properties.getProperty(myString).trim() + '\n');
+        SortedSet<String> sortedSet = new TreeSet<>(properties.stringPropertyNames());
+        if (!sortedSet.isEmpty()) {
+          for (String string : sortedSet)
+            writer.write(string.trim() + "=" + properties.getProperty(string).trim() + '\n');
           writer.write('\n');
         }
       } catch (Exception exception) {
@@ -95,12 +77,8 @@ public class Manager {
     return map.entrySet();
   }
 
-  public void setProperty(String key, String value) {
-    properties.setProperty(key, value);
-  }
-
-  public void setProperty(String myKey, int myInt) {
-    properties.setProperty(myKey, "" + myInt);
+  public void setProperty(String key, Object value) {
+    properties.setProperty(key, value.toString());
   }
 
   public void remove(String myString) {
@@ -115,71 +93,71 @@ public class Manager {
     return properties.containsKey(string);
   }
 
-  public boolean getBoolean(String string, boolean myBoolean) {
+  public boolean getBoolean(String string, boolean fallback) {
     try {
       return Boolean.parseBoolean(properties.getProperty(string).trim());
     } catch (Exception exception) {
-      error(string, exception);
+      // ---
     }
-    return myBoolean;
+    return fallback;
   }
 
-  public int getInteger(String string, int myInteger) {
+  public int getInteger(String string, int fallback) {
     try {
       return Integer.parseInt(properties.getProperty(string).trim());
     } catch (Exception exception) {
-      error(string, exception);
+      // ---
     }
-    return myInteger;
+    return fallback;
   }
 
-  public long getLong(String string, long myLong) {
+  public long getLong(String string, long fallback) {
     try {
       return Long.parseLong(properties.getProperty(string).trim());
     } catch (Exception exception) {
-      error(string, exception);
+      // ---
     }
-    return myLong;
+    return fallback;
   }
 
-  public float getFloat(String string, float myFloat) {
+  public float getFloat(String string, float fallback) {
     try {
       return Float.parseFloat(properties.getProperty(string).trim());
     } catch (Exception exception) {
-      error(string, exception);
+      // ---
     }
-    return myFloat;
+    return fallback;
   }
 
-  public double getDouble(String string, double myDouble) {
+  public double getDouble(String string, double fallback) {
     try {
       return Double.parseDouble(properties.getProperty(string).trim());
     } catch (Exception exception) {
-      error(string, exception);
+      // ---
     }
-    return myDouble;
+    return fallback;
   }
 
-  public String getString(String string, String myDefault) {
+  public String getString(String string, String fallback) {
     try {
       if (properties.getProperty(string) == null)
         throw new Exception("null");
       return properties.getProperty(string).trim();
     } catch (Exception exception) {
-      error(string, exception);
+      // ---
     }
-    return myDefault.trim();
+    return fallback.trim();
   }
 
-  public List<String> getListString(String string, String myDefault, String myDelim) {
+  public List<String> getListString(String string, String fallback, String myDelim) {
     List<String> list = new ArrayList<>();
-    StringTokenizer myStringTokenizer = new StringTokenizer(getString(string, myDefault).replace("[", "").replace("]", ""), myDelim);
+    StringTokenizer myStringTokenizer = new StringTokenizer(getString(string, fallback).replace("[", "").replace("]", ""), myDelim);
     while (myStringTokenizer.hasMoreTokens())
       list.add(myStringTokenizer.nextToken().trim());
     return list;
   }
 
-  public List<Integer> getListInteger(String string, List<Integer> myDefault) {
+  public List<Integer> getListInteger(String string, List<Integer> fallback) {
     List<Integer> list = new ArrayList<>();
     boolean myBoolean = containsKey(string);
     if (myBoolean) {
@@ -189,33 +167,12 @@ public class Manager {
         try {
           list.add(Integer.parseInt(string));
         } catch (Exception exception) {
-          error(string, exception);
           myBoolean = false;
         }
       }
       if (myBoolean)
         return list;
     }
-    return myDefault;
-  }
-
-  @Deprecated
-  public Dimension getDimension(String string, Dimension myDimension) {
-    List<Integer> list = getListInteger(string, new ArrayList<>());
-    try {
-      return new Dimension(list.get(0), list.get(1));
-    } catch (Exception exception) {
-      error(string, exception);
-    }
-    return myDimension;
-  }
-
-  static Set<String> error = new HashSet<>();
-
-  private void error(String string, Exception exception) {
-    if (debug_display && error.add(string)) {
-      System.out.println(string + '@' + file + " error: " + exception);
-      // myException.printStackTrace();
-    }
+    return fallback;
   }
 }

@@ -195,6 +195,7 @@ public class ThePirateFugues extends ToolbarFrame {
         manager.setProperty("Tag", myTag.toString());
     }
     manager.setProperty("RecentTags", "" + recent.subList(0, Math.min(recent.size(), 20)));
+    manager.manifest();
     // ---
     HcSvntDracones.closeAllScoreModels();
     // ---

@@ -33,7 +33,7 @@ import tpf.cfg.LocalStatic;
 
 public abstract class StringInputDialog {
   // ObjProp: window bounds
-  final Manager manager = LocalStatic.getUserManager(getClass());
+  private final Manager manager = LocalStatic.getUserManager(getClass());
   final boolean transparent;
   private final JDialog jDialog;
   JLabel jLabel = new JLabel();

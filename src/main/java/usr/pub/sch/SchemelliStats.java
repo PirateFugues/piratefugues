@@ -61,7 +61,6 @@ class SchemelliStats {
       throw new RuntimeException("keysign mismatch");
     // ---
     Manager myManager2 = new Manager();
-    myManager2.debug_display = false;
     ScoreModel myScoreModel = new ScoreModel(myManager2, myScore, Condition.scoremodelDefault);
     myScoreModel.fireChange(0, myScore.ticks());
     // Condition[] myCS = ;
