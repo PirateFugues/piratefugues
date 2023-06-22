@@ -29,7 +29,10 @@ abstract class ToolbarFrame {
     WindowAncestor.movesBy(jToolBar);
     WindowBounds.persistent(jFrame, LocalStatic.resourceLocator().properties("bounds." + getClass().getSimpleName()));
     jFrame.setSize(new Dimension(getWidth(), 56 + 2));
-    jButtonExit.addActionListener(actionEvent -> jFrame.dispose());
+    jButtonExit.addActionListener(actionEvent -> {
+      System.out.println("jFrame.dispose");
+      jFrame.dispose();
+    });
     WindowClosed.runs(jFrame, this::shutdown);
   }
 
@@ -38,10 +41,10 @@ abstract class ToolbarFrame {
   abstract void shutdown();
 
   void createColumn(JComponent top, JComponent bottom) {
-    JPanel myJPanel = new JPanel(new GridLayout(2, 1));
-    myJPanel.setOpaque(false);
-    myJPanel.add(top);
-    myJPanel.add(bottom);
-    jToolBar.add(myJPanel);
+    JPanel jPanel = new JPanel(new GridLayout(2, 1));
+    jPanel.setOpaque(false);
+    jPanel.add(top);
+    jPanel.add(bottom);
+    jToolBar.add(jPanel);
   }
 }

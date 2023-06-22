@@ -115,7 +115,7 @@ public abstract class StackBuilder extends ConditionBuilder implements Iterable<
   }
 
   public final void stepForward(int mouse_ticks, Integer max_iteration) {
-    spiceList.stream().forEach(Spice::stageUpdate);
+    spiceList.forEach(Spice::stageUpdate);
     // ---
     beforeEmit();
     stepForward_protected(mouse_ticks, max_iteration);

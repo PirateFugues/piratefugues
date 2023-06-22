@@ -12,7 +12,7 @@ public class Distribution {
   public static Distribution createFrom(Map<Integer, Long> map) {
     Distribution distribution = new Distribution();
     long total = map.values().stream().mapToLong(myLong -> myLong).sum();
-    new TreeMap<>(map).entrySet().stream().forEach(myEntry -> {
+    new TreeMap<>(map).entrySet().forEach(myEntry -> {
       distribution.navigableMap.put(distribution.sum / (double) total, myEntry.getKey());
       distribution.sum += myEntry.getValue();
     });

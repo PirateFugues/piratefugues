@@ -51,8 +51,7 @@ public class MidiGui extends ToolbarFrame {
     {
       JPanel jPanel = addPanel();
       {
-        JLabel jLabel = new JLabel("MidiOut");
-        // myJLabel.setOpaque(false);
+        JLabel jLabel = new JLabel("Midi");
         jLabel.setPreferredSize(new Dimension(label_width, 28));
         jPanel.add(jLabel);
       }
@@ -122,6 +121,7 @@ public class MidiGui extends ToolbarFrame {
   private void closeServer() {
     if (remoteMidiOutputServer != null) {
       try {
+        System.out.println("server closing...");
         remoteMidiOutputServer.close();
         remoteMidiOutputServer = null;
       } catch (Exception exception) {

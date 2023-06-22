@@ -16,6 +16,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
+import ch.alpine.bridge.swing.SpinnerLabel;
 import eng.Division;
 import eng.Divisions;
 import eng.Meter;
@@ -30,16 +31,8 @@ import tpf.utl.Timescale;
 import tpf.utl.TimescalePacker;
 
 class MeasureGrid extends PanelGrid {
-  SpinnerLabelOld<Integer> spinnerQuarter = new SpinnerLabelOld<>(type -> {
-    scoreModel.myScore.quarter = type;
-    scoreModel.notifyMeasureSubscribers();
-    scoreModel.fireChange(0, 0);
-  });
-  SpinnerLabelOld<Integer> spinnerMeasure = new SpinnerLabelOld<>(type -> {
-    recomputeDivision(type);
-    scoreModel.notifyMeasureSubscribers();
-    scoreModel.fireChange(0, 0);
-  });
+  SpinnerLabel<Integer> spinnerQuarter = SpinnerLabel.of(Metric.quartersList);
+  SpinnerLabel<Integer> spinnerMeasure = SpinnerLabel.of(Metric.measuresList);
   final List<String> allDivisionsString = new ArrayList<>(); // filled based on measure
   List<Division> allDivisions; // filled based on measure
   SpinnerLabelOld<String> spinnerDivision = new SpinnerLabelOld<>();
@@ -54,10 +47,19 @@ class MeasureGrid extends PanelGrid {
       JPanel jPanel = addPanel();
       jPanel.add(ComponentFactory.getJLabel("Metrics", "icon.unc.gif", "quarter, measure, and division", firstLabelWidth));
       // ---
-      spinnerQuarter.setList(Metric.quartersList);
+      spinnerQuarter.addSpinnerListener(type -> {
+        scoreModel.myScore.quarter = type;
+        scoreModel.notifyMeasureSubscribers();
+        scoreModel.fireChange(0, 0);
+      });
+      // spinnerQuarter.setList();
       spinnerQuarter.addToComponentReduced(jPanel, new Dimension(25, 28), "ticks of quarter");
       // ---
-      spinnerMeasure.setList(Metric.measuresList);
+      spinnerMeasure.addSpinnerListener(type -> {
+        recomputeDivision(type);
+        scoreModel.notifyMeasureSubscribers();
+        scoreModel.fireChange(0, 0);
+      });
       spinnerMeasure.addToComponentReduced(jPanel, new Dimension(25, 28), "ticks of measure");
       // ---
       final JPanel rows = new JPanel(new GridLayout(2, 1));
@@ -92,8 +94,8 @@ class MeasureGrid extends PanelGrid {
       // ---
       scoreModel.measureSubscribers.add(() -> updateLabels());
       scoreModel.metaSubscribers.add(myScore -> {
-        spinnerQuarter.setValueSafe(myScore.quarter);
-        spinnerMeasure.setValueSafe(myScore.measure());
+        spinnerQuarter.setValue(myScore.quarter);
+        spinnerMeasure.setValue(myScore.measure());
         recomputeDivision(scoreModel.myScore.measure());
       });
     }
@@ -102,13 +104,14 @@ class MeasureGrid extends PanelGrid {
       jPanel.add(ComponentFactory.getJLabel("Append", "icon.bon.png", "number of measures to append", firstLabelWidth));
       {
         // calls setZoom probably because of scroll bar
-        SpinnerLabelOld<Integer> spinnerLabel = new SpinnerLabelOld<>(myInteger -> {
+        SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(0, 10).boxed().toList());
+        spinnerLabel.addSpinnerListener(myInteger -> {
           scoreModel.setBlank(myInteger);
           abstractPlugin.abstractFrame.setZoom(abstractPlugin.abstractFrame.zoom);
         });
         // setStream(IntStream.rangeClosed(0, 10).boxed()); // also relevant for offscreen rendering
-        spinnerLabel.setStream(IntStream.range(0, 10 + 1).boxed());
-        spinnerLabel.setValueSafe(scoreModel.displayConfiguration.blank);
+        // spinnerLabel.setStream();
+        spinnerLabel.setValue(scoreModel.displayConfiguration.blank);
         // mySpinnerLabel.myJLabel.setIcon(ComponentFactory.getIcon("icon.bon.png"));
         // mySpinnerLabel.myJLabel.setHorizontalAlignment(SwingConstants.CENTER);
         spinnerLabel.addToComponentReduced(jPanel, new Dimension(25, 28), "append measures");
@@ -181,8 +184,8 @@ class MeasureGrid extends PanelGrid {
 
   private void updateLabels() {
     Score score = scoreModel.myScore;
-    spinnerQuarter.setValueSafe(score.quarter);
-    spinnerMeasure.setValueSafe(score.measure());
+    spinnerQuarter.setValue(score.quarter);
+    spinnerMeasure.setValue(score.measure());
     Meter meter = score.getMeter();
     jLabelMeter.setText(meter.toString());
     // jLabelMeter.setBackground(meter.isValid() ? null : Color.red);

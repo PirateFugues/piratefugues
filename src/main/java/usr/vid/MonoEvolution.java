@@ -164,10 +164,10 @@ class MonoEvolution {
     for (int ticks : new IntRange(myMonoEvolution.mySrc.ticks() + measure)) {
       myMonoEvolution.add(ticks);
       System.out.println(ticks);
-      for (Voice myVoice : myScore.voices) {
-        UniformFlatten.applyTo(myVoice);
+      for (Voice voice : myScore.voices) {
+        UniformFlatten.applyTo(voice);
         Attributes myAttributes = myMonoEvolution.getAttributes(null);
-        myVoice.navigableMap.values().stream().forEach(myTorrent -> myTorrent.attributes = myAttributes);
+        voice.navigableMap.values().forEach(myTorrent -> myTorrent.attributes = myAttributes);
       }
       // myScoreModel.flatten(myVoice);
       scoreModel.fireChange(0, myScore.ticks());

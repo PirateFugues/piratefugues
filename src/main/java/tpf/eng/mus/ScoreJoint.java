@@ -31,6 +31,6 @@ public abstract class ScoreJoint {
         .filter(entry -> entry.getValue().isEmpty()) //
         .map(entry -> entry.getKey()) //
         .collect(Collectors.toSet()); //
-    set.stream().forEach(navigableMap::remove);
+    set.forEach(navigableMap::remove);
   }
 }

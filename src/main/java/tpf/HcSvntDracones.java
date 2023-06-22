@@ -88,7 +88,9 @@ public class HcSvntDracones {
   }
 
   public static List<MusedataVisitor> getMusedataVisitor() {
-    return hasRoot() ? thePirateFugues.pirateLogo.createMusedataVisitor() : Arrays.asList(new MusedataProgressBar());
+    return hasRoot() //
+        ? thePirateFugues.pirateLogo.createMusedataVisitor()
+        : Arrays.asList(new MusedataProgressBar());
   }
 
   public static VirtualStudio getVirtualStudio() {
@@ -105,7 +107,7 @@ public class HcSvntDracones {
 
   /** closes all open scores; also used in order to open single new score */
   static void closeAllScoreModels() {
-    MAP.values().stream().forEach(ScoreModel::close);
+    MAP.values().forEach(ScoreModel::close);
   }
 
   static void shutdownPeripherals() {
