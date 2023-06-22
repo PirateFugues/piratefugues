@@ -103,15 +103,15 @@ public class HauptwerkEditor extends VirtualStudioEditor {
   }
 
   public static void main(String[] args) {
-    String myString;
-    myString = "Forcalquier";
+    String string;
+    string = "Forcalquier";
     // myString = "Velesovo";
     // myString = "Litomysl";
     // myString = "Roquemaure 1690";
     // myString = "Silbermann 1722";
     // myString = "Dutch Harmonium";
-    myString = "Monaster";
+    string = "Monaster";
     // HauptwerkEditor myHauptwerkEditor = new HauptwerkEditor();
-    VirtualStudioEditor.showNonBlocking(VirtualStudios.valueOf(myString));
+    VirtualStudioEditor.showNonBlocking(VirtualStudios.fromString(string).orElse(VirtualStudios.getDefault()));
   }
 }

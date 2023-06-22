@@ -5,7 +5,6 @@ import java.awt.BorderLayout;
 import java.awt.Container;
 import java.awt.Dialog;
 import java.awt.Dimension;
-import java.awt.Rectangle;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.util.HashMap;
@@ -18,9 +17,8 @@ import javax.swing.JOptionPane;
 import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
 
-import ch.alpine.bridge.awt.ScreenRectangle;
+import ch.alpine.bridge.awt.WindowBounds;
 import eng.gui.ComponentFactory;
-import tpf.Manager;
 import tpf.cfg.LocalStatic;
 
 abstract class VirtualStudioEditor {
@@ -55,8 +53,6 @@ abstract class VirtualStudioEditor {
   // ==============================================
   // ---
   final VirtualStudio virtualStudio;
-  // ObjProp: window bounds
-  final Manager manager = LocalStatic.getUserManager(getClass());
   private JDialog jDialog;
   final Container container;
   JToolBar jToolBar = ComponentFactory.createJToolBar();
@@ -97,13 +93,8 @@ abstract class VirtualStudioEditor {
   abstract Dimension getSize();
 
   void setVisible() {
-    Dimension dimension = getSize();
-    ScreenRectangle displayHelper = new ScreenRectangle();
-    Rectangle rectangle = displayHelper.allVisible(new Rectangle( //
-        manager.getInteger("Bounds.x", 300), //
-        manager.getInteger("Bounds.y", 300), //
-        dimension.width, dimension.height));
-    jDialog.setBounds(rectangle);
+    WindowBounds.persistent(jDialog, LocalStatic.resourceLocator().properties("bounds.vse"));
+    jDialog.setSize(getSize());
     jDialog.setVisible(true);
   }
 
@@ -113,11 +104,6 @@ abstract class VirtualStudioEditor {
 
   final void shutdown() {
     protected_shutdown();
-    Rectangle rectangle = jDialog.getBounds();
-    manager.setProperty("Bounds.x", rectangle.x);
-    manager.setProperty("Bounds.y", rectangle.y);
-    manager.manifest();
-    jDialog.setVisible(false);
     jDialog.dispose();
   }
 }

@@ -34,7 +34,7 @@ public abstract class VirtualStudioMenu extends StandardMenu {
       jMenu.setIcon(hauptIcon);
       list.add(jMenu);
     }
-    for (VirtualStudio virtualStudio : VirtualStudios.values()) {
+    for (VirtualStudio virtualStudio : VirtualStudios.allValues()) {
       if (virtualStudio instanceof HauptwerkOrgan hauptwerkOrgan) {
         final int channels = hauptwerkOrgan.effectiveChannels();
         JMenuItem jMenuItem = append(list.get(channels), virtualStudio);

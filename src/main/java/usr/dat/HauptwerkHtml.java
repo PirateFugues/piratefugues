@@ -13,7 +13,7 @@ public class HauptwerkHtml {
   final HauptwerkOrgan myHauptwerkOrgan;
 
   public HauptwerkHtml(String myString) {
-    VirtualStudio myVirtualStudio = VirtualStudios.valueOf(myString);
+    VirtualStudio myVirtualStudio = VirtualStudios.fromString(myString).orElseThrow();
     myHauptwerkOrgan = (HauptwerkOrgan) myVirtualStudio;
     myHauptwerkOrgan.map.keySet().stream().sorted().forEach(this::asdf);
   }

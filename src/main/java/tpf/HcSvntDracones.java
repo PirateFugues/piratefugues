@@ -28,8 +28,9 @@ public class HcSvntDracones {
   static final int autoload_limit = 500;
   // ---
   // ObjProp: 1 string
-  private static final Manager manager = LocalStatic.getUserManager(HcSvntDracones.class);
-  private static final Map<Tag, TagModel> map = new ConcurrentHashMap<>();
+  // private static final Manager manager = LocalStatic.getUserManager(HcSvntDracones.class);
+  private static final VirtualStudioParam vsp = LocalStatic.resourceLocator().tryLoad(new VirtualStudioParam());
+  private static final Map<Tag, TagModel> MAP = new ConcurrentHashMap<>();
   private static VirtualStudio virtualStudio = null;
   static ThePirateFugues thePirateFugues = null; // design is crappy
 
@@ -54,8 +55,8 @@ public class HcSvntDracones {
   public static TagModel fromTag(final Tag tag) throws IOException {
     if (tag == null)
       throw new RuntimeException("tag is null");
-    if (map.containsKey(tag))
-      map.get(tag).frameGroup.requestFocus();
+    if (MAP.containsKey(tag))
+      MAP.get(tag).frameGroup.requestFocus();
     else {
       Score score = ScoreIO.read(tag);
       return score == null ? null : TagModel.create(tag, score, Condition.scoremodelDefault);
@@ -69,10 +70,10 @@ public class HcSvntDracones {
     tagModel.closeSubscribers.add(new CloseSubscriber() {
       @Override
       public void close() {
-        map.remove(tagModel.sourceTag);
+        MAP.remove(tagModel.sourceTag);
         // ---
         if (!hasRoot()) // no TPF master window available
-          if (map.isEmpty()) // no other scores open
+          if (MAP.isEmpty()) // no other scores open
             shutdownPeripherals();
       }
     });
@@ -83,7 +84,7 @@ public class HcSvntDracones {
       if (tagModel.musedataSet.stream().mapToLong(myMusedata -> myMusedata.getTagStream().count()).sum() <= autoload_limit)
         tagModel.runConditionerBuild(tagModel.musedataSet);
     // ---
-    map.put(tagModel.sourceTag, tagModel);
+    MAP.put(tagModel.sourceTag, tagModel);
   }
 
   public static List<MusedataVisitor> getMusedataVisitor() {
@@ -91,23 +92,20 @@ public class HcSvntDracones {
   }
 
   public static VirtualStudio getVirtualStudio() {
-    if (virtualStudio == null) {
-      virtualStudio = VirtualStudios.valueOf(manager.getString(VirtualStudio.class.getSimpleName(), "default"));
-      if (virtualStudio == null) // <- at the moment, this can never happen
-        virtualStudio = VirtualStudios.getDefault();
-    }
+    if (virtualStudio == null)
+      virtualStudio = VirtualStudios.fromString(vsp.virtualStudioName).orElse(VirtualStudios.getDefault());
     return virtualStudio;
   }
 
   public static void setVirtualStudio(VirtualStudio virtualStudio) {
     HcSvntDracones.virtualStudio = virtualStudio;
-    manager.setProperty(VirtualStudio.class.getSimpleName(), virtualStudio.toString());
-    manager.manifest();
+    vsp.virtualStudioName = virtualStudio.toString();
+    LocalStatic.resourceLocator().trySave(vsp);
   }
 
   /** closes all open scores; also used in order to open single new score */
   static void closeAllScoreModels() {
-    map.values().stream().forEach(ScoreModel::close);
+    MAP.values().stream().forEach(ScoreModel::close);
   }
 
   static void shutdownPeripherals() {

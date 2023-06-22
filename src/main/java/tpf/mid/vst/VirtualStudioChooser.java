@@ -22,7 +22,7 @@ public class VirtualStudioChooser {
   static final Color approvedColor = new Color(0, 128, 0);
   public JPanel jPanel = new JPanel(new GridLayout(2, 1));
   JLabel jLabel = new JLabel();
-  public SpinnerLabel<VirtualStudio> spinnerLabel = SpinnerLabel.of(VirtualStudios.values());
+  public SpinnerLabel<VirtualStudio> spinnerLabel = SpinnerLabel.of(VirtualStudios.allValues());
   JLabel description = new JLabel();
   JLabel subtext = new JLabel();
   private final int gap;
