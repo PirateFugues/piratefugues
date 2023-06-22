@@ -65,8 +65,8 @@ public class LilypondFontBrowser {
           if (svgGlyph != null) {
             boolean show = true;
             if (!notationFont.equals(emmentaler)) {
-              String d1 = emmentaler.svgFontIndex().getGlyphName(glyphName).d;
-              String d2 = notationFont.svgFontIndex().getGlyphName(glyphName).d;
+              String d1 = emmentaler.svgFontIndex().getGlyphName(glyphName).d();
+              String d2 = notationFont.svgFontIndex().getGlyphName(glyphName).d();
               show = d1 == null || !d1.equals(d2);
             }
             final String myHex = svgGlyph.toUnicodeHex().toLowerCase(); // for file consistency

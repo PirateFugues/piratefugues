@@ -28,7 +28,7 @@ public class LilypondFont extends NotationFont {
         throw new RuntimeException("glyph-name unknown: " + string);
       return " ";
     }
-    return svgFontIndex().getGlyphName(string).string;
+    return svgFontIndex().getGlyphName(string).string();
   }
 
   @Override

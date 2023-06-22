@@ -90,7 +90,7 @@ class LilypondFontPane<Type extends NotationFont> {
       for (String myString : myList) {
         String key = prefix + myString;
         if (myType.svgFontIndex().hasGlyphName(key)) {
-          String myDraw = myType.svgFontIndex().getGlyphName(key).string;
+          String myDraw = myType.svgFontIndex().getGlyphName(key).string();
           myBivariateMap.put(myType, myString, GlyphLayout2.getBounds(myFont, myDraw));
         } else {
           myBivariateMap.put(myType, myString, new Rectangle2D.Double());
@@ -145,7 +145,7 @@ class LilypondFontPane<Type extends NotationFont> {
           myGraphics.setColor(Colors.withAlpha(Color.BLACK, 192));
           String key = prefix + myString;
           if (myType.svgFontIndex().hasGlyphName(key)) {
-            String myDraw = myType.svgFontIndex().getGlyphName(key).string;
+            String myDraw = myType.svgFontIndex().getGlyphName(key).string();
             myGraphics.drawString("" + myDraw, (float) myPoint.getX(), (float) myPoint.getY());
           }
         }
