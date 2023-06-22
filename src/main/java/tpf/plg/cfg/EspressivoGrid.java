@@ -6,6 +6,7 @@ import java.util.stream.IntStream;
 
 import javax.swing.JPanel;
 
+import ch.alpine.bridge.swing.SpinnerLabel;
 import eng.gui.ComponentFactory;
 import tpf.dep.SpinnerLabelOld;
 import tpf.eng.mod.AudioModel;
@@ -20,9 +21,9 @@ class EspressivoGrid extends PanelGrid {
       {
         String toolTip = "notes with long duration";
         jPanel.add(ComponentFactory.getJLabel("Duration", "icon.wtc.png", toolTip, firstLabelWidth));
-        SpinnerLabelOld<Integer> spinnerLabel = new SpinnerLabelOld<>(myType -> audioModel.duration = myType);
-        spinnerLabel.setStream(IntStream.range(-5, 5 + 1).boxed()); // setStream(IntStream.rangeClosed(-5, 5).boxed());
-        spinnerLabel.setValueSafe(audioModel.duration);
+        SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(-5, 5).boxed().toList());
+        spinnerLabel.addSpinnerListener(myType -> audioModel.duration = myType);
+        spinnerLabel.setValue(audioModel.duration);
         spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), "duration");
       }
       jPanel.add(LayoutUtils.getSeparator());

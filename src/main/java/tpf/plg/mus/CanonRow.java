@@ -20,7 +20,7 @@ import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
 
 class CanonRow extends PanelGrid {
-  SpinnerLabelOld<Canon> spinnerLabel = new SpinnerLabelOld<>();
+  final SpinnerLabelOld<Canon> spinnerLabel = new SpinnerLabelOld<>();
 
   CanonRow(MusedataPlugin musedataPlugin) {
     super(1);

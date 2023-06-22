@@ -47,7 +47,7 @@ public class ThePirateFugues extends ToolbarFrame {
   final Manager manager = LocalStatic.getUserManager(getClass());
   final List<String> recent = manager.getListString("RecentTags", "", ",");
   final PirateLogo pirateLogo = new PirateLogo();
-  final  SplitTagSelector splitTagSelector = new SplitTagSelector(true) { // TODO TPF receive imported/created notification
+  final SplitTagSelector splitTagSelector = new SplitTagSelector(true) { // TODO TPF receive imported/created notification
     @Override
     public void selectionPerformed(Tag tag) {
       openAction();
@@ -189,7 +189,7 @@ public class ThePirateFugues extends ToolbarFrame {
   }
 
   @Override
-  public void protected_shutdown() {
+  public void shutdown() {
     {
       Tag tag = splitTagSelector.getSelectedTag();
       if (tag != null)

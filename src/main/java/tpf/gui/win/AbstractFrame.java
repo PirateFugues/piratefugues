@@ -4,7 +4,6 @@ package tpf.gui.win;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
-import java.awt.Insets;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.Toolkit;
@@ -32,7 +31,7 @@ import javax.swing.JPanel;
 import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
 
-import ch.alpine.bridge.awt.ScreenInsets;
+import ch.alpine.bridge.awt.ScreenRectangles;
 import ch.alpine.bridge.awt.WindowBounds;
 import eng.gui.ComponentFactory;
 import sys.OperatingSystem;
@@ -73,7 +72,8 @@ public abstract class AbstractFrame {
     jDialog.setIconImage(ComponentFactory.getIcon("window" + File.separator + "window." + getWindowName().toLowerCase() + ".png").getImage());
     jDialog.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
     jDialog.setContentPane(contentPane);
-    File file = new File(LocalStatic.getBranch("properties"), "bounds_"+WindowType.class.getSimpleName() + "." + getWindowName().toLowerCase() + ".properties");
+    File file = new File(LocalStatic.getBranch("properties"),
+        "bounds_" + WindowType.class.getSimpleName() + "." + getWindowName().toLowerCase() + ".properties");
     WindowBounds.persistent(jDialog, file);
     jDialog.addWindowListener(new WindowAdapter() {
       @Override
@@ -239,16 +239,7 @@ public abstract class AbstractFrame {
   }
 
   private int getHeightMax() {
-    if (height_max == null) {
-      Dimension myScreen = Toolkit.getDefaultToolkit().getScreenSize();
-      Insets myInsets = ScreenInsets.of(0, 0);
-      // System.out.println(myScreen);
-      // System.out.println(myInsets);
-      height_max = myScreen.height - myInsets.top - myInsets.bottom;
-      if (OperatingSystem.isLinux())
-        height_max -= 50;
-    }
-    return height_max;
+    return height_max = Math.max(0, ScreenRectangles.create().findScreen(jDialog.getBounds()).height - 50);
   }
 
   /** different criteria for score and repertoire views

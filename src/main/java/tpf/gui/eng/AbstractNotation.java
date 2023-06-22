@@ -20,7 +20,7 @@ public abstract class AbstractNotation {
       list.add(new FontNotation(notationFont));
   }
 
-  public static List<AbstractNotation> values() {
+  public static List<AbstractNotation> allValues() {
     return Collections.unmodifiableList(list);
   }
 

@@ -8,9 +8,9 @@ import javax.swing.JLabel;
 import javax.swing.JToggleButton;
 import javax.swing.SwingConstants;
 
+import ch.alpine.bridge.swing.SpinnerLabel;
 import ch.alpine.tensor.img.Hue;
 import eng.gui.ComponentFactory;
-import tpf.dep.SpinnerLabelOld;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.sub.InlaySubscriber;
 import tpf.plg.ConditionPlugin;
@@ -120,10 +120,10 @@ public class InlayPlugin extends ConditionPlugin {
     // }
     {
       // "melody search type"
-      SpinnerLabelOld<TorrentMatchers> spinnerLabel = new SpinnerLabelOld<>(myTorrentMatchers -> scoreModel.torrentMatchers = myTorrentMatchers);
+      SpinnerLabel<TorrentMatchers> spinnerLabel = SpinnerLabel.of(TorrentMatchers.values());
+      spinnerLabel.addSpinnerListener(myTorrentMatchers -> scoreModel.torrentMatchers = myTorrentMatchers);
       spinnerLabel.addSpinnerListener(myTorrentMatchers -> spinnerLabel.setToolTipText(myTorrentMatchers.myToolTip));
-      spinnerLabel.setArray(TorrentMatchers.values());
-      spinnerLabel.setValueSafe(scoreModel.torrentMatchers);
+      spinnerLabel.setValue(scoreModel.torrentMatchers);
       spinnerLabel.addToComponentReduced(jToolBar, new Dimension(50, 28), scoreModel.torrentMatchers.myToolTip);
     }
     // ---

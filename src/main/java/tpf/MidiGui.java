@@ -136,7 +136,7 @@ public class MidiGui extends ToolbarFrame {
   }
 
   @Override
-  public void protected_shutdown() {
+  public void shutdown() {
     closeServer();
   }
 

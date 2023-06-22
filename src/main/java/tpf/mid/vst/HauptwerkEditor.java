@@ -110,7 +110,7 @@ public class HauptwerkEditor extends VirtualStudioEditor {
     // myString = "Roquemaure 1690";
     // myString = "Silbermann 1722";
     // myString = "Dutch Harmonium";
-//    string = "Monaster";
+    // string = "Monaster";
     // HauptwerkEditor myHauptwerkEditor = new HauptwerkEditor();
     VirtualStudioEditor.showNonBlocking(VirtualStudios.fromString(string).orElse(VirtualStudios.getDefault()));
   }

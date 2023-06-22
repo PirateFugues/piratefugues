@@ -16,6 +16,7 @@ import javax.swing.JPopupMenu;
 import javax.swing.JToggleButton;
 import javax.swing.JToolBar;
 
+import ch.alpine.bridge.swing.SpinnerLabel;
 import eng.ChromaticScale;
 import eng.DiatonicScale;
 import eng.Note;
@@ -26,7 +27,6 @@ import tpf.HcSvntDracones;
 import tpf.dat.Exports;
 import tpf.dat.Tag;
 import tpf.dep.Score;
-import tpf.dep.SpinnerLabelOld;
 import tpf.enc.Encoding;
 import tpf.enc.ExportParam;
 import tpf.eng.mod.ScoreClipboard;
@@ -100,12 +100,12 @@ public class EditorPlugin extends ScorePlugin {
     // }
     // ---
     {
-      SpinnerLabelOld<BundleInfo> spinnerLabel = new SpinnerLabelOld<>(myBundleInfo -> {
+      SpinnerLabel<BundleInfo> spinnerLabel = SpinnerLabel.of(BundleInfo.values());
+      spinnerLabel.addSpinnerListener(myBundleInfo -> {
         scoreModel.displayConfiguration.bundleInfo = myBundleInfo;
         scoreModel.requestTickedRepaint();
       });
-      spinnerLabel.setArray(BundleInfo.values());
-      spinnerLabel.setValueSafe(scoreModel.displayConfiguration.bundleInfo);
+      spinnerLabel.setValue(scoreModel.displayConfiguration.bundleInfo);
       spinnerLabel.setMenuHover(true);
       spinnerLabel.addToComponentReduced(jToolBar, new Dimension(16 * 5, 28), "show what in voice header row");
     }

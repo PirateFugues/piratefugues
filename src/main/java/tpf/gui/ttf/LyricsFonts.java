@@ -16,10 +16,10 @@ public class LyricsFonts {
   public static final String java_sans_serif = "Java Sans Serif";
   public static final String java_serif = "Java Serif";
   private static final LyricsFont defaultFont = new LyricsFont(new Font(Font.SANS_SERIF, Font.PLAIN, 10), java_sans_serif, RealScalar.ONE);
-  private static final Map<String, LyricsFont> map = new LinkedHashMap<>();
+  private static final Map<String, LyricsFont> MAP = new LinkedHashMap<>();
 
   static void put(LyricsFont lyricsFont) {
-    map.put(lyricsFont.toString(), lyricsFont);
+    MAP.put(lyricsFont.toString(), lyricsFont);
   }
 
   static {
@@ -42,8 +42,8 @@ public class LyricsFonts {
     // }
   }
 
-  public static List<LyricsFont> values() {
-    return Collections.unmodifiableList(new ArrayList<>(map.values()));
+  public static List<LyricsFont> allValues() {
+    return Collections.unmodifiableList(new ArrayList<>(MAP.values()));
   }
 
   /** @return first element in the list */
@@ -54,8 +54,8 @@ public class LyricsFonts {
   /** @param string
    * @return never null */
   public static LyricsFont valueOf(String string) {
-    if (map.containsKey(string))
-      return map.get(string);
+    if (MAP.containsKey(string))
+      return MAP.get(string);
     return defaultFont;
   }
 }

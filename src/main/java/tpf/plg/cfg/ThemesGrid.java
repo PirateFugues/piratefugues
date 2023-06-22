@@ -18,7 +18,6 @@ import tpf.eng.mod.ScoreModel;
 import tpf.gui.DesignTheme;
 import tpf.gui.DesignThemeMenu;
 import tpf.gui.DesignThemes;
-import tpf.gui.img.StaffTerminators;
 import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
 
@@ -78,8 +77,7 @@ public class ThemesGrid extends PanelGrid {
           scoreModel.requestTickedRepaint();
         });
         displayGrid.spinnerStaffTerminator.setMenuHover(true);
-        displayGrid.spinnerStaffTerminator.setList(StaffTerminators.values());
-        displayGrid.spinnerStaffTerminator.setValueSafe(displayConfiguration.staffTerminator);
+        displayGrid.spinnerStaffTerminator.setValue(displayConfiguration.staffTerminator);
         displayGrid.spinnerStaffTerminator.addToComponentReduced(jPanel, new Dimension(85, 28), toolTip);
       }
     }

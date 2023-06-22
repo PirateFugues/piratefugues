@@ -20,10 +20,10 @@ import javax.swing.JTextField;
 import javax.swing.JToggleButton;
 import javax.swing.SwingConstants;
 
+import ch.alpine.bridge.swing.SpinnerLabel;
 import eng.Dynamics;
 import eng.mid.MidiLive;
 import sys.mat.IntRange;
-import tpf.dep.SpinnerLabelOld;
 import tpf.plg.LayoutUtils;
 
 class ChannelEditor {
@@ -36,7 +36,7 @@ class ChannelEditor {
   final JPanel jPanel = new JPanel(new BorderLayout());
   private JPanel rows = new JPanel(new GridLayout(maxstops, 1));
   private List<JTextField> list = new LinkedList<>();
-  private List<SpinnerLabelOld<Dynamics>> collection = new LinkedList<>();
+  private List<SpinnerLabel<Dynamics>> collection = new LinkedList<>();
 
   ChannelEditor(HauptwerkChannel hauptwerkChannel) {
     this.hauptwerkChannel = hauptwerkChannel;
@@ -63,7 +63,8 @@ class ChannelEditor {
       }
       {
         JTextField jTextField = new JTextField();
-        SpinnerLabelOld<Dynamics> spinnerLabel = new SpinnerLabelOld<>(type -> updateData());
+        SpinnerLabel<Dynamics> spinnerLabel = SpinnerLabel.of(Dynamics.values());
+        spinnerLabel.addSpinnerListener(type -> updateData());
         jTextField.addKeyListener(new KeyAdapter() {
           @Override
           public void keyReleased(KeyEvent keyEvent) {
@@ -76,9 +77,8 @@ class ChannelEditor {
         jTextField.setPreferredSize(new Dimension(120, rowheight - 2));
         list.add(jTextField);
         column.add(jTextField);
-        spinnerLabel.setArray(Dynamics.values());
         spinnerLabel.setVisible(false);
-        spinnerLabel.setValueSafe(Dynamics.mf);
+        spinnerLabel.setValue(Dynamics.mf);
         collection.add(spinnerLabel);
         spinnerLabel.addToComponentReduced(column, new Dimension(30, rowheight - 2), "dynamics");
       }
@@ -97,8 +97,8 @@ class ChannelEditor {
         Dynamics dynamics = hauptwerkChannel.getDynamics(string);
         if (dynamics != null) {
           list.get(index).setText(string);
-          SpinnerLabelOld<Dynamics> spinnerLabel = collection.get(index);
-          spinnerLabel.setValueSafe(dynamics);
+          SpinnerLabel<Dynamics> spinnerLabel = collection.get(index);
+          spinnerLabel.setValue(dynamics);
         } else {
           System.out.println("dynamics null for " + string);
         }
@@ -128,7 +128,7 @@ class ChannelEditor {
         jTextField.setToolTipText("duplicate");
       } else
         jTextField.setToolTipText(null);
-      SpinnerLabelOld<Dynamics> spinnerLabel = collection.get(index);
+      SpinnerLabel<Dynamics> spinnerLabel = collection.get(index);
       spinnerLabel.setVisible(myBoolean);
     }
   }

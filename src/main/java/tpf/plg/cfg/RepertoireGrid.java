@@ -2,15 +2,14 @@
 package tpf.plg.cfg;
 
 import java.awt.Dimension;
-import java.util.Arrays;
 
 import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.JToggleButton;
 
+import ch.alpine.bridge.swing.SpinnerLabel;
 import eng.gui.ComponentFactory;
 import sys.gui.ConfirmDialog;
-import tpf.dep.SpinnerLabelOld;
 import tpf.eng.mod.ScoreModel;
 import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
@@ -25,26 +24,26 @@ class RepertoireGrid extends PanelGrid {
       jPanel.add(ComponentFactory.getJLabel("Material", "plugin/icon.material.png", null, firstLabelWidth));
       {
         String toolTip = "material period depth";
-        SpinnerLabelOld<Integer> spinnerLabel = new SpinnerLabelOld<>(myType -> {
+        SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(0, 1, 2);
+        spinnerLabel.addSpinnerListener(myType -> {
           scoreModel.myScore.period = myType;
           // TODO this too much, but tangents has to be updated
           scoreModel.fireChange(0, scoreModel.myScore.ticks());
         });
-        spinnerLabel.setList(Arrays.asList(0, 1, 2)); // setStream(IntStream.rangeClosed(0, 2).boxed());
         // mySpinnerLabel.setValueSafe(myScoreModel.myScore.period);
-        scoreModel.metaSubscribers.add(myScore -> spinnerLabel.setValueSafe(myScore.period));
+        scoreModel.metaSubscribers.add(myScore -> spinnerLabel.setValue(myScore.period));
         spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), toolTip);
       }
       {
         // TODO material minimum length should be configurable
         String toolTip = "material minimum length/minimum entropy";
-        SpinnerLabelOld<Integer> spinnerLabel = new SpinnerLabelOld<>(myType -> {
+        SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(3, 4, 5, 6);
+        spinnerLabel.addSpinnerListener(myType -> {
           // myScoreModel.myScore.period = myType;
           // myScoreModel.fireChange(0, myScoreModel.myScore.ticks());
         });
         spinnerLabel.setEnabled(false);
-        spinnerLabel.setList(Arrays.asList(3, 4, 5, 6)); // setStream(IntStream.rangeClosed(3, 6).boxed());
-        spinnerLabel.setValueSafe(4);
+        spinnerLabel.setValue(4);
         spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), toolTip);
       }
       jPanel.add(LayoutUtils.getSeparator());

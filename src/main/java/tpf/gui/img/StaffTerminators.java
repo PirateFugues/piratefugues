@@ -16,7 +16,7 @@ import sys.Filenames;
 import tpf.cfg.LocalStatic;
 
 public class StaffTerminators {
-  private static final Map<String, StaffTerminator> map = new LinkedHashMap<>();
+  private static final Map<String, StaffTerminator> MAP = new LinkedHashMap<>();
   static {
     put(StaffTerminator.default_instance);
     File root = LocalStatic.getBranch("terminators");
@@ -33,19 +33,19 @@ public class StaffTerminators {
 
   private static void put(StaffTerminator staffTerminator) {
     String string = staffTerminator.toString();
-    if (!map.containsKey(string))
-      map.put(string, staffTerminator);
+    if (!MAP.containsKey(string))
+      MAP.put(string, staffTerminator);
   }
 
-  public static List<StaffTerminator> values() {
-    return new ArrayList<>(map.values());
+  public static List<StaffTerminator> allValues() {
+    return new ArrayList<>(MAP.values());
   }
 
   public static StaffTerminator getDefault() {
-    return values().get(0);
+    return allValues().get(0);
   }
 
   public static StaffTerminator valueOfSafe(String string) {
-    return map.containsKey(string) ? map.get(string) : getDefault();
+    return MAP.containsKey(string) ? MAP.get(string) : getDefault();
   }
 }

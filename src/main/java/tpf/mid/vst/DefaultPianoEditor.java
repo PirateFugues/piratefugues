@@ -5,7 +5,6 @@ import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.stream.IntStream;
 
@@ -16,6 +15,7 @@ import javax.swing.JSlider;
 import javax.swing.JTextField;
 import javax.swing.JToolBar;
 
+import ch.alpine.bridge.swing.SpinnerLabel;
 import eng.gui.ComponentFactory;
 import eng.mid.MidiLive;
 import mid.Midi;
@@ -23,7 +23,6 @@ import mid.MidiChannel;
 import mid.put.rmi.RuntimeMidiPut;
 import sys.gui.WindowAncestor;
 import tpf.dep.Score;
-import tpf.dep.SpinnerLabelOld;
 import tpf.gui.DecorativePanel;
 import tpf.gui.win.MidiChannelSpinner;
 import tpf.mid.cho.ChordScore;
@@ -43,25 +42,23 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
       WindowAncestor.movesBy(jToolBar);
       jToolBar.setOpaque(false);
       jToolBar.add(ComponentFactory.getJLabel("Chords", "icon.hrp.png", "polyphony for chord playback", 70));
-      SpinnerLabelOld<Integer> spinnerLabelOrder = new SpinnerLabelOld<>(myType -> defaultPiano.order = myType);
-      spinnerLabelOrder.setList(Arrays.asList(0, 1, 2, 3, 4)); // setStream(IntStream.range(0, 4).boxed());
+      SpinnerLabel<Integer> spinnerLabelOrder = SpinnerLabel.of(0, 1, 2, 3, 4);
+      spinnerLabelOrder.addSpinnerListener(myType -> defaultPiano.order = myType);
       spinnerLabelOrder.setValue(defaultPiano.order);
       spinnerLabelOrder.addToComponentReduced(jToolBar, new Dimension(25, 28), "order/polyphony (default is 1)");
       jToolBar.addSeparator();
       // ---
       jToolBar.add(ComponentFactory.getJLabel("Testing", null, "listening settings for test", 45));
       jToolBar.add(ComponentFactory.getJLabel("", "icon.arg.gif", "pitch mean of chords", 16));
-      SpinnerLabelOld<Integer> spinnerLabelLevel = new SpinnerLabelOld<>();
-      spinnerLabelLevel.setStream(IntStream.range(-12, 13).boxed()); // setStream(IntStream.rangeClosed(-12, 12).boxed());
+      SpinnerLabel<Integer> spinnerLabelLevel = SpinnerLabel.of(IntStream.rangeClosed(-12, 12).boxed().toList());
       spinnerLabelLevel.setValue(0);
       spinnerLabelLevel.addToComponentReduced(jToolBar, new Dimension(35, 28), "pitch mean of chords");
       // ---
       jToolBar.add(ComponentFactory.getJLabel("", "icon.spk.gif", "velocity", 16));
-      SpinnerLabelOld<Integer> spinnerLabelVeloc = new SpinnerLabelOld<>();
       List<Integer> list = new ArrayList<>();
       for (int vel = 10; vel <= 125; vel += 5)
         list.add(vel);
-      spinnerLabelVeloc.setList(list);
+      SpinnerLabel<Integer> spinnerLabelVeloc = SpinnerLabel.of(list);
       spinnerLabelVeloc.setValue(65); // System.out.println(Dynamics.mp.velocity);
       spinnerLabelVeloc.addToComponentReduced(jToolBar, new Dimension(40, 28), "velocity");
       {

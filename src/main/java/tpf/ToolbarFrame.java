@@ -35,11 +35,7 @@ abstract class ToolbarFrame {
 
   abstract int getWidth();
 
-  private final void shutdown() {
-    protected_shutdown();
-  }
-
-  abstract void protected_shutdown();
+  abstract void shutdown();
 
   void createColumn(JComponent top, JComponent bottom) {
     JPanel myJPanel = new JPanel(new GridLayout(2, 1));

@@ -6,31 +6,29 @@ import java.io.File;
 
 import javax.swing.JComponent;
 
+import ch.alpine.bridge.swing.SpinnerLabel;
 import sys.DesktopHelper;
 import sys.Filename;
 import tpf.dat.Exports;
 import tpf.dat.Tag;
-import tpf.dep.SpinnerLabelOld;
 import tpf.enc.Encoding;
 import tpf.enc.LilypondFormat;
 import tpf.eng.mod.TagModel;
 import tpf.eng.sub.SaveSubscriber;
 
 enum PreviewType {
-  none, //
-  pdf, //
-  png, //
-  ;
+  none,
+  pdf,
+  png;
 }
 
 class LilypondSaveSubscriber implements SaveSubscriber {
   final TagModel tagModel;
   boolean open_fused = true;
-  SpinnerLabelOld<PreviewType> spinnerLabel = new SpinnerLabelOld<>();
+  SpinnerLabel<PreviewType> spinnerLabel = SpinnerLabel.of(PreviewType.values());
 
   LilypondSaveSubscriber(TagModel tagModel) {
     this.tagModel = tagModel;
-    spinnerLabel.setArray(PreviewType.values());
     spinnerLabel.setValue(PreviewType.none);
     spinnerLabel.addSpinnerListener(type -> open_fused = true);
     // ---

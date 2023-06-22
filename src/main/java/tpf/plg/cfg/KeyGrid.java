@@ -29,7 +29,6 @@ import tpf.dat.DiatonicDatabase;
 import tpf.dat.KeyModeDatabase;
 import tpf.dat.Tag;
 import tpf.dep.Score;
-import tpf.dep.SpinnerLabelOld;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.TagModel;
 import tpf.eng.mus.ScoreOps;
@@ -43,11 +42,7 @@ class KeyGrid extends PanelGrid {
   JLabel jLabelAccidentals = new JLabel("", SwingConstants.CENTER);
   SpinnerLabel<KeyMode> spinnerKeyMode = SpinnerLabel.of(KeyMode.values());
   // ---
-  SpinnerLabelOld<Integer> spinnerTranspose = new SpinnerLabelOld<>(myType -> {
-    scoreModel.transpose = myType;
-    updateLabels();
-    scoreModel.requestTickedRepaint();
-  });
+  SpinnerLabel<Integer> spinnerTranspose = SpinnerLabel.of(IntStream.range(-24, 24 + 1).boxed().toList());
 
   KeyGrid(ScoreModel scoreModel) {
     super(2);
@@ -132,8 +127,13 @@ class KeyGrid extends PanelGrid {
         jButton.addActionListener(myActionEvent -> createMenu(jButton));
         jPanel.add(jButton); // ComponentFactory.getIcon("icon.arg.gif")
       }
-      spinnerTranspose.setStream(IntStream.range(-24, 24 + 1).boxed()); // setStream(IntStream.rangeClosed(-24, 24).boxed());
-      spinnerTranspose.setValueSafe(scoreModel.transpose);
+      // spinnerTranspose.setStream(); // setStream(IntStream.rangeClosed(-24, 24).boxed());
+      spinnerTranspose.addSpinnerListener(myType -> {
+        scoreModel.transpose = myType;
+        updateLabels();
+        scoreModel.requestTickedRepaint();
+      });
+      spinnerTranspose.setValue(scoreModel.transpose);
       spinnerTranspose.setMenuEnabled(false);
       spinnerTranspose.addToComponentReduced(jPanel, new Dimension(25, 28), "transpose by semitones");
     }
@@ -177,6 +177,6 @@ class KeyGrid extends PanelGrid {
     spinnerKeySignature.setValue(scoreModel.myScore.keySignature);
     spinnerKeyMode.setValue(scoreModel.myScore.keyMode);
     jLabelAccidentals.setText(scoreModel.myScore.keySignature.getAccidentalsUnicode());
-    spinnerTranspose.setValueSafe(scoreModel.transpose);
+    spinnerTranspose.setValue(scoreModel.transpose);
   }
 }

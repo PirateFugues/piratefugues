@@ -11,7 +11,6 @@ import javax.swing.JPanel;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
 import eng.gui.ComponentFactory;
-import tpf.dep.SpinnerLabelOld;
 import tpf.eng.mod.DisplayConfiguration;
 import tpf.eng.mod.ScoreModel;
 import tpf.gui.DesignTheme;
@@ -19,6 +18,7 @@ import tpf.gui.eng.AbstractNotation;
 import tpf.gui.eng.BeamType;
 import tpf.gui.eng.NoteFlavor;
 import tpf.gui.img.StaffTerminator;
+import tpf.gui.img.StaffTerminators;
 import tpf.gui.ttf.LyricsFont;
 import tpf.gui.ttf.LyricsFonts;
 import tpf.plg.LayoutUtils;
@@ -28,22 +28,22 @@ import tpf.utl.lin.ParallelMatcher;
 import tpf.utl.lin.SequenceMatcher;
 
 class DisplayGrid extends PanelGrid {
-  SpinnerLabelOld<StaffTerminator> spinnerStaffTerminator = new SpinnerLabelOld<>();
-  SpinnerLabelOld<AbstractNotation> spinnerAbstractNotation = new SpinnerLabelOld<>();
-  SpinnerLabelOld<NoteFlavor> spinnerNoteFlavor = new SpinnerLabelOld<>();
-  SpinnerLabelOld<BeamType> spinnerBeamType = new SpinnerLabelOld<>();
-  SpinnerLabelOld<Integer> spinnerDamping = new SpinnerLabelOld<>();
-  SpinnerLabelOld<LyricsFont> spinnerLyricsFont = new SpinnerLabelOld<>();
+  SpinnerLabel<StaffTerminator> spinnerStaffTerminator = SpinnerLabel.of(StaffTerminators.allValues());
+  SpinnerLabel<AbstractNotation> spinnerAbstractNotation = SpinnerLabel.of(AbstractNotation.allValues());
+  SpinnerLabel<NoteFlavor> spinnerNoteFlavor = SpinnerLabel.of(NoteFlavor.values());
+  SpinnerLabel<BeamType> spinnerBeamType = SpinnerLabel.of(BeamType.values());
+  SpinnerLabel<Integer> spinnerDamping = SpinnerLabel.of(IntStream.range(0, 11).boxed().toList());
+  SpinnerLabel<LyricsFont> spinnerLyricsFont = SpinnerLabel.of(LyricsFonts.allValues());
   // ---
   JButton jButtonSequence = LayoutUtils.getJButton("icon.lgn.gif"); // ... sequence search
 
   void implementDesignTheme(DesignTheme designTheme) {
     scoreModel.displayConfiguration.fromDesignTheme(designTheme);
-    spinnerAbstractNotation.setValueSafe(designTheme.abstractNotation);
-    spinnerNoteFlavor.setValueSafe(designTheme.noteFlavor);
-    spinnerBeamType.setValueSafe(designTheme.beamType);
-    spinnerDamping.setValueSafe(designTheme.beamSlopeDamping);
-    spinnerLyricsFont.setValueSafe(designTheme.lyricsFont);
+    spinnerAbstractNotation.setValue(designTheme.abstractNotation);
+    spinnerNoteFlavor.setValue(designTheme.noteFlavor);
+    spinnerBeamType.setValue(designTheme.beamType);
+    spinnerDamping.setValue(designTheme.beamSlopeDamping);
+    spinnerLyricsFont.setValue(designTheme.lyricsFont);
     // ---
     scoreModel.requestTickedRepaint();
   }
@@ -63,8 +63,7 @@ class DisplayGrid extends PanelGrid {
             scoreModel.displayConfiguration.abstractNotation = abstractNotation;
             scoreModel.requestTickedRepaint();
           });
-          spinnerAbstractNotation.setList(AbstractNotation.values());
-          spinnerAbstractNotation.setValueSafe(scoreModel.displayConfiguration.abstractNotation);
+          spinnerAbstractNotation.setValue(scoreModel.displayConfiguration.abstractNotation);
           spinnerAbstractNotation.setMenuHover(true);
           spinnerAbstractNotation.addToComponentReduced(jPanel, new Dimension(110, 28), toolTip);
         }
@@ -88,7 +87,6 @@ class DisplayGrid extends PanelGrid {
             displayConfiguration.noteFlavor = myRenderType;
             scoreModel.requestTickedRepaint();
           });
-          spinnerNoteFlavor.setArray(NoteFlavor.values());
           spinnerNoteFlavor.setValue(displayConfiguration.noteFlavor);
           spinnerNoteFlavor.setMenuHover(true);
           spinnerNoteFlavor.addToComponentReduced(jPanel, new Dimension(70, 28), toolTip);
@@ -104,8 +102,7 @@ class DisplayGrid extends PanelGrid {
           displayConfiguration.beamType = myBeamType;
           scoreModel.requestTickedRepaint();
         });
-        spinnerBeamType.setArray(BeamType.values());
-        spinnerBeamType.setValueSafe(displayConfiguration.beamType);
+        spinnerBeamType.setValue(displayConfiguration.beamType);
         spinnerBeamType.setMenuHover(true);
         spinnerBeamType.addToComponentReduced(jPanel, new Dimension(50, 28), "beam type");
       }
@@ -114,8 +111,8 @@ class DisplayGrid extends PanelGrid {
           displayConfiguration.beamSlopeDamping = type;
           scoreModel.requestTickedRepaint();
         });
-        spinnerDamping.setStream(IntStream.range(0, 11).boxed()); // setStream(IntStream.rangeClosed(0, 10).boxed());
-        spinnerDamping.setValueSafe(displayConfiguration.beamSlopeDamping);
+        // spinnerDamping.setStream(IntStream.range(0, 11).boxed()); // setStream(IntStream.rangeClosed(0, 10).boxed());
+        spinnerDamping.setValue(displayConfiguration.beamSlopeDamping);
         spinnerDamping.setMenuHover(true);
         spinnerDamping.addToComponentReduced(jPanel, new Dimension(20, 28), "slope damping");
       }
@@ -202,8 +199,8 @@ class DisplayGrid extends PanelGrid {
           // mySpinnerLabel.myJLabel.setFont(myLyricsFont.deriveFont(Font.PLAIN, 12));
           scoreModel.requestTickedRepaint();
         });
-        spinnerLyricsFont.setList(LyricsFonts.values());
-        spinnerLyricsFont.setValueSafe(displayConfiguration.lyricsFont);
+        // spinnerLyricsFont.setList();
+        spinnerLyricsFont.setValue(displayConfiguration.lyricsFont);
         spinnerLyricsFont.setCyclic(false);
         spinnerLyricsFont.setMenuHover(true);
         spinnerLyricsFont.addToComponentReduced(jPanel, new Dimension(170, 28), toolTip);
@@ -222,13 +219,13 @@ class DisplayGrid extends PanelGrid {
       JPanel jPanel = addPanel();
       jPanel.add(ComponentFactory.getJLabel("Slopes", "icon.lad.png", null, firstLabelWidth));
       {
-        SpinnerLabelOld<List<Integer>> spinnerLabel = new SpinnerLabelOld<>(list -> {
+        SpinnerLabel<List<Integer>> spinnerLabel = SpinnerLabel.of(IvoryProgression.default_list);
+        spinnerLabel.addSpinnerListener(list -> {
           scoreModel.ivoryProgression.setDeltaIvoryList(list);
           updateGui();
           scoreModel.fireChange(0, 0);
         });
-        spinnerLabel.setList(IvoryProgression.default_list);
-        spinnerLabel.setValueSafe(scoreModel.ivoryProgression.getDeltaIvoryList());
+        spinnerLabel.setValue(scoreModel.ivoryProgression.getDeltaIvoryList());
         spinnerLabel.addToComponentReduced(jPanel, new Dimension(50, 28), "ivory progression");
       }
       jPanel.add(LayoutUtils.getSeparator());
