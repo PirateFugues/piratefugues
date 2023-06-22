@@ -19,7 +19,7 @@ import javax.swing.JPopupMenu;
 import ch.alpine.tensor.io.ResourceData;
 import eng.gui.ComponentFactory;
 import sys.Filename;
-import tpf.Manager;
+import tmp.Manager;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.plg.AbstractPlugin;

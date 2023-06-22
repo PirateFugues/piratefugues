@@ -9,7 +9,7 @@ import ch.alpine.tensor.img.Hue;
 import eng.Attributes;
 import sys.col.HuePalette;
 import sys.mat.IntRange;
-import tpf.Manager;
+import tmp.Manager;
 import tpf.eng.sub.StringSubscriber;
 import tpf.eng.sub.SubscriberList;
 import tpf.gui.DesignTheme;

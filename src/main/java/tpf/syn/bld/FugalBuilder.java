@@ -25,7 +25,7 @@ import eng.PitchRange;
 import eng.Relation;
 import eng.ScoreArray;
 import sys.mat.IntRange;
-import tpf.Manager;
+import tmp.Manager;
 import tpf.dep.Score;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.ScoreArrays;

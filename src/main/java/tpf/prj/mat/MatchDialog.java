@@ -35,7 +35,7 @@ import ch.alpine.bridge.awt.ScreenRectangle;
 import eng.gui.ComponentFactory;
 import mid.put.rmi.RuntimeMidiPut;
 import sys.gui.WindowAncestor;
-import tpf.Manager;
+import tmp.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.dat.ScoreIO;
 import tpf.dep.Score;

@@ -37,7 +37,7 @@ import ch.alpine.bridge.awt.ScreenInsets;
 import ch.alpine.bridge.awt.ScreenRectangle;
 import eng.gui.ComponentFactory;
 import sys.OperatingSystem;
-import tpf.Manager;
+import tmp.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.TagModel;

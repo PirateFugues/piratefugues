@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Set;
 
 import eng.PitchRange;
-import tpf.Manager;
+import tmp.Manager;
 import tpf.eng.mod.ScoreModel;
 import tpf.prj.bas.Condition;
 import tpf.syn.bnd.PitchBounds;

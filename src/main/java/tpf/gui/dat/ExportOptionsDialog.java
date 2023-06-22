@@ -22,7 +22,7 @@ import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
 
 import eng.gui.ComponentFactory;
-import tpf.Manager;
+import tmp.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;

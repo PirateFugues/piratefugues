@@ -22,7 +22,7 @@ import javax.swing.WindowConstants;
 
 import eng.gui.ComponentFactory;
 import sys.gui.WindowAncestor;
-import tpf.Manager;
+import tmp.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;

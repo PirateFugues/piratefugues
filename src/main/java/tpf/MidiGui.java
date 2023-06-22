@@ -19,6 +19,7 @@ import eng.gui.ComponentFactory;
 import mid.put.DirectMidiPut;
 import mid.put.rmi.RemoteMidiPutServer;
 import mid.put.rmi.RemoteMidiPutSingleton;
+import tmp.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.gui.win.MeerkatLabel;
 import tpf.mid.gui.MidiIO;

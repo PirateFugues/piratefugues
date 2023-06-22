@@ -24,7 +24,7 @@ import sys.Filename;
 import sys.gui.ImageExport;
 import sys.io.FileUtils;
 import sys.mat.IntRange;
-import tpf.Manager;
+import tmp.Manager;
 import tpf.cfg.GlobalSwitch;
 import tpf.dat.Canon;
 import tpf.dat.ScoreIO;

@@ -17,6 +17,7 @@ import eng.gui.ComponentFactory;
 import sys.SpecialDate;
 import sys.gui.SplashScreen;
 import sys.gui.StandardMenu;
+import tmp.Manager;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.Local;
 import tpf.cfg.LocalStatic;
@@ -44,15 +45,15 @@ import tpf.mid.vst.VirtualStudioChooser;
 /** main entry point for ThePirateFugues */
 public class ThePirateFugues extends ToolbarFrame {
   final Manager manager = LocalStatic.getUserManager(getClass());
-  List<String> recent = manager.getListString("RecentTags", "", ",");
+  final List<String> recent = manager.getListString("RecentTags", "", ",");
   final PirateLogo pirateLogo = new PirateLogo();
-  SplitTagSelector splitTagSelector = new SplitTagSelector(true) { // TODO TPF receive imported/created notification
+  final  SplitTagSelector splitTagSelector = new SplitTagSelector(true) { // TODO TPF receive imported/created notification
     @Override
     public void selectionPerformed(Tag tag) {
       openAction();
     }
   };
-  JButton jButtonOpen = ComponentFactory.getJButton("icon.ppd.gif", "open score");
+  final JButton jButtonOpen = ComponentFactory.getJButton("icon.ppd.gif", "open score");
 
   private ThePirateFugues() {
     jFrame.setIconImage(ComponentFactory.getIcon("icon32/tpf" + (SpecialDate.isChristmas() ? "c" : "") + ".png").getImage());
@@ -190,9 +191,9 @@ public class ThePirateFugues extends ToolbarFrame {
   @Override
   public void protected_shutdown() {
     {
-      Tag myTag = splitTagSelector.getSelectedTag();
-      if (myTag != null)
-        manager.setProperty("Tag", myTag.toString());
+      Tag tag = splitTagSelector.getSelectedTag();
+      if (tag != null)
+        manager.setProperty("Tag", tag.toString());
     }
     manager.setProperty("RecentTags", "" + recent.subList(0, Math.min(recent.size(), 20)));
     manager.manifest();

@@ -11,7 +11,7 @@ import ch.alpine.tensor.RationalScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.sca.Ceiling;
 import ch.alpine.tensor.sca.Floor;
-import tpf.Manager;
+import tmp.Manager;
 import tpf.dep.Score;
 import tpf.eng.mod.ScoreModel;
 import tpf.gui.win.AbstractFrame;

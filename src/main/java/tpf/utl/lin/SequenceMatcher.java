@@ -15,7 +15,7 @@ import java.util.stream.Collectors;
 import eng.ScoreArray;
 import eng.ScoreEntry;
 import sys.mat.IntRange;
-import tpf.Manager;
+import tmp.Manager;
 import tpf.dat.Canon;
 import tpf.dat.Tag;
 import tpf.dep.Score;

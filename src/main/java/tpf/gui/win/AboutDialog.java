@@ -16,7 +16,7 @@ import javax.swing.JTextArea;
 import javax.swing.WindowConstants;
 
 import eng.gui.ComponentFactory;
-import tpf.Manager;
+import tmp.Manager;
 import tpf.ThePirateFugues;
 import tpf.cfg.LocalStatic;
 import tpf.gui.DecorativePanel;

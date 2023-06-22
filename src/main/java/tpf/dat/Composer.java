@@ -15,7 +15,7 @@ import ch.alpine.tensor.img.ImageResize;
 import eng.gui.ComponentFactory;
 import sys.Filename;
 import sys.Filenames;
-import tpf.Manager;
+import tmp.Manager;
 
 /** composer gives a complete partition of Musedata */
 public final class Composer {

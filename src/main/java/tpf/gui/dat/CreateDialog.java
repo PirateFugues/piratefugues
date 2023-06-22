@@ -26,7 +26,7 @@ import ch.alpine.bridge.swing.SpinnerLabel;
 import eng.gui.ComponentFactory;
 import sys.DesktopHelper;
 import sys.gui.WindowAncestor;
-import tpf.Manager;
+import tmp.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;

@@ -4,7 +4,7 @@ package tpf.syn.sel;
 import java.util.EnumMap;
 import java.util.Map;
 
-import tpf.Manager;
+import tmp.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.prj.cmp.Rating;
 

@@ -6,7 +6,7 @@ import java.io.File;
 import ch.alpine.bridge.io.ResourceLocator;
 import ch.alpine.tensor.ext.DeleteDirectory;
 import ch.alpine.tensor.ext.HomeDirectory;
-import tpf.Manager;
+import tmp.Manager;
 import tpf.ThePirateFugues;
 
 public enum LocalStatic {

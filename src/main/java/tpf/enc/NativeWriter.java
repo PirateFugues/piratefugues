@@ -18,7 +18,7 @@ import eng.Torrent;
 import eng.Triad;
 import eng.Voice;
 import sys.mat.IntRange;
-import tpf.Manager;
+import tmp.Manager;
 import tpf.dep.Score;
 
 class NativeWriter {

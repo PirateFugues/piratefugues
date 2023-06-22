@@ -28,7 +28,7 @@ import ch.alpine.bridge.awt.ScreenRectangle;
 import eng.gui.ComponentFactory;
 import sys.dat.CharsetGerman;
 import sys.gui.WindowAncestor;
-import tpf.Manager;
+import tmp.Manager;
 import tpf.cfg.LocalStatic;
 
 public abstract class StringInputDialog {

@@ -8,7 +8,7 @@ import javax.sound.midi.MidiDevice.Info;
 
 import mid.MidiDevices;
 import mid.put.MidiPutPredicate;
-import tpf.Manager;
+import tmp.Manager;
 import tpf.cfg.LocalStatic;
 
 public enum MidiIO {

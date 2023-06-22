@@ -12,7 +12,7 @@ import java.util.regex.Pattern;
 
 import sys.Filename;
 import sys.Filenames;
-import tpf.Manager;
+import tmp.Manager;
 import tpf.cfg.LocalStatic;
 
 /** a canon is a collection of {@link Musedata} */
@@ -50,7 +50,7 @@ public class Canon {
   // ---
   public final String string;
   private final Manager manager;
-  public SortedSet<Musedata> musedataSet = new TreeSet<>();
+  public final SortedSet<Musedata> musedataSet = new TreeSet<>();
   public boolean isSynthetic = false;
 
   public Canon(String string) {

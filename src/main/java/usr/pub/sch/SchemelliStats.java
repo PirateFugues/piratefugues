@@ -18,7 +18,7 @@ import eng.Natur;
 import eng.Ornament;
 import eng.ScoreEntry;
 import eng.Voice;
-import tpf.Manager;
+import tmp.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Canon;
 import tpf.dat.Musedata;

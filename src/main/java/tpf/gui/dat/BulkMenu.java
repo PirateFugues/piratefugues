@@ -14,7 +14,7 @@ import javax.swing.JPopupMenu;
 
 import ch.alpine.bridge.awt.LazyMouse;
 import eng.gui.ComponentFactory;
-import tpf.Manager;
+import tmp.Manager;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Composer;

@@ -21,7 +21,7 @@ import eng.ScoreEntry;
 import eng.Torrent;
 import eng.Triad;
 import eng.Voice;
-import tpf.Manager;
+import tmp.Manager;
 import tpf.dat.ManagerOp;
 import tpf.dep.Score;
 import tpf.plg.edt.UniformFlatten;

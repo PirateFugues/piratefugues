@@ -12,7 +12,7 @@ import java.util.stream.Collectors;
 import ch.alpine.tensor.ext.Serialization;
 import eng.KeySignature;
 import sys.mat.IntRange;
-import tpf.Manager;
+import tmp.Manager;
 import tpf.eng.mod.ClefBoundsModel;
 
 /** policy/contract: none of the {@link Projection} alter values */

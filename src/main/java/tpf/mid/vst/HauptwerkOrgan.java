@@ -14,7 +14,7 @@ import javax.swing.ImageIcon;
 import eng.Dynamics;
 import eng.mid.MidiLive;
 import sys.Filename;
-import tpf.Manager;
+import tmp.Manager;
 import tpf.mid.cho.BalancedChordScore;
 import tpf.mid.cho.ChordScore;
 

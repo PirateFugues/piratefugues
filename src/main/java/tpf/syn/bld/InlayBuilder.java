@@ -22,7 +22,7 @@ import ch.alpine.tensor.ext.RandomChoice;
 import eng.ScoreArray;
 import eng.ScoreEntry;
 import sys.mat.IntRange;
-import tpf.Manager;
+import tmp.Manager;
 import tpf.dep.Repertoire;
 import tpf.dep.Score;
 import tpf.eng.mod.ScoreModel;

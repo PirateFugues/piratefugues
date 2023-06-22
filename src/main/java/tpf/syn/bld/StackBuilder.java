@@ -10,7 +10,7 @@ import java.util.Stack;
 import java.util.TreeSet;
 
 import sys.mat.IntRange;
-import tpf.Manager;
+import tmp.Manager;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.sub.StackSubscriber;
 import tpf.eng.sub.SubscriberList;

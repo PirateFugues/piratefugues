@@ -11,7 +11,7 @@ import javax.swing.JFileChooser;
 import javax.swing.JTextArea;
 
 import sys.col.Colors;
-import tpf.Manager;
+import tmp.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.dat.ImportFileFilter;
 import tpf.dat.ScoreIO;

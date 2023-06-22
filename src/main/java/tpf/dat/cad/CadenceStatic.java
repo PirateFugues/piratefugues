@@ -10,6 +10,7 @@ import java.util.List;
 import ch.alpine.bridge.lang.FriendlyFormat;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.io.Export;
+import ch.alpine.tensor.io.Import;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Canon;
 import tpf.dat.Musedata;
@@ -24,13 +25,16 @@ public class CadenceStatic extends CadenceBuilder {
     return Arrays.asList(new CadenceStatic(), new MusedataProgressBar());
   }
 
-  private static final File file = new File(LocalStatic.getBranch("object"), CadenceStatic.class.getSimpleName() + ".object");
-  private static CadenceDatabase database = (CadenceDatabase) ObjectExchange.readObject(file, null);
+  private static final File FILE = new File(LocalStatic.getBranch("object"), CadenceStatic.class.getSimpleName() + ".object");
+  private static CadenceDatabase database;
   static {
-    if (database == null) { // built automatically if loading of object file fails
+    try {
+      database = Import.object(FILE);
+    } catch (Exception exception) {
+      System.out.println("ObjectExchange.readObject(" + FILE + ", ...) error: " + exception.getMessage());
       System.out.println("building helper database...");
       MusedataIterator.over(collection_default, getMusedataVisitors());
-      Scalar size = FriendlyFormat.of(file.length(), "B");
+      Scalar size = FriendlyFormat.of(FILE.length(), "B");
       System.out.println(CadenceStatic.class.getSimpleName() + " updated and stored " + size + ".");
     }
   }
@@ -42,7 +46,7 @@ public class CadenceStatic extends CadenceBuilder {
   @Override
   protected void close() {
     try {
-      Export.object(file, cadenceDatabase);
+      Export.object(FILE, cadenceDatabase);
     } catch (IOException e) {
       // TODO Auto-generated catch block
       e.printStackTrace();

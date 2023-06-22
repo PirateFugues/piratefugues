@@ -37,7 +37,7 @@ import eng.Triad;
 import eng.Voice;
 import snd.smp.Metronome;
 import sys.mat.IntRange;
-import tpf.Manager;
+import tmp.Manager;
 import tpf.cfg.GlobalSwitch;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;

@@ -11,7 +11,7 @@ import eng.Clef;
 import eng.Voice;
 import sys.mat.IntRange;
 import sys.mat.TokenStream;
-import tpf.Manager;
+import tmp.Manager;
 import tpf.dat.Tag;
 import tpf.dep.Score;
 import tpf.eng.mod.TagModel;

@@ -17,7 +17,7 @@ import javax.swing.SwingConstants;
 import eng.gui.ComponentFactory;
 import sys.DesktopHelper;
 import sys.gui.StandardMenu;
-import tpf.Manager;
+import tmp.Manager;
 import tpf.ThePirateFugues;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Canon;

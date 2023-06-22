@@ -13,7 +13,7 @@ import javax.swing.JPopupMenu;
 
 import eng.gui.ComponentFactory;
 import sys.gui.ConfirmDialog;
-import tpf.Manager;
+import tmp.Manager;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dep.Score;
