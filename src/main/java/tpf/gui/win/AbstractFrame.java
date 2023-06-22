@@ -19,7 +19,6 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -34,7 +33,7 @@ import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.awt.ScreenInsets;
-import ch.alpine.bridge.awt.ScreenRectangle;
+import ch.alpine.bridge.awt.WindowBounds;
 import eng.gui.ComponentFactory;
 import sys.OperatingSystem;
 import tmp.Manager;
@@ -74,12 +73,8 @@ public abstract class AbstractFrame {
     jDialog.setIconImage(ComponentFactory.getIcon("window" + File.separator + "window." + getWindowName().toLowerCase() + ".png").getImage());
     jDialog.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
     jDialog.setContentPane(contentPane);
-    try {
-      List<Integer> list = manager.getListInteger(getScreenProperty("Bounds"), Arrays.asList(100, 100, 600, 600));
-      jDialog.setBounds(new ScreenRectangle().allVisible(list.get(0), list.get(1), list.get(2), list.get(3)));
-    } catch (Exception exception) {
-      jDialog.setBounds(100, 100, 600, 600);
-    }
+    File file = new File(LocalStatic.getBranch("properties"), "bounds_"+WindowType.class.getSimpleName() + "." + getWindowName().toLowerCase() + ".properties");
+    WindowBounds.persistent(jDialog, file);
     jDialog.addWindowListener(new WindowAdapter() {
       @Override
       public void windowClosing(WindowEvent windowEvent) {

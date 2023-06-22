@@ -9,7 +9,7 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JProgressBar;
 
-import ch.alpine.bridge.awt.ScreenRectangle;
+import ch.alpine.bridge.awt.ScreenRectangles;
 import eng.gui.ComponentFactory;
 import tpf.dat.MusedataVisitor;
 import tpf.dat.Tag;
@@ -29,7 +29,7 @@ public class MusedataProgressBar implements MusedataVisitor {
       container.add(jLabel);
       container.add(jProgressBar);
       jFrame.setUndecorated(true);
-      Rectangle rectangle = new ScreenRectangle().getScreenRectangle();
+      Rectangle rectangle = ScreenRectangles.create().rectangles().stream().findFirst().orElseThrow();
       int width = 300;
       int height = 60;
       jFrame.setTitle("loading...");

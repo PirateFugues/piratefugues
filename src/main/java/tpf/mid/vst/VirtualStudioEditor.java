@@ -23,7 +23,7 @@ import tpf.cfg.LocalStatic;
 
 abstract class VirtualStudioEditor {
   // BEGIN: manage the editors
-  private static Map<VirtualStudio, VirtualStudioEditor> map = new HashMap<>();
+  private static final Map<VirtualStudio, VirtualStudioEditor> map = new HashMap<>();
 
   static final void showNonBlocking(VirtualStudio virtualStudio) {
     if (!map.containsKey(virtualStudio)) {
@@ -55,7 +55,7 @@ abstract class VirtualStudioEditor {
   final VirtualStudio virtualStudio;
   private JDialog jDialog;
   final Container container;
-  JToolBar jToolBar = ComponentFactory.createJToolBar();
+  final JToolBar jToolBar = ComponentFactory.createJToolBar();
 
   VirtualStudioEditor(VirtualStudio virtualStudio) {
     this.virtualStudio = virtualStudio;

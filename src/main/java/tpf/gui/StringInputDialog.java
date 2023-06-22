@@ -24,7 +24,7 @@ import javax.swing.JTextField;
 import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
 
-import ch.alpine.bridge.awt.ScreenRectangle;
+import ch.alpine.bridge.awt.ScreenRectangles;
 import eng.gui.ComponentFactory;
 import sys.dat.CharsetGerman;
 import sys.gui.WindowAncestor;
@@ -226,7 +226,7 @@ public abstract class StringInputDialog {
     Rectangle rectangle = jDialog.getBounds();
     // System.out.println("get2 " + myJDialog.getBounds());
     rectangle.setLocation(point);
-    rectangle = new ScreenRectangle().allVisible(rectangle);
+    rectangle = ScreenRectangles.create().allVisible(rectangle);
     jDialog.setBounds(rectangle);
     // System.out.println("set2 " + myJDialog.getBounds());
   }

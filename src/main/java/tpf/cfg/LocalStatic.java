@@ -37,7 +37,8 @@ public enum LocalStatic {
   }
 
   public static Manager getUserManager(Class<?> cls) {
-    return new Manager(getBranch("properties"), cls);
+    File file = new File(getBranch("properties"), cls.getSimpleName() + ".properties");
+    return new Manager(file);
   }
 
   public static File getExportBranch(String string) {

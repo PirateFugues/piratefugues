@@ -49,8 +49,8 @@ public class ExportOptions {
     return exportOptions;
   }
 
-  private static Manager getManager(Tag myTag) {
-    return new Manager(new File(TagModel.getTagDirectory(myTag), ExportOptions.class.getSimpleName() + ".properties"));
+  private static Manager getManager(Tag tag) {
+    return new Manager(new File(TagModel.getTagDirectory(tag), ExportOptions.class.getSimpleName() + ".properties"));
   }
 
   public void load(Tag tag) {

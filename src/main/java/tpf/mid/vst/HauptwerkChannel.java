@@ -78,18 +78,17 @@ public class HauptwerkChannel {
     printStream.println();
     for (Dynamics dynamics : Dynamics.values()) {
       printStream.print("set." + (dynamics.toString() + "    ").substring(0, 3) + "=");
-      StringBuilder stringBuilder = new StringBuilder();
-      map.get(dynamics).forEach(s -> stringBuilder.append(s + " "));
-      printStream.println(stringBuilder.toString().trim());
+      String string = map.get(dynamics).stream().collect(Collectors.joining(" "));
+      printStream.println(string);
     }
   }
 
   // ---
-  public static HauptwerkChannel fromFile(File myFile) {
-    Filename filename = new Filename(myFile);
+  public static HauptwerkChannel fromFile(File file) {
+    Filename filename = new Filename(file);
     int channel = Integer.parseInt(filename.title());
     HauptwerkChannel hauptwerkChannel = new HauptwerkChannel(channel);
-    Manager manager = new Manager(myFile);
+    Manager manager = new Manager(file);
     for (Entry<String, String> entry : manager.entrySet()) {
       String string = entry.getKey();
       if (string.startsWith("reg."))
@@ -99,9 +98,9 @@ public class HauptwerkChannel {
       List<String> prep = manager.getListString("set." + dynamics, "", " ");
       List<String> list = prep.stream() //
           .filter(hauptwerkChannel.stops::containsKey) //
-          .collect(Collectors.toList());
+          .toList();
       if (prep.size() != list.size())
-        System.out.println(myFile + " inconsistent for " + dynamics);
+        System.out.println(file + " inconsistent for " + dynamics);
       hauptwerkChannel.map.get(dynamics).addAll(list);
     }
     return hauptwerkChannel;

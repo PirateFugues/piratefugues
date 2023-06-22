@@ -34,56 +34,56 @@ class NativeWriter {
       writer.write("Score.Period=" + score.period + "\n");
       writer.write("Score.Bpm=" + score.bpm + "\n");
       int count = 0;
-      for (Voice myVoice : score.voices) {
-        String myString = "Voice[" + count + "].";
-        writer.write(myString + "Clef=" + myVoice.clef + "\n");
+      for (Voice voice : score.voices) {
+        String string = "Voice[" + count + "].";
+        writer.write(string + "Clef=" + voice.clef + "\n");
         // myWriter.write(myString + "Stem=" + myVoice.myStem + "\n");
-        writer.write(myString + "Channel=" + myVoice.channel + "\n");
+        writer.write(string + "Channel=" + voice.channel + "\n");
         // int instn = 0;
-        for (Entry<Integer, Torrent> myEntry : myVoice) {
+        for (Entry<Integer, Torrent> entry : voice) {
           // myWriter.write(myString + "Instance[" + instn + "]=" + myEntry.getKey() + "\n"); // line only here for legacy compatibility
-          writer.write("! VoiceInstance " + count + " " + myEntry.getKey() + "\n");
-          for (Note myNote : myEntry.getValue())
-            writer.write("! " + myNote + "\n");
+          writer.write("! VoiceInstance " + count + " " + entry.getKey() + "\n");
+          for (Note note : entry.getValue())
+            writer.write("! " + note + "\n");
           // ++instn;
         }
         ++count;
       }
-      for (Entry<Integer, Triad> myEntry : score.triad.entrySet())
-        writer.write("Chord@" + myEntry.getKey() + "=" + myEntry.getValue() + "\n");
+      for (Entry<Integer, Triad> entry : score.triad.entrySet())
+        writer.write("Chord@" + entry.getKey() + "=" + entry.getValue() + "\n");
       // ---
-      for (Entry<Integer, Hepta> myEntry : score.hepta.entrySet())
-        writer.write("Hepta@" + myEntry.getKey() + "=" + myEntry.getValue() + "\n");
+      for (Entry<Integer, Hepta> entry : score.hepta.entrySet())
+        writer.write("Hepta@" + entry.getKey() + "=" + entry.getValue() + "\n");
       // ---
       for (int voice : new IntRange(score.voices())) {
-        for (Entry<Integer, Ornament> myEntry : score.voices.get(voice).shake.entrySet()) {
-          ScoreEntry myScoreEntry = new ScoreEntry(myEntry.getKey(), voice);
-          writer.write("Shake" + myScoreEntry + "=" + myEntry.getValue() + "\n");
+        for (Entry<Integer, Ornament> entry : score.voices.get(voice).shake.entrySet()) {
+          ScoreEntry myScoreEntry = new ScoreEntry(entry.getKey(), voice);
+          writer.write("Shake" + myScoreEntry + "=" + entry.getValue() + "\n");
         }
         // ---
-        for (Entry<Integer, Dynamics> myEntry : score.voices.get(voice).press.entrySet()) {
-          ScoreEntry myScoreEntry = new ScoreEntry(myEntry.getKey(), voice);
-          writer.write("Press" + myScoreEntry + "=" + myEntry.getValue() + "\n");
+        for (Entry<Integer, Dynamics> entry : score.voices.get(voice).press.entrySet()) {
+          ScoreEntry myScoreEntry = new ScoreEntry(entry.getKey(), voice);
+          writer.write("Press" + myScoreEntry + "=" + entry.getValue() + "\n");
         }
         // ---
-        for (Entry<Integer, String> myEntry : score.voices.get(voice).lyric.entrySet()) {
-          ScoreEntry myScoreEntry = new ScoreEntry(myEntry.getKey(), voice);
-          writer.write("Lyric" + myScoreEntry + "=" + myEntry.getValue() + "\n");
+        for (Entry<Integer, String> entry : score.voices.get(voice).lyric.entrySet()) {
+          ScoreEntry myScoreEntry = new ScoreEntry(entry.getKey(), voice);
+          writer.write("Lyric" + myScoreEntry + "=" + entry.getValue() + "\n");
         }
         // ---
-        for (Entry<Integer, Integer> myEntry : score.voices.get(voice).motif.entrySet()) {
-          ScoreEntry myScoreEntry = new ScoreEntry(myEntry.getKey(), voice);
-          writer.write("Motif" + myScoreEntry + "=" + myEntry.getValue() + "\n");
+        for (Entry<Integer, Integer> entry : score.voices.get(voice).motif.entrySet()) {
+          ScoreEntry myScoreEntry = new ScoreEntry(entry.getKey(), voice);
+          writer.write("Motif" + myScoreEntry + "=" + entry.getValue() + "\n");
         }
         // ---
-        for (Entry<Integer, FiguredBass> myEntry : score.voices.get(voice).fbass.entrySet()) {
-          ScoreEntry myScoreEntry = new ScoreEntry(myEntry.getKey(), voice);
-          writer.write("Fbass" + myScoreEntry + "=" + myEntry.getValue() + "\n");
+        for (Entry<Integer, FiguredBass> entry : score.voices.get(voice).fbass.entrySet()) {
+          ScoreEntry myScoreEntry = new ScoreEntry(entry.getKey(), voice);
+          writer.write("Fbass" + myScoreEntry + "=" + entry.getValue() + "\n");
         }
       }
       // ---
-      for (Entry<Integer, String> myEntry : score.text.entrySet())
-        writer.write("Text@" + myEntry.getKey() + "=" + myEntry.getValue() + "\n");
+      for (Entry<Integer, String> entry : score.text.entrySet())
+        writer.write("Text@" + entry.getKey() + "=" + entry.getValue() + "\n");
     }
   }
 }

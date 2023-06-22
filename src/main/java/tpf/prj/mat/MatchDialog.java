@@ -13,6 +13,7 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.io.File;
 import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.LinkedList;
@@ -31,7 +32,8 @@ import javax.swing.ListSelectionModel;
 import javax.swing.ScrollPaneConstants;
 import javax.swing.WindowConstants;
 
-import ch.alpine.bridge.awt.ScreenRectangle;
+import ch.alpine.bridge.awt.ScreenRectangles;
+import ch.alpine.bridge.awt.WindowBounds;
 import eng.gui.ComponentFactory;
 import mid.put.rmi.RuntimeMidiPut;
 import sys.gui.WindowAncestor;
@@ -123,12 +125,9 @@ public class MatchDialog {
     Point point = MouseInfo.getPointerInfo().getLocation();
     point.x = Math.min(point.x, screen.width - dimension.width); // oh well: all effort in vain
     point.y = Math.min(point.y, screen.height - dimension.height);
-    try {
-      List<Integer> list = manager.getListInteger("Bounds", Arrays.asList(100, 100, dimension.width, dimension.height));
-      jDialog.setBounds(new ScreenRectangle().allVisible(list.get(0), list.get(1), list.get(2), list.get(3)));
-    } catch (Exception exception) {
-      jDialog.setBounds(new Rectangle(point, dimension));
-    }
+    File file = new File(LocalStatic.getBranch("properties"), "bounds_"+getClass().getSimpleName() +".properties");
+    
+    WindowBounds.persistent(jDialog, file);
     jDialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     jDialog.addWindowListener(new WindowAdapter() {
       @Override
