@@ -28,7 +28,6 @@ import java.util.StringTokenizer;
 import java.util.TreeSet;
 
 public class Manager {
-  public final List<String> remark = new LinkedList<>();
   private Properties properties = new Properties();
   private File file = null; // place to read and possibly update properties
   public boolean debug_display = true;
@@ -66,14 +65,6 @@ public class Manager {
       try (BufferedReader myBufferedReader = new BufferedReader(new InputStreamReader(new FileInputStream(myFile), CHARSET))) {
         properties.load(myBufferedReader);
       }
-      // ---
-      try (BufferedReader myBufferedReader = new BufferedReader(new InputStreamReader(new FileInputStream(myFile), CHARSET))) {
-        String myString = null;
-        while ((myString = myBufferedReader.readLine()) != null) {
-          if (myString.startsWith("#"))
-            remark.add(myString.substring(1).trim());
-        }
-      }
     } catch (Exception exception) {
       exception.printStackTrace();
     }
@@ -82,11 +73,6 @@ public class Manager {
   public void manifest() {
     if (Objects.nonNull(file))
       try (Writer writer = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(file), CHARSET))) {
-        if (!remark.isEmpty()) {
-          for (String myString : remark)
-            writer.write("# " + myString + '\n');
-          writer.write('\n');
-        }
         SortedSet<String> mySortedSet = new TreeSet<>(properties.stringPropertyNames());
         if (!mySortedSet.isEmpty()) {
           for (String myString : mySortedSet)

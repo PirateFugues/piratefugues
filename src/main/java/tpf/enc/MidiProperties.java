@@ -85,11 +85,6 @@ public class MidiProperties {
 
   public void ordered_manifest() throws Exception {
     try (Writer writer = new BufferedWriter(new FileWriter(file))) {
-      if (!manager.remark.isEmpty()) {
-        for (String string : manager.remark)
-          writer.write("# " + string + '\n');
-        writer.write('\n');
-      }
       for (String myString : keys)
         if (manager.containsKey(myString))
           writer.write(myString.trim() + "=" + manager.getString(myString, null).trim() + '\n');
