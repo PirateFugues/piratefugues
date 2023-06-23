@@ -143,7 +143,7 @@ final class FontRender extends AbstractRender {
       Rectangle2D rectangle2D = GlyphLayout2.getBounds(font, string);
       // ---
       double piy = point.getY() - //
-          stem.signature * (stemHeight + 2) * ivory_unit - //
+          stem.signature() * (stemHeight + 2) * ivory_unit - //
           rectangle2D.getHeight() / 2;
       // this does not seem to do anything
       switch (stem) {

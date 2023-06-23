@@ -23,7 +23,7 @@ public class AdaptedDiatonic extends HeptatonicScale { // TODO class misnomer
   // in the future this should go via diatoneMaps if at all
   @Deprecated
   public static AdaptedDiatonic create(DiatonicScale diatonicScale, Stream<Tone> stream) throws Exception {
-    Map<Natur, Tone> map = new EnumMap<>(diatonicScale.map);
+    Map<Natur, Tone> map = new EnumMap<>(diatonicScale.map());
     // ---
     Set<Natur> myUnique = EnumSet.noneOf(Natur.class);
     for (Tone tone : stream.map(Tone::getMod12).collect(Collectors.toSet())) {

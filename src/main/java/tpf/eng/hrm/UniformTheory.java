@@ -15,7 +15,7 @@ class UniformTheory implements AbstractTheory {
   // musthave=[c, e, g], optional=[c, d, e, f, g], prohibit=[cd, de, fg, ga, a, ab, b]
   @Override
   public Chord major(int pitch) {
-    Set<Natur> mySet = new HashSet<>(KeySignature.fromTonic(pitch).diatonicScale().set);
+    Set<Natur> mySet = new HashSet<>(KeySignature.fromTonic(pitch).diatonicScale().set());
     mySet.remove(Natur.fromPitch(pitch + 9)); // C major vs. a minor
     mySet.remove(Natur.fromPitch(pitch + 11)); // C major vs. G7
     return new Chord(Triad.major(pitch), mySet);
@@ -27,7 +27,7 @@ class UniformTheory implements AbstractTheory {
   public Chord minor(int pitch) {
     Triad myTriad = Triad.minor(pitch);
     pitch += 3;
-    Set<Natur> mySet = new HashSet<>(KeySignature.fromTonic(pitch).diatonicScale().set);
+    Set<Natur> mySet = new HashSet<>(KeySignature.fromTonic(pitch).diatonicScale().set());
     mySet.remove(Natur.fromPitch(pitch + 5)); // ???
     mySet.remove(Natur.fromPitch(pitch + 7)); // C maj vs. a min
     return new Chord(myTriad, mySet);
@@ -43,7 +43,7 @@ class UniformTheory implements AbstractTheory {
   public Chord diminished(int pitch) {
     Triad myTriad = Triad.diminished(pitch);
     pitch += 1;
-    Set<Natur> mySet = new HashSet<>(KeySignature.fromTonic(pitch).diatonicScale().set);
+    Set<Natur> mySet = new HashSet<>(KeySignature.fromTonic(pitch).diatonicScale().set());
     // removing c does more harm than good
     mySet.remove(Natur.fromPitch(pitch + 9)); // very good results
     return new Chord(myTriad, mySet);

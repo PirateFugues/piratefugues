@@ -172,7 +172,7 @@ public abstract class TorrentRow extends MultiVoiceRow {
         if (string.isEmpty())
           string = Tone.neutralUnicode;
         Stem stem = Stem.UP; // getFirstVoiceModel().myVoice.myStem;
-        int pfy = point.y + (1 - stem.signature * 3) * ivory_unit;
+        int pfy = point.y + (1 - stem.signature() * 3) * ivory_unit;
         graphics.drawString(string, point.x - ivory_unit, pfy);
       }
     }

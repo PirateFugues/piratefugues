@@ -307,13 +307,13 @@ public class EditorPlugin extends ScorePlugin {
       jMenu.setIcon(ComponentFactory.getIcon("icon.neu.png"));
       {
         ChromaticScale chromaticScale = scoreModel.myScore.keySignature.chromaticScale();
-        JMenuItem jMenuItem = new JMenuItem("to chromatic scale " + chromaticScale.map.values());
+        JMenuItem jMenuItem = new JMenuItem("to chromatic scale " + chromaticScale.map().values());
         jMenuItem.addActionListener(actionEvent -> applyNoteMap(myNote -> chromaticScale.projectNote(myNote), beg, end));
         jMenu.add(jMenuItem);
       }
       {
         DiatonicScale diatonicScale = scoreModel.myScore.keySignature.diatonicScale();
-        JMenuItem jMenuItem = new JMenuItem("to diatonic scale " + diatonicScale.map.values());
+        JMenuItem jMenuItem = new JMenuItem("to diatonic scale " + diatonicScale.map().values());
         jMenuItem.addActionListener(actionEvent -> applyNoteMap(myNote -> diatonicScale.projectNote(myNote), beg, end));
         jMenu.add(jMenuItem);
       }

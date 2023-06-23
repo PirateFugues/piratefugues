@@ -70,7 +70,7 @@ class MensurRender extends CoreRender {
     Stem stem = renderAttributes.stem;
     // ---
     double end = ivory_unit * ModernRender.fac[0]; // introduced to reproduce old behaviour, not very elegant
-    double pfy = point.getY() + (1 - stem.signature * 3) * ivory_unit;
+    double pfy = point.getY() + (1 - stem.signature() * 3) * ivory_unit;
     // ---
     if (!keySignature.diatonicScale().containsTone(note.getTone())) {
       String string = note.getTone().getAccidental();

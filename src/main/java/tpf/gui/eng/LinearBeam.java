@@ -61,11 +61,11 @@ final class LinearBeam extends PrintedBeam {
     double shift_max = -1e6;
     int ticks = 0;
     for (Note note : myList) {
-      shift_max = Math.max(shift_max, (note.getTone().ivory().ivory() * ivory_unit + stem_height - inclination * ticks) * stem.signature);
+      shift_max = Math.max(shift_max, (note.getTone().ivory().ivory() * ivory_unit + stem_height - inclination * ticks) * stem.signature());
       ticks += note.getTicks();
     }
     int ticks_last = ticks - myList.get(myList.size() - 1).getTicks();
-    int offset = (int) Math.round(shift_max * stem.signature);
+    int offset = (int) Math.round(shift_max * stem.signature());
     // --- draw bars
     int flags = getFlags(myList.get(0).getTicks());
     double unit = reasonableBeamHeight(flags);

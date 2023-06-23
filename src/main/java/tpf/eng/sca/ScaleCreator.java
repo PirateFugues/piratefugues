@@ -97,14 +97,4 @@ class ScaleCreator {
     return fromPitchList(new int[] { 0, 1, 5, 7, 8 }, tonic);
   }
 
-  public static void test() {
-    System.out.println("blues " + getBlues(0).map.values());
-    System.out.println("whole " + getWholeTone(0).map.values());
-    System.out.println("jewish " + getJewish(0).map.values());
-    System.out.println("DoubleHarmonic " + getDoubleHarmonic(0).map.values());
-    System.out.println("pentamaj " + getPentatonicMajor(0).map.values());
-    System.out.println("pentamin " + getPentatonicMinor(0).map.values());
-    System.out.println("insen " + getInsen(0).map.values());
-    System.out.println("hirajoshi " + getHirajoshi(0).map.values());
-  }
 }

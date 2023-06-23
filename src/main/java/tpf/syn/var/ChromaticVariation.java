@@ -12,9 +12,9 @@ class ChromaticVariation extends BlurVariation {
   private static Map<Integer, List<Integer>> map = new HashMap<>();
   static {
     for (PitchFlow flow : PitchFlow.values())
-      for (Integer myInteger : flow.myList)
+      for (Integer myInteger : flow.list())
         if (myInteger != null)
-          map.put(myInteger, flow.myList);
+          map.put(myInteger, flow.list());
   }
 
   ChromaticVariation(ChromaticScale chromaticScale) {

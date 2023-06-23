@@ -53,7 +53,7 @@ public abstract class AbstractRender {
     {
       int whole = quarter * 4;
       Scalar fraction = RationalScalar.of(note.getTicks(), whole);
-      double pfy = point.getY() + (1 - stem.signature * 3) * ivory_unit;
+      double pfy = point.getY() + (1 - stem.signature() * 3) * ivory_unit;
       graphics.setColor(renderAttributes.colorDarker);
       int num = Numerator.intValueExact(fraction);
       if (num == 3) {
@@ -119,7 +119,7 @@ public abstract class AbstractRender {
     Ornament ornament = renderAttributes.ornament;
     // ---
     double piy = point.getY() - //
-        stem.signature * (stemHeight + 2) * ivory_unit - //
+        stem.signature() * (stemHeight + 2) * ivory_unit - //
         dimension.height / 2;
     switch (stem) {
     case UP: {

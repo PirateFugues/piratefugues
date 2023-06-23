@@ -40,12 +40,12 @@ public abstract class AbstractBeam {
     // ---
     switch (renderAttributes.noteFlavor) {
     case MODERN:
-      stem_offset = 0 * ivory_unit * stem.signature;
-      stem_height = stemHeight * ivory_unit * stem.signature;
+      stem_offset = 0 * ivory_unit * stem.signature();
+      stem_height = stemHeight * ivory_unit * stem.signature();
       break;
     case MENSUR:
-      stem_offset = 1 * ivory_unit * stem.signature;
-      stem_height = stemHeight * ivory_unit * stem.signature;
+      stem_offset = 1 * ivory_unit * stem.signature();
+      stem_height = stemHeight * ivory_unit * stem.signature();
       break;
     }
   }
@@ -60,7 +60,7 @@ public abstract class AbstractBeam {
     switch (renderAttributes.noteFlavor) {
     case MODERN:
       double ofs = rectangle2D.getX() + rectangle2D.getWidth();
-      return renderAttributes.stem.signature * ofs + pls;
+      return renderAttributes.stem.signature() * ofs + pls;
     case MENSUR:
     default:
       return pls;

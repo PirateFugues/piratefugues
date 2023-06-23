@@ -9,7 +9,7 @@ import java.util.Set;
 import eng.KeyMode;
 import eng.KeySignature;
 import eng.Natur;
-import eng.TpfStatics;
+import eng.util.TpfStatics;
 import sys.mat.IntegerMath;
 import tpf.dat.CachedVisitor;
 import tpf.dat.Musedata;

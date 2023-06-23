@@ -33,7 +33,7 @@ abstract class PrintedBeam extends AbstractBeam {
   public double reasonableBeamHeight(int flags) {
     int ivory_unit = renderAttributes.ivory_unit;
     Stem stem = renderAttributes.stem;
-    return ivory_unit * stem.signature * (1 - 0.4 * (1 - Math.pow(0.5, flags - 1)));
+    return ivory_unit * stem.signature() * (1 - 0.4 * (1 - Math.pow(0.5, flags - 1)));
   }
 
   @Override

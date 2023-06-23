@@ -5,17 +5,22 @@ import java.util.Arrays;
 import java.util.List;
 
 import javax.swing.JComponent;
+import javax.swing.JLabel;
 
-import eng.gui.ActionLabel;
 import eng.gui.ComponentFactory;
 import tpf.cfg.LocalStatic;
 import tpf.dat.BaseMusedataVisitor;
 import tpf.dat.MusedataVisitor;
 
 public class PirateLogo {
+  public static JLabel create(String iconString0, String string) {
+    JLabel jLabel = new JLabel(ComponentFactory.getIcon(iconString0));
+    jLabel.setToolTipText(string);
+    return jLabel;
+  }
+
   final MeerkatLabel meerkatLabel = new MeerkatLabel();
-  ActionLabel actionLabel = new ActionLabel( //
-      "cover/pics.tpf_0.png", "cover/pics.tpf_1.png", LocalStatic.getCredits(), LocalStatic.getLink());
+  JLabel actionLabel = create("cover/pics.tpf_0.png", LocalStatic.getCredits());
   PirateBar pirateBar = new PirateBar();
 
   public PirateLogo() {
@@ -30,7 +35,7 @@ public class PirateLogo {
           public void beforeAll(int total) {
             if (0 < total) {
               meerkatLabel.jLabel.setIcon(ComponentFactory.getIcon("cover/meerkat2.png"));
-              actionLabel.jLabel.setVisible(false);
+              actionLabel.setVisible(false);
             }
           }
 
@@ -42,13 +47,13 @@ public class PirateLogo {
   }
 
   private void exitVisitor() {
-    actionLabel.jLabel.setVisible(true);
+    actionLabel.setVisible(true);
     meerkatLabel.jLabel.setIcon(ComponentFactory.getIcon("cover/meerkat.png"));
   }
 
   public void addTo(JComponent myJComponent) {
     myJComponent.add(meerkatLabel.jLabel);
-    myJComponent.add(actionLabel.jLabel);
+    myJComponent.add(actionLabel);
     myJComponent.add(pirateBar.jPanel);
   }
 }

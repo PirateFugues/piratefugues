@@ -51,7 +51,7 @@ final class BezierBeam extends PrintedBeam {
     curve = BezierBeam.curve(curve, samples);
     // ---
     {
-      int sign = stem.signature; // myStem.equals(Stem.DN) ? -1 : 1;
+      int sign = stem.signature(); // myStem.equals(Stem.DN) ? -1 : 1;
       int index = 0;
       int shift = 0;
       for (Note note : list) {

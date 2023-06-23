@@ -110,9 +110,9 @@ public abstract class ChordScore {
   public static Score testScale(ChordScore chordScore, int velocity) {
     chordScore.setBpm(120f);
     List<Natur> list = new LinkedList<>();
-    list.addAll(KeySignature.fromType(0).diatonicScale().set);
-    list.addAll(KeySignature.fromType(3).diatonicScale().set);
-    list.addAll(KeySignature.fromType(-3).diatonicScale().set);
+    list.addAll(KeySignature.fromType(0).diatonicScale().set());
+    list.addAll(KeySignature.fromType(3).diatonicScale().set());
+    list.addAll(KeySignature.fromType(-3).diatonicScale().set());
     list.add(list.get(0));
     int ticks = 0;
     for (Natur natur : list) {

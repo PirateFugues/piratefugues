@@ -23,7 +23,7 @@ public class AmbienceScaleEmitter extends ScaleEmitter {
       if (!isStarted) {
         isStarted = true;
         beg = ticks;
-        myTodo.addAll(scale.map.values());
+        myTodo.addAll(scale.map().values());
       }
       myTodo.removeAll(mySet);
     } else {

@@ -35,7 +35,7 @@ class TheoryList {
         for (KeySignature myKeySignature : KeySignature.values()) {
           myHtmlUtf8.append("<tr>");
           myHtmlUtf8.append("<th>" + myKeySignature);
-          myKeySignature.diatonicScale().map.entrySet().forEach(e -> myHtmlUtf8.append("<td>" + e));
+          myKeySignature.diatonicScale().map().entrySet().forEach(e -> myHtmlUtf8.append("<td>" + e));
           myHtmlUtf8.append("<tr>\n");
         }
         myHtmlUtf8.append("</table>\n");

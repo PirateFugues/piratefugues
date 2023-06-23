@@ -28,7 +28,7 @@ abstract class CoreRender extends AbstractRender {
     Stem stem = renderAttributes.stem;
     int flags = renderAttributes.flags;
     Point2D pointTip = renderAttributes.myPointTip;
-    final Path2D flagPath = getFlagPath(ivory_unit * stem.signature, pointTip.getX(), pointTip.getY());
-    AbstractBeam.fillBeams(graphics, flagPath, flags, stem.signature * ivory_unit);
+    final Path2D flagPath = getFlagPath(ivory_unit * stem.signature(), pointTip.getX(), pointTip.getY());
+    AbstractBeam.fillBeams(graphics, flagPath, flags, stem.signature() * ivory_unit);
   }
 }

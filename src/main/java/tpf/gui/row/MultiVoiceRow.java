@@ -82,9 +82,9 @@ public abstract class MultiVoiceRow extends StaffRow {
         jButton.addActionListener(myActionEvent -> {
           voiceModel.stem = voiceModel.stem.toggle();
           jComponent.repaint();
-          jButton.setIcon(voiceModel.stem.imageIcon);
+          jButton.setIcon(voiceModel.stem.imageIcon());
         });
-        voiceModel.scoreModel.metaSubscribers.add(score -> jButton.setIcon(voiceModel.stem.imageIcon));
+        voiceModel.scoreModel.metaSubscribers.add(score -> jButton.setIcon(voiceModel.stem.imageIcon()));
       } else {
         jButton = createSmallButton(ComponentFactory.ICON_NULL, "stems disabled");
         jButton.setEnabled(false);
@@ -335,7 +335,7 @@ public abstract class MultiVoiceRow extends StaffRow {
           if (!inHepta) {
             boolean isImplied = scoreModel.heptaModel.isToneImpliedAt(ticks, note.getTone());
             Point point = getPoint(ticks, note.getTone().ivory().ivory());
-            int cen = stem.signature * 3 * ivory_unit;
+            int cen = stem.signature() * 3 * ivory_unit;
             Shape shape = new Rectangle2D.Double(ticks * ticks_unit, point.y - cen - 2 * ivory_unit, ticks_unit, 4 * ivory_unit);
             addShape(ShapeType.TONE_NOT_IMPLIED, note, new ScoreEntry(ticks, _voice), shape); // TODO and then modif hepta
             Color color = isImplied ? new Color(255, 255, 128, 96) : new Color(255, 128, 128, 96);
@@ -349,7 +349,7 @@ public abstract class MultiVoiceRow extends StaffRow {
           abstractRender.paintHead(graphics, renderAttributes);
           {
             int ovr = 1;
-            int upr = Math.min(-stem.signature * stemHeight, -ovr);
+            int upr = Math.min(-stem.signature() * stemHeight, -ovr);
             addShape(ShapeType.NOTE, note, new ScoreEntry(ticks, _voice), //
                 new Rectangle2D.Double(ticks * ticks_unit, point.getY() + upr * ivory_unit, //
                     note.getTicks() * ticks_unit, ivory_unit * (stemHeight + ovr)));
