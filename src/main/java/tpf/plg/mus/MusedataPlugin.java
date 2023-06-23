@@ -41,7 +41,7 @@ public class MusedataPlugin extends PlainPlugin {
     int count = 0;
 
     @Override
-    public void start(int total) {
+    public void beforeAll(int total) {
       repaint();
       setButtonsEnabled(false);
       scoreModel.displayConfiguration.flashString("database query " + total + "...");
@@ -49,7 +49,7 @@ public class MusedataPlugin extends PlainPlugin {
     }
 
     @Override
-    public void enter(Musedata musedata) {
+    public void beforeEach(Musedata musedata) {
       count = 0;
     }
 
@@ -62,14 +62,14 @@ public class MusedataPlugin extends PlainPlugin {
     }
 
     @Override
-    public void leave(Musedata musedata) {
+    public void afterEach(Musedata musedata) {
       MusedataRow musedataRow = map.get(musedata);
       musedataRow.myInteger = null;
       musedataRow.jComponent.repaint();
     }
 
     @Override
-    public void finish() {
+    public void afterAll() {
       // System.out.println(String.format("load time%8.2f", (System.nanoTime() - tic) * 1e-9));
       repaint();
       setButtonsEnabled(true);

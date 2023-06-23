@@ -7,15 +7,15 @@ import javax.swing.ImageIcon;
 import javax.swing.JMenuItem;
 
 import eng.gui.ComponentFactory;
+import tpf.dat.BaseMusedataVisitor;
 import tpf.dat.Canon;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;
-import tpf.dat.MusedataVisitor;
 import tpf.gui.dat.MusedataProgressBar;
 
 /** Overview allows to mass analysis of scores in the {@link Musedata} database */
 // TODO TPF use autoclosable?
-public abstract class Overview implements MusedataVisitor {
+public abstract class Overview extends BaseMusedataVisitor {
   private boolean openWhenDone = false;
 
   public final void setOpenWhenDone() {
@@ -23,7 +23,7 @@ public abstract class Overview implements MusedataVisitor {
   }
 
   @Override
-  public final void finish() {
+  public final void afterAll() {
     close();
     if (openWhenDone)
       openAction();

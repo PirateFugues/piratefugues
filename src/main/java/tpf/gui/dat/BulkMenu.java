@@ -200,7 +200,7 @@ public class BulkMenu {
         File root = LocalStatic.getExportBranch(encoding.toString().toLowerCase());
 
         @Override
-        public void start(int total) {
+        public void beforeAll(int total) {
           setOpenWhenDone();
         }
 

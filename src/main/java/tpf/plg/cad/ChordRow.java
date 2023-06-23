@@ -24,6 +24,7 @@ import eng.ScoreEntry;
 import eng.TriadFormat;
 import sys.col.Colors;
 import sys.mat.IntRange;
+import tpf.dat.BaseMusedataVisitor;
 import tpf.dat.MusedataVisitor;
 import tpf.dat.Tag;
 import tpf.eng.hrm.ChordCoverage;
@@ -207,9 +208,9 @@ public abstract class ChordRow extends TickedRow {
 
   // ---
   /** to indicate process of loading of database */
-  public final MusedataVisitor musedataVisitor = new MusedataVisitor() {
+  public final MusedataVisitor musedataVisitor = new BaseMusedataVisitor() {
     @Override
-    public void start(int total) {
+    public void beforeAll(int total) {
       count = 0;
       isActive = true;
       _total = total;
@@ -222,7 +223,7 @@ public abstract class ChordRow extends TickedRow {
     }
 
     @Override
-    public void finish() {
+    public void afterAll() {
       isActive = false;
       jComponent.repaint();
     }

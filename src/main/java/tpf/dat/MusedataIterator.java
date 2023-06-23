@@ -19,9 +19,9 @@ public final class MusedataIterator {
   public static void over(Collection<Musedata> set, Collection<MusedataVisitor> collection) {
     SortedSet<Musedata> sortedSet = new TreeSet<>(set);
     final int total = sortedSet.stream().mapToInt(musedata -> (int) musedata.getTagStream().count()).sum();
-    collection.forEach(musedataVisitor -> musedataVisitor.start(total));
+    collection.forEach(musedataVisitor -> musedataVisitor.beforeAll(total));
     for (Musedata musedata : sortedSet) {
-      collection.forEach(musedataVisitor -> musedataVisitor.enter(musedata));
+      collection.forEach(musedataVisitor -> musedataVisitor.beforeEach(musedata));
       musedata.getTagStream().forEach(tag -> {
         for (MusedataVisitor musedataVisitor : collection)
           if (keepAlive)
@@ -32,9 +32,9 @@ public final class MusedataIterator {
               exception.printStackTrace();
             }
       });
-      collection.forEach(musedataVisitor -> musedataVisitor.leave(musedata));
+      collection.forEach(musedataVisitor -> musedataVisitor.afterEach(musedata));
     }
-    collection.forEach(MusedataVisitor::finish);
+    collection.forEach(MusedataVisitor::afterAll);
   }
 
   public static void inThread(Collection<Musedata> set, Collection<MusedataVisitor> collection) {

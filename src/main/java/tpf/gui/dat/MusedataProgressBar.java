@@ -11,17 +11,17 @@ import javax.swing.JProgressBar;
 
 import ch.alpine.bridge.awt.ScreenRectangles;
 import eng.gui.ComponentFactory;
-import tpf.dat.MusedataVisitor;
+import tpf.dat.BaseMusedataVisitor;
 import tpf.dat.Tag;
 
 /** intended for stand-alone score processing */
-public class MusedataProgressBar implements MusedataVisitor {
+public class MusedataProgressBar extends BaseMusedataVisitor {
   private JFrame jFrame = new JFrame();
   JProgressBar jProgressBar = new JProgressBar();
   int count = 0;
 
   @Override
-  public void start(int total) {
+  public void beforeAll(int total) {
     if (0 < total) {
       Container container = jFrame.getContentPane();
       container.setLayout(new GridLayout(2, 1));
@@ -59,7 +59,7 @@ public class MusedataProgressBar implements MusedataVisitor {
   }
 
   @Override
-  public void finish() {
+  public void afterAll() {
     new Thread(() -> {
       // System.out.println("dispose called");
       jFrame.setVisible(false);

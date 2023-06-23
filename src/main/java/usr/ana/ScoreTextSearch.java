@@ -3,6 +3,7 @@ package usr.ana;
 
 import java.util.Arrays;
 
+import tpf.dat.BaseMusedataVisitor;
 import tpf.dat.MusedataIterator;
 import tpf.dat.MusedataVisitor;
 import tpf.dat.Musedatas;
@@ -18,7 +19,7 @@ class ScoreTextSearch {
     this.myString = myString;
   }
 
-  MusedataVisitor myMusedataVisitor = new MusedataVisitor() {
+  MusedataVisitor myMusedataVisitor = new BaseMusedataVisitor() {
     @Override
     public void visit(Tag myTag) {
       // System.out.println(myTag);

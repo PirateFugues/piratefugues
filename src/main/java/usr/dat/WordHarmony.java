@@ -17,7 +17,7 @@ class WordHarmony extends Overview {
   HtmlUtf8 myHtmlUtf8 = HtmlUtf8.page(new File(myRoot, "wordharmony.html"));
 
   @Override
-  public void start(int total) {
+  public void beforeAll(int total) {
     myHtmlUtf8.append("<table>\n");
   }
 

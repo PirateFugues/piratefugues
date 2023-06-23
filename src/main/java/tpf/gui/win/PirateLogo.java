@@ -9,6 +9,7 @@ import javax.swing.JComponent;
 import eng.gui.ActionLabel;
 import eng.gui.ComponentFactory;
 import tpf.cfg.LocalStatic;
+import tpf.dat.BaseMusedataVisitor;
 import tpf.dat.MusedataVisitor;
 
 public class PirateLogo {
@@ -24,9 +25,9 @@ public class PirateLogo {
   public List<MusedataVisitor> createMusedataVisitor() {
     return Arrays.asList( //
         pirateBar.createMusedataVisitor(), //
-        new MusedataVisitor() {
+        new BaseMusedataVisitor() {
           @Override
-          public void start(int total) {
+          public void beforeAll(int total) {
             if (0 < total) {
               meerkatLabel.jLabel.setIcon(ComponentFactory.getIcon("cover/meerkat2.png"));
               actionLabel.jLabel.setVisible(false);
@@ -34,7 +35,7 @@ public class PirateLogo {
           }
 
           @Override
-          public void finish() {
+          public void afterAll() {
             exitVisitor();
           }
         });

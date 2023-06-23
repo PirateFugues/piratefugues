@@ -4,8 +4,8 @@ package tpf.plg.mus;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
+import tpf.dat.BaseMusedataVisitor;
 import tpf.dat.MusedataIterator;
-import tpf.dat.MusedataVisitor;
 import tpf.dat.cad.CadenceStatic;
 import tpf.dat.sum.CadenceDatabaseHtml;
 import tpf.eng.mod.ScoreModel;
@@ -27,9 +27,9 @@ class CadenceGrid extends PanelGrid {
         jButtonCadence.addActionListener(myActionEvent -> //
         MusedataIterator.inThread(scoreModel.musedataSet, scoreModel.prependMusedataVisitors( //
             new CadenceStatic(), //
-            new MusedataVisitor() {
+            new BaseMusedataVisitor() {
               @Override
-              public void finish() {
+              public void afterAll() {
                 scoreModel.cadenceModel.buildMap();
                 scoreModel.cadenceModel.updateAll(); // ensures cadence search results are updated
                 scoreModel.updateCadenceLabels();

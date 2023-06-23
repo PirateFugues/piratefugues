@@ -40,7 +40,7 @@ public abstract class XspfPlaylist extends Overview {
   public abstract String appendix();
 
   @Override
-  public void start(int total) {
+  public void beforeAll(int total) {
     writeln("<trackList>");
   }
 

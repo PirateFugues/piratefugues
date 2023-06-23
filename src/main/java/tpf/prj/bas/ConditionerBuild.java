@@ -39,7 +39,7 @@ public class ConditionerBuild extends CachedVisitor {
   }
 
   @Override
-  public void start(int total) {
+  public void beforeAll(int total) {
     list.forEach(ConditionerSubscriber::onStarted);
     // ---
     if (keyModeSet.isEmpty() || naturSet.isEmpty())
@@ -47,7 +47,7 @@ public class ConditionerBuild extends CachedVisitor {
   }
 
   @Override
-  public void enter(Musedata musedata) {
+  public void beforeEach(Musedata musedata) {
     conditioner.musedataSet.add(musedata);
   }
 
@@ -98,7 +98,7 @@ public class ConditionerBuild extends CachedVisitor {
   }
 
   @Override
-  public void finish() {
+  public void afterAll() {
     if (0 < ambivalent_count)
       System.out.println("ConditionerBuild::ambivalent scores=" + ambivalent_count);
     // ---

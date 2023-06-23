@@ -7,9 +7,9 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
+import tpf.dat.BaseMusedataVisitor;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;
-import tpf.dat.MusedataVisitor;
 import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
@@ -66,7 +66,7 @@ import tpf.enc.Encoding;
  * Bach_KunstDerFuge
  * Bach_NeumeisterChorales
  * Bach_Anhang */
-class DatabaseCheck implements MusedataVisitor {
+class DatabaseCheck extends BaseMusedataVisitor {
   public DatabaseCheck() {
     // vivaldi_opus01
     // vivaldi_HarmonicInspiration

@@ -10,6 +10,7 @@ import javax.swing.JProgressBar;
 import javax.swing.SwingConstants;
 
 import sys.col.Colors;
+import tpf.dat.BaseMusedataVisitor;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataVisitor;
 import tpf.dat.Tag;
@@ -37,11 +38,11 @@ public class PirateBar {
   }
 
   public MusedataVisitor createMusedataVisitor() {
-    return new MusedataVisitor() {
+    return new BaseMusedataVisitor() {
       int count;
 
       @Override
-      public void start(int total) {
+      public void beforeAll(int total) {
         count = 1; // changed from 0 to 1 so that bar goes to full length when visitor quits
         if (0 < total) {
           jProgressBar.setMaximum(total);
@@ -51,7 +52,7 @@ public class PirateBar {
       }
 
       @Override
-      public void enter(Musedata musedata) {
+      public void beforeEach(Musedata musedata) {
         jLabel.setText(musedata.toString());
       }
 
@@ -63,7 +64,7 @@ public class PirateBar {
       }
 
       @Override
-      public void finish() {
+      public void afterAll() {
         exitVisitor();
       }
     };

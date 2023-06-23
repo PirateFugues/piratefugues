@@ -3,29 +3,19 @@ package tpf.dat;
 
 public interface MusedataVisitor {
   /** @param total number of scores */
-  default void start(int total) {
-    // empty by default
-  }
+  void beforeAll(int total);
 
   /** @param myMusedata */
-  default void enter(Musedata musedata) {
-    // empty by default
-  }
+  void beforeEach(Musedata musedata);
 
   /** @param myTag visit */
-  default void visit(Tag tag) {
-    // empty by default
-  }
+  void visit(Tag tag);
 
   /** @param myMusedata */
-  default void leave(Musedata musedata) {
-    // empty by default
-  }
+  void afterEach(Musedata musedata);
 
   /**
    * 
    */
-  default void finish() {
-    // empty by default
-  }
+  void afterAll();
 }

@@ -27,7 +27,7 @@ public class MusedataBook extends Overview {
   }
 
   @Override
-  public void start(int total) {
+  public void beforeAll(int total) {
     setOpenWhenDone(); // selfie
   }
 

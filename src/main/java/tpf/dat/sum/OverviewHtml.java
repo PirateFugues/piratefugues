@@ -21,7 +21,7 @@ public abstract class OverviewHtml extends Overview {
   private Stack<HtmlUtf8> stack = new Stack<>();
 
   @Override
-  public final void start(int total) {
+  public final void beforeAll(int total) {
     directory = LocalStatic.dumpOf(getClass());
     index = new File(directory, "index.html");
     // ---
@@ -39,7 +39,7 @@ public abstract class OverviewHtml extends Overview {
   private String myPrefix = "";
 
   @Override
-  public final void enter(Musedata musedata) {
+  public final void beforeEach(Musedata musedata) {
     // write composer name if necessary
     if (myFirst == null)
       myFirst = musedata;
@@ -78,7 +78,7 @@ public abstract class OverviewHtml extends Overview {
   }
 
   @Override
-  public final void leave(Musedata musedata) {
+  public final void afterEach(Musedata musedata) {
     leave_protected(musedata);
     pop(); // back to list
     leave_menu_protected(musedata);

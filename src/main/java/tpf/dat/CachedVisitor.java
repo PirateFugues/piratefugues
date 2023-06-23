@@ -7,7 +7,7 @@ import java.util.Map;
 import tpf.cfg.GlobalSwitch;
 import tpf.dep.Score;
 
-public abstract class CachedVisitor implements MusedataVisitor {
+public abstract class CachedVisitor extends BaseMusedataVisitor {
   private static final Map<Tag, Score> MAP = new HashMap<>();
   // TODO cache
   // Cache<Tag, Score> cache= Cache.of(ScoreIO::read, 300);

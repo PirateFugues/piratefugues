@@ -21,7 +21,7 @@ class MetaDump extends Overview {
   HtmlUtf8 htmlUtf8;
 
   @Override
-  public void start(int total) {
+  public void beforeAll(int total) {
     htmlUtf8 = HtmlUtf8.page(new File(LocalStatic.dumpOf(getClass()), "index.html"));
     htmlUtf8.append("<table border=1>\n");
   }
