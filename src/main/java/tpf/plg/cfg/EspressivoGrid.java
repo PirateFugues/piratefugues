@@ -8,7 +8,6 @@ import javax.swing.JPanel;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
 import eng.gui.ComponentFactory;
-import tpf.dep.SpinnerLabelOld;
 import tpf.eng.mod.AudioModel;
 import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
@@ -30,17 +29,17 @@ class EspressivoGrid extends PanelGrid {
       {
         String toolTip = "notes on major beats";
         jPanel.add(ComponentFactory.getJLabel("Division", "icon.drm.png", toolTip, firstLabelWidth));
-        SpinnerLabelOld<Integer> spinnerLabel = new SpinnerLabelOld<>(myType -> audioModel.division = myType);
-        spinnerLabel.setStream(IntStream.range(-5, 5 + 1).boxed()); // setStream(IntStream.rangeClosed(-5, 5).boxed());
-        spinnerLabel.setValueSafe(audioModel.division);
+        SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(-5, 5).boxed().toList());
+        spinnerLabel.addSpinnerListener(myType -> audioModel.division = myType);
+        spinnerLabel.setValue(audioModel.division);
         spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), toolTip);
       }
       jPanel.add(LayoutUtils.getSeparator());
       {
         jPanel.add(ComponentFactory.getJLabel("Material", "plugin/icon.material.png", "", firstLabelWidth));
-        SpinnerLabelOld<Integer> spinnerLabel = new SpinnerLabelOld<>(myType -> audioModel.dynamicsLibrary = myType);
-        spinnerLabel.setStream(IntStream.range(-5, 5 + 1).boxed()); // setStream(IntStream.rangeClosed(-5, 5).boxed());
-        spinnerLabel.setValueSafe(audioModel.dynamicsLibrary);
+        SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(-5, 5).boxed().toList());
+        spinnerLabel.addSpinnerListener(myType -> audioModel.dynamicsLibrary = myType);
+        spinnerLabel.setValue(audioModel.dynamicsLibrary);
         spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), "Library");
       }
     }
@@ -50,25 +49,25 @@ class EspressivoGrid extends PanelGrid {
       {
         String toolTip = "pitches that are apart";
         jPanel.add(ComponentFactory.getJLabel("Together", "icon.tsl.png", toolTip, firstLabelWidth));
-        SpinnerLabelOld<Integer> spinnerLabel = new SpinnerLabelOld<>(myType -> audioModel.together = myType);
-        spinnerLabel.setStream(IntStream.range(-5, 5 + 1).boxed()); // setStream(IntStream.rangeClosed(-5, 5).boxed());
-        spinnerLabel.setValueSafe(audioModel.together);
+        SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(-5, 5).boxed().toList());
+        spinnerLabel.addSpinnerListener(myType -> audioModel.together = myType);
+        spinnerLabel.setValue(audioModel.together);
         spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), toolTip);
       }
       jPanel.add(LayoutUtils.getSeparator());
       {
         jPanel.add(ComponentFactory.getJLabel("Interlock", "icon.nul.png", "", firstLabelWidth));
-        SpinnerLabelOld<Integer> spinnerLabel = new SpinnerLabelOld<>(myType -> audioModel.dynamicsInterlock = myType);
-        spinnerLabel.setStream(IntStream.range(-5, 5 + 1).boxed()); // setStream(IntStream.rangeClosed(-5, 5).boxed());
-        spinnerLabel.setValueSafe(audioModel.dynamicsInterlock);
+        SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(-5, 5).boxed().toList());
+        spinnerLabel.addSpinnerListener(myType -> audioModel.dynamicsInterlock = myType);
+        spinnerLabel.setValue(audioModel.dynamicsInterlock);
         spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), "Interlock");
       }
       jPanel.add(LayoutUtils.getSeparator());
       {
         jPanel.add(ComponentFactory.getJLabel("Order1Div", "icon.nul.png", "", firstLabelWidth));
-        SpinnerLabelOld<Integer> spinnerLabel = new SpinnerLabelOld<>(myType -> audioModel.dynamicsOrder1Div = myType);
-        spinnerLabel.setStream(IntStream.range(-5, 5 + 1).boxed()); // setStream(IntStream.rangeClosed(-5, 5).boxed());
-        spinnerLabel.setValueSafe(audioModel.dynamicsOrder1Div);
+        SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(-5, 5).boxed().toList());
+        spinnerLabel.addSpinnerListener(myType -> audioModel.dynamicsOrder1Div = myType);
+        spinnerLabel.setValue(audioModel.dynamicsOrder1Div);
         spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), "Order1Div");
       }
       // ---
@@ -78,26 +77,26 @@ class EspressivoGrid extends PanelGrid {
       {
         String toolTip = "hepta disrupt";
         jPanel.add(ComponentFactory.getJLabel("Disrupt", "icon.pho.png", toolTip, firstLabelWidth));
-        SpinnerLabelOld<Integer> spinnerLabel = new SpinnerLabelOld<>(myType -> audioModel.heptaDisrupt = myType);
-        spinnerLabel.setStream(IntStream.range(-5, 5 + 1).boxed()); // setStream(IntStream.rangeClosed(-5, 5).boxed());
-        spinnerLabel.setValueSafe(audioModel.heptaDisrupt);
+        SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(-5, 5).boxed().toList());
+        spinnerLabel.addSpinnerListener(myType -> audioModel.heptaDisrupt = myType);
+        spinnerLabel.setValue(audioModel.heptaDisrupt);
         spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), toolTip);
       }
       jPanel.add(LayoutUtils.getSeparator());
       {
         String toolTip = "random variation";
         jPanel.add(ComponentFactory.getJLabel("Random", "icon.dcg.png", toolTip, firstLabelWidth));
-        SpinnerLabelOld<Integer> spinnerLabel = new SpinnerLabelOld<>(myType -> audioModel.random = myType);
-        spinnerLabel.setStream(IntStream.range(0, AudioModel.randomMax + 1).boxed()); // .setStream(IntStream.rangeClosed(0, AudioModel.randomMax).boxed());
-        spinnerLabel.setValueSafe(audioModel.random);
+        SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(0, AudioModel.randomMax).boxed().toList());
+        spinnerLabel.addSpinnerListener(myType -> audioModel.random = myType);
+        spinnerLabel.setValue(audioModel.random);
         spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), toolTip);
       }
       jPanel.add(LayoutUtils.getSeparator());
       {
         jPanel.add(ComponentFactory.getJLabel("Coverage", "icon.nul.png", "", firstLabelWidth));
-        SpinnerLabelOld<Integer> spinnerLabel = new SpinnerLabelOld<>(myType -> audioModel.dynamicsCoverage = myType);
-        spinnerLabel.setStream(IntStream.range(-5, 5 + 1).boxed()); // setStream(IntStream.rangeClosed(-5, 5).boxed());
-        spinnerLabel.setValueSafe(audioModel.dynamicsCoverage);
+        SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(-5, 5).boxed().toList());
+        spinnerLabel.addSpinnerListener(myType -> audioModel.dynamicsCoverage = myType);
+        spinnerLabel.setValue(audioModel.dynamicsCoverage);
         spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), "coverage");
       }
     }
@@ -106,9 +105,9 @@ class EspressivoGrid extends PanelGrid {
       {
         String toolTip = "tracking";
         jPanel.add(ComponentFactory.getJLabel("Tracking", "condition/icon.Tracking.png", toolTip, firstLabelWidth));
-        SpinnerLabelOld<Integer> spinnerLabel = new SpinnerLabelOld<>(myType -> audioModel.sequenceTracking = myType);
-        spinnerLabel.setStream(IntStream.range(-5, 5 + 1).boxed()); // setStream(IntStream.rangeClosed(-5, 5).boxed());
-        spinnerLabel.setValueSafe(audioModel.sequenceTracking);
+        SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(-5, 5).boxed().toList());
+        spinnerLabel.addSpinnerListener(myType -> audioModel.sequenceTracking = myType);
+        spinnerLabel.setValue(audioModel.sequenceTracking);
         spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), toolTip);
       }
       // myJPanel.add(LayoutUtils.getSeparator());

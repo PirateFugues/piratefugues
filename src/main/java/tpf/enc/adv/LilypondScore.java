@@ -186,12 +186,12 @@ public class LilypondScore {
                 if (myExportOptions.color) {
                   // in the pdf colors come out bright, thus 'value' darker
                   {
-                    Color myColor = HuePalette.LUMA.getColor(myAttributes.getIndex(), 1, .8, 1);
-                    writeln("\n    \\override Voice.NoteHead #'color = " + LilypondConstants.rgbColor(myColor));
+                    Color color = HuePalette.LUMA.getColor(myAttributes.getIndex(), 1, .8, 1);
+                    writeln("\n    \\override Voice.NoteHead #'color = " + LilypondConstants.rgbColor(color));
                   }
                   {
-                    Color myColor = HuePalette.LUMA.getColor(myAttributes.getIndex(), 1, .7, 1);
-                    writeln("    \\override Voice.Stem #'color = " + LilypondConstants.rgbColor(myColor));
+                    Color color = HuePalette.LUMA.getColor(myAttributes.getIndex(), 1, .7, 1);
+                    writeln("    \\override Voice.Stem #'color = " + LilypondConstants.rgbColor(color));
                   }
                   // {
                   // Color myColor = LumaPalette.default13.getColorCyclic(myAttributes.getIndex(), 1, .6, 1);

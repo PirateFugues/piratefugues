@@ -11,16 +11,16 @@ import javax.swing.JPanel;
 
 import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.awt.LazyMouseListener;
+import ch.alpine.bridge.swing.SpinnerLabel;
 import tpf.dat.Canon;
 import tpf.dat.CanonMenu;
 import tpf.dat.ScoreIO;
-import tpf.dep.SpinnerLabelOld;
 import tpf.eng.mod.TagModel;
 import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
 
 class CanonRow extends PanelGrid {
-  final SpinnerLabelOld<Canon> spinnerLabel = new SpinnerLabelOld<>();
+  final SpinnerLabel<Canon> spinnerLabel = SpinnerLabel.of(Canon::allValues);
 
   CanonRow(MusedataPlugin musedataPlugin) {
     super(1);
@@ -71,9 +71,9 @@ class CanonRow extends PanelGrid {
               }
             };
             // myCanonMenu.set
-            canonMenu.south(spinnerLabel.getLabelComponent(), spinnerLabel.getValue());
+            canonMenu.south(spinnerLabel, spinnerLabel.getValue());
           }
-        }).addListenersTo(spinnerLabel.getLabelComponent());
+        }).addListenersTo(spinnerLabel);
         spinnerLabel.addToComponentReduced(jPanel, new Dimension(200, 28), "");
       }
       {
@@ -98,7 +98,7 @@ class CanonRow extends PanelGrid {
               canon.manifest();
               updateGui();
               if (!canon.musedataSet.isEmpty())
-                spinnerLabel.setValueSafe(canon);
+                spinnerLabel.setValue(canon);
             }
           }
         });
@@ -124,12 +124,12 @@ class CanonRow extends PanelGrid {
   void updateGui() {
     Canon canon = spinnerLabel.getValue();
     List<Canon> list = Canon.allValues();
-    spinnerLabel.setList(list);
+    spinnerLabel.updatePreferredSize();
     if (canon != null && list.contains(canon))
-      spinnerLabel.setValueSafe(canon);
+      spinnerLabel.setValue(canon);
     else //
     if (!list.isEmpty())
-      spinnerLabel.setValueSafe(list.get(0));
+      spinnerLabel.setValue(list.get(0));
     spinnerLabel.setEnabled(!list.isEmpty());
   }
 }

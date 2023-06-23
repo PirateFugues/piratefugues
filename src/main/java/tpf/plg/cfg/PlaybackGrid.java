@@ -2,7 +2,6 @@
 package tpf.plg.cfg;
 
 import java.awt.Dimension;
-import java.util.Arrays;
 import java.util.stream.IntStream;
 
 import javax.swing.ImageIcon;
@@ -10,9 +9,9 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JToggleButton;
 
+import ch.alpine.bridge.swing.SpinnerLabel;
 import eng.Dynamics;
 import eng.gui.ComponentFactory;
-import tpf.dep.SpinnerLabelOld;
 import tpf.eng.mod.AudioModel;
 import tpf.eng.mod.ScoreModel;
 import tpf.plg.LayoutUtils;
@@ -66,16 +65,16 @@ class PlaybackGrid extends PanelGrid {
       }
       jPanel.add(LayoutUtils.getSeparator());
       {
-        SpinnerLabelOld<Integer> spinnerLabel = new SpinnerLabelOld<>(myType -> audioModel.chordVelocity = myType);
-        spinnerLabel.setStream(IntStream.range(-50, 50 + 1).boxed()); // .setStream(IntStream.rangeClosed(-50, 50).boxed());
-        spinnerLabel.setValueSafe(audioModel.chordVelocity);
+        SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(-50, 50).boxed().toList());
+        spinnerLabel.addSpinnerListener(myType -> audioModel.chordVelocity = myType);
+        spinnerLabel.setValue(audioModel.chordVelocity);
         spinnerLabel.setMenuEnabled(false);
         spinnerLabel.addToComponentReduced(jPanel, new Dimension(35, 28), "chord volume offset from master");
       }
       {
-        SpinnerLabelOld<Integer> spinnerLabel = new SpinnerLabelOld<>(myType -> audioModel.chordMean = myType);
-        spinnerLabel.setStream(IntStream.range(-12, 12 + 1).boxed()); // .setStream(IntStream.rangeClosed(-12, 12).boxed());
-        spinnerLabel.setValueSafe(audioModel.chordMean);
+        SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(-12, 12).boxed().toList());
+        spinnerLabel.addSpinnerListener(myType -> audioModel.chordMean = myType);
+        spinnerLabel.setValue(audioModel.chordMean);
         spinnerLabel.addToComponentReduced(jPanel, new Dimension(35, 28), "pitch mean of notes in chord");
       }
       // myJPanel.add(LayoutUtils.getSeparator());
@@ -95,9 +94,9 @@ class PlaybackGrid extends PanelGrid {
       }
       {
         String toolTip = "master volume";
-        SpinnerLabelOld<Dynamics> spinnerLabel = new SpinnerLabelOld<>(myType -> audioModel.master = myType);
-        spinnerLabel.setArray(Dynamics.values());
-        spinnerLabel.setValueSafe(audioModel.master);
+        SpinnerLabel<Dynamics> spinnerLabel = SpinnerLabel.of(Dynamics.values());
+        spinnerLabel.addSpinnerListener(myType -> audioModel.master = myType);
+        spinnerLabel.setValue(audioModel.master);
         spinnerLabel.addToComponentReduced(jPanel, new Dimension(35, 28), toolTip);
       }
       jPanel.add(LayoutUtils.getSeparator());
@@ -108,15 +107,12 @@ class PlaybackGrid extends PanelGrid {
         JLabel jLabel = ComponentFactory.getJLabel("Metron.", null, null, firstLabelWidth);
         jPanel.add(jLabel);
         {
-          SpinnerLabelOld<Integer> spinnerLabel = new SpinnerLabelOld<>( //
-              myInteger -> audioModel.metronome = myInteger);
+          SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(0, 1, 2, 3, 4);
+          spinnerLabel.addSpinnerListener(myInteger -> audioModel.metronome = myInteger);
           spinnerLabel.addSpinnerListener( //
-              myInteger -> // mySpinnerLabel.
-              jLabel.setIcon(audioModel.metronome == 0 ? met0 : met1));
-          spinnerLabel.setList(Arrays.asList(0, 1, 2, 3, 4)); // .setStream(IntStream.rangeClosed(0, 4).boxed());
-          // mySpinnerLabel.
+              myInteger -> jLabel.setIcon(audioModel.metronome == 0 ? met0 : met1));
           jLabel.setIcon(audioModel.metronome == 0 ? met0 : met1);
-          spinnerLabel.setValueSafe(audioModel.metronome);
+          spinnerLabel.setValue(audioModel.metronome);
           spinnerLabel.addToComponentReduced(jPanel, new Dimension(25, 28), "metronome depth");
         }
       }

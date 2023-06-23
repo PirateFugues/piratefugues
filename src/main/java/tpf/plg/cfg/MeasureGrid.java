@@ -23,7 +23,6 @@ import eng.Meter;
 import eng.Metric;
 import eng.gui.ComponentFactory;
 import tpf.dep.Score;
-import tpf.dep.SpinnerLabelOld;
 import tpf.eng.mod.ScoreModel;
 import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
@@ -35,7 +34,7 @@ class MeasureGrid extends PanelGrid {
   SpinnerLabel<Integer> spinnerMeasure = SpinnerLabel.of(Metric.measuresList);
   final List<String> allDivisionsString = new ArrayList<>(); // filled based on measure
   List<Division> allDivisions; // filled based on measure
-  SpinnerLabelOld<String> spinnerDivision = new SpinnerLabelOld<>();
+  SpinnerLabel<String> spinnerDivision = SpinnerLabel.of(() -> allDivisionsString);
   // ---
   final JLabel jLabelMeter = new JLabel("", SwingConstants.CENTER);
   final JLabel jLabelDivision = new JLabel();
@@ -64,28 +63,30 @@ class MeasureGrid extends PanelGrid {
       // ---
       final JPanel rows = new JPanel(new GridLayout(2, 1));
       spinnerDivision.addSpinnerListener(myType -> {
-        scoreModel.myScore.division = allDivisions.get(spinnerDivision.getIndex());
-        scoreModel.notifyMeasureSubscribers();
-        scoreModel.fireChange(0, 0);
+        int index = allDivisionsString.indexOf(spinnerDivision.getValue());
+        if (0 <= index) {
+          scoreModel.myScore.division = allDivisions.get(index);
+          scoreModel.notifyMeasureSubscribers();
+          scoreModel.fireChange(0, 0);
+        }
       });
-      spinnerDivision.setList(allDivisionsString);
       recomputeDivision(scoreModel.myScore.measure());
-      spinnerDivision.getLabelComponent().addMouseListener(new MouseAdapter() {
+      spinnerDivision.addMouseListener(new MouseAdapter() {
         @Override
         public void mousePressed(MouseEvent mouseEvent) {
           switch (mouseEvent.getButton()) {
           case MouseEvent.BUTTON2:
-            StringSelection stringSelection = new StringSelection(spinnerDivision.getLabelComponent().getText());
+            StringSelection stringSelection = new StringSelection(spinnerDivision.getText());
             Toolkit.getDefaultToolkit().getSystemClipboard().setContents(stringSelection, null);
             break;
           }
         }
       });
       spinnerDivision.addToComponentReduced(rows, new Dimension(120, 14), "factors of division");
-      jLabelDivision.setPreferredSize(spinnerDivision.getLabelComponent().getPreferredSize());
+      jLabelDivision.setPreferredSize(spinnerDivision.getPreferredSize());
       rows.add(jLabelDivision);
       jPanel.add(rows);
-      jPanel.add(spinnerDivision.getSpinnerComponent());
+      jPanel.add(spinnerDivision);
       // ---
       jLabelMeter.setOpaque(true);
       jLabelMeter.setToolTipText("meter (derived from quarter and division)");
@@ -179,7 +180,7 @@ class MeasureGrid extends PanelGrid {
       index = 0; // this choice is arbitrary
       scoreModel.myScore.division = allDivisions.get(index);
     }
-    spinnerDivision.setIndex(index);
+    spinnerDivision.setValue(allDivisionsString.get(index));
   }
 
   private void updateLabels() {

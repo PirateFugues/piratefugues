@@ -144,8 +144,8 @@ class DisplayGrid extends PanelGrid {
       jPanel.add(ComponentFactory.getJLabel("Palette", "icon.pal.png", null, firstLabelWidth));
       {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.range(0, displayConfiguration.palette.length()).boxed().toList());
-        spinnerLabel.addSpinnerListener(myInteger -> {
-          displayConfiguration.colorOffset = myInteger;
+        spinnerLabel.addSpinnerListener(value -> {
+          displayConfiguration.colorOffset = value;
           scoreModel.requestTickedRepaint();
         });
         spinnerLabel.setValue(displayConfiguration.colorOffset);

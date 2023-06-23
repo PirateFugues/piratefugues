@@ -40,9 +40,9 @@ class MeasureChop {
       }
       Torrent myTorrent = myEntry.getValue();
       Attributes myAttributes = myTorrent.attributes;
-      Color myColor = myAttributes.isAppended() ? HuePalette.LUMA.getColor(myAttributes.getIndex()) : Color.gray; // darker()
+      Color color = myAttributes.isAppended() ? HuePalette.LUMA.getColor(myAttributes.getIndex()) : Color.gray; // darker()
       for (Note myNote : myEntry.getValue()) {
-        myList.addAll(noteDurations.getList(ticks, myNote, myColor));
+        myList.addAll(noteDurations.getList(ticks, myNote, color));
         ticks += myNote.getTicks();
       }
     }
