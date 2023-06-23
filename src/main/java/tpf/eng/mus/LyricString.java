@@ -23,6 +23,6 @@ public class LyricString {
 
   @Override
   public int hashCode() {
-    return pass + myTicksRange.min + myString.hashCode();
+    return pass + myTicksRange.min() + myString.hashCode();
   }
 }

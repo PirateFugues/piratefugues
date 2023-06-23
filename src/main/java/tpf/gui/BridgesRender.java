@@ -29,10 +29,10 @@ public class BridgesRender {
     Color color = HuePalette.LUMA.getColor(Math.abs(bridges.type), .8, 1, 0.75);
     Color colorL = HuePalette.LUMA.getColor(Math.abs(bridges.type), .8, 1, 0.5);
     IntRange ticksRange = multiVoiceRow.abstractPlugin.getTicksRange((NavigableSet<Integer>) bridges.navigableMap.keySet());
-    for (Entry<Integer, List<Bridge>> entry : bridges.navigableMap.subMap(0, ticksRange.max).entrySet()) {
+    for (Entry<Integer, List<Bridge>> entry : bridges.navigableMap.subMap(0, ticksRange.max()).entrySet()) {
       final int ticks = entry.getKey();
       for (Bridge bridge : entry.getValue())
-        if (ticksRange.min < bridge.end) {
+        if (ticksRange.min() < bridge.end) {
           final int size = bridge.list.size() - 1;
           if (1 < size && set.contains(bridge.getVoice()))
             if (!bridge.isTrivial) {

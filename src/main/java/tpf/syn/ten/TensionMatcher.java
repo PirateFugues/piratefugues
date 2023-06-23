@@ -30,6 +30,6 @@ public class TensionMatcher extends ItemMatcher implements TensionReceiver { // 
 
   @Override
   public void found(TensionScore tensionScore, TensionBridge tensionBridge) {
-    reportMatch(ScoreEntry.ticksMark(tensionBridge.ticksRange.min), "?", tensionBridge.ticksRange);
+    reportMatch(ScoreEntry.ticksMark(tensionBridge.ticksRange.min()), "?", tensionBridge.ticksRange);
   }
 }

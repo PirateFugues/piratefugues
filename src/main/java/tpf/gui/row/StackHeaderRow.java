@@ -122,8 +122,8 @@ public class StackHeaderRow extends StaffHeaderRow implements StackSubscriber {
       if (1 < duration) {
         IntRange ticksRange = abstractPlugin.getTicksRange();
         graphics.setColor(Colors.alpha064(Color.lightGray));
-        for (int ticks = Math.floorDiv(ticksRange.min, duration) * duration; //
-            ticks < ticksRange.max; ticks += duration)
+        for (int ticks = Math.floorDiv(ticksRange.min(), duration) * duration; //
+            ticks < ticksRange.max(); ticks += duration)
           graphics.fillRect(ticks_unit * (ticks + 1), 0, ticks_unit * (duration - 1), height);
       }
       // ---
@@ -143,7 +143,7 @@ public class StackHeaderRow extends StaffHeaderRow implements StackSubscriber {
       for (Tower tower : scoreModel.towerModel.myTowerMap.values())
         aggregate(graphics, tower.ticks_offset, tower.pitchOptions);
     } else
-      aggregate(graphics, towerEvent.ticksRange.min, towerEvent.pitchOptions);
+      aggregate(graphics, towerEvent.ticksRange.min(), towerEvent.pitchOptions);
   }
 
   private void aggregate(Graphics2D graphics, int ticks_offset, PitchOptions pitchOptions) {

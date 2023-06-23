@@ -76,7 +76,7 @@ public class ChordCoverageRow extends ChordRow {
     final int ref = scoreModel.myScore.keySignature.type();
     HeptaFormat heptaFormat = new ChromaticHeptaUnicode(ref);
     for (Entry<Integer, Hepta> entry //
-    : scoreModel.heptaCoverage.navigableMap.subMap(ticksRange.min, ticksRange.max).entrySet()) {
+    : scoreModel.heptaCoverage.navigableMap.subMap(ticksRange.min(), ticksRange.max()).entrySet()) {
       int ticks = entry.getKey();
       Hepta hepta = entry.getValue();
       int pix = ticks * ticks_unit;
@@ -86,7 +86,7 @@ public class ChordCoverageRow extends ChordRow {
         IntRange myRange = scoreModel.heptaCoverage.getTicksRange(ticks);
         // final Color myColor = myScoreModel.myDisplayConfiguration.myPalette.getColorCyclic(index, 1, 1, 1);
         final Color color = scoreModel.displayConfiguration.getColor(index, 1, 1, 1);
-        Rectangle rectangle = new Rectangle(pix, 0, (myRange.max - myRange.min) * ticks_unit - 1, 2 * row_height);
+        Rectangle rectangle = new Rectangle(pix, 0, (myRange.max() - myRange.min()) * ticks_unit - 1, 2 * row_height);
         graphics.setPaint(new GradientPaint( //
             rectangle.x, rectangle.y, Colors.withAlpha(color, isUnique ? 96 : 32), //
             rectangle.x, rectangle.y + rectangle.height, Colors.withAlpha(color, 0)));

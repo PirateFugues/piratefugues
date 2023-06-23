@@ -119,7 +119,7 @@ public final class ScoreMacroRow extends TickedRow {
           graphics.setColor(scoreModel.displayConfiguration.getColor( //
               torrent.attributes, .9, 1, .25));
           graphics.fill(new Rectangle2D.Double( //
-              ticks * ticks_unit, pitchSystem.ivory2piy(intRange.max), //
+              ticks * ticks_unit, pitchSystem.ivory2piy(intRange.max()), //
               torrent.ticks() * ticks_unit, (intRange.getWidth() + 1) * pitchSystem.ivory_unit));
         }
         // ---

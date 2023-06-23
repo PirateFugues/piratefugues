@@ -92,10 +92,10 @@ public abstract class ChordRow extends TickedRow {
     graphics.setFont(new Font(Font.DIALOG, Font.BOLD, row_height * 3 / 2 - 3));
     CoverageBundle coverageBundle = getCoverageBundle();
     IntRange ticksRange = abstractPlugin.getTicksRange((NavigableSet<Integer>) coverageBundle.navigableMap.keySet());
-    ticksRange = new IntRange(ticksRange.min - scoreModel.myScore.measure() * 2, ticksRange.max);
+    ticksRange = new IntRange(ticksRange.min() - scoreModel.myScore.measure() * 2, ticksRange.max());
     int[] blocked = new int[rows];
     for (Entry<Integer, NavigableMap<Integer, List<ChordCoverage>>> myEntry : //
-    coverageBundle.navigableMap.subMap(ticksRange.min, ticksRange.max).entrySet()) {
+    coverageBundle.navigableMap.subMap(ticksRange.min(), ticksRange.max()).entrySet()) {
       int ticks = myEntry.getKey();
       for (Entry<Integer, List<ChordCoverage>> entry : myEntry.getValue().entrySet()) {
         final int end = entry.getKey();

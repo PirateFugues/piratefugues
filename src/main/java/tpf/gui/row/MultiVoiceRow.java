@@ -269,7 +269,7 @@ public abstract class MultiVoiceRow extends StaffRow {
     renderAttributes.dynamics_alignTop = alignTop;
     AbstractRender abstractRender = scoreModel.displayConfiguration.abstractNotation.supplyRender(renderAttributes);
     {
-      Entry<Integer, Dynamics> entry = voice.press.lowerEntry(ticksRange.min);
+      Entry<Integer, Dynamics> entry = voice.press.lowerEntry(ticksRange.min());
       if (entry != null) {
         renderAttributes.point2D = new Point2D.Double(abstractPlugin.jViewport_getViewRect().x, 0);
         renderAttributes.dynamics = entry.getValue();
@@ -323,7 +323,7 @@ public abstract class MultiVoiceRow extends StaffRow {
       NavigableMap<Integer, Note> navigableMap = torrent.getNoteMapAbsolute(ticks_torrent); // absolute ticks -> Note
       final Stem stem = voiceModel.stem;
       // still need to determine ticks of left frame border since != myTicksRange.min
-      final int length = Math.min(ticks_torrent + torrent.ticks(), ticksRange.max); // prevents overly long torrents to be drawn to the right
+      final int length = Math.min(ticks_torrent + torrent.ticks(), ticksRange.max()); // prevents overly long torrents to be drawn to the right
       Entry<Integer, Note> myFirst = navigableMap.lowerEntry(start + 1);
       final int first = Math.floorDiv(myFirst == null ? start : myFirst.getKey(), segment) * segment;
       for (int beg = first; beg < length; beg += segment) {

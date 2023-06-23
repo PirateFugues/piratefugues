@@ -30,11 +30,11 @@ class MatchExport {
         LilypondWriter myLilypondWriter = new LilypondWriter(myLilypondHeader);
         for (MatchItem myMatchItem : myMatchList.myVector) {
           Score myInput = ScoreIO.read(myMatchItem.myTag);
-          myInput.appendText(myMatchItem.myTicksRange.min, "[", false);
+          myInput.appendText(myMatchItem.myTicksRange.min(), "[", false);
           myInput.appendText(myMatchItem.myScoreEntry.ticks(), "*", false);
-          myInput.appendText(myMatchItem.myTicksRange.max - 1, "]", false);
-          int min = Math.floorDiv(myMatchItem.myTicksRange.min, myInput.measure()) * myInput.measure();
-          int max = IntegerMath.ceilDiv(myMatchItem.myTicksRange.max, myInput.measure()) * myInput.measure();
+          myInput.appendText(myMatchItem.myTicksRange.max() - 1, "]", false);
+          int min = Math.floorDiv(myMatchItem.myTicksRange.min(), myInput.measure()) * myInput.measure();
+          int max = IntegerMath.ceilDiv(myMatchItem.myTicksRange.max(), myInput.measure()) * myInput.measure();
           Score myScore = ScoreOps.clonePart(myInput, min, max);
           ExportOptions myExportOptions = ExportOptions.natural(myScore);
           myLilypondWriter.append(new LilypondScore(myScore, myExportOptions));

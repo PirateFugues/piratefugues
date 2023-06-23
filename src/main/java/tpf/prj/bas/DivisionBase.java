@@ -33,8 +33,8 @@ abstract class DivisionBase implements ProjectionBase {
   private final Stream<Entry<Joint, Integer>> getJointStreamFor(int division_in, IntRange myIntRange) {
     int division = routeDivision(division_in);
     return myDivisionList.subMap( //
-        new DivTuple(division, myIntRange.min), //
-        new DivTuple(division, myIntRange.max)) //
+        new DivTuple(division, myIntRange.min()), //
+        new DivTuple(division, myIntRange.max())) //
         .values() //
         .stream() //
         .flatMap(myMap -> myMap.entrySet().stream());

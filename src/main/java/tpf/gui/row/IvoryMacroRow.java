@@ -41,7 +41,7 @@ public class IvoryMacroRow extends TickedRow {
 
   int getPitch_zero() { // where c0 is
     PitchRange pitchRange = scoreModel.clefBoundsModel.getPitchRange(voiceModel.voice.clef);
-    return margin + pitchRange.max;
+    return margin + pitchRange.max();
   }
 
   @Override
@@ -56,7 +56,7 @@ public class IvoryMacroRow extends TickedRow {
     PitchRange pitchRange = scoreModel.clefBoundsModel.getPitchRange(voiceModel.voice.clef);
     int span = pitchRange.getWidth();
     // FIXME TPF not sure why transpose==0
-    int upper = pitchRange.max; // myVoiceModel.myVoice.myClef.getPitchRange().max;
+    int upper = pitchRange.max(); // myVoiceModel.myVoice.myClef.getPitchRange().max;
     // int piw = span;
     for (Entry<Integer, Torrent> entry : voiceModel.voice) {
       Torrent torrent = entry.getValue();
@@ -73,7 +73,7 @@ public class IvoryMacroRow extends TickedRow {
         graphics.fillRect(pix, pitch_zero - upper * pitch_unit, len * ticks_unit, span * pitch_unit + 1);
       graphics.setColor(Colors.alpha064(color));
       if (attributes.isAppended())
-        graphics.fill3DRect(pix, pitch_zero - intRange.max * pitch_unit - 1, //
+        graphics.fill3DRect(pix, pitch_zero - intRange.max() * pitch_unit - 1, //
             len * ticks_unit, intRange.getWidth() * pitch_unit + 2, true); // pitch_zero_transpose
       // else
       // myGraphics.fillRect(pix, pitch_zero_transpose - max * pitch_unit - 1, len * ticks_unit, (max - min+1) * pitch_unit + 2);

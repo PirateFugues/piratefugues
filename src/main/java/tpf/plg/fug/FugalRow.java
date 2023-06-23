@@ -39,8 +39,8 @@ class FugalRow extends FilterTowerRow {
     if (fugalBuilder.configuration_mode())
       for (Seed seed : fugalBuilder.seedSet)
         if (seed.scoreEntry.voice() == getFirstVoiceModel().getIndex()) {
-          int lup = pitch2pixel(seed.getPitchRange().max) - ivory_unit; // / 2
-          int ldn = pitch2pixel(seed.getPitchRange().min) + ivory_unit; // / 2
+          int lup = pitch2pixel(seed.getPitchRange().max()) - ivory_unit; // / 2
+          int ldn = pitch2pixel(seed.getPitchRange().min()) + ivory_unit; // / 2
           Rectangle myRectangle = new Rectangle(seed.scoreEntry.ticks() * ticks_unit, lup, ticks_unit, ldn - lup + 1);
           addShape(ShapeType.FUGALSEED, seed, seed.scoreEntry, myRectangle);
           // ---
@@ -99,8 +99,8 @@ class FugalRow extends FilterTowerRow {
         VoiceModel voiceModel = getFirstVoiceModel();
         int piy = pointPressed.y - mouseEvent.getPoint().y;
         PitchRange pitchRange = scoreModel.clefBoundsModel.getPitchRange(voiceModel.voice.clef);
-        int lower = scale.getTone(pitchRange.min).ivory().white();
-        int upper = scale.getTone(pitchRange.max).ivory().white();
+        int lower = scale.getTone(pitchRange.min()).ivory().white();
+        int upper = scale.getTone(pitchRange.max()).ivory().white();
         seedPressed.pitch = Math.min(Math.max(lower, ivoryPressed.add(piy / ivory_unit).white()), upper);
         scoreModel.requestTickedRepaint();
       }

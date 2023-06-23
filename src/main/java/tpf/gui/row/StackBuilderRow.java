@@ -93,8 +93,8 @@ public class StackBuilderRow extends BuilderRow implements StackSubscriber {
                 myInt * ticks_unit + 2, height - 2);
           }
     } else {
-      int pin = towerEventCopy.ticksRange.min * ticks_unit;
-      int pix = towerEventCopy.ticksRange.max * ticks_unit;
+      int pin = towerEventCopy.ticksRange.min() * ticks_unit;
+      int pix = towerEventCopy.ticksRange.max() * ticks_unit;
       graphics.setColor(stackShading);
       graphics.fill3DRect(pin, 0, pix - pin, height, true);
       graphics.setColor(Color.BLACK);
@@ -125,7 +125,7 @@ public class StackBuilderRow extends BuilderRow implements StackSubscriber {
       NavigableSet<Integer> navigableSet = towerInstruction.mustSet();
       if (!navigableSet.isEmpty()) {
         IntRange ticksRange = abstractPlugin.getTicksRange(navigableSet);
-        ticksRange = new IntRange(ticksRange.min, Math.min(ticksRange.max, navigableSet.last()));
+        ticksRange = new IntRange(ticksRange.min(), Math.min(ticksRange.max(), navigableSet.last()));
         for (int myInt : ticksRange.capSet(navigableSet)) {
           int pix = myInt * ticks_unit + 1;
           int piw = (navigableSet.higher(myInt) - myInt) * ticks_unit - 2;

@@ -42,7 +42,7 @@ public class MatchList {
             .map(myTag -> {
               Score myScore = ScoreIO.read(myTag);
               IntRange myTicksRange = myScore.getAudibleRange();
-              return new MatchItem(myTag, ScoreEntry.ticksMark(myTicksRange.min), myTicksRange, "");
+              return new MatchItem(myTag, ScoreEntry.ticksMark(myTicksRange.min()), myTicksRange, "");
             }).collect(Collectors.toList()));
   }
 }

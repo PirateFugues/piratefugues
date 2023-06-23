@@ -134,11 +134,11 @@ public class InlayBuilder extends ConditionBuilder {
 
   public void queue(IntRange ticksRange, Snapshot snapshot, Repertoire repertoire) { // this could go in a timer task
     ticksRange = ticksRange.withMin( //
-        Math.max(0, ticksRange.min - repertoire.getMaximumTicks().orElse(0)));
+        Math.max(0, ticksRange.min() - repertoire.getMaximumTicks().orElse(0)));
     // probably not thread safe:
     injectionMap.subMap( //
-        ScoreEntry.ticksMark(ticksRange.min), //
-        ScoreEntry.ticksMark(ticksRange.max)).clear();
+        ScoreEntry.ticksMark(ticksRange.min()), //
+        ScoreEntry.ticksMark(ticksRange.max())).clear();
     // ---
     // final boolean dbloaded = !Conditioner.getInstance().isEmpty();
     synchronized (vector) {

@@ -410,8 +410,8 @@ class CoreEmitter {
   private List<Integer> getPitchList(final int voice, final int pitch1) {
     List<Integer> list = new LinkedList<>();
     PitchRange pitchRange = scoreModel.clefBoundsModel.getPitchRange(clefs[voice]);
-    int lo = IntegerMath.findMin(pitch1, 12, pitchRange.min);
-    int hi = StaticHelper.findMax(pitch1, 12, pitchRange.max - 1);
+    int lo = IntegerMath.findMin(pitch1, 12, pitchRange.min());
+    int hi = StaticHelper.findMax(pitch1, 12, pitchRange.max() - 1);
     for (int pitch = lo; pitch <= hi; pitch += 12)
       list.add(pitch);
     return list;

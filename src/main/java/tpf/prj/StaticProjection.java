@@ -9,8 +9,8 @@ import tpf.syn.bnd.PitchBounds;
 public enum StaticProjection {
   ;
   public static PitchRange getNonHovering(ScoreArray scoreArray, ProjectionAttributes projectionAttributes, final int voice, final int ticks) {
-    int min = PitchBounds.completeRange.min;
-    int max = PitchBounds.completeRange.max;
+    int min = PitchBounds.completeRange.min();
+    int max = PitchBounds.completeRange.max();
     IntRange myIntRange = projectionAttributes.getVoiceRange(voice, scoreArray.voices()); //
     int hovering_threshold = projectionAttributes.hovering_threshold;
     for (int c0 : myIntRange.withMax(voice)) {
@@ -27,8 +27,8 @@ public enum StaticProjection {
   }
 
   public static PitchRange getNonCrossing(ScoreArray scoreArray, ProjectionAttributes projectionAttributes, final int voice, final int ticks) {
-    int min = PitchBounds.completeRange.min;
-    int max = PitchBounds.completeRange.max;
+    int min = PitchBounds.completeRange.min();
+    int max = PitchBounds.completeRange.max();
     IntRange intRange = projectionAttributes.getVoiceRange(voice, scoreArray.voices()); //
     int crossing_threshold = projectionAttributes.crossing_threshold;
     for (int c0 : intRange.withMax(voice)) {

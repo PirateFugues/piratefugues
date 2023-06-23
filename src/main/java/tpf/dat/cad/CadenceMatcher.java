@@ -44,7 +44,7 @@ public class CadenceMatcher extends ItemMatcher {
       List<Triad> check = sub.stream().map(myEntry -> myEntry.getValue()).collect(Collectors.toList());
       if (check.equals(list)) {
         IntRange ticksRange = new IntRange(sub.get(0).getKey(), sub.get(size - 1).getKey());
-        reportMatch(ScoreEntry.ticksMark(ticksRange.min), "s", ticksRange);
+        reportMatch(ScoreEntry.ticksMark(ticksRange.min()), "s", ticksRange);
       }
     }
   }

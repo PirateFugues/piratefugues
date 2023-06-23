@@ -39,7 +39,7 @@ public class TrackingBase implements ProjectionBase {
   }
 
   public NavigableMap<TrackingCurve, Integer> getMap(int maxlength) {
-    return myBaseMapList.get(maxlength - valid_range.min);
+    return myBaseMapList.get(maxlength - valid_range.min());
   }
 
   @Override

@@ -84,8 +84,8 @@ public class BwvIndexOverview extends OverviewHtml {
     Entry<Musedata, IntRange> myEntry = myBwvIndex.myMusedataMap.higherEntry(myMusedata);
     if (myEntry != null) {
       IntRange myIntRange = myBwvIndex.myMusedataMap.get(myMusedata);
-      if (myIntRange.max != myEntry.getValue().min) {
-        appendln(new IntRange(myIntRange.max, myEntry.getValue().min) + "<br/>");
+      if (myIntRange.max() != myEntry.getValue().min()) {
+        appendln(new IntRange(myIntRange.max(), myEntry.getValue().min()) + "<br/>");
       }
     }
   }

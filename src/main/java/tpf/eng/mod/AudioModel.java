@@ -491,8 +491,8 @@ public class AudioModel {
           intRange = intRange.translate(-newAudioFirst);
           for (int ticks : intRange)
             tempoMap.remove(ticks);
-          tempoMap.put(intRange.min, (float) (bpm * fermataFraction.number().doubleValue()));
-          tempoMap.put(intRange.max, bpm);
+          tempoMap.put(intRange.min(), (float) (bpm * fermataFraction.number().doubleValue()));
+          tempoMap.put(intRange.max(), bpm);
         }
         // myTempoMap.entrySet().stream().forEach(System.out::println);
       }

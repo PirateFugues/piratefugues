@@ -118,8 +118,8 @@ public final class InlayRow extends MultiVoiceRow {
     IntRange ticksRange = abstractPlugin.getTicksRange();
     NavigableMap<Integer, InlayBuffer> navigableMap = OrderedTuple.cutMap( //
         scoreModel.inlayBuilder.injectionMap.subMap( //
-            ScoreEntry.ticksMark(ticksRange.min), //
-            ScoreEntry.ticksMark(ticksRange.max)),
+            ScoreEntry.ticksMark(ticksRange.min()), //
+            ScoreEntry.ticksMark(ticksRange.max())),
         voiceModel.getIndex());
     for (Entry<Integer, InlayBuffer> entry : navigableMap.entrySet()) {
       int index = 0;

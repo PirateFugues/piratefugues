@@ -175,8 +175,8 @@ public class MatchDialog {
     };
     scoreModel.displayConfiguration.redline_ticks = matchItem.myScoreEntry.ticks();
     scoreModel.displayConfiguration.matchRange = matchItem.myTicksRange;
-    scoreModel.audioModel.setSelectionStart(matchItem.myTicksRange.min);
-    scoreModel.audioModel.setSelectionEnd(matchItem.myTicksRange.max);
+    scoreModel.audioModel.setSelectionStart(matchItem.myTicksRange.min());
+    scoreModel.audioModel.setSelectionEnd(matchItem.myTicksRange.max());
     abstractFrame = WindowType.customizedFrame("COMPOSER", scoreModel, EnumSet.of(Plugin.Editor, Plugin.Tower));
     abstractFrame.setPlugin(plugin);
     abstractFrame.setZoom(zoom);
@@ -186,7 +186,7 @@ public class MatchDialog {
     // System.out.println(myMatchItem.ticks * ticks_unit - 200);
     // System.out.println( myMatchItem.myTicksRange.min * ticks_unit);
     abstractFrame.getAbstractPlugin().jViewport.setViewPosition( //
-        new Point(Math.max(0, Math.min(matchItem.myScoreEntry.ticks() * ticks_unit - 160, matchItem.myTicksRange.min * ticks_unit)), 0));
+        new Point(Math.max(0, Math.min(matchItem.myScoreEntry.ticks() * ticks_unit - 160, matchItem.myTicksRange.min() * ticks_unit)), 0));
     scoreModel.frameGroup.list.add(abstractFrame);
     jPanel.removeAll();
     //

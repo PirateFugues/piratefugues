@@ -42,7 +42,7 @@ public abstract class TorrentMatcher extends ItemMatcher {
         if (0 <= index) {
           String myString = "in " + voice;
           IntRange myTicksRange = TorrentEncoder.locate(ticks, myTorrent, index, getLength());
-          reportMatch(new ScoreEntry(myTicksRange.min, voice), myString, myTicksRange);
+          reportMatch(new ScoreEntry(myTicksRange.min(), voice), myString, myTicksRange);
         }
       }
       ++voice;

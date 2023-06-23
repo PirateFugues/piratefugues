@@ -67,25 +67,25 @@ public final class EnvelopeRow extends TastaturRow {
         // shade forbidden
         graphics.setColor(Colors.withAlpha(Color.darkGray, 64));
         {
-          IntRange intRange = getPixelRange(new PitchRange(getPitchCover().min, clefRange.min));
-          graphics.fillRect(intRange.min, 0, intRange.getWidth(), height);
+          IntRange intRange = getPixelRange(new PitchRange(getPitchCover().min(), clefRange.min()));
+          graphics.fillRect(intRange.min(), 0, intRange.getWidth(), height);
         }
         {
-          IntRange intRange = getPixelRange(new PitchRange(clefRange.max, getPitchCover().max));
-          graphics.fillRect(intRange.min, 0, intRange.getWidth(), height);
+          IntRange intRange = getPixelRange(new PitchRange(clefRange.max(), getPitchCover().max()));
+          graphics.fillRect(intRange.min(), 0, intRange.getWidth(), height);
         }
       }
       {
         graphics.setColor(Colors.withAlpha(Color.WHITE, 32));
         IntRange intRange = getPixelRange(clefRange);
-        graphics.fillRect(intRange.min, 0, intRange.getWidth(), height);
+        graphics.fillRect(intRange.min(), 0, intRange.getWidth(), height);
       }
     }
     {
       graphics.setColor(Colors.alpha128(color));
       IntRange intRange = getPixelRange(getPitchRange());
-      graphics.fillRect(intRange.min, 0, intRange.getWidth(), height);
-      graphics.drawRect(intRange.min, 0, intRange.getWidth() - 1, height - 1);
+      graphics.fillRect(intRange.min(), 0, intRange.getWidth(), height);
+      graphics.drawRect(intRange.min(), 0, intRange.getWidth() - 1, height - 1);
     }
     {
       int size = 9;
@@ -98,7 +98,7 @@ public final class EnvelopeRow extends TastaturRow {
         String string = "" + entry.getValue();
         int width = fontMetrics.stringWidth(string);
         IntRange intRange = getPixelRange(new PitchRange(pitch, pitch + 1));
-        int pix = intRange.min + (intRange.getWidth() - width) / 2;
+        int pix = intRange.min() + (intRange.getWidth() - width) / 2;
         graphics.setColor(Colors.alpha128(clefRange.contains(pitch) ? Color.darkGray : Color.red));
         graphics.drawString(string, pix, (height + size) / 2);
       }
@@ -107,8 +107,8 @@ public final class EnvelopeRow extends TastaturRow {
   }
 
   private IntRange getPixelRange(PitchRange pitchRange) {
-    Taste tasteMin = tasteMap.higherEntry(pitchRange.min - 1).getValue();
-    Taste tasteMax = tasteMap.lowerEntry(pitchRange.max).getValue();
+    Taste tasteMin = tasteMap.higherEntry(pitchRange.min() - 1).getValue();
+    Taste tasteMax = tasteMap.lowerEntry(pitchRange.max()).getValue();
     return new IntRange(getLowerX(tasteMin.myTone.pitch), getUpperX(tasteMax.myTone.pitch));
   }
 
@@ -118,13 +118,13 @@ public final class EnvelopeRow extends TastaturRow {
     if (taste != null) {
       switch (mouseEvent.getButton()) {
       case MouseEvent.BUTTON1:
-        if (getPitchRange().max < taste.myTone.pitch)
+        if (getPitchRange().max() < taste.myTone.pitch)
           setPitchRange(getPitchRange().withMax(taste.myTone.pitch));
         else
           setPitchRange(getPitchRange().withMin(taste.myTone.pitch));
         break;
       case MouseEvent.BUTTON3:
-        setPitchRange(new PitchRange(Math.min(getPitchRange().min, taste.myTone.pitch), taste.myTone.pitch + 1));
+        setPitchRange(new PitchRange(Math.min(getPitchRange().min(), taste.myTone.pitch), taste.myTone.pitch + 1));
         break;
       }
       jComponent.repaint();

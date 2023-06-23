@@ -289,7 +289,7 @@ public abstract class TickedRow extends AbstractRow {
       if (ticksRange != null) {
         Color color = new Color(245, 245, 245, 96);
         graphics.setColor(color); // Colors.alpha064(Colors.panel) selection
-        graphics.fillRect(ticksRange.min * ticks_unit, 0, ticksRange.getWidth() * ticks_unit, height);
+        graphics.fillRect(ticksRange.min() * ticks_unit, 0, ticksRange.getWidth() * ticks_unit, height);
       }
     }
     // ---

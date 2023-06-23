@@ -107,7 +107,7 @@ public class DiatoneCombinedStats extends Overview {
               myDiatoneStats.myTransition.incr(myPrev, myEntryValue);
             int ticks = myEntry.getKey();
             IntRange myTicksRange = myHeptaCoverage.getTicksRange(ticks);
-            for (Entry<Integer, Triad> mySubEntry : myNavigableMap.subMap(myTicksRange.min, myTicksRange.max).entrySet()) {
+            for (Entry<Integer, Triad> mySubEntry : myNavigableMap.subMap(myTicksRange.min(), myTicksRange.max()).entrySet()) {
               Triad myString = mySubEntry.getValue();
               myDiatoneStats.myChordCount.incr(myEntryValue, myString);
             }
@@ -128,7 +128,7 @@ public class DiatoneCombinedStats extends Overview {
               myDiatoneStats.myTransition.incr(myPrev, myEntryValue);
             int ticks = myEntry.getKey();
             IntRange myTicksRange = myHeptaCoverage.getTicksRange(ticks);
-            for (Entry<Integer, Triad> mySubEntry : myNavigableMap.subMap(myTicksRange.min, myTicksRange.max).entrySet()) {
+            for (Entry<Integer, Triad> mySubEntry : myNavigableMap.subMap(myTicksRange.min(), myTicksRange.max()).entrySet()) {
               Triad myString = mySubEntry.getValue();
               myDiatoneStats.myChordCount.incr(myEntryValue, myString);
             }

@@ -376,10 +376,10 @@ class SchemelliHtml {
           int offset = -1;
           if (2 == myLyricsFormatter.max_pass) {
             int final_offset = myLyricsFormatter.getStream(1) //
-                .mapToInt(ls -> ls.myTicksRange.max) //
+                .mapToInt(ls -> ls.myTicksRange.max()) //
                 .max().getAsInt();
             myLyricsFormatter.getStream(0) //
-                .filter(ls -> ls.myTicksRange.min < final_offset) //
+                .filter(ls -> ls.myTicksRange.min() < final_offset) //
                 .forEach(ls -> htmlUtf8.append(ls.myString + " "));
             offset = final_offset;
             myLyricsFormatter.getStream(1) //
@@ -388,7 +388,7 @@ class SchemelliHtml {
           {
             int final_offset = offset;
             myLyricsFormatter.getStream(0) //
-                .filter(ls -> ls.myTicksRange.min >= final_offset) //
+                .filter(ls -> ls.myTicksRange.min() >= final_offset) //
                 .forEach(ls -> htmlUtf8.append(ls.myString + " "));
           }
         }

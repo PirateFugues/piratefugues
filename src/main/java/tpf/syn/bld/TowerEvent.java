@@ -24,6 +24,6 @@ public class TowerEvent {
 
   @Override
   public String toString() {
-    return String.format("TowerEvent beg=%d end=%d size=%d", ticksRange.min, ticksRange.max, size);
+    return String.format("TowerEvent beg=%d end=%d size=%d", ticksRange.min(), ticksRange.max(), size);
   }
 }

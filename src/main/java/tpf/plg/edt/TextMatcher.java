@@ -57,7 +57,7 @@ public class TextMatcher extends ItemMatcher {
     LyricsFormatter lyricsFormatter = new LyricsFormatter(text, true);
     for (LyricString lyricString : lyricsFormatter.list)
       if (0 <= lyricString.myString.toLowerCase().indexOf(string))
-        reportMatch(new ScoreEntry(lyricString.myTicksRange.min, voice), lyricString.myString, lyricString.myTicksRange);
+        reportMatch(new ScoreEntry(lyricString.myTicksRange.min(), voice), lyricString.myString, lyricString.myTicksRange);
   }
 
   @Override

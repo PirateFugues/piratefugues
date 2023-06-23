@@ -139,7 +139,7 @@ public abstract class TorrentRow extends MultiVoiceRow {
               // ---
               graphics.setColor(scoreModel.displayConfiguration.getColor(voice, 1, .5, .8));
               graphics.fill(new Rectangle2D.Double( //
-                  ticks * ticks_unit, intRange.min - ivory_unit, ticks_unit * .2, intRange.getWidth() + 2 * ivory_unit));
+                  ticks * ticks_unit, intRange.min() - ivory_unit, ticks_unit * .2, intRange.getWidth() + 2 * ivory_unit));
               // ---
               // myGraphics.setColor(myScoreModel.myDisplayConfiguration.getColor(voice, 0.5, 1, .2));
               // myGraphics.fill(new Rectangle2D.Double( //
@@ -480,7 +480,7 @@ public abstract class TorrentRow extends MultiVoiceRow {
         IntRange intRange = torrentDrag.getIntRangeCover();
         torrentDrag = null;
         // ---
-        scoreModel.fireChange(intRange.min, intRange.max);
+        scoreModel.fireChange(intRange.min(), intRange.max());
       }
       // if (myVoiceModelPressed != null) // previously myScoreModel.canEditTorrents()
       // myVoiceModelPressed.fireChange(null, null, true); // previously used to pass mouse_ticks

@@ -102,7 +102,7 @@ public class EditorHeaderRow extends HooksHeaderRow {
     IntRange ticksRange = abstractPlugin.getTicksRange();
     TangentsVoice tangentsVoice = new TangentsVoice(scoreModel.myScore.division, voiceModel.voice); // here, so that updated while dragging note
     NavigableSet<Integer> navigableSet = tangentsVoice.extendables();
-    for (int ticks : navigableSet.subSet(ticksRange.min, ticksRange.max)) {
+    for (int ticks : navigableSet.subSet(ticksRange.min(), ticksRange.max())) {
       Tangents tangents = tangentsVoice.getLowerTransit(ticks); // TODO THIS IS BEST DECIDED/precomputed elsewhere
       Shape shape = new Rectangle(ticks * ticks_unit, 0, ticks_unit, height);
       addShape(ShapeType.TANGENTS_ARROW, tangents, new ScoreEntry(ticks, voiceModel.getIndex()), shape); // the null is probably not final
@@ -122,7 +122,7 @@ public class EditorHeaderRow extends HooksHeaderRow {
       int voice = voiceModel.getIndex();
       IntRange ticksRange = abstractPlugin.getTicksRange();
       for (Entry<Integer, Tangents> entry : scoreModel.tangentsScore.tangentsVoices.get(voice) //
-          .navigableMap.subMap(ticksRange.min, ticksRange.max).entrySet()) {
+          .navigableMap.subMap(ticksRange.min(), ticksRange.max()).entrySet()) {
         final int ticks = entry.getKey();
         final Tangents myTangents = entry.getValue();
         final int ticks_offset = ticks * ticks_unit;
@@ -150,8 +150,8 @@ public class EditorHeaderRow extends HooksHeaderRow {
       synchronized (scoreEntryProjection.navigableMap) { // this needs equivalent elsewhere
         collection = new LinkedList<>( //
             scoreEntryProjection.navigableMap.subMap( //
-                ScoreEntry.ticksMark(ticksRange.min), //
-                ScoreEntry.ticksMark(ticksRange.max)).keySet());
+                ScoreEntry.ticksMark(ticksRange.min()), //
+                ScoreEntry.ticksMark(ticksRange.max())).keySet());
       }
       Map<Integer, Note> map = voiceModel.voice.getNoteMapAbsolute(); // TODO not efficient
       FontMetrics fontMetrics = graphics.getFontMetrics();
@@ -186,7 +186,7 @@ public class EditorHeaderRow extends HooksHeaderRow {
         Collection<Entry<ScoreEntry, Integer>> collection;
         synchronized (trackingProjection.navigableMap) { // this needs equivalent elsewhere
           collection = new LinkedList<>( //
-              trackingProjection.navigableMap.subMap(ScoreEntry.ticksMark(ticksRange.min), ScoreEntry.ticksMark(ticksRange.max)).entrySet());
+              trackingProjection.navigableMap.subMap(ScoreEntry.ticksMark(ticksRange.min()), ScoreEntry.ticksMark(ticksRange.max())).entrySet());
         }
         for (Entry<ScoreEntry, Integer> entry : collection) {
           ScoreEntry scoreEntry = entry.getKey();

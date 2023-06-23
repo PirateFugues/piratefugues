@@ -142,8 +142,8 @@ public class Super1Task extends InlayTask {
     List<Torrent> list = new ArrayList<>();
     int pitch = torrent.list.get(0).getTone().pitch;
     final int octave = 12;
-    int min = IntegerMath.findMin(pitch, octave, pitchRange.min);
-    int max = StaticHelper.findMax(pitch, octave, pitchRange.max);
+    int min = IntegerMath.findMin(pitch, octave, pitchRange.min());
+    int max = StaticHelper.findMax(pitch, octave, pitchRange.max());
     for (int target = min; target <= max; target += octave) {
       int delta = target - pitch;
       Integers.requireEquals(delta % octave, 0);

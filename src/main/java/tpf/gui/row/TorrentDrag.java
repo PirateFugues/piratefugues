@@ -47,7 +47,7 @@ class TorrentDrag {
       voice.navigableMap.put(instanceKey, torrent);
       // ---
       if (flag_change)
-        voice.translate(intRange.min, intRange.max, instanceKey);
+        voice.translate(intRange.min(), intRange.max(), instanceKey);
       return flag_change;
     }
     return false;

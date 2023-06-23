@@ -57,8 +57,8 @@ public abstract class StaffHeaderRow extends TickedRow {
     IntRange ticksRange = abstractPlugin.getTicksRange();
     NavigableMap<Integer, InlayBuffer> navigableMap = OrderedTuple.cutMap( //
         scoreModel.inlayBuilder.injectionMap.subMap( //
-            ScoreEntry.ticksMark(ticksRange.min), //
-            ScoreEntry.ticksMark(ticksRange.max)),
+            ScoreEntry.ticksMark(ticksRange.min()), //
+            ScoreEntry.ticksMark(ticksRange.max())),
         voiceModel.getIndex());
     // TicksRange myTicksRange = myAbstractPlugin.getTicksRange((NavigableSet<Integer>) myNavigableMap.keySet()); // risk of concurrent exception
     for (Entry<Integer, InlayBuffer> entry : ticksRange.capMap(navigableMap).entrySet()) {

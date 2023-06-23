@@ -42,7 +42,7 @@ public class LyricsFormatter {
             map.put(pass, myLyricString);
         }
         int myInteger = Optional.ofNullable(navigableMap.higherKey(ticks)).orElse(ticks + 1);
-        myLyricString.myTicksRange = new IntRange(myLyricString.myTicksRange.min, myInteger);
+        myLyricString.myTicksRange = new IntRange(myLyricString.myTicksRange.min(), myInteger);
         myLyricString.myString += append ? myString.substring(0, myString.length() - 1) : myString;
       }
     }
@@ -55,7 +55,7 @@ public class LyricsFormatter {
 
   public NavigableMap<Integer, String> getMap(int pass) {
     NavigableMap<Integer, String> myNavigableMap = new TreeMap<>();
-    getStream(pass).forEach(myLyricString -> myNavigableMap.put(myLyricString.myTicksRange.min, myLyricString.myString));
+    getStream(pass).forEach(myLyricString -> myNavigableMap.put(myLyricString.myTicksRange.min(), myLyricString.myString));
     return myNavigableMap;
   }
 

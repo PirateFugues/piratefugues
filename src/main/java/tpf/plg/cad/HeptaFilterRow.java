@@ -52,7 +52,7 @@ public class HeptaFilterRow extends TickedRow {
     // int[] blocked = new int[rows];
     final int ref = scoreModel.myScore.keySignature.type();
     HeptaFormat heptaFormat = new ChromaticHeptaUnicode(ref);
-    for (Entry<Integer, Hepta> entry : score.hepta.subMap(ticksRange.min, ticksRange.max).entrySet()) {
+    for (Entry<Integer, Hepta> entry : score.hepta.subMap(ticksRange.min(), ticksRange.max()).entrySet()) {
       int ticks = entry.getKey();
       Hepta hepta = entry.getValue();
       int pix = ticks * ticks_unit;

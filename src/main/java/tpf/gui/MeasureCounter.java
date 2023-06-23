@@ -60,6 +60,6 @@ public class MeasureCounter {
   }
 
   public String textInterval(IntRange ticksRange) {
-    return "from " + textLocation(ticksRange.min) + " to " + textLocation(ticksRange.max);
+    return "from " + textLocation(ticksRange.min()) + " to " + textLocation(ticksRange.max());
   }
 }

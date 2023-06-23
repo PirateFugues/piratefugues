@@ -138,7 +138,7 @@ public abstract class AbstractPlugin {
    * @return */
   public final IntRange getTicksRange(NavigableSet<Integer> navigableSet) {
     IntRange ticksRange = getTicksRange();
-    Integer ticks_lower = navigableSet.lower(ticksRange.min + 1);
+    Integer ticks_lower = navigableSet.lower(ticksRange.min() + 1);
     return ticks_lower != null ? ticksRange.withMin(ticks_lower) : ticksRange;
   }
 

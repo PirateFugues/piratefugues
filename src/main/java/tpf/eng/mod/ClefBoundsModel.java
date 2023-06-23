@@ -45,8 +45,8 @@ public abstract class ClefBoundsModel {
     assert clefRange.nonEmpty();
     assert torrentRange.nonEmpty();
     return new IntRange( //
-        IntegerMath.ceilDiv(clefRange.min - torrentRange.min, octave), //
-        Math.floorDiv(clefRange.max - torrentRange.max, octave) + 1);
+        IntegerMath.ceilDiv(clefRange.min() - torrentRange.min(), octave), //
+        Math.floorDiv(clefRange.max() - torrentRange.max(), octave) + 1);
   }
 
   /** @param clef

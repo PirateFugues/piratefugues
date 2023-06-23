@@ -70,7 +70,7 @@ class TowerRow extends TorrentRow implements StackSubscriber {
       for (Tower tower : scoreModel.towerModel.myTowerMap.values())
         aggregate(graphics, tower.ticks_offset, tower.pitchOptions);
     } else
-      aggregate(graphics, towerEvent.ticksRange.min, towerEvent.pitchOptions);
+      aggregate(graphics, towerEvent.ticksRange.min(), towerEvent.pitchOptions);
   }
 
   // joins variations for multi voice rows

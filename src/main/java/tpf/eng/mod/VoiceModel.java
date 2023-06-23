@@ -321,8 +321,8 @@ public class VoiceModel {
   //
   void mainfest() {
     final int voice = getIndex();
-    scoreModel.manager.setProperty("PitchRange." + voice + ".min", "" + pitchRange.min);
-    scoreModel.manager.setProperty("PitchRange." + voice + ".max", "" + pitchRange.max);
+    scoreModel.manager.setProperty("PitchRange." + voice + ".min", "" + pitchRange.min());
+    scoreModel.manager.setProperty("PitchRange." + voice + ".max", "" + pitchRange.max());
   }
 
   public Ornament getOrnamentSelected() {

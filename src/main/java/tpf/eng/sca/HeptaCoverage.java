@@ -62,8 +62,8 @@ public class HeptaCoverage {
 
   public IntRange getTicksRange(int ticks) {
     return new IntRange( //
-        Optional.ofNullable(navigableMap.lowerKey(ticks + 1)).orElse(scoreRange.min), //
-        Optional.ofNullable(navigableMap.higherKey(ticks)).orElse(scoreRange.max));
+        Optional.ofNullable(navigableMap.lowerKey(ticks + 1)).orElse(scoreRange.min()), //
+        Optional.ofNullable(navigableMap.higherKey(ticks)).orElse(scoreRange.max()));
   }
 
   public IntRange getTicksRangeMax(int ticks) {
@@ -83,6 +83,6 @@ public class HeptaCoverage {
       min = Math.min(min, end - entry.getValue().getTicks()); // advance to note onset
       seed = entry.getKey();
     }
-    return new IntRange(min, Optional.ofNullable(navigableMap.higherKey(ticks)).orElse(scoreRange.max));
+    return new IntRange(min, Optional.ofNullable(navigableMap.higherKey(ticks)).orElse(scoreRange.max()));
   }
 }
