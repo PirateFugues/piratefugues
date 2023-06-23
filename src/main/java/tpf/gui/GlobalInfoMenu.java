@@ -14,11 +14,14 @@ import javax.swing.JPopupMenu;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
+import ch.alpine.bridge.ref.util.DialogFieldsEditor;
 import eng.gui.ComponentFactory;
 import sys.DesktopHelper;
 import sys.gui.StandardMenu;
 import tmp.Manager;
 import tpf.ThePirateFugues;
+import tpf.cfg.GlobalSwitch;
+import tpf.cfg.Local;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Canon;
 import tpf.dat.CanonListing;
@@ -61,6 +64,19 @@ public class GlobalInfoMenu extends StandardMenu {
       jMenuItem.addActionListener(actionEvent -> new AboutDialog().showBlocking());
       jPopupMenu.add(jMenuItem);
     }
+    {
+      JMenuItem jMenuItem = new JMenuItem("resource locator", ComponentFactory.getIcon("icon.cogs.png"));
+      jMenuItem.addActionListener(actionEvent -> //
+      DialogFieldsEditor.show(jPopupMenu, Local.GLOBAL, null, false, LocalStatic.resourceLocator()::trySave));
+      jPopupMenu.add(jMenuItem);
+    }
+    {
+      JMenuItem jMenuItem = new JMenuItem("global switches", ComponentFactory.getIcon("icon.cogs.png"));
+      jMenuItem.addActionListener(actionEvent -> //
+      DialogFieldsEditor.show(jPopupMenu, GlobalSwitch.GLOBAL, null, false, LocalStatic.resourceLocator()::trySave));
+      jPopupMenu.add(jMenuItem);
+    }
+    jPopupMenu.addSeparator();
     {
       JMenuItem jMenuItem = new JMenuItem("browse " + ThePirateFugues.class.getSimpleName() + " website", //
           ComponentFactory.getIcon("icon.wc3.png"));

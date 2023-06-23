@@ -29,7 +29,6 @@ import tpf.dat.Tag;
 import tpf.dat.TransferHandlerImport;
 import tpf.eng.mod.TagModel;
 import tpf.eng.sub.SaveSubscriber;
-import tpf.gui.ConfigurationMenu;
 import tpf.gui.DesignThemeBuilder;
 import tpf.gui.DesignThemes;
 import tpf.gui.GlobalInfoMenu;
@@ -121,7 +120,7 @@ public class ThePirateFugues extends ToolbarFrame {
       jToolBar.add(virtualStudioChooser.jPanel);
     }
     jToolBar.addSeparator();
-    createColumn(jButtonExit, ConfigurationMenu.createJButton());
+    createColumn(jButtonExit, new JLabel());
     jFrame.setAlwaysOnTop(GlobalSwitch.GLOBAL.rootAlwaysOnTop);
     // GlobalSwitch.rootAlwaysOnTop.subscriberList.add(myBoolean -> jFrame.setAlwaysOnTop(myBoolean));
     jFrame.setTransferHandler(new TransferHandlerImport());
