@@ -28,7 +28,7 @@ class Trace {
     Note myAnte = list.get(0);
     note_ticks = new int[length];
     jump_delta = new int[length];
-    for (int index : new IntRange(length)) {
+    for (int index : IntRange.positive(length)) {
       Note myPost = list.get(index + 1);
       int ticks = myAnte.getTicks(); // 1, 2, ...
       int delta = PitchFlow.delta2Flow.get(myPost.getTone().pitch - myAnte.getTone().pitch).ordinal(); // 0, ..., 27
@@ -56,7 +56,7 @@ class Trace {
     final int length = myTrace.jump_delta.length;
     boolean myBoolean = true;
     int ticks = 0;
-    for (int c0 : new IntRange(length)) {
+    for (int c0 : IntRange.positive(length)) {
       myBoolean &= myTrace.note_ticks[c0] == note_ticks[c0];
       myBoolean &= myTrace.jump_delta[c0] == jump_delta[c0];
       ticks += myTrace.note_ticks[c0];

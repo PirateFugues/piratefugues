@@ -54,7 +54,7 @@ public class MidiStage {
     tempo.put(0L, Score.bpm_fallback);
     tempo.put(sequence.getTickLength(), Score.bpm_fallback);
     for (Track track : sequence.getTracks())
-      for (int c0 : new IntRange(track.size())) {
+      for (int c0 : IntRange.positive(track.size())) {
         MidiEvent midiEvent = track.get(c0);
         long myLong = midiEvent.getTick();
         MidiMessage midiMessage = midiEvent.getMessage();

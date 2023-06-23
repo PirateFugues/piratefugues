@@ -17,7 +17,7 @@ public class InstanceProjection extends BooleanProjection {
       if (triad != null) {
         Chord chord = Theory.uniform.getChord(triad);
         boolean myBoolean = true;
-        for (int voice : new IntRange(scoreImages.scoreArray.voices())) {
+        for (int voice : IntRange.positive(scoreImages.scoreArray.voices())) {
           Integer myInteger = scoreImages.scoreArray.getInteger(voice, ticks);
           if (myInteger != null)
             myBoolean &= chord.covering.contains(Natur.fromPitch(myInteger));

@@ -42,7 +42,7 @@ class ChannelEditor {
     this.hauptwerkChannel = hauptwerkChannel;
     int channel = hauptwerkChannel.channel;
     nrpnbase = 2000 + 100 * channel + 1;
-    for (int stop : new IntRange(maxstops)) {
+    for (int stop : IntRange.positive(maxstops)) {
       JPanel column = new JPanel(new FlowLayout(FlowLayout.LEFT, 2, 1));
       column.setBackground(Color.lightGray);
       final int nrpn = nrpnbase + stop;
@@ -118,7 +118,7 @@ class ChannelEditor {
 
   void updateGui() {
     Set<String> set = new HashSet<>();
-    for (int index : new IntRange(maxstops)) {
+    for (int index : IntRange.positive(maxstops)) {
       JTextField jTextField = list.get(index);
       String string = jTextField.getText();
       boolean myBoolean = !string.isEmpty();
@@ -136,7 +136,7 @@ class ChannelEditor {
   void updateData() {
     hauptwerkChannel.clear();
     // ---
-    for (int index : new IntRange(maxstops)) {
+    for (int index : IntRange.positive(maxstops)) {
       int nrpn = nrpnbase + index;
       String string = list.get(index).getText().trim();
       Dynamics dynamics = collection.get(index).getValue();

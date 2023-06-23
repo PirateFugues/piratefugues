@@ -98,7 +98,7 @@ public class Analysis {
     int total = 0;
     for (int c1 : navigableMap) {
       int count = 0;
-      for (int c0 : new IntRange(voices))
+      for (int c0 : IntRange.positive(voices))
         if (scoreArray.getPitch(c0, c1) != null)
           ++count;
       if (5 < count)

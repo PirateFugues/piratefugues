@@ -97,7 +97,7 @@ public class ExportOptions {
   // ===
   private static String getVoicePartition(Score myScore) {
     String myString = "";
-    for (int voice : new IntRange(myScore.voices()))
+    for (int voice : IntRange.positive(myScore.voices()))
       myString += voice + separator;
     if (myString.endsWith(separator))
       myString = myString.substring(0, myString.length() - separator.length());

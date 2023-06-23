@@ -64,7 +64,7 @@ public class MuellerFiltration {
     myScore.bpm = 120.0f;
     if (exportOriginal)
       Encoding.MIDI.putScore(myDirectory, name + "_orig_q120", myScore, null);
-    for (int voice : new IntRange(myScore.voices()))
+    for (int voice : IntRange.positive(myScore.voices()))
       Encoding.MIDI.putScore(myDirectory, name + "_voice" + voice, MuellerFiltration.from(myScore, voice, false), null);
     myScore.bpm = bpm;
   }

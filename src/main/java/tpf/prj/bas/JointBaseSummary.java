@@ -22,7 +22,7 @@ public class JointBaseSummary {
     Map<Joint, Integer> myBaseJointMap = myJointBase.myBaseJointMap;
     // ---
     for (@SuppressWarnings("unused")
-    int __ : new IntRange(voices_threshold))
+    int __ : IntRange.positive(voices_threshold))
       myPartitionMapList.add(new PartitionMap());
     // only partition info
     Map<Integer, List<Integer>> myMap = new HashMap<>();

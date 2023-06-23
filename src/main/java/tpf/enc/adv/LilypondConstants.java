@@ -56,7 +56,7 @@ public class LilypondConstants {
   static String rgbColor(Color color) {
     float[] myFloat = color.getRGBComponents(new float[4]);
     StringBuilder stringBuilder = new StringBuilder("#(rgb-color");
-    for (int c0 : new IntRange(3)) {
+    for (int c0 : IntRange.positive(3)) {
       stringBuilder.append(" ");
       stringBuilder.append(Round._3.apply(RealScalar.of(myFloat[c0])));
     }

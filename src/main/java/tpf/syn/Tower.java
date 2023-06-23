@@ -127,7 +127,7 @@ public class Tower {
     // ---
     ratingCorrelation = new RatingCorrelation(this);
     // ---
-    for (int c0 : new IntRange(allowRating.length))
+    for (int c0 : IntRange.positive(allowRating.length))
       allowRating[c0] = true;
     // ---
     updateFilter(); // design is not canonic but good for now
@@ -192,8 +192,8 @@ public class Tower {
           accept &= pitch != null && entry.getValue().equals(pitch.pitch());
         }
         if (accept)
-          for (int voice : new IntRange(scoreArray.voices()))
-            for (int ticks : new IntRange(getTotalTicks())) {
+          for (int voice : IntRange.positive(scoreArray.voices()))
+            for (int ticks : IntRange.positive(getTotalTicks())) {
               Pitch pitch = scoreArray.getPitch(voice, ticks);
               Integer integerOriginal = scoreArrayCopy.getInteger(voice, ticks);
               accept &= integerOriginal != null // original has some note
@@ -216,7 +216,7 @@ public class Tower {
     // BEGIN: decompose chords
     List<NavigableSet<Joint>> list = new ArrayList<>();
     for (@SuppressWarnings("unused")
-    int __ : new IntRange(getTotalTicks()))
+    int __ : IntRange.positive(getTotalTicks()))
       list.add(new TreeSet<>());
     for (ScoreArray scoreArray : myFilter) {
       JointProjection projection = new Order0RawProjection(); // (JointProjection) Condition.ORDER0MOD.getNewProjection();
@@ -224,7 +224,7 @@ public class Tower {
       for (Entry<Integer, Joint> entry : scoreJoint.navigableMap.entrySet())
         list.get(entry.getKey()).add(entry.getValue());
     }
-    for (int c1 : new IntRange(getTotalTicks()))
+    for (int c1 : IntRange.positive(getTotalTicks()))
       jointCount[c1] = list.get(c1).size();
     // END: decompose chords
     selected_index = myFilter.contains(scoreArraySelected) ? myFilter.indexOf(scoreArraySelected) : 0; // restore selection if possible
@@ -279,7 +279,7 @@ public class Tower {
       if (relation == null) // current installation has rest
         relation = 0 < mouse_delta ? navigableSet.last() : navigableSet.first();
       for (@SuppressWarnings("unused")
-      int __ : new IntRange(myFilter.size())) {
+      int __ : IntRange.positive(myFilter.size())) {
         incrementSelection(mouse_delta);
         if (relation.equals(getSelectedArray().getRelation0(voice, count)))
           break;

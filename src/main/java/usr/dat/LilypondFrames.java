@@ -53,7 +53,7 @@ class LilypondFrames {
     int measures = 0;
     int entry = myScore.entry().orElse(0); // trouble for empty?
     double max = myScore.seconds();
-    for (int page : new IntRange(myInt.length)) {
+    for (int page : IntRange.positive(myInt.length)) {
       total += myScore.seconds(myInt[page] * myScore.measure() - entry);
       myDouble[page] = Math.min(total, max);
       measures += myInt[page];

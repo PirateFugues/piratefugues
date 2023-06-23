@@ -58,7 +58,7 @@ public class TagMenu extends StandardMenu {
     {
       JMenu jMenu = new JMenu("insert voice");
       jMenu.setIcon(ComponentFactory.getIcon("icon.isv.png"));
-      for (int c0 : new IntRange(tagModel.myScore.voices() + 1)) {
+      for (int c0 : IntRange.positive(tagModel.myScore.voices() + 1)) {
         final int voice = c0;
         JMenuItem jMenuItem = new JMenuItem("at index " + voice);
         jMenuItem.addActionListener(myActionEvent -> {

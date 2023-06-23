@@ -19,7 +19,7 @@ class TransposeVariation extends ScalarVariation {
   @Override
   public Stream<Torrent> vary(Torrent torrent) {
     Collection<Torrent> collection = new LinkedList<>();
-    for (int delta : new IntRange(scale.getPeriod()))
+    for (int delta : IntRange.positive(scale.getPeriod()))
       collection.add(Scales.transpose(scale, torrent, delta));
     return collection.stream();
   }

@@ -44,7 +44,7 @@ public class ScoreMerge { // TODO please document
     boolean sticky = false;
     Note note = new Note(Tone.mod12(Diatone.c, 0), 1); // dummy init to prevent compiler warning/error
     Torrent torrent = new Torrent();
-    for (int ticks : new IntRange(scoreArray.ticks())) {
+    for (int ticks : IntRange.positive(scoreArray.ticks())) {
       Pitch pitch = scoreArray.getPitch(voice, ticks);
       if (pitch != null) {
         boolean myBoolean = pitch.isHits(); // getBoolean(voice, c1);

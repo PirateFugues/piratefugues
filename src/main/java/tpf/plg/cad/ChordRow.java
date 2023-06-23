@@ -101,7 +101,7 @@ public abstract class ChordRow extends TickedRow {
         final int end = entry.getKey();
         for (ChordCoverage chordCoverage : entry.getValue()) {
           int row = -1;
-          for (int c0 : new IntRange(blocked.length))
+          for (int c0 : IntRange.positive(blocked.length))
             if (blocked[c0] <= ticks) {
               row = c0;
               blocked[c0] = Math.max(ticks + 2, end);

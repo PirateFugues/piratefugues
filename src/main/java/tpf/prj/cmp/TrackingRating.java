@@ -40,7 +40,7 @@ class TrackingRating extends SimpleArrayRating {
       myInt += evaluateCurve(entry.getValue(), duration);
     }
     // collect curves that overlap with tower
-    for (int voice : new IntRange(concat.voices())) {
+    for (int voice : IntRange.positive(concat.voices())) {
       Pitch myPitch = concat.getPitch(voice, prelude.ticks());
       if (myPitch != null && myPitch.isHits() == false) {
         int back = concat.getDuration(voice, prelude.ticks(), -1);

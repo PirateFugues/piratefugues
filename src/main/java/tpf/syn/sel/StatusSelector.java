@@ -23,7 +23,7 @@ public class StatusSelector extends ParetoSelector {
 
   public StatusSelector() {
     int total = manager.getInteger("Size", 0);
-    for (int count : new IntRange(total)) {
+    for (int count : IntRange.positive(total)) {
       Emoticon emoticon = new Emoticon();
       emoticon.valence = manager.getDouble(count + ".valence", 0);
       emoticon.arousal = manager.getDouble(count + ".arousal", 0);
@@ -68,7 +68,7 @@ public class StatusSelector extends ParetoSelector {
     double[] myDouble = shepardInterpolation.weights(list, emoticon);
     int index = -1;
     double max = 0;
-    for (int count : new IntRange(myDouble.length))
+    for (int count : IntRange.positive(myDouble.length))
       if (max < myDouble[count]) {
         index = count;
         max = myDouble[count];

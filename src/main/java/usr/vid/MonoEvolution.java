@@ -161,7 +161,7 @@ class MonoEvolution {
     dir.mkdir();
     int left = 0;
     final int measure = myScore.measure();
-    for (int ticks : new IntRange(myMonoEvolution.mySrc.ticks() + measure)) {
+    for (int ticks : IntRange.positive(myMonoEvolution.mySrc.ticks() + measure)) {
       myMonoEvolution.add(ticks);
       System.out.println(ticks);
       for (Voice voice : myScore.voices) {

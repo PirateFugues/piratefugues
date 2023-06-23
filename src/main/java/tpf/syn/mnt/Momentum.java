@@ -26,7 +26,7 @@ public class Momentum implements Comparable<Momentum> {
     byteBuffer.position(0);
     List<Triad> list = new ArrayList<>();
     for (@SuppressWarnings("unused")
-    int __ : new IntRange(4)) {
+    int __ : IntRange.positive(4)) {
       int index = byteBuffer.get() & 0xff;
       if (index == 0)
         break;

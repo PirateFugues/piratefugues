@@ -25,7 +25,7 @@ class OuterProductInteger implements Iterator<List<Integer>>, Iterable<List<Inte
     this.value = value;
     this.total = total;
     direction = new int[value.length];
-    for (int c0 : new IntRange(value.length))
+    for (int c0 : IntRange.positive(value.length))
       direction[c0] = forward ? value.length - c0 - 1 : c0;
   }
 

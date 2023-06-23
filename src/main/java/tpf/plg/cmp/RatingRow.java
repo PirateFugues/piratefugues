@@ -194,14 +194,14 @@ public class RatingRow extends AbstractRow {
         final int length = dimension.width;
         int[] bucket_count = new int[length];
         int[] bucket_total = new int[length];
-        for (int count : new IntRange(ratingResult.length)) {
+        for (int count : IntRange.positive(ratingResult.length)) {
           int cix = index2pixel(count);
           int myInt = ratingResult.mapIndex[count];
           if (tower.filtration[myInt])
             ++bucket_count[cix];
           ++bucket_total[cix];
         }
-        for (int count : new IntRange(bucket_count.length)) {
+        for (int count : IntRange.positive(bucket_count.length)) {
           if (0 < bucket_total[count]) {
             int alpha = 0;
             if (0 < bucket_count[count])

@@ -26,7 +26,7 @@ public class MidiSafemode {
   private MidiSafemode(Sequence sequence) throws Exception {
     this.sequence = sequence;
     for (Track myTrack : sequence.getTracks()) {
-      for (int index : new IntRange(myTrack.size())) {
+      for (int index : IntRange.positive(myTrack.size())) {
         MidiEvent midiEvent = myTrack.get(index);
         MidiMessage midiMessage = midiEvent.getMessage();
         byte[] myByte = midiMessage.getMessage();

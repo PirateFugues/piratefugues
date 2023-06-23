@@ -77,7 +77,7 @@ public abstract class Inlay {
       if (relation == null) // current installation has rest
         relation = 0 < mouse_delta ? navigableSet.last() : navigableSet.first();
       for (@SuppressWarnings("unused")
-      int __ : new IntRange(myFilter.size())) {
+      int __ : IntRange.positive(myFilter.size())) {
         incrementSelectionLinear(mouse_delta);
         if (relation.equals(getSelected().getRelation0(delta)))
           break;

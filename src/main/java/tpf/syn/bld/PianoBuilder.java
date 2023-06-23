@@ -94,7 +94,7 @@ public class PianoBuilder extends StackBuilder {
       // if (1 < myList.size()) // does not always have element 1
       // myAllowedPitches.addAll(myList.get(1));
       // add pitches from existing notes
-      for (int voice : new IntRange(scoreArrayCopy.voices())) {
+      for (int voice : IntRange.positive(scoreArrayCopy.voices())) {
         allowedPitches.addAll(tower.pitchOptions.getVariations(voice, 1)); // line is consolidation from above
         allowedPitches.add(scoreArrayCopy.getRelation0(voice, 1));
       }
@@ -191,7 +191,7 @@ public class PianoBuilder extends StackBuilder {
       int count = 0;
       for (ScoreArray scoreArray : tower.getFinalList()) {
         boolean accept = false;
-        for (int voice : new IntRange(scoreModel.myScore.voices())) {
+        for (int voice : IntRange.positive(scoreModel.myScore.voices())) {
           Relation relation = scoreArray.getRelation0(voice, 1);
           accept |= collection.contains(relation); // ??? logic is now broken, because accept can already be true!!!
           if (accept)

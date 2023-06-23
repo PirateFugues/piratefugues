@@ -131,7 +131,7 @@ public abstract class MidiSequence {
     // BEGIN: all voices
     tracks = new ArrayList<>();
     for (@SuppressWarnings("unused")
-    int __ : new IntRange(voices.size())) {
+    int __ : IntRange.positive(voices.size())) {
       Track track = sequence.createTrack();
       track.add(keySignatureEvent);
       tracks.add(track);
@@ -151,7 +151,7 @@ public abstract class MidiSequence {
     // END: vary tempo
     // ---
     if (withText) {
-      for (int voice : new IntRange(voices.size()))
+      for (int voice : IntRange.positive(voices.size()))
         mapText(tracks.get(voice), new LyricsFormatter(myScore.voices.get(voice).lyric, false), Midi.LYRICS);
       mapText(track0, new LyricsFormatter(myScore.text, false), Midi.TEXT);
     }
@@ -222,7 +222,7 @@ public abstract class MidiSequence {
   }
 
   private void mapText(Track track, LyricsFormatter lyricsFormatter, final int id) throws InvalidMidiDataException {
-    for (int pass : new IntRange(lyricsFormatter.max_pass))
+    for (int pass : IntRange.positive(lyricsFormatter.max_pass))
       for (Entry<Integer, String> entry : lyricsFormatter.getMap(pass).entrySet())
         track.add(createMidiEvent(fromString(id, entry.getValue()), entry.getKey()));
   }

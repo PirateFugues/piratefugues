@@ -15,7 +15,7 @@ public class SevenishProjection extends BooleanProjection {
     for (int ticks : new IntRange(beg, end)) {
       final int score_ticks = myScoreImages.mapToScoreTicks(ticks);
       boolean myBoolean = true;
-      for (int voice : new IntRange(myScoreImages.scoreArray.voices())) {
+      for (int voice : IntRange.positive(myScoreImages.scoreArray.voices())) {
         Integer myInteger = myScoreImages.scoreArray.getInteger(voice, ticks);
         if (myInteger != null)
           myBoolean &= myHeptaModel.containsPitch(score_ticks, myInteger);

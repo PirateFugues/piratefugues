@@ -323,7 +323,7 @@ public class LilypondScore {
 
   private void insertLyrics(NavigableMap<Integer, String> navigableMap, String partial, int entry, int total, MeasureChop measureChop) {
     LyricsFormatter myLyricsFormatter = new LyricsFormatter(navigableMap, false);
-    for (int pass : new IntRange(myLyricsFormatter.max_pass)) {
+    for (int pass : IntRange.positive(myLyricsFormatter.max_pass)) {
       writeln("  \\new Lyrics {");
       writeln("    \\lyricmode {");
       // absolute size: \teeny, \tiny, \small, \normalsize, \large, \huge

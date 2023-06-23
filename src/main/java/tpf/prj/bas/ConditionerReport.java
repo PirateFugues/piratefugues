@@ -50,7 +50,7 @@ public class ConditionerReport {
             myConditioner.getSummary().myOrder0RawBaseSummary.myPartitionMapList.get(voice).toString() + "</tr>\n");
         htmlUtf8.append("<tr><td>Order1DivBase<td>");
         int limit = myConditioner.getSummary().myOrder1DivBaseSummary.getMaxDivision(voice);
-        for (int division : new IntRange(limit + 1)) {
+        for (int division : IntRange.positive(limit + 1)) {
           PartitionMap myMap = myConditioner.getSummary().myOrder1DivBaseSummary.getPartitionMap(division, voice); // getOrder1DivBase()
           // if (myMap.containsKey(voice))
           htmlUtf8.append("div@ " + division + " " + myMap.toString() + "<br/>\n");
@@ -90,7 +90,7 @@ public class ConditionerReport {
         myStringBuilder.append("moment " + myConditioner.getSummary().myMomentumBaseSummary.getStats() + "; ");
         // ---
         myStringBuilder.append("1div");
-        for (int division : new IntRange(myDivision.maxDepth + 1)) {
+        for (int division : IntRange.positive(myDivision.maxDepth + 1)) {
           PartitionMap myPartitionMap = myConditioner.getSummary().myOrder1DivBaseSummary.getPartitionMap(division, voice);
           // if (myPartitionMap != null)
           {

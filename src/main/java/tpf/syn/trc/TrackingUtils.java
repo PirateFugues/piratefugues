@@ -31,7 +31,7 @@ public class TrackingUtils {
   public static NavigableMap<ScoreEntry, TrackingCurve> project(ScoreJoint scoreJoint, int voices, final int max_sequence_length) {
     final int maxinterrupt = 3 * (max_sequence_length - 1); // magic constant
     NavigableMap<ScoreEntry, TrackingCurve> navigableMap = new TreeMap<>();
-    for (int voice : new IntRange(voices)) {
+    for (int voice : IntRange.positive(voices)) {
       List<Integer> list = new LinkedList<>(); // contains absolute pitch
       Stack<Integer> hold = new Stack<>(); // aggregates interruptions
       boolean isDirty = false;

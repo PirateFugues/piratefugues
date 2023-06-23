@@ -41,7 +41,7 @@ public enum ScoreArrays {
   public static Torrent get(ScoreArray scoreArray, KeySignature keySignature, final int voice, int ticks, int max_length) {
     Torrent torrent = new Torrent();
     Note note = null;
-    for (int ofs : new IntRange(max_length)) {
+    for (int ofs : IntRange.positive(max_length)) {
       Pitch pitch = scoreArray.getPitch(voice, ticks + ofs);
       if (pitch == null)
         break;

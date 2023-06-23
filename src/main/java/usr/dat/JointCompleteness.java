@@ -42,14 +42,14 @@ public class JointCompleteness {
       Set<Joint> mySet = new HashSet<>();
       switch (voices) {
       case 1:
-        for (int pitch : new IntRange(12)) {
+        for (int pitch : IntRange.positive(12)) {
           Joint myJoint = new Joint(Stream.of(Relation.hold(pitch)));
           mySet.add(myJoint);
         }
         break;
       case 2:
-        for (int pitch : new IntRange(12))
-          for (int secon : new IntRange(12)) {
+        for (int pitch : IntRange.positive(12))
+          for (int secon : IntRange.positive(12)) {
             Joint myJoint = new Joint(Stream.of(Relation.hold(pitch), Relation.hold(secon)).sorted());
             System.out.println(myJoint.getList());
             mySet.add(myJoint);
@@ -59,7 +59,7 @@ public class JointCompleteness {
       for (Entry<Joint, Integer> myEntry : myMap.entrySet()) {
         Joint myJoint = myEntry.getKey();
         boolean complete = true;
-        for (final int index : new IntRange(voices)) {
+        for (final int index : IntRange.positive(voices)) {
           Joint mySub = myJoint.drop(index);
           complete &= myList.get(voices - 1).contains(mySub);
         }

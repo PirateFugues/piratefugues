@@ -28,7 +28,7 @@ public class ExchangeProjection extends ScoreEntryProjection<Collection<Relation
       int division = scoreImages.myScore.division.depthAt( //
           scoreImages.mapToScoreTicks(ticks));
       Joint myJoint = entry.getValue();
-      for (int voice : new IntRange(myJoint.size()))
+      for (int voice : IntRange.positive(myJoint.size()))
         if (myJoint.get(voice).nonNada()) {
           ScoreEntry scoreEntry = new ScoreEntry(ticks, voice);
           Joint mySub = Order1DivBase.reduceMod12SortJoint(myJoint.drop(voice));

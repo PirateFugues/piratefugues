@@ -118,7 +118,7 @@ class ChordLabel implements LazyMouseListener {
     int[] deltas = new int[myChars.length];
     int space;
     int width = 0;
-    for (int off : new IntRange(myChars.length)) {
+    for (int off : IntRange.positive(myChars.length)) {
       char myChar = myChars[off];
       switch (myChar) {
       case '\u266D': // b
@@ -154,7 +154,7 @@ class ChordLabel implements LazyMouseListener {
       pix = rectangle.x;
       break;
     }
-    for (int off : new IntRange(myChars.length))
+    for (int off : IntRange.positive(myChars.length))
       graphics.drawString("" + myChars[off], pix + deltas[off], piy);
   }
 

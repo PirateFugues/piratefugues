@@ -39,7 +39,7 @@ public final class ScoreImages {
    * @return */
   public static ScoreImages create(Score score, ScoreArray scoreArray, int ticks_offset) {
     List<Integer> myTicks = new ArrayList<>();
-    for (int ticks : new IntRange(scoreArray.ticks()))
+    for (int ticks : IntRange.positive(scoreArray.ticks()))
       myTicks.add(ticks_offset + ticks);
     return new ScoreImages(score, scoreArray, myTicks);
   }

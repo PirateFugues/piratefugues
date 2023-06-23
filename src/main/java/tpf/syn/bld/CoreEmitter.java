@@ -67,7 +67,7 @@ class CoreEmitter {
     conditionPre.remove(Condition.Tracking);
     insert_lo = stackBuilder.insert_lo;
     clefs = new Clef[voices];
-    for (int c0 : new IntRange(voices))
+    for (int c0 : IntRange.positive(voices))
       clefs[c0] = scoreModel.myScore.voices.get(c0).clef;
   }
 
@@ -82,7 +82,7 @@ class CoreEmitter {
       PitchRange[] pos0Range = new PitchRange[scoreArray.voices()];
       PitchRange[] pos1Range = new PitchRange[scoreArray.voices()];
       {
-        for (int voice : new IntRange(scoreArray.voices())) {
+        for (int voice : IntRange.positive(scoreArray.voices())) {
           pos0Range[voice] = stackBuilder.getRange(voice, ticks_offset + pos0_local);
           pos1Range[voice] = stackBuilder.getRange(voice, ticks_offset + pos1_local);
         }
@@ -164,7 +164,7 @@ class CoreEmitter {
       // ---
       final Joint joint = ScoreJoint1.getJoint1At(scoreArray, 1);
       // ---
-      for (int voice : new IntRange(voices)) {
+      for (int voice : IntRange.positive(voices)) {
         Integer myInt0 = scoreArray.getInteger(voice, 0); // hit does not matter
         natur0[voice] = myInt0 == null ? null : Natur.mod12(myInt0); // myScoreArray.getNatur(voice, 0); // 0, 1, ... 11
         Pitch myPitch1 = scoreArray.getPitch(voice, 1);
@@ -295,13 +295,13 @@ class CoreEmitter {
 
     void attemptHold() {
       boolean myBoolean = true;
-      for (int voice : new IntRange(voices)) {
+      for (int voice : IntRange.positive(voices)) {
         myBoolean &= hit1[voice] == null || !hit1[voice]; // @pos1 either nada or no hit
         myBoolean &= (free0[voice] && free1[voice]) || !free1[voice] || canInsert1[voice]; // either all rests OR @pos1 sth OR @pos1 canInsert
       }
       if (myBoolean) {
         implement(scoreArray, //
-            new Joint(new IntRange(voices).stream() //
+            new Joint(IntRange.positive(voices).stream() //
                 .mapToObj(voice -> free0[voice] ? Relation.nada : Relation.hold(scoreArray.getInteger(voice, 0)))), //
             0, scoreArrayListener);
         // Joint myJoint = new Joint();

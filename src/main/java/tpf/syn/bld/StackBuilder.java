@@ -69,7 +69,7 @@ public abstract class StackBuilder extends ConditionBuilder implements Iterable<
     String string = getClass().getSimpleName();
     abort_on = manager.getInteger(string + ".abort_on", abort_on);
     manualSpice.extraTicks.addAll(manager.getListInteger(string + ".ManualSpice.ExtraTicks", new LinkedList<>()));
-    for (int voice : new IntRange(scoreModel.myScore.voices())) {
+    for (int voice : IntRange.positive(scoreModel.myScore.voices())) {
       for (int ticks : manager.getListInteger(string + ".ManualSpice." + voice + ".HOLD", new LinkedList<>()))
         manualSpice.setInstruction(ticks, voice, Instruction.HOLD);
       for (int ticks : manager.getListInteger(string + ".ManualSpice." + voice + ".REST", new LinkedList<>()))
@@ -195,7 +195,7 @@ public abstract class StackBuilder extends ConditionBuilder implements Iterable<
     // ---
     manager.setProperty(string + ".abort_on", "" + abort_on);
     manager.setProperty(string + ".ManualSpice.ExtraTicks", manualSpice.extraTicks.toString());
-    for (int voice : new IntRange(scoreModel.myScore.voices())) {
+    for (int voice : IntRange.positive(scoreModel.myScore.voices())) {
       Set<Integer> hold = new TreeSet<>();
       Set<Integer> rest = new TreeSet<>();
       for (Entry<Integer, Instruction> entry : manualSpice.voiceMap(voice).entrySet()) {

@@ -115,7 +115,7 @@ public abstract class AbstractBeam {
 
   public static void fillBeams(Graphics2D graphics, Path2D path2D, int flags, double unit) {
     for (@SuppressWarnings("unused")
-    int __ : new IntRange(flags)) {
+    int __ : IntRange.positive(flags)) {
       graphics.fill(path2D);
       path2D.transform(new AffineTransform(1, 0, 0, 1, 0, beamspace * unit));
     }

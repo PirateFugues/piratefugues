@@ -69,7 +69,7 @@ public final class ScoreMacroRow extends TickedRow {
     double ticks_unit = getTicks_unit(dimension);
     double unit = ticks_unit * scoreModel.myScore.measure();
     double width = ticks_unit / ticks_unit_max;
-    for (int ticks : new IntRange(scoreModel.measuresWithBlank()))
+    for (int ticks : IntRange.positive(scoreModel.measuresWithBlank()))
       graphics.fill(new Rectangle2D.Double(ticks * unit, 0, width, dimension.height));
   }
 

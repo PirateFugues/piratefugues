@@ -86,7 +86,7 @@ public class StackBuilderRow extends BuilderRow implements StackSubscriber {
       // ---
       graphics.setColor(insertedHint.darker());
       for (Tower tower : scoreModel.towerModel.myTowerMap.values())
-        for (int c0 : new IntRange(tower.getTotalTicks()))
+        for (int c0 : IntRange.positive(tower.getTotalTicks()))
           if (0 < tower.jointCount[c0]) {
             int myInt = tower.ticks_offset + c0;
             graphics.drawString("" + tower.jointCount[c0], //

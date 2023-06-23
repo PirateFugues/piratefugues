@@ -16,7 +16,7 @@ import sys.mat.IntRange;
 class LilypondVoiceOrdering {
   static List<Integer> get(int size) {
     List<Integer> list = new ArrayList<>();
-    for (int index : new IntRange(size))
+    for (int index : IntRange.positive(size))
       list.add(index % 2 == 0 ? index / 2 : size - 1 - index / 2);
     return list;
   }

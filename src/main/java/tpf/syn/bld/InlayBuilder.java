@@ -165,7 +165,7 @@ public class InlayBuilder extends ConditionBuilder {
     List<Integer> freeAt = ticksFreeFrom(ticks, scoreArray.ticks());
     List<InlayBuffer> inlayBuffers = new ArrayList<>();
     for (@SuppressWarnings("unused")
-    int __ : new IntRange(voices))
+    int __ : IntRange.positive(voices))
       inlayBuffers.add(new InlayBuffer());
     // ---
     List<InlayTask> list = Arrays.asList( //
@@ -176,7 +176,7 @@ public class InlayBuilder extends ConditionBuilder {
       inlayTask.compute(scoreArray, ticks, freeAt, inlayBuffers);
     // ---
     final List<Integer> index = new LinkedList<>();
-    for (int voice : new IntRange(voices))
+    for (int voice : IntRange.positive(voices))
       if (0 < inlayBuffers.get(voice).upperBoundSize()) {
         injectionMap.put(new ScoreEntry(ticks, voice), inlayBuffers.get(voice).flushed());
         index.add(voice);

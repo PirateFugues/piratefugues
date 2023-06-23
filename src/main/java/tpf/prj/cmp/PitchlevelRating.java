@@ -16,8 +16,8 @@ class PitchlevelRating extends SimpleArrayRating {
   @Override
   protected int evaluate(ScoreArray scoreArray) {
     Ratio ratio = new Ratio();
-    for (int voice : new IntRange(scoreArray.voices()))
-      for (int ticks : new IntRange(scoreArray.ticks())) {
+    for (int voice : IntRange.positive(scoreArray.voices()))
+      for (int ticks : IntRange.positive(scoreArray.ticks())) {
         Integer myInteger = scoreArray.getInteger(voice, ticks);
         if (myInteger != null) {
           ratio.num += myInteger;

@@ -27,16 +27,16 @@ class XmlDurationMap {
     this.division = division;
     int measure = division.measure;
     grad = new int[measure];
-    for (int ticks : new IntRange(measure)) {
+    for (int ticks : IntRange.positive(measure)) {
       grad[ticks] = division.depthAt(ticks);
       map.put(ticks, new TreeMap<>());
     }
     for (XmlType myXmlType : XmlType.values()) {
-      for (int dots : new IntRange(maxdots + 1)) {
+      for (int dots : IntRange.positive(maxdots + 1)) {
         Scalar myMultiplier = XmlNote.multiplier.get(dots);
         if (myXmlType.isAvailable(quarter, myMultiplier)) {
           int duration = myXmlType.duration(quarter, myMultiplier);
-          for (int ticks : new IntRange(measure))
+          for (int ticks : IntRange.positive(measure))
             if (canInsert(ticks, duration, 1)) {
               XmlNote xmlNote = new XmlNote();
               xmlNote.duration = duration;
@@ -50,7 +50,7 @@ class XmlDurationMap {
         Scalar multiplier = RationalScalar.of(2, 3); // triole
         if (myXmlType.isAvailable(quarter, multiplier)) {
           int duration = myXmlType.duration(quarter, multiplier);
-          for (int ticks : new IntRange(measure))
+          for (int ticks : IntRange.positive(measure))
             if (canInsert(ticks, duration, 1)) {
               XmlNote myXmlNote = new XmlNote();
               myXmlNote.duration = duration;
@@ -61,7 +61,7 @@ class XmlDurationMap {
         }
       }
     }
-    for (int ticks : new IntRange(measure))
+    for (int ticks : IntRange.positive(measure))
       if (!map.containsKey(ticks))
         throw new RuntimeException("missing entries at ticks " + ticks);
   }
@@ -70,7 +70,7 @@ class XmlDurationMap {
     int cmp = grad[ticks];
     int measure = division.measure;
     boolean myBoolean = true;
-    for (int ofs : new IntRange(duration)) {
+    for (int ofs : IntRange.positive(duration)) {
       int val = grad[Math.floorMod(ticks + ofs, measure)];
       myBoolean &= cmp <= val + tolerance;
       myBoolean &= ticks + ofs < measure;

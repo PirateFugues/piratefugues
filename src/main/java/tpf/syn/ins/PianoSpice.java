@@ -25,7 +25,7 @@ public class PianoSpice extends Spice {
     Set<Integer> set = new HashSet<>();
     set.add(column);
     set.add(column + 1);
-    for (int count : new IntRange(nudepth))
+    for (int count : IntRange.positive(nudepth))
       set.add(column + 2 + count);
     return set;
   }

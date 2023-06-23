@@ -85,7 +85,7 @@ public class ScoreJoint1 extends ScoreJoint {
 
   public static Joint getJoint1At(ScoreArray scoreArray, final int ticks) {
     List<Relation> list = new ArrayList<>();
-    for (int voice : new IntRange(scoreArray.voices()))
+    for (int voice : IntRange.positive(scoreArray.voices()))
       if (ticks == 0 || scoreArray.getPitchUnsafe(voice, ticks - 1) == null) {
         if (scoreArray.getPitchUnsafe(voice, ticks) == null)
           // [ ] [ ] => nada

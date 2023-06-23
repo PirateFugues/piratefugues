@@ -156,7 +156,7 @@ public class HeptaOverview extends CommonOverviewHtml {
 
   public static String toUnicode(Hepta myHepta) {
     StringBuilder myStringBuilder = new StringBuilder();
-    for (int ivory : new IntRange(7)) {
+    for (int ivory : IntRange.positive(7)) {
       Tone myTone = myHepta.getTone(ivory);
       myStringBuilder.append(myTone.alter == 0 ? thick_dash : myTone.getAccidentalUnicode());
     }

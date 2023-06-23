@@ -53,9 +53,9 @@ public class ChordLookup {
   public NavigableMap<Integer, Triad> getTriadMap(ScoreArray scoreArray, boolean repeat) {
     NavigableMap<Integer, Triad> navigableMap = new TreeMap<>();
     Triad myPrev = null;
-    for (int ticks : new IntRange(scoreArray.ticks())) {
+    for (int ticks : IntRange.positive(scoreArray.ticks())) {
       Set<Natur> set = EnumSet.noneOf(Natur.class);
-      for (int voice : new IntRange(scoreArray.voices())) {
+      for (int voice : IntRange.positive(scoreArray.voices())) {
         Pitch myPitch = scoreArray.getPitchUnsafe(voice, ticks);
         if (Objects.nonNull(myPitch))
           set.add(Natur.fromPitch(myPitch.pitch()));

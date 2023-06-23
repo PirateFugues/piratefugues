@@ -57,7 +57,7 @@ public class BeatSpice extends Spice {
   @Override
   public void clear() {
     for (@SuppressWarnings("unused")
-    int __ : new IntRange(ante.length))
+    int __ : IntRange.positive(ante.length))
       ante[0] = 0;
   }
 }

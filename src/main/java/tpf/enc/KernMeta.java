@@ -66,7 +66,7 @@ public class KernMeta {
     // throw new Exception("lcm wrong");
     int incr = ticks;
     for (@SuppressWarnings("unused")
-    int __ : new IntRange(occur['.'])) {
+    int __ : IntRange.positive(occur['.'])) {
       if (incr % 2 != 0)
         throw new Exception("lcm wrong when dotting duration");
       incr /= 2;

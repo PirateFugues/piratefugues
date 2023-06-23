@@ -10,7 +10,7 @@ import tpf.plg.PanelGrid;
 public class TestGrid extends PanelGrid {
   public TestGrid(int rows) {
     super(rows);
-    for (int count : new IntRange(rows)) {
+    for (int count : IntRange.positive(rows)) {
       JPanel jPanel = addPanel();
       jPanel.add(new JLabel("" + count));
     }

@@ -49,7 +49,7 @@ public class MeasureRow extends TickedRow {
       jPanel.add(jCheckBox);
       list.add(jCheckBox);
     }
-    for (int ticks : new IntRange(instructions.length))
+    for (int ticks : IntRange.positive(instructions.length))
       instructions[ticks] = Instruction.NONE;
     // ---
     new InstructionControl(this) {
@@ -79,7 +79,7 @@ public class MeasureRow extends TickedRow {
 
   public void updateFromDepth(int depth) {
     Division division = scoreModel.myScore.division;
-    for (int ticks : new IntRange(instructions.length))
+    for (int ticks : IntRange.positive(instructions.length))
       instructions[ticks] = Instruction.HOLD;
     depth = Math.min(depth, division.maxDepth); // once condition is obsolete
     if (0 <= depth && depth <= division.maxDepth) {
@@ -114,7 +114,7 @@ public class MeasureRow extends TickedRow {
     renderMeasureHelper(graphics, new Rectangle(ticks_measure, height), 2);
     // ---
     graphics.setFont(new Font(Font.SANS_SERIF, Font.BOLD, height));
-    for (int ticks : new IntRange(measure))
+    for (int ticks : IntRange.positive(measure))
       if (instructions[ticks] != Instruction.NONE)
         renderInstruction(graphics, new ScoreEntry(ticks, -1), instructions[ticks]); // ??? not sure
     // ---

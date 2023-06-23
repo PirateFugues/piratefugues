@@ -88,7 +88,7 @@ public class MusicXmlWriter extends XmlWriter {
       // ---
       push("part-list");
       List<List<Voice>> myParts = myExportOptions.getStaffList(myScore);
-      for (int _part : new IntRange(myParts.size())) {
+      for (int _part : IntRange.positive(myParts.size())) {
         final int part = _part + 1;
         push("score-part", "id=\"P" + part + "\"");
         push("part-name");

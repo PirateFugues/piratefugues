@@ -29,7 +29,7 @@ public class InlayBuffer implements Iterable<Torrent> {
    * @return this */
   public InlayBuffer flushed() {
     List<Torrent> list = new ArrayList<>(sortedSet);
-    for (int c0 : new IntRange(Math.max(0, list.size() - 1))) {
+    for (int c0 : IntRange.positive(Math.max(0, list.size() - 1))) {
       Torrent torrent = list.get(c0);
       if (torrent.isStartOf(list.get(c0 + 1)))
         sortedSet.remove(torrent);

@@ -60,7 +60,7 @@ enum PitchNeutralize {
     final int measure = myScore.measure();
     System.out.println("measure " + measure);
     // Format.MIDI.putScore(new File(myTag.myString + "neutral"), myScore, null);
-    for (int ticks : new IntRange(myScore.ticks() + measure)) {
+    for (int ticks : IntRange.positive(myScore.ticks() + measure)) {
       System.out.println(ticks);
       // myScoreModel.flatten(myVoice);
       myScoreModel.fireChange(0, myScore.ticks());

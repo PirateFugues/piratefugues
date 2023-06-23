@@ -22,9 +22,9 @@ public class StaticDivision {
     // .collect(Collectors.groupingBy(e -> e, () -> new TreeMap<Integer, Integer>(), Collectors.counting()));
     // Collectors.groupingBy
     NavigableMap<Integer, Integer> myNavigableMap = new TreeMap<>();
-    for (int c1 : new IntRange(myScoreArray.ticks())) {
+    for (int c1 : IntRange.positive(myScoreArray.ticks())) {
       int count = 0;
-      for (int c0 : new IntRange(myScoreArray.voices()))
+      for (int c0 : IntRange.positive(myScoreArray.voices()))
         count += myScoreArray.getPitch(c0, c1) != null && myScoreArray.getPitch(c0, c1).isHits() ? 1 : 0;
       if (0 < count)
         myNavigableMap.put(c1, count);
@@ -44,7 +44,7 @@ public class StaticDivision {
     for (Division myDivision : myDivisionList) {
       int sum = 0;
       int den = 0;
-      for (int ticks : new IntRange(measure)) {
+      for (int ticks : IntRange.positive(measure)) {
         int wgt = myDivision.maxDepth - myDivision.depthAt(ticks);
         if (wgt < 0)
           System.out.println("WGT NO GOOD");

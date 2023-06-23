@@ -197,7 +197,7 @@ public class AudioModel {
     // ---
     // BEGIN: build notelist
     List<NoteList> noteLists = new LinkedList<>();
-    for (int voice : new IntRange(voices)) {
+    for (int voice : IntRange.positive(voices)) {
       NoteList noteList = new NoteList();
       for (Entry<Integer, Note> entry : playScore.voices.get(voice).getNoteMapAbsolute().entrySet()) {
         final int ticks = entry.getKey();
@@ -216,7 +216,7 @@ public class AudioModel {
       /** can be null */
       final TrackingProjection trackingProjection = (TrackingProjection) scoreModel.conditionMap.get(Condition.Tracking);
       // final TrackingBase myTrackingBase = Conditioner.getInstance().getTrackingBase();
-      for (int voice : new IntRange(voices))
+      for (int voice : IntRange.positive(voices))
         for (NoteEntry noteEntry : noteLists.get(voice)) {
           double vel = master.volume();
           if (dynamics) {
@@ -289,7 +289,7 @@ public class AudioModel {
       // System.out.println("mod : " + mod);
       // System.out.println("range: " + range);
       SwingHelper swingHelper = new SwingHelper(mod, range);
-      for (int voice : new IntRange(voices))
+      for (int voice : IntRange.positive(voices))
         for (NoteEntry noteEntry : noteLists.get(voice)) {
           { // check beginning
             int pos = noteEntry.prev_ticks;
@@ -336,7 +336,7 @@ public class AudioModel {
         chordVoice.addAll(ChordScoreEmit.accompanimentFigured( //
             playScore, chordScore, master.velocity).voices); // deliberately as loud as the average
     }
-    for (int voice : new IntRange(voices))
+    for (int voice : IntRange.positive(voices))
       playScore.voices.get(voice).navigableMap.clear();
     // END: stretch temporal resolution
     // ---
@@ -346,7 +346,7 @@ public class AudioModel {
       // BEGIN: install ornaments
       // System.out.println(" ---------------- install ornaments");
       {
-        for (int voice : new IntRange(voices)) {
+        for (int voice : IntRange.positive(voices)) {
           Map<Integer, Torrent> map = playScore.voices.get(voice).navigableMap;
           for (NoteEntry noteEntry : noteLists.get(voice)) {
             final Torrent torrent = new Torrent();
@@ -376,7 +376,7 @@ public class AudioModel {
       // END: install ornaments
       // ---
       // BEGIN: modify staccato
-      for (int voice : new IntRange(voices)) {
+      for (int voice : IntRange.positive(voices)) {
         Map<Integer, Torrent> map = playScore.voices.get(voice).navigableMap;
         for (NoteEntry noteEntry : noteLists.get(voice)) {
           int log = scoreModel.myScore.division.log(noteEntry.prev_note.getTicks());

@@ -200,7 +200,7 @@ public abstract class TickedRow extends AbstractRow {
     int ticks_min = ((rectangle.x / ticks_unit) / measure) * measure;
     List<Integer> list = score.division.getList();
     Set<Integer> set = new HashSet<>();
-    for (int c1 : new IntRange(list.size())) {
+    for (int c1 : IntRange.positive(list.size())) {
       int p1y = piy - Math.max(0, 3 - (c1 + 1) / 2) * factor;
       int p2y = piy + Math.max(0, 3 - c1 / 2) * factor;
       for (int c0 = 0; c0 < measure; c0 += list.get(c1))

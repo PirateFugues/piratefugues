@@ -125,7 +125,7 @@ public abstract class ChordScore {
   }
 
   public static Score testChord(ChordScore chordScore, int velocity) {
-    for (int c0 : new IntRange(12 + 1))
+    for (int c0 : IntRange.positive(12 + 1))
       chordScore.put(c0, 1, Triad.major(c0).set, velocity);
     chordScore.setBpm(80f);
     return chordScore.getScore();

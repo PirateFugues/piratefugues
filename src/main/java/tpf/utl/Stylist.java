@@ -37,7 +37,7 @@ public class Stylist {
     // assign stems (depends on clef assignment
     for (List<Integer> myList : myMap.values()) {
       int split = Ceiling.intValueExact(RationalScalar.of(myList.size(), 2));
-      for (int voice : new IntRange(split)) {
+      for (int voice : IntRange.positive(split)) {
         int index = myList.get(voice);
         // myScore.myVoices.get(index).myStem = Stem.UP; // FIXME TPF
       }

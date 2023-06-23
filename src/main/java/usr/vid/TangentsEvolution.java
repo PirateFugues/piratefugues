@@ -164,7 +164,7 @@ class TangentsEvolution {
     }
     // Format.MIDI.putScore(myDst); //
     if (myBufferedImage != null)
-      for (int count : new IntRange(2 * measure))
+      for (int count : IntRange.positive(2 * measure))
         store(myBufferedImage, total + count);
   }
 

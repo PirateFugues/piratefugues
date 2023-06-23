@@ -28,14 +28,14 @@ public class SvgFontBrowser<Type extends SvgFont> {
       SvgFontDump mySvgFontDump = new SvgFontDump(mySvgFont, 64);
       File myDir = new File(root, mySvgFont.toString());
       myDir.mkdir();
-      myNavigableSet.addAll(mySvgFontDump.exportRange(myDir, new IntRange(256 * 256)));
+      myNavigableSet.addAll(mySvgFontDump.exportRange(myDir, IntRange.positive(256 * 256)));
     }
     // ---
     File myIndex = new File(root, "index.html");
     List<HtmlUtf8> myPages = new LinkedList<>();
     try (HtmlUtf8 myMenu = HtmlUtf8.page(new File(root, "fontmenu.html"))) {
       // ---
-      for (int page : new IntRange(256)) {
+      for (int page : IntRange.positive(256)) {
         int ofs = page * 256;
         Set<Character> mySet = myNavigableSet.subSet((char) ofs, true, (char) (ofs + 255), true);
         if (!mySet.isEmpty()) {

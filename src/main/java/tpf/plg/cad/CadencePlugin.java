@@ -77,7 +77,7 @@ public final class CadencePlugin extends PlainPlugin {
   @Override
   public void designRows() {
     for (@SuppressWarnings("unused")
-    int unused : new IntRange(Theory.uniform.size())) {
+    int unused : IntRange.positive(Theory.uniform.size())) {
       CadenceRow cadenceRow = new CadenceRow(scoreModel);
       addAbstractRow(cadenceRow);
       scoreModel.cadenceModel.vector.add(cadenceRow);

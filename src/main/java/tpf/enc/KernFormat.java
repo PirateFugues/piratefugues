@@ -41,7 +41,7 @@ class Chunk {
   public Chunk(int tabs) {
     myInt = new int[tabs];
     for (@SuppressWarnings("unused")
-    int __ : new IntRange(tabs))
+    int __ : IntRange.positive(tabs))
       list.add(new LinkedList<>());
   }
 
@@ -52,7 +52,7 @@ class Chunk {
   @Override
   public String toString() {
     List<Integer> list = new LinkedList<>();
-    for (int c0 : new IntRange(myInt.length))
+    for (int c0 : IntRange.positive(myInt.length))
       list.add(myInt[c0]);
     return list.toString();
   }

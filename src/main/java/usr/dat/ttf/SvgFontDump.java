@@ -91,7 +91,7 @@ class SvgFontDump {
     SvgFontDump svgFontDump = new SvgFontDump(notationFont, 64); // Bravura120
     File file = LocalStatic.massiveDumpOf(svgFontDump.getClass());
     // System.out.println(myFile);
-    List<Character> list = svgFontDump.exportRange(file, new IntRange(256 * 256));
+    List<Character> list = svgFontDump.exportRange(file, IntRange.positive(256 * 256));
     {
       File myPage = new File(file, "listing1.html");
       try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(myPage)) {

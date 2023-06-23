@@ -38,12 +38,12 @@ public class Duplicates {
     double[][] myDouble = new double[voices][voices];
     int[] myInt = new int[voices];
     Set<Integer> myNavigableSet = myScoreArray.getHits();
-    for (int c0 : new IntRange(voices)) {
+    for (int c0 : IntRange.positive(voices)) {
       for (int c1 : myNavigableSet)
         if (myScoreArray.getPitch(c0, c1) != null)
           ++myInt[c0];
       // ---
-      for (int v0 : new IntRange(voices))
+      for (int v0 : IntRange.positive(voices))
         if (c0 != v0 && 0 < myInt[c0]) {
           for (int c1 : myNavigableSet)
             if (myScoreArray.getPitch(c0, c1) != null && myScoreArray.getPitch(v0, c1) != null
@@ -61,7 +61,7 @@ public class Duplicates {
     int voices = myScore.voices();
     for (int c0 = voices - 1; 0 <= c0; --c0) {
       boolean drop = false;
-      for (int c1 : new IntRange(voices))
+      for (int c1 : IntRange.positive(voices))
         if (!myList.contains(c1))
           drop |= Math.abs(myDouble[c0][c1] - 1) < 1e-4;
       if (drop)
@@ -77,12 +77,12 @@ public class Duplicates {
   }
 
   public static int removeDuplicateNotes(Score myScore, final int voice) {
-    return removeDuplicateNotes(myScore, voice, new IntRange(myScore.ticks()));
+    return removeDuplicateNotes(myScore, voice, IntRange.positive(myScore.ticks()));
   }
 
   public static int removeDuplicateNotes(Score myScore, final int voice, IntRange myIntRange) {
     List<Map<Integer, Note>> myList = new LinkedList<>();
-    for (int count : new IntRange(myScore.voices()))
+    for (int count : IntRange.positive(myScore.voices()))
       if (count != voice)
         myList.add(myIntRange.capMap(myScore.voices.get(count).getNoteMapAbsolute()));
     VoiceBuffer myVoiceBuffer = new VoiceBuffer();

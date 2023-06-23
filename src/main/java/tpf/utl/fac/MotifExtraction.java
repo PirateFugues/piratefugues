@@ -39,7 +39,7 @@ public class MotifExtraction {
       {
         Set<String> myUnique = new HashSet<>(); // AbstractId -> BeaconString
         // BEGIN: generate ordered set of materials in score
-        for (int voice : new IntRange(myScore.voices()))
+        for (int voice : IntRange.positive(myScore.voices()))
           for (Entry<Integer, Torrent> myEntry : myScore.voices.get(voice)) {
             StringBeacon myBeacon = new StringBeacon(myEntry.getKey(), voice, myEntry.getValue()); // create new instances of notes to manipulate as material
             myAbstracts.add(myBeacon);
@@ -129,7 +129,7 @@ public class MotifExtraction {
       // END: truncate beacons to maximum size present in score
     } while (repertoireSize != myRepertoire.size());
     // ---
-    for (int voice : new IntRange(myVoices.size())) {
+    for (int voice : IntRange.positive(myVoices.size())) {
       Voice myVoiceOld = myScore.voices.get(voice);
       Voice myVoiceNew = myVoices.get(voice);
       for (int ticks : myVoiceOld.navigableMap.keySet())

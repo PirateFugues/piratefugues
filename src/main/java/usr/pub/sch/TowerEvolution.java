@@ -98,7 +98,7 @@ class TowerEvolution {
     myScoreModel.towerBuilder.voiceSpice.setVoiceBlock(0, true);
     myScoreModel.towerBuilder.voiceSpice.setVoiceBlock(voices - 1, true);
     for (int voice : new int[] { 1 }) { // 1, 2
-      for (int ticks : new IntRange(myMasterArray.ticks())) {
+      for (int ticks : IntRange.positive(myMasterArray.ticks())) {
         Pitch myPitch = myMasterArray.getPitch(voice, ticks);
         if (myPitch != null && myPitch.isHits() == false) {
           // myScoreModel.myTowerBuilder.myManualSpice.setInstruction(ticks, voice, Instruction.HOLD);
@@ -194,14 +194,14 @@ class TowerEvolution {
         myList = myList.subList(0, Math.min(subsize, size));
       }
     }
-    for (int count : new IntRange(subsize)) { // myIndex
+    for (int count : IntRange.positive(subsize)) { // myIndex
       final int global = (mouse_ticks - myScore.entry().get()) * subsize + count;
       try {
         if (myTower != null && 0 < myTower.getFilterSize()) {
           int index = Math.min(count, myList.size() - 1);
           myTower.selected_index = myTower.getFinalList().indexOf(myList.get(index));
           // ---
-          for (int voice : new IntRange(myMaster.voices()))
+          for (int voice : IntRange.positive(myMaster.voices()))
             myScore.voices.get(voice).motif.putAll(myMaster.voices.get(voice).motif);
           // myScoreModel.requestTickedRepaint();
           myScoreModel.towerModel.install(myTower);
@@ -247,7 +247,7 @@ class TowerEvolution {
     File myFile = myList.get(myList.size() - 1);
     Filename myFilename = new Filename(myFile);
     final int last = Integer.parseInt(myFilename.title().substring(1));
-    for (int count : new IntRange(i * subsize))
+    for (int count : IntRange.positive(i * subsize))
       try {
         FileUtils.copyFileIfDifferent(myFile, new File(root, String.format("t%06d.png", last + 1 + count)));
       } catch (Exception myException) {

@@ -75,7 +75,7 @@ public class SequenceMatcher extends ItemMatcher {
         if (1 < median) {
           final int length = median * width;
           boolean myBoolean = false;
-          for (int voice : new IntRange(myScore.voices())) {
+          for (int voice : IntRange.positive(myScore.voices())) {
             String myString = myScoreArray.booleanString(voice, ticks, 2 * width);
             myBoolean |= myString.charAt(0) == 'h' && myString.startsWith(myString.substring(width));
           }

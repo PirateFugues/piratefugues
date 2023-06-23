@@ -26,7 +26,7 @@ class MeasureSpice extends Spice {
     this.scoreModel = scoreModel;
     int voices = scoreModel.myScore.voices();
     for (@SuppressWarnings("unused")
-    int __ : new IntRange(voices))
+    int __ : IntRange.positive(voices))
       list.add(new Beat());
   }
 

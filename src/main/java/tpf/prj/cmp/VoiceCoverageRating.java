@@ -22,8 +22,8 @@ public class VoiceCoverageRating extends SimpleArrayRating {
 
   public static int static_evaluate(ScoreArray scoreArray) {
     int myInt = 0;
-    for (int voice : new IntRange(scoreArray.voices()))
-      for (int ticks : new IntRange(scoreArray.ticks()))
+    for (int voice : IntRange.positive(scoreArray.voices()))
+      for (int ticks : IntRange.positive(scoreArray.ticks()))
         myInt += scoreArray.getPitch(voice, ticks) == null ? 0 : 1;
     return myInt;
   }

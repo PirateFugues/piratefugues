@@ -46,7 +46,7 @@ abstract class ParetoSelector extends WeightedSelector {
     for (Entry<Rating, RatingResult> entry : tower.ratingMap.entrySet()) {
       double weight = weights.get(entry.getKey());
       RatingResult ratingResult = entry.getValue();
-      for (int index : new IntRange(size)) { // from best to worst
+      for (int index : IntRange.positive(size)) { // from best to worst
         int ordinal = ratingResult.mapIndex[index]; // simplify
         myInt[ordinal] += Math.round(ratingResult.distribution.lowerKey(index + 1) * weight * 1000);
       }
@@ -54,7 +54,7 @@ abstract class ParetoSelector extends WeightedSelector {
     // optimize simultaneously build the list by reusing the array myInt
     int min = Arrays.stream(myInt).min().orElse(Integer.MAX_VALUE);
     // FIXME TPF this produces empty lists quite frequently !?
-    List<Integer> list = new IntRange(size).stream() //
+    List<Integer> list = IntRange.positive(size).stream() //
         .filter(index -> myInt[index] == min) //
         .boxed() //
         .collect(Collectors.toList());

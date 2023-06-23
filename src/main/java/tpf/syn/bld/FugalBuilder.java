@@ -54,7 +54,7 @@ public class FugalBuilder extends StackBuilder {
     // ---
     Manager manager = scoreModel.manager;
     final String myString = getClass().getSimpleName() + ".";
-    for (int c0 : new IntRange(manager.getInteger(myString + "Seeds", 0))) {
+    for (int c0 : IntRange.positive(manager.getInteger(myString + "Seeds", 0))) {
       List<Integer> myList = manager.getListInteger(myString + "Seed." + c0, new LinkedList<>());
       if (4 == myList.size())
         addSeed(myList.get(0), myList.get(1), myList.get(2), myList.get(3));
@@ -166,7 +166,7 @@ public class FugalBuilder extends StackBuilder {
         Vector<Contrapunct> forward = new Vector<>();
         List<Map<ScoreArray, Lighthouse>> probeTower = new ArrayList<>(); // tries to save some computation time.
         for (@SuppressWarnings("unused")
-        int __ : new IntRange(seedSet.size()))
+        int __ : IntRange.positive(seedSet.size()))
           probeTower.add(new HashMap<>());
         for (Contrapunct contrapunct : vector) { // for each configuration
           ScoreArray scoreArrayCopy = scoreModel.snapshot.scoreArray.extract(ticks_offset, ticks_limit); // TODO length might not be sufficient

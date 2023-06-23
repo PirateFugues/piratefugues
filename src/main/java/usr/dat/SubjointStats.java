@@ -42,7 +42,7 @@ public class SubjointStats {
       myMap.put(myJoint, new JointStats(voices));
     } else {
       int contained = 0;
-      for (int index : new IntRange(voices)) {
+      for (int index : IntRange.positive(voices)) {
         Joint myTrunc = myJoint.drop(index);
         contained += myMap.containsKey(myTrunc) ? 1 : 0;
       }

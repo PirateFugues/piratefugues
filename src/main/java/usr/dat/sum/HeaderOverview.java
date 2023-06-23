@@ -141,12 +141,12 @@ public class HeaderOverview extends OverviewHtml {
       myDuplicatesTable.append("<table border=1>\n");
       double[][] myDouble = Duplicates.redundant(myScore);
       myDuplicatesTable.append("<tr><td>");
-      for (int c1 : new IntRange(myDouble.length))
+      for (int c1 : IntRange.positive(myDouble.length))
         myDuplicatesTable.append("<th>" + c1);
-      for (int c0 : new IntRange(myDouble.length)) {
+      for (int c0 : IntRange.positive(myDouble.length)) {
         myDuplicatesTable.append("<tr>");
         myDuplicatesTable.append("<th>" + c0);
-        for (int c1 : new IntRange(myDouble[c0].length)) {
+        for (int c1 : IntRange.positive(myDouble[c0].length)) {
           boolean myBoolean = 0.9 < myDouble[c0][c1];
           hasDuplicates |= myBoolean;
           Scalar rnd = Round._1.apply(RealScalar.of(myDouble[c0][c1] * 100));

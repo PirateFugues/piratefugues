@@ -35,7 +35,7 @@ public class TowerInstruction {
       ticksCan.addAll(spice.getExtraTicks());
     // ---
     // get strongest instructions from all spices at ticksCan
-    for (int voice : new IntRange(stackBuilder.scoreModel.myScore.voices())) {
+    for (int voice : IntRange.positive(stackBuilder.scoreModel.myScore.voices())) {
       instructionList.add(new TreeMap<>());
       for (int ticks : ticksCan) {
         Instruction instruction = Instruction.NONE;

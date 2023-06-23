@@ -74,7 +74,7 @@ class Stage1Reader extends StageReader {
         String header = bufferedReader.readLine(); // total lines in file
         int skip = header.trim().isEmpty() ? 6 : 5;
         for (@SuppressWarnings("unused")
-        int __ : new IntRange(skip))
+        int __ : IntRange.positive(skip))
           bufferedReader.readLine(); // bwv mvt
         StringTokenizer stringTokenizer = new StringTokenizer(bufferedReader.readLine());
         stringTokenizer.nextToken(); // total measures

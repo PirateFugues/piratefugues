@@ -29,7 +29,7 @@ public abstract class VirtualStudioMenu extends StandardMenu {
     jMenuSymph.setIcon(symphIcon);
     // ---
     final List<JMenu> list = new ArrayList<>();
-    for (int channels : new IntRange(7)) { // 0 1 ... 6
+    for (int channels : IntRange.positive(7)) { // 0 1 ... 6
       JMenu jMenu = new JMenu("Hauptwerk (" + channels + " channel" + (1 == channels ? "" : "s") + ")");
       jMenu.setIcon(hauptIcon);
       list.add(jMenu);

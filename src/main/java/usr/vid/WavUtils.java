@@ -27,13 +27,13 @@ public enum WavUtils {
         final int header = 44100; // 2 sec
         int max = 0;
         for (@SuppressWarnings("unused")
-        int __ : new IntRange(header * 2))
+        int __ : IntRange.positive(header * 2))
           max = Math.max(max, Math.abs(byteBuffer.getShort()));
         max *= 2;
         // ---
         System.out.println(String.format("silence threshold: %d/%d", max, 32768));
         for (@SuppressWarnings("unused")
-        int __ : new IntRange(frames)) {
+        int __ : IntRange.positive(frames)) {
           int s0 = Math.abs(byteBuffer.getShort());
           int s1 = Math.abs(byteBuffer.getShort());
           if (max < s0 && max < s1)

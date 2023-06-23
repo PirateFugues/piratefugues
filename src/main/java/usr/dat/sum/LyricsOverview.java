@@ -32,7 +32,7 @@ public class LyricsOverview extends CommonOverviewHtml {
 
   void flushText(NavigableMap<Integer, String> myNavigableMap) {
     LyricsFormatter myLyricsFormatter = new LyricsFormatter(myNavigableMap, true);
-    for (int pass : new IntRange(myLyricsFormatter.max_pass)) {
+    for (int pass : IntRange.positive(myLyricsFormatter.max_pass)) {
       appendln("<p>");
       appendln("<b>" + pass + "</b> ");
       myLyricsFormatter.getStream(pass).forEach(myLyricString -> appendln(XmlWriter.convertChars(myLyricString.myString)));

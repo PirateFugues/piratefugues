@@ -87,7 +87,7 @@ public class ConditionRow extends TickedRow {
         System.out.println("SUPERSET of " + joint.getList());
         // Map<Joint, Integer> myMap = Conditioner.getInstance().getOrder1DivBase().superSetMap(division, myScoreModel.myScore.voices(), myJoint);
         Stream<Joint> stream = Conditioner.getInstance() //
-            .getOrder1DivBase().superStream(division, new IntRange(voices + 1), joint);
+            .getOrder1DivBase().superStream(division, IntRange.positive(voices + 1), joint);
         stream.forEach(entry -> //
         System.out.println(entry.getList() + "   -> " + "number N.A."));
         System.out.println("=================");
@@ -96,7 +96,7 @@ public class ConditionRow extends TickedRow {
         System.out.println("RINGING is " + list);
         Conditioner.getInstance().getOrder1DivBase().superStreamRinging( //
             // TODO better search input
-            division, new IntRange(voices), new JointDecomposition(Collections.emptyList(), list, Collections.emptyList())) // previously 0...3
+            division, IntRange.positive(voices), new JointDecomposition(Collections.emptyList(), list, Collections.emptyList())) // previously 0...3
             .forEach(myJointOriginal -> System.out.println("" + myJointOriginal.getList()));
         System.out.println("=================");
       } else {

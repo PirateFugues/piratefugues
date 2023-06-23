@@ -48,7 +48,7 @@ class StringAbstract extends TorrentEntry {
     Map<Integer, Integer> myMap = new HashMap<>();
     boolean hasBegin = false;
     int begin = 0;
-    for (int c0 : new IntRange(reserved.length)) {
+    for (int c0 : IntRange.positive(reserved.length)) {
       if (reserved[c0] && hasBegin) {
         myMap.put(begin, c0);
         hasBegin = false;

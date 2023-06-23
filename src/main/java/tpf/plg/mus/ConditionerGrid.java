@@ -154,7 +154,7 @@ class ConditionerGrid extends PanelGrid {
       jLabelPartition.setForeground(Color.gray);
       // ---
       final int voices = scoreModel.myScore.voices();
-      for (int voice : new IntRange(voices)) {
+      for (int voice : IntRange.positive(voices)) {
         if (0 < voice) {
           final int index = voice;
           JToggleButton jToggleButton = LayoutUtils.getJToggleButton();

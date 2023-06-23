@@ -53,7 +53,7 @@ public class Normalization {
       myInt[Natur.mod12(myEntry.getKey())] += myEntry.getValue();
     long cmp = 0;
     int tonic = 0;
-    for (int c0 : new IntRange(12)) { // assume tonica is c0
+    for (int c0 : IntRange.positive(12)) { // assume tonica is c0
       for (Diatone diatone : Diatone.values())
         myLong[c0] += myInt[(diatone.white() + c0) % 12];
       myList.add(myLong[c0]);
@@ -74,7 +74,7 @@ public class Normalization {
   public static int estimateIvoryDelta(Torrent myTorrent, Torrent myMaterial) {
     int min = Math.min(myTorrent.list.size(), myMaterial.list.size());
     Ratio myRatio = new Ratio();
-    for (int c0 : new IntRange(min)) {
+    for (int c0 : IntRange.positive(min)) {
       Note myNote = myTorrent.list.get(c0);
       myRatio.num += (myNote.getTone().ivory().ivory() - myMaterial.list.get(c0).getTone().ivory().ivory()) * myNote.getTicks();
       myRatio.den += myNote.getTicks();

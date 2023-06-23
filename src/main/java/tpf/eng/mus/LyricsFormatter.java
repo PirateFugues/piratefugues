@@ -26,7 +26,7 @@ public class LyricsFormatter {
       final int ticks = myEntry.getKey();
       String[] mySplit = myEntry.getValue().split("\\|");
       max_pass = Math.max(mySplit.length, max_pass);
-      for (int pass : new IntRange(mySplit.length)) {
+      for (int pass : IntRange.positive(mySplit.length)) {
         String myString = mySplit[pass];
         final boolean append = myString.endsWith("-") && join;
         LyricString myLyricString;
@@ -60,7 +60,7 @@ public class LyricsFormatter {
   }
 
   public void print(PrintStream myPrintStream) {
-    for (int pass : new IntRange(max_pass))
+    for (int pass : IntRange.positive(max_pass))
       getStream(pass).forEach(myLyricString -> myPrintStream.println(myLyricString.myString + " " + myLyricString.myTicksRange));
   }
 }

@@ -36,10 +36,10 @@ public class MeasurePlugin extends PlainPlugin {
   public void designRows() {
     List<ButtonGroup> list = new ArrayList<>();
     for (@SuppressWarnings("unused")
-    int __ : new IntRange(scoreModel.myScore.voices()))
+    int __ : IntRange.positive(scoreModel.myScore.voices()))
       list.add(new ButtonGroup());
     // ---
-    for (int count : new IntRange(12)) {
+    for (int count : IntRange.positive(12)) {
       MeasureRow measureRow = new MeasureRow(scoreModel, list);
       if (count == 0)
         for (JCheckBox jCheckBox : measureRow.list)

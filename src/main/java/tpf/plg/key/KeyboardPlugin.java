@@ -130,7 +130,7 @@ public class KeyboardPlugin extends PlainPlugin {
     Ivory ivoryBeg = KeyboardModel.myLo.ivory(); // full span
     Ivory ivoryEnd = KeyboardModel.myHi.ivory();
     // ---
-    for (int voice : new IntRange(scoreModel.myScore.voices())) {
+    for (int voice : IntRange.positive(scoreModel.myScore.voices())) {
       EnvelopeRow envelopeRow = new EnvelopeRow(scoreModel.voiceModelList.get(voice), ivoryBeg, ivoryEnd);
       envelopeRow.keyboardModel = scoreModel.keyboardModel; // style very bad
       envelopeRow.keyboardModel.tastaturSubscribers.add(TastaturSubscriber.repaint(envelopeRow.jComponent));

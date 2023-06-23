@@ -65,7 +65,7 @@ public class MotifTask extends InlayTask {
               }
               scoreArray.clear(voice_prime, ticks, length); // remove primer entry
               // ---
-              for (int voice : new IntRange(freeAt.size())) {
+              for (int voice : IntRange.positive(freeAt.size())) {
                 int occupy = Math.min(pass_until, freeAt.get(voice));
                 if (min < occupy) {
                   ScoreImages scoreImages = new ScoreImages( //
@@ -86,7 +86,7 @@ public class MotifTask extends InlayTask {
                       if (inlayBuilder.conditionSet.contains(condition)) {
                         Projection projection = condition.getProjection(projectionAttributes);
                         projection.update(scoreImages); // FIXME TPF ticks is wrong for instance
-                        for (int c0 : new IntRange(occupy))
+                        for (int c0 : IntRange.positive(occupy))
                           myFail[c0] |= !projection.pass(c0);
                       }
                     int pass_condition = 0;

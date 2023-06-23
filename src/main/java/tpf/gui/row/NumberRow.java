@@ -31,7 +31,7 @@ public class NumberRow extends TickedRow {
   static final int cutoff = 20;
   static final Color[] defaultShading = new Color[cutoff + 1];
   static {
-    for (int c0 : new IntRange(defaultShading.length))
+    for (int c0 : IntRange.positive(defaultShading.length))
       defaultShading[c0] = Hue.of( //
           2 / 3., //
           c0 / (double) cutoff, //

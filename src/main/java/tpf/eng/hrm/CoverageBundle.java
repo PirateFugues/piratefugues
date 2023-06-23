@@ -41,7 +41,7 @@ public class CoverageBundle implements Serializable {
   public Integer isCoveredAt(final int ticks) {
     Integer myInteger = ticks + 1;
     for (@SuppressWarnings("unused")
-    int __ : new IntRange(3)) {
+    int __ : IntRange.positive(3)) {
       myInteger = navigableMap.lowerKey(myInteger);
       if (myInteger == null)
         break;

@@ -37,9 +37,9 @@ class MatlabFormat extends AbstractFormat implements DiatonicPrecision {
     printStream.println("% ticks = " + myScoreArray.ticks());
     // ---
     printStream.println("score.data=[");
-    for (int ticks : new IntRange(myScoreArray.ticks())) {
+    for (int ticks : IntRange.positive(myScoreArray.ticks())) {
       StringBuilder stringBuilder = new StringBuilder();
-      for (int voice : new IntRange(myScoreArray.voices())) {
+      for (int voice : IntRange.positive(myScoreArray.voices())) {
         Pitch myPitch = myScoreArray.getPitch(voice, ticks);
         stringBuilder.append(myPitch == null ? "r " : myPitch.pitch() + " ");
       }
@@ -57,7 +57,7 @@ class MatlabFormat extends AbstractFormat implements DiatonicPrecision {
     printStream.println("];");
     // ---
     printStream.println("score.motif=[ % voice tick numel");
-    for (int voice : new IntRange(score.voices()))
+    for (int voice : IntRange.positive(score.voices()))
       for (Entry<Integer, Integer> myEntry : score.voices.get(voice).motif.entrySet())
         printStream.println(String.format("%d %d %d", voice, myEntry.getKey(), myEntry.getValue()));
     printStream.println("];");

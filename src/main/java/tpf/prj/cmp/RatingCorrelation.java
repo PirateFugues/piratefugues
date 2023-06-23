@@ -22,13 +22,13 @@ public class RatingCorrelation {
     List<List<Double>> myVector = new ArrayList<>();
     for (RatingResult ratingResult : tower.ratingMap.values()) {
       final Double[] myDouble = new Double[size];
-      for (int index : new IntRange(size)) { // from best to worst
+      for (int index : IntRange.positive(size)) { // from best to worst
         int ordinal = ratingResult.mapIndex[index]; // simplify
         myDouble[ordinal] = (index - offset) * scale;
       }
       double sum = 0;
       double var = size == 0 ? 1 : 0;
-      for (int count : new IntRange(size)) {
+      for (int count : IntRange.positive(size)) {
         sum += myDouble[count];
         var += myDouble[count] * myDouble[count]; // self correlation
       }
@@ -38,7 +38,7 @@ public class RatingCorrelation {
       int ordinal = myVector.size();
       myVector.add(Arrays.asList(myDouble));
       Double[] myEntry = new Double[ordinal + 1];
-      for (int count : new IntRange(ordinal + 1)) {
+      for (int count : IntRange.positive(ordinal + 1)) {
         int index = 0;
         myEntry[count] = 0.;
         for (double value : myDouble) { // myVector.get(ordinal)) {
@@ -59,7 +59,7 @@ public class RatingCorrelation {
    * @return number on a scale from 0 to 1. a rating is totally independent if value is 0. */
   public double independence(int ordinal) {
     double max = 0;
-    for (int index : new IntRange(myTriangle.size()))
+    for (int index : IntRange.positive(myTriangle.size()))
       if (index != ordinal)
         max = Math.max(max, Math.abs(get(ordinal, index)));
     return 1 - max;

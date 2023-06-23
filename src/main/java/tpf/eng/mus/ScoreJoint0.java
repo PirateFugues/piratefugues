@@ -10,7 +10,7 @@ import sys.mat.IntRange;
 
 public class ScoreJoint0 extends ScoreJoint {
   public ScoreJoint0(ScoreArray scoreArray, int beg, int end) {
-    this(scoreArray, beg, end, new IntRange(scoreArray.voices()));
+    this(scoreArray, beg, end, IntRange.positive(scoreArray.voices()));
   }
 
   public ScoreJoint0(ScoreArray scoreArray, int beg, int end, IntRange myIntRange) {

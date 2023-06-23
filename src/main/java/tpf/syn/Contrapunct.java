@@ -17,7 +17,7 @@ public class Contrapunct {
   public static Contrapunct empty(int size, Attributes attributes) {
     Contrapunct contrapunct = new Contrapunct();
     for (@SuppressWarnings("unused")
-    int __ : new IntRange(size))
+    int __ : IntRange.positive(size))
       contrapunct.list.add(new Torrent(attributes));
     return contrapunct;
   }

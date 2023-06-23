@@ -44,7 +44,7 @@ class MidiScoreReader {
     MidiStage midiStage = new MidiStage(sequence);
     Score score = Score.create(midiStage.voices);
     for (Track track : sequence.getTracks()) {
-      for (int _track : new IntRange(track.size())) {
+      for (int _track : IntRange.positive(track.size())) {
         MidiEvent midiEvent = track.get(_track);
         long myLong = midiEvent.getTick();
         MidiMessage midiMessage = midiEvent.getMessage();
@@ -81,7 +81,7 @@ class MidiScoreReader {
       int ticks = midiStage.getTicks(myLong);
       if (!navigableMap.subMap(ScoreEntry.ticksMark(ticks), ScoreEntry.ticksMark(ticks + 1)).isEmpty()) {
         List<Relation> list = new LinkedList<>();
-        for (int voice : new IntRange(midiStage.voices)) {
+        for (int voice : IntRange.positive(midiStage.voices)) {
           ScoreEntry scoreEntry = new ScoreEntry(ticks, voice);
           if (navigableMap.containsKey(scoreEntry)) {
             Relation relation = navigableMap.get(scoreEntry);

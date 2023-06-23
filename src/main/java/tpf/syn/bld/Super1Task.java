@@ -67,7 +67,7 @@ public class Super1Task extends InlayTask {
         int offset = entry.getKey();
         Torrent torrent = entry.getValue();
         final int list_size = torrent.list.size();
-        for (int start : new IntRange(Math.max(0, list_size - motif_min_count + 1))) {
+        for (int start : IntRange.positive(Math.max(0, list_size - motif_min_count + 1))) {
           final List<Note> list = torrent.list.subList(start, list_size);
           Note note0 = list.get(0);
           if ((ticks - offset) % modus_ticks == 0) {
@@ -80,10 +80,10 @@ public class Super1Task extends InlayTask {
                   List<Relation> relations = propagate(ticks, relation.pitchAnte(), list);
                   if (relations != null) {
                     Torrent myInsert = PitchDeltaEncoder.relative(relations, scoreModel.myScore.keySignature.chromaticScale());
-                    for (int index : new IntRange(myInsert.list.size()))
+                    for (int index : IntRange.positive(myInsert.list.size()))
                       myInsert.list.get(index).setTicks(list.get(index).getTicks());
                     // System.out.println(myInsert.myList);
-                    for (int voice : new IntRange(scoreModel.myScore.voices())) {
+                    for (int voice : IntRange.positive(scoreModel.myScore.voices())) {
                       int total_max = myFreeAt.get(voice);
                       // prior, transpose was not compensated
                       PitchRange pitchRange = scoreModel.clefBoundsModel.getPitchRange(myScore.voices.get(voice).clef);

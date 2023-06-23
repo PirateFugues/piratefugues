@@ -21,22 +21,22 @@ public class PitchOptions {
     this.total_ticks = total_ticks;
     final int voices = scoreArrayCopy.voices();
     for (@SuppressWarnings("unused")
-    int __ : new IntRange(voices)) {
+    int __ : IntRange.positive(voices)) {
       List<NavigableSet<Relation>> list = new ArrayList<>();
       variations.add(list);
       for (@SuppressWarnings("unused")
-      int count : new IntRange(total_ticks))
+      int count : IntRange.positive(total_ticks))
         list.add(new TreeSet<>());
     }
     // ---
     for (ScoreArray scoreArray : filter)
-      for (int voice : new IntRange(voices))
-        for (int count : new IntRange(total_ticks)) {
+      for (int voice : IntRange.positive(voices))
+        for (int count : IntRange.positive(total_ticks)) {
           // myFilter.stream().map(sa -> sa.getRelation0(voice, count)).collect(Collectors.toSet());
           variations.get(voice).get(count).add(scoreArray.getRelation0(voice, count));
         }
-    for (int voice : new IntRange(voices))
-      for (int count : new IntRange(total_ticks))
+    for (int voice : IntRange.positive(voices))
+      for (int count : IntRange.positive(total_ticks))
         if (variations.get(voice).get(count).size() == 1) {
           Relation myRelation = scoreArrayCopy.getRelation0(voice, count);
           if (variations.get(voice).get(count).iterator().next().equals(myRelation))

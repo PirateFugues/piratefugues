@@ -115,7 +115,7 @@ public abstract class StaffRow extends TickedRow {
     Set<Integer> set = new HashSet<>();
     int p1y = ivory_zero - ivory_unit * clef.helperLines.first();
     int p2y = ivory_zero - ivory_unit * clef.helperLines.last();
-    for (int c1 : new IntRange(Math.min(score.division.maxDepth, color.length))) {
+    for (int c1 : IntRange.positive(Math.min(score.division.maxDepth, color.length))) {
       graphics.setColor(color[c1]);
       int delta = score.division.valueAtSafe(c1);
       for (int c0 = 0; c0 < measure; c0 += delta)
@@ -144,7 +144,7 @@ public abstract class StaffRow extends TickedRow {
     final int right = myRectangle.x + myRectangle.width;
     int p2y = ivory_zero - ivory_unit * myClef.helperLines.last() + 1;
     int p1y = ivory_zero - ivory_unit * myClef.helperLines.first() - 1;
-    for (int c1 : new IntRange(myList.size())) {
+    for (int c1 : IntRange.positive(myList.size())) {
       int hei = Math.max(0, ivory_unit - c1 - 1);
       for (int ticks = 0; ticks < measure; ticks += myList.get(c1))
         if (mySet.add(ticks)) {

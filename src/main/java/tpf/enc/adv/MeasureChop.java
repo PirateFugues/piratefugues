@@ -93,7 +93,7 @@ class MeasureChop {
    * @param myList
    * @return */
   private static List<XmlNote> compileBeams(List<XmlNote> myList) {
-    for (int c0 : new IntRange(myList.size() - 1)) {
+    for (int c0 : IntRange.positive(myList.size() - 1)) {
       XmlNote myOne = myList.get(c0);
       if (!myOne.isRest()) {
         XmlNote myTwo = myList.get(c0 + 1);

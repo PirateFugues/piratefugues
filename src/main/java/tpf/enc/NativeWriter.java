@@ -55,7 +55,7 @@ class NativeWriter {
       for (Entry<Integer, Hepta> entry : score.hepta.entrySet())
         writer.write("Hepta@" + entry.getKey() + "=" + entry.getValue() + "\n");
       // ---
-      for (int voice : new IntRange(score.voices())) {
+      for (int voice : IntRange.positive(score.voices())) {
         for (Entry<Integer, Ornament> entry : score.voices.get(voice).shake.entrySet()) {
           ScoreEntry myScoreEntry = new ScoreEntry(entry.getKey(), voice);
           writer.write("Shake" + myScoreEntry + "=" + entry.getValue() + "\n");

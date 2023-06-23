@@ -150,7 +150,7 @@ public class StackHeaderRow extends StaffHeaderRow implements StackSubscriber {
     if (pitchOptions != null) { // for some reason: fugal plugin == null
       int voice = voiceModel.getIndex();
       int height = jComponent_getSize().height;
-      for (int c0 : new IntRange(pitchOptions.total_ticks)) {
+      for (int c0 : IntRange.positive(pitchOptions.total_ticks)) {
         int ticks = ticks_offset + c0;
         Set<Relation> set = pitchOptions.getVariations(voice, c0);
         if (!set.isEmpty() && !set.contains(Relation.nada))

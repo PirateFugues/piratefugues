@@ -64,7 +64,7 @@ public class Score extends VoiceScore {
   public static Score create(final int voices) { // use voice=0 for adaptive scores
     Score score = new Score();
     int semi = Ceiling.intValueExact(RationalScalar.of(voices, 2));
-    for (int _voice : new IntRange(voices)) {
+    for (int _voice : IntRange.positive(voices)) {
       Voice voice = new Voice();
       if (_voice < semi) {
         voice.clef = Clef.TREBLE;
@@ -138,7 +138,7 @@ public class Score extends VoiceScore {
       // System.out.println(""+myVoice.motif);
       int numel = myVoice.motif.get(ticks);
       for (@SuppressWarnings("unused")
-      int __ : new IntRange(numel)) {
+      int __ : IntRange.positive(numel)) {
         Note note = noteMaps.get(voice).get(ticks);
         if (note == null)
           break;
@@ -170,7 +170,7 @@ public class Score extends VoiceScore {
   public void appendScore(Score score) {
     final int ticks = ticks();
     score.shiftMaps(0, ticks);
-    for (int voice : new IntRange(voices())) {
+    for (int voice : IntRange.positive(voices())) {
       Voice voice0 = voices.get(voice);
       Voice voice1 = score.voices.get(voice);
       shiftMap(voice1.navigableMap, 0, ticks);

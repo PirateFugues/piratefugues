@@ -193,7 +193,7 @@ public class EditorPlugin extends ScorePlugin {
     {
       JMenu jMenu = new JMenu("remove notes " + myMeasureCounter.textInterval(ticksRange));
       jMenu.setIcon(ComponentFactory.ICON_TRASH);
-      for (int voice : new IntRange(scoreModel.myScore.voices())) {
+      for (int voice : IntRange.positive(scoreModel.myScore.voices())) {
         Voice myVoice = scoreModel.myScore.voices.get(voice);
         JMenuItem jMenuItem = new JMenuItem("voice " + voice);
         jMenuItem.setEnabled(!scoreModel.myScore.voices.get(voice).isEmpty(ticksRange));
@@ -219,7 +219,7 @@ public class EditorPlugin extends ScorePlugin {
     {
       JMenu jMenu = new JMenu("remove duplicate notes " + myMeasureCounter.textInterval(ticksRange));
       jMenu.setIcon(ComponentFactory.ICON_TRASH);
-      for (int voice : new IntRange(scoreModel.myScore.voices())) {
+      for (int voice : IntRange.positive(scoreModel.myScore.voices())) {
         JMenuItem jMenuItem = new JMenuItem("voice " + voice);
         jMenuItem.setEnabled(!scoreModel.myScore.voices.get(voice).isEmpty(ticksRange));
         jMenuItem.addActionListener(myActionEvent -> {
@@ -234,7 +234,7 @@ public class EditorPlugin extends ScorePlugin {
       JMenu jMenu = new JMenu("remove dynamics " + myMeasureCounter.textInterval(ticksRange));
       jMenu.setIcon(ComponentFactory.ICON_TRASH);
       boolean any = false;
-      for (int voice : new IntRange(scoreModel.myScore.voices())) {
+      for (int voice : IntRange.positive(scoreModel.myScore.voices())) {
         Voice myVoice = scoreModel.myScore.voices.get(voice);
         JMenuItem jMenuItem = new JMenuItem("voice " + voice);
         boolean isEnabled = !ticksRange.capMap(myVoice.press).isEmpty();

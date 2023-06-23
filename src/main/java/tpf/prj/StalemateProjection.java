@@ -24,7 +24,7 @@ public class StalemateProjection extends ScoreEntryProjection<Boolean> {
       int division = scoreImages.myScore.division.depthAt( //
           scoreImages.mapToScoreTicks(ticks));
       Joint joint = entry.getValue();
-      for (int voice : new IntRange(joint.size()))
+      for (int voice : IntRange.positive(joint.size()))
         if (joint.get(voice).nonNada()) {
           Joint mySub = Order1DivBase.reduceMod12SortJoint(joint.drop(voice));
           int voices = mySub.size() + 1; // this should be constant inside this loop

@@ -52,7 +52,7 @@ class HtmlFormat extends AbstractFormat {
       for (Voice myVoice : score.voices)
         htmlUtf8.append(myVoice.clef.toString().toLowerCase() + " ");
       htmlUtf8.append("</p>");
-      for (int c0 : new IntRange(score.measures()))
+      for (int c0 : IntRange.positive(score.measures()))
         htmlUtf8.append("<img src='" + String.format("m%03d.png", c0) + "'>");
       htmlUtf8.close();
     }

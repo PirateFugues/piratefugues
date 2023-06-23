@@ -51,7 +51,7 @@ class TowerRow extends TorrentRow implements StackSubscriber {
       for (VoiceModel voiceModel : voiceModelList) {
         int voice = voiceModel.getIndex();
         for (Tower tower : scoreModel.towerModel.myTowerMap.values())
-          for (int c0 : new IntRange(tower.getTotalTicks())) {
+          for (int c0 : IntRange.positive(tower.getTotalTicks())) {
             int size = tower.pitchOptions.getVariationsSize(voice, c0);
             if (0 < size) {
               graphics.setColor(size == 1 ? shading_single : shading_multi);
@@ -76,7 +76,7 @@ class TowerRow extends TorrentRow implements StackSubscriber {
   // joins variations for multi voice rows
   private void aggregate(Graphics2D graphics, int ticks_offset, PitchOptions pitchOptions) {
     if (pitchOptions != null)
-      for (int count : new IntRange(pitchOptions.total_ticks)) {
+      for (int count : IntRange.positive(pitchOptions.total_ticks)) {
         Set<Relation> set = new HashSet<>();
         for (VoiceModel voiceModel : voiceModelList) {
           int voice = voiceModel.getIndex();

@@ -32,7 +32,7 @@ public class LilypondFontBrowser {
       SvgFontDump svgFontDump = new SvgFontDump(notationFont, 64);
       File dir = new File(root, notationFont.toString());
       dir.mkdir();
-      svgFontDump.exportRange(dir, new IntRange(256 * 256));
+      svgFontDump.exportRange(dir, IntRange.positive(256 * 256));
     }
   }
 
