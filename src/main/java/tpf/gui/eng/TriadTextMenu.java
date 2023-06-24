@@ -6,9 +6,9 @@ import java.util.List;
 
 import javax.swing.ImageIcon;
 
+import sys.gui.EnumMenu;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.tri.TriadText;
-import tpf.gui.EnumMenu;
 
 public class TriadTextMenu extends EnumMenu<TriadText> {
   final ScoreModel scoreModel;

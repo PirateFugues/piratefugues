@@ -7,6 +7,7 @@ import java.util.List;
 import javax.swing.ImageIcon;
 
 import eng.Clef;
+import sys.gui.EnumMenu;
 import tpf.eng.mod.ClefBoundsModel;
 
 public abstract class ClefMenu extends EnumMenu<Clef> {
