@@ -17,8 +17,9 @@ import sys.mat.IntRange;
 import tpf.cfg.LocalStatic;
 import tpf.gui.eng.HeadType;
 
-public class NotationFonts {
-  private static final Map<String, NotationFont> map = new LinkedHashMap<>();
+public enum NotationFonts {
+  ;
+  private static final Map<String, NotationFont> MAP = new LinkedHashMap<>();
   /** if Emmentaler exists then the font is first in list */
   private static final List<NotationFont> LIST = new LinkedList<>();
 
@@ -48,7 +49,7 @@ public class NotationFonts {
       for (File file : getFilenames(myDirLilypond))
         try {
           NotationFont notationFont = new LilypondFont(file);
-          map.put(notationFont.toString(), notationFont);
+          MAP.put(notationFont.toString(), notationFont);
         } catch (Exception exception) {
           exception.printStackTrace();
           System.out.println("skip font " + file);
@@ -58,7 +59,7 @@ public class NotationFonts {
       for (File file : getFilenames(LocalStatic.getBranch("notation-smufl")))
         try {
           NotationFont notationFont = new SmuflFont(file);
-          map.put(notationFont.toString(), notationFont);
+          MAP.put(notationFont.toString(), notationFont);
         } catch (Exception exception) {
           exception.printStackTrace();
           System.out.println("skip font " + file);
@@ -67,27 +68,27 @@ public class NotationFonts {
     // ---
     /** case-sensitive */
     final String Emmentaler = "Emmentaler";
-    if (map.containsKey(Emmentaler))
-      LIST.add(map.get(Emmentaler)); // put Emmentaler first in list
+    if (MAP.containsKey(Emmentaler))
+      LIST.add(MAP.get(Emmentaler)); // put Emmentaler first in list
     // ---
-    map.values().stream() //
+    MAP.values().stream() //
         .filter(notationFont -> !notationFont.toString().equals(Emmentaler)) //
         .forEach(LIST::add);
   }
 
-  public static List<NotationFont> values() {
+  public static List<NotationFont> allValues() {
     return Collections.unmodifiableList(LIST);
   }
 
   public static List<LilypondFont> valuesLilypondFont() {
-    return NotationFonts.values().stream() //
+    return NotationFonts.allValues().stream() //
         .filter(notationFont -> notationFont instanceof LilypondFont) //
         .map(notationFont -> (LilypondFont) notationFont) //
         .collect(Collectors.toList());
   }
 
   public static List<SmuflFont> valuesSmuflFont() {
-    return NotationFonts.values().stream() //
+    return NotationFonts.allValues().stream() //
         .filter(notationFont -> notationFont instanceof SmuflFont) //
         .map(SmuflFont.class::cast) //
         .collect(Collectors.toList());
@@ -109,7 +110,7 @@ public class NotationFonts {
   }
 
   private static void correlations() {
-    for (NotationFont notationFont : values()) {
+    for (NotationFont notationFont : allValues()) {
       System.out.println(notationFont + "={");
       final int limit = 200;
       for (int size : new IntRange(1, limit + 1))
@@ -130,7 +131,7 @@ public class NotationFonts {
     }
     // SvgGlyph mySvgGlyph = myNotationFont.mySvgFontIndex.myGlyphMap.get("uniE530");
     // System.out.println(mySvgGlyph);
-    for (NotationFont notationFont : values())
+    for (NotationFont notationFont : allValues())
       System.out.println(notationFont);
   }
 }

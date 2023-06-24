@@ -19,9 +19,10 @@ public class PirateLogo {
     return jLabel;
   }
 
+  // ---
   final MeerkatLabel meerkatLabel = new MeerkatLabel();
-  JLabel actionLabel = create("cover/pics.tpf_0.png", LocalStatic.getCredits());
-  PirateBar pirateBar = new PirateBar();
+  final JLabel actionLabel = create("cover/pics.tpf_0.png", LocalStatic.getCredits());
+  final PirateBar pirateBar = new PirateBar();
 
   public PirateLogo() {
     exitVisitor();
@@ -34,7 +35,7 @@ public class PirateLogo {
           @Override
           public void beforeAll(int total) {
             if (0 < total) {
-              meerkatLabel.jLabel.setIcon(ComponentFactory.getIcon("cover/meerkat2.png"));
+              meerkatLabel.setIcon(ComponentFactory.getIcon("cover/meerkat2.png"));
               actionLabel.setVisible(false);
             }
           }
@@ -48,12 +49,12 @@ public class PirateLogo {
 
   private void exitVisitor() {
     actionLabel.setVisible(true);
-    meerkatLabel.jLabel.setIcon(ComponentFactory.getIcon("cover/meerkat.png"));
+    meerkatLabel.setIcon(ComponentFactory.getIcon("cover/meerkat.png"));
   }
 
-  public void addTo(JComponent myJComponent) {
-    myJComponent.add(meerkatLabel.jLabel);
-    myJComponent.add(actionLabel);
-    myJComponent.add(pirateBar.jPanel);
+  public void addTo(JComponent jComponent) {
+    jComponent.add(meerkatLabel);
+    jComponent.add(actionLabel);
+    jComponent.add(pirateBar.jPanel);
   }
 }

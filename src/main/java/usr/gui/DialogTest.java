@@ -1,6 +1,7 @@
 // code by jph
 package usr.gui;
 
+import ch.alpine.bridge.swing.LookAndFeels;
 import tpf.gui.dat.CreateDialog;
 import tpf.gui.win.AboutDialog;
 
@@ -18,6 +19,7 @@ public class DialogTest {
   }
 
   public static void main(String[] args) {
-    new AboutDialog().showBlocking();
+    LookAndFeels.LIGHT.updateComponentTreeUI();
+    new AboutDialog().setVisible(true);
   }
 }

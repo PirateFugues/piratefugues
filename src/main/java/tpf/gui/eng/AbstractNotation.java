@@ -16,7 +16,7 @@ public abstract class AbstractNotation {
   private static List<AbstractNotation> list = new ArrayList<>();
   static {
     list.add(CoreNotation.instance);
-    for (NotationFont notationFont : NotationFonts.values())
+    for (NotationFont notationFont : NotationFonts.allValues())
       list.add(new FontNotation(notationFont));
   }
 

@@ -44,7 +44,7 @@ public class MidiGui extends ToolbarFrame {
     // ---
     jFrame.setIconImage(ComponentFactory.getIcon("icon32/midigui.png").getImage());
     // ---
-    jToolBar.add(new MeerkatLabel().jLabel);
+    jToolBar.add(new MeerkatLabel());
     jToolBar.addSeparator();
     // ---
     // JToolBar myJToolBarTop = ComponentFactory.getJToolBar(true);

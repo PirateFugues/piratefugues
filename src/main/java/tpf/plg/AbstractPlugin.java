@@ -186,6 +186,7 @@ public abstract class AbstractPlugin {
         System.out.println(runtimeException.getMessage());
       }
       piy += preferredSize.height;
+      graphics.dispose();
     }
     return bufferedImage;
   }

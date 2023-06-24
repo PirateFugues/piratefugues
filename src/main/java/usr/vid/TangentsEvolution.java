@@ -80,7 +80,7 @@ class TangentsEvolution {
     // final Attributes myInserted = new Attributes();
     // myInserted.myColor = Colors.gold;
     final int total = mySrc.ticks();
-    BufferedImage myBufferedImage = null;
+    BufferedImage bufferedImage = null;
     for (int ticks = mySrc.entry().orElse(0); ticks < total; ++ticks) {
       if (ticks % 10 == 0)
         System.out.println("ticks " + ticks + "/" + total);
@@ -148,11 +148,12 @@ class TangentsEvolution {
         int beg = Math.max(0, Math.floorDiv(ticks - measure, steps) * steps);
         int zoom = 2;
         int ticks_unit = ScorePlugin.getTicks_unit(zoom, measure);
-        myBufferedImage = Offscreen.scoreView(new Manager(), myDst, zoom, Plugin.Tower, beg, beg + mInView * measure, true); // not sure what's the problem here
-        Graphics2D myGraphics = myBufferedImage.createGraphics();
-        myGraphics.setColor(Colors.alpha064(Color.lightGray));
-        myGraphics.fillRect((ticks - beg) * ticks_unit, 0, ticks_unit, myBufferedImage.getHeight());
-        store(myBufferedImage, ticks);
+        bufferedImage = Offscreen.scoreView(new Manager(), myDst, zoom, Plugin.Tower, beg, beg + mInView * measure, true); // not sure what's the problem here
+        Graphics2D graphics = bufferedImage.createGraphics();
+        graphics.setColor(Colors.alpha064(Color.lightGray));
+        graphics.fillRect((ticks - beg) * ticks_unit, 0, ticks_unit, bufferedImage.getHeight());
+        graphics.dispose();
+        store(bufferedImage, ticks);
         // File myFile = new File(dir, String.format("t%04d.png", offset + ticks));
         // int width = myBufferedImage.getWidth();
         // int height = myBufferedImage.getHeight();
@@ -163,9 +164,9 @@ class TangentsEvolution {
       // break;
     }
     // Format.MIDI.putScore(myDst); //
-    if (myBufferedImage != null)
+    if (bufferedImage != null)
       for (int count : IntRange.positive(2 * measure))
-        store(myBufferedImage, total + count);
+        store(bufferedImage, total + count);
   }
 
   void store(BufferedImage bufferedImage, int ticks) {

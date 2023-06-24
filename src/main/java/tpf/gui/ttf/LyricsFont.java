@@ -27,7 +27,7 @@ public final class LyricsFont {
     this.scale = scale;
   }
 
-  public final Font withSize(float size) {
+  public Font withSize(float size) {
     Map<TextAttribute, Object> map = new HashMap<>();
     map.put(TextAttribute.SIZE, size);
     return font.deriveFont(map);
@@ -37,7 +37,7 @@ public final class LyricsFont {
     return font.deriveFont(style, size);
   }
 
-  public final float getSizeForE(double height) {
+  public float getSizeForE(double height) {
     final float probe = 200f;
     Rectangle2D rectangle2D = GlyphLayout2.getBounds(withSize(probe), "e");
     return (float) (height * scale.number().floatValue() * probe / rectangle2D.getHeight());

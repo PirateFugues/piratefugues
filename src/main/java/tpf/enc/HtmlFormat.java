@@ -30,6 +30,7 @@ class HtmlFormat extends AbstractFormat {
         int piy = dimension.height - 1;
         graphics.setColor(Colors.alpha064(Color.lightGray));
         graphics.drawLine(0, piy, dimension.width - 1, piy);
+        graphics.dispose();
         ImageExport.of(new File(file, String.format("m%03d.png", count)), bufferedImage);
         ++count;
       }

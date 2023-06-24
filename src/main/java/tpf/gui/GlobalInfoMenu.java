@@ -61,7 +61,7 @@ public class GlobalInfoMenu extends StandardMenu {
     {
       JMenuItem jMenuItem = new JMenuItem("about " + ThePirateFugues.class.getSimpleName(), //
           ComponentFactory.getIcon("icon.info.png"));
-      jMenuItem.addActionListener(actionEvent -> new AboutDialog().showBlocking());
+      jMenuItem.addActionListener(actionEvent -> new AboutDialog().setVisible(true));
       jPopupMenu.add(jMenuItem);
     }
     {

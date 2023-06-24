@@ -14,22 +14,22 @@ import javax.swing.JPanel;
 import ch.alpine.tensor.io.ResourceData;
 
 public class DecorativePanel {
-  private static final BufferedImage bufferedImage = ResourceData.bufferedImage("/tpf/img/cover/decorative.jpg");
+  private static final BufferedImage BUFFERED_IMAGE = ResourceData.bufferedImage("/tpf/img/cover/decorative.jpg");
 
   /** @return JPanel with a decorative tiled background texture */
   public static JPanel create(LayoutManager layoutManager) {
     return new JPanel(layoutManager) {
       @Override
-      protected void paintComponent(Graphics graphics) {
+      protected void paintComponent(Graphics _g) {
         Dimension myDimension = getSize();
-        if (bufferedImage != null) {
-          Graphics2D myGraphics = (Graphics2D) graphics;
-          int width = bufferedImage.getWidth();
-          int height = bufferedImage.getHeight();
-          TexturePaint texturePaint = new TexturePaint(bufferedImage, //
+        if (BUFFERED_IMAGE != null) {
+          Graphics2D graphics = (Graphics2D) _g;
+          int width = BUFFERED_IMAGE.getWidth();
+          int height = BUFFERED_IMAGE.getHeight();
+          TexturePaint texturePaint = new TexturePaint(BUFFERED_IMAGE, //
               new Rectangle2D.Float(0, 0, width, height));
-          myGraphics.setPaint(texturePaint);
-          myGraphics.fillRect(0, 0, myDimension.width, myDimension.height);
+          graphics.setPaint(texturePaint);
+          graphics.fillRect(0, 0, myDimension.width, myDimension.height);
         }
       }
     };

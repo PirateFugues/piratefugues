@@ -5,10 +5,8 @@ import javax.swing.JLabel;
 
 import eng.gui.ComponentFactory;
 
-public class MeerkatLabel {
-  public final JLabel jLabel = new JLabel();
-
+public class MeerkatLabel extends JLabel {
   public MeerkatLabel() {
-    jLabel.setIcon(ComponentFactory.getIcon("cover/meerkat.png"));
+    super(ComponentFactory.getIcon("cover/meerkat.png"));
   }
 }

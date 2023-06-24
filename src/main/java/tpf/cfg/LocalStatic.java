@@ -81,10 +81,15 @@ public enum LocalStatic {
   }
 
   public static String getCredits() {
-    return "code by jph, artwork and sound by mm, 2003\u20132016\u20132023";
+    return "code by jph, artwork and sound by mm";
+  }
+
+  public static String getYears() {
+    return "2003, 2013, 2023";
   }
 
   public static String getLink() {
+    // TODO TPF
     return "http://djtascha.de/the-pirate-fugues/";
   }
 }

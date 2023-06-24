@@ -35,17 +35,17 @@ public class GlobalSwitch {
   @FieldLabel("visualize more data structures, and route through extra checks for validation")
   public Boolean debugFeaturesOn = false;
 
-  /** @param myFile intended to open in explorer window while selected */
-  public static void navigateTo(final File myFile) {
-    if (!GLOBAL.bypassShowFiles && Objects.nonNull(myFile))
-      DesktopHelper.navigateTo(myFile);
+  /** @param file intended to open in explorer window while selected */
+  public static void navigateTo(File file) {
+    if (!GLOBAL.bypassShowFiles && Objects.nonNull(file))
+      DesktopHelper.navigateTo(file);
   }
 
   /** can be used to open folders in explorer (without selecting any specific file in the folder)
    * 
-   * @param myFile */
-  public static void open(final File myFile) {
+   * @param file */
+  public static void open(File file) {
     if (!GLOBAL.bypassShowFiles)
-      DesktopHelper.open(myFile);
+      DesktopHelper.open(file);
   }
 }

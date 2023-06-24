@@ -48,7 +48,7 @@ public class DesignThemeBuilder {
   }
 
   private static void redoFontThemes() {
-    for (NotationFont notationFont : NotationFonts.values()) {
+    for (NotationFont notationFont : NotationFonts.allValues()) {
       DesignTheme designTheme = new DesignTheme();
       designTheme.string = notationFont.toString();
       designTheme.abstractNotation = AbstractNotation.valueOf(notationFont.toString());

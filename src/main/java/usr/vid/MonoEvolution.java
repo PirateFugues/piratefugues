@@ -174,9 +174,10 @@ class MonoEvolution {
       if (left + 2 * measure <= ticks)
         left += 2 * measure;
       BufferedImage bufferedImage = myAbstractFrame.getAbstractPlugin().getImage(left * ticks_unit, 866);
-      Graphics2D myGraphics = bufferedImage.createGraphics();
-      myGraphics.setColor(Colors.alpha064(Color.lightGray));
-      myGraphics.fillRect((ticks - left) * ticks_unit, 0, ticks_unit, bufferedImage.getHeight());
+      Graphics2D graphics = bufferedImage.createGraphics();
+      graphics.setColor(Colors.alpha064(Color.lightGray));
+      graphics.fillRect((ticks - left) * ticks_unit, 0, ticks_unit, bufferedImage.getHeight());
+      graphics.dispose();
       int width = bufferedImage.getWidth();
       int height = bufferedImage.getHeight();
       // System.out.println(myFile);
