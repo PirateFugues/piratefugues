@@ -13,11 +13,12 @@ import java.util.Random;
 import java.util.TreeMap;
 import java.util.function.BiFunction;
 
-import ch.alpine.bridge.lang.SI;
 import ch.alpine.tensor.RationalScalar;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
+import ch.alpine.tensor.tmp.ResamplingMethod;
+import ch.alpine.tensor.tmp.TimeSeries;
 import eng.Dynamics;
 import eng.Hepta;
 import eng.HeptatonicScale;
@@ -452,20 +453,23 @@ public class AudioModel {
     // BEGIN: ritardando
     {
       Scalar bpm = playScore.bpm;
-      LinearInterpolation linearInterpolation = new LinearInterpolation();
+      TimeSeries timeSeries = TimeSeries.empty(ResamplingMethod.LINEAR_INTERPOLATION);
+      // LinearInterpolation linearInterpolation = new LinearInterpolation();
       final int modus = playScore.division.valueAtSafe(3);
       if (limp != 0) // || !fermatas.isEmpty()
         for (int ticks = 0; ticks < playScore.ticks(); ticks += modus) {
           int fermata = 0; // fermatas.containsKey(ticks) ? fermatas.get(ticks) : 0;
-          linearInterpolation.put(ticks, SI.PER_MINUTE.doubleValue(bpm) * (1 - fermata * 0.3 + limp * 0.005 * RANDOM.nextGaussian()));
+          timeSeries.insert(RealScalar.of(ticks), //
+              bpm.multiply(RealScalar.of(1 - fermata * 0.3 + limp * 0.005 * RANDOM.nextGaussian())));
         }
       {
         int lasth = playScore.lastHit(); // ... instead of last release
         // ---
-        linearInterpolation.loAlt = SI.PER_MINUTE.doubleValue(bpm);
-        linearInterpolation.put(lasth - ritardandoMeasures * playScore.division.valueAtSafe(1), SI.PER_MINUTE.doubleValue(bpm));
-        linearInterpolation.put(lasth, SI.PER_MINUTE.doubleValue(bpm) * (1 - ritardandoReduction * 0.09));
-        linearInterpolation.hiAlt = linearInterpolation.get(lasth);
+        timeSeries.insert(RealScalar.ZERO, bpm);
+        // linearInterpolation.loAlt = SI.PER_MINUTE.doubleValue(bpm);
+        timeSeries.insert(RealScalar.of(lasth - ritardandoMeasures * playScore.division.valueAtSafe(1)), bpm);
+        timeSeries.insert(RealScalar.of(lasth), bpm.multiply(RealScalar.of(1 - ritardandoReduction * 0.09)));
+        // linearInterpolation.hiAlt = linearInterpolation.get(lasth);
       }
       final NavigableMap<Integer, Scalar> tempoMap = new TreeMap<>();
       // System.out.println(myPlayScore.myDivision);
@@ -473,7 +477,7 @@ public class AudioModel {
         int ticks = newAudioFirst;
         Scalar prev = playScore.bpm;
         while (ticks < newAudioStops) {
-          Scalar value = SI.PER_MINUTE.quantity(linearInterpolation.get(ticks));
+          Scalar value = (Scalar) timeSeries.evaluate(RealScalar.of(ticks));
           if (prev != value) {
             tempoMap.put(ticks - newAudioFirst, value);
             prev = value;
