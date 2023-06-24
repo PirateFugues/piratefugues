@@ -3,6 +3,6 @@ package tpf.eng.sub;
 
 import java.util.concurrent.CopyOnWriteArrayList;
 
-public class SubscriberList<Type extends Subscriber> extends CopyOnWriteArrayList<Type> {
+public class SubscriberList<T extends Subscriber> extends CopyOnWriteArrayList<T> {
   // empty by design
 }

@@ -16,9 +16,10 @@ import tpf.enc.adv.LilypondScore;
 import tpf.enc.adv.LilypondWriter;
 import tpf.eng.mus.ScoreOps;
 
-class MatchExport {
-  static void of(MatchList myMatchList) {
-    String myTitle = myMatchList.getTitle();
+/* package */ enum MatchExport {
+  ;
+  static void of(MatchList matchList) {
+    String myTitle = matchList.getTitle();
     int index = myTitle.indexOf(' ');
     String myName = index < 0 ? myTitle : myTitle.substring(0, index) + "_" + myTitle.substring(index + 1);
     String myString = JOptionPane.showInputDialog(null, "Title of book", ScoreIO.reduce(myName));
@@ -27,22 +28,22 @@ class MatchExport {
       if (!myString.isEmpty()) {
         LilypondHeader myLilypondHeader = new LilypondHeader();
         myLilypondHeader.title = myTitle;
-        LilypondWriter myLilypondWriter = new LilypondWriter(myLilypondHeader);
-        for (MatchItem myMatchItem : myMatchList.myVector) {
-          Score myInput = ScoreIO.read(myMatchItem.tag());
-          myInput.appendText(myMatchItem.ticksRange().min(), "[", false);
-          myInput.appendText(myMatchItem.scoreEntry().ticks(), "*", false);
-          myInput.appendText(myMatchItem.ticksRange().max() - 1, "]", false);
-          int min = Math.floorDiv(myMatchItem.ticksRange().min(), myInput.measure()) * myInput.measure();
-          int max = IntegerMath.ceilDiv(myMatchItem.ticksRange().max(), myInput.measure()) * myInput.measure();
+        LilypondWriter lilypondWriter = new LilypondWriter(myLilypondHeader);
+        for (MatchItem matchItem : matchList.myVector) {
+          Score myInput = ScoreIO.read(matchItem.tag());
+          myInput.appendText(matchItem.ticksRange().min(), "[", false);
+          myInput.appendText(matchItem.scoreEntry().ticks(), "*", false);
+          myInput.appendText(matchItem.ticksRange().max() - 1, "]", false);
+          int min = Math.floorDiv(matchItem.ticksRange().min(), myInput.measure()) * myInput.measure();
+          int max = IntegerMath.ceilDiv(matchItem.ticksRange().max(), myInput.measure()) * myInput.measure();
           Score myScore = ScoreOps.clonePart(myInput, min, max);
           ExportOptions myExportOptions = ExportOptions.natural(myScore);
-          myLilypondWriter.append(new LilypondScore(myScore, myExportOptions));
+          lilypondWriter.append(new LilypondScore(myScore, myExportOptions));
         }
         try {
-          File myFile = new File(LocalStatic.getExportBranch("books"), myString + ".ly");
-          myLilypondWriter.toFile(myFile);
-          GlobalSwitch.navigateTo(myFile);
+          File file = new File(LocalStatic.getExportBranch("books"), myString + ".ly");
+          lilypondWriter.toFile(file);
+          GlobalSwitch.navigateTo(file);
         } catch (Exception myException) {
           myException.printStackTrace();
         }
