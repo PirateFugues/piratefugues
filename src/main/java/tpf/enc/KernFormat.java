@@ -76,7 +76,7 @@ public class KernFormat extends AbstractFormat implements //
     List<Integer> rmDuplicates = new LinkedList<>();
     Set<Integer> lcmSet = new HashSet<>();
     UniqueValue<Integer> type = new UniqueValue<>();
-    Set<Float> bpm = new LinkedHashSet<>();
+    Set<Float> bpms = new LinkedHashSet<>();
     UniqueValue<String> ratio = new UniqueValue<>();
     // ---
     List<Chunk> chunks = new ArrayList<>();
@@ -134,7 +134,7 @@ public class KernFormat extends AbstractFormat implements //
               } else if (tab.matches("\\*M\\d+/\\d+")) { // measure
                 ratio.set(tab.substring(2));
               } else if (tab.matches("\\*MM\\d+")) { // tempo
-                bpm.add(Float.parseFloat(tab.substring(3)));
+                bpms.add(Float.parseFloat(tab.substring(3)));
               } else if (Objects.nonNull(chunk)) {
                 if (!tab.equals("."))
                   chunk.list.get(col).add(tab);
@@ -213,7 +213,7 @@ public class KernFormat extends AbstractFormat implements //
     // ---
     if (0 < entry.get())
       Timeshift.by(score, measure - entry.get());
-    score.bpm = 1 == bpm.size() ? new LinkedList<>(bpm).get(0) : null;
+    score.bpm = 1 == bpms.size() ? bpms.iterator().next() : null;
     if (type.isPresent())
       score.keySignature = KeySignature.fromType(type.get());
     else
