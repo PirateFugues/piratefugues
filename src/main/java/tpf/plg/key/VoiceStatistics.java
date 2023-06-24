@@ -3,16 +3,16 @@ package tpf.plg.key;
 
 import java.util.Map;
 
+import ch.alpine.tensor.red.Tally;
 import eng.Note;
 import eng.Torrent;
 import eng.Voice;
-import sys.mat.FrequencyMap;
 
 class VoiceStatistics {
   final Map<Integer, Long> map;
 
   VoiceStatistics(Voice voice) {
-    map = FrequencyMap.unsortedLong( //
+    map = Tally.of( //
         voice.navigableMap.values().stream() //
             .flatMap(Torrent::noteStream).map(Note::pitch));
   }

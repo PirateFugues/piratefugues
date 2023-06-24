@@ -14,7 +14,7 @@ import javax.swing.ImageIcon;
 import ch.alpine.tensor.img.ImageResize;
 import eng.gui.ComponentFactory;
 import sys.Filename;
-import sys.Filenames;
+import sys.io.FileUtils;
 import tmp.Manager;
 
 /** composer gives a complete partition of Musedata */
@@ -57,7 +57,7 @@ public final class Composer {
       }
     }
     imageIcon = ComponentFactory.ICON_NULL;
-    for (Filename filename : Filenames.listFiles(directory, Arrays.asList("jpg", "png")))
+    for (Filename filename : FileUtils.listFiles(directory, "jpg", "png"))
       if (filename.title().startsWith("icon.")) {
         try {
           BufferedImage bufferedImage = ImageIO.read(filename.file());

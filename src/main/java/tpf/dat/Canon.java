@@ -11,7 +11,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import sys.Filename;
-import sys.Filenames;
+import sys.io.FileUtils;
 import tmp.Manager;
 import tpf.cfg.LocalStatic;
 
@@ -22,7 +22,7 @@ public class Canon {
 
   public static List<Canon> allValues() {
     List<Canon> list = new ArrayList<>();
-    for (Filename filename : Filenames.listFiles(root, Arrays.asList("properties"))) {
+    for (Filename filename : FileUtils.listFiles(root, "properties")) {
       Canon canon = new Canon(filename.title());
       if (canon.musedataSet.isEmpty())
         canon.delete();

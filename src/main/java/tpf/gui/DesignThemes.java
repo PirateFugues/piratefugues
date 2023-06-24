@@ -9,7 +9,7 @@ import java.util.List;
 
 import ch.alpine.bridge.ref.util.ObjectProperties;
 import sys.Filename;
-import sys.Filenames;
+import sys.io.FileUtils;
 import tpf.cfg.LocalStatic;
 
 public class DesignThemes {
@@ -17,7 +17,7 @@ public class DesignThemes {
 
   public static List<DesignTheme> values() {
     List<DesignTheme> list = new ArrayList<>();
-    for (Filename filename : Filenames.listFiles(root, Arrays.asList("xml"))) {
+    for (Filename filename : FileUtils.listFiles(root, "xml")) {
       DesignTheme designTheme = load(filename.title());
       if (designTheme != null)
         list.add(designTheme);

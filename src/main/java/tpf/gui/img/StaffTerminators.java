@@ -12,7 +12,7 @@ import java.util.Map;
 import javax.imageio.ImageIO;
 
 import sys.Filename;
-import sys.Filenames;
+import sys.io.FileUtils;
 import tpf.cfg.LocalStatic;
 
 public class StaffTerminators {
@@ -20,7 +20,7 @@ public class StaffTerminators {
   static {
     put(StaffTerminator.default_instance);
     File root = LocalStatic.getBranch("terminators");
-    for (Filename filename : Filenames.listFiles(root, Arrays.asList("png"))) {
+    for (Filename filename : FileUtils.listFiles(root, "png")) {
       try {
         BufferedImage bufferedImage = ImageIO.read(filename.file());
         StaffTerminator staffTerminator = new StaffTerminator(filename.title(), bufferedImage);

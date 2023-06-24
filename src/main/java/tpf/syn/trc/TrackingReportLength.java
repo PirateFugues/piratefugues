@@ -14,11 +14,11 @@ import java.util.TreeSet;
 import java.util.stream.Collectors;
 
 import ch.alpine.bridge.io.HtmlUtf8;
+import ch.alpine.tensor.red.Tally;
 import eng.ChromaticScale;
 import eng.KeySignature;
 import eng.Tone;
 import sys.col.Colors;
-import sys.mat.FrequencyMap;
 import sys.mat.MapComparator;
 
 class TrackingReportLength {
@@ -53,7 +53,7 @@ class TrackingReportLength {
       htmlUtf8.append("<h3>" + maxlength + "</h3>\n");
       {
         NavigableMap<Integer, Long> navigableMap = //
-            FrequencyMap.sortedLong(baseMap.keySet().stream().map(myCurve -> myCurve.toTones(chromaticScale).size()));
+            Tally.sorted(baseMap.keySet().stream().map(myCurve -> myCurve.toTones(chromaticScale).size()));
         htmlUtf8.append("<p>" + navigableMap + "</p>\n");
       }
       htmlUtf8.append("<table>\n");
@@ -86,7 +86,7 @@ class TrackingReportLength {
         htmlUtf8.append("<h3>unique " + mySortedMap.size() + "</h3>\n");
         {
           NavigableMap<Integer, Long> myNavigableMap = //
-              FrequencyMap.sortedLong(keys.stream().map(myCurve -> myCurve.toTones(chromaticScale).size()));
+              Tally.sorted(keys.stream().map(myCurve -> myCurve.toTones(chromaticScale).size()));
           htmlUtf8.append("<p>" + myNavigableMap + "</p>\n");
         }
         htmlUtf8.append("<table>\n");

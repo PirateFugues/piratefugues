@@ -28,10 +28,10 @@ import tpf.gui.ttf.LilypondFont;
 import tpf.gui.ttf.NotationFont;
 import tpf.gui.ttf.NotationFonts;
 
-class LilypondFontPane<Type extends NotationFont> {
+class LilypondFontPane<T extends NotationFont> {
   final File root = LocalStatic.dumpOf(getClass());
   NotationFont emmentaler = NotationFonts.getDefault();
-  final List<Type> myNotationFonts;
+  final List<T> myNotationFonts;
   final List<List<String>> myPairs = new LinkedList<>();
   // ---
   String apx = "hi"; // lores
@@ -43,7 +43,7 @@ class LilypondFontPane<Type extends NotationFont> {
   final int margin_x = 0;
   final Color lineColor = Colors.progressBar; // alpha192(Color.green);
 
-  LilypondFontPane(List<Type> myList) {
+  LilypondFontPane(List<T> myList) {
     this.myNotationFonts = myList;
     // ---
     // used in the blog post:
@@ -83,8 +83,8 @@ class LilypondFontPane<Type extends NotationFont> {
     // System.out.println("--- " + prefix);
     List<String> myList = getGlyphs(myTriple);
     // ---
-    BivariateMap<Type, String, Rectangle2D> myBivariateMap = new BivariateMap<>(new Rectangle2D.Double());
-    for (Type myType : myNotationFonts) {
+    BivariateMap<T, String, Rectangle2D> myBivariateMap = new BivariateMap<>(new Rectangle2D.Double());
+    for (T myType : myNotationFonts) {
       Font myFont = myType.withSize(fontsize);
       for (String myString : myList) {
         String key = prefix + myString;
@@ -97,7 +97,7 @@ class LilypondFontPane<Type extends NotationFont> {
       }
     }
     myMapX = new LinkedHashMap<>();
-    for (Type myType : myNotationFonts) {
+    for (T myType : myNotationFonts) {
       Rectangle2D union = myBivariateMap.getRowMap(myType).values().stream() //
           .reduce(new Rectangle2D.Double(), (a, b) -> a.createUnion(b));
       myMapX.put(myType, union);
@@ -117,7 +117,7 @@ class LilypondFontPane<Type extends NotationFont> {
       RenderQuality.setQuality(myGraphics);
       myGraphics.setFont(new Font(Font.DIALOG, Font.PLAIN, textsize));
       myGraphics.setColor(Color.darkGray);
-      for (Type myType : myNotationFonts) {
+      for (T myType : myNotationFonts) {
         Point2D myPoint = getPointWithout(myType, null);
         AffineTransform myAffineTransform = myGraphics.getTransform();
         myGraphics.rotate(-Math.PI / 2);
@@ -136,7 +136,7 @@ class LilypondFontPane<Type extends NotationFont> {
         int piy = (int) myPoint.getY();
         myGraphics.drawLine(0, piy, myDimension.width, piy);
       }
-      for (Type myType : myNotationFonts) {
+      for (T myType : myNotationFonts) {
         Font myFont = myType.withSize(fontsize);
         myGraphics.setFont(myFont);
         for (String myString : myList) {
@@ -155,13 +155,13 @@ class LilypondFontPane<Type extends NotationFont> {
     System.out.println(" width " + myBufferedImage.getWidth() + " " + prefix);
   }
 
-  Map<Type, Rectangle2D> myMapX;
+  Map<T, Rectangle2D> myMapX;
   Map<String, Rectangle2D> myMapY;
 
-  private Point2D getPoint(Type myType, String myString) {
+  private Point2D getPoint(T myType, String myString) {
     double x = margin_x;
     {
-      for (Type myF : myMapX.keySet()) {
+      for (T myF : myMapX.keySet()) {
         if (!myF.equals(myType)) {
           x += Math.max(myMapX.get(myF).getWidth(), xmin) + 1;
         } else {
@@ -184,10 +184,10 @@ class LilypondFontPane<Type extends NotationFont> {
     return new Point2D.Double(x, y);
   }
 
-  private Point2D getPointWithout(Type myType, String myString) {
+  private Point2D getPointWithout(T myType, String myString) {
     double x = margin_x;
     {
-      for (Type myF : myMapX.keySet()) {
+      for (T myF : myMapX.keySet()) {
         if (!myF.equals(myType)) {
           x += Math.max(myMapX.get(myF).getWidth(), xmin) + 1;
         } else {
@@ -211,7 +211,7 @@ class LilypondFontPane<Type extends NotationFont> {
   private Dimension getDimension() {
     double x = margin_x;
     {
-      for (Type myF : myMapX.keySet())
+      for (T myF : myMapX.keySet())
         x += Math.max(myMapX.get(myF).getWidth(), xmin) + 1;
     }
     double y = margin_y;

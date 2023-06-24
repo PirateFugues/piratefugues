@@ -6,10 +6,10 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.stream.Collectors;
 
+import ch.alpine.tensor.red.Tally;
 import eng.Joint;
 import eng.Link;
 import eng.ScoreEntry;
-import sys.mat.FrequencyMap;
 import sys.mat.IntRange;
 import tpf.dat.Tag;
 import tpf.dep.Score;
@@ -27,7 +27,7 @@ public class ParallelMatcher extends ItemMatcher {
     for (Entry<Integer, Joint> myEntry : myScoreJoint.navigableMap.entrySet()) {
       int ticks = myEntry.getKey();
       Joint myJoint = myEntry.getValue();
-      Map<Integer, Long> myMap = FrequencyMap.unsortedLong( //
+      Map<Integer, Long> myMap = Tally.of( //
           myJoint.stream() //
               .filter(myRelation -> myRelation.link.equals(Link.JUMP)) //
               .map(myRelation -> myRelation.integer1));

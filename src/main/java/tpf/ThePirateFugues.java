@@ -3,6 +3,7 @@ package tpf;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Objects;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -103,9 +104,8 @@ public class ThePirateFugues extends ToolbarFrame {
       jButtonOpen.addActionListener(actionEvent -> openAction());
       JButton jButton = GlobalInfoMenu.createJButton2();
       StandardMenu.bind(jButton, () -> new GlobalInfoMenu());
-      createColumn( //
-          jButton, // GlobalInfoMenu.createJButton()
-          jButtonOpen);
+      // ---
+      createColumn(jButton, jButtonOpen);
     }
     {
       ImageIcon imageIcon = ComponentFactory.getIcon("cover/jpba.png"); // non-null, even if file is corrupt
@@ -124,7 +124,6 @@ public class ThePirateFugues extends ToolbarFrame {
     jFrame.setAlwaysOnTop(GlobalSwitch.GLOBAL.rootAlwaysOnTop);
     // GlobalSwitch.rootAlwaysOnTop.subscriberList.add(myBoolean -> jFrame.setAlwaysOnTop(myBoolean));
     jFrame.setTransferHandler(new TransferHandlerImport());
-    SplashScreen.hide();
     jFrame.setVisible(true);
   }
 
@@ -217,11 +216,12 @@ public class ThePirateFugues extends ToolbarFrame {
       if (DesignThemes.values().isEmpty())
         DesignThemeBuilder.manifestAll();
       // ---
-      if (!GlobalSwitch.GLOBAL.splashScreenNul)
-        SplashScreen.create(ResourceData.bufferedImage("/tpf/img/cover/splash_blue.jpg"));
-      // SplashScreen.setText("setup...");
-      // MidiLocal.getInstance().configure();
+      SplashScreen splashScreen = GlobalSwitch.GLOBAL.splashScreenNul //
+          ? null
+          : SplashScreen.create(ResourceData.bufferedImage("/tpf/img/cover/splash_blue.jpg"));
       HcSvntDracones.thePirateFugues = new ThePirateFugues();
+      if (Objects.nonNull(splashScreen))
+        splashScreen.dispose();
     }
   }
 }
