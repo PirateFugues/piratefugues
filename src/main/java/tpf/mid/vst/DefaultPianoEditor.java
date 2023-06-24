@@ -24,7 +24,6 @@ import mid.put.rmi.RuntimeMidiPut;
 import sys.gui.WindowAncestor;
 import tpf.dep.Score;
 import tpf.gui.DecorativePanel;
-import tpf.gui.win.MidiChannelSpinner;
 import tpf.mid.cho.ChordScore;
 import tpf.mid.seq.MidiCompiler;
 import tpf.plg.LayoutUtils;
@@ -108,10 +107,9 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
       {
         jToolBar.add(ComponentFactory.getJLabel("CC", "icon.hmr.gif", "send control change", 70));
         // ---
-        MidiChannelSpinner midiChannelSpinner = new MidiChannelSpinner();
-        // midiChannelSpinner.setValueSafe(MidiChannel.ch0);
-        midiChannelSpinner.addToComponentReduced(jToolBar, "channel");
-        // ---
+        SpinnerLabel<MidiChannel> midiChannelSpinner = SpinnerLabel.of(MidiChannel.values());
+        midiChannelSpinner.setValue(MidiChannel._0);
+        midiChannelSpinner.addToComponentReduced(jToolBar, new Dimension(42, 28), "channel");
         // ---
         jToolBar.add(jTextFieldCommand);
         JTextField jTextFieldValue = new JTextField();
@@ -122,7 +120,7 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
           try {
             int command = Integer.parseInt(jTextFieldCommand.getText().trim());
             int value = Integer.parseInt(jTextFieldValue.getText().trim());
-            MidiLive.sendControlChange(midiChannelSpinner.spinnerLabel.getValue().ordinal(), command, value); // 0x7f // channel
+            MidiLive.sendControlChange(midiChannelSpinner.getValue().ordinal(), command, value); // 0x7f // channel
           } catch (Exception exception) {
             System.out.println(exception.getMessage());
           }
@@ -187,15 +185,15 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
       jToolBar.setOpaque(false);
       {
         jToolBar.add(ComponentFactory.getJLabel("Bend", "icon.bea.png", "send pitch bend", 70));
-        MidiChannelSpinner midiChannelSpinner = new MidiChannelSpinner();
-        midiChannelSpinner.spinnerLabel.setValue(MidiChannel._0);
-        midiChannelSpinner.addToComponentReduced(jToolBar, "channel");
+        SpinnerLabel<MidiChannel> midiChannelSpinner = SpinnerLabel.of(MidiChannel.values());
+        midiChannelSpinner.setValue(MidiChannel._0);
+        midiChannelSpinner.addToComponentReduced(jToolBar, new Dimension(42, 28), "channel");
         JTextField jTextFieldValue = new JTextField();
         JButton jButton = LayoutUtils.getJButton("icon.nul.png");
         ActionListener actionListener = myActionEvent -> {
           try {
             int value = Integer.parseInt(jTextFieldValue.getText().trim());
-            MidiLive.sendPitchBend(midiChannelSpinner.spinnerLabel.getValue().ordinal(), (short) value); // 0x7f // channel
+            MidiLive.sendPitchBend(midiChannelSpinner.getValue().ordinal(), (short) value); // 0x7f // channel
           } catch (Exception exception) {
             System.out.println(exception.getMessage());
           }

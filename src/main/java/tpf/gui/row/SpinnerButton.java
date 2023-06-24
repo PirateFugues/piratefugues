@@ -1,5 +1,5 @@
 // code by jph
-package tpf.dep;
+package tpf.gui.row;
 
 import java.awt.Color;
 import java.awt.event.ActionEvent;
@@ -9,7 +9,7 @@ import javax.swing.JButton;
 
 import sys.col.HuePalette;
 
-public abstract class SpinnerButton {
+abstract class SpinnerButton {
   public final JButton jButton = new JButton();
   private int value = 0;
   public final int max;
