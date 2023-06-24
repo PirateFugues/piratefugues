@@ -1,6 +1,6 @@
 // code by jph
 package tpf.eng.sub;
 
-public interface MeasureSubscriber extends Subscriber {
+public interface MeasureSubscriber {
   void quarterMeasureOrDivisionChanged();
 }

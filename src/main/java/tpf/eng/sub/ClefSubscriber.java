@@ -3,6 +3,6 @@ package tpf.eng.sub;
 
 import eng.Clef;
 
-public interface ClefSubscriber extends Subscriber {
+public interface ClefSubscriber {
   void clefChanged(Clef clef);
 }

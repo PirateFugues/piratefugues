@@ -3,6 +3,6 @@ package tpf.eng.sub;
 
 import tpf.plg.edt.NoteEditor;
 
-public interface EditorSubscriber extends Subscriber {
+public interface EditorSubscriber {
   void noteEditorChanged(NoteEditor noteEditor);
 }

@@ -6,7 +6,7 @@ import java.util.Stack;
 import tpf.syn.Tower;
 import tpf.syn.bld.TowerEvent;
 
-public interface StackSubscriber extends Subscriber {
+public interface StackSubscriber {
   void beforeEmit();
 
   void towerProgress(TowerEvent myTowerEvent);

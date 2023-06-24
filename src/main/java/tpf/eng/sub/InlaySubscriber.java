@@ -3,7 +3,7 @@ package tpf.eng.sub;
 
 import tpf.syn.Inlay;
 
-public interface InlaySubscriber extends Subscriber {
+public interface InlaySubscriber {
   void inlayInstalled(Inlay inlay);
 
   void inlayRemoved();

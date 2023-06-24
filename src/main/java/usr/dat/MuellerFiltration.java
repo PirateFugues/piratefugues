@@ -63,7 +63,6 @@ public class MuellerFiltration {
 
   public static void exportToMidi(File myDirectory, String name, Score myScore, boolean exportOriginal) {
     Scalar bpm = myScore.bpm;
-    
     myScore.bpm = SI.PER_MINUTE.quantity(120);
     if (exportOriginal)
       Encoding.MIDI.putScore(myDirectory, name + "_orig_q120", myScore, null);

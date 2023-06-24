@@ -3,6 +3,6 @@ package tpf.eng.sub;
 
 import tpf.dep.Score;
 
-public interface MetaSubscriber extends Subscriber {
+public interface MetaSubscriber {
   void changed(Score score);
 }

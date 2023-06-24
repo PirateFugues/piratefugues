@@ -3,12 +3,10 @@ package usr.vid;
 
 import java.util.List;
 import java.util.Map.Entry;
-
-import ch.alpine.bridge.lang.SI;
-
 import java.util.SortedMap;
 import java.util.TreeMap;
 
+import ch.alpine.bridge.lang.SI;
 import eng.Attributes;
 import eng.Note;
 import eng.ScoreEntry;

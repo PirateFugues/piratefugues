@@ -149,7 +149,6 @@ public class LilypondScore {
       { // staff header
         final Voice myFirst = myStaffOrd.get(0); // first voice determines clef of staff
         writeln("  \\new Staff = " + staffId(staff_count) + " {"); // \accidentalStyle ... page 25
-        
         if (Objects.nonNull(score.bpm))
           writeln("%    \\tempo 4 = " + SI.PER_MINUTE.intValue(score.bpm));
         writeln("    \\clef \"" + myFirst.clef.toString().toLowerCase() + "\"");

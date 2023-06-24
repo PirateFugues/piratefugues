@@ -3,9 +3,7 @@ package tpf.plg.key;
 
 import javax.swing.JComponent;
 
-import tpf.eng.sub.Subscriber;
-
-public interface TastaturSubscriber extends Subscriber {
+public interface TastaturSubscriber {
   public static TastaturSubscriber repaint(JComponent jComponent) {
     return new TastaturSubscriber() {
       @Override

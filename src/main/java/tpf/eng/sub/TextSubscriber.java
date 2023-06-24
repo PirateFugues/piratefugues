@@ -1,6 +1,6 @@
 // code by jph
 package tpf.eng.sub;
 
-public interface TextSubscriber extends Subscriber {
+public interface TextSubscriber {
   void textChanged();
 }

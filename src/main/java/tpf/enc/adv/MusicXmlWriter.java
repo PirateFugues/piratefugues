@@ -9,12 +9,10 @@ import java.util.Date;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map.Entry;
-
-import ch.alpine.bridge.lang.SI;
-
 import java.util.NavigableMap;
 import java.util.Optional;
 
+import ch.alpine.bridge.lang.SI;
 import eng.Dynamics;
 import eng.FiguredBass;
 import eng.Meter;

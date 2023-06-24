@@ -3,6 +3,6 @@ package tpf.eng.sub;
 
 import sys.mat.IntRange;
 
-public interface MacroSubscriber extends Subscriber {
+public interface MacroSubscriber {
   void fireChange(IntRange intRange);
 }

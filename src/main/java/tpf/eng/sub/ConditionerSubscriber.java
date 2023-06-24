@@ -3,7 +3,7 @@ package tpf.eng.sub;
 
 import tpf.prj.bas.Conditioner;
 
-public interface ConditionerSubscriber extends Subscriber {
+public interface ConditionerSubscriber {
   /** when entering loading procedure */
   default void onStarted() {
     // empty by default

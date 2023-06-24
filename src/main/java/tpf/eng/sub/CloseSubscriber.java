@@ -1,6 +1,6 @@
 // code by jph
 package tpf.eng.sub;
 
-public interface CloseSubscriber extends Subscriber {
+public interface CloseSubscriber {
   void close();
 }

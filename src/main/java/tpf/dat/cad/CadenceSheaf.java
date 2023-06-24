@@ -34,23 +34,22 @@ public class CadenceSheaf implements Serializable {
   private final Map<TriadTransition, Integer> transitionMap = new HashMap<>();
   private final Map<Triad, Integer> myTotal = new HashMap<>();
   private final SheafFormat sheafFormat; // accounts for KeyMode
-  
+
   public Map<TriadTransition, Integer> transitionMap() {
     return transitionMap;
   }
-  
+
   public SheafFormat sheafFormat() {
     return sheafFormat;
   }
-  
+
   public Map<Triad, Integer> myTotal() {
     return myTotal;
   }
-  
+
   public BivariateMap<Triad, Triad, Integer> bivariateMap() {
     return bivariateMap;
   }
-
 
   CadenceSheaf(KeyMode myKeyMode) {
     for (Triad triad : Triad.values())
@@ -110,5 +109,4 @@ public class CadenceSheaf implements Serializable {
       cadenceResultSet.addAll(myHarmonicSequence.fromTo(myBeg, myEnd, maxLength));
     return cadenceResultSet;
   }
-
 }

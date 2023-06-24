@@ -3,9 +3,7 @@ package tpf.syn.bld;
 
 import java.util.NavigableSet;
 
-import tpf.eng.sub.Subscriber;
-
-public interface InlayBuilderSubscriber extends Subscriber {
+public interface InlayBuilderSubscriber {
   /** @param changed
    * @param navigableSet
    * @param myTicks not null if found */

@@ -4,9 +4,8 @@ package tpf.plg.key;
 import java.util.List;
 
 import eng.Relation;
-import tpf.eng.sub.Subscriber;
 
-public interface KeyboardSubscriber extends Subscriber {
+public interface KeyboardSubscriber {
   void pitchPressed(List<Relation> list);
 
   void pitchLifted(int pitch, int duration_ms);
