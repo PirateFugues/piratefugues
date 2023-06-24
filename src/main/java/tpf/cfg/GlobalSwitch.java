@@ -2,6 +2,7 @@
 package tpf.cfg;
 
 import java.io.File;
+import java.util.Objects;
 
 import ch.alpine.bridge.ref.ann.FieldLabel;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
@@ -36,7 +37,7 @@ public class GlobalSwitch {
 
   /** @param myFile intended to open in explorer window while selected */
   public static void navigateTo(final File myFile) {
-    if (!GLOBAL.bypassShowFiles)
+    if (!GLOBAL.bypassShowFiles && Objects.nonNull(myFile))
       DesktopHelper.navigateTo(myFile);
   }
 

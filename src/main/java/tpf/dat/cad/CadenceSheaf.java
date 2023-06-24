@@ -29,11 +29,28 @@ import tpf.eng.tri.SheafFormat;
 public class CadenceSheaf implements Serializable {
   public static final int maxlength = 20; // TODO TPF this is trouble
   // ---
-  Collection<HarmonicSequence> collection = new LinkedList<>();
-  public BivariateMap<Triad, Triad, Integer> bivariateMap = new BivariateMap<>(0);
-  public Map<TriadTransition, Integer> transitionMap = new HashMap<>();
-  public Map<Triad, Integer> myTotal = new HashMap<>();
-  public final SheafFormat sheafFormat; // accounts for KeyMode
+  private final Collection<HarmonicSequence> collection = new LinkedList<>();
+  private final BivariateMap<Triad, Triad, Integer> bivariateMap = new BivariateMap<>(0);
+  private final Map<TriadTransition, Integer> transitionMap = new HashMap<>();
+  private final Map<Triad, Integer> myTotal = new HashMap<>();
+  private final SheafFormat sheafFormat; // accounts for KeyMode
+  
+  public Map<TriadTransition, Integer> transitionMap() {
+    return transitionMap;
+  }
+  
+  public SheafFormat sheafFormat() {
+    return sheafFormat;
+  }
+  
+  public Map<Triad, Integer> myTotal() {
+    return myTotal;
+  }
+  
+  public BivariateMap<Triad, Triad, Integer> bivariateMap() {
+    return bivariateMap;
+  }
+
 
   CadenceSheaf(KeyMode myKeyMode) {
     for (Triad triad : Triad.values())
@@ -93,4 +110,5 @@ public class CadenceSheaf implements Serializable {
       cadenceResultSet.addAll(myHarmonicSequence.fromTo(myBeg, myEnd, maxLength));
     return cadenceResultSet;
   }
+
 }

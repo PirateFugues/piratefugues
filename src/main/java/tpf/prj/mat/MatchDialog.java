@@ -164,7 +164,7 @@ public class MatchDialog {
     abstractFrame = null;
     // ---
     MatchItem matchItem = jList.getSelectedValue();
-    Score score = ScoreIO.read(matchItem.myTag);
+    Score score = ScoreIO.read(matchItem.tag());
     scoreModel = new ScoreModel(new Manager(), score, Condition.matcherDefault) {
       @Override
       public void manualClose() {
@@ -173,10 +173,10 @@ public class MatchDialog {
         jDialog.dispose();
       }
     };
-    scoreModel.displayConfiguration.redline_ticks = matchItem.myScoreEntry.ticks();
-    scoreModel.displayConfiguration.matchRange = matchItem.myTicksRange;
-    scoreModel.audioModel.setSelectionStart(matchItem.myTicksRange.min());
-    scoreModel.audioModel.setSelectionEnd(matchItem.myTicksRange.max());
+    scoreModel.displayConfiguration.redline_ticks = matchItem.scoreEntry().ticks();
+    scoreModel.displayConfiguration.matchRange = matchItem.ticksRange();
+    scoreModel.audioModel.setSelectionStart(matchItem.ticksRange().min());
+    scoreModel.audioModel.setSelectionEnd(matchItem.ticksRange().max());
     abstractFrame = WindowType.customizedFrame("COMPOSER", scoreModel, EnumSet.of(Plugin.Editor, Plugin.Tower));
     abstractFrame.setPlugin(plugin);
     abstractFrame.setZoom(zoom);
@@ -186,12 +186,12 @@ public class MatchDialog {
     // System.out.println(myMatchItem.ticks * ticks_unit - 200);
     // System.out.println( myMatchItem.myTicksRange.min * ticks_unit);
     abstractFrame.getAbstractPlugin().jViewport.setViewPosition( //
-        new Point(Math.max(0, Math.min(matchItem.myScoreEntry.ticks() * ticks_unit - 160, matchItem.myTicksRange.min() * ticks_unit)), 0));
+        new Point(Math.max(0, Math.min(matchItem.scoreEntry().ticks() * ticks_unit - 160, matchItem.ticksRange().min() * ticks_unit)), 0));
     scoreModel.frameGroup.list.add(abstractFrame);
     jPanel.removeAll();
     //
     StringBuilder stringBuilder = new StringBuilder();
-    stringBuilder.append(matchItem.myTag + "\u3000");
+    stringBuilder.append(matchItem.tag() + "\u3000");
     stringBuilder.append("(in " + score.keySignature);
     if (score.isKeyModeValid)
       stringBuilder.append(" " + score.keyMode);
@@ -200,7 +200,7 @@ public class MatchDialog {
     // number rows are absent because projections are missing
     {
       JLabel jLabel = new JLabel(stringBuilder.toString());
-      jLabel.setIcon(matchItem.myTag.getEncoding().imageIcon);
+      jLabel.setIcon(matchItem.tag().getEncoding().imageIcon);
       jLabel.setPreferredSize(new Dimension(400, 28));
       // jLabel.setBackground(Color.WHITE);
       jLabel.setOpaque(true);

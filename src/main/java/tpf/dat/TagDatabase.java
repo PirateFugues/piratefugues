@@ -17,7 +17,7 @@ public abstract class TagDatabase {
           getClass().getSimpleName() + ".properties"));
   private final int size;
   // ---
-  private Set<Tag> set = new HashSet<>(); // prevent multiple messages
+  private final Set<Tag> set = new HashSet<>(); // prevent multiple messages
   private volatile boolean isDirty = false;
 
   protected TagDatabase() {

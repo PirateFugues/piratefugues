@@ -13,11 +13,13 @@ import eng.ScoreArray;
 import eng.Torrent;
 import eng.Voice;
 import sys.mat.IntRange;
+import tmp.Distribution;
 import tpf.dep.Score;
 import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.VoiceBuffer;
 
-public class Analysis {
+public enum Analysis {
+  ;
   /** asserts that torrent are not overlapping in one voice
    * 
    * @param score */

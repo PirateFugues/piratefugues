@@ -17,6 +17,7 @@ import eng.Division;
 import eng.Voice;
 import eng.gui.ComponentFactory;
 import sys.mat.IntRange;
+import tmp.Distribution;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
@@ -28,7 +29,6 @@ import tpf.prj.CrossingProjection;
 import tpf.prj.ProjectionAttributes;
 import tpf.prj.ScoreImages;
 import tpf.utl.Analysis;
-import tpf.utl.Distribution;
 import tpf.utl.Duplicates;
 
 public class HeaderOverview extends OverviewHtml {

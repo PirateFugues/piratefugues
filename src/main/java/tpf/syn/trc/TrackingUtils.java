@@ -17,7 +17,8 @@ import sys.mat.IntRange;
 import tpf.eng.mus.ScoreJoint;
 import tpf.eng.mus.ScoreJoint1;
 
-public class TrackingUtils {
+public enum TrackingUtils {
+  ;
   /** @param scoreArray construct if necessary see {@link TrackingRating}
    * @param max_sequence_length
    * @return */

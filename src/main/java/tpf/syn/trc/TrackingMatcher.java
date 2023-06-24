@@ -49,7 +49,7 @@ public class TrackingMatcher extends ItemMatcher {
 
   @Override
   public Plugin style(ScoreModel scoreModel, MatchItem matchItem) {
-    ScoreEntry scoreEntry = matchItem.myScoreEntry;
+    ScoreEntry scoreEntry = matchItem.scoreEntry();
     scoreModel.myScore.voices.get(scoreEntry.voice()).motif.put(scoreEntry.ticks(), list.size());
     return Plugin.Tower;
   }

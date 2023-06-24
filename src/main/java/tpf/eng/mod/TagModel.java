@@ -25,7 +25,6 @@ import tpf.eng.sub.SaveSubscriber;
 import tpf.eng.sub.SubscriberList;
 import tpf.gui.dat.CreateDialog;
 import tpf.prj.bas.Condition;
-import tpf.utl.ExploreExternal;
 import tpf.utl.ext.Git;
 
 /** score plus resource location for saving */
@@ -176,7 +175,7 @@ public abstract class TagModel extends ScoreModel {
     {
       JMenuItem myJMenuItem = new JMenuItem("navigate to source file", ComponentFactory.getIcon("icon.fld.gif"));
       myJMenuItem.setToolTipText("navigate to " + sourceTag.file);
-      myJMenuItem.addActionListener(myActionEvent -> ExploreExternal.navigateTo(sourceTag.file));
+      myJMenuItem.addActionListener(myActionEvent -> GlobalSwitch.navigateTo(sourceTag.file));
       myJPopupMenu.add(myJMenuItem);
     }
     {

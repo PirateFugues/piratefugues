@@ -16,7 +16,8 @@ import eng.Voice;
 import sys.mat.MapOperations;
 import tpf.dep.Score;
 
-public class Timescale {
+public enum Timescale {
+  ;
   /** modification of myScore.division is not handled, but has to be managed outside function
    * 
    * @param myScore

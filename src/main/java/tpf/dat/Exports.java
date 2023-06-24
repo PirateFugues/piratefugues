@@ -45,7 +45,6 @@ import tpf.mid.seq.PostponedSequence;
 import tpf.mid.seq.RealtimeSequence;
 import tpf.mid.seq.VoicedSequence;
 import tpf.mid.vst.PianoteqPreset;
-import tpf.utl.ExploreExternal;
 import tpf.utl.ext.LameBatch;
 import tpf.utl.ext.Lilypond;
 import tpf.utl.ext.Pianoteq;
@@ -63,7 +62,7 @@ public enum Exports {
     }
     if (accepted) {
       File file = withoutUi(encoding, tagModel.myScore, tagModel.sourceTag);
-      ExploreExternal.navigateTo(file);
+      GlobalSwitch.navigateTo(file);
     }
   }
 
@@ -140,7 +139,7 @@ public enum Exports {
               exception.printStackTrace();
             }
         }
-        ExploreExternal.navigateTo(lyFile);
+        GlobalSwitch.navigateTo(lyFile);
       } catch (Exception exception) {
         exception.printStackTrace();
       }

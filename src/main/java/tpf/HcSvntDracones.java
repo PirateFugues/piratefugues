@@ -23,7 +23,8 @@ import tpf.mid.vst.VirtualStudios;
 import tpf.prj.bas.Condition;
 import tpf.prj.bas.Conditioner;
 
-public class HcSvntDracones {
+public enum HcSvntDracones {
+  ;
   /** max number of tags selected that trigger auto load of db */
   static final int autoload_limit = 500;
   // ---
@@ -39,7 +40,7 @@ public class HcSvntDracones {
   }
 
   public static void launchSingleton(Tag tag) throws IOException {
-    HcSvntDracones.addFrames(tag);
+    addFrames(tag);
   }
 
   public static void addFrames(Tag tag) throws IOException {

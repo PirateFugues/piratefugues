@@ -9,6 +9,7 @@ import java.util.Map.Entry;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import eng.AlgebraicTick;
 import eng.Chord;
 import eng.Joint;
 import eng.Natur;
@@ -103,7 +104,7 @@ public class TensionRegion {
   }
 
   public TensionInlay getInlay(TensionBundle tensionBundle) {
-    Map<Triad, Integer> total = CadenceStatic.getDatabase().of(myScore.keyMode).myTotal; // reference
+    Map<Triad, Integer> total = CadenceStatic.getDatabase().of(myScore.keyMode).myTotal(); // reference
     ChordTranslator chordReverse = new ChordTranslator(triadFormat, IntrinsicFormat.ABSOLUTE);
     TensionInlay tensionInlay = new TensionInlay(myScore, beg, end);
     TensionReceiver tensionReceiver = new TensionReceiver() {

@@ -122,7 +122,7 @@ public final class CadenceRow extends AbstractRow {
       Triad myPrev = null;
       for (Triad triad : list) {
         if (myPrev != null) {
-          int value = scoreModel.getCadenceSheaf().bivariateMap.get(myPrev, triad);
+          int value = scoreModel.getCadenceSheaf().bivariateMap().get(myPrev, triad);
           String myLabel = "" + value;
           int piy = (dimension.height - fontMetrics.stringWidth(myLabel)) / 2; // + 1
           graphics.drawString(myLabel, piy, pix);

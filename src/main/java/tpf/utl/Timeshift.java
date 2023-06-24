@@ -7,7 +7,8 @@ import eng.Voice;
 import sys.mat.MapOperations;
 import tpf.dep.Score;
 
-public class Timeshift {
+public enum Timeshift {
+  ;
   /** shifts all torrents in voice by ticks
    * 
    * @param myVoice

@@ -34,7 +34,6 @@ import tpf.gui.Textures;
 import tpf.plg.AbstractPlugin;
 import tpf.plg.Plugin;
 import tpf.utl.Duplicates;
-import tpf.utl.ExploreExternal;
 import tpf.utl.ext.LameBatch;
 import usr.vid.WavUtils;
 
@@ -180,7 +179,7 @@ public class TagMenu extends StandardMenu {
         jMenuItem.addActionListener(actionEvent -> {
           File file = Exports.getImageFile(tagModel.sourceTag + "." + getDateFormat().format(new Date()) + "." + myExtension);
           ImageExport.of(file, abstractPlugin.getViewportImage());
-          ExploreExternal.navigateTo(file);
+          GlobalSwitch.navigateTo(file);
         });
         jMenu.add(jMenuItem);
       }
@@ -197,7 +196,7 @@ public class TagMenu extends StandardMenu {
             File file = Exports.getImageFile(tagModel.sourceTag + "_" + plugin + "." + myExtension);
             ImageExport.of(file, Offscreen.scoreView( //
                 manager, score, abstractPlugin.abstractFrame.zoom, plugin, beg.get(), score.ticks(), true));
-            ExploreExternal.navigateTo(file);
+            GlobalSwitch.navigateTo(file);
           }
         });
         jMenu.add(jMenuItem);
@@ -210,7 +209,7 @@ public class TagMenu extends StandardMenu {
           if (beg.isPresent()) {
             File file = Exports.getImageFile(tagModel.sourceTag + "_" + Plugin.Macro + "." + myExtension);
             ImageExport.of(file, Offscreen.macroView(score, 0, Plugin.Macro));
-            ExploreExternal.navigateTo(file);
+            GlobalSwitch.navigateTo(file);
           }
         });
         jMenu.add(jMenuItem);

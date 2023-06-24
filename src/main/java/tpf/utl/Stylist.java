@@ -15,7 +15,8 @@ import sys.mat.IntRange;
 import sys.mat.Ratio;
 import tpf.dep.Score;
 
-public class Stylist {
+public enum Stylist {
+  ;
   public static void defaultStyle(Score myScore) {
     Map<Clef, List<Integer>> myMap = new EnumMap<>(Clef.class);
     // ---

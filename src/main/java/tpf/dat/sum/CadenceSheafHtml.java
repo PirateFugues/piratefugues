@@ -37,7 +37,7 @@ class CadenceSheafHtml {
     File indexFile = new File(directory, "index.html");
     HtmlUtf8.index(indexFile, getClass().getSimpleName(), "cols=\"200,*\"", "menu.html", "menu", firstFilename(), "main");
     try (HtmlUtf8 menuUtf8 = HtmlUtf8.page(new File(directory, "menu.html"))) {
-      menuUtf8.append("<h2>" + cadenceSheaf.sheafFormat.keyMode + "</h2>\n");
+      menuUtf8.append("<h2>" + cadenceSheaf.sheafFormat().keyMode + "</h2>\n");
       // ---
       {
         File myFile = transitionPage();
@@ -61,7 +61,7 @@ class CadenceSheafHtml {
         menuUtf8.append("<tr>");
         menuUtf8.append("<td>" + unicodeChords.format(myTriad));
         menuUtf8.append("<td>" + hyperlink(myTriad));
-        menuUtf8.append("<td>" + cadenceSheaf.myTotal.get(myTriad));
+        menuUtf8.append("<td>" + cadenceSheaf.myTotal().get(myTriad));
         menuUtf8.append("</tr>\n");
       }
       menuUtf8.append("</table>");
@@ -74,8 +74,8 @@ class CadenceSheafHtml {
   }
 
   private File cadencePage(String myName, String _beg, String _end) {
-    Triad myBeg = cadenceSheaf.sheafFormat.getTriad(_beg);
-    Triad myEnd = cadenceSheaf.sheafFormat.getTriad(_end);
+    Triad myBeg = cadenceSheaf.sheafFormat().getTriad(_beg);
+    Triad myEnd = cadenceSheaf.sheafFormat().getTriad(_end);
     File file = new File(directory, "cadence_" + myName + ".html");
     try (HtmlUtf8 menuUtf8 = HtmlUtf8.page(file)) {
       menuUtf8.append("<table border=2>");
@@ -96,13 +96,13 @@ class CadenceSheafHtml {
     try (HtmlUtf8 myMenuUtf8 = HtmlUtf8.page(myFile)) {
       myMenuUtf8.append("<table border=0>");
       TriadFormat myTriadFormat = new ChromaticFormat(KeySignature.C, new ChromaticUnicode());
-      List<TriadTransition> myList = new ArrayList<>(cadenceSheaf.transitionMap.keySet());
-      Collections.sort(myList, MapComparator.integerReverse(cadenceSheaf.transitionMap));
+      List<TriadTransition> myList = new ArrayList<>(cadenceSheaf.transitionMap().keySet());
+      Collections.sort(myList, MapComparator.integerReverse(cadenceSheaf.transitionMap()));
       for (TriadTransition myTriadTransition : myList) {
         myMenuUtf8.append("<tr>");
         myMenuUtf8.append("<td>" + myTriadTransition.toString() + "\n");
         myMenuUtf8.append("<td>" + myTriadTransition.toString(myTriadFormat) + "\n");
-        myMenuUtf8.append("<td>" + cadenceSheaf.transitionMap.get(myTriadTransition) + "\n");
+        myMenuUtf8.append("<td>" + cadenceSheaf.transitionMap().get(myTriadTransition) + "\n");
         myMenuUtf8.append("</tr>");
       }
       myMenuUtf8.append("</table>");
@@ -117,12 +117,12 @@ class CadenceSheafHtml {
         htmlUtf8.append("<tr>");
         {
           htmlUtf8.append("<td>");
-          List<Triad> myList = new ArrayList<>(cadenceSheaf.bivariateMap.keySet());
-          Collections.sort(myList, MapComparator.integerReverse(cadenceSheaf.bivariateMap.getColumnMap(myCenter, myList)));
+          List<Triad> myList = new ArrayList<>(cadenceSheaf.bivariateMap().keySet());
+          Collections.sort(myList, MapComparator.integerReverse(cadenceSheaf.bivariateMap().getColumnMap(myCenter, myList)));
           htmlUtf8.append("<table border=0>");
           htmlUtf8.append("<tr><th colspan=3>preceeded by:\n");
           for (Triad myPrev : myList) {
-            int myInt = cadenceSheaf.bivariateMap.get(myPrev, myCenter);
+            int myInt = cadenceSheaf.bivariateMap().get(myPrev, myCenter);
             if (0 < myInt) {
               htmlUtf8.append("<tr>");
               htmlUtf8.append("<td>" + unicodeChords.format(myPrev));
@@ -141,12 +141,12 @@ class CadenceSheafHtml {
         }
         {
           htmlUtf8.append("<td>");
-          List<Triad> myList = new ArrayList<>(cadenceSheaf.bivariateMap.keySet());
-          Collections.sort(myList, MapComparator.integerReverse(cadenceSheaf.bivariateMap.getRowMap(myCenter, myList)));
+          List<Triad> myList = new ArrayList<>(cadenceSheaf.bivariateMap().keySet());
+          Collections.sort(myList, MapComparator.integerReverse(cadenceSheaf.bivariateMap().getRowMap(myCenter, myList)));
           htmlUtf8.append("<table border=0>");
           htmlUtf8.append("<tr><th colspan=3>followed by:");
           for (Triad myNext : myList) {
-            int myInt = cadenceSheaf.bivariateMap.get(myCenter, myNext);
+            int myInt = cadenceSheaf.bivariateMap().get(myCenter, myNext);
             if (0 < myInt) {
               htmlUtf8.append("<tr>");
               htmlUtf8.append("<td>" + unicodeChords.format(myNext));
@@ -164,7 +164,7 @@ class CadenceSheafHtml {
 
   private String hyperlink(Triad myTriad) {
     return "<a href='" + toFilename(myTriad) + "' target='main' title='" + englishChords.format(myTriad) + " = " + verbatimChords.format(myTriad) + "'>"
-        + cadenceSheaf.sheafFormat.format(myTriad) + "</a>";
+        + cadenceSheaf.sheafFormat().format(myTriad) + "</a>";
   }
 
   private static String toFilename(Triad myTriad) {

@@ -17,6 +17,7 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.chq.IntegerQ;
+import eng.AlgebraicTick;
 import eng.Division;
 import eng.TriadFormat;
 import tpf.dep.Score;

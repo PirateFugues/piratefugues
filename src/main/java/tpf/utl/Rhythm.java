@@ -13,7 +13,8 @@ import tpf.eng.mus.ScoreJoint;
 import tpf.eng.mus.ScoreJoint1;
 import tpf.eng.mus.ScoreMerge;
 
-public class Rhythm {
+public enum Rhythm {
+  ;
   private static int relax(NavigableMap<Integer, Joint> myNavigableMap, int beg, int end, int index, Division myDivision) {
     int myInt = 0;
     int delta = myDivision.valueAtSafe(index);

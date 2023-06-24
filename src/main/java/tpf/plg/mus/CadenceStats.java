@@ -35,12 +35,12 @@ class CadenceStats {
         graphics.setColor(color);
         int pix = 0;
         for (Triad triad : list) {
-          int myInt = (int) (3 * Math.log(1 + cadenceSheaf.myTotal.get(triad)));
+          int myInt = (int) (3 * Math.log(1 + cadenceSheaf.myTotal().get(triad)));
           graphics.fillRect(pix, dimension.height - myInt, step, myInt);
           pix += step;
         }
         graphics.setColor(Colors.alpha192(Color.blue));
-        String string = "" + cadenceSheaf.myTotal.get(list.get(0));
+        String string = "" + cadenceSheaf.myTotal().get(list.get(0));
         FontMetrics fontMetrics = graphics.getFontMetrics();
         int wid = (dimension.width - fontMetrics.stringWidth(string));
         graphics.drawString(string, wid, 10);
@@ -55,7 +55,7 @@ class CadenceStats {
           graphics.setColor(color);
           int pix = 0;
           for (Triad triad : cadenceSeparate.labelList()) {
-            int myInt = (int) (3 * Math.log(1 + cadenceSeparate.myTotal.get(triad)));
+            int myInt = (int) (3 * Math.log(1 + cadenceSeparate.myTotal().get(triad)));
             graphics.drawLine(pix, dimension.height - myInt, pix + step, dimension.height - myInt);
             pix += step;
           }

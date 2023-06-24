@@ -14,7 +14,8 @@ import tpf.dep.Score;
 import tpf.eng.mus.ScoreArrays;
 
 // ??? many functions require 5, 7
-public class StaticDivision {
+public enum StaticDivision {
+  ;
   // ??? redundant to SA ?
   private static NavigableMap<Integer, Integer> getHitCount(ScoreArray myScoreArray) {
     // myScoreArray.getHitEntries().stream() //

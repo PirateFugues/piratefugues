@@ -19,7 +19,8 @@ import tpf.dep.Score;
 import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.VoiceBuffer;
 
-public class Duplicates {
+public enum Duplicates {
+  ;
   public static boolean hasEmptyVoice(Score myScore) {
     return myScore.voices.stream().filter(myVoice -> myVoice.navigableMap.isEmpty()).findAny().isPresent();
   }

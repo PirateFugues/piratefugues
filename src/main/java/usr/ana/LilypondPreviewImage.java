@@ -4,13 +4,13 @@ package usr.ana;
 import java.io.File;
 
 import ch.alpine.tensor.Scalar;
+import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dep.Score;
 import tpf.enc.ExportOptions;
 import tpf.enc.LilypondFormat;
-import tpf.utl.ExploreExternal;
 import tpf.utl.ext.Lilypond;
 
 /** renders first system
@@ -57,6 +57,6 @@ class LilypondPreviewImage {
     Tag myTag = Tag.findByTitle("bwv0853_2");
     Score myScore = ScoreIO.read(myTag);
     LilypondPreviewImage myLilypondPreview = new LilypondPreviewImage(myTag.title, myScore, ExportOptions.natural(myScore));
-    ExploreExternal.navigateTo(myLilypondPreview.myPreviewPng);
+    GlobalSwitch.navigateTo(myLilypondPreview.myPreviewPng);
   }
 }
