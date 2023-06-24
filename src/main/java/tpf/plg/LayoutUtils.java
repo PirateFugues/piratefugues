@@ -15,7 +15,8 @@ import javax.swing.SwingConstants;
 
 import eng.gui.ComponentFactory;
 
-public class LayoutUtils {
+public enum LayoutUtils {
+  ;
   public static Component getSeparator() {
     return new JLabel("   ");
   }

@@ -5,6 +5,5 @@ public enum BundleInfo {
   NONE, //
   TANGENTS, //
   TRACKING, //
-  EXCHANGE, //
-  ;
+  EXCHANGE;
 }
