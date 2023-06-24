@@ -320,7 +320,7 @@ public class Tower {
     if (list != null) {
       // TODO TPF remove
       TriadFormat triadFormat = new ChromaticFormat(KeySignature.C, new ChromaticAscii());
-      list.stream().map(myTriad -> triadFormat.format(myTriad) + " ").forEach(System.out::print);
+      list.stream().map(triad -> triadFormat.format(triad) + " ").forEach(System.out::print);
       System.out.println("");
     }
     cadenceFilter = list;

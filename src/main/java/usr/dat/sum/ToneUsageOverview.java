@@ -45,10 +45,10 @@ public class ToneUsageOverview extends OverviewHtml {
   Map<KeySignature, List<DiatonicEntry>> myTotal = new EnumMap<>(KeySignature.class);
   Map<KeySignature, List<DiatonicEntry>> myLocal = new EnumMap<>(KeySignature.class);
 
-  static void add(Map<KeySignature, List<DiatonicEntry>> myMap, KeySignature myKeySignature, DiatonicEntry myDiatonicEntry) {
-    if (!myMap.containsKey(myKeySignature))
-      myMap.put(myKeySignature, new LinkedList<>());
-    myMap.get(myKeySignature).add(myDiatonicEntry);
+  static void add(Map<KeySignature, List<DiatonicEntry>> myMap, KeySignature keySignature, DiatonicEntry diatonicEntry) {
+    if (!myMap.containsKey(keySignature))
+      myMap.put(keySignature, new LinkedList<>());
+    myMap.get(keySignature).add(diatonicEntry);
   }
 
   @Override
@@ -73,8 +73,8 @@ public class ToneUsageOverview extends OverviewHtml {
 
   void dumpMap(Map<KeySignature, List<DiatonicEntry>> myMap) {
     for (Entry<KeySignature, List<DiatonicEntry>> myEntry : myMap.entrySet()) {
-      KeySignature myKeySignature = myEntry.getKey();
-      append("<h1>" + myKeySignature.toString() + " " + myKeySignature.getAccidentalsUnicode() + "</h1>\n");
+      KeySignature keySignature = myEntry.getKey();
+      append("<h1>" + keySignature.toString() + " " + keySignature.getAccidentalsUnicode() + "</h1>\n");
       append("<table border=1>\n");
       append("<tr><td>");
       for (Tone myTone : QuintenZirkel.tones())
@@ -86,7 +86,7 @@ public class ToneUsageOverview extends OverviewHtml {
         append("<acronym title='" + myDiatonicEntry.myString.replace('\'', ' ') + "'>" + myDiatonicEntry.tag + "</acronym>\n");
         for (Tone myTone : QuintenZirkel.tones()) {
           int myInt = myDiatonicEntry.map.get(myTone);
-          String myString = myKeySignature.diatonicScale().containsTone(myTone) ? " bgcolor='#a0ffa0'>" : ">";
+          String myString = keySignature.diatonicScale().containsTone(myTone) ? " bgcolor='#a0ffa0'>" : ">";
           append("<td" + myString + (0 < myInt ? "" + myInt : ""));
         }
         append("</tr>\n");

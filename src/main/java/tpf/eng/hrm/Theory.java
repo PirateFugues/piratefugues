@@ -67,11 +67,11 @@ public class Theory implements Iterable<Chord> {
   }
 
   public Collection<Chord> getMusthave(Collection<Natur> set) { // function only used once
-    return collection.stream().filter(myChord -> myChord.triad.set.containsAll(set)).collect(Collectors.toList());
+    return collection.stream().filter(chord -> chord.triad.set.containsAll(set)).collect(Collectors.toList());
   }
 
   public Collection<Chord> getCovering(Collection<Natur> set) { // function only used once
-    return collection.stream().filter(myChord -> myChord.covering.containsAll(set)).collect(Collectors.toList());
+    return collection.stream().filter(chord -> chord.covering.containsAll(set)).collect(Collectors.toList());
   }
 
   @Override

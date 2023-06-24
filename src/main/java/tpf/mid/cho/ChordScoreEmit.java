@@ -189,11 +189,11 @@ public class ChordScoreEmit {
       }
     }
     {
-      for (Entry<Integer, Triad> myEntry : myNavigableMap.entrySet()) {
-        int ticks = myEntry.getKey();
+      for (Entry<Integer, Triad> entry : myNavigableMap.entrySet()) {
+        int ticks = entry.getKey();
         // Integer higher = myNavigableSet.higher(ticks);
-        Chord myChord = Theory.uniform.getChord(myEntry.getValue());
-        naturMap.get(ticks).addAll(myChord.triad.set);
+        Chord chord = Theory.uniform.getChord(entry.getValue());
+        naturMap.get(ticks).addAll(chord.triad.set);
       }
     }
     {

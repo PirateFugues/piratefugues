@@ -114,11 +114,11 @@ class NativeReader {
           score.voices.get(myScoreEntry.voice()).fbass.put(myScoreEntry.ticks(), myFiguredBass);
         } else //
         if (key.startsWith("Chord@")) {
-          Triad myTriad = Triad.fromString(value);
-          if (myTriad == null)
+          Triad triad = Triad.fromString(value);
+          if (triad == null)
             System.out.println("cannot parse to triad: " + value);
           else
-            score.triad.put(Integer.parseInt(key.substring(6)), myTriad);
+            score.triad.put(Integer.parseInt(key.substring(6)), triad);
         } else //
         if (key.startsWith("Hepta@")) {
           Hepta myHepta = Hepta.from(value);

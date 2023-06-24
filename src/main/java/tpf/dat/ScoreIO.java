@@ -2,7 +2,6 @@
 package tpf.dat;
 
 import java.io.File;
-import java.util.Collections;
 import java.util.List;
 
 import sys.Filename;
@@ -35,7 +34,7 @@ public class ScoreIO {
     if (encoding.equals(Encoding.MUSIC_XML) || encoding.equals(Encoding.MUSIC_XML)) {
       return null;
     }
-    return Collections.singletonList(read(encoding, file));
+    return List.of(read(encoding, file));
   }
 
   public static Score read(Encoding encoding, File file) { // throws Exception

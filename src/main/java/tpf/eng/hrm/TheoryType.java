@@ -5,15 +5,14 @@ import eng.KeyMode;
 import eng.KeySignature;
 
 public enum TheoryType {
-  uniform, //
-  adapted, //
-  ;
+  uniform,
+  adapted;
 
   // ---
-  public Theory getTheory(KeySignature myKeySignature, KeyMode myKeyMode) {
+  public Theory getTheory(KeySignature keySignature, KeyMode keyMode) {
     switch (this) {
     case adapted:
-      return Theory.getChromaticTheory(myKeySignature);
+      return Theory.getChromaticTheory(keySignature);
     default:
     }
     return Theory.uniform;

@@ -26,7 +26,7 @@ abstract class AdjacencyProjection { // TODO TPF only used in CadenceSheaf
     }
   }
 
-  public abstract void add(int ticks, Chord myChord);
+  public abstract void add(int ticks, Chord chord);
 
   public abstract void separator(int last, int ticks);
 }

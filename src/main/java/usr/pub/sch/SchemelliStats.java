@@ -41,13 +41,13 @@ class SchemelliStats {
   static final Manager manager = LocalStatic.getUserManager(SchemelliStats.class);
   static final Musedata smellis = Musedatas.of("Schemelli_Transcriptions");
   // ---
-  final KeySignature myKeySignature;
+  final KeySignature keySignature;
 
-  public SchemelliStats(KeySignature myKeySignature, Canon myCanon) {
-    this.myKeySignature = myKeySignature;
+  public SchemelliStats(KeySignature keySignature, Canon myCanon) {
+    this.keySignature = keySignature;
     Set<Harmony> myHarmonySet = EnumSet.of(Harmony.SUB1, Harmony.DOM0, Harmony.DOM1);
     Set<Natur> myNaturSet = myHarmonySet.stream() //
-        .map(myHarmony -> Natur.fromPitch(myKeySignature.tonic() + myHarmony.tonic())) //
+        .map(myHarmony -> Natur.fromPitch(keySignature.tonic() + myHarmony.tonic())) //
         .collect(Collectors.toCollection(() -> EnumSet.noneOf(Natur.class)));
     Conditioner.quickStaticBuild( //
         EnumSet.of(KeyMode.Ionian, KeyMode.Aeolian, KeyMode.Dorian), //
@@ -57,7 +57,7 @@ class SchemelliStats {
   }
 
   void feed(Tag tag, Score myScore) {
-    if (myScore.keySignature != myKeySignature)
+    if (myScore.keySignature != keySignature)
       throw new RuntimeException("keysign mismatch");
     // ---
     Manager myManager2 = new Manager();
@@ -128,12 +128,12 @@ class SchemelliStats {
     Canon myCanon;
     // myCanon = Canon.load("Voices4Tiny");
     myCanon = Canon.load(CanonConstants.Voices4Bach);
-    final KeySignature myKeySignature = KeySignature.Eb;
-    SchemelliStats mySchemelliStats = new SchemelliStats(myKeySignature, myCanon);
+    final KeySignature keySignature = KeySignature.Eb;
+    SchemelliStats mySchemelliStats = new SchemelliStats(keySignature, myCanon);
     final List<Tag> myList = smellis.getTagList();
     for (Tag tag : myList) {
       Score score = ScoreIO.read(tag);
-      if (score.keySignature == mySchemelliStats.myKeySignature)
+      if (score.keySignature == mySchemelliStats.keySignature)
         mySchemelliStats.feed(tag, score);
     }
   }

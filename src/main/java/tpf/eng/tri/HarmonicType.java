@@ -38,7 +38,7 @@ public class HarmonicType {
     map.put(triad, myInt);
   }
 
-  public Integer getType(Triad myTriad) {
-    return map.get(myTriad);
+  public Integer getType(Triad triad) {
+    return map.get(triad);
   }
 }

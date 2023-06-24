@@ -76,9 +76,9 @@ public class ConditionerBuild extends CachedVisitor {
         // ---
         Transpose transposeFinal = null;
         for (Transpose myTranspose : Transpose.getValid(pitch_delta, score.keySignature.type(), ScoreOps.getTones(score))) {
-          KeySignature myKeySignature = myTranspose.keySignature(score.keySignature);
+          KeySignature keySignature = myTranspose.keySignature(score.keySignature);
           // System.out.print(String.format("%2s -> %2s %3d", myScore.myKeySignature.toString(), myKeySignature, delta_sum + pitch_delta));
-          if (myKeySignature.type() == TpfStatics.invert(natur))
+          if (keySignature.type() == TpfStatics.invert(natur))
             transposeFinal = myTranspose;
         }
         if (transposeFinal != null) {

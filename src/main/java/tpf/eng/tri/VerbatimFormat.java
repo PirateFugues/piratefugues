@@ -15,9 +15,9 @@ public class VerbatimFormat extends TriadFormat {
       put(triad, getString(keySignature, triad.list));
   }
 
-  public static String getString(KeySignature myKeySignature, Collection<Natur> myCollection) {
-    return myCollection.stream() //
-        .map(myNatur -> myKeySignature.chromaticScale().map().get(myNatur).toIvoryAccidentalString()) //
+  public static String getString(KeySignature keySignature, Collection<Natur> collection) {
+    return collection.stream() //
+        .map(myNatur -> keySignature.chromaticScale().map().get(myNatur).toIvoryAccidentalString()) //
         .collect(Collectors.toList()) //
         .toString().replace(" ", "");
   }

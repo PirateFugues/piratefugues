@@ -13,19 +13,19 @@ class AmbienceEmitter extends ChordEmitter {
   private int beg; // initialized in super.constructor by calling finish()
   private Set<Natur> myTodo; // initialized in super.constructor by calling finish()
 
-  AmbienceEmitter(Chord myChord) {
-    super(myChord);
+  AmbienceEmitter(Chord chord) {
+    super(chord);
   }
 
   @Override
-  public Integer digest(int ticks, Set<Natur> mySet) {
-    if (sustains(mySet)) {
+  public Integer digest(int ticks, Set<Natur> set) {
+    if (sustains(set)) {
       if (!isStarted) {
         isStarted = true;
         beg = ticks;
         myTodo.addAll(chord.triad.set);
       }
-      myTodo.removeAll(mySet);
+      myTodo.removeAll(set);
     } else {
       if (isStarted) {
         isStarted = false;
@@ -45,12 +45,12 @@ class AmbienceEmitter extends ChordEmitter {
     return myInteger;
   }
 
-  /** @param mySet
+  /** @param set
    * @return true if mySet contains at least one of musthave and is subset of covering */
-  private boolean sustains(Set<Natur> mySet) {
-    for (Natur myNatur : mySet)
+  private boolean sustains(Set<Natur> set) {
+    for (Natur myNatur : set)
       if (chord.triad.set.contains(myNatur))
-        return chord.covering.containsAll(mySet);
+        return chord.covering.containsAll(set);
     return false;
   }
 }

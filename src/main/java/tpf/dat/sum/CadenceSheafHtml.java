@@ -57,11 +57,11 @@ class CadenceSheafHtml {
       // ---
       menuUtf8.append("<table>");
       menuUtf8.append("<tr><th colspan=2>total\n");
-      for (Triad myTriad : cadenceSheaf.labelList()) {
+      for (Triad triad : cadenceSheaf.labelList()) {
         menuUtf8.append("<tr>");
-        menuUtf8.append("<td>" + unicodeChords.format(myTriad));
-        menuUtf8.append("<td>" + hyperlink(myTriad));
-        menuUtf8.append("<td>" + cadenceSheaf.myTotal().get(myTriad));
+        menuUtf8.append("<td>" + unicodeChords.format(triad));
+        menuUtf8.append("<td>" + hyperlink(triad));
+        menuUtf8.append("<td>" + cadenceSheaf.myTotal().get(triad));
         menuUtf8.append("</tr>\n");
       }
       menuUtf8.append("</table>");
@@ -82,7 +82,7 @@ class CadenceSheafHtml {
       CadenceResultSet myCadenceCollection = cadenceSheaf.fromTo(myBeg, myEnd, CadenceSheaf.maxlength);
       for (List<Triad> myList : myCadenceCollection.getLists()) {
         menuUtf8.append("<tr><td>");
-        myList.forEach(myTriad -> menuUtf8.append(hyperlink(myTriad) + "&nbsp;&nbsp;"));
+        myList.forEach(triad -> menuUtf8.append(hyperlink(triad) + "&nbsp;&nbsp;"));
         menuUtf8.append("<td>" + myCadenceCollection.get(myList) + "\n");
         menuUtf8.append("</tr>");
       }

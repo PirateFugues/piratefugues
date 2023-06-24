@@ -89,24 +89,24 @@ public class DiatoneCombinedStats extends Overview {
     Score score = ScoreIO.read(tag);
     if (score.keySignature.equals(KeySignature.C))
       if (score.isKeyModeValid) {
-        KeySignature myKeySignature = score.keySignature;
-        KeyMode myKeyMode = score.keyMode;
-        HeptaCoverage myHeptaCoverage = new HeptaCoverage(score);
-        ScoreChords myScoreChords = ScoreChords.instance(TheoryType.uniform.getTheory(score.keySignature, score.keyMode)).updateCoverage(score);
-        CoverageBundle myCoverageBundle = new CoverageBundle(myScoreChords);
+        KeySignature keySignature = score.keySignature;
+        KeyMode keyMode = score.keyMode;
+        HeptaCoverage heptaCoverage = new HeptaCoverage(score);
+        ScoreChords scoreChords = ScoreChords.instance(TheoryType.uniform.getTheory(score.keySignature, score.keyMode)).updateCoverage(score);
+        CoverageBundle coverageBundle = new CoverageBundle(scoreChords);
         {
-          NavigableMap<Integer, Triad> myNavigableMap = myCoverageBundle.projectOnsets();
-          if (!spec.containsKey(myKeyMode))
-            spec.put(myKeyMode, new DiatoneStats(0));
-          final DiatoneStats myDiatoneStats = spec.get(myKeyMode);
+          NavigableMap<Integer, Triad> myNavigableMap = coverageBundle.projectOnsets();
+          if (!spec.containsKey(keyMode))
+            spec.put(keyMode, new DiatoneStats(0));
+          final DiatoneStats myDiatoneStats = spec.get(keyMode);
           // ---
           Hepta myPrev = null;
-          for (Entry<Integer, Hepta> myEntry : myHeptaCoverage.navigableMap.entrySet()) {
-            Hepta myEntryValue = myEntry.getValue().diatonicTranspose(-myKeySignature.type());
+          for (Entry<Integer, Hepta> myEntry : heptaCoverage.navigableMap.entrySet()) {
+            Hepta myEntryValue = myEntry.getValue().diatonicTranspose(-keySignature.type());
             if (myPrev != null)
               myDiatoneStats.myTransition.incr(myPrev, myEntryValue);
             int ticks = myEntry.getKey();
-            IntRange myTicksRange = myHeptaCoverage.getTicksRange(ticks);
+            IntRange myTicksRange = heptaCoverage.getTicksRange(ticks);
             for (Entry<Integer, Triad> mySubEntry : myNavigableMap.subMap(myTicksRange.min(), myTicksRange.max()).entrySet()) {
               Triad myString = mySubEntry.getValue();
               myDiatoneStats.myChordCount.incr(myEntryValue, myString);
@@ -116,18 +116,18 @@ public class DiatoneCombinedStats extends Overview {
         }
         {
           // TriadFormat myTriadFormat = new ChromaticFormat(myKeySignature, new ChromaticAscii());
-          NavigableMap<Integer, Triad> myNavigableMap = myCoverageBundle.projectOnsets();
-          if (!map.containsKey(myKeySignature, myKeyMode))
-            map.put(myKeySignature, myKeyMode, new DiatoneStats(myKeySignature.type()));
-          final DiatoneStats myDiatoneStats = map.get(myKeySignature, myKeyMode);
+          NavigableMap<Integer, Triad> myNavigableMap = coverageBundle.projectOnsets();
+          if (!map.containsKey(keySignature, keyMode))
+            map.put(keySignature, keyMode, new DiatoneStats(keySignature.type()));
+          final DiatoneStats myDiatoneStats = map.get(keySignature, keyMode);
           // ---
           Hepta myPrev = null;
-          for (Entry<Integer, Hepta> myEntry : myHeptaCoverage.navigableMap.entrySet()) {
+          for (Entry<Integer, Hepta> myEntry : heptaCoverage.navigableMap.entrySet()) {
             Hepta myEntryValue = myEntry.getValue();
             if (myPrev != null)
               myDiatoneStats.myTransition.incr(myPrev, myEntryValue);
             int ticks = myEntry.getKey();
-            IntRange myTicksRange = myHeptaCoverage.getTicksRange(ticks);
+            IntRange myTicksRange = heptaCoverage.getTicksRange(ticks);
             for (Entry<Integer, Triad> mySubEntry : myNavigableMap.subMap(myTicksRange.min(), myTicksRange.max()).entrySet()) {
               Triad myString = mySubEntry.getValue();
               myDiatoneStats.myChordCount.incr(myEntryValue, myString);

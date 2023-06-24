@@ -118,12 +118,12 @@ public class HeptaOverview extends CommonOverviewHtml {
     }
   }
 
-  private void tabulate(KeySignature myKeySignature, Map<Hepta, Integer> myMap, int total) {
-    List<Hepta> myList = new ArrayList<>(myMap.keySet());
-    Collections.sort(myList, MapComparator.integerReverse(myMap));
-    HeptaFormat myHeptaFormat = new ChromaticHeptaUnicode(myKeySignature.type());
+  private void tabulate(KeySignature keySignature, Map<Hepta, Integer> myMap, int total) {
+    List<Hepta> list = new ArrayList<>(myMap.keySet());
+    Collections.sort(list, MapComparator.integerReverse(myMap));
+    HeptaFormat heptaFormat = new ChromaticHeptaUnicode(keySignature.type());
     append("<table border=1>\n");
-    for (Hepta myHepta : myList) {
+    for (Hepta myHepta : list) {
       int myInt = Math.floorDiv(myMap.get(myHepta) * 100, total);
       if (0 < myInt) { // omit "noise"
         append("<tr>\n");
@@ -132,7 +132,7 @@ public class HeptaOverview extends CommonOverviewHtml {
         append("<td>");
         append(toUnicode(myHepta));
         append("<td>");
-        append(myHeptaFormat.format(myHepta));
+        append(heptaFormat.format(myHepta));
         append("<td>");
         if (!myHepta.isTraditional())
           append("!");

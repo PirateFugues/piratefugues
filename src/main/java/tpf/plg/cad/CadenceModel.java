@@ -51,7 +51,7 @@ public class CadenceModel {
   }
 
   public void buildMap() {
-    labelList = scoreModel.getCadenceSheaf().labelList().stream().map(myTriad -> fromKeySign0(myTriad)).collect(Collectors.toList());
+    labelList = scoreModel.getCadenceSheaf().labelList().stream().map(triad -> fromKeySign0(triad)).collect(Collectors.toList());
     // ---
     chordSelector.setSelection(labelList);
   }
@@ -115,7 +115,7 @@ public class CadenceModel {
   private void updateCadence(CadenceResultSet cadenceResultSet, Function<Triad, Triad> function) {
     int index = 0;
     for (List<Triad> list : cadenceResultSet.getLists()) {
-      vector.get(index).setCadence(list.stream().map(myTriad -> function.apply(myTriad)).collect(Collectors.toList()), cadenceResultSet.get(list));
+      vector.get(index).setCadence(list.stream().map(triad -> function.apply(triad)).collect(Collectors.toList()), cadenceResultSet.get(list));
       ++index;
       if (vector.size() <= index)
         break;

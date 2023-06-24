@@ -38,7 +38,7 @@ public class MomentumReport {
     // ---
     File myIndex = new File(root, "index.html");
     HtmlUtf8.index(myIndex, getClass().getSimpleName(), "cols='200,*'", "menu.html", "menu", "main.html", "main");
-    List<Momentum> list = Triad.all().stream().map(myTriad -> new Momentum(Collections.singletonList(myTriad))).collect(Collectors.toList());
+    List<Momentum> list = Triad.all().stream().map(triad -> new Momentum(List.of(triad))).collect(Collectors.toList());
     {
       Momentum prev = null;
       for (Momentum next : list) {

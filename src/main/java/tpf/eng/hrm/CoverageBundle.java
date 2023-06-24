@@ -73,25 +73,25 @@ public class CoverageBundle implements Serializable {
   // }
   /** joins adjacent identical map entries to interval entry
    * 
-   * @param triad
+   * @param triadMap
    * @return */
-  public static CoverageBundle fromChords(NavigableMap<Integer, Triad> triad) {
+  public static CoverageBundle fromChords(NavigableMap<Integer, Triad> triadMap) {
     ScoreChords scoreChords = ScoreChords.ambience(Theory.uniform);
-    if (!triad.isEmpty()) {
-      Integer ticks = triad.firstKey();
+    if (!triadMap.isEmpty()) {
+      Integer ticks = triadMap.firstKey();
       while (Objects.nonNull(ticks)) {
-        Triad myTriad = triad.get(ticks);
+        Triad triad = triadMap.get(ticks);
         int count = ticks + 1;
-        while (triad.containsKey(count) && triad.get(count).equals(myTriad))
+        while (triadMap.containsKey(count) && triadMap.get(count).equals(triad))
           ++count;
-        Chord chord = Theory.uniform.getChord(myTriad);
+        Chord chord = Theory.uniform.getChord(triad);
         if (scoreChords.map.containsKey(chord)) {
           scoreChords.map.get(chord).navigableMap.put(ticks, count);
         } else {
           System.out.println("chord not in map: " + chord);
           break;
         }
-        ticks = triad.higherKey(count - 1);
+        ticks = triadMap.higherKey(count - 1);
       }
     }
     return new CoverageBundle(scoreChords);

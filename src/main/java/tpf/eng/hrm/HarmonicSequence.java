@@ -18,12 +18,12 @@ public class HarmonicSequence implements Serializable {
   /** only for faster searching */
   private final Map<Triad, NavigableSet<Integer>> map = new HashMap<>();
 
-  void add(Triad myTriad) {
-    if (list.isEmpty() || !list.get(list.size() - 1).equals(myTriad)) {
-      if (!map.containsKey(myTriad))
-        map.put(myTriad, new TreeSet<>());
-      map.get(myTriad).add(list.size());
-      list.add(myTriad);
+  void add(Triad triad) {
+    if (list.isEmpty() || !list.get(list.size() - 1).equals(triad)) {
+      if (!map.containsKey(triad))
+        map.put(triad, new TreeSet<>());
+      map.get(triad).add(list.size());
+      list.add(triad);
     }
   }
 

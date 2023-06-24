@@ -3,7 +3,7 @@ package tpf.plg.fug;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.Collections;
+import java.util.List;
 
 import javax.swing.JButton;
 import javax.swing.JToolBar;
@@ -36,7 +36,7 @@ public class FugalPlugin extends StackPlugin {
     // ---
     for (VoiceModel voiceModel : scoreModel.voiceModelList) {
       addAbstractRow(new FugalHeaderRow(voiceModel, scoreModel.fugalBuilder));
-      addAbstractRow(new FugalRow(Collections.singletonList(voiceModel), getStackBuilder()));
+      addAbstractRow(new FugalRow(List.of(voiceModel), getStackBuilder()));
     }
     addAbstractRow(new FugalBuilderRow(scoreModel.fugalBuilder));
   }

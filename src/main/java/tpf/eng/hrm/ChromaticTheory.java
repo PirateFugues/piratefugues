@@ -90,15 +90,15 @@ class ChromaticTheory implements AbstractTheory {
   // ---
   final int tonic;
 
-  ChromaticTheory(KeySignature myKeySignature) {
-    tonic = myKeySignature.tonic();
+  ChromaticTheory(KeySignature keySignature) {
+    tonic = keySignature.tonic();
   }
 
-  private Chord createChord(Triad myRef, Triad myTriad) {
+  private Chord createChord(Triad myRef, Triad triad) {
     final String myString = formatC.format(myRef);
     final int index = listC.indexOf(myString);
-    Collection<Natur> myCollection = EnumSet.copyOf(myTriad.set);
-    Collection<Natur> myTolerance = EnumSet.copyOf(myTriad.set); // TODO TPF not used
+    Collection<Natur> myCollection = EnumSet.copyOf(triad.set);
+    Collection<Natur> myTolerance = EnumSet.copyOf(triad.set); // TODO TPF not used
     for (Natur myNatur : Natur.values()) {
       int prc = naturC[index][myNatur.ordinal()];
       if (20 < prc)
@@ -106,7 +106,7 @@ class ChromaticTheory implements AbstractTheory {
       if (2 < prc)
         myTolerance.add(myNatur.ascend(tonic));
     }
-    return new Chord(myTriad, myCollection);
+    return new Chord(triad, myCollection);
   }
 
   @Override

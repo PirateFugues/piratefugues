@@ -28,7 +28,7 @@ class ZipFormat extends AbstractFormat implements DiatonicPrecision {
    * @param excludeCommon to exclude notes of chords that already exist at the same time in score
    * @return score with notes of myScore as well as notes of chords */
   static Score ensembleCopy(Score score, int channel, int velocity) {
-    Score clone = score.cloneScore(); // myKeySignature.myChromaticScale.transposeCopy(myScore, 0);
+    Score clone = score.cloneScore();
     clone.voices.addAll(ChordScoreEmit.accompaniment( //
         clone, VirtualStudios.getDefault().createChordScore(), false, velocity).voices);
     return clone;

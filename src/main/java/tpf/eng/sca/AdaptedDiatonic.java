@@ -45,9 +45,9 @@ public class AdaptedDiatonic extends HeptatonicScale { // TODO TPF class misnome
     return TokenStream.of(string).map(Tone::from).collect(Collectors.toSet());
   }
 
-  public static void test(KeySignature myKeySignature, String myString) {
+  public static void test(KeySignature keySignature, String string) {
     try {
-      create(myKeySignature.diatonicScale(), setFromString(myString).stream()).printToneTable();
+      create(keySignature.diatonicScale(), setFromString(string).stream()).printToneTable();
     } catch (Exception exception) {
       exception.printStackTrace();
     }

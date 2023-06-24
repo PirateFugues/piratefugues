@@ -135,14 +135,14 @@ public class HarmonyOverview extends CommonOverviewHtml {
     appendln("<font color='#404040'>");
     Chord myPrev = null;
     for (Entry<Integer, Chord> myEntry : myNavigableMap.entrySet()) {
-      Chord myChord = myEntry.getValue();
-      if (myPrev == null || !myChord.equals(myPrev)) {
-        Integer myInteger = myHarmonicType.getType(myChord.triad);
+      Chord chord = myEntry.getValue();
+      if (myPrev == null || !chord.equals(myPrev)) {
+        Integer myInteger = myHarmonicType.getType(chord.triad);
         Color myColor = HuePalette.LUMA.getColor(myInteger == null ? 6 : myInteger, 0.4, 1, 1);
         append(String.format("<span style='background-color: %s'>", HtmlUtf8.color(myColor)));
-        append(myChordFormat.format(myChord.triad));
+        append(myChordFormat.format(chord.triad));
         appendln("</span>");
-        myPrev = myChord;
+        myPrev = chord;
       }
     }
     appendln("</font>");

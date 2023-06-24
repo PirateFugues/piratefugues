@@ -212,7 +212,7 @@ class ConditionerGrid extends PanelGrid {
           // myScoreModel.requestTickedRepaint();
         });
         spinnerLabel.setValue(projectionAttributes.handling_threshold);
-        spinnerLabel.addToComponent(jPanel,  toolTip);
+        spinnerLabel.addToComponent(jPanel, toolTip);
       }
     }
     {

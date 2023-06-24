@@ -82,12 +82,12 @@ class ChordNoteStatistic {
             throw new RuntimeException();
           }
           ChordCoverage myChordCoverage = myList.get(0);
-          Triad myTriad = myChordCoverage.getChord().triad;
-          map.put(myTriad, map.containsKey(myTriad) ? map.get(myTriad) + 1 : 1);
+          Triad triad = myChordCoverage.getChord().triad;
+          map.put(triad, map.containsKey(triad) ? map.get(triad) + 1 : 1);
           for (Entry<ScoreEntry, Natur> myEntry : myNoteMap.subMap(ScoreEntry.ticksMark(myInt), ScoreEntry.ticksMark(hi)).entrySet()) {
             // int ticks = myEntry.getKey().ticks;
             Natur myNatur = myEntry.getValue();
-            bivariateMap.put(myTriad, myNatur, bivariateMap.get(myTriad, myNatur) + 1);
+            bivariateMap.put(triad, myNatur, bivariateMap.get(triad, myNatur) + 1);
           }
         }
         // System.out.println(myChord + " " + .size());
@@ -107,28 +107,28 @@ class ChordNoteStatistic {
       StringBuilder myStringBuffer = new StringBuilder();
       myStringBuffer.append("{");
       myNameBuffer.append("{");
-      for (Triad myTriad : Triad.values()) {
+      for (Triad triad : Triad.values()) {
         boolean myBoolean = true;
         for (ChordNoteStatistic myChordNoteStatistic : myList) {
           myHtmlUtf8.append("<tr>\n");
           if (myBoolean) {
             myHtmlUtf8.append("<th rowspan=" + myList.size() + ">\n");
-            myHtmlUtf8.append(myChromaticFormat.format(myTriad));
+            myHtmlUtf8.append(myChromaticFormat.format(triad));
             // myBoolean = false;
           }
           myHtmlUtf8.append("<th>\n");
-          final String myName = myChordNoteStatistic.triadFormat.format(myTriad);
+          final String myName = myChordNoteStatistic.triadFormat.format(triad);
           myHtmlUtf8.append(myName);
           myHtmlUtf8.append("<td>\n");
-          final int sum = myChordNoteStatistic.map.containsKey(myTriad) ? myChordNoteStatistic.map.get(myTriad) : 0;
+          final int sum = myChordNoteStatistic.map.containsKey(triad) ? myChordNoteStatistic.map.get(triad) : 0;
           int max = 0;
-          for (Natur myNatur : myTriad.set) {
-            max = Math.max(myChordNoteStatistic.bivariateMap.get(myTriad, myNatur), max);
+          for (Natur myNatur : triad.set) {
+            max = Math.max(myChordNoteStatistic.bivariateMap.get(triad, myNatur), max);
           }
           myHtmlUtf8.append("<small>" + sum + "</small>");
           myStringBuffer.append("{");
           for (Natur myNatur : Natur.values()) {
-            int myInt = myChordNoteStatistic.bivariateMap.get(myTriad, myNatur);
+            int myInt = myChordNoteStatistic.bivariateMap.get(triad, myNatur);
             Ratio myRatio = new Ratio(myInt, Math.max(1, max + 1));
             int prc = (int) (myRatio.toDouble() * 100);
             myStringBuffer.append(prc + ", ");
@@ -139,7 +139,7 @@ class ChordNoteStatistic {
             // myColor = new Color(192, 255, 192);
             if (prc <= 20)
               myColor = new Color(255, 192, 192);
-            boolean mh = myTriad.set.contains(myNatur);
+            boolean mh = triad.set.contains(myNatur);
             if (mh)
               myColor = Color.green;
             myHtmlUtf8.append("<td bgcolor='" + HtmlUtf8.color(myColor) + "'>");
@@ -150,7 +150,7 @@ class ChordNoteStatistic {
           myNameBuffer.append("\"" + myName + "\", ");
           if (myBoolean) {
             myHtmlUtf8.append("<th rowspan=" + myList.size() + ">\n");
-            myHtmlUtf8.append(myChromaticFormat.format(myTriad));
+            myHtmlUtf8.append(myChromaticFormat.format(triad));
             myBoolean = false;
           }
           myHtmlUtf8.append("</tr>\n");

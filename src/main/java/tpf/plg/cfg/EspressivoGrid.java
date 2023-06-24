@@ -1,7 +1,6 @@
 // code by jph
 package tpf.plg.cfg;
 
-import java.awt.Dimension;
 import java.util.stream.IntStream;
 
 import javax.swing.JPanel;

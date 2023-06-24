@@ -25,12 +25,12 @@ class UniformTheory implements AbstractTheory {
   // musthave=[c, e, a], optional=[c, d, e, a, b], prohibit=[cd, de, f, fg, g, ga, ab]
   @Override
   public Chord minor(int pitch) {
-    Triad myTriad = Triad.minor(pitch);
+    Triad triad = Triad.minor(pitch);
     pitch += 3;
     Set<Natur> mySet = new HashSet<>(KeySignature.fromTonic(pitch).diatonicScale().set());
     mySet.remove(Natur.fromPitch(pitch + 5)); // ???
     mySet.remove(Natur.fromPitch(pitch + 7)); // C maj vs. a min
-    return new Chord(myTriad, mySet);
+    return new Chord(triad, mySet);
   }
 
   @Override
@@ -41,12 +41,12 @@ class UniformTheory implements AbstractTheory {
   // input: 11 -> Bo = "G7"
   @Override
   public Chord diminished(int pitch) {
-    Triad myTriad = Triad.diminished(pitch);
+    Triad triad = Triad.diminished(pitch);
     pitch += 1;
     Set<Natur> mySet = new HashSet<>(KeySignature.fromTonic(pitch).diatonicScale().set());
     // removing c does more harm than good
     mySet.remove(Natur.fromPitch(pitch + 9)); // very good results
-    return new Chord(myTriad, mySet);
+    return new Chord(triad, mySet);
   }
 
   // input: 0 -> C major

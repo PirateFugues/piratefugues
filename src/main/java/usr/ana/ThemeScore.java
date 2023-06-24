@@ -23,10 +23,10 @@ class ThemeScore {
     Normalization.keySignature0(score);
     ScoreChords myScoreChords = ScoreChords.instance(Theory.getChromaticTheory(score.keySignature)).updateCoverage(score);
     for (Entry<Chord, ChordCoverage> myEntry : myScoreChords.map.entrySet()) {
-      Chord myChord = myEntry.getKey();
+      Chord chord = myEntry.getKey();
       ChordCoverage myChordCoverage = myEntry.getValue();
       for (int myInt : myChordCoverage.navigableMap.keySet())
-        score.triad.put(myInt, myChord.triad);
+        score.triad.put(myInt, chord.triad);
     }
     // ---
     for (Voice myVoice : score.voices) {

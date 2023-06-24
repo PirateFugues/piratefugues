@@ -81,16 +81,16 @@ class HarmonicTheory implements AbstractTheory { // this class is not used, but 
       "SPo", "SP6", "SQ", "sq", "SQo", "SQ6", "ST", "st", "STo", "ST6", "SD", "sd", "SDo", "SD6", "IV", "iv", "IVo", "IV6", "IVo7", "Io7", "Vo7", "IV+", "I+",
       "V+", "II+", };
   // ---
-  final KeySignature myKeySignature;
-  final KeyMode myKeyMode;
-  SheafFormat mySheafFormat;
+  final KeySignature keySignature;
+  final KeyMode keyMode;
+  SheafFormat sheafFormat;
   List<String> labels = null;
 
-  HarmonicTheory(KeySignature myKeySignature, KeyMode myKeyMode) {
-    this.myKeySignature = myKeySignature;
-    this.myKeyMode = myKeyMode;
-    mySheafFormat = new SheafFormat(myKeySignature, myKeyMode);
-    switch (myKeyMode) {
+  HarmonicTheory(KeySignature keySignature, KeyMode keyMode) {
+    this.keySignature = keySignature;
+    this.keyMode = keyMode;
+    sheafFormat = new SheafFormat(keySignature, keyMode);
+    switch (keyMode) {
     case Ionian:
       labels = Arrays.asList(ionian_sheaf);
       break;
@@ -101,8 +101,8 @@ class HarmonicTheory implements AbstractTheory { // this class is not used, but 
 
   @Override
   public Chord major(int pitch) {
-    Triad myTriad = Triad.major(pitch);
-    int index = labels.indexOf(mySheafFormat.format(myTriad));
+    Triad triad = Triad.major(pitch);
+    int index = labels.indexOf(sheafFormat.format(triad));
     Collection<Natur> myCollection = EnumSet.noneOf(Natur.class);
     Collection<Natur> myTolerance = EnumSet.noneOf(Natur.class); // not used
     for (Natur myNatur : Natur.values()) {
@@ -113,7 +113,7 @@ class HarmonicTheory implements AbstractTheory { // this class is not used, but 
       if (2 < prc)
         myTolerance.add(myNatur);
     }
-    return new Chord(myTriad, myCollection);
+    return new Chord(triad, myCollection);
   }
 
   @Override

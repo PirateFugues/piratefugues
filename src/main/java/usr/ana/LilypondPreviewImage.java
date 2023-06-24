@@ -4,10 +4,7 @@ package usr.ana;
 import java.io.File;
 
 import ch.alpine.tensor.Scalar;
-import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
-import tpf.dat.ScoreIO;
-import tpf.dat.Tag;
 import tpf.dep.Score;
 import tpf.enc.ExportOptions;
 import tpf.enc.LilypondFormat;

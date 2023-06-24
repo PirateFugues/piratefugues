@@ -17,25 +17,25 @@ class JointFormat {
   }
 
   private static String format(Relation myRelation) {
-    KeySignature myKeySignature = KeySignature.C;
+    KeySignature keySignature = KeySignature.C;
     String myString = "";
     switch (myRelation.link) {
     case NADA:
       // ---
       break;
     case HOLD:
-      myString += myKeySignature.chromaticScale().getTone(myRelation.integer0).toIvoryAccidentalUnicode();
+      myString += keySignature.chromaticScale().getTone(myRelation.integer0).toIvoryAccidentalUnicode();
       break;
     case LIVE:
-      myString += "(" + myKeySignature.chromaticScale().getTone(myRelation.integer0).toIvoryAccidentalUnicode();
+      myString += "(" + keySignature.chromaticScale().getTone(myRelation.integer0).toIvoryAccidentalUnicode();
       break;
     case KILL:
-      myString += myKeySignature.chromaticScale().getTone(myRelation.integer0).toIvoryAccidentalUnicode() + ")";
+      myString += keySignature.chromaticScale().getTone(myRelation.integer0).toIvoryAccidentalUnicode() + ")";
       break;
     case JUMP:
-      myString += myKeySignature.chromaticScale().getTone(myRelation.integer0).toIvoryAccidentalUnicode();
+      myString += keySignature.chromaticScale().getTone(myRelation.integer0).toIvoryAccidentalUnicode();
       myString += "\u2192";
-      myString += myKeySignature.chromaticScale().getTone(myRelation.integer0 + myRelation.integer1).toIvoryAccidentalUnicode();
+      myString += keySignature.chromaticScale().getTone(myRelation.integer0 + myRelation.integer1).toIvoryAccidentalUnicode();
       break;
     }
     return myString;
