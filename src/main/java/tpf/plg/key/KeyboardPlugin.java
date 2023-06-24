@@ -1,7 +1,6 @@
 // code by jph
 package tpf.plg.key;
 
-import java.awt.Dimension;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
@@ -121,7 +120,7 @@ public class KeyboardPlugin extends PlainPlugin {
         repaintPluginRows();
       });
       spinnerLabel.setValue(scoreModel.clefBoundsModel.getMargin_ivory());
-      spinnerLabel.addToComponentReduced(jToolBar, new Dimension(50, 28), "bounds");
+      spinnerLabel.addToComponent(jToolBar, "bounds");
     }
   }
 

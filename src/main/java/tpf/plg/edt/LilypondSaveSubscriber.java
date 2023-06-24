@@ -1,7 +1,6 @@
 // code by jph
 package tpf.plg.edt;
 
-import java.awt.Dimension;
 import java.io.File;
 
 import javax.swing.JComponent;
@@ -70,6 +69,6 @@ class LilypondSaveSubscriber implements SaveSubscriber {
   }
 
   void addToComponentReduced(JComponent jComponent) {
-    spinnerLabel.addToComponentReduced(jComponent, new Dimension(70, 28), "lilypond preview");
+    spinnerLabel.addToComponent(jComponent, "lilypond preview");
   }
 }

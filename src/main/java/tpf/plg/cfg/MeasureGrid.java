@@ -52,14 +52,14 @@ class MeasureGrid extends PanelGrid {
         scoreModel.fireChange(0, 0);
       });
       // spinnerQuarter.setList();
-      spinnerQuarter.addToComponentReduced(jPanel, new Dimension(25, 28), "ticks of quarter");
+      spinnerQuarter.addToComponent(jPanel, "ticks of quarter");
       // ---
       spinnerMeasure.addSpinnerListener(type -> {
         recomputeDivision(type);
         scoreModel.notifyMeasureSubscribers();
         scoreModel.fireChange(0, 0);
       });
-      spinnerMeasure.addToComponentReduced(jPanel, new Dimension(25, 28), "ticks of measure");
+      spinnerMeasure.addToComponent(jPanel, "ticks of measure");
       // ---
       final JPanel rows = new JPanel(new GridLayout(2, 1));
       spinnerDivision.addSpinnerListener(myType -> {
@@ -82,7 +82,7 @@ class MeasureGrid extends PanelGrid {
           }
         }
       });
-      spinnerDivision.addToComponentReduced(rows, new Dimension(120, 14), "factors of division");
+      spinnerDivision.addToComponent(rows, "factors of division");
       jLabelDivision.setPreferredSize(spinnerDivision.getPreferredSize());
       rows.add(jLabelDivision);
       jPanel.add(rows);
@@ -115,7 +115,7 @@ class MeasureGrid extends PanelGrid {
         spinnerLabel.setValue(scoreModel.displayConfiguration.blank);
         // mySpinnerLabel.myJLabel.setIcon(ComponentFactory.getIcon("icon.bon.png"));
         // mySpinnerLabel.myJLabel.setHorizontalAlignment(SwingConstants.CENTER);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(25, 28), "append measures");
+        spinnerLabel.addToComponent(jPanel, "append measures");
       }
       jPanel.add(LayoutUtils.getSeparator());
       for (int factor : new Integer[] { 2, 3 }) {

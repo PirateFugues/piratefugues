@@ -73,7 +73,7 @@ class KeyGrid extends PanelGrid {
           }
         });
         spinnerKeySignature.setCyclic(true);
-        spinnerKeySignature.addToComponentReduced(jPanel, new Dimension(25, 28), "key signature");
+        spinnerKeySignature.addToComponent(jPanel, "key signature");
       }
       {
         jLabelAccidentals.setOpaque(true);
@@ -93,7 +93,7 @@ class KeyGrid extends PanelGrid {
           scoreModel.updateCadenceLabels();
           scoreModel.requestTickedRepaint();
         });
-        spinnerKeyMode.addToComponentReduced(jPanel, new Dimension(65, 28), "key modus");
+        spinnerKeyMode.addToComponent(jPanel, "key modus");
       }
       jPanel.add(LayoutUtils.getSeparator());
       {
@@ -135,7 +135,7 @@ class KeyGrid extends PanelGrid {
       });
       spinnerTranspose.setValue(scoreModel.transpose);
       spinnerTranspose.setMenuEnabled(false);
-      spinnerTranspose.addToComponentReduced(jPanel, new Dimension(25, 28), "transpose by semitones");
+      spinnerTranspose.addToComponent(jPanel, "transpose by semitones");
     }
     scoreModel.metaSubscribers.add(myScore -> updateLabels());
   }

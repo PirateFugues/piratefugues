@@ -78,7 +78,7 @@ public class VirtualStudioChooser {
         spinnerLabel.setMenuEnabled(false);
         spinnerLabel.addSpinnerListener(myType -> updateGui());
         // spinnerLabel.setList(VirtualStudios.values());
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(spinner_width, 28), "instrument selector");
+        spinnerLabel.addToComponent(jPanel, "instrument selector");
         // ---
         new LazyMouse(new LazyMouseListener() {
           @Override

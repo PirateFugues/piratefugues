@@ -31,6 +31,7 @@ import javax.swing.ScrollPaneConstants;
 import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.awt.WindowBounds;
+import ch.alpine.bridge.swing.SpinnerLabel;
 import eng.gui.ComponentFactory;
 import mid.put.rmi.RuntimeMidiPut;
 import sys.gui.WindowAncestor;
@@ -107,7 +108,10 @@ public class MatchDialog {
       jPanel.add("Center", jScrollPane);
       {
         JToolBar jToolBar = ComponentFactory.createJToolBar();
-        new PluginSpinner(jToolBar, new LinkedList<>(plugin_set), plugin, this::setPlugin);
+        SpinnerLabel<Plugin> spinnerLabel = SpinnerLabel.of(new LinkedList<>(plugin_set));
+        spinnerLabel.addSpinnerListener(this::setPlugin);
+        spinnerLabel.addToComponent(jToolBar, "plugin");
+        spinnerLabel.setValue(plugin);
         ZoomSpinner.install(jToolBar, zoom, this::setZoom);
         JButton jButton = ComponentFactory.getJButton("icon.lyb.png", "export matches to " + LilypondWriter.class.getSimpleName());
         jButton.addActionListener(actionEvent -> MatchExport.of(matchList));

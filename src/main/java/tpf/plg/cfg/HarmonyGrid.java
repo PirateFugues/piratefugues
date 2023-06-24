@@ -1,8 +1,6 @@
 // code by jph
 package tpf.plg.cfg;
 
-import java.awt.Dimension;
-
 import javax.swing.JPanel;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
@@ -26,7 +24,7 @@ class HarmonyGrid extends PanelGrid {
         });
         spinnerLabel.setMenuHover(true);
         spinnerLabel.setValue(scoreModel.theoryType);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(60, 28), "theory type");
+        spinnerLabel.addToComponent(jPanel, "theory type");
       }
     }
   }

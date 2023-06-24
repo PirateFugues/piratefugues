@@ -1,7 +1,6 @@
 // code by jph
 package tpf.plg.mus;
 
-import java.awt.Dimension;
 import java.awt.event.MouseEvent;
 import java.util.List;
 
@@ -74,7 +73,7 @@ class CanonRow extends PanelGrid {
             canonMenu.south(spinnerLabel, spinnerLabel.getValue());
           }
         }).addListenersTo(spinnerLabel);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(200, 28), "");
+        spinnerLabel.addToComponent(jPanel, "");
       }
       {
         JButton jButton = LayoutUtils.getJButton("icon.fsv.png");

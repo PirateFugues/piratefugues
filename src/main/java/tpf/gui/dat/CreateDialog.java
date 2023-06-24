@@ -123,7 +123,7 @@ public class CreateDialog {
         spinnerVoices.setValue(3);
         JToolBar myJToolBar = ComponentFactory.createJToolBar();
         myJToolBar.setOpaque(false);
-        spinnerVoices.addToComponent(myJToolBar, new Dimension(25 + 20, 28), "number of voices");
+        spinnerVoices.addToComponent(myJToolBar, "number of voices");
         jPanel.add(myJToolBar);
       }
       // ---

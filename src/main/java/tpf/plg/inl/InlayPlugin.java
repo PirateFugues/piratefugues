@@ -1,7 +1,6 @@
 // code by jph
 package tpf.plg.inl;
 
-import java.awt.Dimension;
 import java.util.NavigableSet;
 
 import javax.swing.JLabel;
@@ -124,7 +123,7 @@ public class InlayPlugin extends ConditionPlugin {
       spinnerLabel.addSpinnerListener(myTorrentMatchers -> scoreModel.torrentMatchers = myTorrentMatchers);
       spinnerLabel.addSpinnerListener(myTorrentMatchers -> spinnerLabel.setToolTipText(myTorrentMatchers.myToolTip));
       spinnerLabel.setValue(scoreModel.torrentMatchers);
-      spinnerLabel.addToComponentReduced(jToolBar, new Dimension(50, 28), scoreModel.torrentMatchers.myToolTip);
+      spinnerLabel.addToComponent(jToolBar, scoreModel.torrentMatchers.myToolTip);
     }
     // ---
     for (VoiceModel voiceModel : scoreModel.voiceModelList) {

@@ -47,7 +47,7 @@ public abstract class ScorePlugin extends SheetPlugin {
     spinnerLabel.setValue(scoreModel.displayConfiguration.noteEditor);
     // mySpinnerLabel.setMenuHover(true);
     scoreModel.editorSubscribers.add(spinnerLabel::setValue);
-    spinnerLabel.addToComponentReduced(jToolBar, new Dimension(75, 28), "type of action when note is clicked");
+    spinnerLabel.addToComponent(jToolBar, "type of action when note is clicked");
   }
 
   @Override

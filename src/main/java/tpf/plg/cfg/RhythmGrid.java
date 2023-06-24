@@ -1,7 +1,6 @@
 // code by jph
 package tpf.plg.cfg;
 
-import java.awt.Dimension;
 import java.util.stream.IntStream;
 
 import javax.swing.JPanel;
@@ -23,14 +22,14 @@ class RhythmGrid extends PanelGrid {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(0, 1, 2, 3, 4);
         spinnerLabel.addSpinnerListener(myType -> audioModel.staccatoDepth = myType);
         spinnerLabel.setValue(audioModel.staccatoDepth);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), "staccato until depth");
+        spinnerLabel.addToComponent(jPanel, "staccato until depth");
       }
       // ---
       {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(-10, 10).boxed().toList());
         spinnerLabel.addSpinnerListener(myType -> audioModel.staccatoLevel = myType);
         spinnerLabel.setValue(audioModel.staccatoLevel);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(25, 28), "staccato level");
+        spinnerLabel.addToComponent(jPanel, "staccato level");
       }
     }
     {
@@ -40,13 +39,13 @@ class RhythmGrid extends PanelGrid {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(0, 1, 2, 3, 4);
         spinnerLabel.addSpinnerListener(myType -> audioModel.swingDepth = myType);
         spinnerLabel.setValue(audioModel.swingDepth);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), "swing on depth");
+        spinnerLabel.addToComponent(jPanel, "swing on depth");
       }
       {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(-10, 10).boxed().toList());
         spinnerLabel.addSpinnerListener(myType -> audioModel.swingLevel = myType);
         spinnerLabel.setValue(audioModel.swingLevel);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(25, 28), "swing level");
+        spinnerLabel.addToComponent(jPanel, "swing level");
       }
       jPanel.add(LayoutUtils.getSeparator());
       jPanel.add(ComponentFactory.getJLabel("Limp", "icon.cru.png", "random tempo variation", firstLabelWidth));
@@ -54,7 +53,7 @@ class RhythmGrid extends PanelGrid {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.range(0, 10).boxed().toList());
         spinnerLabel.addSpinnerListener(myType -> audioModel.limp = myType);
         spinnerLabel.setValue(audioModel.limp);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), "variation");
+        spinnerLabel.addToComponent(jPanel, "variation");
       }
     }
   }

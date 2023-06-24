@@ -1,8 +1,6 @@
 // code by jph
 package tpf.plg.cfg;
 
-import java.awt.Dimension;
-
 import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.JToggleButton;
@@ -32,7 +30,7 @@ class RepertoireGrid extends PanelGrid {
         });
         // mySpinnerLabel.setValueSafe(myScoreModel.myScore.period);
         scoreModel.metaSubscribers.add(myScore -> spinnerLabel.setValue(myScore.period));
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), toolTip);
+        spinnerLabel.addToComponent(jPanel, toolTip);
       }
       {
         // TODO TPF material minimum length should be configurable
@@ -44,7 +42,7 @@ class RepertoireGrid extends PanelGrid {
         });
         spinnerLabel.setEnabled(false);
         spinnerLabel.setValue(4);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), toolTip);
+        spinnerLabel.addToComponent(jPanel, toolTip);
       }
       jPanel.add(LayoutUtils.getSeparator());
       for (Variation variation : Variation.values()) {

@@ -1,8 +1,6 @@
 // code by jph
 package tpf.gui;
 
-import java.awt.Dimension;
-
 import javax.swing.JComponent;
 import javax.swing.JToolBar;
 
@@ -17,7 +15,7 @@ public class ZoomSpinner {
   private ZoomSpinner(JComponent jToolBar, int zoom, SpinnerListener<Integer> spinnerListener) {
     SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(zoom_max.toList());
     spinnerLabel.addSpinnerListener(spinnerListener);
-    spinnerLabel.addToComponentReduced(jToolBar, new Dimension(40, 28), "zoom");
+    spinnerLabel.addToComponent(jToolBar, "zoom");
     spinnerLabel.setValue(zoom);
   }
 

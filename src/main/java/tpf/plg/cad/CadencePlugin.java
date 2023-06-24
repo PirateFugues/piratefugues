@@ -1,7 +1,6 @@
 // code by jph
 package tpf.plg.cad;
 
-import java.awt.Dimension;
 import java.awt.Toolkit;
 import java.awt.datatransfer.DataFlavor;
 import java.awt.datatransfer.Transferable;
@@ -55,7 +54,7 @@ public final class CadencePlugin extends PlainPlugin {
       }
       // CadenceSheaf.maxlength).boxed());
       spinnerLabel.setValue(scoreModel.cadenceModel.maxLength);
-      spinnerLabel.addToComponentReduced(jToolBar, new Dimension(35, 28), "max. length of cadences in search result");
+      spinnerLabel.addToComponent(jToolBar, "max. length of cadences in search result");
     }
     {
       JButton jButton = new JButton(ComponentFactory.getIcon("icon.wec.png"));

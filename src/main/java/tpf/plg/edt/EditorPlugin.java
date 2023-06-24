@@ -1,7 +1,6 @@
 // code by jph
 package tpf.plg.edt;
 
-import java.awt.Dimension;
 import java.io.IOException;
 import java.util.EnumSet;
 import java.util.LinkedList;
@@ -107,7 +106,7 @@ public class EditorPlugin extends ScorePlugin {
       });
       spinnerLabel.setValue(scoreModel.displayConfiguration.bundleInfo);
       spinnerLabel.setMenuHover(true);
-      spinnerLabel.addToComponentReduced(jToolBar, new Dimension(16 * 5, 28), "show what in voice header row");
+      spinnerLabel.addToComponent(jToolBar, "show what in voice header row");
     }
     jToolBar.addSeparator();
     {

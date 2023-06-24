@@ -41,7 +41,7 @@ public class PianoteqPresetEditor extends DefaultPianoEditor {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(41000, 48000);
         spinnerLabel.addSpinnerListener(myType -> getPianoteqPreset().rate = myType);
         spinnerLabel.setValue(getPianoteqPreset().rate);
-        spinnerLabel.addToComponentReduced(jToolBar, new Dimension(55, 28), "sampling rate");
+        spinnerLabel.addToComponent(jToolBar, "sampling rate");
       }
       jPanel.add(jToolBar);
     }

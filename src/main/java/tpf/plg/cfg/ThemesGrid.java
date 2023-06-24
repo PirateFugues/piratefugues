@@ -78,7 +78,7 @@ public class ThemesGrid extends PanelGrid {
         });
         displayGrid.spinnerStaffTerminator.setMenuHover(true);
         displayGrid.spinnerStaffTerminator.setValue(displayConfiguration.staffTerminator);
-        displayGrid.spinnerStaffTerminator.addToComponentReduced(jPanel, new Dimension(85, 28), toolTip);
+        displayGrid.spinnerStaffTerminator.addToComponent(jPanel, toolTip);
       }
     }
   }

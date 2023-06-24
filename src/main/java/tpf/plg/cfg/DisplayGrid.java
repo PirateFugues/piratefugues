@@ -65,7 +65,7 @@ class DisplayGrid extends PanelGrid {
           });
           spinnerAbstractNotation.setValue(scoreModel.displayConfiguration.abstractNotation);
           spinnerAbstractNotation.setMenuHover(true);
-          spinnerAbstractNotation.addToComponentReduced(jPanel, new Dimension(110, 28), toolTip);
+          spinnerAbstractNotation.addToComponent(jPanel, toolTip);
         }
       }
       // {

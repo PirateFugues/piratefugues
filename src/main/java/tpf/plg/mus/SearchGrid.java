@@ -41,7 +41,7 @@ public class SearchGrid extends PanelGrid {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(ScoreModel.matcherLimits);
         spinnerLabel.addSpinnerListener(type -> scoreModel.matcherLimit = type);
         spinnerLabel.setValue(scoreModel.matcherLimit);
-        spinnerLabel.addToComponentReduced(myJPanel, new Dimension(50, 28), "limit search results");
+        spinnerLabel.addToComponent(myJPanel, "limit search results");
       }
     }
   }

@@ -1,7 +1,6 @@
 // code by jph
 package tpf.plg.cfg;
 
-import java.awt.Dimension;
 import java.util.stream.IntStream;
 
 import javax.swing.JPanel;
@@ -51,7 +50,7 @@ class TempoGrid extends PanelGrid {
           /** notes might be convertible/non-convertible */
           scoreModel.requestTickedRepaint();
         });
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(35, 28), "length of ornamental notes");
+        spinnerLabel.addToComponent(jPanel, "length of ornamental notes");
         // mySpinnerLabel.setValueSafe(myScoreModel.myScore.atom);
         scoreModel.metaSubscribers.add(score -> spinnerLabel.setValue(score.atom));
       }
@@ -63,7 +62,7 @@ class TempoGrid extends PanelGrid {
         SpinnerLabel<Scalar> spinnerLabel = SpinnerLabel.of(AudioModel.fermataFractions);
         spinnerLabel.addSpinnerListener(myFraction -> audioModel.fermataFraction = myFraction);
         spinnerLabel.setValue(audioModel.fermataFraction);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(35, 28), "effect of fermatas on tempo");
+        spinnerLabel.addToComponent(jPanel, "effect of fermatas on tempo");
       }
       jPanel.add(LayoutUtils.getSeparator());
       // ---
@@ -72,13 +71,13 @@ class TempoGrid extends PanelGrid {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(0, 10).boxed().toList());
         spinnerLabel.addSpinnerListener(myInteger -> audioModel.ritardandoMeasures = myInteger);
         spinnerLabel.setValue(audioModel.ritardandoMeasures);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), "ritardando (counting half measures)");
+        spinnerLabel.addToComponent(jPanel, "ritardando (counting half measures)");
       }
       {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(0, 10).boxed().toList());
         spinnerLabel.addSpinnerListener(myInteger -> audioModel.ritardandoReduction = myInteger);
         spinnerLabel.setValue(audioModel.ritardandoReduction);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), "rate of tempo reduction");
+        spinnerLabel.addToComponent(jPanel, "rate of tempo reduction");
       }
     }
   }

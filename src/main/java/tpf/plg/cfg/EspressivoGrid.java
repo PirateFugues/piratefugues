@@ -23,7 +23,7 @@ class EspressivoGrid extends PanelGrid {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(-5, 5).boxed().toList());
         spinnerLabel.addSpinnerListener(myType -> audioModel.duration = myType);
         spinnerLabel.setValue(audioModel.duration);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), "duration");
+        spinnerLabel.addToComponent(jPanel, "duration");
       }
       jPanel.add(LayoutUtils.getSeparator());
       {
@@ -32,7 +32,7 @@ class EspressivoGrid extends PanelGrid {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(-5, 5).boxed().toList());
         spinnerLabel.addSpinnerListener(myType -> audioModel.division = myType);
         spinnerLabel.setValue(audioModel.division);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), toolTip);
+        spinnerLabel.addToComponent(jPanel, toolTip);
       }
       jPanel.add(LayoutUtils.getSeparator());
       {
@@ -40,7 +40,7 @@ class EspressivoGrid extends PanelGrid {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(-5, 5).boxed().toList());
         spinnerLabel.addSpinnerListener(myType -> audioModel.dynamicsLibrary = myType);
         spinnerLabel.setValue(audioModel.dynamicsLibrary);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), "Library");
+        spinnerLabel.addToComponent(jPanel, "Library");
       }
     }
     // ---
@@ -52,7 +52,7 @@ class EspressivoGrid extends PanelGrid {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(-5, 5).boxed().toList());
         spinnerLabel.addSpinnerListener(myType -> audioModel.together = myType);
         spinnerLabel.setValue(audioModel.together);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), toolTip);
+        spinnerLabel.addToComponent(jPanel, toolTip);
       }
       jPanel.add(LayoutUtils.getSeparator());
       {
@@ -60,7 +60,7 @@ class EspressivoGrid extends PanelGrid {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(-5, 5).boxed().toList());
         spinnerLabel.addSpinnerListener(myType -> audioModel.dynamicsInterlock = myType);
         spinnerLabel.setValue(audioModel.dynamicsInterlock);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), "Interlock");
+        spinnerLabel.addToComponent(jPanel, "Interlock");
       }
       jPanel.add(LayoutUtils.getSeparator());
       {
@@ -80,7 +80,7 @@ class EspressivoGrid extends PanelGrid {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(-5, 5).boxed().toList());
         spinnerLabel.addSpinnerListener(myType -> audioModel.heptaDisrupt = myType);
         spinnerLabel.setValue(audioModel.heptaDisrupt);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), toolTip);
+        spinnerLabel.addToComponent(jPanel, toolTip);
       }
       jPanel.add(LayoutUtils.getSeparator());
       {
@@ -97,7 +97,7 @@ class EspressivoGrid extends PanelGrid {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(-5, 5).boxed().toList());
         spinnerLabel.addSpinnerListener(myType -> audioModel.dynamicsCoverage = myType);
         spinnerLabel.setValue(audioModel.dynamicsCoverage);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), "coverage");
+        spinnerLabel.addToComponent(jPanel, "coverage");
       }
     }
     {
@@ -108,7 +108,7 @@ class EspressivoGrid extends PanelGrid {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(-5, 5).boxed().toList());
         spinnerLabel.addSpinnerListener(myType -> audioModel.sequenceTracking = myType);
         spinnerLabel.setValue(audioModel.sequenceTracking);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), toolTip);
+        spinnerLabel.addToComponent(jPanel, toolTip);
       }
       // myJPanel.add(LayoutUtils.getSeparator());
       // {

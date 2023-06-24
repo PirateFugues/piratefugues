@@ -44,14 +44,14 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
       SpinnerLabel<Integer> spinnerLabelOrder = SpinnerLabel.of(0, 1, 2, 3, 4);
       spinnerLabelOrder.addSpinnerListener(myType -> defaultPiano.order = myType);
       spinnerLabelOrder.setValue(defaultPiano.order);
-      spinnerLabelOrder.addToComponentReduced(jToolBar, new Dimension(25, 28), "order/polyphony (default is 1)");
+      spinnerLabelOrder.addToComponent(jToolBar, "order/polyphony (default is 1)");
       jToolBar.addSeparator();
       // ---
       jToolBar.add(ComponentFactory.getJLabel("Testing", null, "listening settings for test", 45));
       jToolBar.add(ComponentFactory.getJLabel("", "icon.arg.gif", "pitch mean of chords", 16));
       SpinnerLabel<Integer> spinnerLabelLevel = SpinnerLabel.of(IntStream.rangeClosed(-12, 12).boxed().toList());
       spinnerLabelLevel.setValue(0);
-      spinnerLabelLevel.addToComponentReduced(jToolBar, new Dimension(35, 28), "pitch mean of chords");
+      spinnerLabelLevel.addToComponent(jToolBar, "pitch mean of chords");
       // ---
       jToolBar.add(ComponentFactory.getJLabel("", "icon.spk.gif", "velocity", 16));
       List<Integer> list = new ArrayList<>();
@@ -59,7 +59,7 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
         list.add(vel);
       SpinnerLabel<Integer> spinnerLabelVeloc = SpinnerLabel.of(list);
       spinnerLabelVeloc.setValue(65); // System.out.println(Dynamics.mp.velocity);
-      spinnerLabelVeloc.addToComponentReduced(jToolBar, new Dimension(40, 28), "velocity");
+      spinnerLabelVeloc.addToComponent(jToolBar, "velocity");
       {
         JButton jButton = LayoutUtils.getJButton("icon.pls.png");
         jButton.setToolTipText("play scale");

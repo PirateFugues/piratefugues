@@ -80,7 +80,7 @@ class ChannelEditor {
         spinnerLabel.setVisible(false);
         spinnerLabel.setValue(Dynamics.mf);
         collection.add(spinnerLabel);
-        spinnerLabel.addToComponentReduced(column, new Dimension(30, rowheight - 2), "dynamics");
+        spinnerLabel.addToComponent(column, "dynamics");
       }
       rows.add(column);
     }

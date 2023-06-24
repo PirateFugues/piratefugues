@@ -73,7 +73,7 @@ class ConditionerGrid extends PanelGrid {
         });
         spinnerLabel.setValue(projectionAttributes.tracking_maxlength);
         spinnerLabel.setMenuHover(true);
-        spinnerLabel.addToComponentReduced(jPanel, myDimension, toolTip);
+        spinnerLabel.addToComponent(jPanel, toolTip);
         // ---
         jPanel.add(LayoutUtils.getSeparator());
         JButton jButton = LayoutUtils.getJButton(ComponentFactory.getIcon("format/icon.html.png"));
