@@ -93,17 +93,4 @@ abstract class ImportDialog implements PropertyChangeListener {
   }
 
   protected abstract void openFileAction(File file);
-
-  static void demo() {
-    new ImportDialog() {
-      @Override
-      protected void openFileAction(File file) {
-        System.out.println(file);
-      }
-    }.show(null);
-  }
-
-  public static void main(String[] args) {
-    demo();
-  }
 }

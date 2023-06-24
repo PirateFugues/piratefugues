@@ -23,28 +23,28 @@ import tpf.cfg.LocalStatic;
 
 abstract class VirtualStudioEditor {
   // BEGIN: manage the editors
-  private static final Map<VirtualStudio, VirtualStudioEditor> map = new HashMap<>();
+  private static final Map<VirtualStudio, VirtualStudioEditor> MAP = new HashMap<>();
 
   static final void showNonBlocking(VirtualStudio virtualStudio) {
-    if (!map.containsKey(virtualStudio)) {
+    if (!MAP.containsKey(virtualStudio)) {
       VirtualStudioEditor virtualStudioEditor = virtualStudio.createEditor();
       if (virtualStudioEditor == null) {
         JOptionPane.showMessageDialog(null, //
             virtualStudio.toString() + "\nonly has default settings.", //
             "Not configurable.", JOptionPane.INFORMATION_MESSAGE);
       } else {
-        map.put(virtualStudio, virtualStudioEditor);
+        MAP.put(virtualStudio, virtualStudioEditor);
         virtualStudioEditor.jDialog.addWindowListener(new WindowAdapter() {
           @Override
           public void windowClosed(WindowEvent myWindowEvent) {
-            map.remove(virtualStudio);
+            MAP.remove(virtualStudio);
           }
         });
         virtualStudioEditor.setVisible();
       }
     }
-    if (map.containsKey(virtualStudio)) {
-      VirtualStudioEditor virtualStudioEditor = map.get(virtualStudio);
+    if (MAP.containsKey(virtualStudio)) {
+      VirtualStudioEditor virtualStudioEditor = MAP.get(virtualStudio);
       virtualStudioEditor.jDialog.requestFocus();
     }
   }

@@ -2,7 +2,6 @@
 package tpf.utl.lin;
 
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map.Entry;
@@ -15,8 +14,6 @@ import java.util.stream.Collectors;
 import eng.ScoreArray;
 import eng.ScoreEntry;
 import sys.mat.IntRange;
-import tmp.Manager;
-import tpf.dat.Canon;
 import tpf.dat.Tag;
 import tpf.dep.Score;
 import tpf.eng.mod.ScoreModel;
@@ -106,17 +103,5 @@ public class SequenceMatcher extends ItemMatcher {
     for (int depth : div)
       list.add(depth);
     return String.format("ivory jump %d, interval ", deltaIvoryList.get(0)) + list;
-  }
-
-  public static void quickDemo() {
-    Canon canon = new Canon("BenchmarkBach");
-    System.out.println(canon.musedataSet);
-    ScoreModel scoreModel = new ScoreModel(new Manager(), new Score(), Collections.emptySet());
-    scoreModel.musedataSet.addAll(canon.musedataSet);
-    scoreModel.searchThread(new SequenceMatcher(-1, new int[] { 0 }));
-  }
-
-  public static void main(String[] args) {
-    quickDemo();
   }
 }

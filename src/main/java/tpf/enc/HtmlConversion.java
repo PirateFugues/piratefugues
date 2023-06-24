@@ -3,6 +3,7 @@ package tpf.enc;
 
 enum HtmlConversion {
   ;
+  // TODO TPF external library!
   public static String removeHtml(String string) {
     string = string.replace("&Auml;", "Ae");
     string = string.replace("&Ouml;", "Oe");
@@ -19,9 +20,5 @@ enum HtmlConversion {
     string = string.replace("&aring;", "a");
     string = string.replaceAll("<.*?>", "");
     return string;
-  }
-
-  public static void main(String[] args) {
-    System.out.println("<img src=\"img/blub.jpg\"><b>What</b> <sub>1</sup>".replaceAll("<.*?>", ""));
   }
 }

@@ -82,15 +82,15 @@ class NonChords {
 
   public static void main(String[] args) {
     KeyMode keyMode = KeyMode.Ionian;
-    NonChords myNonChords = new NonChords();
+    NonChords nonChords = new NonChords();
     // Score myScore = ScoreIO.read(Tag.findByTitle("bwv0874_2"));
-    for (Musedata myMusedata : Composers.fromString("Bach").getList())
-      myMusedata.getTagStream().forEach(tag -> {
-        Score myScore = ScoreIO.read(tag);
-        if (myScore.isKeyModeValid && myScore.keyMode.equals(keyMode))
-          myNonChords.feed(myScore);
+    for (Musedata musedata : Composers.fromString("Bach").getList())
+      musedata.getTagStream().forEach(tag -> {
+        Score score = ScoreIO.read(tag);
+        if (score.isKeyModeValid && score.keyMode.equals(keyMode))
+          nonChords.feed(score);
       });
-    myNonChords.printFile(keyMode);
+    nonChords.printFile(keyMode);
     // myGeneralHarmony.myPrevMap.printout();
     // new ChordsChromaticHtml(myGeneralHarmony);
     // new ChromaticChordsHtml(myGeneralHarmony);

@@ -270,9 +270,4 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
   protected void protected_insert(JPanel myJPanel) {
     // empty by default
   }
-
-  public static void main(String[] args) {
-    // MidiLocal.getInstance().configure();
-    VirtualStudioEditor.showNonBlocking(VirtualStudios.getDefault());
-  }
 }

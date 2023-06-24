@@ -4,7 +4,7 @@ package tpf.syn.sel;
 import java.util.Map.Entry;
 import java.util.Random;
 
-import sys.mat.PartitionMap;
+import tmp.PartitionMap;
 import tpf.prj.cmp.Rating;
 import tpf.prj.cmp.RatingResult;
 import tpf.syn.Tower;

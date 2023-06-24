@@ -6,7 +6,7 @@ import java.io.File;
 import ch.alpine.bridge.io.HtmlUtf8;
 import eng.Division;
 import sys.mat.IntRange;
-import sys.mat.PartitionMap;
+import tmp.PartitionMap;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
 

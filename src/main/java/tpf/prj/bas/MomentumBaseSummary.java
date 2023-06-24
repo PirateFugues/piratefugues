@@ -4,7 +4,7 @@ package tpf.prj.bas;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import sys.mat.PartitionMap;
+import tmp.PartitionMap;
 
 public class MomentumBaseSummary {
   /** relevant for rating */

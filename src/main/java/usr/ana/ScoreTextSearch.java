@@ -13,17 +13,17 @@ import tpf.dep.Score;
 import tpf.gui.dat.MusedataProgressBar;
 
 class ScoreTextSearch {
-  final String myString;
+  final String string;
 
-  public ScoreTextSearch(String myString) {
-    this.myString = myString;
+  public ScoreTextSearch(String string) {
+    this.string = string;
   }
 
   MusedataVisitor myMusedataVisitor = new BaseMusedataVisitor() {
     @Override
     public void visit(Tag tag) {
-      Score myScore = ScoreIO.read(tag);
-      int index = (myScore.title + myScore.comment).toLowerCase().indexOf(myString);
+      Score score = ScoreIO.read(tag);
+      int index = (score.title + score.comment).toLowerCase().indexOf(string);
       if (0 <= index) {
         System.out.println(tag);
       }

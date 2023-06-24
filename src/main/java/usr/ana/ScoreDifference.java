@@ -15,12 +15,12 @@ import tpf.eng.mus.ScoreJoint1;
 import tpf.gui.MeasureCounter;
 
 class ScoreDifference {
-  public ScoreDifference(Score myScoreA, Score myScoreB) {
-    ScoreArray myScoreArrayA = ScoreArrays.create(myScoreA);
-    ScoreArray myScoreArrayB = ScoreArrays.create(myScoreB);
+  public ScoreDifference(Score scoreA, Score scoreB) {
+    ScoreArray myScoreArrayA = ScoreArrays.create(scoreA);
+    ScoreArray myScoreArrayB = ScoreArrays.create(scoreB);
     ScoreJoint myScoreJointA = new ScoreJoint1(myScoreArrayA, 0, myScoreArrayA.ticks());
     ScoreJoint myScoreJointB = new ScoreJoint1(myScoreArrayB, 0, myScoreArrayB.ticks());
-    MeasureCounter myMeasureCounter = MeasureCounter.createFor(myScoreA);
+    MeasureCounter myMeasureCounter = MeasureCounter.createFor(scoreA);
     for (Entry<Integer, Joint> myEntry : myScoreJointA.navigableMap.entrySet())
       if (myScoreJointB.navigableMap.containsKey(myEntry.getKey())) {
         Joint myJoint = myScoreJointB.navigableMap.get(myEntry.getKey());

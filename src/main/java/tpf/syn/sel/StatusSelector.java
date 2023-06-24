@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map.Entry;
 
 import sys.mat.IntRange;
+import tmp.ShepardInterpolation;
 import tpf.prj.cmp.Rating;
 
 public class StatusSelector extends ParetoSelector {

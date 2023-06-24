@@ -87,10 +87,4 @@ public class MultiTagFilterDialog extends AbstractTagFilterDialog {
   protected void protected_updateGui() {
     jLabel.setText("elements selected: " + defaultListModel.getSize());
   }
-
-  public static void main(String[] args) {
-    MultiTagFilterDialog multiTagFilterDialog = new MultiTagFilterDialog();
-    if (multiTagFilterDialog.showBlocking())
-      System.out.println("finished with=" + multiTagFilterDialog.getSelectedTags());
-  }
 }

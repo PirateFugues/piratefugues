@@ -10,7 +10,7 @@ import java.util.NavigableMap;
 import java.util.TreeMap;
 
 import eng.Joint;
-import sys.mat.PartitionMap;
+import tmp.PartitionMap;
 
 public class DivisionBaseSummary {
   /** division -> [ number of voices in joint -> (partition: frequency -> ordinal) ]
