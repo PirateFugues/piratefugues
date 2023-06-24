@@ -15,6 +15,7 @@ import java.util.Set;
 import java.util.StringTokenizer;
 import java.util.regex.Matcher;
 
+import ch.alpine.bridge.lang.SI;
 import ch.alpine.tensor.RationalScalar;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -213,7 +214,9 @@ public class KernFormat extends AbstractFormat implements //
     // ---
     if (0 < entry.get())
       Timeshift.by(score, measure - entry.get());
-    score.bpm = 1 == bpms.size() ? bpms.iterator().next() : null;
+    score.bpm = 1 == bpms.size() //
+        ? SI.PER_MINUTE.quantity(bpms.iterator().next())
+        : null;
     if (type.isPresent())
       score.keySignature = KeySignature.fromType(type.get());
     else

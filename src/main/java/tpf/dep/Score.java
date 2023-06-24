@@ -12,6 +12,7 @@ import java.util.SortedSet;
 import java.util.TreeMap;
 import java.util.TreeSet;
 
+import ch.alpine.bridge.lang.SI;
 import ch.alpine.tensor.RationalScalar;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -38,7 +39,7 @@ public class Score extends VoiceScore {
       RealScalar.of(24).reciprocal(), //
       RealScalar.of(16).reciprocal(), //
       RealScalar.of(8).reciprocal());
-  public static final float bpm_fallback = 100f;
+  public static final Scalar bpm_fallback = SI.PER_MINUTE.quantity(100);
   // --- HEADER
   public String title = "untitled"; // Wohl-Temperirtes Clavier I - Fuga 01
   public String comment = ""; // bwv 847
@@ -51,7 +52,7 @@ public class Score extends VoiceScore {
   public Division division = Division.FALLBACK;
   public int period = 1;
   /** bpm = quarters per minute */
-  public Float bpm = bpm_fallback;
+  public Scalar bpm = bpm_fallback;
   // ---
   /** The character | separates multiple voices (Musedata standard), see choral256_01 for instance. */
   /** values are labels from IntrinsicFormat.absolute */
@@ -102,15 +103,14 @@ public class Score extends VoiceScore {
     return myInteger;
   }
 
-  public double seconds() {
+  public Scalar seconds() {
     return seconds(ticks() - entry().orElse(0));
   }
 
   /** @param ticks
    * @return duration of ticks in seconds (depends on bpm and quarter) */
-  public double seconds(int ticks) {
-    double secondsPerQuarter = 60 / (double) bpm;
-    return secondsPerQuarter * ticks / quarter;
+  public Scalar seconds(int ticks) {
+    return SI.SECONDS.convert(bpm.reciprocal().multiply(RationalScalar.of(ticks, quarter)));
   }
 
   public Meter getMeter() {

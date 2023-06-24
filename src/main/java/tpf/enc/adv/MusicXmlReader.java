@@ -18,6 +18,7 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.regex.Pattern;
 
+import ch.alpine.bridge.lang.SI;
 import ch.alpine.tensor.RationalScalar;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -68,7 +69,7 @@ public class MusicXmlReader extends XmlReader {
   List<Clef> clefs = new LinkedList<>();
   Ratio ratio = null;
   // ---
-  UniqueValue<Float> myTempo = new UniqueValue<>();
+  UniqueValue<Scalar> myTempo = new UniqueValue<>();
   // ---
   ScoreBuffer scoreBuffer;
   UniqueValue<Integer> quarter;
@@ -262,7 +263,7 @@ public class MusicXmlReader extends XmlReader {
         beg += 7;
         int end = group.indexOf("\"", beg);
         try {
-          myTempo.set(Float.parseFloat(group.substring(beg, end)));
+          myTempo.set(SI.PER_MINUTE.quantity(Float.parseFloat(group.substring(beg, end))));
         } catch (Exception exception) {
           myScore.appendText(ticks, "tempo " + group.substring(beg, end), true);
           // System.out.println("tempo: " + myException.getMessage());

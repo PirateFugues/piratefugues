@@ -5,6 +5,7 @@ import java.util.Map.Entry;
 import java.util.NavigableMap;
 import java.util.TreeMap;
 
+// TODO TPF substitute!
 class LinearInterpolation {
   public NavigableMap<Double, Double> navigableMap = new TreeMap<>();
   public Double loAlt = null;

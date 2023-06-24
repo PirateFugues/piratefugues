@@ -3,6 +3,9 @@ package usr.vid;
 
 import java.util.List;
 import java.util.Map.Entry;
+
+import ch.alpine.bridge.lang.SI;
+
 import java.util.SortedMap;
 import java.util.TreeMap;
 
@@ -91,7 +94,7 @@ enum MonoAudit {
 
   public static void main(String[] args) {
     Score myScore = ScoreIO.read(Tag.findByTitle("sin02"));
-    myScore.bpm = 144f;
+    myScore.bpm = SI.PER_MINUTE.quantity(144);
     MonoAudit.of(myScore);
     // ScoreModel myScoreModel = new ScoreModel(myScore, Condition.scoremodel_default);
     // myScoreModel.myKeyMode = KeyMode.aeolian;

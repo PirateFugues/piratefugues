@@ -9,6 +9,9 @@ import java.util.Date;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map.Entry;
+
+import ch.alpine.bridge.lang.SI;
+
 import java.util.NavigableMap;
 import java.util.Optional;
 
@@ -146,7 +149,7 @@ public class MusicXmlWriter extends XmlWriter {
               pop(); // time
               writeln(XmlMeta.toClefString(myVoice.clef));
               pop(); // attributes
-              writeln("<sound tempo=\"" + Math.round(myScore.bpm) + "\"/>");
+              writeln("<sound tempo=\"" + SI.PER_MINUTE.intValue(myScore.bpm) + "\"/>");
             }
           }
           // BEGIN: all voices in measure

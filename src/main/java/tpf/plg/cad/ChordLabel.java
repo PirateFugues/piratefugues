@@ -17,6 +17,7 @@ import javax.swing.SwingConstants;
 
 import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.awt.LazyMouseListener;
+import ch.alpine.bridge.lang.SI;
 import eng.Dynamics;
 import eng.Torrent;
 import eng.Triad;
@@ -191,7 +192,7 @@ class ChordLabel implements LazyMouseListener {
           final int playLive_final = last;
           new Thread(() -> {
             try {
-              long myLong = (long) (scoreModel.myScore.seconds(duration) * 1000);
+              long myLong = SI.MILLISECONDS.longValue(scoreModel.myScore.seconds(duration));
               Thread.sleep(Math.min(myLong, 800));
             } catch (Exception exception) {
               exception.printStackTrace();

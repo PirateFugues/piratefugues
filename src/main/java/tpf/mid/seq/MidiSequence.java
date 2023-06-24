@@ -24,7 +24,9 @@ import javax.sound.midi.Sequence;
 import javax.sound.midi.ShortMessage;
 import javax.sound.midi.Track;
 
+import ch.alpine.bridge.lang.SI;
 import ch.alpine.tensor.RealScalar;
+import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.sca.exp.Log;
 import eng.Meter;
 import eng.Torrent;
@@ -60,7 +62,7 @@ public abstract class MidiSequence {
   protected Track track0; // design is bad
   protected List<Track> tracks; // design is bad
   // ---
-  private SortedMap<Integer, Float> extraTempo = Collections.emptySortedMap();
+  private SortedMap<Integer, Scalar> extraTempo = Collections.emptySortedMap();
   private boolean withText = false;
   // ---
   private Map<Integer, NavigableMap<Integer, Set<Integer>>> nrpn = new HashMap<>();
@@ -146,7 +148,7 @@ public abstract class MidiSequence {
     }
     // END: all voices
     // BEGIN: vary tempo (after note-off events)
-    for (Entry<Integer, Float> entry : extraTempo.entrySet())
+    for (Entry<Integer, Scalar> entry : extraTempo.entrySet())
       setTempoAt(entry.getValue(), entry.getKey());
     // END: vary tempo
     // ---
@@ -199,9 +201,10 @@ public abstract class MidiSequence {
     return count;
   }
 
-  protected final void setTempoAt(float bpm, long ticks) throws InvalidMidiDataException {
+  protected final void setTempoAt(Scalar bpm, long ticks) throws InvalidMidiDataException {
     // System.out.println("TEMPO " + bpm + " " + ticks);
-    int muq = Math.round(60000000 / bpm);
+    // TODO
+    int muq = (int) Math.round(60000000 / SI.PER_MINUTE.doubleValue(bpm));
     byte[] myByte = new byte[3]; // 0 is most significant byte, then 1 and 2
     myByte[2] = (byte) muq;
     muq >>= 8;
@@ -213,7 +216,7 @@ public abstract class MidiSequence {
     track0.add(createMidiEvent(metaMessage, ticks));
   }
 
-  public void setExtraTempo(SortedMap<Integer, Float> sortedMap) {
+  public void setExtraTempo(SortedMap<Integer, Scalar> sortedMap) {
     extraTempo = sortedMap;
   }
 

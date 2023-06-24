@@ -9,6 +9,7 @@ import java.util.NavigableMap;
 import java.util.NavigableSet;
 import java.util.TreeMap;
 
+import ch.alpine.bridge.lang.SI;
 import eng.DodecatonicScale;
 import eng.Dynamics;
 import eng.Note;
@@ -57,7 +58,7 @@ public class VoiceModel {
               ++ticks;
               // compensates for lag
               // () * 60000 / (myScoreModel.myScore.bpm * myScoreModel.myScore.quarter)
-              long delay_total = Math.round(scoreModel.myScore.seconds(ticks - cursor_ticks) * 1000);
+              long delay_total = SI.MILLISECONDS.longValue(scoreModel.myScore.seconds(ticks - cursor_ticks));
               long sleep = delay_total - (System.nanoTime() - playLive_final) / 1000000; // nano seconds to ms
               if (0 < sleep) // might be negative if there is lag
                 try {
@@ -80,7 +81,7 @@ public class VoiceModel {
         myPitch = null;
         // Playback myPlayback = myScoreModel.myVoiceFlavor.getPlayback(0, getIndex());
         MidiLive.play(Relation.kill(pitch), scoreModel.transpose, Midi.NOTEOFF_VELOCITY_DEFAULT, voice.channel);
-        int ticks = (int) Math.ceil(Math.max(1, duration_ms) / (1000 * scoreModel.myScore.seconds(1)));
+        int ticks = (int) Math.ceil(Math.max(1, duration_ms) / SI.MILLISECONDS.doubleValue(scoreModel.myScore.seconds(1)));
         Note myNote = scoreModel.myScore.keySignature.chromaticScale().getNote(pitch, ticks);
         installNote(cursor_ticks, myNote);
         // previously null, null. true
@@ -189,7 +190,7 @@ public class VoiceModel {
           @Override
           public void run() {
             try {
-              long myLong = (long) (scoreModel.myScore.seconds(myNote.getTicks()) * 1000);
+              long myLong = SI.MILLISECONDS.longValue(scoreModel.myScore.seconds(myNote.getTicks()));
               Thread.sleep(Math.min(myLong, 800));
             } catch (Exception exception) {
               exception.printStackTrace();

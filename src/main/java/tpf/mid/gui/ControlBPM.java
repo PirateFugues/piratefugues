@@ -24,7 +24,11 @@ import javax.swing.SwingConstants;
 
 import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.awt.LazyMouseListener;
-import ch.alpine.tensor.qty.Quantity;
+import ch.alpine.bridge.lang.SI;
+import ch.alpine.tensor.RationalScalar;
+import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.Scalars;
+import ch.alpine.tensor.sca.Round;
 import eng.gui.ComponentFactory;
 import eng.util.TpfStatics;
 import mid.put.rmi.RuntimeMidiPut;
@@ -74,10 +78,10 @@ public abstract class ControlBPM {
       public void lazyClicked(MouseEvent mouseEvent) {
         switch (mouseEvent.getButton()) {
         case MouseEvent.BUTTON2:
-          String string = JOptionPane.showInputDialog("Enter exact tempo, e.g. 67.8");
+          String string = JOptionPane.showInputDialog("Enter exact tempo, e.g. 67.8[min^-1]");
           if (string != null)
             try {
-              setBPM(Float.parseFloat(string));
+              setBPM(Scalars.fromString(string));
             } catch (Exception exception) {
               exception.printStackTrace();
             }
@@ -100,7 +104,7 @@ public abstract class ControlBPM {
     jSlider.addMouseWheelListener(new MouseWheelListener() {
       @Override
       public void mouseWheelMoved(MouseWheelEvent myMouseWheelEvent) {
-        setBPM((int) getBPM() - myMouseWheelEvent.getWheelRotation());
+        setBPM(getBPM().add(SI.PER_MINUTE.quantity(-myMouseWheelEvent.getWheelRotation())));
         userAction();
       }
     });
@@ -117,8 +121,8 @@ public abstract class ControlBPM {
   }
 
   private void updateString() {
-    final float bpm = getBPM();
-    String string = "\u2669=" + String.format("%5.1f", bpm).trim();
+    final Scalar bpm = getBPM();
+    String string = "\u2669=" + bpm.map(Round._1);
     Score score = getScore();
     if (score != null)
       string += " " + TpfStatics.friendlyTime(score.seconds());
@@ -126,23 +130,23 @@ public abstract class ControlBPM {
   }
 
   private void userAction() {
-    float bpm = getBPM();
+    Scalar bpm = getBPM();
     Score score = getScore();
     if (score != null) {
       score.bpm = bpm;
       TempoDatabase.getInstance().setTempo(getTag(), bpm);
     }
-    RuntimeMidiPut.INSTANCE.getMidiPut().setTempoInBPM(Quantity.of(bpm, "min^-1")); // a bit slow when audio is not yet active
+    RuntimeMidiPut.INSTANCE.getMidiPut().setTempoInBPM(bpm); // a bit slow when audio is not yet active
     updateString();
   }
 
-  public void setBPM(float myFloat) {
-    jSlider.setValue(Math.round(myFloat * RES));
+  public void setBPM(Scalar myFloat) {
+    jSlider.setValue(Math.round(SI.PER_MINUTE.floatValue(myFloat) * RES));
     updateString();
   }
 
-  public float getBPM() {
-    return jSlider.getValue() / (float) RES;
+  public Scalar getBPM() {
+    return SI.PER_MINUTE.quantity(RationalScalar.of(jSlider.getValue(), RES));
   }
 
   /** @return Score to update bpm and display duration */

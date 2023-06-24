@@ -7,6 +7,7 @@ import java.util.Map.Entry;
 import java.util.Objects;
 import java.util.StringTokenizer;
 
+import ch.alpine.bridge.lang.SI;
 import ch.alpine.tensor.Scalars;
 import eng.Clef;
 import eng.Division;
@@ -52,7 +53,7 @@ class NativeReader {
     }
     score.division = new Division(manager.getListInteger("Score.Division", Division.FALLBACK.getList()));
     score.period = manager.getInteger("Score.Period", score.period);
-    score.bpm = manager.getFloat("Score.Bpm", score.bpm);
+    score.bpm = SI.PER_MINUTE.quantity(manager.getFloat("Score.Bpm", SI.PER_MINUTE.floatValue(score.bpm)));
     {
       int count = 0;
       while (manager.containsKey("Voice[" + count + "].Clef")) {

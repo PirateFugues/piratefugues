@@ -19,6 +19,7 @@ import javax.sound.midi.ShortMessage;
 import javax.sound.midi.Track;
 
 import ch.alpine.tensor.RationalScalar;
+import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.num.GCD;
 import eng.Divisions;
@@ -39,7 +40,7 @@ public class MidiStage {
   public List<String> list = new LinkedList<>();
   private long gcd = 0;
   public int voices = 0;
-  private Float bpm = null;
+  private Scalar bpm = null;
   private UniqueValue<Integer> type = new UniqueValue<>();
   public final StringBuilder console = new StringBuilder();
   public NavigableMap<Long, String> text = new TreeMap<>();
@@ -50,7 +51,7 @@ public class MidiStage {
       gcd = quarterStretched;
     }
     // ---
-    NavigableMap<Long, Float> tempo = new TreeMap<>();
+    NavigableMap<Long, Scalar> tempo = new TreeMap<>();
     tempo.put(0L, Score.bpm_fallback);
     tempo.put(sequence.getTickLength(), Score.bpm_fallback);
     for (Track track : sequence.getTracks())
@@ -114,8 +115,8 @@ public class MidiStage {
       throw new Exception("gcd == 0");
     // ---
     long delta_max = -1;
-    Entry<Long, Float> ante = null;
-    for (Entry<Long, Float> post : tempo.entrySet()) {
+    Entry<Long, Scalar> ante = null;
+    for (Entry<Long, Scalar> post : tempo.entrySet()) {
       if (Objects.nonNull(ante)) {
         long delta = post.getKey() - ante.getKey();
         if (delta_max < delta) {

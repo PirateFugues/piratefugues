@@ -6,6 +6,7 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.Writer;
 
+import ch.alpine.bridge.lang.SI;
 import eng.Division;
 import eng.KeyMode;
 import eng.KeySignature;
@@ -63,7 +64,7 @@ public class MidiProperties {
       // System.out.println(myScore.myDivision + " <-- out");
     }
     if (manager.containsKey(key_bpm))
-      score.bpm = manager.getFloat(key_bpm, score.bpm);
+      score.bpm = SI.PER_MINUTE.quantity(manager.getFloat(key_bpm, SI.PER_MINUTE.floatValue(score.bpm)));
   }
 
   private void log(String string) {

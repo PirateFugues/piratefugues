@@ -9,6 +9,8 @@ import java.util.Map.Entry;
 import java.util.NavigableMap;
 import java.util.TreeMap;
 
+import ch.alpine.bridge.lang.SI;
+import ch.alpine.tensor.Scalar;
 import eng.Note;
 import eng.ScoreArray;
 import eng.Torrent;
@@ -60,8 +62,9 @@ public class MuellerFiltration {
   }
 
   public static void exportToMidi(File myDirectory, String name, Score myScore, boolean exportOriginal) {
-    Float bpm = myScore.bpm;
-    myScore.bpm = 120.0f;
+    Scalar bpm = myScore.bpm;
+    
+    myScore.bpm = SI.PER_MINUTE.quantity(120);
     if (exportOriginal)
       Encoding.MIDI.putScore(myDirectory, name + "_orig_q120", myScore, null);
     for (int voice : IntRange.positive(myScore.voices()))

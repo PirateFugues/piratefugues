@@ -138,7 +138,7 @@ public class IvoryMacroRow extends TickedRow {
         if (entry != null) {
           Score score = Score.create(1);
           score.voices.get(0).navigableMap.put(0, entry.getValue());
-          score.bpm = scoreModel.myScore.bpm == null ? 100 : scoreModel.myScore.bpm; // probably not necessary to check for null
+          score.bpm = scoreModel.myScore.bpm == null ? Score.bpm_fallback : scoreModel.myScore.bpm; // probably not necessary to check for null
           score.quarter = scoreModel.myScore.quarter;
           MidiCompiler.play(score);
         }

@@ -7,6 +7,7 @@ import java.io.InputStream;
 import java.util.List;
 import java.util.function.Consumer;
 
+import ch.alpine.bridge.lang.SI;
 import eng.Clef;
 import eng.Voice;
 import sys.Filename;
@@ -29,7 +30,7 @@ class JosquinSplit {
       for (Voice voice : score.voices) {
         Stylist.assignBestClef(voice, Clef.piano_extended);
       }
-      score.bpm = 120f;
+      score.bpm = SI.PER_MINUTE.quantity(120);
       // ---
       if (score.title.startsWith(filename.title()))
         score.title = score.title.substring(filename.title().length());

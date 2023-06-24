@@ -3,6 +3,7 @@ package usr.ana;
 
 import java.io.File;
 
+import ch.alpine.tensor.Scalar;
 import tpf.cfg.LocalStatic;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
@@ -24,7 +25,7 @@ class LilypondPreviewImage {
     File myDirectory = LocalStatic.dumpOf(getClass());
     final File myFile;
     {
-      float bpm = myScore.bpm;
+      Scalar bpm = myScore.bpm;
       myScore.bpm = null;
       myFile = LilypondFormat.putFile(new File(myDirectory, myTitle), myScore, myExportOptions);
       myScore.bpm = bpm;

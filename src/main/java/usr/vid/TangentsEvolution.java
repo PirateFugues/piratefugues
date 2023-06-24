@@ -71,7 +71,7 @@ class TangentsEvolution {
     myDst.clearVoices();
     // myDst.clearRepertoire();
     // ---
-    System.out.println("framerate = " + 1 / mySrc.seconds(1));
+    System.out.println("framerate = " + mySrc.seconds(1).reciprocal());
     // System.exit(0);
   }
 

@@ -20,6 +20,7 @@ import javax.swing.JPopupMenu;
 import javax.swing.event.MenuEvent;
 import javax.swing.event.MenuListener;
 
+import ch.alpine.bridge.lang.SI;
 import eng.KeyMode;
 import eng.gui.ComponentFactory;
 import sys.gui.StandardMenu;
@@ -133,7 +134,7 @@ public class TagSelectorMenu extends StandardMenu {
   }
 
   public static JMenuItem createJMenuItem(TagSelector tagSelector, Tag tag) {
-    String tempo = TempoDatabase.getInstance().containsKey(tag) ? "\u3000\u2669=" + TempoDatabase.getInstance().getTempo(tag, -1) : "";
+    String tempo = TempoDatabase.getInstance().containsKey(tag) ? "\u3000\u2669=" + TempoDatabase.getInstance().getTempo(tag, SI.PER_MINUTE.quantity(-1)) : "";
     KeyMode keyMode = KeyModeDatabase.INSTANCE.getKeyMode(tag, false);
     String mode = keyMode == null ? "" : "\u3000" + keyMode;
     final JMenuItem jMenuItem = new JMenuItem(tag.title + tempo + mode);

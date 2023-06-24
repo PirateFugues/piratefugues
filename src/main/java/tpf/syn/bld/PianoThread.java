@@ -1,6 +1,7 @@
 // code by jph
 package tpf.syn.bld;
 
+import ch.alpine.bridge.lang.SI;
 import sys.ThreadSleep;
 import tpf.eng.mod.ScoreModel;
 
@@ -15,7 +16,7 @@ public abstract class PianoThread {
           long myLong = System.nanoTime();
           boolean myBoolean = scoreModel.pianoBuilder.advance();
           runningFlag &= myBoolean; // this line has to be separate
-          long period = (long) (1_000_000_000L * scoreModel.myScore.seconds(1));
+          long period = SI.NANOSECONDS.longValue(scoreModel.myScore.seconds(1));
           long duration = System.nanoTime() - myLong;
           ThreadSleep.nanos(period - duration);
         }

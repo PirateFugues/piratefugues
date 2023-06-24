@@ -7,6 +7,8 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 
+import ch.alpine.bridge.lang.SI;
+import ch.alpine.tensor.Scalar;
 import eng.Attributes;
 import eng.Clef;
 import eng.Division;
@@ -38,13 +40,13 @@ public abstract class ChordScore {
     setMetric(score.quarter, score.division, score.bpm);
   }
 
-  private void setMetric(int quarter, Division myDivision, float bpm) {
+  private void setMetric(int quarter, Division myDivision, Scalar bpm) {
     myScore.quarter = quarter;
     myScore.division = myDivision;
     myScore.bpm = bpm;
   }
 
-  private void setBpm(float bpm) {
+  private void setBpm(Scalar bpm) {
     myScore.bpm = bpm;
   }
 
@@ -107,8 +109,9 @@ public abstract class ChordScore {
   }
 
   // ---
+  // TODO TPF move function?
   public static Score testScale(ChordScore chordScore, int velocity) {
-    chordScore.setBpm(120f);
+    chordScore.setBpm(SI.PER_MINUTE.quantity(120));
     List<Natur> list = new LinkedList<>();
     list.addAll(KeySignature.fromType(0).diatonicScale().set());
     list.addAll(KeySignature.fromType(3).diatonicScale().set());
@@ -124,10 +127,11 @@ public abstract class ChordScore {
     return chordScore.getScore();
   }
 
+  // TODO TPF move function?
   public static Score testChord(ChordScore chordScore, int velocity) {
     for (int c0 : IntRange.positive(12 + 1))
       chordScore.put(c0, 1, Triad.major(c0).set, velocity);
-    chordScore.setBpm(80f);
+    chordScore.setBpm(SI.PER_MINUTE.quantity(80));
     return chordScore.getScore();
   }
 }

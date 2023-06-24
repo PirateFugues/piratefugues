@@ -13,6 +13,7 @@ import java.util.Random;
 import java.util.TreeMap;
 import java.util.function.BiFunction;
 
+import ch.alpine.bridge.lang.SI;
 import ch.alpine.tensor.RationalScalar;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -450,29 +451,29 @@ public class AudioModel {
     // END: nrpn
     // BEGIN: ritardando
     {
-      float bpm = playScore.bpm;
+      Scalar bpm = playScore.bpm;
       LinearInterpolation linearInterpolation = new LinearInterpolation();
       final int modus = playScore.division.valueAtSafe(3);
       if (limp != 0) // || !fermatas.isEmpty()
         for (int ticks = 0; ticks < playScore.ticks(); ticks += modus) {
           int fermata = 0; // fermatas.containsKey(ticks) ? fermatas.get(ticks) : 0;
-          linearInterpolation.put(ticks, bpm * (1 - fermata * 0.3 + limp * 0.005 * RANDOM.nextGaussian()));
+          linearInterpolation.put(ticks, SI.PER_MINUTE.doubleValue(bpm) * (1 - fermata * 0.3 + limp * 0.005 * RANDOM.nextGaussian()));
         }
       {
         int lasth = playScore.lastHit(); // ... instead of last release
         // ---
-        linearInterpolation.loAlt = (double) bpm;
-        linearInterpolation.put(lasth - ritardandoMeasures * playScore.division.valueAtSafe(1), bpm);
-        linearInterpolation.put(lasth, bpm * (1 - ritardandoReduction * 0.09));
+        linearInterpolation.loAlt = SI.PER_MINUTE.doubleValue(bpm);
+        linearInterpolation.put(lasth - ritardandoMeasures * playScore.division.valueAtSafe(1), SI.PER_MINUTE.doubleValue(bpm));
+        linearInterpolation.put(lasth, SI.PER_MINUTE.doubleValue(bpm) * (1 - ritardandoReduction * 0.09));
         linearInterpolation.hiAlt = linearInterpolation.get(lasth);
       }
-      final NavigableMap<Integer, Float> tempoMap = new TreeMap<>();
+      final NavigableMap<Integer, Scalar> tempoMap = new TreeMap<>();
       // System.out.println(myPlayScore.myDivision);
       {
         int ticks = newAudioFirst;
-        float prev = playScore.bpm;
+        Scalar prev = playScore.bpm;
         while (ticks < newAudioStops) {
-          float value = (float) linearInterpolation.get(ticks);
+          Scalar value = SI.PER_MINUTE.quantity(linearInterpolation.get(ticks));
           if (prev != value) {
             tempoMap.put(ticks - newAudioFirst, value);
             prev = value;
@@ -491,7 +492,7 @@ public class AudioModel {
           intRange = intRange.translate(-newAudioFirst);
           for (int ticks : intRange)
             tempoMap.remove(ticks);
-          tempoMap.put(intRange.min(), (float) (bpm * fermataFraction.number().doubleValue()));
+          tempoMap.put(intRange.min(), bpm.multiply(fermataFraction));
           tempoMap.put(intRange.max(), bpm);
         }
         // myTempoMap.entrySet().stream().forEach(System.out::println);

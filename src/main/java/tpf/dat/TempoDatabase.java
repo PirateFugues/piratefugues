@@ -1,6 +1,8 @@
 // code by jph
 package tpf.dat;
 
+import ch.alpine.bridge.lang.SI;
+import ch.alpine.tensor.Scalar;
 import tpf.dep.Score;
 import tpf.enc.Encoding;
 
@@ -16,14 +18,16 @@ public class TempoDatabase extends TagDatabase {
   private TempoDatabase() {
   }
 
-  public float getTempo(Tag tag, float myFloat) {
+  public Scalar getTempo(Tag tag, Scalar myFloat) {
     checkHasRequest("get", tag);
-    return containsKey(tag) ? getFloat(tag, myFloat) : myFloat;
+    return containsKey(tag) //
+        ? SI.PER_MINUTE.quantity(getFloat(tag, SI.PER_MINUTE.floatValue(myFloat)))
+        : myFloat;
   }
 
-  public void setTempo(Tag tag, float myFloat) {
+  public void setTempo(Tag tag, Scalar myFloat) {
     checkHasRequest("set", tag);
-    setProperty(tag, "" + myFloat);
+    setProperty(tag, "" + SI.PER_MINUTE.floatValue(myFloat));
   }
 
   @Override
