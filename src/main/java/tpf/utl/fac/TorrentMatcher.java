@@ -24,20 +24,20 @@ public abstract class TorrentMatcher extends ItemMatcher {
     pattern = encode(myScore, myTemplate);
   }
 
-  protected abstract String encode(Score myScore, Torrent myTorrent);
+  protected abstract String encode(Score score, Torrent myTorrent);
 
   private final int getLength() {
     return myTemplate.list.size();
   }
 
   @Override
-  protected final void protected_visit(Tag myTag, Score myScore) {
+  protected final void protected_visit(Tag tag, Score score) {
     int voice = 0;
-    for (Voice myVoice : myScore.voices) {
+    for (Voice myVoice : score.voices) {
       for (Entry<Integer, Torrent> myEntry : myVoice.navigableMap.entrySet()) {
         final int ticks = myEntry.getKey();
         Torrent myTorrent = myEntry.getValue();
-        String torrent = encode(myScore, myTorrent);
+        String torrent = encode(score, myTorrent);
         int index = torrent.indexOf(pattern);
         if (0 <= index) {
           String myString = "in " + voice;
@@ -50,11 +50,11 @@ public abstract class TorrentMatcher extends ItemMatcher {
   }
 
   @Override
-  public Plugin style(ScoreModel myScoreModel, MatchItem myMatchItem) {
+  public Plugin style(ScoreModel scoreModel, MatchItem matchItem) {
     // System.out.println(myMatchItem.myScoreEntry);
-    Voice myVoice = myScoreModel.myScore.voices.get(myMatchItem.scoreEntry().voice());
-    myVoice.motif.put(myMatchItem.scoreEntry().ticks(), getLength());
-    myScoreModel.audioModel.dynamicsLibrary = 5;
+    Voice myVoice = scoreModel.myScore.voices.get(matchItem.scoreEntry().voice());
+    myVoice.motif.put(matchItem.scoreEntry().ticks(), getLength());
+    scoreModel.audioModel.dynamicsLibrary = 5;
     return Plugin.Tower;
   }
 

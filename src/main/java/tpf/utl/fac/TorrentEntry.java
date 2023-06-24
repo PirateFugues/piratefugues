@@ -5,15 +5,15 @@ import eng.ScoreEntry;
 import eng.Torrent;
 
 public class TorrentEntry extends ScoreEntry {
-  final Torrent myTorrent;
+  final Torrent torrent;
 
-  public TorrentEntry(int ticks, int voice, Torrent myTorrent) {
+  public TorrentEntry(int ticks, int voice, Torrent torrent) {
     super(ticks, voice);
-    this.myTorrent = myTorrent;
+    this.torrent = torrent;
   }
 
   @Override
   public String toString() {
-    return super.toString() + " " + (myTorrent == null ? null : myTorrent.list);
+    return super.toString() + " " + (torrent == null ? null : torrent.list);
   }
 }

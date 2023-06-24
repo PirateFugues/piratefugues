@@ -11,9 +11,10 @@ import eng.PitchFlow;
 import eng.Relation;
 import eng.Torrent;
 
-public class PitchDeltaEncoder {
-  public static int encodeJump(Note myPrev, Note myNote) {
-    int delta = myPrev.getTone().pitch - myNote.getTone().pitch;
+public enum PitchDeltaEncoder {
+  ;
+  public static int encodeJump(Note prev, Note note) {
+    int delta = prev.getTone().pitch - note.getTone().pitch;
     PitchFlow myPitchFlow = PitchFlow.delta2Flow.get(delta);
     if (myPitchFlow == null) {
       new RuntimeException("delta is not encoded").printStackTrace();
@@ -22,10 +23,10 @@ public class PitchDeltaEncoder {
     return myPitchFlow.ordinal();
   }
 
-  public static List<Relation> relative(int pitch, List<Note> myList) {
+  public static List<Relation> relative(int pitch, List<Note> list) {
     List<Relation> myReturn = new ArrayList<>();
-    Note myPrev = myList.get(0);
-    for (Note myNext : myList.subList(1, myList.size())) {
+    Note myPrev = list.get(0);
+    for (Note myNext : list.subList(1, list.size())) {
       final int myInt1 = myNext.getTone().pitch - myPrev.getTone().pitch;
       myReturn.add(Relation.jump( //
           Natur.mod12(pitch), myInt1));
@@ -35,14 +36,14 @@ public class PitchDeltaEncoder {
     return myReturn;
   }
 
-  public static Torrent relative(List<Relation> myList, ChromaticScale myChromaticScale) {
+  public static Torrent relative(List<Relation> list, ChromaticScale chromaticScale) {
     Torrent myTorrent = new Torrent();
-    Relation myHead = myList.get(0);
+    Relation myHead = list.get(0);
     int pitch_abs = myHead.pitchAnte();
-    myTorrent.list.add(myChromaticScale.getNote(pitch_abs, 1));
-    for (Relation myRelation : myList) {
+    myTorrent.list.add(chromaticScale.getNote(pitch_abs, 1));
+    for (Relation myRelation : list) {
       pitch_abs += myRelation.integer1;
-      myTorrent.list.add(myChromaticScale.getNote(pitch_abs, 1));
+      myTorrent.list.add(chromaticScale.getNote(pitch_abs, 1));
     }
     return myTorrent;
   }

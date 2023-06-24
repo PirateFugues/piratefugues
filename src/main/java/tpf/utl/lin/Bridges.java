@@ -19,9 +19,9 @@ public class Bridges {
     this.delta_ivory = delta_ivory;
   }
 
-  public void put(int ticks, Bridge myBridge) {
+  public void put(int ticks, Bridge bridge) {
     if (!navigableMap.containsKey(ticks))
       navigableMap.put(ticks, new LinkedList<>());
-    navigableMap.get(ticks).add(myBridge);
+    navigableMap.get(ticks).add(bridge);
   }
 }

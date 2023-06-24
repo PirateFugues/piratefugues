@@ -8,16 +8,16 @@ import eng.Torrent;
 import sys.mat.IntRange;
 
 public class TorrentEncoder {
-  /** @param myTorrent
+  /** @param torrent
    * @param swap45
    * @param duration
    * @return */
-  public static String encodeIvoryDelta(Torrent myTorrent, boolean swap45, final boolean duration) {
-    char[] myChar = new char[myTorrent.list.size() - 1]; // last byte is always zero
+  public static String encodeIvoryDelta(Torrent torrent, boolean swap45, final boolean duration) {
+    char[] myChar = new char[torrent.list.size() - 1]; // last byte is always zero
     int count = -1;
     Note myPrev = null;
     int encode = 0; // char 0 is not the most elegant if duration==false, but acceptable
-    for (Note myNote : myTorrent) {
+    for (Note myNote : torrent) {
       if (0 <= count) {
         int jump = swap45 ? IvoryDeltaEncoder.encodeJump(myPrev, myNote) : IvoryDeltaEncoder.encodeJumpExact(myPrev, myNote); // encode pitch
         myChar[count] = (char) (encode + jump);
@@ -31,11 +31,11 @@ public class TorrentEncoder {
     return new String(myChar);
   }
 
-  public static String encodeNatur_PitchDelta(final int tonic, Torrent myTorrent) {
-    char[] myChar = new char[myTorrent.list.size() - 1]; // last byte is always zero
+  public static String encodeNatur_PitchDelta(final int tonic, Torrent torrent) {
+    char[] myChar = new char[torrent.list.size() - 1]; // last byte is always zero
     int count = -1;
     Note myPrev = null;
-    for (Note myNote : myTorrent) {
+    for (Note myNote : torrent) {
       if (0 <= count) {
         int natur = Natur.mod12(myPrev.getTone().pitch - tonic);
         int jump = Math.min(Math.max(-24, myPrev.getTone().pitch - myNote.getTone().pitch), 24); // encode pitch
@@ -47,10 +47,10 @@ public class TorrentEncoder {
     return new String(myChar);
   }
 
-  public static String encodeToneMod12(Torrent myTorrent) {
-    char[] myChar = new char[myTorrent.list.size()]; // last byte is always zero
+  public static String encodeToneMod12(Torrent torrent) {
+    char[] myChar = new char[torrent.list.size()]; // last byte is always zero
     int count = 0;
-    for (Note myNote : myTorrent) {
+    for (Note myNote : torrent) {
       Tone myTone = myNote.getTone().getMod12();
       int hash = 8 + myTone.ivory().ivory() * 5 + myTone.alter;
       if (hash <= 0)
@@ -61,10 +61,10 @@ public class TorrentEncoder {
     return new String(myChar);
   }
 
-  public static IntRange locate(int ticks, Torrent myTorrent, int index, int length) {
+  public static IntRange locate(int ticks, Torrent torrent, int index, int length) {
     return new IntRange( //
-        ticks + myTorrent.ticksBeforeNote(index), //
-        ticks + myTorrent.ticksBeforeNote(index + length));
+        ticks + torrent.ticksBeforeNote(index), //
+        ticks + torrent.ticksBeforeNote(index + length));
   }
   //
   // public static String encodeExact(Torrent myTorrent) {

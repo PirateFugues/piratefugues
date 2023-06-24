@@ -64,12 +64,12 @@ public class MotifExtraction {
             // throw new RuntimeException();
             // FIXME TPF stop here
             Torrent myInstance = null; // myRepertoire.appendEmpty();
-            myInstance.list = myBeacon.myTorrent.list; // at this point only reference, while at the very end, the notes will be dupicated
+            myInstance.list = myBeacon.torrent.list; // at this point only reference, while at the very end, the notes will be dupicated
             for (Entry<StringAbstract, Set<Integer>> myEntry : myBeacon.myMap.entrySet()) {
               StringAbstract myAbstract = myEntry.getKey();
               for (Integer myInteger : myEntry.getValue()) {
-                count = myAbstract.ticks() + myAbstract.myTorrent.ticksBeforeNote(myInteger);
-                Torrent myTorrent = Torrent.from(myAbstract.myTorrent.list.subList(myInteger, myInteger + code_size)); // , myInstance.myAttributes
+                count = myAbstract.ticks() + myAbstract.torrent.ticksBeforeNote(myInteger);
+                Torrent myTorrent = Torrent.from(myAbstract.torrent.list.subList(myInteger, myInteger + code_size)); // , myInstance.myAttributes
                 myVoices.get(myAbstract.voice()).navigableMap.put(count, myTorrent);
                 // myInstance.myAttributes.mySortedSet.add(myScore.myDivision.modMeasure(count));
               }
@@ -96,8 +96,8 @@ public class MotifExtraction {
                 for (Integer myInteger : myEntry.getValue())
                   if (myAbstract.takes(code_size, myBeacon, myInteger)) {
                     hasDuplicates = true;
-                    Torrent myTorrent = myVoices.get(myAbstract.voice()).navigableMap.get(myAbstract.ticks() + myAbstract.myTorrent.ticksBeforeNote(myInteger));
-                    myTorrent.list.add(myAbstract.myTorrent.list.get(myInteger + code_size - 1).clone());
+                    Torrent myTorrent = myVoices.get(myAbstract.voice()).navigableMap.get(myAbstract.ticks() + myAbstract.torrent.ticksBeforeNote(myInteger));
+                    myTorrent.list.add(myAbstract.torrent.list.get(myInteger + code_size - 1).clone());
                     myAbstract.reserved[myInteger + code_size - 1] = true;
                   }
               }
@@ -112,19 +112,19 @@ public class MotifExtraction {
         int length;
         for (Entry<Integer, Integer> myEntry : myAbstract.segmentation().entrySet()) {
           length = myEntry.getValue() - myEntry.getKey();
-          Torrent myTorrent = Torrent.from(myAbstract.myTorrent.list.subList(myEntry.getKey(), myEntry.getValue()));
+          Torrent myTorrent = Torrent.from(myAbstract.torrent.list.subList(myEntry.getKey(), myEntry.getValue()));
           if (length < 4 || repertoireSize == myRepertoire.size())
-            myVoices.get(myAbstract.voice()).navigableMap.put(myAbstract.ticks() + myAbstract.myTorrent.ticksBeforeNote(myEntry.getKey()), myTorrent);
+            myVoices.get(myAbstract.voice()).navigableMap.put(myAbstract.ticks() + myAbstract.torrent.ticksBeforeNote(myEntry.getKey()), myTorrent);
           else
-            myScore.voices.get(myAbstract.voice()).navigableMap.put(myAbstract.ticks() + myAbstract.myTorrent.ticksBeforeNote(myEntry.getKey()), myTorrent);
+            myScore.voices.get(myAbstract.voice()).navigableMap.put(myAbstract.ticks() + myAbstract.torrent.ticksBeforeNote(myEntry.getKey()), myTorrent);
         }
       }
       // END
       // BEGIN: truncate beacons to maximum size present in score
       for (StringBeacon myBeacon : myBeacons) {
-        int c1 = myBeacon.myTorrent.list.size();
+        int c1 = myBeacon.torrent.list.size();
         for (int c0 = myBeacon.mySize; c0 < c1; ++c0)
-          myBeacon.myTorrent.list.remove(myBeacon.mySize);
+          myBeacon.torrent.list.remove(myBeacon.mySize);
       }
       // END: truncate beacons to maximum size present in score
     } while (repertoireSize != myRepertoire.size());

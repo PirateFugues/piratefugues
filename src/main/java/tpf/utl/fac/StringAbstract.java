@@ -9,13 +9,13 @@ import sys.mat.IntRange;
 
 /** only used by {@link MotifExtraction} */
 class StringAbstract extends TorrentEntry {
-  public final String myString; // (attention: last note is not encoded)
+  public final String string; // (attention: last note is not encoded)
   public final boolean[] reserved;
 
-  public StringAbstract(int ticks, int voice, Torrent myTorrent) {
-    super(ticks, voice, myTorrent);
-    int size = myTorrent.list.size();
-    myString = TorrentEncoder.encodeIvoryDelta(myTorrent, true, true);
+  public StringAbstract(int ticks, int voice, Torrent torrent) {
+    super(ticks, voice, torrent);
+    int size = torrent.list.size();
+    string = TorrentEncoder.encodeIvoryDelta(torrent, true, true);
     reserved = new boolean[size]; // false by default
   }
 
@@ -26,31 +26,31 @@ class StringAbstract extends TorrentEntry {
     return free;
   }
 
-  public void manifest(int code_size, StringBeacon myBeacon) {
-    String myCode = myBeacon.beacon(code_size); // must not return null
+  public void manifest(int code_size, StringBeacon beacon) {
+    String myCode = beacon.beacon(code_size); // must not return null
     int note; // this has NOT ticks as unit!!!
     int last = 0;
-    if (this == myBeacon)
+    if (this == beacon)
       last = code_size;
-    while (0 <= (note = myString.indexOf(myCode, last))) {
+    while (0 <= (note = string.indexOf(myCode, last))) {
       if (isFree(code_size, note))
-        myBeacon.manifest(code_size, this, note);
+        beacon.manifest(code_size, this, note);
       ++last;
     }
   }
 
-  public boolean takes(int code_size, StringBeacon myBeacon, int note) {
-    return note == myString.indexOf(myBeacon.beacon(code_size), note) && !reserved[note + code_size - 1];
+  public boolean takes(int code_size, StringBeacon beacon, int note) {
+    return note == string.indexOf(beacon.beacon(code_size), note) && !reserved[note + code_size - 1];
   }
 
   // this used to be sorted, but we found no difference
   public Map<Integer, Integer> segmentation() {
-    Map<Integer, Integer> myMap = new HashMap<>();
+    Map<Integer, Integer> map = new HashMap<>();
     boolean hasBegin = false;
     int begin = 0;
     for (int c0 : IntRange.positive(reserved.length)) {
       if (reserved[c0] && hasBegin) {
-        myMap.put(begin, c0);
+        map.put(begin, c0);
         hasBegin = false;
       }
       if (!reserved[c0] && !hasBegin) {
@@ -59,7 +59,7 @@ class StringAbstract extends TorrentEntry {
       }
     }
     if (hasBegin)
-      myMap.put(begin, reserved.length);
-    return myMap;
+      map.put(begin, reserved.length);
+    return map;
   }
 }

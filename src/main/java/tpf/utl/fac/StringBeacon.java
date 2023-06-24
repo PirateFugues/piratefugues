@@ -19,9 +19,9 @@ class StringBeacon extends StringAbstract {
   // return beacon string
   // or null if expression is already gone
   public String beacon(int code_size) {
-    if (myTorrent.list.size() < code_size)
+    if (torrent.list.size() < code_size)
       return null;
-    return myString.substring(0, code_size - 1); // xyz.
+    return string.substring(0, code_size - 1); // xyz.
   }
 
   public void manifest(int code_size, StringAbstract myAbstract, int note) {

@@ -30,6 +30,7 @@ import javax.swing.ListSelectionModel;
 import javax.swing.ScrollPaneConstants;
 import javax.swing.WindowConstants;
 
+import ch.alpine.bridge.awt.MousePosition;
 import ch.alpine.bridge.awt.WindowBounds;
 import ch.alpine.bridge.swing.SpinnerLabel;
 import eng.gui.ComponentFactory;
@@ -123,7 +124,7 @@ public class MatchDialog {
     container.add("Center", jPanel);
     Dimension dimension = new Dimension(1280, 600);
     Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
-    Point point = MouseInfo.getPointerInfo().getLocation();
+    Point point = MousePosition.get().orElseThrow();
     point.x = Math.min(point.x, screen.width - dimension.width); // oh well: all effort in vain
     point.y = Math.min(point.y, screen.height - dimension.height);
     File file = new File(LocalStatic.getBranch("properties"), "bounds_" + getClass().getSimpleName() + ".properties");

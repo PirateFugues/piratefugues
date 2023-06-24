@@ -25,17 +25,17 @@ public class Bridge {
   }
 
   public void consolidatesAt(int end) {
-    Map<Integer, Integer> myMap = new TreeMap<>();
+    Map<Integer, Integer> map = new TreeMap<>();
     for (int voice : list)
-      myMap.put(voice, myMap.containsKey(voice) ? myMap.get(voice) + 1 : 1);
+      map.put(voice, map.containsKey(voice) ? map.get(voice) + 1 : 1);
     best_voice = list.get(0);
-    int cmp = myMap.get(best_voice);
+    int cmp = map.get(best_voice);
     for (int voice : list.subList(1, list.size()))
-      if (cmp < myMap.get(voice)) {
+      if (cmp < map.get(voice)) {
         best_voice = voice;
-        cmp = myMap.get(best_voice);
+        cmp = map.get(best_voice);
       }
-    isTrivial = inSingleVoice = myMap.size() == 1;
+    isTrivial = inSingleVoice = map.size() == 1;
     this.end = end;
   }
 
