@@ -128,7 +128,7 @@ public final class TowerPlugin extends StackPlugin {
     }
     jPopupMenu.addSeparator();
     {
-      // TODO indicate
+      // TODO TPF indicate
       JMenuItem jMenuItem = new JMenuItem("insert chords from clipboard", ComponentFactory.getIcon("icon.pst.gif"));
       jMenuItem.addActionListener(actionEvent -> scoreModel.pasteChord(beg));
       jMenuItem.setEnabled(ScoreClipboard.global.hasContent(scoreModel.myScore.voices()));

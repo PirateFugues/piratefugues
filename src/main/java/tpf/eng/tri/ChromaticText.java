@@ -18,7 +18,7 @@ abstract class ChromaticText implements ChromaticTriads {
 
   @Override
   public String diminished(Tone tone) {
-    // TODO offer alternative G7 instead of Bo
+    // TODO TPF offer alternative G7 instead of Bo
     return getString(tone) + oChar();
   }
 

@@ -13,7 +13,7 @@ import tpf.prj.bas.Order1DivBase;
 
 /** checks if transition per voice can be swapped */
 public class StalemateProjection extends ScoreEntryProjection<Boolean> {
-  // TODO this is redundant to exchangeProjection
+  // TODO TPF this is redundant to exchangeProjection
   @Override
   protected void protected_update(ScoreImages scoreImages, int beg, int end) {
     IntRange intRange = new IntRange(beg, end);

@@ -19,6 +19,7 @@ import javax.swing.JPopupMenu;
 import ch.alpine.tensor.io.ResourceData;
 import eng.gui.ComponentFactory;
 import sys.Filename;
+import sys.gui.ImageExport;
 import tmp.Manager;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
@@ -49,7 +50,7 @@ public class Textures {
           bufferedImage = bufferedImage.getSubimage(0, 0, //
               Math.min(32, bufferedImage.getWidth()), //
               Math.min(20, bufferedImage.getHeight()));
-          ImageIO.write(bufferedImage, "PNG", new File(root_icons, new Filename(file).title() + ".png"));
+          ImageExport.of(new File(root_icons, new Filename(file).title() + ".png"), bufferedImage);
         } catch (Exception exception) {
           System.out.println("problem with " + file);
           exception.printStackTrace();

@@ -96,7 +96,8 @@ public class CadenceModel {
     else if (_myBeg && _myEnd)
       updateCadence(scoreModel.getCadenceSheaf().fromTo(toKeySign0(myBeg), toKeySign0(myEnd), maxLength), this::fromKeySign0);
     else
-      updateCadence(new CadenceResultSet(), this::fromKeySign0); // TODO user defined cadence list; copy paste chords for cadenceCustom list
+      // TODO TPF user defined cadence list; copy paste chords for cadenceCustom list
+      updateCadence(new CadenceResultSet(), this::fromKeySign0);
     repaintRows();
   }
 
@@ -166,7 +167,7 @@ public class CadenceModel {
   }
 
   public void cadenceFromString(String myString) {
-    // TODO reactivate
+    // TODO TPF reactivate
     // List<String> myList = new LinkedList<>();
     // StringTokenizer myStringTokenizer = new StringTokenizer(myString);
     // while (myStringTokenizer.hasMoreTokens()) {

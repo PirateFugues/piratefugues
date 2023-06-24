@@ -32,7 +32,7 @@ public class MusedataPlugin extends PlainPlugin {
   BulkMenu bulkMenu;
   final JLabel jLabel = new JLabel(ComponentFactory.getIcon("icon.box.png")); // the design is flawed , SwingConstants.LEFT
   // ---
-  Collection<JButton> jButtons = new LinkedList<>(); // TODO this is never used :-(
+  Collection<JButton> jButtons = new LinkedList<>(); // TODO TPF this is never used :-(
   /** index for repainting the rows while database is re-loaded */
   private Map<Musedata, MusedataRow> map = new HashMap<>();
   /** manages all GUI elements of {@link MusedataPlugin} during database update */
@@ -165,7 +165,7 @@ public class MusedataPlugin extends PlainPlugin {
   }
 
   public void updateSelection(Set<Musedata> set) {
-    // TODO equality/reference check
+    // TODO TPF equality/reference check
     if (scoreModel.musedataSet != set) {
       scoreModel.musedataSet.clear();
       scoreModel.musedataSet.addAll(set);

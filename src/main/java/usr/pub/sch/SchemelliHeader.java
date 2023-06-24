@@ -14,9 +14,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.imageio.ImageIO;
-
 import ch.alpine.bridge.awt.RenderQuality;
+import sys.gui.ImageExport;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dep.Score;
@@ -83,20 +82,20 @@ class SchemelliHeader {
         Score myScore = ScoreIO.read(myTag);
         BufferedImage myBufferedImage = mySchemelliHeader.produce(myScore.title);
         File myFile = new File(sub, myTag.title + ".png");
-        ImageIO.write(myBufferedImage, "png", myFile);
+        ImageExport.of(myFile, myBufferedImage);
         // Sam2P.appendBatch(myStringBuilder, myFile);
       }
       // System.out.println(myStringBuilder);
       Files.write(new File(sub, "convert.bat").toPath(), //
           myStringBuilder.toString().getBytes());
       // ---
-      ImageIO.write(mySchemelliHeader.produce("Preface"), "png", new File(sub, "preface.png"));
+      ImageExport.of(new File(sub, "preface.png"), mySchemelliHeader.produce("Preface"));
       // ImageIO.write(mySchemelliHeader.produce("Index"), "png", new File(SchemelliHtml.root, "header/index.png"));
-      ImageIO.write(mySchemelliHeader.produce("Contents"), "png", new File(sub, "contents.png"));
-      ImageIO.write(mySchemelliHeader.produce("References"), "png", new File(sub, "references.png"));
-      ImageIO.write(mySchemelliHeader.produce("Epilogue"), "png", new File(sub, "epilogue.png"));
-      ImageIO.write(mySchemelliHeader.produce("Feedback"), "png", new File(sub, "feedback.png"));
-      ImageIO.write(mySchemelliHeader.produce("Breitkopf Fraktur"), "png", new File(sub, "breitkopf-fraktur.png"));
+      ImageExport.of(new File(sub, "contents.png"), mySchemelliHeader.produce("Contents"));
+      ImageExport.of(new File(sub, "references.png"), mySchemelliHeader.produce("References"));
+      ImageExport.of(new File(sub, "epilogue.png"), mySchemelliHeader.produce("Epilogue"));
+      ImageExport.of(new File(sub, "feedback.png"), mySchemelliHeader.produce("Feedback"));
+      ImageExport.of(new File(sub, "breitkopf-fraktur.png"), mySchemelliHeader.produce("Breitkopf Fraktur"));
       // ImageIO.write(mySchemelliHeader.produce("Chor"), "png", new File(SchemelliHtml.root, "images/inst.chor_large.png"));
     } catch (Exception exception) {
       exception.printStackTrace();

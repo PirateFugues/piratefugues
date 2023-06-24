@@ -72,7 +72,7 @@ public class AudioModel {
   public int audio_stops = 0;
   // ---
   public boolean playshake = true;
-  public boolean accompany = true; // TODO rename accompany_triads?
+  public boolean accompany = true; // TODO TPF rename accompany_triads?
   public boolean figuredbass = true;
   public int metronome = 0;
   // ---
@@ -170,7 +170,7 @@ public class AudioModel {
     });
   }
 
-  // TODO limp and ritardando don't go together
+  // TODO TPF limp and ritardando don't go together
   public void togglePlay(final AudioConfiguration audioConfiguration) {
     if (RuntimeMidiPut.INSTANCE.getMidiPut().isRunning()) {
       RuntimeMidiPut.INSTANCE.getMidiPut().stopSequencers();
@@ -329,7 +329,7 @@ public class AudioModel {
       }
       ChordScore chordScore = HcSvntDracones.getVirtualStudio().createChordScore();
       chordScore.setPitchMean(chordMean);
-      if (audioConfiguration.accompany) // TODO not final design
+      if (audioConfiguration.accompany) // TODO TPF not final design
         chordVoice.addAll(ChordScoreEmit.accompaniment( //
             playScore, chordScore, chordFilter, getChordVelocity()).voices);
       if (audioConfiguration.figuredbass)
@@ -484,7 +484,7 @@ public class AudioModel {
       // if (ritardandoMeasures != 0 || ritardandoReduction != 0 || limp != 0)
       if (!fermataFraction.equals(RationalScalar.ONE)) {
         // System.out.println("---");
-        // IntRanges<IntRange> fermatas = new IntRanges<>(); // TODO take from getPlayScore function
+        // IntRanges<IntRange> fermatas = new IntRanges<>(); // TODO TPF take from getPlayScore function
         fermatas.intersect(newAudioFirst, newAudioStops);
         // fermatas.print();
         for (IntRange intRange : fermatas) {

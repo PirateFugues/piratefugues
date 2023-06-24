@@ -95,7 +95,7 @@ public class ConditionRow extends TickedRow {
         List<Integer> list = joint.pitchAnteSorted();
         System.out.println("RINGING is " + list);
         Conditioner.getInstance().getOrder1DivBase().superStreamRinging( //
-            // TODO better search input
+            // TODO TPF better search input
             division, IntRange.positive(voices), new JointDecomposition(Collections.emptyList(), list, Collections.emptyList())) // previously 0...3
             .forEach(myJointOriginal -> System.out.println("" + myJointOriginal.getList()));
         System.out.println("=================");

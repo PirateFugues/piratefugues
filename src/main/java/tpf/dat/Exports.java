@@ -23,6 +23,7 @@ import eng.Voice;
 import sys.Filename;
 import sys.ProcessManager;
 import sys.col.ImageConvert;
+import sys.gui.ImageExport;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.dep.Score;
@@ -134,7 +135,7 @@ public enum Exports {
           if (filename.hasExtension("png"))
             try {
               BufferedImage bufferedImage = ImageConvert.apply(ImageIO.read(myOut), ImageConvert.makeWhiteTransparent(.5));
-              ImageIO.write(bufferedImage, "PNG", filename.withExtension("alpha.png"));
+              ImageExport.of(filename.withExtension("alpha.png"), bufferedImage);
             } catch (Exception exception) {
               exception.printStackTrace();
             }

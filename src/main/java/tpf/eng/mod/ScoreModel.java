@@ -159,11 +159,11 @@ public class ScoreModel {
   public TorrentMatchers torrentMatchers = TorrentMatchers.ivory;
   // ---
   public boolean matcherEnabled = false;
-  public boolean matcherUnique = true; // TODO this should go to SearchModel
+  public boolean matcherUnique = true; // TODO TPF this should go to SearchModel
   public static final List<Integer> matcherLimits = Arrays.asList(200, 500, 1000, 2000);
   public int matcherLimit = 500;
   // ---
-  public boolean conditionerTangentsBundle = true; // TODO move somewhere else
+  public boolean conditionerTangentsBundle = true; // TODO TPF move somewhere else
   // ---
   public final SubscriberList<MetaSubscriber> metaSubscribers = new SubscriberList<>();
   public final SubscriberList<EditorSubscriber> editorSubscribers = new SubscriberList<>();
@@ -379,7 +379,7 @@ public class ScoreModel {
       for (VoiceModel myVoiceModel : voiceModelList)
         if (myVoiceModel.myInlayMap.isEmpty())
           myRepertoireModel.factor(myVoiceModel.voice); // this flattens
-      // TODO need to find if repertoire has structural change => InlayBuilder has to reset!
+      // TODO TPF need to find if repertoire has structural change => InlayBuilder has to reset!
       refreshTangents();
     }
     ScoreImages scoreImages = new ScoreImages(myScore, myScoreArray, null);
@@ -468,7 +468,7 @@ public class ScoreModel {
   public void pasteChord(int beg) {
     ScoreClipboard.global.chord.getContent(beg, myScore.triad);
     // ScoreClipboard.global.myText.getContent(beg, myScore.text);
-    // fireChange(beg, myScoreArray.ticks); // TODO needs care
+    // fireChange(beg, myScoreArray.ticks); // TODO TPF needs care
   }
 
   public void transpose(int beg, int end, int delta, boolean diatonic) {

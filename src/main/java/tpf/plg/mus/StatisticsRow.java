@@ -27,7 +27,7 @@ class StatisticsRow extends AbstractRow {
     jComponent.setLayout(new BorderLayout());
     jComponent.add("Center", jTextArea);
     scoreModel.conditionerSubscribers.add(myConditioner -> updateGui(myConditioner));
-    updateGui(Conditioner.getInstance()); // TODO this should not be necessary?
+    updateGui(Conditioner.getInstance()); // TODO TPF this should not be necessary?
   }
 
   private void updateGui(Conditioner conditioner) {

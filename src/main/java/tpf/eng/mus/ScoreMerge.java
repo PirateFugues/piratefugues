@@ -17,7 +17,7 @@ import sys.mat.IntRange;
 import tpf.dep.Score;
 import tpf.eng.sca.Heptas;
 
-public class ScoreMerge { // TODO please document
+public class ScoreMerge { // TODO TPF please document
   final ScoreArray scoreArray;
 
   public ScoreMerge(ScoreArray scoreArray) {

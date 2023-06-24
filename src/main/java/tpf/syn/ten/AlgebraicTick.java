@@ -31,8 +31,9 @@ class AlgebraicTick implements Comparable<AlgebraicTick> {
 
   public boolean equalsModMeasure(AlgebraicTick algebraicTick) {
     Mod mod = Mod.function(1);
-    // TODO TPF FIXME math correct!?
-    return mod.apply(fraction).equals(mod.apply(algebraicTick.fraction)) && depth == algebraicTick.depth;
+    // FIXME TPF math correct!?
+    return mod.apply(fraction).equals(mod.apply(algebraicTick.fraction)) //
+        && depth == algebraicTick.depth;
   }
 
   public Scalar getTicks(Division division) {
@@ -46,6 +47,6 @@ class AlgebraicTick implements Comparable<AlgebraicTick> {
 
   @Override
   public String toString() {
-    return fraction.toString() + "@" + depth;
+    return fraction + "@" + depth;
   }
 }

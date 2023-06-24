@@ -318,7 +318,7 @@ public class Tower {
 
   public void setCadenceFilter(List<Triad> list) {
     if (list != null) {
-      // TODO remove
+      // TODO TPF remove
       TriadFormat triadFormat = new ChromaticFormat(KeySignature.C, new ChromaticAscii());
       list.stream().map(myTriad -> triadFormat.format(myTriad) + " ").forEach(System.out::print);
       System.out.println("");

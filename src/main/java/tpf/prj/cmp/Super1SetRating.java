@@ -27,7 +27,7 @@ class Super1SetRating extends AbstractRating {
     for (Entry<Integer, Collection<Relation>> entry : navigableMap.entrySet()) {
       // final int ticks = myEntry.getKey();
       // int higher = Optional.ofNullable(myNavigableMap.higherKey(ticks)).orElse(total);
-      myInt += entry.getValue().size(); // TODO not the optional formula
+      myInt += entry.getValue().size(); // TODO TPF not the optional formula
     }
     return myInt;
   }

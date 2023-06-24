@@ -17,7 +17,7 @@ import tpf.syn.Tower;
 import tpf.syn.bld.StackBuilder;
 import tpf.syn.bld.TowerEvent;
 
-// TODO blank measures need to be added after tower is installed at end of score
+// TODO TPF blank measures need to be added after tower is installed at end of score
 class TowerRow extends TorrentRow implements StackSubscriber {
   private TowerEvent towerEvent = null;
 

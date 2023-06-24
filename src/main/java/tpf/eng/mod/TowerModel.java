@@ -52,7 +52,7 @@ public class TowerModel {
     if (!myScoreModel.canEditTorrents())
       throw new RuntimeException("model should be editable");
     deinstalledTower(); // call was added rather late
-    // TODO why is this necessary:
+    // TODO TPF why is this necessary:
     myScoreModel.fireChange(myTower.ticks_offset, myTower.ticks_offset + myTower.getTotalTicks());
   }
 

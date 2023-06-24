@@ -37,7 +37,7 @@ public enum Condition {
   Hovering(() -> new HoveringProjection()), // B-Prj depends on voice partition:
   Handling(() -> new HandlingProjection()), // B-Prj depends on voice partition: can be played by 2 hands on a piano
   // Bounding(() -> new BoundingProjection()), // B-Prj notes in clef range
-  Instance(() -> new InstanceProjection()), // B-Prj chords in-sync with notes // TODO rename Harmonic
+  Instance(() -> new InstanceProjection()), // B-Prj chords in-sync with notes // TODO TPF rename Harmonic
   Sevenish(() -> new SevenishProjection()), //
   Stalemate(() -> new StalemateProjection()), // SE-Prj<Boolean> alternative for/replacement of transition at SE exists?
   Exchange(() -> new ExchangeProjection()), // SE-Prj<Collection<Relation>> collect alternatives for/replacements of transition at SE

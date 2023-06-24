@@ -34,7 +34,6 @@ import javax.swing.WindowConstants;
 import ch.alpine.bridge.awt.ScreenRectangles;
 import ch.alpine.bridge.awt.WindowBounds;
 import eng.gui.ComponentFactory;
-import sys.OperatingSystem;
 import tmp.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.eng.mod.ScoreModel;
@@ -233,7 +232,7 @@ public abstract class AbstractFrame {
     // height += 3; // border of scroll
     height += getAbstractPlugin().addToHeight();
     if (!jDialog.isUndecorated())
-      height += OperatingSystem.isLinux() ? 16 : 28; // used to be 28
+      height += 28; // used to be 28
     jDialog.setSize(new Dimension(jDialog.getSize().width, Math.min(height, getHeightMax())));
     return height;
   }

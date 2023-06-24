@@ -17,13 +17,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import javax.imageio.ImageIO;
-
 import ch.alpine.bridge.awt.RenderQuality;
 import sys.DesktopHelper;
 import sys.col.Colors;
 import sys.dat.BivariateMap;
 import sys.gui.GlyphLayout2;
+import sys.gui.ImageExport;
 import tpf.cfg.LocalStatic;
 import tpf.gui.ttf.LilypondFont;
 import tpf.gui.ttf.NotationFont;
@@ -151,13 +150,9 @@ class LilypondFontPane<Type extends NotationFont> {
         }
       }
     }
-    try {
-      File myFile = new File(root, apx + "res_" + prefix + myTriple.get(1).substring(0, 0) + "" + myTriple.get(2) + ".png");
-      ImageIO.write(myBufferedImage, "png", myFile);
-      System.out.println(" width " + myBufferedImage.getWidth() + " " + prefix);
-    } catch (Exception exception) {
-      exception.printStackTrace();
-    }
+    File myFile = new File(root, apx + "res_" + prefix + myTriple.get(1).substring(0, 0) + "" + myTriple.get(2) + ".png");
+    ImageExport.of(myFile, myBufferedImage);
+    System.out.println(" width " + myBufferedImage.getWidth() + " " + prefix);
   }
 
   Map<Type, Rectangle2D> myMapX;

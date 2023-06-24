@@ -183,7 +183,7 @@ public class PianoBuilder extends StackBuilder {
         scoreModel.metronome.playDivision(div);
     }
     // ---
-    // TODO in order for previous pitch filters to have effect -> this is not easy as scoreSnapshot is basis for continuation...
+    // TODO TPF in order for previous pitch filters to have effect -> this is not easy as scoreSnapshot is basis for continuation...
     // possibly have to
     if (collection != null && !collection.isEmpty()) {
       System.out.println("check collection " + collection);
@@ -245,7 +245,7 @@ public class PianoBuilder extends StackBuilder {
   @Override
   public void clearBuilderConfiguration() {
     // intended only for human configurable parameters
-    // TODO this is called when undo at far left, but not for trashbin?
+    // TODO TPF this is called when undo at far left, but not for trashbin?
     scoreModel.keyboardModel.clearPressedAndJoint();
     scoreModel.keyboardModel.setAllowedRelation(null);
   }

@@ -96,7 +96,7 @@ public class PirateMenu extends StandardMenu {
           public void openTagAction(Tag myTag, Score myScore) {
             // selectionPerformed(myTag); // score might have been imported
             // HcSvntDracones.fromTag(myTag)
-            // TODO EASY need to check if tag is in map of hxSunt...
+            // TODO TPF EASY need to check if tag is in map of hxSunt...
             try {
               HcSvntDracones.standardFrames(TagModel.create(myTag, myScore, Condition.scoremodelDefault));
             } catch (IOException e) {

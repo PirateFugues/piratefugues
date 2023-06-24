@@ -58,7 +58,7 @@ public class Score extends VoiceScore {
   public NavigableMap<Integer, Triad> triad = new TreeMap<>();
   public NavigableMap<Integer, Hepta> hepta = new TreeMap<>();
   public NavigableMap<Integer, String> text = new TreeMap<>();
-  @Deprecated // TODO should be provided through inputreader mechanism
+  @Deprecated // TODO TPF should be provided through inputreader mechanism
   public transient StringBuilder process = new StringBuilder(); // technical information on how the score was post processed after import
 
   public static Score create(final int voices) { // use voice=0 for adaptive scores
@@ -68,7 +68,7 @@ public class Score extends VoiceScore {
       Voice voice = new Voice();
       if (_voice < semi) {
         voice.clef = Clef.TREBLE;
-        // TODO chould use stylist for stem, otherwise redundant
+        // TODO TPF chould use stylist for stem, otherwise redundant
         // myVoice.myStem = voice < new Fraction(semi, 2).ceil() ? Stem.UP : Stem.DN;
       } else {
         voice.clef = Clef.BASS;
@@ -247,8 +247,7 @@ public class Score extends VoiceScore {
   }
 
   public Score cloneScore() {
-    // TODO use
-    // DeepClone.of(this);
+    // TODO TPF use DeepClone.of(this);
     Score score = create(voices());
     score.plagiarizeFrom(this);
     return score;

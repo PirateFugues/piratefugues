@@ -59,7 +59,8 @@ public class FrameGroup {
         .isPresent();
   }
 
-  public void buildAll(TagModel tagModel) { // TODO design is NOT GOOD, since can be called multiple times
+  // TODO TPF design is NOT GOOD, since can be called multiple times
+  public void buildAll(TagModel tagModel) {
     list.add(WindowType.macro.createAbstractFrame(tagModel));
     list.add(WindowType.library.createAbstractFrame(tagModel));
     AbstractFrame composerFrame = WindowType.composer.createAbstractFrame(tagModel);
@@ -69,7 +70,7 @@ public class FrameGroup {
     // ---
     for (AbstractFrame abstractFrame : list) {
       if (!abstractFrame.getWindowName().equals("macro"))
-        abstractFrame.jDialog.setVisible(true); // TODO not very elegant
+        abstractFrame.jDialog.setVisible(true); // TODO TPF not very elegant
       // System.out.println("getInsets " + myAbstractFrame.myJDialog.getInsets());
       // System.out.println("getBounds " + myAbstractFrame.myJDialog.getBounds());
       // System.out.println("---");

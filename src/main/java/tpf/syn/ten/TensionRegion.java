@@ -57,7 +57,7 @@ public class TensionRegion {
       Set<Natur> set = Natur.fromPitch(entry.getValue().pitchPostUnsortedList()).collect(Collectors.toSet());
       if (!set.isEmpty()) {
         Set<String> collection = new HashSet<>();
-        // (TODO this should use SM.getTheory?)
+        // (TODO TPF this should use SM.getTheory?)
         for (Chord chord : myBoolean ? Theory.uniform.getMusthave(set) : Theory.uniform.getCovering(set))
           collection.add(triadFormat.format(chord.triad));
         superset.put(ticks, collection);
@@ -109,7 +109,7 @@ public class TensionRegion {
     TensionReceiver tensionReceiver = new TensionReceiver() {
       @Override
       public void found(TensionScore tensionScore, TensionBridge tensionBridge) {
-        // TODO not a really good criteria
+        // TODO TPF not a really good criteria
         int compare = tensionBridge.map.values().stream() //
             .mapToInt(total::get) //
             .min().orElse(0);

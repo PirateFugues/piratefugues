@@ -13,13 +13,12 @@ import java.io.File;
 import java.util.LinkedList;
 import java.util.List;
 
-import javax.imageio.ImageIO;
-
 import ch.alpine.bridge.awt.RenderQuality;
 import ch.alpine.bridge.io.HtmlUtf8;
 import sys.DesktopHelper;
 import sys.col.Colors;
 import sys.gui.GlyphLayout2;
+import sys.gui.ImageExport;
 import sys.mat.IntRange;
 import sys.svg.SvgFont;
 import tpf.cfg.LocalStatic;
@@ -45,19 +44,15 @@ class SvgFontDump {
    * @return */
   public List<Character> exportRange(File myDir, IntRange myIntRange) {
     List<Character> myList = new LinkedList<>();
-    Rectangle2D myEmpty = new Rectangle2D.Double();
     for (int myInt : myIntRange) {
       char myChar = (char) myInt;
       if (svgFont.svgFontIndex().isMeaningful(myChar)) {
         final String myString = "" + myChar;
         Rectangle2D myRectangle2D = GlyphLayout2.getBounds(font, myString).getBounds2D();
-        if (!myEmpty.equals(myRectangle2D))
-          try {
-            ImageIO.write(charImage(myString), "png", new File(myDir, String.format("%04x.png", (int) myChar)));
-            myList.add(myChar);
-          } catch (Exception exception) {
-            exception.printStackTrace();
-          }
+        if (!myRectangle2D.isEmpty()) {
+          ImageExport.of(new File(myDir, String.format("%04x.png", (int) myChar)), charImage(myString));
+          myList.add(myChar);
+        }
       }
     }
     return myList;

@@ -175,7 +175,7 @@ public abstract class StackBuilder extends ConditionBuilder implements Iterable<
   /** intended for human configurable parameters: seeds, extra ticks, voice rules */
   public void clearConfiguration() {
     clearBuilderConfiguration();
-    // TODO later do in a loop, probably should have two different buttons: one for remove stack, another one for CLEARCONFIG!
+    // TODO TPF later do in a loop, probably should have two different buttons: one for remove stack, another one for CLEARCONFIG!
     voiceSpice.clear();
     manualSpice.clear();
     scoreModel.fireChange(0, 0);

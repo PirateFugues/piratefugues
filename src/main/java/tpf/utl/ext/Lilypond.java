@@ -172,7 +172,7 @@ public class Lilypond {
     // for transparency use:
     // myList.add("-dpixmap-format=pngalpha"); // (does not work with all resolutions!)
     // ---
-    if (OperatingSystem.TYPE.equals(OperatingSystem.LINUX)) {
+    if (OperatingSystem.isLinux()) {
       // set resolution for generating PNG pixmaps to given value (in dpi):
       // http://lilypond.org/doc/v2.19/Documentation/usage/command_002dline-usage#advanced-command-line-options-for-lilypond
       list.add("-danti-alias-factor=4");

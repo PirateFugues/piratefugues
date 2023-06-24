@@ -27,7 +27,7 @@ class RepertoireGrid extends PanelGrid {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(0, 1, 2);
         spinnerLabel.addSpinnerListener(myType -> {
           scoreModel.myScore.period = myType;
-          // TODO this too much, but tangents has to be updated
+          // TODO TPF this too much, but tangents has to be updated
           scoreModel.fireChange(0, scoreModel.myScore.ticks());
         });
         // mySpinnerLabel.setValueSafe(myScoreModel.myScore.period);
@@ -35,7 +35,7 @@ class RepertoireGrid extends PanelGrid {
         spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), toolTip);
       }
       {
-        // TODO material minimum length should be configurable
+        // TODO TPF material minimum length should be configurable
         String toolTip = "material minimum length/minimum entropy";
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(3, 4, 5, 6);
         spinnerLabel.addSpinnerListener(myType -> {

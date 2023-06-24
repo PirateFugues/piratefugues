@@ -17,7 +17,7 @@ import tpf.eng.mus.JointDecomposition;
 abstract class DivisionBase implements ProjectionBase {
   /** maps division (0 = measure, 1 = measure/2, (or 1 = measure/3,) etc.) to [map of available joints to number of occurrence] */
   // used to be private
-  final NavigableMap<DivTuple, Map<Joint, Integer>> myDivisionList = new TreeMap<>(); // TODO rename
+  final NavigableMap<DivTuple, Map<Joint, Integer>> myDivisionList = new TreeMap<>(); // TODO TPF rename
 
   /** @param division_in
    * @param voice exact number of voices of joint

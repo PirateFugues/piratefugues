@@ -34,7 +34,7 @@ public class RatingSummaryRow extends PanelGrid {
   final TowerSubscriber towerSubscriber = new TowerSubscriber() {
     @Override
     public void installedTower(Tower tower_) {
-      // TODO this is also called when rating is changed!!!
+      // TODO TPF this is also called when rating is changed!!!
       // System.out.println("install tower");
       tower = tower_;
       // ---

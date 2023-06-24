@@ -137,7 +137,7 @@ public class GlobalInfoMenu extends StandardMenu {
         CanonListing myCanonListing = new CanonListing(Canon.allValues());
         DesktopHelper.open(myCanonListing.file);
       });
-      jPopupMenu.add(jMenuItem); // TODO test
+      jPopupMenu.add(jMenuItem);
     }
     // ---
     jPopupMenu.addSeparator();

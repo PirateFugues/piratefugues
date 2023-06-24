@@ -227,7 +227,7 @@ public abstract class TickedRow extends AbstractRow {
       NavigableMap<Integer, String> navigableMap, int voice, boolean alignTop) {
     FontMetrics fontMetrics = graphics.getFontMetrics(); // setTextFont(myGraphics, myScoreModel.myDisplayConfiguration.myLyricsFont);
     final int height = jComponent_getSize().height;
-    // TODO this used to be getAscent(), also should use getMaxDescent() somewhere
+    // TODO TPF this used to be getAscent(), also should use getMaxDescent() somewhere
     final int semi = fontMetrics.getMaxAscent() - 2;
     final Color color = scoreModel.displayConfiguration.getColor(new Attributes(), 1, .5, .82); // previously a=0.9
     int max_texth = 0;
@@ -248,7 +248,7 @@ public abstract class TickedRow extends AbstractRow {
       // if (next != null) {
       pix = Math.min(pix, Math.max(0, next * ticks_unit - width - 2));
       // }
-      // TODO check for visibility
+      // TODO TPF check for visibility
       Rectangle rectangle = new Rectangle(pix, alignTop ? 0 : height - texth, width + 2, texth);
       addShape(ShapeType.LYRIC, entry.getValue(), new ScoreEntry(ticks, voice), rectangle);
       graphics.setColor(Colors.alpha064(Color.WHITE)); // white
@@ -369,7 +369,7 @@ public abstract class TickedRow extends AbstractRow {
   }
 
   @Override
-  public void mouseMoved(MouseEvent mouseEvent) { // TODO make this final and use abstract nested
+  public void mouseMoved(MouseEvent mouseEvent) { // TODO TPF make this final and use abstract nested
     ShapeObject shapeObject = shapeCollection.getAt(mouseEvent.getPoint(), ShapeType.hover);
     if (shapeObject != null) {
       setShapeHint(shapeObject);

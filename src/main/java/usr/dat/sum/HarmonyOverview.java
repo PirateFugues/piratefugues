@@ -114,7 +114,7 @@ public class HarmonyOverview extends CommonOverviewHtml {
           // ---
           SortedMap<Integer, Hepta> mySortedMap = myHeptaCoverage.navigableMap.subMap(ticks, ticks + measure);
           append("<td>");
-          // TODO EASY
+          // TODO TPF EASY
           // for (DiatoneMap myDiatoneMap : mySortedMap.values())
           // append(myDiatoneMap.toPlausibleString(myScore.myKeySignature.type, true) + " ");
           // ---

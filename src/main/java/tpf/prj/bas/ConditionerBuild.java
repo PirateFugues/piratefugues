@@ -58,7 +58,7 @@ public class ConditionerBuild extends CachedVisitor {
     if (score.isKeyModeValid && !keyModeSet.contains(score.keyMode)) {
       // skip score
     } else {
-      // TODO not easy on memory
+      // TODO TPF not easy on memory
       /** no need to normalize because Tangents is about ivory_delta */
       conditioner.tangentsBundle.feed(score);
       {

@@ -169,7 +169,7 @@ public class FugalBuilder extends StackBuilder {
         int __ : IntRange.positive(seedSet.size()))
           probeTower.add(new HashMap<>());
         for (Contrapunct contrapunct : vector) { // for each configuration
-          ScoreArray scoreArrayCopy = scoreModel.snapshot.scoreArray.extract(ticks_offset, ticks_limit); // TODO length might not be sufficient
+          ScoreArray scoreArrayCopy = scoreModel.snapshot.scoreArray.extract(ticks_offset, ticks_limit); // TODO TPF length might not be sufficient
           insertContrapunct(scoreArrayCopy, contrapunct, ticks_offset);
           List<Lighthouse> extension = new ArrayList<>();
           for (Seed seed : seedSet) {

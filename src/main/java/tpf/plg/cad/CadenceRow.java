@@ -174,7 +174,7 @@ public final class CadenceRow extends AbstractRow {
               false, scoreModel.audioModel.getNormalVelocity());
           for (Voice voice : myEmit.voices)
             voice.press.put(0, Dynamics.mf);
-          // TODO for hauptwerk still does not work, has to go through MidiCompiler/VirtualStudio/AudioModel
+          // TODO TPF for hauptwerk still does not work, has to go through MidiCompiler/VirtualStudio/AudioModel
           MidiCompiler.play(myEmit);
         }
         break;

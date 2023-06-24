@@ -96,5 +96,4 @@ class ScaleCreator {
   public static Scale getHirajoshi(int tonic) {
     return fromPitchList(new int[] { 0, 1, 5, 7, 8 }, tonic);
   }
-
 }

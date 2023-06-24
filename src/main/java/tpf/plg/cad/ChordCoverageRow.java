@@ -117,7 +117,7 @@ public class ChordCoverageRow extends ChordRow {
       graphics.setColor(Color.darkGray);
       graphics.drawString("" + tensionInlay.getIndexString(), tensionInlay.beg * ticks_unit, 12);
       graphics.setColor(Colors.alpha064(Color.cyan));
-      // TODO what is this!?
+      // TODO TPF what is this!?
       for (Entry<Integer, List<String>> entry : tensionInlay.maj.entrySet()) {
         int pix = entry.getKey() * ticks_unit;
         int size = entry.getValue().size();
@@ -144,7 +144,7 @@ public class ChordCoverageRow extends ChordRow {
         Note note = voice.getNote(c0, exact);
         if (note != null && triad.set.contains(Natur.fromPitch(note.getTone().pitch)))
           scale.transposeInstance(note, delta);
-        // TODO may want to prevent that notes are transposed out of bounds! make option in GUI
+        // TODO TPF may want to prevent that notes are transposed out of bounds! make option in GUI
       }
     // ---
     scoreModel.fireChange(interval.getKey(), interval.getValue());

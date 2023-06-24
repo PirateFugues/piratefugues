@@ -75,7 +75,7 @@ public class NumberRow extends TickedRow {
         int value = ticksProjection.getInteger(ticks);
         addShape(ShapeType.NUMBER, value, ScoreEntry.ticksMark(ticks), shape);
         if (isShaded) {
-          // TODO make colors subject to
+          // TODO TPF make colors subject to
           // int value = myTicksProjection.getInteger(ticks);
           graphics.setColor(myColor[Math.min(value, cutoff)]);
           graphics.fill(shape);

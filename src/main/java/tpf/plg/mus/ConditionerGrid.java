@@ -143,7 +143,7 @@ class ConditionerGrid extends PanelGrid {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(0, 1, 2, 3, 4);
         spinnerLabel.addSpinnerListener(myType -> {
           projectionAttributes.crossing_threshold = myType;
-          // TODO need to recompute score projection!
+          // TODO TPF need to recompute score projection!
           scoreModel.requestTickedRepaint();
         });
         spinnerLabel.setValue(projectionAttributes.crossing_threshold);

@@ -55,7 +55,7 @@ public class TrackingBase implements ProjectionBase {
   }
 
   public boolean isAccepted(ScoreArray myScoreArray, int tail, Set<ScoreEntry> myIgnore) {
-    final int length = 5; // TODO not final
+    final int length = 5; // TODO TPF not final
     NavigableMap<TrackingCurve, Integer> myBaseMap = getMap(length);
     NavigableMap<ScoreEntry, TrackingCurve> myNavigableMap = TrackingUtils.project(myScoreArray, length);
     for (Entry<ScoreEntry, TrackingCurve> myTrackEntry : myNavigableMap.tailMap(ScoreEntry.ticksMark(tail)).entrySet())

@@ -17,7 +17,7 @@ import tpf.eng.mod.ClefBoundsModel;
 
 /** policy/contract: none of the {@link Projection} alter values */
 public class ProjectionAttributes implements Serializable {
-  public int transpose = 0; // TODO duplicate at the moment
+  public int transpose = 0; // TODO TPF duplicate at the moment
   // ---
   /** all false by default */
   public BitSet bitSet = new BitSet();
@@ -38,7 +38,7 @@ public class ProjectionAttributes implements Serializable {
 
       @Override
       public KeySignature getKeySignature() {
-        return KeySignature.C; // TODO not sure if correct
+        return KeySignature.C; // TODO TPF not sure if correct
       }
     };
   }

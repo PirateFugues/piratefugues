@@ -50,14 +50,10 @@ public class LameBatch extends AbstractBatch {
     ));
   }
 
-  static String inQuotes(String myString) {
-    myString = CharsetGerman.to7bit(myString);
-    switch (OperatingSystem.TYPE) {
-    case WINDOWS:
-      return '\"' + myString.replace("\"", "''") + '\"';
-    default:
-      break;
-    }
-    return myString;
+  static String inQuotes(String string) {
+    string = CharsetGerman.to7bit(string);
+    return OperatingSystem.isWindows() //
+        ? '\"' + string.replace("\"", "''") + '\"'
+        : string;
   }
 }

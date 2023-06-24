@@ -271,7 +271,7 @@ public class EditorPlugin extends ScorePlugin {
     }
     jPopupMenu.addSeparator();
     {
-      // TODO what is all this about again !?
+      // TODO TPF what is all this about again !?
       JMenuItem jMenuItem = new JMenuItem("find tensions musthave " + myMeasureCounter.textInterval(ticksRange), ComponentFactory.getIcon("icon.cnr.png"));
       jMenuItem.setEnabled(false);
       jMenuItem.addActionListener(actionEvent -> {
@@ -392,7 +392,7 @@ public class EditorPlugin extends ScorePlugin {
     }
   }
 
-  // TODO not efficiently implemented: could copy tone and ticks instead
+  // TODO TPF not efficiently implemented: could copy tone and ticks instead
   private void applyNoteMap(Function<Note, Note> function, int beg, int end) {
     for (Voice myVoice : scoreModel.myScore.voices)
       for (Entry<Integer, Note> myEntry : myVoice.getNoteMapAbsolute().subMap(beg, end).entrySet())

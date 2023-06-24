@@ -15,7 +15,7 @@ public class JointDecomposition {
   public List<Integer> pitchPost = new ArrayList<>();
 
   public JointDecomposition(List<Relation> myComplete, List<Integer> myPitchAnte, List<Integer> myPitchPost) {
-    // TODO style not ideal
+    // TODO TPF style not ideal
     this.complete = myComplete;
     this.pitchAnte = myPitchAnte;
     this.pitchPost = myPitchPost;

@@ -196,7 +196,7 @@ public abstract class StaffRow extends TickedRow {
    * @param myClef
    * @param ticks
    * @param ivory */
-  void renderLedgerLines(Graphics myGraphics, Clef myClef, int ticks, int ivory) { // TODO redundant to AbstractRender.drawLedgerLines...
+  void renderLedgerLines(Graphics myGraphics, Clef myClef, int ticks, int ivory) { // TODO TPF redundant to AbstractRender.drawLedgerLines...
     if (ivory <= myClef.ivory_helperline_lower || myClef.ivory_helperline_upper <= ivory) {
       int wid = getLineWidth();
       int ofy = ivory_zero - wid + 1;

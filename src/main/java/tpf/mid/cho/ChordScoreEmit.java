@@ -65,7 +65,7 @@ public class ChordScoreEmit {
       if (myEnd != null && score.ticks() < myEnd)
         navigableSet.add(myEnd);
     }
-    chordScore.initFromScore(score); // TODO potentially should be called somewhere else
+    chordScore.initFromScore(score); // TODO TPF potentially should be called somewhere else
     for (Entry<Integer, Triad> entry : coverageBundle.projectOnsets().entrySet()) {
       int ticks = entry.getKey();
       Chord chord = Theory.uniform.getChord(entry.getValue());
@@ -75,7 +75,7 @@ public class ChordScoreEmit {
         Entry<Integer, Joint> soundEntry = scoreJoint.navigableMap.lowerEntry(ticks + 1);
         if (soundEntry != null) {
           Set<Natur> set = Natur.fromPitch(soundEntry.getValue().pitchPostUnsortedList()).collect(Collectors.toSet());
-          myBoolean = chord.covering.containsAll(set); // TODO extract functionality to function of Chord
+          myBoolean = chord.covering.containsAll(set); // TODO TPF extract functionality to function of Chord
         }
       }
       if (myBoolean) {
@@ -109,7 +109,7 @@ public class ChordScoreEmit {
       // if (myEnd != null && myScore.ticks() < myEnd)
       // myNavigableSet.add(myEnd);
     }
-    chordScore.initFromScore(score); // TODO potentially should be called somewhere else
+    chordScore.initFromScore(score); // TODO TPF potentially should be called somewhere else
     final int index = score.voices.size() - 1;
     Voice voice = score.voices.get(index);
     navigableSet.addAll(voice.fbass.keySet()); // FIXME TPF still needs to make sure that highest != null

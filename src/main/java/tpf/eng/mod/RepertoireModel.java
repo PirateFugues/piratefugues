@@ -44,7 +44,7 @@ public class RepertoireModel {
   }
 
   // splits torrents into smaller torrents if constitute note material
-  // TODO this greedy claiming does not work if the first fails, but other stencils would match larger!!!
+  // TODO TPF this greedy claiming does not work if the first fails, but other stencils would match larger!!!
   public void factor(Voice voice) {
     UniformFlatten.applyTo(voice);
     for (Stencil stencil : list)

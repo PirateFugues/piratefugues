@@ -39,7 +39,7 @@ import tpf.eng.tri.ChromaticUnicode;
 import tpf.eng.tri.SheafFormat;
 import tpf.utl.Normalization;
 
-// TODO make part of analysis
+// TODO TPF make part of analysis
 class ChordNoteStatistic {
   static final File root = LocalStatic.dumpOf(ChordNoteStatistic.class);
   // ---

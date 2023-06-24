@@ -126,7 +126,7 @@ public class TowerEmitter extends CoreEmitter {
         // ---
         final int pos1_local = hi;
         final ScoreArray myHi = scoreArrayCopy.extract(pos1_local, pos1_local + 1); // extract from original template array
-        // TODO pos0_local is computed twice
+        // TODO TPF pos0_local is computed twice
         Map<ScoreArray, Set<ScoreArray>> myLookup = myColumns.keySet().stream() //
             .parallel() //
             .collect(Collectors.toMap(Function.identity(), myLo -> {

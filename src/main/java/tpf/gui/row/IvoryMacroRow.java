@@ -23,7 +23,7 @@ import tpf.mid.seq.MidiCompiler;
 import tpf.utl.Normalization;
 
 public class IvoryMacroRow extends TickedRow {
-  // TODO ivoryMacroRow is pretty wrong, since not chromatic but ivory!
+  // TODO TPF ivoryMacroRow is pretty wrong, since not chromatic but ivory!
   static final int margin = 1;
   private final VoiceModel voiceModel;
   private final int pitch_unit = 2; // also used as ivory_unit, but macroRow uses this as pitch unit!
@@ -35,8 +35,8 @@ public class IvoryMacroRow extends TickedRow {
 
   @Override
   public int getPreferredRowHeight(int zoom) {
-    return scoreModel.clefBoundsModel.getPitchRange(voiceModel.voice.clef).getWidth() + margin + margin; // TODO this is wrong, but should depend on
-                                                                                                         // ivory!
+    // TODO TPF this is wrong, but should depend on ivory!
+    return scoreModel.clefBoundsModel.getPitchRange(voiceModel.voice.clef).getWidth() + margin + margin;
   }
 
   int getPitch_zero() { // where c0 is

@@ -37,7 +37,7 @@ import tpf.plg.cad.ChordRow;
 
 public class FiguredBassRow extends TickedRow {
   final VoiceModel voiceModel;
-  final KeyListener keyListener = new KeyAdapter() { // TODO extract to abstract class
+  final KeyListener keyListener = new KeyAdapter() { // TODO TPF extract to abstract class
     @Override
     public void keyPressed(KeyEvent keyEvent) {
       Point point = jComponent.getMousePosition();
@@ -94,7 +94,7 @@ public class FiguredBassRow extends TickedRow {
       int pix = ticks * ticks_unit + 2;
       FiguredBass figuredBass = entry.getValue();
       if (figuredBass.isDefault()) {
-        // TODO breaks paradigm
+        // TODO TPF breaks paradigm
         graphics.setColor(Colors.alpha064(Color.yellow));
         graphics.fillRect(pix, 0, ticks_unit - 1, height);
       }
@@ -121,7 +121,7 @@ public class FiguredBassRow extends TickedRow {
     }
   }
 
-  /** TODO function copied from ChordRow
+  /** TODO TPF function copied from ChordRow
    * 
    * @param graphics */
   protected void drawSeparatorLine(Graphics2D graphics) {
@@ -154,7 +154,7 @@ public class FiguredBassRow extends TickedRow {
   @Override
   public void lazyClicked(MouseEvent mouseEvent) {
     int mouse_ticks = getTicksFromPoint(mouseEvent.getPoint());
-    // TODO get FB from shapes
+    // TODO TPF get FB from shapes
     Note note = voiceModel.voice.getNote(mouse_ticks, false);
     switch (mouseEvent.getButton()) {
     case MouseEvent.BUTTON1:
@@ -170,7 +170,7 @@ public class FiguredBassRow extends TickedRow {
             fireChange(mouse_ticks);
           }
         };
-        figuredBassInsertMenu.atMouse(jComponent); // TODO placement not ideal
+        figuredBassInsertMenu.atMouse(jComponent); // TODO TPF placement not ideal
       }
       break;
     case MouseEvent.BUTTON3:
@@ -181,7 +181,7 @@ public class FiguredBassRow extends TickedRow {
   }
 
   private void fireChange(int mouse_ticks) {
-    scoreModel.fireChange(mouse_ticks, mouse_ticks + 1); // TODO not sure if rightregion
+    scoreModel.fireChange(mouse_ticks, mouse_ticks + 1); // TODO TPF not sure if rightregion
   }
 
   @Override

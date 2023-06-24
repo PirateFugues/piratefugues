@@ -9,7 +9,7 @@ import tpf.dep.Score;
 
 public abstract class CachedVisitor extends BaseMusedataVisitor {
   private static final Map<Tag, Score> MAP = new HashMap<>();
-  // TODO cache
+  // TODO TPF cache
   // Cache<Tag, Score> cache= Cache.of(ScoreIO::read, 300);
 
   static synchronized Score load(Tag tag) {

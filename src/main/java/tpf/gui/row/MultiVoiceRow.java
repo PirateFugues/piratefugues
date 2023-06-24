@@ -136,7 +136,7 @@ public abstract class MultiVoiceRow extends StaffRow {
     return voiceModelList.size() == 1;
   }
 
-  protected final VoiceModel getFirstVoiceModel() { // TODO design so that this is only valid for single-voice rows
+  protected final VoiceModel getFirstVoiceModel() { // TODO TPF design so that this is only valid for single-voice rows
     // new RuntimeException("choice of voice is not unique!").printStackTrace();
     return voiceModelList.get(0);
   }
@@ -153,7 +153,8 @@ public abstract class MultiVoiceRow extends StaffRow {
    * @param ticks
    * @param ivory
    * @return null if no {@link VoiceModel} was identified */
-  public VoiceModel getVoiceModelFree(int ticks, int ivory) { // TODO this produces questionable results
+  // TODO TPF this produces questionable results
+  public VoiceModel getVoiceModelFree(int ticks, int ivory) {
     NavigableMap<ScoreEntry, VoiceModel> sortedMap = new TreeMap<>();
     for (VoiceModel voiceModel : voiceModelList) {
       int d_hi = voiceModel.voice.freeAt(ticks); // distance
@@ -198,7 +199,7 @@ public abstract class MultiVoiceRow extends StaffRow {
 
   @Override
   public final int getIvory_zero() {
-    ivory_unit = abstractPlugin.zoom() + 3; // TODO magic formula
+    ivory_unit = abstractPlugin.zoom() + 3; // TODO TPF magic formula
     // ---
     int center_ivory = KeySignature.C.chromaticScale().getIvoryOfPitch(Ivory.from(getStaffClef().center_ivory).white() + scoreModel.transpose).ivory();
     ivory_zero = Math.round(jComponent_getSize().height / 2 + center_ivory * ivory_unit);
@@ -253,7 +254,7 @@ public abstract class MultiVoiceRow extends StaffRow {
       if (order <= count) {
         count = 0;
         order *= 2;
-        // TODO investigate whether this should be related to division at all
+        // TODO TPF investigate whether this should be related to division at all
         // right now 1/8 * 2 = 1/4 and bars go like that
       }
     }
@@ -337,7 +338,7 @@ public abstract class MultiVoiceRow extends StaffRow {
             Point point = getPoint(ticks, note.getTone().ivory().ivory());
             int cen = stem.signature() * 3 * ivory_unit;
             Shape shape = new Rectangle2D.Double(ticks * ticks_unit, point.y - cen - 2 * ivory_unit, ticks_unit, 4 * ivory_unit);
-            addShape(ShapeType.TONE_NOT_IMPLIED, note, new ScoreEntry(ticks, _voice), shape); // TODO and then modif hepta
+            addShape(ShapeType.TONE_NOT_IMPLIED, note, new ScoreEntry(ticks, _voice), shape); // TODO TPF and then modif hepta
             Color color = isImplied ? new Color(255, 255, 128, 96) : new Color(255, 128, 128, 96);
             graphics.setColor(color);
             graphics.fill(shape);
@@ -389,7 +390,7 @@ public abstract class MultiVoiceRow extends StaffRow {
     }
   }
 
-  @Deprecated // TODO evaluate function
+  @Deprecated // TODO TPF evaluate function
   private void renderScoreEntryProjections(Graphics2D myGraphics, VoiceModel myVoiceModel) {
     Voice myVoice = myVoiceModel.voice;
     final int voice = myVoiceModel.getIndex();
@@ -443,7 +444,7 @@ public abstract class MultiVoiceRow extends StaffRow {
                 Math.min(bivariateMap.get(ticks_local, ivory), note.getTicks()) : note.getTicks());
         ScoreEntry scoreEntry = new ScoreEntry(ticks + ticks_local, ivory);
         if (myBlock.add(scoreEntry)) {
-          // TODO reuse ModernRender.protected_paintHead
+          // TODO TPF reuse ModernRender.protected_paintHead
           Point point = getPoint(ticks + ticks_local, ivory);
           // Polygon myPolygon = ModernRender.getHeadPolygon(ivory_unit - 1, myPoint.x, myPoint.y);
           Path2D path2D = ModernRender.getHeadPath(ivory_unit - 1, point.x, point.y);
@@ -459,7 +460,7 @@ public abstract class MultiVoiceRow extends StaffRow {
       }
     }
     // ---
-    // TODO this does not go well with gradientPaint!
+    // TODO TPF this does not go well with gradientPaint!
     // myGraphics.setColor(myColor); // Colors.alpha064(tangentsColor)
     for (Entry<Integer, Map<Integer, Integer>> entry : bivariateMap.entrySet()) {
       int ticks_local = entry.getKey();

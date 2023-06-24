@@ -32,7 +32,7 @@ public abstract class ScoreEntryProjection<Type> extends Projection {
 
   @Override
   public boolean pass() {
-    return true; // TODO and also below
+    return true; // TODO TPF and also below
   }
 
   @Override

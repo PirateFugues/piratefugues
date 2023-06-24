@@ -25,7 +25,7 @@ import tpf.prj.bas.Conditioner;
 import tpf.prj.bas.Order1DivBase;
 import usr.dat.sum.CanonConstants;
 
-// TODO incomplete
+// TODO TPF incomplete
 public class JointCompleteness {
   List<Set<Joint>> myList = new ArrayList<>();
 

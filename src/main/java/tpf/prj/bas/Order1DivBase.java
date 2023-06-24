@@ -13,7 +13,7 @@ import tpf.prj.JointProjection;
 import tpf.prj.ScoreImages;
 
 public final class Order1DivBase extends DivisionBase {
-  public static int static_offset = 1; // TODO possibly make configurable... ?
+  public static int static_offset = 1; // TODO TPF possibly make configurable... ?
 
   @Override
   public void add(ScoreImages myScoreImages) {

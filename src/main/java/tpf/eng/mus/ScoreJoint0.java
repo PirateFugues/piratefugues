@@ -23,7 +23,7 @@ public class ScoreJoint0 extends ScoreJoint {
    * 
    * @return */
   public Map<Integer, Integer> getPitchMap() {
-    // TODO this is simply the frequency/occurrence of all pitches
+    // TODO TPF this is simply the frequency/occurrence of all pitches
     return navigableMap.values().stream() //
         .flatMap(Joint::stream) //
         .collect(Collectors.groupingBy( //

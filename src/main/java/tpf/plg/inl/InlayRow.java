@@ -180,7 +180,7 @@ public final class InlayRow extends MultiVoiceRow {
           if (shapeObject != null) {
             switch (shapeObject.shapeType) {
             case INLAY_ATTRIBUTES:
-              // TODO check if ticks == mouse_ticks
+              // TODO TPF check if ticks == mouse_ticks
               Integers.requireEquals(shapeObject.scoreEntry.ticks(), mouse_ticks);
               InlayBuffer inlayBuffer = scoreModel.inlayBuilder.injectionMap.get(shapeObject.scoreEntry);
               inlay = inlayBuffer.toInlay(mouse_ticks, ((Attributes) shapeObject.object).getIndex());

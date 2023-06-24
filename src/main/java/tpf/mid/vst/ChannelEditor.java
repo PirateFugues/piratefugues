@@ -54,7 +54,7 @@ class ChannelEditor {
         jToggleButton.addActionListener(m -> {
           try {
             int value = jToggleButton.isSelected() ? 0x7f : 0;
-            MidiLive.sendNrpnAndData(1, nrpn, value); // TODO nrpn channel should come from elsewhere
+            MidiLive.sendNrpnAndData(1, nrpn, value); // TODO TPF nrpn channel should come from elsewhere
           } catch (Exception exception) {
             System.out.println(exception.getMessage());
           }

@@ -46,7 +46,6 @@ final class BezierBeam extends PrintedBeam {
       ticks += note.getTicks();
     }
     int samples = (doman.size() - 1) * insert + 1;
-    // TODO probably very inefficient, since doman is uniform
     doman = BezierBeam.curve(doman, samples);
     curve = BezierBeam.curve(curve, samples);
     // ---

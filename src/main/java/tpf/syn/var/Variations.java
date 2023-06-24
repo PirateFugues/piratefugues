@@ -37,7 +37,7 @@ public class Variations {
 
   public static Set<Torrent> createTonal(Set<Variation> variationSet, Torrent torrent, Set<Torrent> set) {
     for (KeySignature keySignature : KeySignature.values())
-      // TODO not all KeySignatures are realistic, possibly use from Musedata plugin +-7n
+      // TODO TPF not all KeySignatures are realistic, possibly use from Musedata plugin +-7n
       if (keySignature.diatonicScale().containsAll(torrent.list.stream().map(myNote -> myNote.getTone()))) {
         Variations variations = new Variations();
         variations.list.addAll(variationSet.stream() //

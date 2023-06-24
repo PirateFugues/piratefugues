@@ -38,7 +38,7 @@ public class MomentumBase implements ProjectionBase {
     int myInt = 0;
     for (int count : IntRange.positive(Math.max(0, myList.size() - max_sequence_length))) {
       Momentum myMomentum = new Momentum(myList.subList(count, count + max_sequence_length));
-      myInt += 0; // TODO myBaseMap.containsKey(myMomentum) ? myPartitionMap.getOrdinal(myBaseMap.get(myMomentum)) : 0;
+      myInt += 0; // TODO TPF myBaseMap.containsKey(myMomentum) ? myPartitionMap.getOrdinal(myBaseMap.get(myMomentum)) : 0;
     }
     return myInt;
   }

@@ -35,7 +35,7 @@ public class NotationFonts {
   static {
     final File myDirLilypond = LocalStatic.getBranch("notation-lilypond");
     System.out.println(myDirLilypond);
-    // TODO remove after next release
+    // TODO TPF remove after next release
     {
       File file = LocalStatic.getBranch("notation");
       if (file.exists()) {

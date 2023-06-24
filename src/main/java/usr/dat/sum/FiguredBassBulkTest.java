@@ -13,7 +13,7 @@ class FiguredBassBulkTest {
     // myCanon = Canon.load("FormatMusedata");
     // System.out.println(myCanon);
     for (Musedata myMusedata : myCanon.musedataSet) {
-      if (myMusedata.toString().startsWith("Corelli_Sonatas")) { // TODO remove
+      if (myMusedata.toString().startsWith("Corelli_Sonatas")) { // TODO TPF remove
         for (Tag myTag : myMusedata.getTagList()) {
           if (myTag.getEncoding().equals(Encoding.STAGE2)) {
             System.out.println(" " + myTag);
