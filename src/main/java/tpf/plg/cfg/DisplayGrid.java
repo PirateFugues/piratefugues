@@ -89,7 +89,7 @@ class DisplayGrid extends PanelGrid {
           });
           spinnerNoteFlavor.setValue(displayConfiguration.noteFlavor);
           spinnerNoteFlavor.setMenuHover(true);
-          spinnerNoteFlavor.addToComponentReduced(jPanel, new Dimension(70, 28), toolTip);
+          spinnerNoteFlavor.addToComponent(jPanel, toolTip);
         }
       }
     }
@@ -104,7 +104,7 @@ class DisplayGrid extends PanelGrid {
         });
         spinnerBeamType.setValue(displayConfiguration.beamType);
         spinnerBeamType.setMenuHover(true);
-        spinnerBeamType.addToComponentReduced(jPanel, new Dimension(50, 28), "beam type");
+        spinnerBeamType.addToComponent(jPanel, "beam type");
       }
       {
         spinnerDamping.addSpinnerListener(type -> {
@@ -114,7 +114,7 @@ class DisplayGrid extends PanelGrid {
         // spinnerDamping.setStream(IntStream.range(0, 11).boxed()); // setStream(IntStream.rangeClosed(0, 10).boxed());
         spinnerDamping.setValue(displayConfiguration.beamSlopeDamping);
         spinnerDamping.setMenuHover(true);
-        spinnerDamping.addToComponentReduced(jPanel, new Dimension(20, 28), "slope damping");
+        spinnerDamping.addToComponent(jPanel, "slope damping");
       }
       jPanel.add(LayoutUtils.getSeparator());
       {
@@ -125,7 +125,7 @@ class DisplayGrid extends PanelGrid {
         });
         spinnerLabel.setValue(displayConfiguration.beamDepth);
         spinnerLabel.setMenuHover(true);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(30, 28), "beam depth");
+        spinnerLabel.addToComponent(jPanel, "beam depth");
       }
       {
         List<Integer> list = Arrays.asList(5, 6, 7, 8);
@@ -136,7 +136,7 @@ class DisplayGrid extends PanelGrid {
         });
         spinnerLabel.setValue(displayConfiguration.stemHeight);
         spinnerLabel.setMenuHover(true);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(30, 28), "stem height");
+        spinnerLabel.addToComponent(jPanel, "stem height");
       }
     }
     {
@@ -151,7 +151,7 @@ class DisplayGrid extends PanelGrid {
         spinnerLabel.setValue(displayConfiguration.colorOffset);
         spinnerLabel.setMenuHover(true);
         spinnerLabel.setCyclic(true);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), "palette roll");
+        spinnerLabel.addToComponent(jPanel, "palette roll");
       }
       jPanel.add(LayoutUtils.getSeparator());
       jPanel.add(ComponentFactory.getJLabel("Contrast", "icon.cwh.png", "adjust hsv", firstLabelWidth));
@@ -163,7 +163,7 @@ class DisplayGrid extends PanelGrid {
         });
         spinnerLabel.setValue(displayConfiguration.colorSaturation);
         spinnerLabel.setMenuHover(true);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(30, 28), "saturation");
+        spinnerLabel.addToComponent(jPanel, "saturation");
       }
       {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.range(0, DisplayConfiguration.COLOR_MAX).boxed().toList());
@@ -175,7 +175,7 @@ class DisplayGrid extends PanelGrid {
         // DisplayConfiguration.colorMax).boxed());
         spinnerLabel.setValue(displayConfiguration.colorValue);
         spinnerLabel.setMenuHover(true);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(30, 28), "value");
+        spinnerLabel.addToComponent(jPanel, "value");
       }
       {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.range(0, DisplayConfiguration.COLOR_MAX).boxed().toList());
@@ -186,7 +186,7 @@ class DisplayGrid extends PanelGrid {
         // DisplayConfiguration.colorMax).boxed());
         spinnerLabel.setValue(displayConfiguration.colorGradient);
         spinnerLabel.setMenuHover(true);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), "gradient");
+        spinnerLabel.addToComponent(jPanel, "gradient");
       }
     }
     {
@@ -203,7 +203,7 @@ class DisplayGrid extends PanelGrid {
         spinnerLyricsFont.setValue(displayConfiguration.lyricsFont);
         spinnerLyricsFont.setCyclic(false);
         spinnerLyricsFont.setMenuHover(true);
-        spinnerLyricsFont.addToComponentReduced(jPanel, new Dimension(170, 28), toolTip);
+        spinnerLyricsFont.addToComponent(jPanel, toolTip);
       }
       // {
       // SpinnerLabel<Integer> mySpinnerLabel = new SpinnerLabel<Integer>(myInteger -> {
@@ -226,7 +226,7 @@ class DisplayGrid extends PanelGrid {
           scoreModel.fireChange(0, 0);
         });
         spinnerLabel.setValue(scoreModel.ivoryProgression.getDeltaIvoryList());
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(50, 28), "ivory progression");
+        spinnerLabel.addToComponent(jPanel, "ivory progression");
       }
       jPanel.add(LayoutUtils.getSeparator());
       {

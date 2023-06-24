@@ -104,7 +104,7 @@ class ConditionerGrid extends PanelGrid {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(3, 4);
         spinnerLabel.addSpinnerListener(myType -> MomentumBase.max_sequence_length = myType);
         spinnerLabel.setValue(MomentumBase.max_sequence_length);
-        spinnerLabel.addToComponentReduced(jPanel, myDimension, toolTip);
+        spinnerLabel.addToComponent(jPanel, toolTip);
         // ---
         jPanel.add(LayoutUtils.getSeparator());
         JButton jButton = LayoutUtils.getJButton(ComponentFactory.getIcon("format/icon.html.png"));
@@ -147,7 +147,7 @@ class ConditionerGrid extends PanelGrid {
           scoreModel.requestTickedRepaint();
         });
         spinnerLabel.setValue(projectionAttributes.crossing_threshold);
-        spinnerLabel.addToComponentReduced(jPanel, myDimension, toolTip);
+        spinnerLabel.addToComponent(jPanel, toolTip);
       }
       jPanel.add(LayoutUtils.getSeparator());
       final JLabel jLabelPartition = new JLabel();
@@ -197,7 +197,7 @@ class ConditionerGrid extends PanelGrid {
           scoreModel.requestTickedRepaint();
         });
         spinnerLabel.setValue(projectionAttributes.hovering_threshold);
-        spinnerLabel.addToComponentReduced(jPanel, myDimension, toolTip);
+        spinnerLabel.addToComponent(jPanel, toolTip);
       }
     }
     {
@@ -212,7 +212,7 @@ class ConditionerGrid extends PanelGrid {
           // myScoreModel.requestTickedRepaint();
         });
         spinnerLabel.setValue(projectionAttributes.handling_threshold);
-        spinnerLabel.addToComponentReduced(jPanel, myDimension, toolTip);
+        spinnerLabel.addToComponent(jPanel,  toolTip);
       }
     }
     {

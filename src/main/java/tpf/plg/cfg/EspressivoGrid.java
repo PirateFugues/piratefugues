@@ -68,7 +68,7 @@ class EspressivoGrid extends PanelGrid {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(-5, 5).boxed().toList());
         spinnerLabel.addSpinnerListener(myType -> audioModel.dynamicsOrder1Div = myType);
         spinnerLabel.setValue(audioModel.dynamicsOrder1Div);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), "Order1Div");
+        spinnerLabel.addToComponent(jPanel, "Order1Div");
       }
       // ---
     }
@@ -89,7 +89,7 @@ class EspressivoGrid extends PanelGrid {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(0, AudioModel.randomMax).boxed().toList());
         spinnerLabel.addSpinnerListener(myType -> audioModel.random = myType);
         spinnerLabel.setValue(audioModel.random);
-        spinnerLabel.addToComponentReduced(jPanel, new Dimension(20, 28), toolTip);
+        spinnerLabel.addToComponent(jPanel, toolTip);
       }
       jPanel.add(LayoutUtils.getSeparator());
       {
