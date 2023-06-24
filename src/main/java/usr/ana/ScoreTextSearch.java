@@ -21,12 +21,11 @@ class ScoreTextSearch {
 
   MusedataVisitor myMusedataVisitor = new BaseMusedataVisitor() {
     @Override
-    public void visit(Tag myTag) {
-      // System.out.println(myTag);
-      Score myScore = ScoreIO.read(myTag);
+    public void visit(Tag tag) {
+      Score myScore = ScoreIO.read(tag);
       int index = (myScore.title + myScore.comment).toLowerCase().indexOf(myString);
       if (0 <= index) {
-        System.out.println(myTag);
+        System.out.println(tag);
       }
     }
   };

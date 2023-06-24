@@ -41,13 +41,13 @@ class IndexCheck {
   public IndexCheck() {
     recur(Local.GLOBAL.database.directory);
     myCollisions = new TreeMap<>();
-    Musedata.toTagStream(Musedatas.allValues()).forEach(myTag -> {
-      if (!myCollisions.containsKey(myTag.title))
-        myCollisions.put(myTag.title, new LinkedList<>());
-      myCollisions.get(myTag.title).add(myTag);
+    Musedata.toTagStream(Musedatas.allValues()).forEach(tag -> {
+      if (!myCollisions.containsKey(tag.title))
+        myCollisions.put(tag.title, new LinkedList<>());
+      myCollisions.get(tag.title).add(tag);
       // ---
-      if (myTag.title.startsWith("bwv")) {
-        int bwv = Integer.parseInt(myTag.title.substring(3, 7));
+      if (tag.title.startsWith("bwv")) {
+        int bwv = Integer.parseInt(tag.title.substring(3, 7));
         myBWV.remove(bwv);
       }
     });

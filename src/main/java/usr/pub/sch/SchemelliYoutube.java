@@ -4,8 +4,8 @@ package usr.pub.sch;
 import tpf.dat.Tag;
 
 public class SchemelliYoutube {
-  public static String getId(Tag myTag) {
-    String bwv = myTag.title.substring(4);
+  public static String getId(Tag tag) {
+    String bwv = tag.title.substring(4);
     if (bwv.equals("439"))
       return "x26wKyVOLBY";
     if (bwv.equals("440"))

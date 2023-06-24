@@ -17,8 +17,8 @@ import tpf.utl.fac.MotifExtraction;
 
 class ThemeOverview extends OverviewHtml {
   @Override
-  public void visit(Tag myTag) {
-    Score myScore = ScoreIO.read(myTag);
+  public void visit(Tag tag) {
+    Score myScore = ScoreIO.read(tag);
     MotifExtraction.repertoire(myScore);
     Optional<Integer> myOptional = myScore.entry();
     if (myOptional.isPresent()) {
@@ -34,7 +34,7 @@ class ThemeOverview extends OverviewHtml {
         }
       if (myMaterial != null) {
         final int index = myMaterial.attributes.getIndex();
-        appendln("<p>" + myTag.title + ": <b>" + myScore.title + "</b>");
+        appendln("<p>" + tag.title + ": <b>" + myScore.title + "</b>");
         appendln("<table border=1>");
         MeasureCounter myMeasureCounter = MeasureCounter.createFor(myScore);
         final int measure = myScore.measure();

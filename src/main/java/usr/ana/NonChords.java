@@ -85,8 +85,8 @@ class NonChords {
     NonChords myNonChords = new NonChords();
     // Score myScore = ScoreIO.read(Tag.findByTitle("bwv0874_2"));
     for (Musedata myMusedata : Composers.fromString("Bach").getList())
-      myMusedata.getTagStream().forEach(myTag -> {
-        Score myScore = ScoreIO.read(myTag);
+      myMusedata.getTagStream().forEach(tag -> {
+        Score myScore = ScoreIO.read(tag);
         if (myScore.isKeyModeValid && myScore.keyMode.equals(keyMode))
           myNonChords.feed(myScore);
       });

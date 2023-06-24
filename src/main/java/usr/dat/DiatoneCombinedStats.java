@@ -85,14 +85,14 @@ public class DiatoneCombinedStats extends Overview {
   Map<KeyMode, DiatoneStats> spec = new HashMap<>();
 
   @Override
-  public void visit(Tag myTag) {
-    Score myScore = ScoreIO.read(myTag);
-    if (myScore.keySignature.equals(KeySignature.C))
-      if (myScore.isKeyModeValid) {
-        KeySignature myKeySignature = myScore.keySignature;
-        KeyMode myKeyMode = myScore.keyMode;
-        HeptaCoverage myHeptaCoverage = new HeptaCoverage(myScore);
-        ScoreChords myScoreChords = ScoreChords.instance(TheoryType.uniform.getTheory(myScore.keySignature, myScore.keyMode)).updateCoverage(myScore);
+  public void visit(Tag tag) {
+    Score score = ScoreIO.read(tag);
+    if (score.keySignature.equals(KeySignature.C))
+      if (score.isKeyModeValid) {
+        KeySignature myKeySignature = score.keySignature;
+        KeyMode myKeyMode = score.keyMode;
+        HeptaCoverage myHeptaCoverage = new HeptaCoverage(score);
+        ScoreChords myScoreChords = ScoreChords.instance(TheoryType.uniform.getTheory(score.keySignature, score.keyMode)).updateCoverage(score);
         CoverageBundle myCoverageBundle = new CoverageBundle(myScoreChords);
         {
           NavigableMap<Integer, Triad> myNavigableMap = myCoverageBundle.projectOnsets();

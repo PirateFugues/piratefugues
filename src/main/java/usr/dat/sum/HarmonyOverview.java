@@ -58,10 +58,10 @@ public class HarmonyOverview extends CommonOverviewHtml {
   }
 
   @Override
-  public void visit(Tag myTag) {
-    Score myScore = ScoreIO.read(myTag);
+  public void visit(Tag tag) {
+    Score myScore = ScoreIO.read(tag);
     if (myScore.isKeyModeValid) {
-      appendTagScoreLine(myTag, myScore);
+      appendTagScoreLine(tag, myScore);
       if (normalize)
         Normalization.keySignature0(myScore);
       Theory myTheory = Theory.getChromaticTheory(myScore.keySignature);
@@ -126,7 +126,7 @@ public class HarmonyOverview extends CommonOverviewHtml {
     } else {
       appendln("<h2><s>" + myScore.title + "</s></h2>");
       appendln("<p>no valid keymode</p>");
-      System.out.println("no KeyMode found " + myTag);
+      System.out.println("no KeyMode found " + tag);
     }
   }
 

@@ -15,20 +15,20 @@ import tpf.enc.adv.LilypondWriter;
 
 public class SchemelliReview {
   public static void main(String[] args) {
-    Musedata myMusedata = Musedatas.of("User_SchemelliReview");
+    Musedata musedata = Musedatas.of("User_SchemelliReview");
     LilypondHeader myLilypondHeader = new LilypondHeader();
-    myLilypondHeader.title = myMusedata.get2ndPart();
+    myLilypondHeader.title = musedata.get2ndPart();
     LilypondWriter myLilypondWriter = new LilypondWriter(myLilypondHeader);
-    for (Tag myTag : myMusedata.getTagList()) {
-      System.out.println(myTag);
-      Score myScore = ScoreIO.read(myTag);
-      ExportOptions myExportOptions = new ExportOptions(myScore);
-      myExportOptions.load(myTag);
+    for (Tag tag : musedata.getTagList()) {
+      System.out.println(tag);
+      Score score = ScoreIO.read(tag);
+      ExportOptions myExportOptions = new ExportOptions(score);
+      myExportOptions.load(tag);
       myLilypondWriter.pageBreak();
-      myLilypondWriter.append(new LilypondScore(myScore, myExportOptions));
+      myLilypondWriter.append(new LilypondScore(score, myExportOptions));
     }
     try {
-      final File myFile = new File(LocalStatic.getExportBranch("books"), myMusedata.get2ndPart() + ".ly");
+      final File myFile = new File(LocalStatic.getExportBranch("books"), musedata.get2ndPart() + ".ly");
       myLilypondWriter.toFile(myFile);
     } catch (Exception exception) {
       exception.printStackTrace();

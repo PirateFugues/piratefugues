@@ -26,8 +26,8 @@ public class BwvIndex {
   public BwvIndex() {
     myIndexMap = Composers.fromString("Bach").getList().stream() //
         .flatMap(myMusedata -> myMusedata.getTagStream()) //
-        .filter(myTag -> myTag.title.startsWith("bwv")) //
-        .collect(Collectors.groupingBy(myTag -> getInt(myTag.title.substring(3)), Collectors.toList()));
+        .filter(tag -> tag.title.startsWith("bwv")) //
+        .collect(Collectors.groupingBy(tag -> getInt(tag.title.substring(3)), Collectors.toList()));
     // ---
     for (Musedata myMusedata : Composers.fromString("Bach").getList()) {
       String myString = myMusedata.getDescription(null);
@@ -67,11 +67,11 @@ public class BwvIndex {
     BwvIndex myBwvIndex = new BwvIndex();
     for (Entry<Integer, List<Tag>> myEntry : myBwvIndex.myIndexMap.entrySet()) {
       int bwv = myEntry.getKey();
-      for (Tag myTag : myEntry.getValue()) {
-        Musedata myMusedata = myTag.musedata;
+      for (Tag tag : myEntry.getValue()) {
+        Musedata myMusedata = tag.musedata;
         if (myBwvIndex.myMusedataMap.containsKey(myMusedata)) {
           if (!myBwvIndex.myMusedataMap.get(myMusedata).contains(bwv)) {
-            System.out.println(myTag);
+            System.out.println(tag);
           }
         } else {
           System.out.println(myMusedata);

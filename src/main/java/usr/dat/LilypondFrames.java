@@ -29,20 +29,20 @@ class LilypondFrames {
   /** extra seconds at the end */
   double append = 2;
 
-  public LilypondFrames(final Tag myTag) {
-    this(myTag, virtualdub_default_framerate);
+  public LilypondFrames(Tag tag) {
+    this(tag, virtualdub_default_framerate);
   }
 
-  public LilypondFrames(final Tag myTag, Scalar framerate) {
+  public LilypondFrames(Tag tag, Scalar framerate) {
     this.framerate = framerate;
-    collection = Lilypond.getPageFiles(myTag.title, "png");
+    collection = Lilypond.getPageFiles(tag.title, "png");
     if (collection.isEmpty())
       throw new RuntimeException("no image files found");
   }
 
-  public LilypondFrames(File myFile, Scalar framerate) {
+  public LilypondFrames(File file, Scalar framerate) {
     this.framerate = framerate;
-    collection = Arrays.asList(myFile.listFiles());
+    collection = Arrays.asList(file.listFiles());
     Collections.sort((List<File>) collection);
     if (collection.isEmpty())
       throw new RuntimeException("no image files found");
@@ -52,20 +52,20 @@ class LilypondFrames {
     this.append = append;
   }
 
-  public void fromRegularMeasures(Score myScore, int[] myInt) throws IOException {
+  public void fromRegularMeasures(Score score, int[] myInt) throws IOException {
     Scalar total = SI.SECONDS.zero();
     Tensor myDouble = Array.fill(() -> SI.SECONDS.zero(), myInt.length);
     int measures = 0;
-    int entry = myScore.entry().orElse(0); // trouble for empty?
-    Scalar max = myScore.seconds();
+    int entry = score.entry().orElse(0); // trouble for empty?
+    Scalar max = score.seconds();
     for (int page : IntRange.positive(myInt.length)) {
-      total = total.add(myScore.seconds(myInt[page] * myScore.measure() - entry));
+      total = total.add(score.seconds(myInt[page] * score.measure() - entry));
       myDouble.set(Min.of(total, max), page);
       measures += myInt[page];
       entry = 0;
     }
-    if (measures != myScore.measures())
-      throw new RuntimeException("measure mismatch, score has " + myScore.measures());
+    if (measures != score.measures())
+      throw new RuntimeException("measure mismatch, score has " + score.measures());
     fromSeconds(myDouble);
   }
 

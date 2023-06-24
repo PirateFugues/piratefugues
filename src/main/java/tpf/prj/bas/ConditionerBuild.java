@@ -53,7 +53,6 @@ public class ConditionerBuild extends CachedVisitor {
 
   @Override
   public final void visitScore(Tag tag, Score score) {
-    // Score myScore = ScoreIO.read(myTag); // voices are flattened
     /** invalid key modes are deliberately taken into account */
     if (score.isKeyModeValid && !keyModeSet.contains(score.keyMode)) {
       // skip score

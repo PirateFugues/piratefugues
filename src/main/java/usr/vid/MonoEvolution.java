@@ -134,10 +134,10 @@ class MonoEvolution {
   }
 
   public static void main(String[] args) throws IOException {
-    Tag myTag = Tag.findByTitle("sin02");
-    MonoEvolution myMonoEvolution = new MonoEvolution(ScoreIO.read(myTag), ScoreIO.read(myTag));
+    Tag tag = Tag.findByTitle("sin02");
+    MonoEvolution myMonoEvolution = new MonoEvolution(ScoreIO.read(tag), ScoreIO.read(tag));
     Score myScore = myMonoEvolution.myDst;
-    ScoreModel scoreModel = TagModel.create(myTag, myScore, Condition.scoremodelDefault);
+    ScoreModel scoreModel = TagModel.create(tag, myScore, Condition.scoremodelDefault);
     // myScoreModel.myKeyMode = KeyMode.Aeolian;
     scoreModel.setBlank(8);
     scoreModel.displayConfiguration.extension = false;

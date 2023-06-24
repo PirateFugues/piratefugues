@@ -22,7 +22,7 @@ import tpf.prj.mat.ItemMatcher;
  * parallel diatonic fifths & octaves/unisons */
 public class ParallelMatcher extends ItemMatcher {
   @Override
-  protected void protected_visit(Tag myTag, Score myScore) {
+  protected void protected_visit(Tag tag, Score myScore) {
     ScoreJoint myScoreJoint = ScoreJoint1.create(myScore.voices);
     for (Entry<Integer, Joint> myEntry : myScoreJoint.navigableMap.entrySet()) {
       int ticks = myEntry.getKey();

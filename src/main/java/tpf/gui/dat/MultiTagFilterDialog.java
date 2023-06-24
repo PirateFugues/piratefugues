@@ -44,10 +44,9 @@ public class MultiTagFilterDialog extends AbstractTagFilterDialog {
     // myJTextField.setOpaque(false);
     jList.setCellRenderer(new ListCellRenderer<Tag>() {
       @Override
-      public Component getListCellRendererComponent(JList<? extends Tag> myJList, Tag myTag, int index, boolean isSelected, boolean cellHasFocus) {
+      public Component getListCellRendererComponent(JList<? extends Tag> myJList, Tag tag, int index, boolean isSelected, boolean cellHasFocus) {
         JLabel myJLabel = new JLabel();
-        // myJLabel.setText(" " + myTag.myMusedata + " " + myTag.myTitle);
-        myJLabel.setText(" " + myTag);
+        myJLabel.setText(" " + tag);
         if (isSelected) {
           myJLabel.setBackground(myJList.getSelectionBackground());
           myJLabel.setForeground(myJList.getSelectionForeground());

@@ -68,13 +68,13 @@ class TowerEvolution {
   // static final int imgwidth = 1432;
   Scalar head = RationalScalar.of(7, 2);
 
-  TowerEvolution(Tag myTag) {
-    root = new File("/media/datahaki/data/TPF_material/matlab", myTag.title);
+  TowerEvolution(Tag tag) {
+    root = new File("/media/datahaki/data/TPF_material/matlab", tag.title);
     root.mkdir();
     GlobalSwitch.open(root);
-    myMaster = ScoreIO.read(myTag);
+    myMaster = ScoreIO.read(tag);
     myMasterArray = ScoreArrays.create(myMaster);
-    myScore = ScoreIO.read(myTag);
+    myScore = ScoreIO.read(tag);
     myScore.triad.clear();
     myScoreModel = new ScoreModel(new Manager(), myScore, Condition.scoremodelDefault);
     System.out.println(myScoreModel.getNaturSet());
@@ -260,8 +260,8 @@ class TowerEvolution {
   }
 
   public static void main(String[] args) {
-    Tag myTag = Tag.findByTitle("sch0468");
-    TowerEvolution myTowerEvolution = new TowerEvolution(myTag);
+    Tag tag = Tag.findByTitle("sch0468");
+    TowerEvolution myTowerEvolution = new TowerEvolution(tag);
     myTowerEvolution.init();
     int beg = 101; //
     beg = myTowerEvolution.myScore.entry().get();

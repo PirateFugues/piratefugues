@@ -107,8 +107,8 @@ public class HeptaOverview extends CommonOverviewHtml {
           // ---
           push(HtmlUtf8.page(new File(getDirectory(), myString)));
           tabulate(KeySignature.C, myStats.get(keyMode).myTotal, 100);
-          for (Tag myTag : heptaStats.myList)
-            appendln("" + myTag + "<br/>");
+          for (Tag tag : heptaStats.myList)
+            appendln("" + tag + "<br/>");
           pop();
         }
       }

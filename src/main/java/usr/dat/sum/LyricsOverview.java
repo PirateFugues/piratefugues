@@ -22,16 +22,16 @@ import tpf.gui.dat.MusedataProgressBar;
 
 public class LyricsOverview extends CommonOverviewHtml {
   @Override
-  public void visit(Tag myTag) {
-    Score myScore = ScoreIO.read(myTag);
-    appendTagScoreLine(myTag, myScore);
-    for (Voice myVoice : myScore.voices)
+  public void visit(Tag tag) {
+    Score score = ScoreIO.read(tag);
+    appendTagScoreLine(tag, score);
+    for (Voice myVoice : score.voices)
       flushText(myVoice.lyric);
-    flushText(myScore.text);
+    flushText(score.text);
   }
 
-  void flushText(NavigableMap<Integer, String> myNavigableMap) {
-    LyricsFormatter myLyricsFormatter = new LyricsFormatter(myNavigableMap, true);
+  void flushText(NavigableMap<Integer, String> navigableMap) {
+    LyricsFormatter myLyricsFormatter = new LyricsFormatter(navigableMap, true);
     for (int pass : IntRange.positive(myLyricsFormatter.max_pass)) {
       appendln("<p>");
       appendln("<b>" + pass + "</b> ");

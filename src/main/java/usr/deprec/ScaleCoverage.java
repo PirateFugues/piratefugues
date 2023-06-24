@@ -60,9 +60,9 @@ class ScaleCoverage implements Serializable {
   }
 
   public static void main(String[] args) {
-    Musedatas.of("Bach_WellTemperedClavier1").getTagStream().forEach(myTag -> {
-      Score myScore = ScoreIO.read(myTag);
-      System.out.println(myScore.keySignature + " --- " + myTag);
+    Musedatas.of("Bach_WellTemperedClavier1").getTagStream().forEach(tag -> {
+      Score myScore = ScoreIO.read(tag);
+      System.out.println(myScore.keySignature + " --- " + tag);
       for (KeySignature myKeySignature : KeySignature.values()) {
         ScaleCoverage myScaleCoverage = new ScaleCoverage(new AmbienceScaleEmitter(myKeySignature.diatonicScale()));
         myScaleCoverage.updateMap(myScore);

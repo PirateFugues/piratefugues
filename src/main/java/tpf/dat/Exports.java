@@ -53,10 +53,8 @@ import tpf.utl.ext.Pianoteq;
 public enum Exports {
   ;
   public static void withUi(Encoding encoding, TagModel tagModel) {
-    // ExportOptions myExportOptions = ExportOptions.natural(myTagModel.myScore);
     boolean accepted = true;
     if (encoding.usesExportOptions()) {
-      // myExportOptions.load(myTagModel.mySourceTag);
       Set<ExportParam> set = ExportParam.getRelevant(tagModel.myScore, encoding.getExportParams());
       accepted &= showExportOptionsDialog(set, tagModel);
     }

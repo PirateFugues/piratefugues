@@ -44,9 +44,9 @@ class ScoreIOTest {
 
   @Test
   void testMidi() {
-    Tag myTag = Tag.findByTitle("bwv1006_6");
-    System.out.println(myTag + " " + myTag.getEncoding());
-    Score score = ScoreIO.read(myTag);
+    Tag tag = Tag.findByTitle("bwv1006_6");
+    System.out.println(tag + " " + tag.getEncoding());
+    Score score = ScoreIO.read(tag);
     assertEquals(score.voices(), 1);
   }
 }

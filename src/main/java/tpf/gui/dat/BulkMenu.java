@@ -124,25 +124,6 @@ public class BulkMenu {
       jPopupMenu.add(jMenuItem);
     }
     // ---
-    // should not delete currently opened score info MESS
-    // myJPopupMenu.addSeparator();
-    // {
-    // JMenuItem myJMenuItem = new JMenuItem("clear user setting", ComponentFactory.getIcon("icon.trs.png"));
-    // myJMenuItem.setToolTipText("resets score view and interpretation to default for selected scores");
-    // myJMenuItem.addActionListener(myActionEvent -> {
-    // if (ConfirmDialog.typeYes("delete configuration files & history")) {
-    // Overview myOverview = new Overview() {
-    // @Override
-    // public void visit(Tag myTag) {
-    // TagModel.deleteTagDirectory(myTag);
-    // }
-    // };
-    // inThread(myOverview);
-    // }
-    // });
-    // myJPopupMenu.add(myJMenuItem);
-    // }
-    // ---
     jPopupMenu.show(jButton, 0, jButton.getSize().height); // non-blocking
   }
 
@@ -172,8 +153,8 @@ public class BulkMenu {
     try {
       Overview overview = new XspfPlaylist(file) {
         @Override
-        public String location(Tag myTag) {
-          return "$SRCDIR/" + myTag.musedata;
+        public String location(Tag tag) {
+          return "$SRCDIR/" + tag.musedata;
         }
 
         @Override

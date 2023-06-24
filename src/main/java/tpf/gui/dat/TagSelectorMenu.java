@@ -110,7 +110,7 @@ public class TagSelectorMenu extends StandardMenu {
       JMenu jMenu = new JMenu(musedata.get2ndPart() + " (" + count + ")");
       jMenu.setIcon(musedata.isKeyModeComplete() ? ComponentFactory.getIcon("icon.st2.png") : ComponentFactory.ICON_NULL); //
       jMenu.setToolTipText(musedata.getDescription(null));
-      musedata.getTagStream().forEach(myTag -> jMenu.add(createJMenuItem(myTag)));
+      musedata.getTagStream().forEach(tag -> jMenu.add(createJMenuItem(tag)));
       jMenu.addMenuListener(getListener(musedata.getTagStream().collect(Collectors.toList())));
       appendDirectory(jMenu, musedata);
       jMenuItem = jMenu;
@@ -128,7 +128,7 @@ public class TagSelectorMenu extends StandardMenu {
 
   private JMenu build(Musedata musedata, int offset, List<Tag> list) {
     JMenu jMenu = new JMenu(musedata.get2ndPart() + " [" + offset + "..." + (offset + list.size() - 1) + "]");
-    list.forEach(myTag -> jMenu.add(createJMenuItem(myTag)));
+    list.forEach(tag -> jMenu.add(createJMenuItem(tag)));
     jMenu.addMenuListener(getListener(list));
     return jMenu;
   }

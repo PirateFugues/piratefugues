@@ -34,9 +34,8 @@ public class CadenceMatcher extends ItemMatcher {
 
   @Override
   public void protected_visit(Tag tag, Score score) {
-    // Score myScore = ScoreIO.read(myTag);
     Normalization.keySignature0(score);
-    Theory theory = Theory.uniform; // getChromaticTheory(myScore.myKeySignature);
+    Theory theory = Theory.uniform;
     CoverageBundle coverageBundle = new CoverageBundle(ScoreChords.ambience(theory).updateCoverage(score));
     List<Entry<Integer, Triad>> entries = new ArrayList<>(coverageBundle.projectOnsets().entrySet());
     for (int count = size; count < entries.size(); ++count) {

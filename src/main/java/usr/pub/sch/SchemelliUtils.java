@@ -9,12 +9,12 @@ import tpf.dat.Tag;
 enum SchemelliUtils {
   ;
   static void someFunc() {
-    for (Tag myTag : Musedatas.of("user_SchemellisSongs").getTagList()) {
-      if (myTag.title.startsWith("bwv")) {
-        System.out.println(myTag.file);
-        File myFile = new File(myTag.file.getParentFile(), "tow" + myTag.file.getName().substring(3));
+    for (Tag tag : Musedatas.of("user_SchemellisSongs").getTagList()) {
+      if (tag.title.startsWith("bwv")) {
+        System.out.println(tag.file);
+        File myFile = new File(tag.file.getParentFile(), "tow" + tag.file.getName().substring(3));
         System.out.println(myFile);
-        myTag.file.renameTo(myFile);
+        tag.file.renameTo(myFile);
       }
     }
   }

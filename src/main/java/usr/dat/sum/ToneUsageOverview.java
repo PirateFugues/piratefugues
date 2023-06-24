@@ -24,20 +24,20 @@ import tpf.dat.sum.OverviewHtml;
 import tpf.dep.Score;
 
 class DiatonicEntry {
-  final Tag myTag;
+  final Tag tag;
   final String myString;
-  final Map<Tone, Integer> myMap = new HashMap<>();
+  final Map<Tone, Integer> map = new HashMap<>();
 
-  DiatonicEntry(Tag myTag, String myString) {
-    this.myTag = myTag;
+  DiatonicEntry(Tag tag, String myString) {
+    this.tag = tag;
     this.myString = myString;
     for (Tone myTone : QuintenZirkel.tones())
-      myMap.put(myTone, 0);
+      map.put(myTone, 0);
   }
 
   void increment(Note myNote) {
     Tone myTone = myNote.getTone().getMod12();
-    myMap.put(myTone, myMap.get(myTone) + 1);
+    map.put(myTone, map.get(myTone) + 1);
   }
 }
 
@@ -52,21 +52,20 @@ public class ToneUsageOverview extends OverviewHtml {
   }
 
   @Override
-  public void visit(Tag myTag) {
-    // if (myTag.getFormat().hasDiatonicPrecision())
+  public void visit(Tag tag) {
     try {
-      Score myScore = ScoreIO.read(myTag);
-      DiatonicEntry myDiatonicEntry = new DiatonicEntry(myTag, myScore.title);
-      myScore.allNotes().forEach(myNote -> myDiatonicEntry.increment(myNote));
+      Score score = ScoreIO.read(tag);
+      DiatonicEntry diatonicEntry = new DiatonicEntry(tag, score.title);
+      score.allNotes().forEach(myNote -> diatonicEntry.increment(myNote));
       // for (Note myNote : myScore.allNotes())
       // myDiatonicEntry.increment(myNote);
-      add(myTotal, myScore.keySignature, myDiatonicEntry);
-      add(myLocal, myScore.keySignature, myDiatonicEntry);
+      add(myTotal, score.keySignature, diatonicEntry);
+      add(myLocal, score.keySignature, diatonicEntry);
     } catch (Exception exception) {
       System.out.println(exception);
     }
-    List<Tag> myList = myTag.musedata.getTagStream().collect(Collectors.toList());
-    if (myTag.equals(myList.get(myList.size() - 1))) {
+    List<Tag> myList = tag.musedata.getTagStream().collect(Collectors.toList());
+    if (tag.equals(myList.get(myList.size() - 1))) {
       dumpMap(myLocal);
       myLocal.clear();
     }
@@ -84,9 +83,9 @@ public class ToneUsageOverview extends OverviewHtml {
       for (DiatonicEntry myDiatonicEntry : myEntry.getValue()) {
         append("<tr><td>");
         // FIXME TPF acronym is deprecated
-        append("<acronym title='" + myDiatonicEntry.myString.replace('\'', ' ') + "'>" + myDiatonicEntry.myTag + "</acronym>\n");
+        append("<acronym title='" + myDiatonicEntry.myString.replace('\'', ' ') + "'>" + myDiatonicEntry.tag + "</acronym>\n");
         for (Tone myTone : QuintenZirkel.tones()) {
-          int myInt = myDiatonicEntry.myMap.get(myTone);
+          int myInt = myDiatonicEntry.map.get(myTone);
           String myString = myKeySignature.diatonicScale().containsTone(myTone) ? " bgcolor='#a0ffa0'>" : ">";
           append("<td" + myString + (0 < myInt ? "" + myInt : ""));
         }

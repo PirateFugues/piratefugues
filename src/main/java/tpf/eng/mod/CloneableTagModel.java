@@ -15,8 +15,8 @@ public class CloneableTagModel extends TagModel {
 
   @Override
   public final synchronized void saveBlocking() {
-    Tag myTag = cloneAction();
-    if (Objects.nonNull(myTag))
-      saveSubscribers.forEach(saveSubscriber -> saveSubscriber.save(myTag));
+    Tag tag = cloneAction();
+    if (Objects.nonNull(tag))
+      saveSubscribers.forEach(saveSubscriber -> saveSubscriber.save(tag));
   }
 }

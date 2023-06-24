@@ -61,14 +61,14 @@ class MetaDump extends Overview {
     overview.setOpenWhenDone();
     // ---
     SortedMap<String, Tag> sortedMap = new TreeMap<>();
-    Musedata.toTagStream(Composers.fromString("Bach").getList()).forEach(myTag -> {
-      final String key = myTag.title;
+    Musedata.toTagStream(Composers.fromString("Bach").getList()).forEach(tag -> {
+      final String key = tag.title;
       if (sortedMap.containsKey(key)) {
-        String string = "duplicate " + myTag.toString() + " " + sortedMap.get(key);
+        String string = "duplicate " + tag.toString() + " " + sortedMap.get(key);
         // throw new RuntimeException(myString);
         System.out.println(string);
       }
-      sortedMap.put(key, myTag);
+      sortedMap.put(key, tag);
     });
     TagIterator.over(sortedMap.values(), Arrays.asList(overview, new MusedataProgressBar()));
   }

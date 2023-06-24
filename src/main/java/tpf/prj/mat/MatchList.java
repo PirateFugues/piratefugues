@@ -39,10 +39,10 @@ public class MatchList {
     return new MatchList( //
         Musedata.toTagStream(Musedatas.allValues()) //
             .filter(myPredicate) //
-            .map(myTag -> {
-              Score myScore = ScoreIO.read(myTag);
+            .map(tag -> {
+              Score myScore = ScoreIO.read(tag);
               IntRange myTicksRange = myScore.getAudibleRange();
-              return new MatchItem(myTag, ScoreEntry.ticksMark(myTicksRange.min()), myTicksRange, "");
+              return new MatchItem(tag, ScoreEntry.ticksMark(myTicksRange.min()), myTicksRange, "");
             }).collect(Collectors.toList()));
   }
 }

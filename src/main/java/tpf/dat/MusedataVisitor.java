@@ -8,7 +8,7 @@ public interface MusedataVisitor {
   /** @param myMusedata */
   void beforeEach(Musedata musedata);
 
-  /** @param myTag visit */
+  /** @param tag visit */
   void visit(Tag tag);
 
   /** @param myMusedata */

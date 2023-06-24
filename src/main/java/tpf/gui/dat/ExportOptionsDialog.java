@@ -193,10 +193,4 @@ public class ExportOptionsDialog {
     jPanel.add(jComponent);
     jPaneE.add(myEast);
   }
-
-  public static void main(String[] args) {
-    Tag myTag = Tag.findByTitle("bwv0601");
-    Score myScore = ScoreIO.read(myTag);
-    new ExportOptionsDialog(new ExportOptions(myScore), Encoding.MUSIC_XML.getExportParams(), "demo of dialog");
-  }
 }

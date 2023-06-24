@@ -80,44 +80,18 @@ class DatabaseCheck extends BaseMusedataVisitor {
   boolean flag = true;
 
   @Override
-  public void visit(Tag myTag) {
-    if (myTag.getEncoding().equals(Encoding.MUSIC_MXL))
+  public void visit(Tag tag) {
+    if (tag.getEncoding().equals(Encoding.MUSIC_MXL))
       if (flag)
         try {
-          System.out.println(myTag + " <---");
+          System.out.println(tag + " <---");
           // Score myScore =
-          ScoreIO.read(myTag);
+          ScoreIO.read(tag);
         } catch (Exception exception) {
           exception.printStackTrace();
           flag = false;
-          System.out.println("stop at " + myTag + " " + myTag.getEncoding());
+          System.out.println("stop at " + tag + " " + tag.getEncoding());
         }
-    // myScore.comment = "bwv " + myTag.myTitle.substring(4, 7);
-    // System.out.println(myScore.comment);
-    // ScoreIO.write(myTag.myFile, myScore);
-    // if (Composer.byInitials("JSB").equals(Composer.of(myTag.myMusedata))) {
-    // mySet.add(myTag.myMusedata);
-    // }
-    // if (myTag.getFormat().equals(Format.Musedata)) {
-    // System.out.println(myTag);
-    // Score myScore = ScoreIO.read(myTag);
-    // // mySet.add(myTag.myMusedata);
-    // // System.out.println(myTag);
-    // }
-    // if (myTag.getFormat().equals(Format.Musedata) && 0 < limit) {
-    // if (myTag.myMusedata.toString().startsWith("Bach_"))
-    // {
-    // // System.out.println(myTag);
-    // Score myScore = ScoreIO.read(myTag);
-    // Analysis.assertTicksValid(myScore); // in case some punk changes the score read code
-    // for (Voice myVoice : myScore.myVoices)
-    // if (!Analysis.isVoiceFlattened(myVoice)) {
-    // System.out.println(myTag.myFile);
-    // }
-    // // System.out.println(myTag.myFile);
-    // // --limit;
-    // }
-    // }
   }
 
   public static void main(String[] args) {

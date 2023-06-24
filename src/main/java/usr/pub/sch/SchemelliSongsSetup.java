@@ -29,27 +29,27 @@ class SchemelliSongsSetup {
   public void keyWritesValue() {
     for (Entry<Tag, Tag> myEntry : myMap.entrySet()) {
       Tag key = myEntry.getKey();
-      final Score myScoreA = ScoreIO.read(myEntry.getKey());
+      final Score scoreA = ScoreIO.read(myEntry.getKey());
       if (myEntry.getValue() == null) {
-        myScoreA.voices.add(1, new Voice());
-        myScoreA.voices.add(1, new Voice());
-        ScoreIO.write(new File(myDest.directory, "tow" + key.title.substring(3) + ".nvm"), myScoreA);
+        scoreA.voices.add(1, new Voice());
+        scoreA.voices.add(1, new Voice());
+        ScoreIO.write(new File(myDest.directory, "tow" + key.title.substring(3) + ".nvm"), scoreA);
       } //
       else {
-        Tag myTag = myEntry.getValue();
-        Score myScoreB = ScoreIO.read(myTag);
-        myScoreB.title = myScoreA.title;
-        myScoreB.keyMode = myScoreA.keyMode;
-        boolean eqlen = myScoreA.ticks() == myScoreB.ticks();
+        Tag tag = myEntry.getValue();
+        Score scoreB = ScoreIO.read(tag);
+        scoreB.title = scoreA.title;
+        scoreB.keyMode = scoreA.keyMode;
+        boolean eqlen = scoreA.ticks() == scoreB.ticks();
         if (eqlen) {
-          myScoreB.voices.get(0).lyric.clear();
-          myScoreB.voices.get(0).lyric.putAll(myScoreA.voices.get(0).lyric);
-          myScoreB.voices.get(0).channel = 2;
-          myScoreB.voices.get(1).channel = 1;
-          myScoreB.voices.get(2).channel = 1;
-          myScoreB.voices.get(3).channel = 0;
-          ScoreIO.write(myTag.file, myScoreB);
-          System.out.println(myTag);
+          scoreB.voices.get(0).lyric.clear();
+          scoreB.voices.get(0).lyric.putAll(scoreA.voices.get(0).lyric);
+          scoreB.voices.get(0).channel = 2;
+          scoreB.voices.get(1).channel = 1;
+          scoreB.voices.get(2).channel = 1;
+          scoreB.voices.get(3).channel = 0;
+          ScoreIO.write(tag.file, scoreB);
+          System.out.println(tag);
         }
       }
     }

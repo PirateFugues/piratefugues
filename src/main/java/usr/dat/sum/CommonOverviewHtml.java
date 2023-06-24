@@ -6,10 +6,10 @@ import tpf.dat.sum.OverviewHtml;
 import tpf.dep.Score;
 
 abstract class CommonOverviewHtml extends OverviewHtml {
-  protected final void appendTagScoreLine(Tag myTag, Score myScore) {
+  protected final void appendTagScoreLine(Tag tag, Score myScore) {
     appendln("<h2>" + myScore.title + "</h2>");
     appendln("<table border=1><tr>");
-    appendln("<th>" + myTag.title);
+    appendln("<th>" + tag.title);
     appendln("<td>" + myScore.comment);
     appendln("<td>" + myScore.process);
     appendln("<th>" + myScore.keySignature.type() + "=" + myScore.keySignature.toStringUnicode());

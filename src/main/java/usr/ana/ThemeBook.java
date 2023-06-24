@@ -32,7 +32,7 @@ import usr.dat.sum.CanonConstants;
 class ThemeBook extends Overview {
   final File myFile;
   final LilypondWriter myLilypondWriter;
-  final KeyMode myKeyMode;
+  final KeyMode keyMode;
   final boolean normalize;
 
   public ThemeBook(File myFile, String title, KeyMode myKeyMode, boolean normalize) {
@@ -40,22 +40,21 @@ class ThemeBook extends Overview {
     LilypondHeader myLilypondHeader = new LilypondHeader();
     myLilypondHeader.title = title;
     myLilypondWriter = new LilypondWriter(myLilypondHeader);
-    this.myKeyMode = myKeyMode;
+    this.keyMode = myKeyMode;
     this.normalize = normalize;
   }
 
   @Override
-  public void visit(Tag myTag) {
-    Score myScore = ScoreIO.read(myTag);
-    if (myScore.isKeyModeValid && myScore.keyMode.equals(myKeyMode)) {
-      // System.out.println(myTag+" "+myKeyMode);
-      Optional<Integer> myOptional = myScore.entry();
+  public void visit(Tag tag) {
+    Score score = ScoreIO.read(tag);
+    if (score.isKeyModeValid && score.keyMode.equals(keyMode)) {
+      Optional<Integer> myOptional = score.entry();
       if (myOptional.isPresent()) {
         if (normalize)
-          Normalization.keySignature0(myScore);
-        System.out.println(myTag);
+          Normalization.keySignature0(score);
+        System.out.println(tag);
         NavigableMap<Integer, Voice> myStart = new TreeMap<>();
-        for (Voice myVoice : myScore.voices)
+        for (Voice myVoice : score.voices)
           try {
             int start = myVoice.navigableMap.firstKey();
             if (!myStart.containsKey(start))
@@ -63,14 +62,14 @@ class ThemeBook extends Overview {
           } catch (Exception exception) {
             exception.printStackTrace();
           }
-        myScore.voices.clear();
-        myScore.text.clear();
+        score.voices.clear();
+        score.text.clear();
         Entry<Integer, Voice> myFirst = myStart.firstEntry();
-        int cut = 8 * myScore.measure();
+        int cut = 8 * score.measure();
         try {
           int second = myStart.higherKey(myFirst.getKey());
           cut = Math.max(cut, second);
-          myScore.text.put(second, "2.");
+          score.text.put(second, "2.");
         } catch (Exception exception) {
           exception.printStackTrace();
         }
@@ -90,14 +89,14 @@ class ThemeBook extends Overview {
         }
         myVoice.navigableMap.clear();
         myVoice.navigableMap.putAll(myCopy.navigableMap);
-        myScore.voices.add(myVoice);
+        score.voices.add(myVoice);
         // ---
         // myScore.mySourceTag = null;
-        Composer myComposer = Composers.of(myTag.musedata);
-        myScore.title = myScore.title; // TODO TPF "myComposer.myInitials" + " "
-        ExportOptions myExportOptions = new ExportOptions(myScore);
+        Composer myComposer = Composers.of(tag.musedata);
+        score.title = score.title; // TODO TPF "myComposer.myInitials" + " "
+        ExportOptions myExportOptions = new ExportOptions(score);
         myExportOptions.lyric = true;
-        myLilypondWriter.append(new LilypondScore(myScore, myExportOptions));
+        myLilypondWriter.append(new LilypondScore(score, myExportOptions));
       }
     }
   }

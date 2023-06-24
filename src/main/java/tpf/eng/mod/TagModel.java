@@ -33,24 +33,24 @@ public abstract class TagModel extends ScoreModel {
     return LocalStatic.getBranch("tagmodel");
   }
 
-  public static File getTagDirectory(Tag myTag) {
-    File myFile = new File(getRoot(), myTag.musedata.toString());
+  public static File getTagDirectory(Tag tag) {
+    File myFile = new File(getRoot(), tag.musedata.toString());
     myFile.mkdir();
-    myFile = new File(myFile, myTag.title);
+    myFile = new File(myFile, tag.title);
     myFile.mkdir();
     return myFile;
   }
 
-  public static boolean existsTagDirectory(Tag myTag) {
-    return new File(new File(getRoot(), myTag.musedata.toString()), myTag.title).exists();
+  public static boolean existsTagDirectory(Tag tag) {
+    return new File(new File(getRoot(), tag.musedata.toString()), tag.title).exists();
   }
 
-  public static File getManagerFile(Tag myTag) {
-    return new File(getTagDirectory(myTag), myTag.title + ".properties");
+  public static File getManagerFile(Tag tag) {
+    return new File(getTagDirectory(tag), tag.title + ".properties");
   }
 
-  private static void deleteTagDirectory(Tag myTag) throws IOException {
-    DeleteDirectoryWrap.of(getTagDirectory(myTag), 5, 1000);
+  private static void deleteTagDirectory(Tag tag) throws IOException {
+    DeleteDirectoryWrap.of(getTagDirectory(tag), 5, 1000);
   }
 
   /** @param myBoolean determines if files are to be deleted
@@ -61,8 +61,8 @@ public abstract class TagModel extends ScoreModel {
         for (File myFile : myMusedataFile.listFiles()) {
           if (myFile.isDirectory()) {
             String myString = myMusedataFile.getName() + '.' + new Filename(myFile).title();
-            Tag myTag = Tag.fromString(myString);
-            if (myTag == null) {
+            Tag tag = Tag.fromString(myString);
+            if (tag == null) {
               System.out.println("invalid " + myFile);
               if (myBoolean) {
                 DeleteDirectoryWrap.of(myFile, 5, 1000);
@@ -81,24 +81,24 @@ public abstract class TagModel extends ScoreModel {
       }
   }
 
-  public static TagModel create(Tag myTag, Score myScore, Set<Condition> mySet) throws IOException {
-    if (myTag.getEncoding().equals(Encoding.NATIVE)) {
+  public static TagModel create(Tag tag, Score myScore, Set<Condition> mySet) throws IOException {
+    if (tag.getEncoding().equals(Encoding.NATIVE)) {
       if (GlobalSwitch.GLOBAL.disableGitUsage)
-        GitTagModels.destroyGit(myTag); // without deletion of history -> sync trouble later
+        GitTagModels.destroyGit(tag); // without deletion of history -> sync trouble later
       if (Git.version() != null && !GlobalSwitch.GLOBAL.disableGitUsage)
-        return new GitTagModel(myTag, myScore, mySet);
-      return new SaveableTagModel(myTag, myScore, mySet);
+        return new GitTagModel(tag, myScore, mySet);
+      return new SaveableTagModel(tag, myScore, mySet);
     }
-    return new CloneableTagModel(myTag, myScore, mySet);
+    return new CloneableTagModel(tag, myScore, mySet);
   }
 
   // ---
   public final Tag sourceTag;
   public final SubscriberList<SaveSubscriber> saveSubscribers = new SubscriberList<>();
 
-  protected TagModel(Tag myTag, Score myScore, Set<Condition> mySet) {
-    super(new Manager(getManagerFile(myTag)), myScore, mySet);
-    sourceTag = myTag;
+  protected TagModel(Tag tag, Score myScore, Set<Condition> mySet) {
+    super(new Manager(getManagerFile(tag)), myScore, mySet);
+    sourceTag = tag;
   }
 
   public final Tag cloneAction() {
@@ -107,14 +107,14 @@ public abstract class TagModel extends ScoreModel {
     myCreateDialog.setVoices(myScore.voices(), false);
     myCreateDialog.setOpenOption(false);
     if (myCreateDialog.showBlocking()) {
-      Tag myTag = myCreateDialog.touchScore(myScore);
-      System.out.println(myTag);
+      Tag tag = myCreateDialog.touchScore(myScore);
+      System.out.println(tag);
       try {
-        HcSvntDracones.standardFrames(HcSvntDracones.fromTag(myTag));
+        HcSvntDracones.standardFrames(HcSvntDracones.fromTag(tag));
       } catch (IOException e) {
         e.printStackTrace();
       }
-      return myTag;
+      return tag;
     }
     return null;
   }

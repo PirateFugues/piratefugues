@@ -10,13 +10,13 @@ import tpf.dat.Tag;
 /** similar to {@link MusedataIterator} */
 class TagIterator {
   // should be implemented as MusedataIterator that loops over all and checks if in set
-  public static void over(Collection<Tag> mySet, Collection<MusedataVisitor> myCollection) {
+  public static void over(Collection<Tag> set, Collection<MusedataVisitor> myCollection) {
     for (MusedataVisitor myMusedataVisitor : myCollection)
-      myMusedataVisitor.beforeAll(mySet.size());
+      myMusedataVisitor.beforeAll(set.size());
     // ---
-    for (Tag myTag : mySet)
+    for (Tag tag : set)
       for (MusedataVisitor myMusedataVisitor : myCollection)
-        myMusedataVisitor.visit(myTag);
+        myMusedataVisitor.visit(tag);
     // ---
     for (MusedataVisitor myMusedataVisitor : myCollection)
       myMusedataVisitor.afterAll();

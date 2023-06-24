@@ -23,7 +23,7 @@ public class ProjectionMatcher extends ItemMatcher {
   }
 
   @Override
-  protected void protected_visit(Tag myTag, Score myScore) {
+  protected void protected_visit(Tag tag, Score myScore) {
     BooleanProjection myBooleanProjection = (BooleanProjection) myCondition.getProjection();
     myBooleanProjection.update(new ScoreImages(myScore, ScoreArrays.create(myScore), null));
     NavigableSet<Integer> myNavigableSet = null;

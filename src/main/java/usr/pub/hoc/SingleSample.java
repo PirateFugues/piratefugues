@@ -14,11 +14,10 @@ import tpf.enc.Encoding;
 class SingleSample {
   public static void main(String[] args) {
     Musedata myMusedata = Musedatas.of("Hakenberg_SchemelliReview");
-    Tag myTag = Tag.from(myMusedata, "sch0450");
-    // Tag myTag = Tag.from(myMusedata, "sch0479");
-    Score myScore = ScoreIO.read(myTag);
+    Tag tag = Tag.from(myMusedata, "sch0450");
+    Score score = ScoreIO.read(tag);
     // Score myClone = Acciaccaturas.replaceAll(myScore);
-    File myFile = Exports.withoutUi(Encoding.LILYPOND, myScore, myTag);
+    File myFile = Exports.withoutUi(Encoding.LILYPOND, score, tag);
     System.out.println(myFile);
   }
 }

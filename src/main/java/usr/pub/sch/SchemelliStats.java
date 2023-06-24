@@ -56,7 +56,7 @@ class SchemelliStats {
     // ---
   }
 
-  void feed(Tag myTag, Score myScore) {
+  void feed(Tag tag, Score myScore) {
     if (myScore.keySignature != myKeySignature)
       throw new RuntimeException("keysign mismatch");
     // ---
@@ -71,7 +71,7 @@ class SchemelliStats {
       Projection myProjection = myScoreModel.conditionMap.get(myCondition);
       JointProjection myJointProjection = (JointProjection) myProjection;
       int oks = (int) myJointProjection.navigableMap.values().stream().filter(i -> i != 0).count();
-      final String myKey = myTag.title + "." + myCondition;
+      final String myKey = tag.title + "." + myCondition;
       Scalar fraction = RationalScalar.of(oks, myJointProjection.navigableMap.size());
       // TODO TPF convert to % then round
       int myInt = Round.intValueExact(fraction.multiply(RealScalar.of(100)));
@@ -87,7 +87,7 @@ class SchemelliStats {
       {
         NavigableMap<ScoreEntry, Integer> map = myTrackingProjection.navigableMap;
         int oks = (int) (map.values().stream().filter(v -> v != 0).count());
-        final String myKey = myTag.title + "." + myCondition;
+        final String myKey = tag.title + "." + myCondition;
         Scalar fraction = RationalScalar.of(oks, map.size());
         int myInt = Round.intValueExact(fraction.multiply(RealScalar.of(100)));
         System.out.println(myKey + "=" + myInt);
@@ -100,12 +100,12 @@ class SchemelliStats {
 
   void hasAcciaccatura() {
     final List<Tag> myList = smellis.getTagList();
-    for (Tag myTag : myList) {
-      Score myScore = ScoreIO.read(myTag);
-      for (Voice myVoice : myScore.voices) {
+    for (Tag tag : myList) {
+      Score score = ScoreIO.read(tag);
+      for (Voice myVoice : score.voices) {
         if (myVoice.shake.values().contains(Ornament.DownAcciaccatura) || //
             myVoice.shake.values().contains(Ornament.UpAcciaccatura)) {
-          System.out.println(myTag);
+          System.out.println(tag);
         }
       }
     }
@@ -113,14 +113,14 @@ class SchemelliStats {
 
   static void handling() {
     final List<Tag> myList = smellis.getTagList();
-    for (Tag myTag : myList) {
-      Score myScore = ScoreIO.read(myTag);
+    for (Tag tag : myList) {
+      Score score = ScoreIO.read(tag);
       BooleanProjection myBooleanProjection = (BooleanProjection) Condition.Handling.getProjection();
-      ScoreImages myScoreImages = ScoreImages.create(myScore, ScoreArrays.create(myScore), 0);
+      ScoreImages myScoreImages = ScoreImages.create(score, ScoreArrays.create(score), 0);
       myBooleanProjection.update(myScoreImages);
       int size = myBooleanProjection.navigableMap.size();
       if (size == 0)
-        System.out.println(myTag.title.substring(4)); // + " " + size
+        System.out.println(tag.title.substring(4)); // + " " + size
     }
   }
 
@@ -131,10 +131,10 @@ class SchemelliStats {
     final KeySignature myKeySignature = KeySignature.Eb;
     SchemelliStats mySchemelliStats = new SchemelliStats(myKeySignature, myCanon);
     final List<Tag> myList = smellis.getTagList();
-    for (Tag myTag : myList) {
-      Score myScore = ScoreIO.read(myTag);
-      if (myScore.keySignature == mySchemelliStats.myKeySignature)
-        mySchemelliStats.feed(myTag, myScore);
+    for (Tag tag : myList) {
+      Score score = ScoreIO.read(tag);
+      if (score.keySignature == mySchemelliStats.myKeySignature)
+        mySchemelliStats.feed(tag, score);
     }
   }
 }

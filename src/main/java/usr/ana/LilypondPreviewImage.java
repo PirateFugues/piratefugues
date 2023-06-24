@@ -19,7 +19,7 @@ import tpf.utl.ext.Lilypond;
  * title and comment are dropped by invoking the command line option:
  * -dinclude-book-title-preview=#f */
 class LilypondPreviewImage {
-  private final File myPreviewPng;
+  final File myPreviewPng;
 
   public LilypondPreviewImage(String myTitle, Score myScore, ExportOptions myExportOptions) throws Exception {
     File myDirectory = LocalStatic.dumpOf(getClass());
@@ -51,12 +51,5 @@ class LilypondPreviewImage {
     File myFile = new File(myDirectory, myPreviewPng.getName());
     boolean myBoolean = moveToFile(myFile);
     return myBoolean ? myFile : null;
-  }
-
-  public static void main(String[] args) throws Exception {
-    Tag myTag = Tag.findByTitle("bwv0853_2");
-    Score myScore = ScoreIO.read(myTag);
-    LilypondPreviewImage myLilypondPreview = new LilypondPreviewImage(myTag.title, myScore, ExportOptions.natural(myScore));
-    GlobalSwitch.navigateTo(myLilypondPreview.myPreviewPng);
   }
 }

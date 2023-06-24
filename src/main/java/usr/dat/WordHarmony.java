@@ -22,11 +22,11 @@ class WordHarmony extends Overview {
   }
 
   @Override
-  public void visit(Tag myTag) {
-    Score myScore = ScoreIO.read(myTag);
+  public void visit(Tag tag) {
+    Score myScore = ScoreIO.read(tag);
     if (!myScore.text.isEmpty()) {
       // text might contain HTML control characters!
-      myHtmlUtf8.append("<tr><td>" + myTag + "<td>" + myScore.text + "</tr>\n");
+      myHtmlUtf8.append("<tr><td>" + tag + "<td>" + myScore.text + "</tr>\n");
     }
   }
 

@@ -160,9 +160,9 @@ public class ThePirateFugues extends ToolbarFrame {
               boolean myBoolean = true;
 
               @Override
-              public void save(Tag myTag) {
+              public void save(Tag tag) {
                 if (myBoolean) {
-                  splitTagSelector.setSelectedTag(myTag);
+                  splitTagSelector.setSelectedTag(tag);
                   myBoolean = false;
                 }
               }

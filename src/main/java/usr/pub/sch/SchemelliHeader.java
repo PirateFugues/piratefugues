@@ -78,10 +78,10 @@ class SchemelliHeader {
       final List<Tag> myList = SchemelliStats.smellis.getTagList();
       final File sub = new File(SchemelliHtml.root, "header2");
       StringBuilder myStringBuilder = new StringBuilder();
-      for (Tag myTag : myList) {
-        Score myScore = ScoreIO.read(myTag);
-        BufferedImage myBufferedImage = mySchemelliHeader.produce(myScore.title);
-        File myFile = new File(sub, myTag.title + ".png");
+      for (Tag tag : myList) {
+        Score score = ScoreIO.read(tag);
+        BufferedImage myBufferedImage = mySchemelliHeader.produce(score.title);
+        File myFile = new File(sub, tag.title + ".png");
         ImageExport.of(myFile, myBufferedImage);
         // Sam2P.appendBatch(myStringBuilder, myFile);
       }

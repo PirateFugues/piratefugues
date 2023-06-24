@@ -51,7 +51,8 @@ public abstract class ItemMatcher extends CachedVisitor {
    * 1) make calls to reportMatch()
    * 2) no need to try/catch exceptions
    * 
-   * @param myTag */
+   * @param tag
+   * @param score */
   protected abstract void protected_visit(Tag tag, Score score);
 
   public final String getTitle() {

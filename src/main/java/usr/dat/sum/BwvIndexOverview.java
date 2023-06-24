@@ -55,12 +55,12 @@ public class BwvIndexOverview extends OverviewHtml {
         append("<td>");
         if (!flag) {
           append("<table>");
-          for (Tag myTag : myBwvIndex.myIndexMap.get(bwv)) {
+          for (Tag tag : myBwvIndex.myIndexMap.get(bwv)) {
             append("<tr>");
-            append("<td>" + myTag.title.substring(7));
-            append("<td>" + myTag.getEncoding());
+            append("<td>" + tag.title.substring(7));
+            append("<td>" + tag.getEncoding());
             try {
-              Score myScore = ScoreIO.read(myTag);
+              Score myScore = ScoreIO.read(tag);
               append("<td>" + myScore.comment);
               append("<td>" + myScore.title);
             } catch (Exception exception) {
@@ -107,7 +107,7 @@ public class BwvIndexOverview extends OverviewHtml {
           append("<td>");
           if (!flag)
             myBwvIndex.myIndexMap.get(bwv) //
-                .forEach(myTag -> append(myTag.title.substring(7) + " "));
+                .forEach(tag -> append(tag.title.substring(7) + " "));
           append("</tr>\n");
         }
       append("</table>");

@@ -22,20 +22,20 @@ import tpf.dep.Score;
 public abstract class XspfPlaylist extends Overview {
   static final Charset charset = StandardCharsets.UTF_8;
   // ---
-  final File myFile;
+  final File file;
   Writer myWriter;
 
-  /** @param myFile xml */
-  public XspfPlaylist(File myFile) throws Exception {
-    this.myFile = myFile;
-    OutputStream myOutputStream = new FileOutputStream(myFile);
+  /** @param file xml */
+  public XspfPlaylist(File file) throws Exception {
+    this.file = file;
+    OutputStream myOutputStream = new FileOutputStream(file);
     OutputStreamWriter myOutputStreamWriter = new OutputStreamWriter(myOutputStream, charset);
     myWriter = new BufferedWriter(myOutputStreamWriter); // new FileWriter(myFile)
     writeln("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
     writeln("<playlist version=\"1\" xmlns=\"http://xspf.org/ns/0/\">");
   }
 
-  public abstract String location(Tag myTag);
+  public abstract String location(Tag tag);
 
   public abstract String appendix();
 
@@ -45,21 +45,21 @@ public abstract class XspfPlaylist extends Overview {
   }
 
   @Override
-  public void visit(Tag myTag) {
-    Score myScore = ScoreIO.read(myTag);
-    if (myScore != null) {
+  public void visit(Tag tag) {
+    Score score = ScoreIO.read(tag);
+    if (score != null) {
       writeln("<track>");
-      writeln(" <location>" + location(myTag) + "/" + myTag.title + appendix() + ".mp3</location>");
-      writeln(" <creator>" + myScore.comment + "</creator>");
-      writeln(" <album>" + myTag.musedata.getDescription("") + "</album>");
-      writeln(" <title>" + myScore.title + "</title>");
+      writeln(" <location>" + location(tag) + "/" + tag.title + appendix() + ".mp3</location>");
+      writeln(" <creator>" + score.comment + "</creator>");
+      writeln(" <album>" + tag.musedata.getDescription("") + "</album>");
+      writeln(" <title>" + score.title + "</title>");
       writeln("</track>");
     }
   }
 
-  private void writeln(String myString) {
+  private void writeln(String string) {
     try {
-      myWriter.write(myString + "\n");
+      myWriter.write(string + "\n");
     } catch (Exception exception) {
       exception.printStackTrace();
     }
@@ -88,6 +88,6 @@ public abstract class XspfPlaylist extends Overview {
 
   @Override
   protected void openAction() {
-    GlobalSwitch.navigateTo(myFile);
+    GlobalSwitch.navigateTo(file);
   }
 }

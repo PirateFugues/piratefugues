@@ -207,12 +207,12 @@ public class CreateDialog {
     if (exists)
       jLabel.setVisible(false);
     else {
-      Tag myTag = createInfo.findByTitle();
-      jLabel.setVisible(myTag != null);
-      jLabel.setText(myTag != null ? "title matches " + myTag.toString() : null);
+      Tag tag = createInfo.findByTitle();
+      jLabel.setVisible(tag != null);
+      jLabel.setText(tag != null ? "title matches " + tag.toString() : null);
     }
-    Tag myTag = createInfo.getTag();
-    jButton.setToolTipText(exists ? "resource " + myTag.file.toString() + " exists" : createInfo.toString());
+    Tag tag = createInfo.getTag();
+    jButton.setToolTipText(exists ? "resource " + tag.file.toString() + " exists" : createInfo.toString());
   }
 
   /** @return true, unless dialog was [x]-closed */

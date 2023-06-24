@@ -49,19 +49,6 @@ public class ScoreIO {
     throw new RuntimeException("fail to import " + file);
   }
 
-  // this function is obsolete as soon as Native format is hasDiatonicPrecision, since then no
-  // tagDatabase is required
-  // @Deprecated
-  // public static Score readCache(Format myFormat, File myFile, Tag myTag) { // throws Exception
-  // try {
-  // Score myScore = myFormat.getScore(myFile);
-  // TagDatabases.report(myTag, myScore);
-  // return myScore;
-  // } catch (Exception myException) {
-  // myException.printStackTrace();
-  // }
-  // throw new RuntimeException("fail to import " + myFile);
-  // }
   public static File write(Encoding encoding, File directory, String title, Score score, ExportOptions exportOptions) {
     return encoding.putScore(directory, title, score, exportOptions);
   }

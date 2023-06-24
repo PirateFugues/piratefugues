@@ -61,7 +61,7 @@ public class CadenceSheaf implements Serializable {
     if (score.keySignature.tonic() != 0)
       throw new RuntimeException(score.keySignature.toString()); // assert that score is normalized
     // ---
-    Theory myTheory = Theory.uniform; // Theory.getChromaticTheory(myScore.myKeySignature)
+    Theory myTheory = Theory.uniform;
     CoverageBundle myCoverageBundle = new CoverageBundle(ScoreChords.ambience(myTheory).updateCoverage(score));
     // TODO TPF once position in incorp. AdjacencyProjection can be replaced by other method
     HarmonicProjection harmonicProjection = new HarmonicProjection(myCoverageBundle);

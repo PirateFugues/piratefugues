@@ -132,8 +132,6 @@ public abstract class TagDatabase {
     return hasRequest(tag.getEncoding());
   }
 
-  /** @param myTag is not null
-   * @return */
   protected abstract boolean hasRequest(Encoding encoding);
 
   protected abstract void queryAction(Tag tag, Score score);

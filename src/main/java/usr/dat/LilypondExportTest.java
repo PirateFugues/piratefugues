@@ -17,10 +17,10 @@ import tpf.utl.ext.Lilypond;
 
 public class LilypondExportTest {
   public static void main(String[] args) {
-    Tag myTag = Tag.from(Musedatas.of("Schemelli_PianoEdition"), "sch0499");
-    Score myScore = ScoreIO.read(myTag);
+    Tag tag = Tag.from(Musedatas.of("Schemelli_PianoEdition"), "sch0499");
+    Score score = ScoreIO.read(tag);
     {
-      ExportOptions myExportOptions = ExportOptions.natural(myScore);
+      ExportOptions myExportOptions = ExportOptions.natural(score);
       File myLyFile = new File( //
           "/media/datahaki/data/TPF_transient/export/Lilypond/review/review.ly");
       try {
@@ -35,11 +35,11 @@ public class LilypondExportTest {
         // LilypondStatics.singleScore(myLyFile, myScore, myExportOptions, myLilypondHeader);
         LilypondWriter myLilypondWriter = new LilypondWriter(myLilypondHeader);
         {
-          LilypondScore myLilypondScore = new LilypondScore(myScore, myExportOptions);
+          LilypondScore myLilypondScore = new LilypondScore(score, myExportOptions);
           myLilypondScore.lyricsAboveStaff = true;
           myLilypondScore.lyricsSwitchStaff = true;
           // myLilypondScore.layout.add(LilypondConstants.layoutStaff(24));
-          myLilypondWriter.tocItem(myScore);
+          myLilypondWriter.tocItem(score);
           myLilypondWriter.append(myLilypondScore);
         }
         // ---

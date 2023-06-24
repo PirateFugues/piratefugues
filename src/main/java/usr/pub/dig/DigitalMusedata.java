@@ -27,7 +27,7 @@ import tpf.enc.ExportOptions;
 class DigitalMusedata {
   public static final File ROOT_schemelli = new File("/media/datahaki/data/djtascha_de", "schemellis-gesangbuch");
   public static final File ROOT = new File("/media/datahaki/data/djtascha_de", "digitization");
-  public static final Function<Tag, String> myMxlFunction = myTag -> "mxl/" + myTag.title + ".mxl";
+  public static final Function<Tag, String> myMxlFunction = tag -> "mxl/" + tag.title + ".mxl";
   // ---
   final Musedata myMusedata;
   Function<String, List<String>> myMp3Function;
@@ -46,13 +46,13 @@ class DigitalMusedata {
 
   static StringBuilder append(Stream<Tag> myStream, String myPrefix, Function<String, List<String>> myMp3Function) {
     List<Tag> myTags = myStream //
-        .filter(myTag -> myTag.title.startsWith(myPrefix)) //
+        .filter(tag -> tag.title.startsWith(myPrefix)) //
         .collect(Collectors.toList());
     // ---
     Map<Tag, Score> myMap = new LinkedHashMap<>();
-    for (Tag myTag : myTags) {
-      dumpMxl(myTag);
-      myMap.put(myTag, ScoreIO.read(myTag));
+    for (Tag tag : myTags) {
+      dumpMxl(tag);
+      myMap.put(tag, ScoreIO.read(tag));
     }
     List<String> myMp3s = myMp3Function.apply(myPrefix);
     // ---
@@ -64,11 +64,11 @@ class DigitalMusedata {
     if (myMap.size() == myMp3s.size()) {
       Iterator<String> myIterator = myMp3s.iterator();
       for (Entry<Tag, Score> myEntry : myMap.entrySet()) {
-        Tag myTag = myEntry.getKey();
+        Tag tag = myEntry.getKey();
         Score myScore = myEntry.getValue();
         myStringBuilder.append("<tr>\n");
         myStringBuilder.append("<td>\n");
-        String mxl = myMxlFunction.apply(myTag);
+        String mxl = myMxlFunction.apply(tag);
         if (new File(ROOT, mxl).exists())
           myStringBuilder.append("<a href='" + mxl + "'><img src=\"images/icon.musicmxl.png\"></a>" + "<br/>\n");
         myStringBuilder.append("<td width=\"300px\">\n");
@@ -82,8 +82,8 @@ class DigitalMusedata {
     } else {
       myStringBuilder.append("<tr>\n");
       myStringBuilder.append("<td>\n");
-      for (Tag myTag : myMap.keySet()) {
-        String mxl = myMxlFunction.apply(myTag);
+      for (Tag tag : myMap.keySet()) {
+        String mxl = myMxlFunction.apply(tag);
         if (new File(ROOT, mxl).exists())
           myStringBuilder.append("<a href='" + mxl + "'><img src=\"images/icon.musicmxl.png\"></a>" + "<br/>\n");
       }
@@ -157,7 +157,6 @@ class DigitalMusedata {
     try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(ROOT, "Bach_Singletons.html"))) {
       htmlUtf8.append("<body background=\"images/oldpaper.jpg\">");
       htmlUtf8.append("<h1>Singletons</h1>\n");
-      // Tag myTag = Tag.from(Musedata.of("bach_Cantatas"), "bwv0208");
       htmlUtf8.append(append(Musedatas.of("bach_Cantatas").getTagStream(), "bwv0208").toString());
       htmlUtf8.append(append(Musedatas.of("bach_Motets").getTagStream(), "bwv0231").toString());
       htmlUtf8.append(append(Musedatas.of("bach_PreludesFuges").getTagStream(), "bwv0895").toString());
@@ -175,27 +174,23 @@ class DigitalMusedata {
     }
   }
 
-  private static void dumpMxl(Tag myTag) {
-    Score myScore = ScoreIO.read(myTag);
+  private static void dumpMxl(Tag tag) {
+    Score score = ScoreIO.read(tag);
     File myDir = new File(ROOT, "mxl");
-    File myFile = new File(myDir, myTag.title + ".mxl");
+    File myFile = new File(myDir, tag.title + ".mxl");
     if (!myFile.exists()) {
-      ScoreIO.write(Encoding.MUSIC_MXL, myDir, myTag.title, myScore, ExportOptions.natural(myScore));
-      System.out.println("mxl -> " + myTag);
+      ScoreIO.write(Encoding.MUSIC_MXL, myDir, tag.title, score, ExportOptions.natural(score));
+      System.out.println("mxl -> " + tag);
     }
   }
 
-  // private static void dumpMxl(Musedata myMusedata) {
-  // for (Tag myTag : myMusedata.getTagList())
-  // dumpMxl(myTag);
-  // }
-  private static void dump(DigitalMusedata myDigitalMusedata) {
+  private static void dump(DigitalMusedata digitalMusedata) {
     // dumpMxl(myDigitalMusedata.myMusedata);
-    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(ROOT, myDigitalMusedata.myMusedata + ".html"))) {
+    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(ROOT, digitalMusedata.myMusedata + ".html"))) {
       htmlUtf8.append("<body background=\"images/oldpaper.jpg\">");
-      htmlUtf8.append("<h1>" + myDigitalMusedata.myMusedata.getDescription("") + "</h1>\n");
-      htmlUtf8.append(myDigitalMusedata.generate());
-      File myFile = new File(ROOT, "_apx\\_" + myDigitalMusedata.myMusedata + ".html");
+      htmlUtf8.append("<h1>" + digitalMusedata.myMusedata.getDescription("") + "</h1>\n");
+      htmlUtf8.append(digitalMusedata.generate());
+      File myFile = new File(ROOT, "_apx\\_" + digitalMusedata.myMusedata + ".html");
       if (myFile.exists()) {
         try {
           htmlUtf8.append(new String(Files.readAllBytes(myFile.toPath())));

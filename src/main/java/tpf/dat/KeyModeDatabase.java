@@ -19,7 +19,7 @@ public class KeyModeDatabase extends TagDatabase {
       checkHasRequest("get", tag);
     if (containsKey(tag))
       try {
-        return KeyMode.valueOf(getString(tag, null)); // null is not harmful since above assert: instance.containsKey(myTag)
+        return KeyMode.valueOf(getString(tag, null)); // null is not harmful since above assert: instance.containsKey(tag)
       } catch (Exception exception) {
         exception.printStackTrace();
       }

@@ -39,8 +39,8 @@ class HocBook {
         "481",
         // "484",
         "443"));
-    for (Tag myTag : myMusedata.getTagList()) {
-      Score myScore = ScoreIO.read(myTag);
+    for (Tag tag : myMusedata.getTagList()) {
+      Score myScore = ScoreIO.read(tag);
       // ---
       // if (threeLiner.contains(myScore.comment.substring(4, 7))) {
       // System.out.println("delete chords of " + myScore.comment);

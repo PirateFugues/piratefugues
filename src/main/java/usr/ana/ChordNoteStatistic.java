@@ -168,8 +168,8 @@ class ChordNoteStatistic {
   public static File separate() {
     ChordNoteStatistic myChordNoteIonian = new ChordNoteStatistic(new SheafFormat(KeySignature.C, KeyMode.Ionian));
     // ChordNoteStatistic myChordNoteAeolian = new ChordNoteStatistic(new SheafFormat(KeySignature.C, KeyMode.Aeolian));
-    Musedata.toTagStream(Composers.fromString("Bach").getList()).forEach(myTag -> {
-      Score myScore = ScoreIO.read(myTag);
+    Musedata.toTagStream(Composers.fromString("Bach").getList()).forEach(tag -> {
+      Score myScore = ScoreIO.read(tag);
       if (myScore.isKeyModeValid)
         switch (myScore.keyMode) {
         case Ionian:
@@ -187,8 +187,8 @@ class ChordNoteStatistic {
 
   public static File joint() {
     ChordNoteStatistic myChordNoteIonian = new ChordNoteStatistic(new ChromaticFormat(KeySignature.C, new ChromaticAscii()));
-    Musedata.toTagStream(Composers.fromString("Bach").getList()).forEach(myTag -> {
-      Score myScore = ScoreIO.read(myTag);
+    Musedata.toTagStream(Composers.fromString("Bach").getList()).forEach(tag -> {
+      Score myScore = ScoreIO.read(tag);
       if (myScore.isKeyModeValid)
         myChordNoteIonian.feed(myScore);
     });

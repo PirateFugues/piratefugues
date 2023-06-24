@@ -93,12 +93,12 @@ public class PirateMenu extends StandardMenu {
       jMenuItem.addActionListener(actionEvent -> {
         new TagImportDialog() {
           @Override
-          public void openTagAction(Tag myTag, Score myScore) {
+          public void openTagAction(Tag tag, Score myScore) {
             // selectionPerformed(myTag); // score might have been imported
             // HcSvntDracones.fromTag(myTag)
             // TODO TPF EASY need to check if tag is in map of hxSunt...
             try {
-              HcSvntDracones.standardFrames(TagModel.create(myTag, myScore, Condition.scoremodelDefault));
+              HcSvntDracones.standardFrames(TagModel.create(tag, myScore, Condition.scoremodelDefault));
             } catch (IOException e) {
               e.printStackTrace();
             }
@@ -121,7 +121,7 @@ public class PirateMenu extends StandardMenu {
         }
         if (multiTagFilterDialog.showBlocking()) {
           Collection<Tag> collection = new HashSet<>(multiTagFilterDialog.getSelectedTags());
-          MatchList matchList = MatchList.fromTagPredicate(myTag -> collection.contains(myTag));
+          MatchList matchList = MatchList.fromTagPredicate(tag -> collection.contains(tag));
           matchList.title = multiTagFilterDialog.getFilterText();
           MatchDialog.browse(matchList);
         }

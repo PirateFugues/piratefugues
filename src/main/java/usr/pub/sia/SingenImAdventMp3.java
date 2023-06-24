@@ -17,11 +17,11 @@ enum SingenImAdventMp3 {
   ;
   static final File root = new File("/media/datahaki/data/djtascha_de/singen-im-advent-3");
 
-  public static void mp3Copy(Tag myTag) {
-    File myDir = Exports.getFormatFile(Encoding.MIDI, myTag.title);
-    File mySrc = new File(myDir, myTag.title + ".mp3");
-    Score myScore = ScoreIO.read(myTag);
-    final String title = myTag.title.substring(5) + "-" + ScoreIO.reduce(CharsetGerman.to7bit(myScore.title.replace(' ', '_')));
+  public static void mp3Copy(Tag tag) {
+    File myDir = Exports.getFormatFile(Encoding.MIDI, tag.title);
+    File mySrc = new File(myDir, tag.title + ".mp3");
+    Score myScore = ScoreIO.read(tag);
+    final String title = tag.title.substring(5) + "-" + ScoreIO.reduce(CharsetGerman.to7bit(myScore.title.replace(' ', '_')));
     File myDst = new File(root, "mp3" + File.separator + title + ".mp3");
     try {
       boolean write = FileUtils.copyFileIfDifferent(mySrc, myDst);
@@ -32,12 +32,12 @@ enum SingenImAdventMp3 {
     }
   }
 
-  public static void trDump(Tag myTag) {
-    Score myScore = ScoreIO.read(myTag);
+  public static void trDump(Tag tag) {
+    Score myScore = ScoreIO.read(tag);
     System.out.print("<tr>");
-    final String title = myTag.title.substring(5) + "-" + ScoreIO.reduce(CharsetGerman.to7bit(myScore.title.replace(' ', '_')));
+    final String title = tag.title.substring(5) + "-" + ScoreIO.reduce(CharsetGerman.to7bit(myScore.title.replace(' ', '_')));
     System.out.print("<td><a href='mp3/" + title + ".mp3'>mp3</a>");
-    System.out.print("<td>" + myTag.title.substring(5));
+    System.out.print("<td>" + tag.title.substring(5));
     System.out.print("<td>" + CharsetGerman.toHtml(myScore.title));
     System.out.print("<td><audio controls><source src='mp3/" + title + ".mp3' type='audio/mpeg' /></audio>");
     System.out.print("<td>" + CharsetGerman.toHtml(myScore.comment));

@@ -36,7 +36,7 @@ public class SequenceMatcher extends ItemMatcher {
   }
 
   @Override
-  protected void protected_visit(Tag myTag, Score myScore) {
+  protected void protected_visit(Tag tag, Score myScore) {
     // PerformanceNode.insert("start");
     for (int depth : div) {
       final int width = myScore.division.valueAtSafe(depth);

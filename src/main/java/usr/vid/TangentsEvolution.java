@@ -185,17 +185,17 @@ class TangentsEvolution {
     myScoreModel.destroy();
   }
 
-  public static TangentsEvolution create(Tag myTag, KeyMode myKeyMode, int asd) {
+  public static TangentsEvolution create(Tag tag, KeyMode keyMode, int asd) {
     return null;
   }
 
   public static void main(String[] args) {
-    Tag myTag = Tag.findByTitle("choral262j");
+    Tag tag = Tag.findByTitle("choral262j");
     KeyMode myKeyMode = KeyMode.Ionian;
     // ---
-    Score myScore = ScoreIO.read(myTag);
-    Score myCopy = ScoreIO.read(myTag);
-    TangentsEvolution myTangentsEvolution = new TangentsEvolution(myTag, myScore, myCopy, myKeyMode, 4);
+    Score myScore = ScoreIO.read(tag);
+    Score myCopy = ScoreIO.read(tag);
+    TangentsEvolution myTangentsEvolution = new TangentsEvolution(tag, myScore, myCopy, myKeyMode, 4);
     myTangentsEvolution.compile();
     myTangentsEvolution.goodBye();
   }

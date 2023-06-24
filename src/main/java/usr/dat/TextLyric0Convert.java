@@ -7,11 +7,11 @@ import tpf.dep.Score;
 
 enum TextLyric0Convert {
   ;
-  public static void of(Tag myTag) {
-    Score myScore = ScoreIO.read(myTag);
+  public static void of(Tag tag) {
+    Score myScore = ScoreIO.read(tag);
     myScore.voices.get(0).lyric.putAll(myScore.text);
     myScore.text.clear();
-    System.out.println(myTag.file);
-    ScoreIO.write(myTag.file, myScore);
+    System.out.println(tag.file);
+    ScoreIO.write(tag.file, myScore);
   }
 }

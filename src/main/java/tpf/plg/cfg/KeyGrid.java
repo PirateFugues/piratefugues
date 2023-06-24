@@ -104,13 +104,13 @@ class KeyGrid extends PanelGrid {
       jPanel.add(LayoutUtils.getSeparator());
       if (scoreModel instanceof TagModel tagModel) {
         DiatonicDatabase myDiatonicDatabase = DiatonicDatabase.getInstance();
-        Tag myTag = tagModel.sourceTag;
-        if (myDiatonicDatabase.hasRequest(myTag)) {
+        Tag tag = tagModel.sourceTag;
+        if (myDiatonicDatabase.hasRequest(tag)) {
           JToggleButton myJToggleButton = ComponentFactory.getJToggleButton("icon.ok-.png", "select if notes in score are diatonically correct");
           myJToggleButton.setPreferredSize(new Dimension(28, 28));
           myJToggleButton.setFocusable(false);
-          myJToggleButton.setSelected(myDiatonicDatabase.getDiatonicPrecision(myTag));
-          myJToggleButton.addActionListener(myActionEvent -> myDiatonicDatabase.setDiatonicPrecision(myTag, myJToggleButton.isSelected()));
+          myJToggleButton.setSelected(myDiatonicDatabase.getDiatonicPrecision(tag));
+          myJToggleButton.addActionListener(myActionEvent -> myDiatonicDatabase.setDiatonicPrecision(tag, myJToggleButton.isSelected()));
           jPanel.add(myJToggleButton);
         }
       }

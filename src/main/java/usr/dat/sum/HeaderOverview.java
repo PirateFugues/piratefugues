@@ -39,10 +39,10 @@ public class HeaderOverview extends OverviewHtml {
   }
 
   @Override
-  public void visit(Tag myTag) {
+  public void visit(Tag tag) {
     try {
-      Score myScore = ScoreIO.read(myTag);
-      String myString = rowOf(myTag, myScore);
+      Score myScore = ScoreIO.read(tag);
+      String myString = rowOf(tag, myScore);
       append(myString);
     } catch (Exception exception) {
       exception.printStackTrace();
@@ -64,13 +64,13 @@ public class HeaderOverview extends OverviewHtml {
     return myStringBuffer.toString();
   }
 
-  private static String rowOf(Tag myTag, Score myScore) {
+  private static String rowOf(Tag tag, Score myScore) {
     StringBuilder myStringBuffer = new StringBuilder();
     myStringBuffer.append("<tr>\n");
     myStringBuffer.append("<td>\n");
     // FIXME TPF acronym is deprecated
-    myStringBuffer.append("<acronym title='" + myTag.musedata + "'><b>" + myTag.title + "</b></acronym><br/>\n");
-    myStringBuffer.append("<small>" + myTag.getEncoding().toString() + "</small>\n");
+    myStringBuffer.append("<acronym title='" + tag.musedata + "'><b>" + tag.title + "</b></acronym><br/>\n");
+    myStringBuffer.append("<small>" + tag.getEncoding().toString() + "</small>\n");
     myStringBuffer.append("<td>\n");
     myStringBuffer.append(myScore.title);
     if (!myScore.comment.isEmpty())

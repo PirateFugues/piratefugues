@@ -32,7 +32,7 @@ import tpf.gui.DecorativePanel;
 /** base class for {@link TagFilterDialog} and {@link MultiTagFilterDialog} */
 abstract class AbstractTagFilterDialog {
   public static final String default_title = "type part of tagname";
-  private static final int limit = 300;
+  private static final int LIMIT = 300;
   // ---
   final Manager manager = LocalStatic.getUserManager(getClass());
   JDialog jDialog;
@@ -116,12 +116,11 @@ abstract class AbstractTagFilterDialog {
     if (!string.isEmpty()) {
       defaultListModel.removeAllElements();
       Musedata.toTagStream(Musedatas.allValues()) //
-          .filter(myTag -> 0 <= myTag.toString().toLowerCase().indexOf(string)) //
-          .limit(limit) //
+          .filter(tag -> 0 <= tag.toString().toLowerCase().indexOf(string)) //
+          .limit(LIMIT) //
           .forEach(defaultListModel::addElement);
       int count = defaultListModel.getSize();
-      jLabelHidden.setText(count < limit ? "" : "... some matches not listed ...");
-      // myTag = count == 1 ? myDefaultListModel.getElementAt(0) : null;
+      jLabelHidden.setText(count < LIMIT ? "" : "... some matches not listed ...");
       protected_updateGui();
     }
   }

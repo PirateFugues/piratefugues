@@ -15,10 +15,10 @@ public class WtcReadable {
   public static void main(String[] args) {
     Musedata myMusedata = Musedatas.of("User_WtcReadable");
     System.out.println(myMusedata);
-    for (Tag myTag : myMusedata.getTagList()) {
-      System.out.println(myTag);
-      Score myScore = ScoreIO.read(myTag);
-      File myDir = Exports.withoutUi(Encoding.LILYPOND, myScore, myTag);
+    for (Tag tag : myMusedata.getTagList()) {
+      System.out.println(tag);
+      Score myScore = ScoreIO.read(tag);
+      File myDir = Exports.withoutUi(Encoding.LILYPOND, myScore, tag);
       System.out.println(myDir);
     }
   }

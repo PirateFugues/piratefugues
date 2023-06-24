@@ -33,28 +33,28 @@ public class ResourceOverview extends OverviewHtml {
   int count;
 
   @Override
-  protected void enter_protected(Musedata myMusedata) {
-    myDataDirectory = new File(getDirectory(), myMusedata.toString());
+  protected void enter_protected(Musedata musedata) {
+    myDataDirectory = new File(getDirectory(), musedata.toString());
     myDataDirectory.mkdir();
     count = 0;
   }
 
   @Override
-  public void visit(Tag myTag) {
-    Score myScore = ScoreIO.read(myTag);
-    appendln("<h2>" + myScore.title + "</h2>");
+  public void visit(Tag tag) {
+    Score score = ScoreIO.read(tag);
+    appendln("<h2>" + score.title + "</h2>");
     appendln("<table border=0><tr>");
-    appendln("<th>" + myTag.title);
+    appendln("<th>" + tag.title);
     // appendln("<td>" + myScore.comment);
     // appendln("<td>" + myScore.process);
     // appendln("<th>" + myScore.myKeySignature.type + "=" + myScore.myKeySignature);
-    appendln("<th>" + myScore.keyMode);
+    appendln("<th>" + score.keyMode);
     // appendln("<td>" + "v=" + myScore.voices());
     appendln("<td>");
     try {
-      File myFile = new File(myDataDirectory, myTag.title + "." + Encoding.MIDI.appendix);
-      MidiFormat.putFile(myFile, myScore, ExportOptions.natural(myScore));
-      appendln("<a href='" + myTag.musedata + "/" + myFile.getName() + "'>midi</a>");
+      File myFile = new File(myDataDirectory, tag.title + "." + Encoding.MIDI.appendix);
+      MidiFormat.putFile(myFile, score, ExportOptions.natural(score));
+      appendln("<a href='" + tag.musedata + "/" + myFile.getName() + "'>midi</a>");
     } catch (Exception myException) {
       myException.printStackTrace();
     }
@@ -63,14 +63,14 @@ public class ResourceOverview extends OverviewHtml {
     if (count < 2)
       try {
         ++count;
-        LilypondPreviewImage myLilypondPreview = new LilypondPreviewImage(myTag.title, myScore, ExportOptions.natural(myScore));
+        LilypondPreviewImage myLilypondPreview = new LilypondPreviewImage(tag.title, score, ExportOptions.natural(score));
         File myFile = myLilypondPreview.moveTo(myDataDirectory);
         // appendln(myDataDirectory.toString());
-        appendln("<img src='" + myTag.musedata + "/" + myFile.getName() + "'>");
+        appendln("<img src='" + tag.musedata + "/" + myFile.getName() + "'>");
       } catch (Exception myException) {
         myException.printStackTrace();
       }
-    for (Voice myVoice : myScore.voices)
+    for (Voice myVoice : score.voices)
       flushText(myVoice.lyric);
     // flushText(myScore.text);
     // {

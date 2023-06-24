@@ -34,7 +34,7 @@ class SchemelliHtml {
   // ---
   static final File root = new File("/media/datahaki/data/djtascha_de/schemellis-gesangbuch");
   // ---
-  final NavigableMap<Tag, Score> myNavigableMap = new TreeMap<>();
+  final NavigableMap<Tag, Score> navigableMap = new TreeMap<>();
 
   static String aHrefPage(String t, String l) {
     if (l == null)
@@ -45,10 +45,10 @@ class SchemelliHtml {
 
   SchemelliHtml() {
     final Musedata musedata = SchemelliStats.smellis;
-    final List<Tag> myList = musedata.getTagList();
+    final List<Tag> list = musedata.getTagList();
     {
-      for (Tag myTag : myList)
-        myNavigableMap.put(myTag, ScoreIO.read(myTag));
+      for (Tag tag : list)
+        navigableMap.put(tag, ScoreIO.read(tag));
     }
     try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(root, "menu.htm"))) {
       htmlUtf8.append("<body background='images/decorative.jpg'>\n");
@@ -62,11 +62,11 @@ class SchemelliHtml {
       htmlUtf8.append("<div style='height:5px;'></div>\n");
       htmlUtf8.append("<b>BWV</b><br/>\n");
       for (int bwv : new IntRange(439, 507 + 1)) {
-        Tag myTag = Tag.from(musedata, "sch0" + bwv);
-        if (myTag == null) {
+        Tag tag = Tag.from(musedata, "sch0" + bwv);
+        if (tag == null) {
           htmlUtf8.append(inactiveColor + bwv + "</font>\n");
         } else {
-          htmlUtf8.append(aHref(myTag));
+          htmlUtf8.append(aHref(tag));
           htmlUtf8.append("" + bwv);
           htmlUtf8.append("</a>\n");
         }
@@ -112,13 +112,13 @@ class SchemelliHtml {
       htmlUtf8.append("<th><img src='images/inst.piano.png' width='24px'>");
       htmlUtf8.append("</tr>\n");
       // ---
-      for (Tag myTag : myList) {
-        Score myScore = myNavigableMap.get(myTag);
-        final String BWV = myTag.title.substring(4);
+      for (Tag tag : list) {
+        Score myScore = navigableMap.get(tag);
+        final String BWV = tag.title.substring(4);
         // ---
         htmlUtf8.append("<tr>");
         htmlUtf8.append("<td>");
-        htmlUtf8.append(aHref(myTag));
+        htmlUtf8.append(aHref(tag));
         htmlUtf8.append(BWV);
         htmlUtf8.append("</a>\n");
         htmlUtf8.append("<td>" + myScore.title + "\n");
@@ -137,7 +137,7 @@ class SchemelliHtml {
           new Condition[] {
               // Condition.Order0Mod,
               Condition.Order0Raw, Condition.Order1Div, Condition.Tracking }) {
-            String myKey = myTag.title + "." + myCondition;
+            String myKey = tag.title + "." + myCondition;
             if (myManager.containsKey(myKey)) {
               int perc = myManager.getInteger(myKey, -10000);
               int cut = 25;
@@ -154,20 +154,20 @@ class SchemelliHtml {
         }
         // ---
         htmlUtf8.append("<td>");
-        if (new File(root, "pdf/" + myTag.title + ".pdf").exists())
-          htmlUtf8.append("<a href=\"pdf/" + myTag.title + ".pdf\">pdf</a>\n");
+        if (new File(root, "pdf/" + tag.title + ".pdf").exists())
+          htmlUtf8.append("<a href=\"pdf/" + tag.title + ".pdf\">pdf</a>\n");
         // ---
         htmlUtf8.append("<td>");
-        if (new File(root, "synth/" + myTag.title + "s.mp3").exists())
-          htmlUtf8.append("<a href=\"synth/" + myTag.title + "s.mp3\">mp3</a>\n");
+        if (new File(root, "synth/" + tag.title + "s.mp3").exists())
+          htmlUtf8.append("<a href=\"synth/" + tag.title + "s.mp3\">mp3</a>\n");
         // ---
         htmlUtf8.append("<td>");
-        if (new File(root, "mp3/" + myTag.title + ".mp3").exists())
-          htmlUtf8.append("<a href=\"mp3/" + myTag.title + ".mp3\">mp3</a>\n");
+        if (new File(root, "mp3/" + tag.title + ".mp3").exists())
+          htmlUtf8.append("<a href=\"mp3/" + tag.title + ".mp3\">mp3</a>\n");
         // ---
         htmlUtf8.append("</tr>\n");
         // ---
-        page(myTag, myScore);
+        page(tag, myScore);
       }
       htmlUtf8.append("</table>\n");
       htmlUtf8.append("</blockquote>\n");
@@ -175,17 +175,17 @@ class SchemelliHtml {
     }
   }
 
-  private String aHref(Tag myTag) {
-    Score myScore = myNavigableMap.get(myTag);
-    return "<a href='" + myTag.title + ".htm' title=\"" + myScore.title + "\" target='main'>";
+  private String aHref(Tag tag) {
+    Score myScore = navigableMap.get(tag);
+    return "<a href='" + tag.title + ".htm' title=\"" + myScore.title + "\" target='main'>";
   }
 
-  private void page(Tag myTag, Score myScore) {
-    final String BWV = myTag.title.substring(4);
+  private void page(Tag tag, Score myScore) {
+    final String BWV = tag.title.substring(4);
     {
-      File myDir = Exports.getFormatFile(Encoding.MIDI, myTag.title);
-      File mySrc = new File(myDir, myTag.title + ".mp3");
-      File myDst = new File(root, "mp3" + File.separator + myTag.title + ".mp3");
+      File myDir = Exports.getFormatFile(Encoding.MIDI, tag.title);
+      File mySrc = new File(myDir, tag.title + ".mp3");
+      File myDst = new File(root, "mp3" + File.separator + tag.title + ".mp3");
       if (mySrc.exists())
         try {
           boolean write = FileUtils.copyFileIfDifferent(mySrc, myDst);
@@ -195,10 +195,10 @@ class SchemelliHtml {
           exception.printStackTrace();
         }
     }
-    final File lyroot = new File("d:\\TPF_user\\_export\\schemelli", myTag.title);
+    final File lyroot = new File("d:\\TPF_user\\_export\\schemelli", tag.title);
     {
-      File mySrc = new File(lyroot, myTag.title + ".pdf");
-      File myDst = new File(root, "pdf" + File.separator + myTag.title + ".pdf");
+      File mySrc = new File(lyroot, tag.title + ".pdf");
+      File myDst = new File(root, "pdf" + File.separator + tag.title + ".pdf");
       if (mySrc.exists())
         try {
           boolean write = FileUtils.copyFileIfDifferent(mySrc, myDst);
@@ -211,8 +211,8 @@ class SchemelliHtml {
         System.out.println("missing " + mySrc);
     }
     {
-      File mySrc = new File(lyroot, myTag.title + ".png");
-      File myDst = new File(root, "png" + File.separator + myTag.title + ".png");
+      File mySrc = new File(lyroot, tag.title + ".png");
+      File myDst = new File(root, "png" + File.separator + tag.title + ".png");
       if (mySrc.exists())
         try {
           boolean write = FileUtils.copyFileIfDifferent(mySrc, myDst);
@@ -226,11 +226,11 @@ class SchemelliHtml {
     }
     final boolean alpha;
     {
-      File myDir = Exports.getImageFile(myTag.title);
-      File mySrc = new File(myDir, myTag.title + ".alpha.png");
+      File myDir = Exports.getImageFile(tag.title);
+      File mySrc = new File(myDir, tag.title + ".alpha.png");
       alpha = false; // mySrc.exists();
       if (alpha) {
-        File myDst = new File(root, "png" + File.separator + myTag.title + ".alpha.png");
+        File myDst = new File(root, "png" + File.separator + tag.title + ".alpha.png");
         try {
           boolean write = FileUtils.copyFileIfDifferent(mySrc, myDst);
           if (write)
@@ -240,7 +240,7 @@ class SchemelliHtml {
         }
       }
     }
-    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(root, myTag.title + ".htm"))) {
+    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(root, tag.title + ".htm"))) {
       htmlUtf8.append("<body background='images/decorative.jpg'>\n");
       htmlUtf8.append("<style type=\"text/css\">a {text-decoration: none}</style>\n");
       htmlUtf8.append("<script src=\"code/zepto.js\"></script>\n");
@@ -250,7 +250,7 @@ class SchemelliHtml {
       htmlUtf8.append("<table width='100%' border=0>\n");
       htmlUtf8.append("<tr>\n");
       {
-        Entry<Tag, Score> myEntry = myNavigableMap.lowerEntry(myTag);
+        Entry<Tag, Score> myEntry = navigableMap.lowerEntry(tag);
         htmlUtf8.append("<td width='100px' align='left'>\n");
         if (myEntry != null) {
           htmlUtf8.append(aHref(myEntry.getKey()));
@@ -260,7 +260,7 @@ class SchemelliHtml {
       htmlUtf8.append("<td align='middle'>\n");
       htmlUtf8.append("<font size=\"4\"><b>BWV " + BWV + "</b></font>\n");
       {
-        Entry<Tag, Score> myEntry = myNavigableMap.higherEntry(myTag);
+        Entry<Tag, Score> myEntry = navigableMap.higherEntry(tag);
         htmlUtf8.append("<td width='100px' align='right'>\n");
         if (myEntry != null) {
           htmlUtf8.append(aHref(myEntry.getKey()));
@@ -272,7 +272,7 @@ class SchemelliHtml {
       // ---
       htmlUtf8.append("<div style=\"height:20px;\"></div>\n");
       htmlUtf8.append("<center>\n");
-      htmlUtf8.append("<img src=\"header/" + myTag.title + ".png\" height=\"" + SchemelliHeader.webheight + "\" alt=\"" + myScore.title + "\">\n");
+      htmlUtf8.append("<img src=\"header/" + tag.title + ".png\" height=\"" + SchemelliHeader.webheight + "\" alt=\"" + myScore.title + "\">\n");
       htmlUtf8.append("<div style=\"height:30px;\"></div>\n");
       // ---
       // StringBuilder myStringBuilder = new StringBuilder();
@@ -313,7 +313,7 @@ class SchemelliHtml {
         if (new File(root, "organ" + File.separator + "sch0" + BWV + "o.mp3").exists()) {
           htmlUtf8.append("<tr>\n");
           htmlUtf8.append("<td>\n");
-          String src = "organ/" + myTag.title + "o.mp3";
+          String src = "organ/" + tag.title + "o.mp3";
           // myHtmlUtf8.append("<a href=\"" + src + "\" title='link to mp3 with piano'>");
           htmlUtf8.append("<img src=\"images/inst.organ.png\">"); // autoplay // style=\"width:100%;\"
           htmlUtf8.append("\n");
@@ -333,7 +333,7 @@ class SchemelliHtml {
         if (new File(root, "mp3" + File.separator + "sch0" + BWV + ".mp3").exists()) {
           htmlUtf8.append("<tr>\n");
           htmlUtf8.append("<td>\n");
-          String src = "mp3/" + myTag.title + ".mp3";
+          String src = "mp3/" + tag.title + ".mp3";
           // myHtmlUtf8.append("<a href=\"" + src + "\" title='link to mp3 with piano'>");
           htmlUtf8.append("<img src=\"images/inst.piano.png\">"); // autoplay // style=\"width:100%;\"
           htmlUtf8.append("\n");
@@ -353,7 +353,7 @@ class SchemelliHtml {
       {
         htmlUtf8.append("<td width=\"10px\">\n");
         htmlUtf8.append("<td valign=\"top\">\n");
-        htmlUtf8.append("<a class=\"image-popup-vertical-fit\" href=\"png/" + myTag.title + ".png\" title=\"\">\n");
+        htmlUtf8.append("<a class=\"image-popup-vertical-fit\" href=\"png/" + tag.title + ".png\" title=\"\">\n");
         htmlUtf8.append("<img src='images/sheet.jpg' title='view music sheet'>");
         htmlUtf8.append("</a>\n");
         htmlUtf8.append("<script type=\"text/javascript\">\n");
@@ -399,7 +399,7 @@ class SchemelliHtml {
       htmlUtf8.append("</table>\n");
       htmlUtf8.append("<div style=\"height:30px;\"></div>\n");
       {
-        final String myYoutube = SchemelliYoutube.getId(myTag);
+        final String myYoutube = SchemelliYoutube.getId(tag);
         if (myYoutube != null) {
           {
             String put;
@@ -426,11 +426,11 @@ class SchemelliHtml {
 
   void schneider(int[] list) {
     for (int bwv : list) {
-      Tag myTag = Tag.findByTitle("sch0" + bwv);
-      if (myTag == null) {
+      Tag tag = Tag.findByTitle("sch0" + bwv);
+      if (tag == null) {
         System.out.println(inactiveColor + bwv + "</font>, ");
       } else
-        System.out.println(aHref(myTag) + bwv + "</a>, ");
+        System.out.println(aHref(tag) + bwv + "</a>, ");
     }
   }
 
