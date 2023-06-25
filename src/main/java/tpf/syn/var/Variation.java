@@ -22,7 +22,7 @@ public enum Variation {
 
   // ---
   private final Function<Scale, AbstractVariation> function;
-  public final ImageIcon imageIcon = ComponentFactory.getIcon("variation" + File.separator + "icon." + toString().toLowerCase() + ".png");
+  public final ImageIcon imageIcon = ComponentFactory.getIcon("variation/icon." + toString().toLowerCase() + ".png");
 
   private Variation(Function<Scale, AbstractVariation> function) {
     this.function = function;

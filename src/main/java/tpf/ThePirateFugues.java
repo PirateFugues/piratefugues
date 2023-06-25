@@ -22,6 +22,7 @@ import tmp.Manager;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.Local;
 import tpf.cfg.LocalStatic;
+import tpf.cfg.TpfLocal;
 import tpf.dat.Composers;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
@@ -83,7 +84,7 @@ public class ThePirateFugues extends ToolbarFrame {
     };
     {
       createColumn( //
-          TagSelectorMenu.createJButton(tagSelector, Composers.allValues(), Musedatas.allValues()), //
+          TagSelectorMenu.createJButton(tagSelector, TpfLocal.INSTANCE.composers.allValues(), Musedatas.allValues()), //
           PirateMenu.createJButton(tagSelector, recent));
     }
     {
@@ -208,6 +209,11 @@ public class ThePirateFugues extends ToolbarFrame {
     LookAndFeels.LIGHT.updateComponentTreeUI();
     // ---
     if (Local.check()) {
+      System.out.println("CHECKS OK");
+      SplashScreen splashScreen = GlobalSwitch.GLOBAL.showSplashScreen //
+          ? SplashScreen.create(ResourceData.bufferedImage("/tpf/img/cover/splash_blue.jpg"))
+          : null;
+      // ---
       TagModel.deleteInvalidProperties(true);
       // ---
       CanonBuilder.manifestAll();
@@ -215,9 +221,6 @@ public class ThePirateFugues extends ToolbarFrame {
       if (DesignThemes.values().isEmpty())
         DesignThemeBuilder.manifestAll();
       // ---
-      SplashScreen splashScreen = GlobalSwitch.GLOBAL.showSplashScreen //
-          ? SplashScreen.create(ResourceData.bufferedImage("/tpf/img/cover/splash_blue.jpg"))
-          : null;
       HcSvntDracones.thePirateFugues = new ThePirateFugues();
       if (Objects.nonNull(splashScreen))
         splashScreen.dispose();

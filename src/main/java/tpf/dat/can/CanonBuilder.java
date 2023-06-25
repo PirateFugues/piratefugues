@@ -1,6 +1,7 @@
 // code by jph
 package tpf.dat.can;
 
+import tpf.cfg.TpfLocal;
 import tpf.dat.Composer;
 import tpf.dat.Composers;
 import tpf.dat.Musedata;
@@ -35,7 +36,7 @@ public enum CanonBuilder {
   public static void manifestAll() {
     Encoding.IMPORTABLE.forEach(CanonBuilder::anyWith);
     // ---
-    for (Composer composer : Composers.allValues())
+    for (Composer composer : TpfLocal.INSTANCE.composers.allValues())
       if (canon_threshold <= composer.getList().size())
         byComposer(composer);
   }

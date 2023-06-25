@@ -8,6 +8,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import ch.alpine.tensor.ext.FileNameJoin;
 import sys.ProcessManager;
 import tpf.cfg.Local;
 import tpf.cfg.LocalStatic;
@@ -51,7 +52,7 @@ public class Pianoteq {
   }
 
   public static List<String> getPresets() {
-    File file = new File("get" + File.separator + "properties", Pianoteq.class.getName() + ".properties");
+    File file = FileNameJoin.of("get" , "properties", Pianoteq.class.getName() + ".properties");
     try {
       return ManagerOp.lines(file);
     } catch (Exception exception) {

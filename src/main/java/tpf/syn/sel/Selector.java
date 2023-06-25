@@ -14,5 +14,5 @@ public enum Selector {
   RANDOM; //
   // ---
 
-  public final ImageIcon imageIcon = ComponentFactory.getIcon("selector" + File.separator + "icon." + toString().toLowerCase() + ".png");
+  public final ImageIcon imageIcon = ComponentFactory.getIcon("selector/icon." + toString().toLowerCase() + ".png");
 }

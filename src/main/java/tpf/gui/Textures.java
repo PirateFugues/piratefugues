@@ -113,13 +113,12 @@ public class Textures {
     File file = null;
     if (manager.containsKey(key)) {
       file = new File(root, manager.getString("" + plugin, "irrelevant"));
-      if (!file.exists())
-        file = null;
-    }
-    try {
-      return ImageIO.read(file);
-    } catch (Exception exception) {
-      System.out.println("failed with " + file);
+      if (file.exists())
+        try {
+          return ImageIO.read(file);
+        } catch (Exception exception) {
+          System.out.println("failed with " + file);
+        }
     }
     try {
       return ResourceData.bufferedImage("/tpf/img/cover/decorative.jpg");

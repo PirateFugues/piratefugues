@@ -50,7 +50,7 @@ public enum Encoding {
   // ---
   private final AbstractFormat abstractFormat;
   private final List<String> extensions;
-  public final ImageIcon imageIcon = ComponentFactory.getIcon("format" + File.separator + "icon." + name().toLowerCase() + ".png");
+  public final ImageIcon imageIcon = ComponentFactory.getIcon("format/icon." + name().toLowerCase() + ".png");
 
   private Encoding(AbstractFormat abstractFormat, String... extension) {
     this.abstractFormat = abstractFormat;

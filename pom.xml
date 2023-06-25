@@ -18,10 +18,10 @@
 	<dependencies>
 		<dependency>
 			<groupId>ch.alpine</groupId>
-			<artifactId>ascona</artifactId>
-			<version>0.0.1</version>
+			<artifactId>sophus</artifactId>
+			<version>0.1.0</version>
 		</dependency>
-
+		
 		<dependency>
 			<groupId>tpf</groupId>
 			<artifactId>notation</artifactId>

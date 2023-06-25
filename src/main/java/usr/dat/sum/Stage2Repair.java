@@ -4,6 +4,7 @@ package usr.dat.sum;
 import java.io.File;
 
 import sys.Filename;
+import tpf.cfg.TpfLocal;
 import tpf.dat.Composer;
 import tpf.dat.Composers;
 import tpf.dat.Musedata;
@@ -14,7 +15,7 @@ import tpf.dat.Tag;
 /* package */ enum Stage2Repair {
   ;
   public static void main(String[] args) {
-    Composer composer = Composers.fromString("Haendel");
+    Composer composer = TpfLocal.INSTANCE.composers.fromString("Haendel");
     for (Musedata musedata : composer.getList()) {
       System.out.println(musedata);
       for (Tag tag : musedata.getTagList()) {

@@ -68,7 +68,7 @@ public abstract class AbstractFrame {
   // ---
   public AbstractFrame(ScoreModel scoreModel, Set<Plugin> pluginSet) {
     this.scoreModel = scoreModel;
-    jDialog.setIconImage(ComponentFactory.getIcon("window" + File.separator + "window." + getWindowName().toLowerCase() + ".png").getImage());
+    jDialog.setIconImage(ComponentFactory.getIcon("window/window." + getWindowName().toLowerCase() + ".png").getImage());
     jDialog.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
     jDialog.setContentPane(contentPane);
     File file = new File(LocalStatic.getBranch("properties"),

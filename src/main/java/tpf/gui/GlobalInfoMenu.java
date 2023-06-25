@@ -15,6 +15,7 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
 import ch.alpine.bridge.ref.util.DialogFieldsEditor;
+import ch.alpine.tensor.ext.FileNameJoin;
 import eng.gui.ComponentFactory;
 import sys.DesktopHelper;
 import sys.gui.StandardMenu;
@@ -87,7 +88,7 @@ public class GlobalInfoMenu extends StandardMenu {
         user.setProperty("Keywords", text);
         user.manifest();
         final String search = text.replace(' ', '+');
-        File file = new File("get" + File.separator + "properties", GlobalInfoMenu.class.getName() + ".properties");
+        File file = FileNameJoin.of("get" , "properties", GlobalInfoMenu.class.getName() + ".properties");
         try {
           for (String string : ManagerOp.lines(file))
             DesktopHelper.browse(string.replace("@STRING", search));

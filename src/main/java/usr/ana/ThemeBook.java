@@ -5,6 +5,9 @@ import java.io.File;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Map.Entry;
+
+import ch.alpine.tensor.ext.FileNameJoin;
+
 import java.util.NavigableMap;
 import java.util.Optional;
 import java.util.TreeMap;
@@ -13,6 +16,7 @@ import eng.KeyMode;
 import eng.Note;
 import eng.Torrent;
 import eng.Voice;
+import tpf.cfg.TpfLocal;
 import tpf.dat.Composer;
 import tpf.dat.Composers;
 import tpf.dat.Musedata;
@@ -92,7 +96,7 @@ class ThemeBook extends Overview {
         score.voices.add(myVoice);
         // ---
         // myScore.mySourceTag = null;
-        Composer myComposer = Composers.of(tag.musedata);
+        Composer myComposer = TpfLocal.INSTANCE.composers.of(tag.musedata);
         score.title = score.title; // TODO TPF "myComposer.myInitials" + " "
         ExportOptions myExportOptions = new ExportOptions(score);
         myExportOptions.lyric = true;
@@ -129,7 +133,7 @@ class ThemeBook extends Overview {
         String filename = "themebook_" + myKeyMode + "_" + (normalize ? "key0" : "orig") + ".ly";
         String title = "Themes in " + myKeyMode + (normalize ? " transposed to KeySignature 0" : "");
         System.out.println(title);
-        ThemeBook myThemeBook = new ThemeBook(new File("put" + File.separator + "lilypond", filename), title, myKeyMode, normalize);
+        ThemeBook myThemeBook = new ThemeBook(FileNameJoin.of("put" , "lilypond", filename), title, myKeyMode, normalize);
         MusedataIterator.over(myCollection, Arrays.asList(myThemeBook));
       }
   }

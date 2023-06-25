@@ -3,6 +3,7 @@ package usr.pub.sia;
 
 import java.io.File;
 
+import ch.alpine.tensor.ext.FileNameJoin;
 import sys.dat.CharsetGerman;
 import sys.io.FileUtils;
 import tpf.dat.Exports;
@@ -22,7 +23,7 @@ enum SingenImAdventMp3 {
     File mySrc = new File(myDir, tag.title + ".mp3");
     Score myScore = ScoreIO.read(tag);
     final String title = tag.title.substring(5) + "-" + ScoreIO.reduce(CharsetGerman.to7bit(myScore.title.replace(' ', '_')));
-    File myDst = new File(root, "mp3" + File.separator + title + ".mp3");
+    File myDst = FileNameJoin.of(root, "mp3" , title + ".mp3");
     try {
       boolean write = FileUtils.copyFileIfDifferent(mySrc, myDst);
       if (write)

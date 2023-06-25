@@ -23,7 +23,7 @@ class EncodingTest {
   @Test
   void testIcons() {
     for (Encoding encoding : Encoding.values()) {
-      ImageIcon imageIcon = ComponentFactory.getIcon("format" + File.separator + "icon." + encoding.name().toLowerCase() + ".png");
+      ImageIcon imageIcon = ComponentFactory.getIcon("format/icon." + encoding.name().toLowerCase() + ".png");
       // System.out.println(imageIcon.getIconHeight());
     }
   }

@@ -36,6 +36,7 @@ public class ImportFileFilter extends FileFilter implements java.io.FileFilter {
         && MAP.containsKey(getMarker(file));
   }
 
+  // ---
   @Override
   public boolean accept(File file) {
     return static_accept(file);

@@ -18,6 +18,7 @@ import javax.swing.JToggleButton;
 import eng.gui.ComponentFactory;
 import sys.col.Colors;
 import tpf.cfg.GlobalSwitch;
+import tpf.cfg.TpfLocal;
 import tpf.dat.Composer;
 import tpf.dat.Composers;
 import tpf.dat.Musedata;
@@ -135,7 +136,7 @@ class MusedataRow extends AbstractRow {
       jComponent.setToolTipText(musedata.getDescription(null));
     } else {
       int count = scoreModel.musedataSet.stream() //
-          .filter(md -> composer.equals(Composers.of(md))) //
+          .filter(md -> composer.equals(TpfLocal.INSTANCE.composers.of(md))) //
           .mapToInt(md -> md.getTagList().size()) //
           .sum();
       // int total = myComposer.myList.stream() //

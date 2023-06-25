@@ -82,7 +82,8 @@ abstract class DatabaseIndex {
   public static List<Filename> listFolders(File directory) {
     return Stream.of(directory.listFiles()) //
         .filter(File::isDirectory) //
-        .filter(f -> !f.getName().startsWith(".")) //
+        // .filter(Predicate.not(File::isHidden))
+        .filter(f -> !f.getName().startsWith(".")) // 
         .map(Filename::new) //
         .sorted() //
         .collect(Collectors.toList());

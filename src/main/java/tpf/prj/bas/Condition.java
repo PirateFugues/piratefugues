@@ -68,7 +68,7 @@ public enum Condition {
   private Condition(Supplier<Projection> supplier) {
     this.supplier = supplier;
     // mySupplier.get().getCondition();
-    ImageIcon imageLoad = ComponentFactory.getIcon("condition" + File.separator + "icon." + toString() + ".png");
+    ImageIcon imageLoad = ComponentFactory.getIcon("condition/icon." + toString() + ".png");
     boolean missing = imageLoad.getIconWidth() < 0;
     //
     if (missing)
