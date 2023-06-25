@@ -21,9 +21,9 @@ class DiatonicVariationsTest {
     // myT1.myList.add(Note.create("g1 1"));
     // myT1.myList.add(Note.create("c#1 1"));
     // myT1.myList.add(Note.create("b0 1"));
-    DiatonicVariations myDiatonicVars = new DiatonicVariations(KeySignature.Cb.diatonicScale(), EnumSet.of( //
+    DiatonicVariations diatonicVars = new DiatonicVariations(KeySignature.Cb.diatonicScale(), EnumSet.of( //
         Variation.SWAP45, Variation.TRANSPOSE, Variation.INVERSION));
-    myDiatonicVars.from(myT1).forEach(myTorrent -> System.out.println(myTorrent.list));
+    diatonicVars.from(myT1).forEach(myTorrent -> System.out.println(myTorrent.list));
     // ---
   }
 }

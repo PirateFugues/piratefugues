@@ -16,14 +16,14 @@ import tpf.dep.Score;
 
 public class MatchList {
   public String title = "untitled";
-  public final Collection<MatchItem> myVector;
+  public final Collection<MatchItem> collection;
 
   public MatchList() {
     this(new ArrayList<>());
   }
 
-  public MatchList(Collection<MatchItem> myCollection) {
-    myVector = myCollection;
+  public MatchList(Collection<MatchItem> collection) {
+    this.collection = collection;
   }
 
   public String getTitle() {
@@ -31,18 +31,18 @@ public class MatchList {
   }
 
   public boolean isEmpty() {
-    return myVector.isEmpty();
+    return collection.isEmpty();
   }
 
   // ---
-  public static MatchList fromTagPredicate(Predicate<Tag> myPredicate) {
+  public static MatchList fromTagPredicate(Predicate<Tag> predicate) {
     return new MatchList( //
         Musedata.toTagStream(Musedatas.allValues()) //
-            .filter(myPredicate) //
+            .filter(predicate) //
             .map(tag -> {
-              Score myScore = ScoreIO.read(tag);
-              IntRange myTicksRange = myScore.getAudibleRange();
-              return new MatchItem(tag, ScoreEntry.ticksMark(myTicksRange.min()), myTicksRange, "");
+              Score score = ScoreIO.read(tag);
+              IntRange ticksRange = score.getAudibleRange();
+              return new MatchItem(tag, ScoreEntry.ticksMark(ticksRange.min()), ticksRange, "");
             }).collect(Collectors.toList()));
   }
 }

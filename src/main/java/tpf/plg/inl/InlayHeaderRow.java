@@ -76,7 +76,7 @@ public class InlayHeaderRow extends StaffHeaderRow {
 
   private void renderInlayHeader(Graphics2D graphics) {
     final int height = jComponent_getSize().height;
-    for (Inlay inlay : voiceModel.myInlayMap.values()) {
+    for (Inlay inlay : voiceModel.inlayMap.values()) {
       Torrent torrent = inlay.getSelected();
       int pix = inlay.getOffset() * ticks_unit;
       graphics.setColor(Colors.alpha064(BuilderRow.insertedHint));

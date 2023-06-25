@@ -62,7 +62,7 @@ public final class InlayRow extends MultiVoiceRow {
     renderDynamics(graphics, voiceModel, false, height);
     // ---
     // BEGIN: shading of inlay areas
-    for (Inlay inlay : voiceModel.myInlayMap.values())
+    for (Inlay inlay : voiceModel.inlayMap.values())
       for (int ticks : inlay.variations.keySet()) {
         Integer ticks_next = inlay.variations.higherKey(ticks);
         ticks_next = ticks_next == null ? inlay.getOffset() + inlay.total_ticks : ticks_next;
@@ -142,7 +142,7 @@ public final class InlayRow extends MultiVoiceRow {
       }
     }
     // ---
-    for (Inlay inlay : voiceModel.myInlayMap.values()) {
+    for (Inlay inlay : voiceModel.inlayMap.values()) {
       for (Entry<Integer, NavigableSet<Relation>> entry : inlay.variations.entrySet())
         renderVariations(graphics, entry.getKey(), entry.getValue());
       for (Entry<Integer, Integer> entry : inlay.pitchFilter.entrySet())

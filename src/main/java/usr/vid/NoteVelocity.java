@@ -6,7 +6,7 @@ import java.awt.Color;
 import eng.Note;
 
 class NoteVelocity {
-  Note myNote;
+  Note note;
   int velocity = 60;
-  Color myColor = Color.lightGray;
+  Color color = Color.LIGHT_GRAY;
 }

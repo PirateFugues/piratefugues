@@ -40,8 +40,8 @@ public class VoiceModel {
     long playLive_index = 0;
 
     @Override
-    public void pitchPressed(List<Relation> myList) {
-      int pitch = myList.get(0).integer0;
+    public void pitchPressed(List<Relation> list) {
+      int pitch = list.get(0).integer0;
       if (myPitch == null && scoreModel.canEditTorrents() && isSelectedVoice()) {
         myPitch = pitch;
         playLive_index = System.nanoTime();
@@ -96,7 +96,7 @@ public class VoiceModel {
   };
   // ---
   // public final NavigableMap<Integer, InlayBuffer> myTangensMap = new TreeMap<>(); // ??? build
-  public final NavigableMap<Integer, Inlay> myInlayMap = new TreeMap<>();
+  public final NavigableMap<Integer, Inlay> inlayMap = new TreeMap<>();
   /** for all notes inclusive [c0 <-> c1] use [0,13) */
   public PitchRange pitchRange;
 
@@ -258,9 +258,9 @@ public class VoiceModel {
    * 
    * @param myInlay */
   public void install(Inlay myInlay) {
-    Entry<Integer, Inlay> myEntry = myInlayMap.lowerEntry(myInlay.getOffset() + myInlay.total_ticks);
+    Entry<Integer, Inlay> myEntry = inlayMap.lowerEntry(myInlay.getOffset() + myInlay.total_ticks);
     if (myEntry == null ? true : myEntry.getValue().getOffset() + myEntry.getValue().total_ticks <= myInlay.getOffset()) {
-      myInlayMap.put(myInlay.getOffset(), myInlay); // important to add, so that voice.flatten is blocked
+      inlayMap.put(myInlay.getOffset(), myInlay); // important to add, so that voice.flatten is blocked
       updateInlay(myInlay);
       scoreModel.inlaySubscribers.forEach( //
           myInlaySubscriber -> myInlaySubscriber.inlayInstalled(myInlay));
@@ -278,13 +278,13 @@ public class VoiceModel {
   }
 
   public void finalizeInlay(Inlay myInlay) {
-    myInlayMap.remove(myInlay.getOffset());
+    inlayMap.remove(myInlay.getOffset());
     scoreModel.inlaySubscribers.forEach(InlaySubscriber::inlayRemoved);
     scoreModel.fireChange(myInlay.getOffset(), myInlay.getOffset() + myInlay.total_ticks);
   }
 
   public Inlay getInlayOver(int mouse_ticks) {
-    Entry<Integer, Inlay> myEntry = myInlayMap.lowerEntry(mouse_ticks + 1);
+    Entry<Integer, Inlay> myEntry = inlayMap.lowerEntry(mouse_ticks + 1);
     if (myEntry != null) {
       Inlay myInlay = myEntry.getValue();
       if (mouse_ticks < myInlay.getOffset() + myInlay.total_ticks)
@@ -294,7 +294,7 @@ public class VoiceModel {
   }
 
   public void deinstall(Inlay myInlay) {
-    myInlayMap.remove(myInlay.getOffset());
+    inlayMap.remove(myInlay.getOffset());
     voice.navigableMap.remove(myInlay.getOffset());
     scoreModel.inlaySubscribers.forEach(InlaySubscriber::inlayRemoved);
     scoreModel.fireChange(myInlay.getOffset(), myInlay.getOffset() + myInlay.total_ticks);

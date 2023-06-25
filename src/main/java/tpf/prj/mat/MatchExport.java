@@ -29,16 +29,16 @@ import tpf.eng.mus.ScoreOps;
         LilypondHeader myLilypondHeader = new LilypondHeader();
         myLilypondHeader.title = myTitle;
         LilypondWriter lilypondWriter = new LilypondWriter(myLilypondHeader);
-        for (MatchItem matchItem : matchList.myVector) {
+        for (MatchItem matchItem : matchList.collection) {
           Score myInput = ScoreIO.read(matchItem.tag());
           myInput.appendText(matchItem.ticksRange().min(), "[", false);
           myInput.appendText(matchItem.scoreEntry().ticks(), "*", false);
           myInput.appendText(matchItem.ticksRange().max() - 1, "]", false);
           int min = Math.floorDiv(matchItem.ticksRange().min(), myInput.measure()) * myInput.measure();
           int max = IntegerMath.ceilDiv(matchItem.ticksRange().max(), myInput.measure()) * myInput.measure();
-          Score myScore = ScoreOps.clonePart(myInput, min, max);
-          ExportOptions myExportOptions = ExportOptions.natural(myScore);
-          lilypondWriter.append(new LilypondScore(myScore, myExportOptions));
+          Score score = ScoreOps.clonePart(myInput, min, max);
+          ExportOptions exportOptions = ExportOptions.natural(score);
+          lilypondWriter.append(new LilypondScore(score, exportOptions));
         }
         try {
           File file = new File(LocalStatic.getExportBranch("books"), myString + ".ly");

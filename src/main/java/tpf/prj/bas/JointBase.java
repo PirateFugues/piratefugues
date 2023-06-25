@@ -10,7 +10,7 @@ import tpf.prj.JointProjection;
 import tpf.prj.ScoreImages;
 
 public abstract class JointBase implements ProjectionBase {
-  public final Map<Joint, Integer> myBaseJointMap = new HashMap<>();
+  public final Map<Joint, Integer> baseJointMap = new HashMap<>();
 
   abstract JointProjection getJointProjection();
 
@@ -18,6 +18,6 @@ public abstract class JointBase implements ProjectionBase {
   public final void add(ScoreImages myScoreImages) {
     ScoreJoint myScoreJoint = getJointProjection().project(myScoreImages);
     for (Joint myJoint : myScoreJoint.navigableMap.values())
-      myBaseJointMap.put(myJoint, myBaseJointMap.containsKey(myJoint) ? myBaseJointMap.get(myJoint) + 1 : 1);
+      baseJointMap.put(myJoint, baseJointMap.containsKey(myJoint) ? baseJointMap.get(myJoint) + 1 : 1);
   }
 }

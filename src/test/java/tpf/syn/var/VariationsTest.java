@@ -15,8 +15,8 @@ import tpf.dep.Score;
 class VariationsTest {
   @Test
   void testSimple() {
-    Score myScore = new Score();
-    myScore.quarter = 4;
+    Score score = new Score();
+    score.quarter = 4;
     Torrent myT1 = new Torrent();
     myT1.list.add(Notes.create("d1 4"));
     myT1.list.add(Notes.create("d1 1"));
@@ -64,8 +64,8 @@ class VariationsTest {
       Set<Torrent> myS1;
       myS1 = Variations.createTonal(EnumSet.of(Variation.TRANSPOSE), myT1, new TreeSet<>());
       System.out.println(myS1.size());
-      for (Torrent myTorrent : myS1)
-        System.out.println(myTorrent.list);
+      for (Torrent torrent : myS1)
+        System.out.println(torrent.list);
     }
   }
 }

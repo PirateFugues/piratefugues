@@ -45,7 +45,7 @@ class MonoEvolution {
   final Score mySrc;
   final Score myDst;
   final IvoryProgression myMonoProgression;
-  final SortedMap<ScoreEntry, NoteVelocity> mySortedMap = new TreeMap<>();
+  final SortedMap<ScoreEntry, NoteVelocity> sortedMap = new TreeMap<>();
 
   public MonoEvolution(Score mySrc, Score myDst) {
     this.mySrc = mySrc;
@@ -72,29 +72,29 @@ class MonoEvolution {
             int ivory = myBridge.ivory;
             int span = (myBridge.list.size() - 1) * delta_ticks;
             for (int voice : myBridge.list) {
-              Note myNote = mySrc.voices.get(voice).getNote(ticks, true);
-              boolean myBoolean = myNote.getTone().ivory().ivory() == ivory;
+              Note note = mySrc.voices.get(voice).getNote(ticks, true);
+              boolean myBoolean = note.getTone().ivory().ivory() == ivory;
               if (!myBoolean)
                 throw new RuntimeException();
-              final ScoreEntry myScoreEntry = new ScoreEntry(ticks, voice);
+              final ScoreEntry scoreEntry = new ScoreEntry(ticks, voice);
               {
-                NoteVelocity myNoteVelocity = new NoteVelocity();
-                myNoteVelocity.myNote = myNote;
-                myNoteVelocity.velocity = Midi.clip7bit(Math.max(myNoteVelocity.velocity, 70 + span));
+                NoteVelocity noteVelocity = new NoteVelocity();
+                noteVelocity.note = note;
+                noteVelocity.velocity = Midi.clip7bit(Math.max(noteVelocity.velocity, 70 + span));
                 // myNoteVelocity.myColor = something was deleted here!
-                if (mySortedMap.containsKey(myScoreEntry)) {
-                  NoteVelocity myExist = mySortedMap.get(myScoreEntry);
-                  if (myExist.velocity < myNoteVelocity.velocity)
-                    mySortedMap.put(myScoreEntry, myNoteVelocity);
+                if (sortedMap.containsKey(scoreEntry)) {
+                  NoteVelocity myExist = sortedMap.get(scoreEntry);
+                  if (myExist.velocity < noteVelocity.velocity)
+                    sortedMap.put(scoreEntry, noteVelocity);
                 } else
-                  mySortedMap.put(myScoreEntry, myNoteVelocity);
+                  sortedMap.put(scoreEntry, noteVelocity);
               }
               // ---
-              Voice myVoice = myDst.voices.get(myScoreEntry.voice());
+              Voice myVoice = myDst.voices.get(scoreEntry.voice());
               // ---
-              Note myOver = myVoice.getNote(myScoreEntry.ticks(), true);
+              Note myOver = myVoice.getNote(scoreEntry.ticks(), true);
               if (myOver == null)
-                myVoice.navigableMap.put(myScoreEntry.ticks(), getTorrent(mySortedMap.get(myScoreEntry)));
+                myVoice.navigableMap.put(scoreEntry.ticks(), getTorrent(sortedMap.get(scoreEntry)));
               ticks += delta_ticks;
               ivory += delta_ivory;
             }
@@ -103,48 +103,48 @@ class MonoEvolution {
     }
     int voice = 0;
     for (Voice myVoice : mySrc.voices) {
-      Note myNote = myVoice.getNote(ticks_offset, true);
-      if (myNote != null) {
-        ScoreEntry myScoreEntry = new ScoreEntry(ticks_offset, voice);
-        if (!mySortedMap.containsKey(myScoreEntry)) {
-          NoteVelocity myNoteVelocity = new NoteVelocity();
-          myNoteVelocity.myNote = myNote;
-          mySortedMap.put(myScoreEntry, myNoteVelocity);
-          myDst.voices.get(myScoreEntry.voice()).navigableMap.put(myScoreEntry.ticks(), getTorrent(myNoteVelocity));
+      Note note = myVoice.getNote(ticks_offset, true);
+      if (note != null) {
+        ScoreEntry scoreEntry = new ScoreEntry(ticks_offset, voice);
+        if (!sortedMap.containsKey(scoreEntry)) {
+          NoteVelocity noteVelocity = new NoteVelocity();
+          noteVelocity.note = note;
+          sortedMap.put(scoreEntry, noteVelocity);
+          myDst.voices.get(scoreEntry.voice()).navigableMap.put(scoreEntry.ticks(), getTorrent(noteVelocity));
         }
       }
       ++voice;
     }
   }
 
-  Torrent getTorrent(NoteVelocity myNoteVelocity) {
-    Torrent myTorrent = new Torrent(getAttributes(myNoteVelocity));
-    myTorrent.list.add(myNoteVelocity.myNote);
-    return myTorrent;
+  Torrent getTorrent(NoteVelocity noteVelocity) {
+    Torrent torrent = new Torrent(getAttributes(noteVelocity));
+    torrent.list.add(noteVelocity.note);
+    return torrent;
   }
 
-  Attributes getAttributes(NoteVelocity myNoteVelocity) {
-    Attributes myAttributes = new Attributes();
+  Attributes getAttributes(NoteVelocity noteVelocity) {
+    Attributes attributes = new Attributes();
     // int rgb = 255 - myNoteVelocity.velocity * 2;
     // myAttributes.myColor = new Color(rgb, rgb, rgb);
     // myAttributes.myColor = myNoteVelocity.myColor;
     // myAttributes.myPlayback = new Playback(myNoteVelocity.velocity);
     // myAttributes.myColor = Color.gray;
-    return myAttributes;
+    return attributes;
   }
 
   public static void main(String[] args) throws IOException {
     Tag tag = Tag.findByTitle("sin02");
-    MonoEvolution myMonoEvolution = new MonoEvolution(ScoreIO.read(tag), ScoreIO.read(tag));
-    Score myScore = myMonoEvolution.myDst;
-    ScoreModel scoreModel = TagModel.create(tag, myScore, Condition.scoremodelDefault);
+    MonoEvolution monoEvolution = new MonoEvolution(ScoreIO.read(tag), ScoreIO.read(tag));
+    Score score = monoEvolution.myDst;
+    ScoreModel scoreModel = TagModel.create(tag, score, Condition.scoremodelDefault);
     // myScoreModel.myKeyMode = KeyMode.Aeolian;
     scoreModel.setBlank(8);
     scoreModel.displayConfiguration.extension = false;
     scoreModel.displayConfiguration.noteFlavor = NoteFlavor.MODERN;
     // myScoreModel.myDisplayConfiguration.tracking = false;
     scoreModel.flattenPolicy = FlattenPolicy.mutual;
-    myScore.voices.forEach(scoreModel::flatten);
+    score.voices.forEach(scoreModel::flatten);
     // for (Voice myVoice : myScore)
     // myScoreModel.flatten(myVoice);
     // HcSvntDracones.fromModel(myScoreModel);
@@ -156,21 +156,21 @@ class MonoEvolution {
     // myAbstractFrame.setPlugin();
     myAbstractFrame.setZoom(1);
     // ---
-    int ticks_unit = ScorePlugin.getTicks_unit(1, myScore.measure());
+    int ticks_unit = ScorePlugin.getTicks_unit(1, score.measure());
     File dir = new File("put/img/out5");
     dir.mkdir();
     int left = 0;
-    final int measure = myScore.measure();
-    for (int ticks : IntRange.positive(myMonoEvolution.mySrc.ticks() + measure)) {
-      myMonoEvolution.add(ticks);
+    final int measure = score.measure();
+    for (int ticks : IntRange.positive(monoEvolution.mySrc.ticks() + measure)) {
+      monoEvolution.add(ticks);
       System.out.println(ticks);
-      for (Voice voice : myScore.voices) {
+      for (Voice voice : score.voices) {
         UniformFlatten.applyTo(voice);
-        Attributes myAttributes = myMonoEvolution.getAttributes(null);
+        Attributes myAttributes = monoEvolution.getAttributes(null);
         voice.navigableMap.values().forEach(myTorrent -> myTorrent.attributes = myAttributes);
       }
       // myScoreModel.flatten(myVoice);
-      scoreModel.fireChange(0, myScore.ticks());
+      scoreModel.fireChange(0, score.ticks());
       if (left + 2 * measure <= ticks)
         left += 2 * measure;
       BufferedImage bufferedImage = myAbstractFrame.getAbstractPlugin().getImage(left * ticks_unit, 866);

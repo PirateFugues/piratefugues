@@ -37,7 +37,7 @@ class ZipFormat extends AbstractFormat implements DiatonicPrecision {
   @Override
   public void put(final File file, Score score, final ExportOptions exportOptions) throws Exception {
     final Filename filename = new Filename(file);
-    File directory = filename.withExtension(null);
+    File directory = filename.asDirectory();
     System.out.println("delete files in " + directory);
     DeleteDirectoryWrap.of(directory, 1, max_count);
     directory.mkdirs();

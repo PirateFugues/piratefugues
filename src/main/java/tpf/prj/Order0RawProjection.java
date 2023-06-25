@@ -23,7 +23,7 @@ public class Order0RawProjection extends JointProjection {
 
   @Override
   protected final void protected_update(ScoreImages scoreImages, int beg, int end) {
-    Map<Joint, Integer> baseJointMap = getJointBase().myBaseJointMap;
+    Map<Joint, Integer> baseJointMap = getJointBase().baseJointMap;
     ScoreJoint scoreJoint = project(scoreImages, beg, end);
     for (Entry<Integer, Joint> entry : scoreJoint.navigableMap.entrySet())
       navigableMap.put(entry.getKey(), //

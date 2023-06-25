@@ -19,7 +19,7 @@ public class JointBaseSummary {
   final List<PartitionMap> myPartitionMapList = new ArrayList<>();
 
   public JointBaseSummary(JointBase myJointBase) {
-    Map<Joint, Integer> myBaseJointMap = myJointBase.myBaseJointMap;
+    Map<Joint, Integer> myBaseJointMap = myJointBase.baseJointMap;
     // ---
     for (@SuppressWarnings("unused")
     int __ : IntRange.positive(voices_threshold))

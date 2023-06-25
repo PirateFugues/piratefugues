@@ -44,7 +44,7 @@ public class ExchangeProjection extends ScoreEntryProjection<Collection<Relation
   }
 
   @Override
-  public int getInteger(ScoreEntry myScoreEntry) {
-    return navigableMap.containsKey(myScoreEntry) ? navigableMap.get(myScoreEntry).size() : 0;
+  public int getInteger(ScoreEntry scoreEntry) {
+    return navigableMap.containsKey(scoreEntry) ? navigableMap.get(scoreEntry).size() : 0;
   }
 }

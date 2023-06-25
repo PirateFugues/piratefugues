@@ -20,7 +20,7 @@ public abstract class ItemMatcher extends BaseMusedataVisitor {
   private boolean fused;
 
   private final boolean isBelowLimit() {
-    return matchList.myVector.size() < limit;
+    return matchList.collection.size() < limit;
   }
 
   /** @param scoreEntry
@@ -35,7 +35,7 @@ public abstract class ItemMatcher extends BaseMusedataVisitor {
    * @return if next match from same score will be added */
   private final boolean append(MatchItem matchItem) {
     if (isBelowLimit() && (all || fused))
-      matchList.myVector.add(matchItem);
+      matchList.collection.add(matchItem);
     fused = false;
     return all || fused;
   }

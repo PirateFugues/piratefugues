@@ -27,7 +27,7 @@ public class ConditionerReport {
       htmlUtf8.append("<h2>Absolute numbers</h2>\n");
       htmlUtf8.append("<table border=1>\n");
       // myHtmlUtf8.append("<tr><td>Order0ModBase<td>" + myConditioner.getOrder0ModBase().myBaseJointMap.size() + "</tr>\n");
-      htmlUtf8.append("<tr><td>Order0RawBase<td>" + myConditioner.getOrder0RawBase().myBaseJointMap.size() + "</tr>\n");
+      htmlUtf8.append("<tr><td>Order0RawBase<td>" + myConditioner.getOrder0RawBase().baseJointMap.size() + "</tr>\n");
       htmlUtf8.append("<tr><td>Order1DivBase<td>");
       // for (int division : new IntRange(DivisionBase.division_threshold)) {
       // reinstate || why is getInstance invoked here !?
@@ -84,7 +84,7 @@ public class ConditionerReport {
         // myStringBuilder.append("0mod " + myConditioner.getSummary().myOrder0ModBaseSummary.myPartitionMapList.get(voice).getCollectionSize() + "("
         // + myConditioner.getOrder0ModBase().myBaseJointMap.size() + "); ");
         myStringBuilder.append("0raw " + myConditioner.getSummary().myOrder0RawBaseSummary.myPartitionMapList.get(voice).getCollectionSize() + "("
-            + myConditioner.getOrder0RawBase().myBaseJointMap.size() + "); ");
+            + myConditioner.getOrder0RawBase().baseJointMap.size() + "); ");
         // ---
         myStringBuilder.append("track " + myConditioner.getSummary().myTrackingBaseSummary.getStats() + "; ");
         myStringBuilder.append("moment " + myConditioner.getSummary().myMomentumBaseSummary.getStats() + "; ");

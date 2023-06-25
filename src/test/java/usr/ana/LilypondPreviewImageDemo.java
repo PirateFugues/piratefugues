@@ -10,8 +10,8 @@ enum LilypondPreviewImageDemo {
   ;
   public static void main(String[] args) throws Exception {
     Tag tag = Tag.findByTitle("bwv0853_2");
-    Score myScore = ScoreIO.read(tag);
-    LilypondPreviewImage myLilypondPreview = new LilypondPreviewImage(tag.title, myScore, ExportOptions.natural(myScore));
-    GlobalSwitch.navigateTo(myLilypondPreview.myPreviewPng);
+    Score score = ScoreIO.read(tag);
+    LilypondPreviewImage lilypondPreview = new LilypondPreviewImage(tag.title, score, ExportOptions.natural(score));
+    GlobalSwitch.navigateTo(lilypondPreview.previewPng);
   }
 }

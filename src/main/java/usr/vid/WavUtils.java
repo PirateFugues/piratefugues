@@ -19,10 +19,10 @@ public enum WavUtils {
       try (AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(file)) {
         final int frames = (int) audioInputStream.getFrameLength();
         // System.out.println(myAudioInputStream.getFormat());
-        byte[] myByte = new byte[audioInputStream.available()];
-        audioInputStream.read(myByte);
+        byte[] data = new byte[audioInputStream.available()];
+        audioInputStream.read(data);
         // myAudioInputStream.close();
-        ByteBuffer byteBuffer = ByteBuffer.wrap(myByte).order(ByteOrder.LITTLE_ENDIAN);
+        ByteBuffer byteBuffer = ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN);
         // ---
         final int header = 44100; // 2 sec
         int max = 0;

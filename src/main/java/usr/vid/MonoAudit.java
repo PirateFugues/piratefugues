@@ -44,7 +44,7 @@ enum MonoAudit {
               if (!myBoolean)
                 throw new RuntimeException();
               NoteVelocity myNoteVelocity = new NoteVelocity();
-              myNoteVelocity.myNote = myNote;
+              myNoteVelocity.note = myNote;
               myNoteVelocity.velocity = Midi.clip7bit(Math.max(myNoteVelocity.velocity, 70 + span));
               ScoreEntry myScoreEntry = new ScoreEntry(ticks, voice);
               if (mySortedMap.containsKey(myScoreEntry)) {
@@ -65,7 +65,7 @@ enum MonoAudit {
         ScoreEntry myScoreEntry = new ScoreEntry(myEntry.getKey(), voice);
         if (!mySortedMap.containsKey(myScoreEntry)) {
           NoteVelocity myNoteVelocity = new NoteVelocity();
-          myNoteVelocity.myNote = myEntry.getValue();
+          myNoteVelocity.note = myEntry.getValue();
           mySortedMap.put(myScoreEntry, myNoteVelocity);
         }
       }
@@ -81,7 +81,7 @@ enum MonoAudit {
       // myAttributes.myColor = new Color(rgb, rgb, rgb);
       // myAttributes.myPlayback = new Playback(vel);
       Torrent myTorrent = new Torrent(myAttributes);
-      myTorrent.list.add(myEntry.getValue().myNote);
+      myTorrent.list.add(myEntry.getValue().note);
       myScore.voices.get(myEntry.getKey().voice()).navigableMap.put(myEntry.getKey().ticks(), myTorrent);
     }
     System.out.println(myScore.allNotes().count());

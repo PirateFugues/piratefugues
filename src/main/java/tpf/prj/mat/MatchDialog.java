@@ -75,10 +75,10 @@ public class MatchDialog {
       plugin = Plugin.Editor;
     // ---
     jDialog = new JDialog(null, Dialog.ModalityType.APPLICATION_MODAL);
-    myHeader = matchList.getTitle() + " [" + matchList.myVector.size() + " found]";
+    myHeader = matchList.getTitle() + " [" + matchList.collection.size() + " found]";
     jDialog.setTitle(myHeader);
     jDialog.setIconImage(ComponentFactory.getIcon("icon32/sonic.png").getImage());
-    jList = new JList<>(new Vector<>(matchList.myVector));
+    jList = new JList<>(new Vector<>(matchList.collection));
     jList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
     jList.addListSelectionListener(myListSelectionEvent -> {
       if (!myListSelectionEvent.getValueIsAdjusting())

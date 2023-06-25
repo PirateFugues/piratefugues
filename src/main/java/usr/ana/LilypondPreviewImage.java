@@ -16,7 +16,7 @@ import tpf.utl.ext.Lilypond;
  * title and comment are dropped by invoking the command line option:
  * -dinclude-book-title-preview=#f */
 class LilypondPreviewImage {
-  final File myPreviewPng;
+  final File previewPng;
 
   public LilypondPreviewImage(String myTitle, Score myScore, ExportOptions myExportOptions) throws Exception {
     File myDirectory = LocalStatic.dumpOf(getClass());
@@ -31,21 +31,21 @@ class LilypondPreviewImage {
     myLilypond.png = true;
     myLilypond.preview = true;
     myLilypond.compile();
-    myPreviewPng = new File(myDirectory, myTitle + ".preview.png");
-    if (!myPreviewPng.exists())
-      throw new RuntimeException("missing " + myPreviewPng);
+    previewPng = new File(myDirectory, myTitle + ".preview.png");
+    if (!previewPng.exists())
+      throw new RuntimeException("missing " + previewPng);
   }
 
   public boolean moveToFile(File myFile) {
     // System.out.println(image);
     // System.out.println(" \\- " + myFile);
     myFile.delete();
-    boolean myBoolean = myPreviewPng.renameTo(myFile);
+    boolean myBoolean = previewPng.renameTo(myFile);
     return myBoolean;
   }
 
   public File moveTo(File myDirectory) {
-    File myFile = new File(myDirectory, myPreviewPng.getName());
+    File myFile = new File(myDirectory, previewPng.getName());
     boolean myBoolean = moveToFile(myFile);
     return myBoolean ? myFile : null;
   }

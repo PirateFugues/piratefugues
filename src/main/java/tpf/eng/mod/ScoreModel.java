@@ -377,7 +377,7 @@ public class ScoreModel {
           repertoire, getDiatonicVariations(false), //
           inlayBuilder.variationSet.contains(Variation.SWAP45));
       for (VoiceModel myVoiceModel : voiceModelList)
-        if (myVoiceModel.myInlayMap.isEmpty())
+        if (myVoiceModel.inlayMap.isEmpty())
           myRepertoireModel.factor(myVoiceModel.voice); // this flattens
       // TODO TPF need to find if repertoire has structural change => InlayBuilder has to reset!
       refreshTangents();

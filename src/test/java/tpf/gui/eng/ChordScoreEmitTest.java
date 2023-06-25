@@ -8,11 +8,12 @@ import tpf.mid.cho.ChordScoreEmit;
 import tpf.mid.seq.MidiCompiler;
 import tpf.mid.vst.PianoteqPreset;
 
-class ChordScoreEmitTest {
+enum ChordScoreEmitTest {
+  ;
   public static void main(String[] args) {
-    Score myScore = ScoreIO.read(Tag.findByTitle("bwv0848_2"));
-    Score myScoreC = ChordScoreEmit.neutralize(myScore, PianoteqPreset.getInstance().createChordScore(), 80);
+    Score score = ScoreIO.read(Tag.findByTitle("bwv0848_2"));
+    Score scoreC = ChordScoreEmit.neutralize(score, PianoteqPreset.getInstance().createChordScore(), 80);
     // reduction(myScore, new BalancedChordScore(2, 0), 80);
-    MidiCompiler.play(myScoreC, 40, myScoreC.ticks());
+    MidiCompiler.play(scoreC, 40, scoreC.ticks());
   }
 }

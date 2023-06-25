@@ -37,7 +37,7 @@ class TangentsEvolution {
   // ---
   final Score mySrc;
   final Score myDst;
-  final ScoreModel myScoreModel;
+  final ScoreModel scoreModel;
   final int measure;
   final int mInView;
   final int steps;
@@ -45,9 +45,9 @@ class TangentsEvolution {
   TangentsEvolution(final Tag tag, Score mySrc, Score myDst, KeyMode keyMode, int mInView) {
     this.mySrc = mySrc;
     this.myDst = myDst;
-    myScoreModel = new ScoreModel(new Manager(), myDst, Condition.scoremodelDefault);
+    scoreModel = new ScoreModel(new Manager(), myDst, Condition.scoremodelDefault);
     // myScoreModel.myKeyMode = myKeyMode;
-    myScoreModel.flattenPolicy = FlattenPolicy.mutual;
+    scoreModel.flattenPolicy = FlattenPolicy.mutual;
     measure = mySrc.measure();
     this.mInView = mInView;
     steps = (mInView - 2) * measure;
@@ -88,11 +88,11 @@ class TangentsEvolution {
       {
         int voice = 0;
         for (Voice myVoice : mySrc.voices) {
-          Note myNote = myVoice.getNote(ticks, true);
-          if (myNote != null) {
-            VoiceModel myVoiceModel = myScoreModel.voiceModelList.get(voice);
-            if (myVoiceModel.installNote(ticks, myNote)) { // , myAttributes
-              myScoreModel.flatten(myVoiceModel.voice);
+          Note note = myVoice.getNote(ticks, true);
+          if (note != null) {
+            VoiceModel myVoiceModel = scoreModel.voiceModelList.get(voice);
+            if (myVoiceModel.installNote(ticks, note)) { // , myAttributes
+              scoreModel.flatten(myVoiceModel.voice);
               mySet.add(voice);
             }
           }
@@ -105,10 +105,10 @@ class TangentsEvolution {
         if (mySet.contains(voice)) {
           int last = myVoice.ticks();
           if (0 < last) {
-            Entry<Integer, Torrent> myEntry = mySrc.voices.get(voice).getEntryOver(last);
-            if (myEntry != null) {
-              Torrent myTorrent = myEntry.getValue();
-              int begin = myTorrent.getIndexOfNoteAt(last - myEntry.getKey(), true);
+            Entry<Integer, Torrent> entry = mySrc.voices.get(voice).getEntryOver(last);
+            if (entry != null) {
+              Torrent myTorrent = entry.getValue();
+              int begin = myTorrent.getIndexOfNoteAt(last - entry.getKey(), true);
               if (0 <= begin) {
                 List<Note> myList = myTorrent.list.subList(begin, myTorrent.list.size());
                 // System.out.println("index " + index);
@@ -134,8 +134,8 @@ class TangentsEvolution {
                   max = Math.max(cmp, max);
                 }
                 if (0 < max) {
-                  VoiceModel myVoiceModel = myScoreModel.voiceModelList.get(voice);
-                  myVoiceModel.installTorrent(last, Torrent.from(myList.subList(0, max))); // , myInserted
+                  VoiceModel voiceModel = scoreModel.voiceModelList.get(voice);
+                  voiceModel.installTorrent(last, Torrent.from(myList.subList(0, max))); // , myInserted
                 }
               }
             }
@@ -182,7 +182,7 @@ class TangentsEvolution {
   }
 
   public void goodBye() {
-    myScoreModel.destroy();
+    scoreModel.destroy();
   }
 
   public static TangentsEvolution create(Tag tag, KeyMode keyMode, int asd) {
@@ -191,12 +191,12 @@ class TangentsEvolution {
 
   public static void main(String[] args) {
     Tag tag = Tag.findByTitle("choral262j");
-    KeyMode myKeyMode = KeyMode.Ionian;
+    KeyMode keyMode = KeyMode.Ionian;
     // ---
-    Score myScore = ScoreIO.read(tag);
-    Score myCopy = ScoreIO.read(tag);
-    TangentsEvolution myTangentsEvolution = new TangentsEvolution(tag, myScore, myCopy, myKeyMode, 4);
-    myTangentsEvolution.compile();
-    myTangentsEvolution.goodBye();
+    Score score = ScoreIO.read(tag);
+    Score copy = ScoreIO.read(tag);
+    TangentsEvolution tangentsEvolution = new TangentsEvolution(tag, score, copy, keyMode, 4);
+    tangentsEvolution.compile();
+    tangentsEvolution.goodBye();
   }
 }

@@ -19,15 +19,15 @@ enum VideoConcat {
 
   static void frames(String myTitle) {
     // File myFileA = ;
-    List<File> myList = new LinkedList<>();
-    myList.addAll(Arrays.asList(new File(root, myTitle + "a").listFiles()));
-    myList.addAll(Arrays.asList(new File(root, myTitle + "b").listFiles()));
+    List<File> list = new LinkedList<>();
+    list.addAll(Arrays.asList(new File(root, myTitle + "a").listFiles()));
+    list.addAll(Arrays.asList(new File(root, myTitle + "b").listFiles()));
     // myList.addAll(Arrays.asList(new File(root, myTitle + "c").listFiles()));
     // ---
     File myDirectory = new File(root, myTitle);
     myDirectory.mkdir();
     int count = 0;
-    for (File myFile : myList) {
+    for (File myFile : list) {
       File myDest = new File(myDirectory, String.format("t%06d.png", count));
       try {
         FileUtils.copyFileIfDifferent(myFile, myDest);
@@ -40,14 +40,14 @@ enum VideoConcat {
   }
 
   static void scoreConcat(String myTitle) {
-    Tag myT0 = Tag.findByTitle(myTitle + "a");
-    Tag myT1 = Tag.findByTitle(myTitle + "b");
-    System.out.println(myT0);
-    System.out.println(myT1);
-    Score myScore = ScoreIO.read(myT0);
-    myScore.appendScore(ScoreIO.read(myT1));
-    Musedata myMusedata = Musedatas.of("user_SchemellisStage");
-    System.out.println(myMusedata);
-    ScoreIO.write(new File(myMusedata.directory, myTitle + "c.nvm"), myScore);
+    Tag tag0 = Tag.findByTitle(myTitle + "a");
+    Tag tag1 = Tag.findByTitle(myTitle + "b");
+    System.out.println(tag0);
+    System.out.println(tag1);
+    Score score = ScoreIO.read(tag0);
+    score.appendScore(ScoreIO.read(tag1));
+    Musedata musedata = Musedatas.of("user_SchemellisStage");
+    System.out.println(musedata);
+    ScoreIO.write(new File(musedata.directory, myTitle + "c.nvm"), score);
   }
 }

@@ -58,7 +58,7 @@ class TowerEvolution {
   final Score myMaster;
   final ScoreArray myMasterArray;
   final Score myScore;
-  final ScoreModel myScoreModel;
+  final ScoreModel scoreModel;
   AbstractFrame myAbstractFrame;
   int ticks_unit;
   // ---
@@ -76,11 +76,11 @@ class TowerEvolution {
     myMasterArray = ScoreArrays.create(myMaster);
     myScore = ScoreIO.read(tag);
     myScore.triad.clear();
-    myScoreModel = new ScoreModel(new Manager(), myScore, Condition.scoremodelDefault);
-    System.out.println(myScoreModel.getNaturSet());
-    System.out.println(myScoreModel.keyModeSet);
-    myScoreModel.towerBuilder.conditionSet.remove(Condition.Handling);
-    System.out.println(myScoreModel.towerBuilder.conditionSet);
+    scoreModel = new ScoreModel(new Manager(), myScore, Condition.scoremodelDefault);
+    System.out.println(scoreModel.getNaturSet());
+    System.out.println(scoreModel.keyModeSet);
+    scoreModel.towerBuilder.conditionSet.remove(Condition.Handling);
+    System.out.println(scoreModel.towerBuilder.conditionSet);
   }
 
   void init() {
@@ -88,15 +88,15 @@ class TowerEvolution {
     // Canon myCanon = Canon.load("ComposerBach");
     // Canon myCanon = Canon.load("Voices4Medium");
     // Canon myCanon = Canon.load("Voices4Tiny");
-    myScoreModel.musedataSet.addAll(myCanon.musedataSet);
+    scoreModel.musedataSet.addAll(myCanon.musedataSet);
     // System.out.println();
     if (Conditioner.getInstance().isEmpty())
-      Conditioner.quickStaticBuild(EnumSet.allOf(KeyMode.class), myScoreModel.getNaturSet(), myScoreModel.musedataSet);
+      Conditioner.quickStaticBuild(EnumSet.allOf(KeyMode.class), scoreModel.getNaturSet(), scoreModel.musedataSet);
     // ---
     final int voices = myScore.voices();
-    myScoreModel.setBlank(8);
-    myScoreModel.towerBuilder.voiceSpice.setVoiceBlock(0, true);
-    myScoreModel.towerBuilder.voiceSpice.setVoiceBlock(voices - 1, true);
+    scoreModel.setBlank(8);
+    scoreModel.towerBuilder.voiceSpice.setVoiceBlock(0, true);
+    scoreModel.towerBuilder.voiceSpice.setVoiceBlock(voices - 1, true);
     for (int voice : new int[] { 1 }) { // 1, 2
       for (int ticks : IntRange.positive(myMasterArray.ticks())) {
         Pitch myPitch = myMasterArray.getPitch(voice, ticks);
@@ -105,28 +105,28 @@ class TowerEvolution {
         }
       }
     }
-    myScoreModel.towerBuilder.manualSpice.extraTicks.addAll( //
+    scoreModel.towerBuilder.manualSpice.extraTicks.addAll( //
         new IntRange(myScore.entry().get(), myScore.ticks()).stream() //
             .filter(myInt -> myInt % 2 == 0) //
             .boxed() //
             .collect(Collectors.toList()));
-    myScoreModel.towerBuilder.manualSpice.extraTicks.addAll(myMasterArray.getAlts(0, myMasterArray.ticks()));
+    scoreModel.towerBuilder.manualSpice.extraTicks.addAll(myMasterArray.getAlts(0, myMasterArray.ticks()));
     // myScoreModel.myTowerBuilder.abort_on = 1000;
     // for (int voice : new int[] { 1, 2 }) {
     for (int voice : new IntRange(1, voices - 1)) {
       PitchRange myPitchRange = myScore.voices.get(voice).getPitchRange().get();
       myScore.voices.get(voice).clear();
-      myScoreModel.voiceModelList.get(voice).pitchRange = myPitchRange;
+      scoreModel.voiceModelList.get(voice).pitchRange = myPitchRange;
     }
     // ---
-    myScoreModel.displayConfiguration.noteFlavor = NoteFlavor.MODERN;
-    myScoreModel.displayConfiguration.beamDepth = 0;
-    myScoreModel.displayConfiguration.stemHeight = 5;
-    myScoreModel.displayConfiguration.beamSlopeDamping = 5;
+    scoreModel.displayConfiguration.noteFlavor = NoteFlavor.MODERN;
+    scoreModel.displayConfiguration.beamDepth = 0;
+    scoreModel.displayConfiguration.stemHeight = 5;
+    scoreModel.displayConfiguration.beamSlopeDamping = 5;
     // ---
-    myScoreModel.displayConfiguration.colorSaturation = 10;
-    myScoreModel.displayConfiguration.colorValue = 5;
-    myScoreModel.displayConfiguration.colorGradient = 7;
+    scoreModel.displayConfiguration.colorSaturation = 10;
+    scoreModel.displayConfiguration.colorValue = 5;
+    scoreModel.displayConfiguration.colorGradient = 7;
     // ---
     LyricsFont myLyricsFont;
     // myLyricsFont = LyricsFont.valueOf("Breitkopf Fraktur");
@@ -135,16 +135,16 @@ class TowerEvolution {
     myLyricsFont = LyricsFonts.valueOf("Sevillana");
     // myLyricsFont = LyricsFont.valueOf("Lobster Two");
     // myLyricsFont = LyricsFont.valueOf("Grand Hotel");
-    myScoreModel.displayConfiguration.lyricsFont = myLyricsFont;
+    scoreModel.displayConfiguration.lyricsFont = myLyricsFont;
     // myScoreModel.myDisplayConfiguration.lyricsMagnify = 2;
     // myScoreModel.myIvoryProgression.setDeltaIvoryList(IvoryProgression.empty);
     // myScoreModel.myIvoryProgression.setDeltaIvoryList(IvoryProgression.sekunde_bi);
-    myScoreModel.ivoryProgression.setDeltaIvoryList(IvoryProgression.terz_bi);
+    scoreModel.ivoryProgression.setDeltaIvoryList(IvoryProgression.terz_bi);
     // myScoreModel.myIvoryProgression.setDeltaIvoryList(IvoryProgression.quarte_bi);
     // ---
-    myScoreModel.displayConfiguration.extension = false;
+    scoreModel.displayConfiguration.extension = false;
     // ---
-    myAbstractFrame = WindowType.customizedFrame("edit", myScoreModel, EnumSet.of(Plugin.Tower));
+    myAbstractFrame = WindowType.customizedFrame("edit", scoreModel, EnumSet.of(Plugin.Tower));
     final int zoom = 3;
     myAbstractFrame.setZoom(zoom);
     ticks_unit = ScorePlugin.getTicks_unit(zoom, myScore.measure());
@@ -154,27 +154,27 @@ class TowerEvolution {
   }
 
   List<File> process(int mouse_ticks) {
-    myScoreModel.towerBuilder.limit_ticks = Math.min(mouse_ticks + 4 * myScore.measure(), myScore.ticks());
+    scoreModel.towerBuilder.limit_ticks = Math.min(mouse_ticks + 4 * myScore.measure(), myScore.ticks());
     ScoreArray myScoreArray = ScoreArrays.create(myScore);
     myScoreArray = myMasterArray.extract(0, mouse_ticks).concat(myScoreArray.extract(mouse_ticks, myScoreArray.ticks()));
     new ScoreMerge(myScoreArray).updateVoices(myScore);
-    myScoreModel.fireChange(0, myScore.ticks());
+    scoreModel.fireChange(0, myScore.ticks());
     // ---
     // this usually is ... -1
     final int start = Math.max(myScore.entry().get(), mouse_ticks - 1); // - 1
     System.out.println("START " + start);
-    myScoreModel.towerBuilder.abort_on = 15000;
-    myScoreModel.towerBuilder.blockForward(start, null);
-    if (myScoreModel.towerBuilder.canStepForward()) {
+    scoreModel.towerBuilder.abort_on = 15000;
+    scoreModel.towerBuilder.blockForward(start, null);
+    if (scoreModel.towerBuilder.canStepForward()) {
       try {
-        Tower myTower = myScoreModel.towerBuilder.stack_peek();
+        Tower myTower = scoreModel.towerBuilder.stack_peek();
         RatingResult myRatingResult = myTower.ratingMap.get(Rating.VoiceCoverage);
         int length = myRatingResult.length;
         myRatingResult.selection_end = Math.min(250, length);
         myTower.ratingChanged();
         myTower.stackBuilder.stack_push(myTower.createFromFilter());
-        myScoreModel.towerBuilder.abort_on = 32000;
-        myScoreModel.towerBuilder.blockForward(Integer.MIN_VALUE, null);
+        scoreModel.towerBuilder.abort_on = 32000;
+        scoreModel.towerBuilder.blockForward(Integer.MIN_VALUE, null);
       } catch (Exception exception) {
         exception.printStackTrace();
       }
@@ -184,8 +184,8 @@ class TowerEvolution {
     Tower myTower = null;
     List<ScoreArray> myList = null;
     {
-      if (!myScoreModel.towerModel.myTowerMap.isEmpty()) {
-        myTower = myScoreModel.towerModel.getTowerOver(start);
+      if (!scoreModel.towerModel.myTowerMap.isEmpty()) {
+        myTower = scoreModel.towerModel.getTowerOver(start);
         // myTower = myScoreModel.myTowerBuilder.myStack_peek();
         myList = new ArrayList<>(myTower.ratingMap.get(Rating.VoiceCoverage).list);
         int size = myList.size();
@@ -204,14 +204,14 @@ class TowerEvolution {
           for (int voice : IntRange.positive(myMaster.voices()))
             myScore.voices.get(voice).motif.putAll(myMaster.voices.get(voice).motif);
           // myScoreModel.requestTickedRepaint();
-          myScoreModel.towerModel.install(myTower);
+          scoreModel.towerModel.install(myTower);
           // ---
-          Repertoire myRepertoire = myScore.getRepertoire();
-          RepertoireModel myRepertoireModel = new RepertoireModel(myRepertoire, myScoreModel.getDiatonicVariations(false),
-              myScoreModel.inlayBuilder.variationSet.contains(Variation.SWAP45));
-          for (VoiceModel myVoiceModel : myScoreModel.voiceModelList)
-            if (myVoiceModel.myInlayMap.isEmpty())
-              myRepertoireModel.factor(myVoiceModel.voice); // this flattens
+          Repertoire repertoire = myScore.getRepertoire();
+          RepertoireModel repertoireModel = new RepertoireModel(repertoire, scoreModel.getDiatonicVariations(false),
+              scoreModel.inlayBuilder.variationSet.contains(Variation.SWAP45));
+          for (VoiceModel voiceModel : scoreModel.voiceModelList)
+            if (voiceModel.inlayMap.isEmpty())
+              repertoireModel.factor(voiceModel.voice); // this flattens
         }
       } catch (Exception exception) {
         exception.printStackTrace();
@@ -230,11 +230,11 @@ class TowerEvolution {
       System.out.println(file.getName());
     }
     if (myTower != null) {
-      myScoreModel.towerBuilder.stepBack();
-      myScoreModel.towerBuilder.stepBack();
-      myScoreModel.towerBuilder.stepBack();
-      myScoreModel.towerBuilder.stepBack();
-      myScoreModel.towerModel.deinstall(myTower);
+      scoreModel.towerBuilder.stepBack();
+      scoreModel.towerBuilder.stepBack();
+      scoreModel.towerBuilder.stepBack();
+      scoreModel.towerBuilder.stepBack();
+      scoreModel.towerModel.deinstall(myTower);
       // System.out.println("ISEMPTY ? == TRUE == " + myScoreModel.myTowerModel.isEmpty());
     }
     return myReturn;
@@ -256,7 +256,7 @@ class TowerEvolution {
   }
 
   void shutdown() {
-    myScoreModel.destroy();
+    scoreModel.destroy();
   }
 
   public static void main(String[] args) {

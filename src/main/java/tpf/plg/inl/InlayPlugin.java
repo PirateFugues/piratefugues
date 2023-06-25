@@ -148,7 +148,7 @@ public class InlayPlugin extends ConditionPlugin {
   protected boolean canSwitch_protected() {
     boolean myBoolean = true;
     for (VoiceModel voiceModel : scoreModel.voiceModelList)
-      myBoolean &= voiceModel.myInlayMap.isEmpty();
+      myBoolean &= voiceModel.inlayMap.isEmpty();
     return myBoolean;
   }
 }

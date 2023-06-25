@@ -15,9 +15,9 @@ class RepertoireTest {
     Repertoire repertoire = score.getRepertoire();
     repertoire.print();
     repertoire.factor(score.voices.get(0));
-    for (Entry<Integer, Torrent> myEntry : score.voices.get(0).navigableMap.entrySet()) {
-      Torrent myTorrent = myEntry.getValue();
-      System.out.println(myEntry.getKey() + "\t" + myTorrent.attributes.getIndex() + "\t" + myTorrent.list);
+    for (Entry<Integer, Torrent> entry : score.voices.get(0).navigableMap.entrySet()) {
+      Torrent myTorrent = entry.getValue();
+      System.out.println(entry.getKey() + "\t" + myTorrent.attributes.getIndex() + "\t" + myTorrent.list);
     }
   }
 }
