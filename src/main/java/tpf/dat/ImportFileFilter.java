@@ -16,7 +16,7 @@ public class ImportFileFilter extends FileFilter implements java.io.FileFilter {
   private static final Map<String, Encoding> MAP = new HashMap<>();
   static {
     for (Encoding encoding : Encoding.IMPORTABLE)
-      MAP.put(encoding.appendix, encoding);
+      encoding.extensions().stream().forEach(extension -> MAP.put(extension, encoding));
     MAP.put("midi", Encoding.MIDI);
   }
 

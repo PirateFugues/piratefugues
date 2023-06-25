@@ -97,7 +97,7 @@ public final class GitTagModel extends SaveableTagModel {
   }
 
   private File getGitScoreFile() {
-    return new File(GitTagModels.getGitDirectory(sourceTag), sourceTag.title + "." + Encoding.NATIVE.appendix);
+    return new File(GitTagModels.getGitDirectory(sourceTag), sourceTag.title + "." + Encoding.NATIVE.extension());
   }
 
   public void gitManifest() {

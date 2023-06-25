@@ -3,10 +3,13 @@ package tpf.enc;
 
 import java.io.File;
 import java.util.EnumSet;
+import java.util.List;
 import java.util.Set;
+import java.util.stream.Stream;
 
 import javax.swing.ImageIcon;
 
+import ch.alpine.tensor.ext.Integers;
 import eng.gui.ComponentFactory;
 import tpf.dep.Score;
 
@@ -29,7 +32,7 @@ public enum Encoding {
   MUSIC_XML(new MusicXmlFormat(), "xml"), //
   /** {@link MidiFormat} assigns each voice to a separate channel
    * the score database contains at least 148 scores in midi format */
-  MIDI(new MidiFormat(), "mid"), //
+  MIDI(new MidiFormat(), "mid", "midi"), //
   /** ScriptHumdrum
    * the score database contains at least 472 scores in kern format */
   KERN(new KernFormat(), "krn"), //
@@ -40,20 +43,19 @@ public enum Encoding {
   /** {@link MatlabFormat} is intended for bulk statistical analysis */
   MATLAB(new MatlabFormat(), "m"),
   /** {@link ZipFormat} bundles several other {@link AbstractFormat}s into a zip file */
-  ZIP(new ZipFormat(), "zip"), //
-  ;
+  ZIP(new ZipFormat(), "zip");
 
-  // ---
   public static final Set<Encoding> EXPORTABLE = EnumSet.of(MUSIC_MXL, MUSIC_XML, MIDI, LILYPOND, HTML, MATLAB, ZIP);
   public static final Set<Encoding> IMPORTABLE = EnumSet.of(NATIVE, MUSEDATA, STAGE1, STAGE2, MUSIC_MXL, MUSIC_XML, MIDI, KERN);
   // ---
   private final AbstractFormat abstractFormat;
-  public final String appendix;
+  private final List<String> extensions;
   public final ImageIcon imageIcon = ComponentFactory.getIcon("format" + File.separator + "icon." + name().toLowerCase() + ".png");
 
-  private Encoding(AbstractFormat abstractFormat, String appendix) {
+  private Encoding(AbstractFormat abstractFormat, String... extension) {
     this.abstractFormat = abstractFormat;
-    this.appendix = appendix.toLowerCase();
+    extensions = Stream.of(extension).toList();
+    Integers.requireLessEquals(1, extensions.size());
   }
 
   /** @param file is complete filename
@@ -65,7 +67,7 @@ public enum Encoding {
   }
 
   public final File getFile(File directory, String title) {
-    return new File(directory, title + (appendix.isEmpty() ? "" : '.' + appendix));
+    return new File(directory, title + (extensions.isEmpty() ? "" : '.' + extension()));
   }
 
   public File putScore(File directory, String title, Score score, ExportOptions exportOptions) {
@@ -101,5 +103,15 @@ public enum Encoding {
 
   public boolean hasKeyModeDatabaseRequest() {
     return abstractFormat instanceof KeyModeDatabaseRequest;
+  }
+
+  /** @return preferred extension for encoding */
+  public String extension() {
+    return extensions.get(0);
+  }
+
+  /** @return immutable list */
+  public List<String> extensions() {
+    return extensions;
   }
 }

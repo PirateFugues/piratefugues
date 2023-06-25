@@ -23,28 +23,6 @@ public final class Composer {
   private ImageIcon imageIcon = ComponentFactory.ICON_NULL;
   private final List<Musedata> list;
 
-  public final String getName() {
-    return directory.getName();
-  }
-
-  @Override
-  public String toString() {
-    return getName();
-  }
-
-  public String getFullname() {
-    return fullname;
-  }
-
-  public ImageIcon getImageIcon() {
-    return imageIcon;
-  }
-
-  /** unmodifiable */
-  public List<Musedata> getList() {
-    return list;
-  }
-
   Composer(File directory) {
     this.directory = directory;
     {
@@ -70,5 +48,27 @@ public final class Composer {
     list = Collections.unmodifiableList(Musedatas.allValues().stream() //
         .filter(musedata -> musedata.directory.getParentFile().equals(directory)) //
         .collect(Collectors.toList()));
+  }
+
+  public final String getName() {
+    return directory.getName();
+  }
+
+  @Override
+  public String toString() {
+    return getName();
+  }
+
+  public String getFullname() {
+    return fullname;
+  }
+
+  public ImageIcon getImageIcon() {
+    return imageIcon;
+  }
+
+  /** unmodifiable */
+  public List<Musedata> getList() {
+    return list;
   }
 }
