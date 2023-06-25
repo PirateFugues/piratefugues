@@ -33,15 +33,15 @@ abstract class StageReader extends AbstractFormat implements KeyModeDatabaseRequ
     SortedSet<Integer> setType = new TreeSet<>();
     Set<Integer> setMeasure = new HashSet<>();
     Set<Integer> setQuarter = new HashSet<>();
-    UniqueValue<String> uniqueMeter = new UniqueValue<>();
+    UniqueValue<String> uniqueMeter = UniqueValue.empty();
     SortedMap<File, StageHeader> headers = new TreeMap<>();
     // ---
     for (File myFile : new TreeSet<>(Arrays.asList(directory.listFiles((myFile, myString) -> myString.matches("\\d\\d"))))) {
       StageHeader stageHeader = getHeader(myFile);
       score.comment = stageHeader.comment;
       setType.addAll(stageHeader.type);
-      setQuarter.add(stageHeader.quarter.get());
-      uniqueMeter.set(stageHeader.meter.get());
+      setQuarter.add(stageHeader.quarter.orElseThrow());
+      uniqueMeter.set(stageHeader.meter.orElseThrow());
       setMeasure.add(stageHeader.getMeasure());
       headers.put(myFile, stageHeader);
     }
@@ -50,7 +50,7 @@ abstract class StageReader extends AbstractFormat implements KeyModeDatabaseRequ
     score.keySignature = KeySignature.fromType(setType.first());
     int measure = IntegerMath.lcm(setMeasure); // this ... is ... Stanford!
     score.quarter = IntegerMath.lcm(setQuarter);
-    score.division = Divisions.best(score.quarter, measure, uniqueMeter.get());
+    score.division = Divisions.best(score.quarter, measure, uniqueMeter.orElseThrow());
     // ---
     getContent(score, headers);
     new TimescalePacker(score, true).pack();

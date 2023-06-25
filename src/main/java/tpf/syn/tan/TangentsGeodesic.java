@@ -32,7 +32,7 @@ public class TangentsGeodesic {
         boolean myBoolean = true;
         if (next != null && maxWidth != null && glueRight && maxWidth < torrent.ticks()) {
           Note myRight = torrent.getNote(maxWidth, false);
-          myBoolean &= next.getValue().first().getTone().ivory().ivory() == myRight.getTone().ivory().ivory();
+          myBoolean &= next.getValue().first().tone().ivory().ivory() == myRight.tone().ivory().ivory();
         }
         if (myBoolean) {
           Torrent clone = maxWidth == null ? torrent.cloneTorrent() : torrent.cloneUntil(maxWidth);

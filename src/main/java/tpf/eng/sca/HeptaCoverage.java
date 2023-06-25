@@ -36,7 +36,7 @@ public class HeptaCoverage {
     for (Entry<ScoreEntry, Note> entry : ScoreOps.getNoteEntries(score).entrySet()) { // over all notes
       final int ticks = entry.getKey().ticks();
       final Note myNote = entry.getValue();
-      Tone myTone = myNote.getTone();
+      Tone myTone = myNote.tone();
       myMap.put(myTone.diatone, myTone);
       if (myMap.size() == 7) {
         Hepta myHepta = Hepta.from(myMap.values());
@@ -76,7 +76,7 @@ public class HeptaCoverage {
       if (entry == null)
         break;
       final int end = entry.getKey().ticks();
-      if (!hepta.containsTone(entry.getValue().getTone())) {
+      if (!hepta.containsTone(entry.getValue().tone())) {
         min = end;
         break;
       }

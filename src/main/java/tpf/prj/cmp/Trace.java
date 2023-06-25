@@ -31,7 +31,7 @@ class Trace {
     for (int index : IntRange.positive(length)) {
       Note myPost = list.get(index + 1);
       int ticks = myAnte.getTicks(); // 1, 2, ...
-      int delta = PitchFlow.delta2Flow.get(myPost.getTone().pitch - myAnte.getTone().pitch).ordinal(); // 0, ..., 27
+      int delta = PitchFlow.delta2Flow.get(myPost.tone().pitch - myAnte.tone().pitch).ordinal(); // 0, ..., 27
       // ---
       byteBuffer.put((byte) ticks);
       byteBuffer.put((byte) delta);

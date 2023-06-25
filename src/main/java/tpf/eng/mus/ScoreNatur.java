@@ -58,7 +58,7 @@ public class ScoreNatur {
           Note note = voice.getNote(ticks, false);
           if (note != null) {
             FiguredBass figuredBass = entry.getValue();
-            FiguredTones figuredTones = new FiguredTones(keySignature, note.getTone());
+            FiguredTones figuredTones = new FiguredTones(keySignature, note.tone());
             Set<Natur> set = navigableMap.get(ticks);
             for (Figure figure : figuredBass.figures())
               set.add(Natur.fromPitch(figuredTones.getTone(figure).pitch));

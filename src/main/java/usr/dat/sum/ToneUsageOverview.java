@@ -36,7 +36,7 @@ class DiatonicEntry {
   }
 
   void increment(Note myNote) {
-    Tone myTone = myNote.getTone().getMod12();
+    Tone myTone = myNote.tone().getMod12();
     map.put(myTone, map.get(myTone) + 1);
   }
 }

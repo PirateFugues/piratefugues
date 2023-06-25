@@ -114,7 +114,7 @@ public class ChordFilterRow extends ChordRow {
       int defaultChannel = HcSvntDracones.getVirtualStudio().getDefaultChannel();
       for (Voice voice : score.voices) {
         Torrent torrent = voice.navigableMap.get(0);
-        scoreModel.playbackModel.playLive(torrent.first().getTone().pitch, torrent.attributes.velocity, defaultChannel);
+        scoreModel.playbackModel.playLive(torrent.first().tone().pitch, torrent.attributes.velocity, defaultChannel);
       }
       break;
     }
@@ -144,7 +144,7 @@ public class ChordFilterRow extends ChordRow {
                   FiguredBass figuredBass = voice.fbass.get(ticks);
                   Note note = voice.getNote(ticks, false);
                   if (note != null) {
-                    FiguredTones figuredTones = new FiguredTones(score.keySignature, note.getTone());
+                    FiguredTones figuredTones = new FiguredTones(score.keySignature, note.tone());
                     for (Figure figure : figuredBass.figures())
                       set.add(Natur.fromPitch(figuredTones.getTone(figure).pitch));
                     // System.out.println(mySet);

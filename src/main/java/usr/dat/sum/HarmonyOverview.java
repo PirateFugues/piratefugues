@@ -99,7 +99,7 @@ public class HarmonyOverview extends CommonOverviewHtml {
           for (NavigableMap<Integer, Note> myNavigableMap2 : myCollection)
             for (Entry<Integer, Note> myEntry : myNavigableMap2.subMap(ticks, ticks + measure).entrySet()) {
               Note myNote = myEntry.getValue();
-              myOrdinals.add(myNote.getTone().getMod12());
+              myOrdinals.add(myNote.tone().getMod12());
             }
           for (Tone myTone : QuintenZirkel.tones()) {
             if (myOrdinals.contains(myTone))

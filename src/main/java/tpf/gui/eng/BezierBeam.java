@@ -42,7 +42,7 @@ final class BezierBeam extends PrintedBeam {
     int ticks = 0;
     for (Note note : list) {
       doman.add(cix_offset + ticks * ticks_unit);
-      curve.add(renderAttributes.locationY(note.getTone().ivory().ivory()) - stem_height);
+      curve.add(renderAttributes.locationY(note.tone().ivory().ivory()) - stem_height);
       ticks += note.getTicks();
     }
     int samples = (doman.size() - 1) * insert + 1;
@@ -54,7 +54,7 @@ final class BezierBeam extends PrintedBeam {
       int index = 0;
       int shift = 0;
       for (Note note : list) {
-        int target = ivory_zero - (note.getTone().ivory().ivory() * ivory_unit + stem_height);
+        int target = ivory_zero - (note.tone().ivory().ivory() * ivory_unit + stem_height);
         shift = Math.max(shift, (int) (Math.round(curve.get(index)) - target) * sign);
         ticks += note.getTicks();
         index += insert;

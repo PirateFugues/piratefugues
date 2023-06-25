@@ -40,20 +40,20 @@ public class ScoreJoint1 extends ScoreJoint {
         Note myNote = myEntry.getValue();
         if (myPrev != null) {
           if (myPrev.getKey() + myPrev.getValue().getTicks() < ticks) {
-            map.get(myPrev.getKey() + myPrev.getValue().getTicks()).add(Relation.kill(myPrev.getValue().getTone().pitch));
-            map.get(ticks).add(Relation.live(myNote.getTone().pitch));
+            map.get(myPrev.getKey() + myPrev.getValue().getTicks()).add(Relation.kill(myPrev.getValue().tone().pitch));
+            map.get(ticks).add(Relation.live(myNote.tone().pitch));
           } else {
-            int pitch = myPrev.getValue().getTone().pitch;
-            map.get(ticks).add(Relation.jump(pitch, myNote.getTone().pitch - pitch));
+            int pitch = myPrev.getValue().tone().pitch;
+            map.get(ticks).add(Relation.jump(pitch, myNote.tone().pitch - pitch));
           }
         } else
-          map.get(ticks).add(Relation.live(myNote.getTone().pitch));
+          map.get(ticks).add(Relation.live(myNote.tone().pitch));
         for (int immed : navigableSet.subSet(ticks + 1, ticks + myNote.getTicks()))
-          map.get(immed).add(Relation.hold(myNote.getTone().pitch));
+          map.get(immed).add(Relation.hold(myNote.tone().pitch));
         myPrev = myEntry;
       }
       if (myPrev != null)
-        map.get(myPrev.getKey() + myPrev.getValue().getTicks()).add(Relation.kill(myPrev.getValue().getTone().pitch));
+        map.get(myPrev.getKey() + myPrev.getValue().getTicks()).add(Relation.kill(myPrev.getValue().tone().pitch));
     }
     ScoreJoint1 scoreJoint1 = new ScoreJoint1();
     for (Entry<Integer, List<Relation>> myEntry : map.entrySet())

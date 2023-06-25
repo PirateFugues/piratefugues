@@ -104,7 +104,7 @@ public class FiguredBassRow extends TickedRow {
       if (myNote == null) {
         stream = figuredBass.figuresReversed().stream().map(Figure::toString);
       } else {
-        FiguredTones figuredTones = new FiguredTones(voiceModel.scoreModel.myScore.keySignature, myNote.getTone());
+        FiguredTones figuredTones = new FiguredTones(voiceModel.scoreModel.myScore.keySignature, myNote.tone());
         stream = figuredBass.figuresReversed().stream().map(figuredTones::getConventionalString);
       }
       int piy = 0;
@@ -142,7 +142,7 @@ public class FiguredBassRow extends TickedRow {
       int ticks = shapeObject.scoreEntry.ticks();
       Note note = voiceModel.voice.getNote(ticks, false);
       if (note != null) {
-        FiguredTones figuredTones = new FiguredTones(voiceModel.scoreModel.myScore.keySignature, note.getTone());
+        FiguredTones figuredTones = new FiguredTones(voiceModel.scoreModel.myScore.keySignature, note.tone());
         jComponent.setToolTipText(figuredBass.figuresReversed().stream() //
             .map(figuredTones::getTone) //
             .map(Tone::toString) //
@@ -163,7 +163,7 @@ public class FiguredBassRow extends TickedRow {
       } else {
         FiguredBassInsertMenu figuredBassInsertMenu = new FiguredBassInsertMenu( //
             voiceModel.scoreModel.myScore.keySignature, //
-            voiceModel.voice.fbass.get(mouse_ticks), note.getTone()) {
+            voiceModel.voice.fbass.get(mouse_ticks), note.tone()) {
           @Override
           public void selectedAction(FiguredBass figuredBass) {
             voiceModel.voice.fbass.put(mouse_ticks, figuredBass);

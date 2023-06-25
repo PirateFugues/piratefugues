@@ -40,8 +40,8 @@ public class ExportOptions {
     partition_separate = score == null ? null : getVoicePartition(score);
   }
 
-  public static ExportOptions natural(Score myScore) {
-    ExportOptions exportOptions = new ExportOptions(myScore);
+  public static ExportOptions natural(Score score) {
+    ExportOptions exportOptions = new ExportOptions(score);
     exportOptions.partial = true;
     exportOptions.color = true;
     exportOptions.chord = true;
@@ -84,20 +84,20 @@ public class ExportOptions {
     return list;
   }
 
-  public List<List<Voice>> getStaffList(Score myScore) { // ly
-    List<List<Voice>> myStaffList = new LinkedList<>();
-    for (List<Integer> myList : getPartitionFrom())
-      myStaffList.add(myList.stream() //
-          .filter(voice -> 0 <= voice && voice < myScore.voices()) //
-          .map(voice -> myScore.voices.get(voice)) //
+  public List<List<Voice>> getStaffList(Score score) { // ly
+    List<List<Voice>> staffList = new LinkedList<>();
+    for (List<Integer> list : getPartitionFrom())
+      staffList.add(list.stream() //
+          .filter(voice -> 0 <= voice && voice < score.voices()) //
+          .map(voice -> score.voices.get(voice)) //
           .collect(Collectors.toList()));
-    return myStaffList;
+    return staffList;
   }
 
   // ===
-  private static String getVoicePartition(Score myScore) {
+  private static String getVoicePartition(Score score) {
     String myString = "";
-    for (int voice : IntRange.positive(myScore.voices()))
+    for (int voice : IntRange.positive(score.voices()))
       myString += voice + separator;
     if (myString.endsWith(separator))
       myString = myString.substring(0, myString.length() - separator.length());

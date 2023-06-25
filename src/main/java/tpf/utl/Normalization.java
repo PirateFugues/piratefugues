@@ -31,12 +31,12 @@ public class Normalization {
     if (!myList.isEmpty()) {
       Ratio myRatio = new Ratio();
       for (Note myNote : myList) {
-        myRatio.num += myNote.getTone().pitch * myNote.getTicks();
+        myRatio.num += myNote.tone().pitch * myNote.getTicks();
         myRatio.den += myNote.getTicks();
       }
       int octave = (int) Math.round((myScore.keySignature.tonic() - myRatio.toDouble()) / 12);
       for (Note myNote : myList)
-        myNote.setTone(myNote.getTone().transposeByOctaves(octave));
+        myNote.setTone(myNote.tone().transposeByOctaves(octave));
       Stylist.defaultStyle(myScore);
     }
   }
@@ -76,7 +76,7 @@ public class Normalization {
     Ratio myRatio = new Ratio();
     for (int c0 : IntRange.positive(min)) {
       Note myNote = myTorrent.list.get(c0);
-      myRatio.num += (myNote.getTone().ivory().ivory() - myMaterial.list.get(c0).getTone().ivory().ivory()) * myNote.getTicks();
+      myRatio.num += (myNote.tone().ivory().ivory() - myMaterial.list.get(c0).tone().ivory().ivory()) * myNote.getTicks();
       myRatio.den += myNote.getTicks();
     }
     return (int) Math.round(myRatio.toDouble());

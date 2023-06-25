@@ -8,15 +8,13 @@ import eng.Voice;
 import tpf.dep.Score;
 
 public enum ExportParam {
-  PARTITION, //
-  PARTIAL, //
-  COLOR, //
-  INDEX, //
-  LYRIC, //
-  CHORD, //
-  ;
+  PARTITION,
+  PARTIAL,
+  COLOR,
+  INDEX,
+  LYRIC,
+  CHORD;
 
-  // ---
   public static Set<ExportParam> getRelevant(Score score, Set<ExportParam> set) {
     set = EnumSet.copyOf(set);
     if (score.voices() <= 1)

@@ -36,7 +36,7 @@ public class IvoryLineup {
       Note seed = torrent.last();
       for (Natur natur : chord.triad.set) {
         Note note = closest(seed, keySignature.chromaticScale().getNote(natur.ordinal(), ticks));
-        int delta = Math.abs(seed.getTone().ivory().ivory() - note.getTone().ivory().ivory());
+        int delta = Math.abs(seed.tone().ivory().ivory() - note.tone().ivory().ivory());
         if (delta <= 1) {
           Torrent clone = torrent.cloneTorrent();
           clone.list.add(note);
@@ -49,7 +49,7 @@ public class IvoryLineup {
   }
 
   static Note closest(Note seed, Note note) {
-    note.setTone(note.getTone().transposeByOctaves(-Math.floorDiv(note.getTone().ivory().ivory() - seed.getTone().ivory().ivory() + 3, 7)));
+    note.setTone(note.tone().transposeByOctaves(-Math.floorDiv(note.tone().ivory().ivory() - seed.tone().ivory().ivory() + 3, 7)));
     return note;
   }
 }

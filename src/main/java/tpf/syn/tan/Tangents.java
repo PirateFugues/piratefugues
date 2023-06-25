@@ -19,7 +19,7 @@ public final class Tangents {
     if (prev == null)
       return new Tangents(location, ticks_post); //
     Scalar ticks_ante = RationalScalar.of(prev.getTicks(), division.measure);
-    return new Tangents(location, note.getTone().ivory().ivory() - prev.getTone().ivory().ivory(), ticks_ante, ticks_post);
+    return new Tangents(location, note.tone().ivory().ivory() - prev.tone().ivory().ivory(), ticks_ante, ticks_post);
   }
 
   // ---

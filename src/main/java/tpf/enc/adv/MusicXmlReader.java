@@ -69,7 +69,7 @@ public class MusicXmlReader extends XmlReader {
   List<Clef> clefs = new LinkedList<>();
   Ratio ratio = null;
   // ---
-  UniqueValue<Scalar> myTempo = new UniqueValue<>();
+  UniqueValue<Scalar> myTempo = UniqueValue.empty();
   // ---
   ScoreBuffer scoreBuffer;
   UniqueValue<Integer> quarter;
@@ -101,7 +101,7 @@ public class MusicXmlReader extends XmlReader {
     myScore.keySignature = myKeySignatures.firstEntry().getValue();
     // ---
     if (myTempo.isPresent())
-      myScore.bpm = myTempo.get();
+      myScore.bpm = myTempo.orElseThrow();
     // ---
     {
       if (!creatorList.isEmpty())
@@ -220,7 +220,7 @@ public class MusicXmlReader extends XmlReader {
       ratio = new Ratio();
     } else if (myToken.equals("part")) {
       scoreBuffer = new ScoreBuffer();
-      quarter = new UniqueValue<>();
+      quarter = UniqueValue.empty();
       barLine = new BarLine();
       ticks = 0;
       log("--- new part ---", true);
@@ -311,7 +311,7 @@ public class MusicXmlReader extends XmlReader {
               if (Objects.nonNull(graceNote) && xmlNote.ornament == null) {
                 try {
                   Note myNote = xmlNote.toNote();
-                  int delta = myNote.getTone().ivory().ivory() - graceNote.getTone().ivory().ivory();
+                  int delta = myNote.tone().ivory().ivory() - graceNote.tone().ivory().ivory();
                   switch (delta) {
                   case 1:
                     xmlNote.ornament = Ornament.UpAcciaccatura;
@@ -382,16 +382,16 @@ public class MusicXmlReader extends XmlReader {
       log("part finished", true);
       scoreBuffers.add(scoreBuffer);
       voices += scoreBuffer.voices();
-      quarters.add(quarter.get());
+      quarters.add(quarter.orElseThrow());
       barLines.add(barLine);
       scoreBuffer = null;
       barLine = null;
     } else if (token.equals("time")) {
       Scalar meter = ratio.toFraction();
-      Scalar whole = RealScalar.of(4 * quarter.get());
+      Scalar whole = RealScalar.of(4 * quarter.orElseThrow());
       int measure = Scalars.intValueExact(meter.multiply(whole));
       log("meter: " + meter + " whole: " + whole + " m=" + measure + " t=" + ticks, true);
-      int key = ticks / quarter.get();
+      int key = ticks / quarter.orElseThrow();
       Entry<Integer, Ratio> entry = ratios.lowerEntry(key);
       if (Objects.nonNull(entry)) {
         barLine.changeTo(ticks, measure);
@@ -440,14 +440,14 @@ public class MusicXmlReader extends XmlReader {
       if (contains("direction")) {
         if (token.equals("words")) {
           // System.out.println("words " + myString);
-          myScore.appendText(ticks / quarter.get(), string, true);
+          myScore.appendText(ticks / quarter.orElseThrow(), string, true);
         }
       } else {
         if (contains("barline"))
           if (token.equals("bar-style")) {
             if (string.equals("light-light") || //
                 string.equals("light-heavy")) {
-              mySeparators.put(ticks / quarter.get(), string);
+              mySeparators.put(ticks / quarter.orElseThrow(), string);
             }
           }
       }

@@ -41,7 +41,7 @@ final class LinearBeam extends PrintedBeam {
       double ivory_mean = 0;
       double location = 0;
       for (Note note : myList) {
-        ivory_mean += note.getTone().ivory().ivory();
+        ivory_mean += note.tone().ivory().ivory();
         location += note.getTicks();
       }
       ivory_mean /= myList.size();
@@ -50,7 +50,7 @@ final class LinearBeam extends PrintedBeam {
       double total = 0;
       for (Note note : myList) {
         double weight = location + note.getTicks() * 0.5;
-        inclination += (note.getTone().ivory().ivory() - ivory_mean) * weight;
+        inclination += (note.tone().ivory().ivory() - ivory_mean) * weight;
         total += weight * weight;
         location += note.getTicks();
       }
@@ -61,7 +61,7 @@ final class LinearBeam extends PrintedBeam {
     double shift_max = -1e6;
     int ticks = 0;
     for (Note note : myList) {
-      shift_max = Math.max(shift_max, (note.getTone().ivory().ivory() * ivory_unit + stem_height - inclination * ticks) * stem.signature());
+      shift_max = Math.max(shift_max, (note.tone().ivory().ivory() * ivory_unit + stem_height - inclination * ticks) * stem.signature());
       ticks += note.getTicks();
     }
     int ticks_last = ticks - myList.get(myList.size() - 1).getTicks();

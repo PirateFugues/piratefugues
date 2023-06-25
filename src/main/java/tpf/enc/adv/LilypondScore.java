@@ -286,7 +286,7 @@ public class LilypondScore {
                 if (myNote == null) {
                   write("<" + myFiguredBass.toStringReversed() + ">" + duration);
                 } else {
-                  FiguredTones myFiguredTones = new FiguredTones(score.keySignature, myNote.getTone());
+                  FiguredTones myFiguredTones = new FiguredTones(score.keySignature, myNote.tone());
                   write("<" + myFiguredBass.figuresReversed().stream() //
                       .map(myFiguredTones::getLilypondString) //
                       .collect(Collectors.joining(" ")) + ">" + duration);

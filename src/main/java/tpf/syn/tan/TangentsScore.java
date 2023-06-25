@@ -93,7 +93,7 @@ public class TangentsScore {
             }
             if (!torrent.list.isEmpty()) {
               // used to be myScore.myKeyS...
-              Scales.transposeInstance(keySignature.diatonicScale(), torrent, myPoke.getTone().ivory().ivory() - peek.getTone().ivory().ivory());
+              Scales.transposeInstance(keySignature.diatonicScale(), torrent, myPoke.tone().ivory().ivory() - peek.tone().ivory().ivory());
               sortedSet.add(torrent);
             }
           }

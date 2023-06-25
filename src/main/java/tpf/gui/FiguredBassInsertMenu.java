@@ -42,7 +42,7 @@ public abstract class FiguredBassInsertMenu extends StandardMenu {
       final Diatone diatone = Diatones.fromIvory(ivory);
       final Tone tone = hepta.getTone(ivory);
       JMenu jMenu = new JMenu(number + " " + tone.toIvoryAccidentalUnicode());
-      for (int alter : new IntRange(-2, 2).getMaxInclusive()) {
+      for (int alter : IntRange.closed(-2, 2)) {
         Hepta heptaItem = hepta.withModified(diatone, alter);
         if (heptaItem.isMonotonous()) {
           Tone myAlter = Tone.from(ivory, alter);

@@ -53,7 +53,7 @@ class Stage1Reader extends StageReader {
         StringTokenizer stringTokenizer = new StringTokenizer(bufferedReader.readLine());
         stageHeader.meter.set(stringTokenizer.nextToken() + "/" + stringTokenizer.nextToken());
         if (!stageHeader.isConsistent_st1())
-          System.out.println(file + " inconsistent meter " + stageHeader.meter.get());
+          System.out.println(file + " inconsistent meter " + stageHeader.meter.orElseThrow());
       }
     }
     return stageHeader;
@@ -120,7 +120,7 @@ class Stage1Reader extends StageReader {
                 voice_offset = 0;
               }
               note.setTicks(note.getTicks() * (score.measure() / measure));
-              note.setTone(note.getTone().transposeByOctaves(-4));
+              note.setTone(note.tone().transposeByOctaves(-4));
               boolean tie = 7 < string.length() && string.charAt(7) == '-';
               try {
                 scoreBuffer.put(note, tie, ticks * score.measure() / measure, voice + voice_offset);

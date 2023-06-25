@@ -76,7 +76,7 @@ public abstract class AbstractRender {
     int ticks_unit = renderAttributes.ticks_unit;
     int ticks = renderAttributes.ticks;
     Note note = renderAttributes.note;
-    int ivory_note = note.getTone().ivory().ivory();
+    int ivory_note = note.tone().ivory().ivory();
     Clef clef = renderAttributes.clef;
     // ---
     List<Integer> list = new LinkedList<>();

@@ -71,7 +71,7 @@ public class BwvIndex {
       for (Tag tag : myEntry.getValue()) {
         Musedata myMusedata = tag.musedata;
         if (myBwvIndex.myMusedataMap.containsKey(myMusedata)) {
-          if (!myBwvIndex.myMusedataMap.get(myMusedata).contains(bwv)) {
+          if (!myBwvIndex.myMusedataMap.get(myMusedata).isInside(bwv)) {
             System.out.println(tag);
           }
         } else {

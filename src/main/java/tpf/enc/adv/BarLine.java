@@ -21,7 +21,7 @@ class BarLine {
       int remain = Math.floorMod(measure - (ticks - bar1), measure);
       if (remain != 0) {
         if (strict)
-          throw new Exception(String.format("ticks=%d violate bar line mod1=%d measure=%d", ticks, bar1, getMeasure()));
+          throw new RuntimeException(String.format("ticks=%d violate bar line mod1=%d measure=%d", ticks, bar1, getMeasure()));
         // System.out.println("!!! advance " + remain + " m=" + measure);
         ticks += remain;
       }

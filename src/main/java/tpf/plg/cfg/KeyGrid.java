@@ -164,7 +164,7 @@ class KeyGrid extends PanelGrid {
   private void goToException() {
     for (Entry<ScoreEntry, Note> entry : ScoreOps.getNoteEntries(scoreModel.myScore).entrySet()) {
       ScoreEntry scoreEntry = entry.getKey();
-      Tone tone = entry.getValue().getTone();
+      Tone tone = entry.getValue().tone();
       // FIXME TPF
       if (!scoreModel.heptaModel.getDodecatonicScaleAt(scoreEntry.ticks()).containsTone(tone)) {
         scoreModel.frameGroup.requestTicksVisible(scoreEntry.ticks());

@@ -4,7 +4,6 @@ package tpf.enc;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.SortedSet;
 import java.util.TreeSet;
 
@@ -18,12 +17,12 @@ class KernColumn {
 
   KernColumn(List<String> list, int basis, final int measure, int voice_offset, ScoreBuffer scoreBuffer) throws Exception {
     String myMeasure = "";
-    UniqueValue<Integer> modulus = new UniqueValue<>();
+    UniqueValue<Integer> modulus = UniqueValue.empty();
     Map<Integer, Integer> tieMap = new HashMap<>();
     for (String column : list) {
       String[] split = column.split(" ");
       int voice = 0;
-      UniqueValue<Integer> uniqueValue = new UniqueValue<>();
+      UniqueValue<Integer> uniqueValue = UniqueValue.empty();
       for (String string : split) {
         if (string.startsWith("*")) {
           // void
@@ -39,22 +38,22 @@ class KernColumn {
           try {
             modulus.set(abs % measure);
           } catch (Exception exception) {
-            throw new Exception("ticks " + modulus.get() + " vs. " + (abs % measure) + " at measure " + string + " absolute " + abs);
+            throw new RuntimeException("ticks " + modulus + " vs. " + (abs % measure) + " at measure " + string + " absolute " + abs);
           }
         } else {
           if (KernMeta.containsNote(string)) {
             Note myNote = KernMeta.parseNote(string, basis);
             if (0 <= string.indexOf('['))
-              tieMap.put(myNote.getTone().pitch, voice);
+              tieMap.put(myNote.tone().pitch, voice);
             if (0 <= string.indexOf(']')) {
-              if (!tieMap.containsKey(myNote.getTone().pitch))
-                throw new Exception("untie has no match for " + myNote + " in column " + column);
-              int myInt = tieMap.get(myNote.getTone().pitch);
+              if (!tieMap.containsKey(myNote.tone().pitch))
+                throw new RuntimeException("untie has no match for " + myNote + " in column " + column);
+              int myInt = tieMap.get(myNote.tone().pitch);
               if (myInt != voice)
-                throw new Exception("untie has match in different voice in column " + column);
-              tieMap.remove(myNote.getTone().pitch);
+                throw new RuntimeException("untie has match in different voice in column " + column);
+              tieMap.remove(myNote.tone().pitch);
             }
-            boolean tie = tieMap.containsKey(myNote.getTone().pitch) && tieMap.get(myNote.getTone().pitch) == voice;
+            boolean tie = tieMap.containsKey(myNote.tone().pitch) && tieMap.get(myNote.tone().pitch) == voice;
             try {
               scoreBuffer.put(myNote, tie, ticks, voice_offset + voice);
             } catch (Exception exception) {
@@ -69,8 +68,8 @@ class KernColumn {
         }
         ++voice;
       }
-      if (Objects.nonNull(uniqueValue.get()))
-        ticks += uniqueValue.get();
+      if (uniqueValue.isPresent())
+        ticks += uniqueValue.orElseThrow();
     }
   }
 }

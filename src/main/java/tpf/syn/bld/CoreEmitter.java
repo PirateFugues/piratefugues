@@ -93,7 +93,7 @@ class CoreEmitter {
         // int local = ticks_offset + (ticks == 0 ? pos0_local : pos1_local);
         // PitchRange myPitchRange = myStackBuilder.getRange(voice, local);
         // return myPitchRange.closed().contains(pitch);
-        return ticks == 0 ? pos0Range[voice].contains(pitch) : pos1Range[voice].contains(pitch);
+        return ticks == 0 ? pos0Range[voice].isInside(pitch) : pos1Range[voice].isInside(pitch);
       }
 
       @Override
@@ -264,11 +264,11 @@ class CoreEmitter {
               else if (!free0[voice] && free1[voice]) {
                 int pitch1 = scoreArray.getInteger(voice, 0) + relation.integer1;
                 PitchRange myPitchRange = scoreModel.clefBoundsModel.getPitchRange(clefs[voice]);
-                myBoolean &= myPitchRange.contains(pitch1); // clefs[voice].lower(transpose) <= pitch1 && pitch1 <= clefs[voice].upper(transpose);
+                myBoolean &= myPitchRange.isInside(pitch1); // clefs[voice].lower(transpose) <= pitch1 && pitch1 <= clefs[voice].upper(transpose);
               } else if (free0[voice] && !free1[voice]) {
                 int pitch0 = scoreArray.getInteger(voice, 1) - relation.integer1;
                 PitchRange myPitchRange = scoreModel.clefBoundsModel.getPitchRange(clefs[voice]); // clefs[voice].getPitchRange().compensate(transpose);
-                myBoolean &= myPitchRange.contains(pitch0); // clefs[voice].lower(transpose) <= pitch0 && pitch0 <= clefs[voice].upper(transpose);
+                myBoolean &= myPitchRange.isInside(pitch0); // clefs[voice].lower(transpose) <= pitch0 && pitch0 <= clefs[voice].upper(transpose);
               }
               myBoolean &= !free1[voice] || !mustHold1[voice];
               break;

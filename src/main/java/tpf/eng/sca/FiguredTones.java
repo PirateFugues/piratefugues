@@ -32,7 +32,7 @@ public class FiguredTones {
   public Tone getTone(Figure myFigure) {
     Note myMove = null;
     myMove = keySignature.diatonicScale().transpose(note, myFigure.delta_diatonic()); // apply diatonic shift
-    Tone myTone = Tone.from(myMove.getTone().ivory().ivory(), myMove.getTone().alter + myFigure.suffix.delta());
+    Tone myTone = Tone.from(myMove.tone().ivory().ivory(), myMove.tone().alter + myFigure.suffix.delta());
     return myTone;
   }
 

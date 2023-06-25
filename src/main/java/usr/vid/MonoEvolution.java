@@ -73,7 +73,7 @@ class MonoEvolution {
             int span = (myBridge.list.size() - 1) * delta_ticks;
             for (int voice : myBridge.list) {
               Note note = mySrc.voices.get(voice).getNote(ticks, true);
-              boolean myBoolean = note.getTone().ivory().ivory() == ivory;
+              boolean myBoolean = note.tone().ivory().ivory() == ivory;
               if (!myBoolean)
                 throw new RuntimeException();
               final ScoreEntry scoreEntry = new ScoreEntry(ticks, voice);

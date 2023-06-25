@@ -33,7 +33,7 @@ class ScaleCoverage implements Serializable {
     myNavigableMap.clear();
     for (Entry<ScoreEntry, Note> myEntry : ScoreOps.getNoteEntries(myScore).entrySet()) {
       int ticks = myEntry.getKey().ticks();
-      Tone myTone = myEntry.getValue().getTone();
+      Tone myTone = myEntry.getValue().tone();
       Set<Tone> mySet = Collections.singleton(myTone);
       Integer myInteger = myScaleEmitter.digest(ticks, mySet);
       if (myInteger != null)

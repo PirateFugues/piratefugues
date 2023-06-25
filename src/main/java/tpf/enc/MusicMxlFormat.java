@@ -34,7 +34,7 @@ class MusicMxlFormat extends MusicXmlAbstract {
         }
       }
       if (count != 1)
-        throw new Exception("contents=" + count);
+        throw new RuntimeException("contents=" + count);
     }
     return score;
   }

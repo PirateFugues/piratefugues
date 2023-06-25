@@ -53,10 +53,10 @@ public class ScoreMerge { // TODO TPF please document
             note = navigableMap.lowerEntry(ticks + 1).getValue().getNote(pitch.pitch(), 1);
             torrent.list.add(note);
           } else {
-            if (pitch.pitch() != note.getTone().pitch) {
+            if (pitch.pitch() != note.tone().pitch) {
               // this is an important check, add fixme if commented out
               System.out.println(toString());
-              throw new RuntimeException("pitch has changed: " + pitch + " != " + note.getTone().pitch);
+              throw new RuntimeException("pitch has changed: " + pitch + " != " + note.tone().pitch);
             }
             note.setTicks(note.getTicks() + 1);
           }

@@ -185,7 +185,7 @@ public class VoiceModel {
         scoreModel.playbackModel.restoreSilence();
         // ---
         final int playLive_final = scoreModel.playbackModel.playLive( //
-            myNote.getTone().pitch, scoreModel.audioModel.getNormalVelocity(), voice.channel);
+            myNote.tone().pitch, scoreModel.audioModel.getNormalVelocity(), voice.channel);
         new Thread(new Runnable() {
           @Override
           public void run() {
@@ -208,13 +208,13 @@ public class VoiceModel {
    * @param delta
    * @return */
   private static void increment(DodecatonicScale myChromaticScale, Note myNote, int delta) {
-    myNote.setTone(myChromaticScale.transpose(myNote, delta).getTone());
+    myNote.setTone(myChromaticScale.transpose(myNote, delta).tone());
   }
 
   private static boolean incrementAccidental(Note myNote, int delta) {
-    Tone myTone = myNote.getTone();
+    Tone myTone = myNote.tone();
     myNote.setTone(Tone.from(myTone.ivory().ivory(), Math.min(Math.max(-2, myTone.alter + delta), 2)));
-    return !myNote.getTone().equals(myTone);
+    return !myNote.tone().equals(myTone);
   }
 
   private boolean canTranspose(Note myNote, int delta) {
@@ -225,7 +225,7 @@ public class VoiceModel {
     boolean myBoolean = true;
     final PitchRange myPitchRange = scoreModel.clefBoundsModel.getPitchRange(voice.clef);
     for (Note myNote : myCollection)
-      myBoolean &= myPitchRange.contains(myNote.getTone().pitch + pitch_delta);
+      myBoolean &= myPitchRange.isInside(myNote.tone().pitch + pitch_delta);
     return myBoolean;
   }
 

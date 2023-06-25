@@ -30,7 +30,7 @@ public abstract class HeptaModifyMenu extends StandardMenu {
       int ivory = diatone.ordinal();
       Tone tone = hepta.getTone(ivory);
       JMenu jMenu = new JMenu(tone.toIvoryAccidentalUnicode());
-      for (int alter : new IntRange(-2, 2).getMaxInclusive()) {
+      for (int alter : IntRange.closed(-2, 2)) {
         Hepta heptaItem = hepta.withModified(diatone, alter);
         if (heptaItem.isMonotonous()) {
           Tone myAlter = Tone.from(ivory, alter);

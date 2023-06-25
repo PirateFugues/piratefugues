@@ -120,7 +120,7 @@ public class ChordScoreEmit {
       Note note = voice.getNote(ticks, false);
       if (note != null) {
         Set<Natur> set = new HashSet<>();
-        FiguredTones figuredTones = new FiguredTones(score.keySignature, note.getTone());
+        FiguredTones figuredTones = new FiguredTones(score.keySignature, note.tone());
         for (Tone tone : figuredTones.getTones( //
             // FiguredBase.getCompleteBass(myFiguredBass) //
             figuredBass //
@@ -145,7 +145,7 @@ public class ChordScoreEmit {
         Torrent torrent = entry.getValue();
         final int vel = velocity == null ? torrent.attributes.velocity : velocity;
         for (Note note : torrent) {
-          chordScore.put(ticks, note.getTicks(), EnumSet.of(Natur.fromPitch(note.getTone().pitch)), vel);
+          chordScore.put(ticks, note.getTicks(), EnumSet.of(Natur.fromPitch(note.tone().pitch)), vel);
           ticks += note.getTicks();
         }
       }

@@ -479,11 +479,11 @@ public class ScoreModel {
     Scale scale = keySignature.chromaticScale();
     if (diatonic)
       try {
-        scale = AdaptedDiatonic.create(keySignature.diatonicScale(), collection.stream().map(myNote -> myNote.getTone()));
+        scale = AdaptedDiatonic.create(keySignature.diatonicScale(), collection.stream().map(myNote -> myNote.tone()));
       } catch (Exception exception) {
         System.out.println(exception.getMessage());
       }
-    if (scale.containsAll(collection.stream().map(myNote -> myNote.getTone()))) {
+    if (scale.containsAll(collection.stream().map(myNote -> myNote.tone()))) {
       for (Note myNote : collection)
         scale.transposeInstance(myNote, delta);
       if (scale instanceof ChromaticScale chromaticScale) {

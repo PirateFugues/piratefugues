@@ -100,7 +100,7 @@ public final class EnvelopeRow extends TastaturRow {
         int width = fontMetrics.stringWidth(string);
         IntRange intRange = getPixelRange(new PitchRange(pitch, pitch + 1));
         int pix = intRange.min() + (intRange.getWidth() - width) / 2;
-        graphics.setColor(Colors.alpha128(clefRange.contains(pitch) ? Color.darkGray : Color.red));
+        graphics.setColor(Colors.alpha128(clefRange.isInside(pitch) ? Color.darkGray : Color.red));
         graphics.drawString(string, pix, (height + size) / 2);
       }
     }

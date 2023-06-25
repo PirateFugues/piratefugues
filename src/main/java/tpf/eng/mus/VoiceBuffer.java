@@ -21,8 +21,8 @@ public class VoiceBuffer {
     else { // tie
       if (myTicks != ticks)
         throw new RuntimeException("tie out of sync: " + myTicks + " vs. " + ticks + " (delta=" + (ticks - myTicks) + ")");
-      if (!noteTie.getTone().equals(note.getTone()))
-        throw new RuntimeException("tie pitch mismatch: " + noteTie.getTone() + " vs. " + note.getTone());
+      if (!noteTie.tone().equals(note.tone()))
+        throw new RuntimeException("tie pitch mismatch: " + noteTie.tone() + " vs. " + note.tone());
       Entry<Integer, Torrent> myEntry = voice.navigableMap.lowerEntry(ticks + 1);
       myEntry.getValue().last().setTicks(myEntry.getValue().last().getTicks() + note.getTicks());
       myTicks += note.getTicks();

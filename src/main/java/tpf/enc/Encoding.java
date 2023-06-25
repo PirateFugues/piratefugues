@@ -63,7 +63,7 @@ public enum Encoding {
   public Score getScore(File file) throws Exception {
     if (file.exists())
       return abstractFormat.get(file);
-    throw new Exception("file does not exist: " + file);
+    throw new RuntimeException("file does not exist: " + file);
   }
 
   public final File getFile(File directory, String title) {

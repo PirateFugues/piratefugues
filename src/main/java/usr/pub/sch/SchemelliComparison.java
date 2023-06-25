@@ -22,7 +22,7 @@ public class SchemelliComparison {
     File file = new File(myDir, "index.html");
     try (HtmlUtf8 myHtmlUtf8 = HtmlUtf8.page(file)) {
       myHtmlUtf8.append("<table border=1>\n");
-      for (int bwv : new IntRange(439, 507).getMaxInclusive()) {
+      for (int bwv : IntRange.closed(439, 507)) {
         Tag t1 = r1.getTagStream().filter(t -> t.title.substring(4, 7).equals("" + bwv)).findFirst().get();
         Tag t2 = r2.getTagStream().filter(t -> t.title.substring(4, 7).equals("" + bwv)).findFirst().get();
         Tag t3 = r3.getTagStream().filter(t -> t.title.substring(4, 7).equals("" + bwv)).findFirst().orElse(null);

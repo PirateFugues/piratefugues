@@ -14,7 +14,7 @@ import eng.Torrent;
 public enum PitchDeltaEncoder {
   ;
   public static int encodeJump(Note prev, Note note) {
-    int delta = prev.getTone().pitch - note.getTone().pitch;
+    int delta = prev.tone().pitch - note.tone().pitch;
     PitchFlow myPitchFlow = PitchFlow.delta2Flow.get(delta);
     if (myPitchFlow == null) {
       new RuntimeException("delta is not encoded").printStackTrace();
@@ -27,7 +27,7 @@ public enum PitchDeltaEncoder {
     List<Relation> myReturn = new ArrayList<>();
     Note myPrev = list.get(0);
     for (Note myNext : list.subList(1, list.size())) {
-      final int myInt1 = myNext.getTone().pitch - myPrev.getTone().pitch;
+      final int myInt1 = myNext.tone().pitch - myPrev.tone().pitch;
       myReturn.add(Relation.jump( //
           Natur.mod12(pitch), myInt1));
       pitch += myInt1;

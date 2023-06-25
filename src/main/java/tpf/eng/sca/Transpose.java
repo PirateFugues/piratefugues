@@ -62,7 +62,7 @@ public class Transpose {
   }
 
   void noteInstance(Note note) {
-    note.setTone(apply(note.getTone()));
+    note.setTone(apply(note.tone()));
   }
 
   public KeySignature keySignature(KeySignature keySignature) {

@@ -76,9 +76,9 @@ public class KernFormat extends AbstractFormat implements //
     // ---
     List<Integer> rmDuplicates = new LinkedList<>();
     Set<Integer> lcmSet = new HashSet<>();
-    UniqueValue<Integer> type = new UniqueValue<>();
+    UniqueValue<Integer> type = UniqueValue.empty();
     Set<Float> bpms = new LinkedHashSet<>();
-    UniqueValue<String> ratio = new UniqueValue<>();
+    UniqueValue<String> ratio = UniqueValue.empty();
     // ---
     List<Chunk> chunks = new ArrayList<>();
     {
@@ -160,16 +160,16 @@ public class KernFormat extends AbstractFormat implements //
       score.comment = altComment;
     // ---
     final int basis = IntegerMath.lcm(lcmSet);
-    final Scalar meter = Scalars.fromString(ratio.get());
+    final Scalar meter = Scalars.fromString(ratio.orElseThrow());
     int measure = Scalars.intValueExact(meter.multiply(RealScalar.of(basis)));
     if (1 < chunks.size())
       score.process.append("/chunks=" + chunks.size());
     int ticks_offset = 0;
-    UniqueValue<Integer> entry = new UniqueValue<>();
+    UniqueValue<Integer> entry = UniqueValue.empty();
     int permuted = 0;
     for (Chunk chunk : chunks) {
       ScoreBuffer scoreBuffer = new ScoreBuffer();
-      UniqueValue<Integer> ticks = new UniqueValue<>();
+      UniqueValue<Integer> ticks = UniqueValue.empty();
       int count = 0;
       int voice = 0;
       for (List<String> myCol : chunk.list) {
@@ -179,14 +179,14 @@ public class KernFormat extends AbstractFormat implements //
             entry.set((ticks_offset + myInt) % measure);
           } catch (Exception exception) {
             // this is usually not severe
-            new Exception("measures are irregular intervals " + measure + ": " + exception.getMessage()).printStackTrace();
+            new RuntimeException("measures are irregular intervals " + measure + ": " + exception.getMessage()).printStackTrace();
           }
         if (0 < kernColumn.ticks)
           ticks.set(kernColumn.ticks);
         voice += chunk.myInt[count];
         ++count;
       }
-      if (Objects.nonNull(ticks.get())) {
+      if (ticks.isPresent()) {
         Score scoreTemp = new Score();
         scoreTemp.voices.addAll(scoreBuffer.getVoices());
         Collections.reverse(scoreTemp.voices);
@@ -205,25 +205,25 @@ public class KernFormat extends AbstractFormat implements //
           score.voices.get(voice).navigableMap.putAll(myVoice.navigableMap);
           ++voice;
         }
-        ticks_offset += ticks.get();
+        ticks_offset += ticks.orElseThrow();
       }
     }
     Collections.reverse(score.voices);
     if (0 < permuted)
       score.process.append("/perms=" + permuted);
     // ---
-    if (0 < entry.get())
-      Timeshift.by(score, measure - entry.get());
+    if (0 < entry.orElseThrow())
+      Timeshift.by(score, measure - entry.orElseThrow());
     score.bpm = 1 == bpms.size() //
         ? SI.PER_MINUTE.quantity(bpms.iterator().next())
         : null;
     if (type.isPresent())
-      score.keySignature = KeySignature.fromType(type.get());
+      score.keySignature = KeySignature.fromType(type.orElseThrow());
     else
       new RuntimeException("warning: key undefined").printStackTrace();
     // ---
     score.quarter = Scalars.intValueExact(RationalScalar.of(measure, 4).divide(meter));
-    score.division = Divisions.best(score.quarter, measure, MusedataMeta.getSafeRatio(ratio.get()));
+    score.division = Divisions.best(score.quarter, measure, MusedataMeta.getSafeRatio(ratio.orElseThrow()));
     // ---
     int count = 0;
     for (int voice : rmDuplicates)

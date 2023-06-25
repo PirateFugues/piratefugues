@@ -18,12 +18,12 @@ public class Variations {
    * @return set of torrents that each begin with a note between c0 and b0 */
   public final Set<Torrent> getAll(Torrent template, Set<Torrent> set) {
     template = template.cloneTorrent();
-    template.transposeByOctave(-template.first().getTone().ivory().octave());
+    template.transposeByOctave(-template.first().tone().ivory().octave());
     set.add(template);
     for (AbstractVariation abstractVariation : list)
       for (Torrent clone : new HashSet<>(set))
         abstractVariation.vary(clone).forEach(myTorrent -> {
-          myTorrent.transposeByOctave(-myTorrent.first().getTone().ivory().octave());
+          myTorrent.transposeByOctave(-myTorrent.first().tone().ivory().octave());
           set.add(myTorrent);
         });
     return set;
@@ -38,7 +38,7 @@ public class Variations {
   public static Set<Torrent> createTonal(Set<Variation> variationSet, Torrent torrent, Set<Torrent> set) {
     for (KeySignature keySignature : KeySignature.values())
       // TODO TPF not all KeySignatures are realistic, possibly use from Musedata plugin +-7n
-      if (keySignature.diatonicScale().containsAll(torrent.list.stream().map(myNote -> myNote.getTone()))) {
+      if (keySignature.diatonicScale().containsAll(torrent.list.stream().map(myNote -> myNote.tone()))) {
         Variations variations = new Variations();
         variations.list.addAll(variationSet.stream() //
             .map(myVariation -> myVariation.getAbstractVariation(keySignature.diatonicScale())).collect(Collectors.toList()));

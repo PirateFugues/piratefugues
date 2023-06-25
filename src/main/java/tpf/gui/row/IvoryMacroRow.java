@@ -90,7 +90,7 @@ public class IvoryMacroRow extends TickedRow {
       Attributes attributes = torrent.attributes;
       for (Note note : torrent) {
         int pix = ticks * ticks_unit;
-        int piy = pitch_zero - note.getTone().ivory().ivory() * pitch_unit; // pitch_zero_transpose
+        int piy = pitch_zero - note.tone().ivory().ivory() * pitch_unit; // pitch_zero_transpose
         Color color = scoreModel.displayConfiguration.getColor(attributes, .8, 1, 192 / 255.);
         graphics.setColor(color);
         // myGraphics.fillRect(pix, piy - 1, pix, piy + 1);
@@ -106,7 +106,7 @@ public class IvoryMacroRow extends TickedRow {
           Note note = keySignature.diatonicScale().getNote(keySignature.tonic(), 1);
           note = keySignature.diatonicScale().transpose(note, delta);
           // KeySignature myKeySignature = myScoreModel.myScore.myKeySignature.incrementByTonic(res);
-          String myString = note.getTone().toIvoryAccidentalUnicode() + " " + delta;
+          String myString = note.tone().toIvoryAccidentalUnicode() + " " + delta;
           if (fontMetrics.stringWidth(myString) < torrent.ticks() * ticks_unit || true) {
             // myGraphics.setColor(myTorrent.myAttributes.myColor.darker());
             graphics.drawString(myString, entry.getKey() * ticks_unit, offset);

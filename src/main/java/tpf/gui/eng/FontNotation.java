@@ -104,8 +104,8 @@ final class FontRender extends AbstractRender {
     KeySignature keySignature = renderAttributes.keySignature;
     Stem stem = renderAttributes.stem;
     // ---
-    if (!keySignature.diatonicScale().containsTone(note.getTone())) {
-      String string = notationFont.getAccidental(note.getTone().alter);
+    if (!keySignature.diatonicScale().containsTone(note.tone())) {
+      String string = notationFont.getAccidental(note.tone().alter);
       if (string.isEmpty())
         string = notationFont.neutral;
       // ---

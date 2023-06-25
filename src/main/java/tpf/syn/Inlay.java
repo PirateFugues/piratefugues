@@ -98,9 +98,9 @@ public abstract class Inlay {
     for (Torrent torrent : myFilter) {
       int ticks = offset;
       for (Note note : torrent) {
-        variations.get(ticks).add(Relation.live(note.getTone().pitch));
+        variations.get(ticks).add(Relation.live(note.tone().pitch));
         for (NavigableSet<Relation> set : variations.subMap(ticks + 1, ticks + note.getTicks()).values())
-          set.add(Relation.hold(note.getTone().pitch));
+          set.add(Relation.hold(note.tone().pitch));
         ticks += note.getTicks();
       }
       for (NavigableSet<Relation> set : variations.tailMap(ticks).values())
@@ -123,7 +123,7 @@ public abstract class Inlay {
       Torrent torrent = getSelected();
       Note note = torrent.getNote(ticks - getOffset(), false);
       if (note != null) {
-        pitchFilter.put(ticks, note.getTone().pitch);
+        pitchFilter.put(ticks, note.tone().pitch);
         myBoolean = true;
       }
     } else
@@ -140,7 +140,7 @@ public abstract class Inlay {
       boolean myBoolean = true;
       for (Entry<Integer, Integer> entry : pitchFilter.entrySet()) {
         Note note = torrent.getNote(entry.getKey() - getOffset(), false);
-        myBoolean &= note == null || note.getTone().pitch == entry.getValue();
+        myBoolean &= note == null || note.tone().pitch == entry.getValue();
       }
       if (myBoolean)
         myFilter.add(torrent);

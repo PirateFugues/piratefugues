@@ -130,7 +130,7 @@ public abstract class TorrentRow extends MultiVoiceRow {
             int ticks = stringInput.getTicksText();
             Note note = myVoice.getNote(ticks, true);
             if (note != null) {
-              Point point = getPoint(ticks, note.getTone().ivory().ivory());
+              Point point = getPoint(ticks, note.tone().ivory().ivory());
               int stemHeight = scoreModel.displayConfiguration.stemHeight;
               IntRange intRange = new IntRange(-stemHeight * ivory_unit, 0);
               if (voiceModel.stem.equals(Stem.DN))
@@ -163,12 +163,12 @@ public abstract class TorrentRow extends MultiVoiceRow {
     // ---
     if (mouseNote != null) {
       graphics.setColor(Colors.alpha128(Color.BLACK));
-      Point point = getPoint(mouseNote.mouse_ticks, mouseNote.note.getTone().ivory().ivory());
+      Point point = getPoint(mouseNote.mouse_ticks, mouseNote.note.tone().ivory().ivory());
       Polygon polygon = ModernRender.getHeadPolygon(ivory_unit, point.x, point.y);
       graphics.drawPolygon(polygon);
       Score score = scoreModel.myScore;
-      if (!score.keySignature.diatonicScale().containsTone(mouseNote.note.getTone())) { // technically, this is redundant code
-        String string = mouseNote.note.getTone().getAccidental();
+      if (!score.keySignature.diatonicScale().containsTone(mouseNote.note.tone())) { // technically, this is redundant code
+        String string = mouseNote.note.tone().getAccidental();
         if (string.isEmpty())
           string = Tone.neutralUnicode;
         Stem stem = Stem.UP; // getFirstVoiceModel().myVoice.myStem;
@@ -231,7 +231,7 @@ public abstract class TorrentRow extends MultiVoiceRow {
             notePressed = getNoteHint(mouse_ticks, mouse_ivory, lastTicks);
             voiceModel.installNote(mouse_ticks, notePressed);
             MidiLive.play( //
-                Relation.live(notePressed.getTone().pitch), //
+                Relation.live(notePressed.tone().pitch), //
                 scoreModel.transpose, //
                 scoreModel.audioModel.getNormalVelocity(), //
                 voiceModel.voice.channel);
@@ -355,7 +355,7 @@ public abstract class TorrentRow extends MultiVoiceRow {
           switch (mouseEvent.getButton()) {
           case MouseEvent.BUTTON1:
             Note note = (Note) shapeObject.object;
-            scoreModel.heptaModel.installTone(ticks, note.getTone());
+            scoreModel.heptaModel.installTone(ticks, note.tone());
             // System.out.println();
             break;
           }
@@ -404,9 +404,9 @@ public abstract class TorrentRow extends MultiVoiceRow {
       for (Natur natur : triad.set) {
         Note note = //
             score.keySignature.chromaticScale().getNote(natur.ordinal(), ticks);
-        final int delta = mouse_ivory - note.getTone().ivory().ivory();
+        final int delta = mouse_ivory - note.tone().ivory().ivory();
         if (delta % 7 == 0) {
-          note.setTone(note.getTone().transposeByOctaves(delta / 7));
+          note.setTone(note.tone().transposeByOctaves(delta / 7));
           return note;
         }
       }
@@ -461,7 +461,7 @@ public abstract class TorrentRow extends MultiVoiceRow {
     switch (mouseEvent.getButton()) {
     case MouseEvent.BUTTON1:
       if (notePressed != null) {
-        MidiLive.play(Relation.kill(notePressed.getTone().pitch), //
+        MidiLive.play(Relation.kill(notePressed.tone().pitch), //
             scoreModel.transpose, //
             scoreModel.audioModel.getNormalVelocity(), //
             voiceModelPressed.voice.channel); // previously getFirstVoiceModel()

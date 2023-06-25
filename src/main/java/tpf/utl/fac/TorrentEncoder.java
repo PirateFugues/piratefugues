@@ -37,8 +37,8 @@ public class TorrentEncoder {
     Note myPrev = null;
     for (Note myNote : torrent) {
       if (0 <= count) {
-        int natur = Natur.mod12(myPrev.getTone().pitch - tonic);
-        int jump = Math.min(Math.max(-24, myPrev.getTone().pitch - myNote.getTone().pitch), 24); // encode pitch
+        int natur = Natur.mod12(myPrev.tone().pitch - tonic);
+        int jump = Math.min(Math.max(-24, myPrev.tone().pitch - myNote.tone().pitch), 24); // encode pitch
         myChar[count] = (char) (natur + ((24 + jump) << 4));
       }
       myPrev = myNote;
@@ -51,7 +51,7 @@ public class TorrentEncoder {
     char[] myChar = new char[torrent.list.size()]; // last byte is always zero
     int count = 0;
     for (Note myNote : torrent) {
-      Tone myTone = myNote.getTone().getMod12();
+      Tone myTone = myNote.tone().getMod12();
       int hash = 8 + myTone.ivory().ivory() * 5 + myTone.alter;
       if (hash <= 0)
         throw new RuntimeException("change hash formula");

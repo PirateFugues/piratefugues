@@ -93,9 +93,9 @@ class XmlDurationMap {
       }
       // ---
       xmlNote = new XmlNote();
-      xmlNote.step = XmlMeta.stepOf(note.getTone());
-      xmlNote.alter = note.getTone().alter;
-      xmlNote.octave = note.getTone().ivory().octave() + XmlNote.MIDDLE_OCTAVE;
+      xmlNote.step = XmlMeta.stepOf(note.tone());
+      xmlNote.alter = note.tone().alter;
+      xmlNote.octave = note.tone().ivory().octave() + XmlNote.MIDDLE_OCTAVE;
       xmlNote.duration = entry.getValue().duration;
       xmlNote.tie = true;
       xmlNote.voice = 1;

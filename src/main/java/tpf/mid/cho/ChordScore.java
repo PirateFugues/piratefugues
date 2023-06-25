@@ -59,7 +59,7 @@ public abstract class ChordScore {
   protected void append(List<Torrent> list, int ticks, int duration) {
     int _voice = 0;
     for (Torrent torrent : list) {
-      final boolean treble = 0 <= torrent.first().getTone().pitch;
+      final boolean treble = 0 <= torrent.first().tone().pitch;
       final List<Voice> voices = treble ? voicesHi : voicesLo;
       boolean myBoolean = false;
       for (; _voice < voices.size(); ++_voice) { // find voice that can insert

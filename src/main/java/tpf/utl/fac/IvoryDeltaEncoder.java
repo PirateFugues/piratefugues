@@ -16,6 +16,6 @@ public class IvoryDeltaEncoder {
   }
 
   public static int encodeJumpExact(Note prev, Note note) {
-    return prev.getTone().ivory().ivory() - note.getTone().ivory().ivory();
+    return prev.tone().ivory().ivory() - note.tone().ivory().ivory();
   }
 }

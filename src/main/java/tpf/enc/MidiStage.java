@@ -41,7 +41,7 @@ public class MidiStage {
   private long gcd = 0;
   public int voices = 0;
   private Scalar bpm = null;
-  private UniqueValue<Integer> type = new UniqueValue<>();
+  private UniqueValue<Integer> type = UniqueValue.empty();
   public final StringBuilder console = new StringBuilder();
   public NavigableMap<Long, String> text = new TreeMap<>();
 
@@ -69,13 +69,13 @@ public class MidiStage {
             if (meter == null)
               meter = ratio;
             else if (!meter.equals(ratio))
-              throw new Exception("at ticks " + myLong + " TIME_SIGNATURE from " + meter + " to " + ratio);
+              throw new RuntimeException("at ticks " + myLong + " TIME_SIGNATURE from " + meter + " to " + ratio);
             break;
           case Midi.KEY_SIGNATURE:
             try {
               type.set((int) data[3]);
             } catch (Exception exception) {
-              throw new Exception("at ticks " + myLong + " KEY_SIGNATURE " + exception.getMessage());
+              throw new RuntimeException("at ticks " + myLong + " KEY_SIGNATURE " + exception.getMessage());
             }
             break;
           case Midi.TEXT:
@@ -134,7 +134,7 @@ public class MidiStage {
 
   public void equip(Score score) {
     if (type.isPresent())
-      score.keySignature = KeySignature.fromType(type.get());
+      score.keySignature = KeySignature.fromType(type.orElseThrow());
     // ---
     if (quarterStretched == null) {
       console.append("/quarter unavailable");

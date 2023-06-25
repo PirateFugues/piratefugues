@@ -142,7 +142,7 @@ public class ChordCoverageRow extends ChordRow {
       for (int c0 = interval.getKey(); c0 < interval.getValue(); ++c0) {
         boolean exact = c0 != interval.getKey(); // for head ticks look into past
         Note note = voice.getNote(c0, exact);
-        if (note != null && triad.set.contains(Natur.fromPitch(note.getTone().pitch)))
+        if (note != null && triad.set.contains(Natur.fromPitch(note.tone().pitch)))
           scale.transposeInstance(note, delta);
         // TODO TPF may want to prevent that notes are transposed out of bounds! make option in GUI
       }

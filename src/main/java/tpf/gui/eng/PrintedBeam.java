@@ -59,7 +59,7 @@ abstract class PrintedBeam extends AbstractBeam {
     int ticks = 0;
     int count = 0;
     for (Note note : list) {
-      int ivory = note.getTone().ivory().ivory();
+      int ivory = note.tone().ivory().ivory();
       double cix = cix_offset + ticks * ticks_unit;
       double ciy = renderAttributes.locationY(ivory);
       int tip = myTips[count] + cor;

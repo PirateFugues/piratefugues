@@ -14,14 +14,14 @@ abstract class AbstractFormat {
    * @return
    * @throws Exception */
   protected Score get(File file) throws Exception {
-    throw new Exception("import from " + getClass().getName() + " is not implemented");
+    throw new RuntimeException("import from " + getClass().getName() + " is not implemented");
   }
 
   /** @param file is complete filename
    * @param score
    * @throws Exception */
   protected void put(File file, Score score, ExportOptions exportOptions) throws Exception {
-    throw new Exception("export to " + getClass().getName() + " is not implemented");
+    throw new RuntimeException("export to " + getClass().getName() + " is not implemented");
   }
 
   boolean extraAcceptCondition(File root, String string) {

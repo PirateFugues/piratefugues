@@ -88,7 +88,7 @@ public final class InlayRow extends MultiVoiceRow {
           Tensor list2 = Tensors.empty();
           // List<Point2D> list = new ArrayList<>();
           for (Note note : torrent) {
-            int piy = ivory_zero - ivory_unit * note.getTone().ivory().ivory();
+            int piy = ivory_zero - ivory_unit * note.tone().ivory().ivory();
             int pix = ticks * ticks_unit;
             ticks += note.getTicks();
             int pjx = ticks * ticks_unit;

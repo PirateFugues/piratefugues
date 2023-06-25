@@ -83,7 +83,7 @@ public class ProjectionAttributes implements Serializable {
     if (max < 0)
       max = voices;
     IntRange intRange = new IntRange(min, max);
-    if (!intRange.contains(voice))
+    if (!intRange.isInside(voice))
       throw new RuntimeException();
     return intRange;
   }

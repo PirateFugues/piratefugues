@@ -84,7 +84,7 @@ public class IvoryProgression {
         NavigableMap<Integer, Note> myNavigableMap = myVoice.getNoteMapAbsolute();
         for (Entry<Integer, Note> myEntry : myNavigableMap.entrySet()) {
           final int ticks = myEntry.getKey();
-          final int ivory = myEntry.getValue().getTone().ivory().ivory();
+          final int ivory = myEntry.getValue().tone().ivory().ivory();
           ivoryMap.put(new ScoreEntry(ticks, voice), ivory);
           if (!bivariateMap.containsKey(ticks, ivory))
             bivariateMap.put(ticks, ivory, voice);

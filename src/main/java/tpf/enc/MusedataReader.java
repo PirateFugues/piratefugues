@@ -68,7 +68,7 @@ class MusedataReader extends AbstractFormat implements KeyModeDatabaseRequest, T
               if ('A' <= myByte && myByte <= 'G') { // A B ... G (H is not used in musedata)
                 valid = true;
                 Note note = Notes.create(string.substring(0, 8));
-                note.setTone(note.getTone().transposeByOctaves(-4));
+                note.setTone(note.tone().transposeByOctaves(-4));
                 int voice = string.charAt(14) - 48;
                 if (scoreBuffer.isFreeAt(ticks, voice))
                   try {

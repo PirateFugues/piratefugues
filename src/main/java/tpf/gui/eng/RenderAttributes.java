@@ -57,7 +57,7 @@ public final class RenderAttributes {
   public Point2D getNoteCenter(int ticks, Note myNote) {
     return new Point2D.Double( //
         (ticks + 0.5) * ticks_unit, //
-        locationY(myNote.getTone().ivory().ivory())); // + 0.5
+        locationY(myNote.tone().ivory().ivory())); // + 0.5
   }
 
   public Point2D getNoteLeft(int ticks, Tone myTone) {

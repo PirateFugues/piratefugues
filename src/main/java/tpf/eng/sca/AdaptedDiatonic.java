@@ -29,7 +29,7 @@ public class AdaptedDiatonic extends HeptatonicScale { // TODO TPF class misnome
     for (Tone tone : stream.map(Tone::getMod12).collect(Collectors.toSet())) {
       Natur natur = Natur.fromPitch(tone.pitch);
       if (myUnique.add(natur)) {
-        map.remove(Natur.fromPitch(diatonicScale.getNoteFromIvory(tone.ivory().ivory(), 1).getTone().pitch));
+        map.remove(Natur.fromPitch(diatonicScale.getNoteFromIvory(tone.ivory().ivory(), 1).tone().pitch));
         map.put(natur, tone);
       } else
         throw new RuntimeException("ambiguous");

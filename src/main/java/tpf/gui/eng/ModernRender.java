@@ -102,8 +102,8 @@ public class ModernRender extends CoreRender {
     // ---
     double pfy = point.getY() + (1 - stem.signature() * 3) * ivory_unit;
     // ---
-    if (!keySignature.diatonicScale().containsTone(note.getTone())) {
-      String string = note.getTone().getAccidental();
+    if (!keySignature.diatonicScale().containsTone(note.tone())) {
+      String string = note.tone().getAccidental();
       if (string.isEmpty())
         string = Tone.neutralUnicode;
       // ---

@@ -36,7 +36,7 @@ public class KernMeta {
     for (char chr : string.toCharArray())
       ++occur[chr];
     if (0 < occur['q'])
-      throw new Exception("grace note not permitted in final score");
+      throw new RuntimeException("grace note not permitted in final score");
     // ---
     Matcher matcher = PATTERN_MATCH.matcher(string);
     matcher.find();
@@ -68,7 +68,7 @@ public class KernMeta {
     for (@SuppressWarnings("unused")
     int __ : IntRange.positive(occur['.'])) {
       if (incr % 2 != 0)
-        throw new Exception("lcm wrong when dotting duration");
+        throw new RuntimeException("lcm wrong when dotting duration");
       incr /= 2;
       ticks += incr;
     }

@@ -81,10 +81,10 @@ public class PostponedSequence extends MidiSequence {
         Map<Integer, NavigableSet<Integer>> myOff = noteOff.get(channel);
         for (Note note : torrent) {
           ticks += note.getTicks();
-          if (!(map.containsKey(ticks) && map.get(ticks).contains(note.getTone().pitch))) { // NOTE_OFF is allowed here
-            if (!myOff.containsKey(note.getTone().pitch))
-              myOff.put(note.getTone().pitch, new TreeSet<>());
-            myOff.get(note.getTone().pitch).add(ticks);
+          if (!(map.containsKey(ticks) && map.get(ticks).contains(note.tone().pitch))) { // NOTE_OFF is allowed here
+            if (!myOff.containsKey(note.tone().pitch))
+              myOff.put(note.tone().pitch, new TreeSet<>());
+            myOff.get(note.tone().pitch).add(ticks);
           }
         }
       }
@@ -100,10 +100,10 @@ public class PostponedSequence extends MidiSequence {
     int channel = voices.get(voice).channel; // between 0 ... 15
     int vel = Midi.clip7bit(torrent.attributes.velocity);
     for (Note note : torrent) {
-      int pitch = Midi.clip7bit(Midi.MIDDLE_C4 + note.getTone().pitch); // + myScore.transpose valid range taken from MidiChannel.noteOn
+      int pitch = Midi.clip7bit(Midi.MIDDLE_C4 + note.tone().pitch); // + myScore.transpose valid range taken from MidiChannel.noteOn
       track.add(createMidiEvent(new ShortMessage(ShortMessage.NOTE_ON, channel, pitch, vel), //
           ticks)); // into track of voice
-      track0.add(noteOffEvent(channel, pitch, vel, noteOff.get(channel).get(note.getTone().pitch).higher(ticks))); // into track 0
+      track0.add(noteOffEvent(channel, pitch, vel, noteOff.get(channel).get(note.tone().pitch).higher(ticks))); // into track 0
       ticks += note.getTicks();
     }
   }

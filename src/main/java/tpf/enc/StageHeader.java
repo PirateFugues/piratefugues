@@ -13,11 +13,11 @@ class StageHeader {
   String comment;
   /** type of {@link KeySignature} */
   Set<Integer> type = new HashSet<>();
-  UniqueValue<Integer> quarter = new UniqueValue<>();
-  UniqueValue<String> meter = new UniqueValue<>();
+  UniqueValue<Integer> quarter = UniqueValue.empty();
+  UniqueValue<String> meter = UniqueValue.empty();
 
   int getMeasure() {
-    return Scalars.intValueExact(Scalars.fromString(meter.get()).multiply(RealScalar.of(4 * quarter.get())));
+    return Scalars.intValueExact(Scalars.fromString(meter.orElseThrow()).multiply(RealScalar.of(4 * quarter.orElseThrow())));
   }
 
   /** only assigned by {@link Stage1Reader} */

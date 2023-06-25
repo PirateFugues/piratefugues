@@ -40,7 +40,7 @@ enum MonoAudit {
             int span = (myBridge.list.size() - 1) * delta_ticks;
             for (int voice : myBridge.list) {
               Note myNote = myScore.voices.get(voice).getNote(ticks, true);
-              boolean myBoolean = myNote.getTone().ivory().ivory() == ivory;
+              boolean myBoolean = myNote.tone().ivory().ivory() == ivory;
               if (!myBoolean)
                 throw new RuntimeException();
               NoteVelocity myNoteVelocity = new NoteVelocity();

@@ -167,7 +167,7 @@ public abstract class MultiVoiceRow extends StaffRow {
         int d_ivory = Integer.MAX_VALUE;
         if (!isFree) {
           Note note = voiceModel.voice.getNote(ticks, false);
-          d_ivory = Math.abs(note.getTone().ivory().ivory() - ivory);
+          d_ivory = Math.abs(note.tone().ivory().ivory() - ivory);
         }
         ScoreEntry scoreEntry = new ScoreEntry(Math.min(d_lo, d_hi), d_ivory);
         sortedMap.put(scoreEntry, voiceModel);
@@ -332,10 +332,10 @@ public abstract class MultiVoiceRow extends StaffRow {
         for (Entry<Integer, Note> noteEntry : navigableMap.subMap(beg, beg + segment).entrySet()) {
           int ticks = noteEntry.getKey();
           Note note = noteEntry.getValue();
-          boolean inHepta = scoreModel.heptaModel.isToneInsideAt(ticks, note.getTone());
+          boolean inHepta = scoreModel.heptaModel.isToneInsideAt(ticks, note.tone());
           if (!inHepta) {
-            boolean isImplied = scoreModel.heptaModel.isToneImpliedAt(ticks, note.getTone());
-            Point point = getPoint(ticks, note.getTone().ivory().ivory());
+            boolean isImplied = scoreModel.heptaModel.isToneImpliedAt(ticks, note.tone());
+            Point point = getPoint(ticks, note.tone().ivory().ivory());
             int cen = stem.signature() * 3 * ivory_unit;
             Shape shape = new Rectangle2D.Double(ticks * ticks_unit, point.y - cen - 2 * ivory_unit, ticks_unit, 4 * ivory_unit);
             addShape(ShapeType.TONE_NOT_IMPLIED, note, new ScoreEntry(ticks, _voice), shape); // TODO TPF and then modif hepta
@@ -410,7 +410,7 @@ public abstract class MultiVoiceRow extends StaffRow {
               Point2D myPoint = myRenderAttributes.getNoteLeft( //
                   myScoreEntry.ticks(), //
                   // myScoreModel.myScore.myKeySignature.myChromaticScale.getTone(myNote.myTone.pitch)
-                  myNote.getTone());
+                  myNote.tone());
               Rectangle2D myRectangle2D = new Rectangle2D.Double( //
                   myPoint.getX(), myPoint.getY() - ivory_unit, //
                   ticks_unit * 0.2, 2 * ivory_unit);
@@ -438,7 +438,7 @@ public abstract class MultiVoiceRow extends StaffRow {
     for (Torrent torrent : iterable) {
       int ticks_local = 0;
       for (Note note : torrent) {
-        final int ivory = note.getTone().ivory().ivory();
+        final int ivory = note.tone().ivory().ivory();
         bivariateMap.put(ticks_local, ivory, //
             bivariateMap.containsKey(ticks_local, ivory) ? //
                 Math.min(bivariateMap.get(ticks_local, ivory), note.getTicks()) : note.getTicks());

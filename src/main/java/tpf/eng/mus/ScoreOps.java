@@ -65,7 +65,7 @@ public class ScoreOps {
   }
 
   public static Collection<Tone> getTones(Score score) {
-    return score.allNotes().map(myNote -> myNote.getTone()).collect(Collectors.toList());
+    return score.allNotes().map(myNote -> myNote.tone()).collect(Collectors.toList());
   }
 
   public static void immutableScore(Score score) {

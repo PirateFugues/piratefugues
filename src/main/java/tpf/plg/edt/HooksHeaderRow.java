@@ -176,13 +176,13 @@ public class HooksHeaderRow extends StaffHeaderRow {
     { // add scale up
       Torrent torrent = new Torrent();
       for (int delta = 1; delta <= 7; ++delta)
-        torrent.list.add(score.keySignature.diatonicScale().getNoteFromIvory(myNote.getTone().ivory().ivory() + delta, myNote.getTicks()));
+        torrent.list.add(score.keySignature.diatonicScale().getNoteFromIvory(myNote.tone().ivory().ivory() + delta, myNote.getTicks()));
       inlayBuffer.add(torrent.cloneUntil(end));
     }
     { // add scale down
       Torrent torrent = new Torrent();
       for (int delta = 1; delta <= 7; ++delta)
-        torrent.list.add(score.keySignature.diatonicScale().getNoteFromIvory(myNote.getTone().ivory().ivory() - delta, myNote.getTicks()));
+        torrent.list.add(score.keySignature.diatonicScale().getNoteFromIvory(myNote.tone().ivory().ivory() - delta, myNote.getTicks()));
       inlayBuffer.add(torrent.cloneUntil(end));
     }
     if (!inlayBuffer.isEmpty()) {
@@ -223,7 +223,7 @@ public class HooksHeaderRow extends StaffHeaderRow {
         KeySignature keySignature = scoreModel.myScore.keySignature;
         try {
           Scale scale = isChromatic ? keySignature.chromaticScale()
-              : AdaptedDiatonic.create(keySignature.diatonicScale(), torrent.list.stream().map(n -> n.getTone()));
+              : AdaptedDiatonic.create(keySignature.diatonicScale(), torrent.list.stream().map(n -> n.tone()));
           Scales.transposeInstance(scale, torrent, delta);
           int ticks = shapeObject.getTicks();
           scoreModel.fireChange(ticks, ticks + torrent.ticks());

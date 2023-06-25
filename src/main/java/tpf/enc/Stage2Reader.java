@@ -64,7 +64,7 @@ class Stage2Reader extends StageReader {
               System.out.println(file);
               if (1 < header_count) {
                 System.out.println("multiple headers in one file " + header_count);
-                System.out.println("previous quarter= " + stageHeader.quarter.get() + "   meter= " + stageHeader.meter.get());
+                System.out.println("previous quarter= " + stageHeader.quarter.orElseThrow() + "   meter= " + stageHeader.meter.orElseThrow());
                 System.out.println(string);
               }
               throw exception;
@@ -211,7 +211,7 @@ class Stage2Reader extends StageReader {
                     voice_offset = 0;
                 }
                 note.setTicks(note.getTicks() * (score.measure() / measure));
-                note.setTone(note.getTone().transposeByOctaves(-4));
+                note.setTone(note.tone().transposeByOctaves(-4));
                 final int ticks_now = ticks * score.measure() / measure;
                 final ScoreEntry scoreEntry = new ScoreEntry(ticks_now, voice + voice_offset);
                 try {
