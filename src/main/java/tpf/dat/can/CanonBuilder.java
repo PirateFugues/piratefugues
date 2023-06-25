@@ -3,7 +3,6 @@ package tpf.dat.can;
 
 import tpf.cfg.TpfLocal;
 import tpf.dat.Composer;
-import tpf.dat.Composers;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
 import tpf.enc.Encoding;

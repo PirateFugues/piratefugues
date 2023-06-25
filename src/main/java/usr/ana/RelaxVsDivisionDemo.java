@@ -7,7 +7,6 @@ import java.util.List;
 import eng.Division;
 import eng.Divisions;
 import tpf.cfg.TpfLocal;
-import tpf.dat.Composers;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dep.Score;

@@ -20,7 +20,6 @@ import eng.gui.ComponentFactory;
 import sys.col.Colors;
 import tpf.cfg.TpfLocal;
 import tpf.dat.Composer;
-import tpf.dat.Composers;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
 

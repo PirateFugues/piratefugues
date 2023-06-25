@@ -5,20 +5,17 @@ import java.io.File;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Map.Entry;
-
-import ch.alpine.tensor.ext.FileNameJoin;
-
 import java.util.NavigableMap;
 import java.util.Optional;
 import java.util.TreeMap;
 
+import ch.alpine.tensor.ext.FileNameJoin;
 import eng.KeyMode;
 import eng.Note;
 import eng.Torrent;
 import eng.Voice;
 import tpf.cfg.TpfLocal;
 import tpf.dat.Composer;
-import tpf.dat.Composers;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;
 import tpf.dat.ScoreIO;
@@ -133,7 +130,7 @@ class ThemeBook extends Overview {
         String filename = "themebook_" + myKeyMode + "_" + (normalize ? "key0" : "orig") + ".ly";
         String title = "Themes in " + myKeyMode + (normalize ? " transposed to KeySignature 0" : "");
         System.out.println(title);
-        ThemeBook myThemeBook = new ThemeBook(FileNameJoin.of("put" , "lilypond", filename), title, myKeyMode, normalize);
+        ThemeBook myThemeBook = new ThemeBook(FileNameJoin.of("put", "lilypond", filename), title, myKeyMode, normalize);
         MusedataIterator.over(myCollection, Arrays.asList(myThemeBook));
       }
   }

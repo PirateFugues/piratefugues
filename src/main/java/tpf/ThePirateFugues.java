@@ -23,7 +23,6 @@ import tpf.cfg.GlobalSwitch;
 import tpf.cfg.Local;
 import tpf.cfg.LocalStatic;
 import tpf.cfg.TpfLocal;
-import tpf.dat.Composers;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
 import tpf.dat.Tag;

@@ -199,7 +199,7 @@ class SchemelliHtml {
     final File lyroot = new File("d:\\TPF_user\\_export\\schemelli", tag.title);
     {
       File mySrc = new File(lyroot, tag.title + ".pdf");
-      File myDst = FileNameJoin.of(root, "pdf" , tag.title + ".pdf");
+      File myDst = FileNameJoin.of(root, "pdf", tag.title + ".pdf");
       if (mySrc.exists())
         try {
           boolean write = FileUtils.copyFileIfDifferent(mySrc, myDst);
@@ -213,7 +213,7 @@ class SchemelliHtml {
     }
     {
       File mySrc = new File(lyroot, tag.title + ".png");
-      File myDst = FileNameJoin.of(root, "png" , tag.title + ".png");
+      File myDst = FileNameJoin.of(root, "png", tag.title + ".png");
       if (mySrc.exists())
         try {
           boolean write = FileUtils.copyFileIfDifferent(mySrc, myDst);
@@ -231,7 +231,7 @@ class SchemelliHtml {
       File mySrc = new File(myDir, tag.title + ".alpha.png");
       alpha = false; // mySrc.exists();
       if (alpha) {
-        File myDst = FileNameJoin.of(root, "png" , tag.title + ".alpha.png");
+        File myDst = FileNameJoin.of(root, "png", tag.title + ".alpha.png");
         try {
           boolean write = FileUtils.copyFileIfDifferent(mySrc, myDst);
           if (write)
@@ -284,7 +284,7 @@ class SchemelliHtml {
       StringBuilder myStringBuilder = new StringBuilder();
       htmlUtf8.append("<table>\n");
       {
-        if (FileNameJoin.of(root, "synth" , "sch0" + BWV + "s.mp3").exists()) {
+        if (FileNameJoin.of(root, "synth", "sch0" + BWV + "s.mp3").exists()) {
           // System.out.println("violin "+BWV);
           htmlUtf8.append("<tr>\n");
           htmlUtf8.append("<td>\n");
@@ -311,7 +311,7 @@ class SchemelliHtml {
       }
       // ---
       {
-        if (FileNameJoin.of(root, "organ" , "sch0" + BWV + "o.mp3").exists()) {
+        if (FileNameJoin.of(root, "organ", "sch0" + BWV + "o.mp3").exists()) {
           htmlUtf8.append("<tr>\n");
           htmlUtf8.append("<td>\n");
           String src = "organ/" + tag.title + "o.mp3";

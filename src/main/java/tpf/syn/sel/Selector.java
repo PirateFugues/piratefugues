@@ -1,8 +1,6 @@
 // code by jph
 package tpf.syn.sel;
 
-import java.io.File;
-
 import javax.swing.ImageIcon;
 
 import eng.gui.ComponentFactory;

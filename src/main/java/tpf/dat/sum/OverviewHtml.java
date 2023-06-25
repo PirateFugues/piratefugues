@@ -11,7 +11,6 @@ import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.cfg.TpfLocal;
 import tpf.dat.Composer;
-import tpf.dat.Composers;
 import tpf.dat.Musedata;
 
 /** framework for overview in html format */

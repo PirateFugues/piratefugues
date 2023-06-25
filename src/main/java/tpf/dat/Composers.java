@@ -8,11 +8,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-import tpf.cfg.Local;
-
 public class Composers {
-  
   private final Map<File, Composer> MAP = new LinkedHashMap<>();
+
   public Composers(List<File> root) {
     new DatabaseIndex(root) {
       @Override

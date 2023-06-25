@@ -13,7 +13,6 @@ import java.util.stream.Collectors;
 
 import sys.mat.IntRange;
 import tpf.cfg.TpfLocal;
-import tpf.dat.Composers;
 import tpf.dat.Musedata;
 import tpf.dat.Tag;
 

@@ -35,7 +35,7 @@ import tpf.eng.mus.ScoreOps;
           myInput.appendText(matchItem.scoreEntry().ticks(), "*", false);
           myInput.appendText(matchItem.ticksRange().max() - 1, "]", false);
           int min = Math.floorDiv(matchItem.ticksRange().min(), myInput.measure()) * myInput.measure();
-          int max = IntegerMath.ceilDiv(matchItem.ticksRange().max(), myInput.measure()) * myInput.measure();
+          int max = Math.ceilDiv(matchItem.ticksRange().max(), myInput.measure()) * myInput.measure();
           Score score = ScoreOps.clonePart(myInput, min, max);
           ExportOptions exportOptions = ExportOptions.natural(score);
           lilypondWriter.append(new LilypondScore(score, exportOptions));

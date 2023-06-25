@@ -6,7 +6,6 @@ import java.io.File;
 import sys.Filename;
 import tpf.cfg.TpfLocal;
 import tpf.dat.Composer;
-import tpf.dat.Composers;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;

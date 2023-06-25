@@ -83,7 +83,7 @@ abstract class DatabaseIndex {
     return Stream.of(directory.listFiles()) //
         .filter(File::isDirectory) //
         // .filter(Predicate.not(File::isHidden))
-        .filter(f -> !f.getName().startsWith(".")) // 
+        .filter(f -> !f.getName().startsWith(".")) //
         .map(Filename::new) //
         .sorted() //
         .collect(Collectors.toList());

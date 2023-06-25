@@ -24,7 +24,6 @@ import eng.TriadFormat;
 import eng.Voice;
 import sys.col.HuePalette;
 import sys.mat.IntRange;
-import sys.mat.IntegerMath;
 import tpf.dep.Score;
 import tpf.enc.ExportOptions;
 import tpf.eng.hrm.CoverageBundle;
@@ -98,7 +97,7 @@ public class LilypondScore {
       total = Math.max(total, score.text.lastKey());
     // ---
     if (!myExportOptions.partial)
-      total = IntegerMath.ceilDiv(total, measure) * measure; // round up
+      total = Math.ceilDiv(total, measure) * measure; // round up
     // ---
     final MeasureChop myMeasureChop = new MeasureChop(myXmlDurationMap, myXmlDurationMap);
     // BEGIN: chord names

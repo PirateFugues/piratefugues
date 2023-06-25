@@ -52,7 +52,7 @@ public class Pianoteq {
   }
 
   public static List<String> getPresets() {
-    File file = FileNameJoin.of("get" , "properties", Pianoteq.class.getName() + ".properties");
+    File file = FileNameJoin.of("get", "properties", Pianoteq.class.getName() + ".properties");
     try {
       return ManagerOp.lines(file);
     } catch (Exception exception) {

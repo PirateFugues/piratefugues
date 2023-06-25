@@ -1,7 +1,6 @@
 // code by jph
 package tpf.plg;
 
-import java.io.File;
 import java.util.function.Supplier;
 
 import javax.swing.ImageIcon;

@@ -88,7 +88,7 @@ public class GlobalInfoMenu extends StandardMenu {
         user.setProperty("Keywords", text);
         user.manifest();
         final String search = text.replace(' ', '+');
-        File file = FileNameJoin.of("get" , "properties", GlobalInfoMenu.class.getName() + ".properties");
+        File file = FileNameJoin.of("get", "properties", GlobalInfoMenu.class.getName() + ".properties");
         try {
           for (String string : ManagerOp.lines(file))
             DesktopHelper.browse(string.replace("@STRING", search));

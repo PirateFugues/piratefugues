@@ -13,7 +13,7 @@ import javax.sound.sampled.Clip;
 import ch.alpine.tensor.ext.FileNameJoin;
 
 public class Metronome implements AutoCloseable {
-  private static final File FILE = FileNameJoin.of("get" , "wav", "metronome");
+  private static final File FILE = FileNameJoin.of("get", "wav", "metronome");
   /** map is not static for thread safety */
   private final Map<Integer, Collection<Clip>> map = new HashMap<>();
 

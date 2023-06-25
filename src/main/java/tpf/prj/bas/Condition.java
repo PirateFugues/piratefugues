@@ -1,7 +1,6 @@
 // code by jph
 package tpf.prj.bas;
 
-import java.io.File;
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.Set;

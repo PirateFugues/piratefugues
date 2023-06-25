@@ -20,7 +20,6 @@ import sys.col.Colors;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.TpfLocal;
 import tpf.dat.Composer;
-import tpf.dat.Composers;
 import tpf.dat.Musedata;
 import tpf.eng.mod.TagModel;
 import tpf.gui.row.AbstractRow;

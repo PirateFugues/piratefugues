@@ -14,8 +14,8 @@ class SwingHelper {
     this.range = range;
   }
 
-  boolean allClear(Collection<Integer> myCollection) {
-    return IntegerMath.gcd(myCollection) % mod == 0;
+  boolean allClear(Collection<Integer> collection) {
+    return IntegerMath.gcd(collection) % mod == 0;
   }
 
   int getRyhtmDelta(int ticks) {

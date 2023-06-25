@@ -1,7 +1,6 @@
 // code by jph
 package tpf.syn.var;
 
-import java.io.File;
 import java.util.function.Function;
 
 import javax.swing.ImageIcon;
