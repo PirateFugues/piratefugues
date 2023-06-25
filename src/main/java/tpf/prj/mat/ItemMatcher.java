@@ -3,14 +3,15 @@ package tpf.prj.mat;
 
 import eng.ScoreEntry;
 import sys.mat.IntRange;
-import tpf.dat.CachedVisitor;
+import tpf.dat.BaseMusedataVisitor;
+import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dep.Score;
 import tpf.eng.mod.ScoreModel;
 import tpf.plg.Plugin;
 
 /** base class for searches; handles the limitation of matches per score. */
-public abstract class ItemMatcher extends CachedVisitor {
+public abstract class ItemMatcher extends BaseMusedataVisitor {
   public final MatchList matchList = new MatchList();
   // ---
   public int limit = 200;
@@ -40,7 +41,8 @@ public abstract class ItemMatcher extends CachedVisitor {
   }
 
   @Override
-  public final void visitScore(Tag tag, Score score) {
+  public final void visit(Tag tag) {
+    Score score = ScoreIO.read(tag);
     this.tag = tag;
     fused = true;
     if (isBelowLimit())

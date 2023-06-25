@@ -9,7 +9,8 @@ import tpf.dep.Score;
 import tpf.enc.Encoding;
 import tpf.enc.ExportOptions;
 
-public class ScoreIO {
+public enum ScoreIO {
+  ;
   /** @param tag
    * @return Score with voices flattened */
   public static Score read(Tag tag) { // throws Exception

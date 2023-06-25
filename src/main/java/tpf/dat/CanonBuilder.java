@@ -3,7 +3,8 @@ package tpf.dat;
 
 import tpf.enc.Encoding;
 
-public class CanonBuilder {
+public enum CanonBuilder {
+  ;
   /** minimum number of books available by composer to form a canon */
   public static final int canon_threshold = 4; // magic const
 
@@ -28,8 +29,7 @@ public class CanonBuilder {
   }
 
   public static void manifestAll() {
-    Encoding.IMPORTABLE //
-        .forEach(CanonBuilder::anyWith);
+    Encoding.IMPORTABLE.forEach(CanonBuilder::anyWith);
     // ---
     for (Composer composer : Composers.allValues())
       if (canon_threshold <= composer.getList().size())

@@ -11,8 +11,9 @@ import eng.KeySignature;
 import eng.Natur;
 import eng.util.TpfStatics;
 import sys.mat.IntegerMath;
-import tpf.dat.CachedVisitor;
+import tpf.dat.BaseMusedataVisitor;
 import tpf.dat.Musedata;
+import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dep.Score;
 import tpf.eng.mus.ScoreArrays;
@@ -21,7 +22,7 @@ import tpf.eng.sca.Transpose;
 import tpf.eng.sub.ConditionerSubscriber;
 import tpf.prj.ScoreImages;
 
-public class ConditionerBuild extends CachedVisitor {
+public class ConditionerBuild extends BaseMusedataVisitor {
   private final Conditioner conditioner;
   private List<ConditionerSubscriber> list = new LinkedList<>();
   final Set<KeyMode> keyModeSet;
@@ -52,7 +53,8 @@ public class ConditionerBuild extends CachedVisitor {
   }
 
   @Override
-  public final void visitScore(Tag tag, Score score) {
+  public final void visit(Tag tag) {
+    Score score = ScoreIO.read(tag);
     /** invalid key modes are deliberately taken into account */
     if (score.isKeyModeValid && !keyModeSet.contains(score.keyMode)) {
       // skip score
