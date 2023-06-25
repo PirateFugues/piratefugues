@@ -12,10 +12,10 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.io.Export;
 import ch.alpine.tensor.io.Import;
 import tpf.cfg.LocalStatic;
-import tpf.dat.Canon;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;
 import tpf.dat.MusedataVisitor;
+import tpf.dat.can.Canon;
 import tpf.gui.dat.MusedataProgressBar;
 
 public class CadenceStatic extends CadenceBuilder {

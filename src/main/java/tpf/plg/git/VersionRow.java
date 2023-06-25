@@ -78,8 +78,8 @@ class VersionRow extends AbstractRow implements SaveSubscriber {
               // ScoreIO.read(myFile)
               updateGui();
             }
-          } catch (Exception myException) {
-            myException.printStackTrace();
+          } catch (Exception exception) {
+            exception.printStackTrace();
           }
         }
       }

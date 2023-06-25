@@ -9,8 +9,8 @@ import eng.Division;
 import eng.KeyMode;
 import eng.Natur;
 import tpf.cfg.GlobalSwitch;
-import tpf.dat.Canon;
 import tpf.dat.Musedata;
+import tpf.dat.can.Canon;
 import tpf.prj.bas.Conditioner;
 import tpf.prj.bas.ConditionerReport;
 

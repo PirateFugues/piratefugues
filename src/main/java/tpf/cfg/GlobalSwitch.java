@@ -4,7 +4,9 @@ package tpf.cfg;
 import java.io.File;
 import java.util.Objects;
 
+import ch.alpine.bridge.ref.ann.FieldClip;
 import ch.alpine.bridge.ref.ann.FieldLabel;
+import ch.alpine.bridge.ref.ann.FieldSelectionArray;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import sys.DesktopHelper;
 
@@ -24,6 +26,9 @@ public class GlobalSwitch {
   public Boolean firstMeasureOne = false;
   @FieldLabel("cache scores from database for faster loading")
   public Boolean cacheMuseScores = false;
+  @FieldClip(min = "0", max = "Infinity")
+  @FieldSelectionArray({ "300", "1000", "2000" })
+  public Integer cacheMaxSize = 1000;
   @FieldLabel("don't show export options dialog")
   public Boolean hideExportGui = false;
   @FieldLabel("don't navigate to created files in folders")

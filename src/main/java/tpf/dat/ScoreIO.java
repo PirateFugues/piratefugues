@@ -4,41 +4,36 @@ package tpf.dat;
 import java.io.File;
 import java.util.List;
 
+import ch.alpine.tensor.ext.Cache;
 import sys.Filename;
+import tpf.cfg.GlobalSwitch;
 import tpf.dep.Score;
 import tpf.enc.Encoding;
 import tpf.enc.ExportOptions;
 
 public enum ScoreIO {
   ;
+  // TODO TPF open to load from cache (for immutable operations)
+  private static final Cache<Tag, Score> CACHE = Cache.of(ScoreIO::read, GlobalSwitch.GLOBAL.cacheMaxSize);
+
   /** @param tag
    * @return Score with voices flattened */
-  public static Score read(Tag tag) { // throws Exception
-    Encoding encoding = tag.getEncoding();
-    Score score = null;
-    try {
-      score = encoding.getScore(tag.file);
-      TagDatabases.report(tag, score);
-      return score;
-    } catch (Exception exception) {
-      exception.printStackTrace();
-    }
-    throw new RuntimeException("fail " + tag);
+  public static Score read(Tag tag) {
+    return read(tag.getEncoding(), tag.file);
   }
 
-  public static Score read(File file) { // throws Exception
+  public static Score read(File file) {
     return read(ImportFileFilter.getEncoding(file), file);
   }
 
-  public static List<Score> reads(File file) { // throws Exception
+  public static List<Score> reads(File file) {
     Encoding encoding = ImportFileFilter.getEncoding(file);
-    if (encoding.equals(Encoding.MUSIC_XML) || encoding.equals(Encoding.MUSIC_XML)) {
+    if (encoding.equals(Encoding.MUSIC_XML) || encoding.equals(Encoding.MUSIC_XML))
       return null;
-    }
     return List.of(read(encoding, file));
   }
 
-  public static Score read(Encoding encoding, File file) { // throws Exception
+  public static Score read(Encoding encoding, File file) {
     try {
       Score score = encoding.getScore(file);
       TagDatabases.report(encoding, score);

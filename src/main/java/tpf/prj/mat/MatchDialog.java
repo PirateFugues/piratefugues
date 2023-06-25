@@ -221,8 +221,8 @@ public class MatchDialog {
       try {
         // AWTUtilities.setWindowOpaque(jDialog, false);
         // AWTUtilities.setWindowOpacity(jDialog, 0.5f);
-      } catch (Exception myException) {
-        myException.printStackTrace();
+      } catch (Exception exception) {
+        exception.printStackTrace();
       }
     jDialog.setVisible(true);
   }

@@ -1,11 +1,12 @@
 // code by jph
-package tpf.dat;
+package tpf.dat.can;
 
 import java.io.File;
 import java.util.List;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import tpf.cfg.LocalStatic;
+import tpf.dat.Musedata;
 
 /** produces html page with canon contents */
 public class CanonListing {

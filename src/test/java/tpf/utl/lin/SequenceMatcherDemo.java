@@ -4,7 +4,7 @@ package tpf.utl.lin;
 import java.util.Collections;
 
 import tmp.Manager;
-import tpf.dat.Canon;
+import tpf.dat.can.Canon;
 import tpf.dep.Score;
 import tpf.eng.mod.ScoreModel;
 

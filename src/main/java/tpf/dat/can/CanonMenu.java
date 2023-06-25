@@ -1,5 +1,5 @@
 // code by jph
-package tpf.dat;
+package tpf.dat.can;
 
 import java.awt.Font;
 import java.util.HashMap;

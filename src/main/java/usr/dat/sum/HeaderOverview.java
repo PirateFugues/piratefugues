@@ -179,8 +179,8 @@ public class HeaderOverview extends OverviewHtml {
           myBooleanProjection.setAttributes(new ProjectionAttributes());
           myBooleanProjection.update(new ScoreImages(myScore, ScoreArrays.create(myScore), null));
           myInt = myBooleanProjection.navigableMap.size();
-        } catch (Exception myException) {
-          myException.printStackTrace();
+        } catch (Exception exception) {
+          exception.printStackTrace();
         }
         myStringBuffer.append((myInt == 0 ? "." : "x" + myInt) + "\n");
       }

@@ -8,9 +8,9 @@ import javax.swing.JMenuItem;
 
 import eng.gui.ComponentFactory;
 import tpf.dat.BaseMusedataVisitor;
-import tpf.dat.Canon;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;
+import tpf.dat.can.Canon;
 import tpf.gui.dat.MusedataProgressBar;
 
 /** Overview allows to mass analysis of scores in the {@link Musedata} database */

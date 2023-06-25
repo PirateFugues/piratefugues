@@ -101,8 +101,8 @@ public class ConditionerReport {
         }
         // myStringBuilder.append("; ");
         //
-      } catch (Exception myException) {
-        myException.printStackTrace();
+      } catch (Exception exception) {
+        exception.printStackTrace();
       }
     return myStringBuilder.toString();
   }

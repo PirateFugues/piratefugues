@@ -13,12 +13,12 @@ import eng.Voice;
 import eng.gui.ComponentFactory;
 import sys.io.XmlWriter;
 import sys.mat.IntRange;
-import tpf.dat.Canon;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;
 import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.can.Canon;
 import tpf.dat.sum.OverviewHtml;
 import tpf.dep.Score;
 import tpf.enc.Encoding;
@@ -55,8 +55,8 @@ public class ResourceOverview extends OverviewHtml {
       File myFile = new File(myDataDirectory, tag.title + "." + Encoding.MIDI.appendix);
       MidiFormat.putFile(myFile, score, ExportOptions.natural(score));
       appendln("<a href='" + tag.musedata + "/" + myFile.getName() + "'>midi</a>");
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
     appendln("</table>&nbsp;");
     System.out.println(getDirectory());
@@ -67,8 +67,8 @@ public class ResourceOverview extends OverviewHtml {
         File myFile = myLilypondPreview.moveTo(myDataDirectory);
         // appendln(myDataDirectory.toString());
         appendln("<img src='" + tag.musedata + "/" + myFile.getName() + "'>");
-      } catch (Exception myException) {
-        myException.printStackTrace();
+      } catch (Exception exception) {
+        exception.printStackTrace();
       }
     for (Voice myVoice : score.voices)
       flushText(myVoice.lyric);

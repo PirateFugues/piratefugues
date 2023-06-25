@@ -22,12 +22,12 @@ import tmp.Manager;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.Local;
 import tpf.cfg.LocalStatic;
-import tpf.dat.CanonBuilder;
 import tpf.dat.Composers;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
 import tpf.dat.Tag;
 import tpf.dat.TransferHandlerImport;
+import tpf.dat.can.CanonBuilder;
 import tpf.eng.mod.TagModel;
 import tpf.eng.sub.SaveSubscriber;
 import tpf.gui.DesignThemeBuilder;
@@ -94,8 +94,8 @@ public class ThePirateFugues extends ToolbarFrame {
       jToolBar.add(splitTagSelector.getJComponent());
       try {
         splitTagSelector.setSelectedTag(Tag.fromString(manager.getString("Tag", "")));
-      } catch (Exception myException) {
-        myException.printStackTrace();
+      } catch (Exception exception) {
+        exception.printStackTrace();
       }
     }
     {

@@ -44,8 +44,8 @@ import tpf.eng.mus.ScoreOps;
           File file = new File(LocalStatic.getExportBranch("books"), myString + ".ly");
           lilypondWriter.toFile(file);
           GlobalSwitch.navigateTo(file);
-        } catch (Exception myException) {
-          myException.printStackTrace();
+        } catch (Exception exception) {
+          exception.printStackTrace();
         }
       }
     }

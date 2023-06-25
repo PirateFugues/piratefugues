@@ -237,8 +237,8 @@ class LilypondFontPane<T extends NotationFont> {
     List<LilypondFont> myList = NotationFonts.valuesLilypondFont();
     try {
       myList.add(new LilypondFont(new File(LocalStatic.getBranch("notation-lilypond"), "incomplete/Gonville-20.all")));
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
     LilypondFontPane<LilypondFont> myLilypondFontPane = new LilypondFontPane<>(myList);
     myLilypondFontPane.carryOut();

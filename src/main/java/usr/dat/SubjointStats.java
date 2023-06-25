@@ -9,7 +9,7 @@ import eng.Joint;
 import eng.KeyMode;
 import eng.Natur;
 import sys.mat.IntRange;
-import tpf.dat.Canon;
+import tpf.dat.can.Canon;
 import tpf.prj.bas.Conditioner;
 import tpf.prj.bas.Order1DivBase;
 import usr.dat.sum.CanonConstants;

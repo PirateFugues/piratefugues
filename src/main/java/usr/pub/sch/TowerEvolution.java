@@ -26,9 +26,9 @@ import sys.io.FileUtils;
 import sys.mat.IntRange;
 import tmp.Manager;
 import tpf.cfg.GlobalSwitch;
-import tpf.dat.Canon;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.can.Canon;
 import tpf.dep.Repertoire;
 import tpf.dep.Score;
 import tpf.eng.mod.RepertoireModel;
@@ -250,8 +250,8 @@ class TowerEvolution {
     for (int count : IntRange.positive(i * subsize))
       try {
         FileUtils.copyFileIfDifferent(myFile, new File(root, String.format("t%06d.png", last + 1 + count)));
-      } catch (Exception myException) {
-        myException.printStackTrace();
+      } catch (Exception exception) {
+        exception.printStackTrace();
       }
   }
 

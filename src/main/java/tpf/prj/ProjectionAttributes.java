@@ -53,8 +53,8 @@ public class ProjectionAttributes implements Serializable {
       bitSet.clear();
       for (int index : manager.getListInteger(key + "bitSet", new ArrayList<>()))
         bitSet.set(index);
-    } catch (Exception myException) {
-      myException.printStackTrace();
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
     manager.getInteger(key + "crossing_threshold", crossing_threshold);
     manager.getInteger(key + "hovering_threshold", hovering_threshold);

@@ -1,5 +1,5 @@
 // code by jph
-package tpf.dat;
+package tpf.dat.can;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -13,6 +13,8 @@ import sys.Filename;
 import sys.io.FileUtils;
 import tmp.Manager;
 import tpf.cfg.LocalStatic;
+import tpf.dat.Musedata;
+import tpf.dat.Musedatas;
 
 /** a canon is a collection of {@link Musedata} */
 public class Canon {
@@ -78,8 +80,8 @@ public class Canon {
   }
 
   public String getPrefix() {
-    Matcher myMatcher = prefixPattern.matcher(string);
-    return myMatcher.find() ? myMatcher.group() : "";
+    Matcher matcher = prefixPattern.matcher(string);
+    return matcher.find() ? matcher.group() : "";
   }
 
   @Override
