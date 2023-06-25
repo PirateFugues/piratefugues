@@ -1,7 +1,7 @@
 // code by jph
 package tpf.dat;
 
-import java.util.Objects;
+import java.util.Optional;
 
 import eng.KeyMode;
 import tpf.dep.Score;
@@ -14,16 +14,16 @@ public class KeyModeDatabase extends TagDatabase {
   private KeyModeDatabase() {
   }
 
-  public KeyMode getKeyMode(Tag tag, boolean check) {
+  public Optional<KeyMode> getKeyMode(Tag tag, boolean check) {
     if (check)
       checkHasRequest("get", tag);
     if (containsKey(tag))
       try {
-        return KeyMode.valueOf(getString(tag, null)); // null is not harmful since above assert: instance.containsKey(tag)
+        return Optional.of(KeyMode.valueOf(getString(tag, null))); // null is not harmful since above assert: instance.containsKey(tag)
       } catch (Exception exception) {
         exception.printStackTrace();
       }
-    return null;
+    return Optional.empty();
   }
 
   public void setKeyMode(Tag tag, KeyMode keyMode) {
@@ -38,10 +38,11 @@ public class KeyModeDatabase extends TagDatabase {
 
   @Override
   protected void queryAction(Tag tag, Score score) {
-    score.keyMode = getKeyMode(tag, true);
-    score.isKeyModeValid = Objects.nonNull(score.keyMode);
-    if (!score.isKeyModeValid)
-      score.keyMode = KeyMode.Lydian; // unrealistic on purpose
+    getKeyMode(tag, true).ifPresent(score::setKeyMode);
+    // FIXME
+    // score.isKeyModeValid = Objects.nonNull(score.keyMode());
+    // if (!score.isKeyModeValid)
+    // score.keyMode = KeyMode.Lydian; // unrealistic on purpose
   }
 
   @Override

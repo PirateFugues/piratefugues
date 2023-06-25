@@ -129,7 +129,7 @@ class SchemelliHtml {
         htmlUtf8.append("<td>");
         htmlUtf8.append("<small>" + myScore.keySignature.toStringUnicode() + "</small>");
         htmlUtf8.append("<td>");
-        htmlUtf8.append("" + myScore.keyMode);
+        htmlUtf8.append(myScore.keyMode());
         // ---
         {
           Manager myManager = SchemelliStats.manager;

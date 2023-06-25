@@ -81,7 +81,7 @@ public class TensionRegion {
     for (int ticks : set.isEmpty() ? superset.keySet() : Collections.singleton(set.iterator().next())) {
       AlgebraicTick alg_cue = new AlgebraicTick(ticks, myScore.division);
       // System.out.println((0 <= alg_cue.compareTo(alg_beg)) + " " + (0 <= alg_end.compareTo(alg_cue)));
-      tensionBundle.getWith(myScore.keyMode).forEach(myTensionScore -> {
+      tensionBundle.getWith(myScore.keyMode()).forEach(myTensionScore -> {
         /** try all possible chords */
         for (String string : superset.get(ticks)) {
           /** all matches in tensionScore */
@@ -104,7 +104,7 @@ public class TensionRegion {
   }
 
   public TensionInlay getInlay(TensionBundle tensionBundle) {
-    Map<Triad, Integer> total = CadenceStatic.getDatabase().of(myScore.keyMode).myTotal(); // reference
+    Map<Triad, Integer> total = CadenceStatic.getDatabase().of(myScore.keyMode()).myTotal(); // reference
     ChordTranslator chordReverse = new ChordTranslator(triadFormat, IntrinsicFormat.ABSOLUTE);
     TensionInlay tensionInlay = new TensionInlay(myScore, beg, end);
     TensionReceiver tensionReceiver = new TensionReceiver() {

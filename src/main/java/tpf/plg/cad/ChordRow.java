@@ -85,7 +85,7 @@ public abstract class ChordRow extends TickedRow {
     }
     // ---
     KeySignature keySignature = scoreModel.myScore.keySignature;
-    KeyMode keyMode = scoreModel.myScore.keyMode;
+    KeyMode keyMode = scoreModel.myScore.keyMode();
     TriadFormat triadFormat = scoreModel.cadenceModel.triadText.getTriadFormat(keySignature, keyMode);
     HarmonicType harmonicType = new HarmonicType(keySignature, keyMode);
     // ---
@@ -144,7 +144,7 @@ public abstract class ChordRow extends TickedRow {
     if (chordCoverage != null) {
       Chord chord = chordCoverage.getChord();
       KeySignature keySignature = scoreModel.myScore.keySignature;
-      TriadFormat triadFormat = scoreModel.cadenceModel.triadText.getTriadFormat(keySignature, scoreModel.myScore.keyMode);
+      TriadFormat triadFormat = scoreModel.cadenceModel.triadText.getTriadFormat(keySignature, scoreModel.myScore.keyMode());
       StringBuilder stringBuilder = new StringBuilder();
       stringBuilder.append(triadFormat.format(chord.triad));
       stringBuilder.append(" = ");

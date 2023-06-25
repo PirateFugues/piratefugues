@@ -79,7 +79,7 @@ public class HeaderOverview extends OverviewHtml {
       myStringBuffer.append("<br/>" + myScore.process.toString() + "\n");
     myStringBuffer.append("<td>" + myScore.keySignature.toStringUnicode() + "\n");
     if (myScore.isKeyModeValid)
-      myStringBuffer.append("<br/>" + myScore.keyMode + "\n");
+      myStringBuffer.append("<br/>" + myScore.keyMode() + "\n");
     else
       myStringBuffer.append("<br/>?\n");
     Set<Integer> myFactor = new HashSet<>(myScore.division.getFactorList());

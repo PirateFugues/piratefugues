@@ -198,7 +198,7 @@ public class MatchDialog {
     stringBuilder.append(matchItem.tag() + "\u3000");
     stringBuilder.append("(in " + score.keySignature);
     if (score.isKeyModeValid)
-      stringBuilder.append(" " + score.keyMode);
+      stringBuilder.append(" " + score.keyMode());
     stringBuilder.append(")\u3000");
     stringBuilder.append(score.title + "\u3000" + score.comment);
     // number rows are absent because projections are missing

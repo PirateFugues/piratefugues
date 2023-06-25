@@ -40,7 +40,7 @@ public class JosquinListing {
       myHtmlUtf8.append("<td>\n");
       myHtmlUtf8.append(Division.toPlainString(myScore.division.getList()));
       myHtmlUtf8.append("<td>\n");
-      myHtmlUtf8.append(myScore.keySignature.toStringUnicode() + " " + myScore.keyMode);
+      myHtmlUtf8.append(myScore.keySignature.toStringUnicode() + " " + myScore.keyMode());
       myHtmlUtf8.append("<td>\n");
       myHtmlUtf8.append("" + myScore.bpm);
       // ---

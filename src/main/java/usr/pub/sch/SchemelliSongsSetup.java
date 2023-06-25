@@ -39,7 +39,7 @@ class SchemelliSongsSetup {
         Tag tag = myEntry.getValue();
         Score scoreB = ScoreIO.read(tag);
         scoreB.title = scoreA.title;
-        scoreB.keyMode = scoreA.keyMode;
+        scoreB.setKeyMode(scoreA.keyMode());
         boolean eqlen = scoreA.ticks() == scoreB.ticks();
         if (eqlen) {
           scoreB.voices.get(0).lyric.clear();
@@ -69,7 +69,7 @@ class SchemelliSongsSetup {
           myHtmlUtf8.append("<td>" + myScoreA.comment + "<br/>" + myScoreB.comment);
           myHtmlUtf8.append("<td>" + myScoreA.voices() + "<br/>" + myScoreB.voices());
           myHtmlUtf8.append("<td>" + myScoreA.keySignature + "<br/>" + myScoreB.keySignature);
-          myHtmlUtf8.append("<td>" + myScoreA.keyMode + "<br/>" + myScoreB.keyMode);
+          myHtmlUtf8.append("<td>" + myScoreA.keyMode() + "<br/>" + myScoreB.keyMode());
           myHtmlUtf8.append("<td>" + myScoreA.division + "<br/>" + myScoreB.division);
           myHtmlUtf8.append("<td>" + myScoreA.ticks() + "<br/>" + myScoreB.ticks());
           myHtmlUtf8.append("<td>" + myScoreA.allNotes().count() + "<br/>" + myScoreB.allNotes().count());

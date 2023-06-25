@@ -56,14 +56,14 @@ public class ConditionerBuild extends BaseMusedataVisitor {
   public final void visit(Tag tag) {
     Score score = ScoreIO.read(tag);
     /** invalid key modes are deliberately taken into account */
-    if (score.isKeyModeValid && !keyModeSet.contains(score.keyMode)) {
+    if (score.isKeyModeValid && !keyModeSet.contains(score.keyMode())) {
       // skip score
     } else {
       // TODO TPF not easy on memory
       /** no need to normalize because Tangents is about ivory_delta */
       conditioner.tangentsBundle.feed(score);
       {
-        boolean isKeyModeUsable = score.isKeyModeValid && keyModeSet.contains(score.keyMode);
+        boolean isKeyModeUsable = score.isKeyModeValid && keyModeSet.contains(score.keyMode());
         if (isKeyModeUsable)
           /** no need to normalize because sheaf format is used */
           conditioner.tensionBundle.feed(score);

@@ -171,7 +171,7 @@ class ChordNoteStatistic {
     Musedata.toTagStream(Composers.fromString("Bach").getList()).forEach(tag -> {
       Score myScore = ScoreIO.read(tag);
       if (myScore.isKeyModeValid)
-        switch (myScore.keyMode) {
+        switch (myScore.keyMode()) {
         case Ionian:
           myChordNoteIonian.feed(myScore);
           break;

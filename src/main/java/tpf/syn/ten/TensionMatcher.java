@@ -15,7 +15,7 @@ public class TensionMatcher extends ItemMatcher implements TensionReceiver { // 
 
   @Override
   protected void protected_visit(Tag tag, Score score) {
-    if (score.hasKeyMode(tensionRegion.myScore.keyMode)) {
+    if (score.hasKeyMode(tensionRegion.myScore.keyMode())) {
       TensionBundle tensionBundle = new TensionBundle();
       tensionBundle.feed(score);
       // ---

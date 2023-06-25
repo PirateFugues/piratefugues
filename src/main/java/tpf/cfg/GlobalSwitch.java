@@ -15,7 +15,7 @@ public class GlobalSwitch {
   public static final GlobalSwitch GLOBAL = LocalStatic.resourceLocator().tryLoad(new GlobalSwitch());
   // ---
   @FieldLabel("hide splash screen at startup")
-  public Boolean splashScreenNul = false;
+  public Boolean showSplashScreen = true;
   @FieldLabel("main window always on top of desktop")
   public Boolean rootAlwaysOnTop = false;
   @FieldLabel("single score browse mode")

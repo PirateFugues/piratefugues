@@ -155,7 +155,7 @@ public class ChordScoreEmit {
   @Deprecated
   private static Score reduction(Score myScore, ChordScore chordScore, int velocity) { // wrong place
     ScoreJoint myScoreJoint = ScoreJoint1.create(myScore.voices, 0, myScore.ticks());
-    Theory myTheory = TheoryType.uniform.getTheory(myScore.keySignature, myScore.keyMode);
+    Theory myTheory = TheoryType.uniform.getTheory(myScore.keySignature, myScore.keyMode());
     ScoreChords myScoreChordsAmbience = ScoreChords.instance(myTheory).updateCoverage(myScore);
     CoverageBundle myCoverageBundle = new CoverageBundle(myScoreChordsAmbience);
     final NavigableMap<Integer, Triad> myNavigableMap = myCoverageBundle.projectOnsets();

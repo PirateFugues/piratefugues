@@ -38,13 +38,13 @@ class SchemelliSongsIndex {
         }
         {
           boolean myBoolean = true;
-          myBoolean &= myScoreBwv.keyMode.equals(myScoreArr.keyMode);
-          myBoolean &= myScoreBwv.keyMode.equals(myScoreTow.keyMode);
+          myBoolean &= myScoreBwv.keyMode().equals(myScoreArr.keyMode());
+          myBoolean &= myScoreBwv.keyMode().equals(myScoreTow.keyMode());
           if (!myBoolean) {
             System.out.println(index + " !!! keymode --------------------");
-            System.out.println("bwv " + myScoreBwv.keyMode);
-            System.out.println("arr " + myScoreArr.keyMode);
-            System.out.println("tow " + myScoreTow.keyMode);
+            System.out.println("bwv " + myScoreBwv.keyMode());
+            System.out.println("arr " + myScoreArr.keyMode());
+            System.out.println("tow " + myScoreTow.keyMode());
           }
         }
         // ---

@@ -74,7 +74,7 @@ class DigitalMusedata {
         myStringBuilder.append("<td width=\"300px\">\n");
         myStringBuilder.append(CharsetGerman.toHtml(myScore.title) + "<br/>\n");
         myStringBuilder.append("<td width=\"80px\">\n");
-        myStringBuilder.append(myScore.keySignature + " " + myScore.keyMode + "<br/>\n");
+        myStringBuilder.append(myScore.keySignature + " " + myScore.keyMode() + "<br/>\n");
         myStringBuilder.append("<td>\n");
         func(myStringBuilder, "<td>", myIterator.next(), String.format("%s_%02d", myPrefix, ++count));
         myStringBuilder.append("</tr>\n");
@@ -92,7 +92,7 @@ class DigitalMusedata {
         myStringBuilder.append(CharsetGerman.toHtml(myScore.title) + "<br/>\n");
       myStringBuilder.append("<td width=\"80px\">\n");
       for (Score myScore : myMap.values())
-        myStringBuilder.append(myScore.keySignature + " " + myScore.keyMode + "<br/>\n");
+        myStringBuilder.append(myScore.keySignature + " " + myScore.keyMode() + "<br/>\n");
       myStringBuilder.append("<td>\n");
       for (String mp3 : myMp3s)
         func(myStringBuilder, "", mp3, String.format("%s_%02d", myPrefix, ++count));

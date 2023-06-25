@@ -20,7 +20,7 @@ public class SheafFormat extends TriadFormat {
   }
 
   public static SheafFormat from(Score score) {
-    return new SheafFormat(score.keySignature, score.keyMode);
+    return new SheafFormat(score.keySignature, score.keyMode());
   }
 
   public final KeyMode keyMode; // here to add value to ChordFormat

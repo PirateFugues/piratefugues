@@ -78,7 +78,7 @@ abstract class ImportDialog implements PropertyChangeListener {
               stringBuffer.append("voices: " + score.voices() + "\n");
               stringBuffer.append("key: " + score.keySignature + '\n');
               if (score.isKeyModeValid)
-                stringBuffer.append("mode: " + score.keyMode + '\n');
+                stringBuffer.append("mode: " + score.keyMode() + '\n');
               stringBuffer.append("meter: " + score.getMeter() + "\n");
               stringBuffer.append(score.division + "\n");
             } catch (Exception exception) {

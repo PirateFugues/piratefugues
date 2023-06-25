@@ -31,7 +31,7 @@ class CadenceStats {
       CadenceSheaf cadenceSheaf = scoreModel.getCadenceSheaf();
       final List<Triad> list = cadenceSheaf.labelList();
       {
-        Color color = scoreModel.displayConfiguration.palette.getColor(scoreModel.myScore.keyMode.ordinal() - 1, 1, 1, .5);
+        Color color = scoreModel.displayConfiguration.palette.getColor(scoreModel.myScore.keyMode().ordinal() - 1, 1, 1, .5);
         graphics.setColor(color);
         int pix = 0;
         for (Triad triad : list) {
@@ -47,7 +47,7 @@ class CadenceStats {
       }
       // ---
       Set<KeyMode> set = EnumSet.allOf(KeyMode.class);
-      set.remove(scoreModel.myScore.keyMode);
+      set.remove(scoreModel.myScore.keyMode());
       {
         for (KeyMode keyMode : set) {
           CadenceSheaf cadenceSeparate = CadenceStatic.getDatabase().of(keyMode);

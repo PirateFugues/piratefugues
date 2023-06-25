@@ -47,13 +47,17 @@ public class CadenceModel {
   }
 
   public TriadFormat getTriadFormat() {
-    return triadText.getTriadFormat(scoreModel.myScore.keySignature, scoreModel.myScore.keyMode);
+    return triadText.getTriadFormat(scoreModel.myScore.keySignature, scoreModel.myScore.keyMode());
   }
 
   public void buildMap() {
-    labelList = scoreModel.getCadenceSheaf().labelList().stream().map(triad -> fromKeySign0(triad)).collect(Collectors.toList());
-    // ---
-    chordSelector.setSelection(labelList);
+    try {
+      labelList = scoreModel.getCadenceSheaf().labelList().stream().map(triad -> fromKeySign0(triad)).collect(Collectors.toList());
+      // ---
+      chordSelector.setSelection(labelList);
+    } catch (Exception exception) {
+      exception.printStackTrace();
+    }
   }
 
   public void setBegEnd(Triad myLo, Triad myHi) {

@@ -90,9 +90,9 @@ public class DiatoneCombinedStats extends Overview {
     if (score.keySignature.equals(KeySignature.C))
       if (score.isKeyModeValid) {
         KeySignature keySignature = score.keySignature;
-        KeyMode keyMode = score.keyMode;
+        KeyMode keyMode = score.keyMode();
         HeptaCoverage heptaCoverage = new HeptaCoverage(score);
-        ScoreChords scoreChords = ScoreChords.instance(TheoryType.uniform.getTheory(score.keySignature, score.keyMode)).updateCoverage(score);
+        ScoreChords scoreChords = ScoreChords.instance(TheoryType.uniform.getTheory(score.keySignature, score.keyMode())).updateCoverage(score);
         CoverageBundle coverageBundle = new CoverageBundle(scoreChords);
         {
           NavigableMap<Integer, Triad> myNavigableMap = coverageBundle.projectOnsets();

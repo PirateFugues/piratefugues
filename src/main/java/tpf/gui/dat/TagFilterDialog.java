@@ -162,7 +162,7 @@ public class TagFilterDialog extends AbstractTagFilterDialog implements TagSelec
     stringBuilder.append(score.title);
     stringBuilder.append("\u3000(in " + score.keySignature);
     if (score.isKeyModeValid)
-      stringBuilder.append(" " + score.keyMode);
+      stringBuilder.append(" " + score.keyMode());
     stringBuilder.append(") a " + score.voices());
     stringBuilder.append("\u3000" + score.comment);
     return stringBuilder.toString();

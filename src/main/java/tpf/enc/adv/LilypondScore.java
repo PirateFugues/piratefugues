@@ -137,7 +137,7 @@ public class LilypondScore {
     }
     // BEGIN: voice & notes
     int staff_count = 0;
-    final String key = LilypondTriads.of(score.keySignature.diatonicScale().getTone(score.keySignature.tonic() + score.keyMode.tonic));
+    final String key = LilypondTriads.of(score.keySignature.diatonicScale().getTone(score.keySignature.tonic() + score.keyMode().tonic));
     for (List<Voice> myStaffRaw : myExportOptions.getStaffList(score)) {
       // TODO TPF ensure that myStaffRaw.is
       List<Voice> myStaffOrd = new LinkedList<>();
@@ -152,7 +152,7 @@ public class LilypondScore {
         if (Objects.nonNull(score.bpm))
           writeln("%    \\tempo 4 = " + SI.PER_MINUTE.intValue(score.bpm));
         writeln("    \\clef \"" + myFirst.clef.toString().toLowerCase() + "\"");
-        writeln("    \\key " + key + " \\" + score.keyMode.toString().toLowerCase());
+        writeln("    \\key " + key + " \\" + score.keyMode().toString().toLowerCase());
         // writeln(" \\numericTimeSignature"); // forces 4/4 to appear instead of C
         writeln("    \\time " + meter);
       }

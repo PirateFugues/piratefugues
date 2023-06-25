@@ -27,7 +27,7 @@ class NativeWriter {
       writer.write("Score.Title=" + score.title + "\n");
       writer.write("Score.Comment=" + score.comment + "\n");
       writer.write("Score.KeySignature=" + score.keySignature.type() + "\n");
-      writer.write("Score.KeyMode=" + score.keyMode + "\n");
+      writer.write("Score.KeyMode=" + score.keyMode() + "\n");
       writer.write("Score.Quarter=" + score.quarter + "\n");
       writer.write("Score.Atom=" + score.atom + "\n");
       writer.write("Score.Division=" + score.division + "\n");

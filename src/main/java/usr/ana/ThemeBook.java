@@ -47,7 +47,7 @@ class ThemeBook extends Overview {
   @Override
   public void visit(Tag tag) {
     Score score = ScoreIO.read(tag);
-    if (score.isKeyModeValid && score.keyMode.equals(keyMode)) {
+    if (score.isKeyModeValid && score.keyMode().equals(keyMode)) {
       Optional<Integer> myOptional = score.entry();
       if (myOptional.isPresent()) {
         if (normalize)

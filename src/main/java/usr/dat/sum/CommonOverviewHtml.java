@@ -13,7 +13,7 @@ abstract class CommonOverviewHtml extends OverviewHtml {
     appendln("<td>" + myScore.comment);
     appendln("<td>" + myScore.process);
     appendln("<th>" + myScore.keySignature.type() + "=" + myScore.keySignature.toStringUnicode());
-    appendln("<th>" + myScore.keyMode);
+    appendln("<th>" + myScore.keyMode());
     appendln("<td>" + "v=" + myScore.voices());
     appendln("</table>&nbsp;");
   }

@@ -32,7 +32,8 @@ class MusedataReader extends AbstractFormat implements KeyModeDatabaseRequest, T
     boolean comment = false;
     boolean valid;
     Score score = new Score();
-    score.keyMode = null;
+    // FIXME
+    // score.keyMode = null;
     score.bpm = null;
     ScoreBuffer scoreBuffer = new ScoreBuffer();
     InputStream inputStream = new FileInputStream(file);

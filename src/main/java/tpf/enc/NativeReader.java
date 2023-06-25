@@ -41,7 +41,7 @@ class NativeReader {
     score.comment = manager.getString("Score.Comment", score.comment);
     score.keySignature = KeySignature.fromType(manager.getInteger("Score.KeySignature", score.keySignature.type()));
     try {
-      score.keyMode = KeyMode.valueOf(manager.getString("Score.KeyMode", score.keyMode.toString()));
+      score.setKeyMode(KeyMode.valueOf(manager.getString("Score.KeyMode", score.keyMode().toString())));
     } catch (Exception exception) {
       exception.printStackTrace();
     }

@@ -73,7 +73,7 @@ public class HeptaOverview extends CommonOverviewHtml {
       int width = ticksRange.getWidth();
       map.put(hepta, map.containsKey(hepta) ? map.get(hepta) + width : width);
       if (myPrev != null) {
-        HeptaStats heptaStats = myStats.get(score.keyMode);
+        HeptaStats heptaStats = myStats.get(score.keyMode());
         heptaStats.myTransition.incr(myPrev, hepta);
       }
       myPrev = hepta;
@@ -82,7 +82,7 @@ public class HeptaOverview extends CommonOverviewHtml {
     tabulate(score.keySignature, map, total);
     // ---
     if (normalize && score.isKeyModeValid) {
-      HeptaStats heptaStats = myStats.get(score.keyMode);
+      HeptaStats heptaStats = myStats.get(score.keyMode());
       heptaStats.myList.add(tag);
       Map<Hepta, Integer> myTotal = heptaStats.myTotal;
       for (Entry<Hepta, Integer> myEntry : map.entrySet()) {

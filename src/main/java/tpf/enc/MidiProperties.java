@@ -50,7 +50,7 @@ public class MidiProperties {
       score.keySignature = KeySignature.fromType(manager.getInteger(key_keySignatureType, score.keySignature.type()));
     }
     if (manager.containsKey(key_keyMode))
-      score.keyMode = KeyMode.valueOf(manager.getString(key_keyMode, score.keyMode.toString()));
+      score.setKeyMode(KeyMode.valueOf(manager.getString(key_keyMode, score.keyMode().toString())));
     if (manager.containsKey(key_quarter)) {
       if (score.quarter == manager.getInteger(key_quarter, score.quarter))
         log("quarter redundant");
@@ -79,7 +79,7 @@ public class MidiProperties {
     // myManager is not cleared to preserve additional manual settings and remarks
     manager.setProperty(key_title, score.title);
     manager.setProperty(key_comment, score.comment);
-    manager.setProperty(key_keyMode, score.keyMode.toString());
+    manager.setProperty(key_keyMode, score.keyMode().toString());
     manager.setProperty(key_division, score.division.toString());
     ordered_manifest();
   }

@@ -476,7 +476,7 @@ public class MusicXmlReader extends XmlReader {
         } else if (token.equals("mode")) {
           KeyMode myKeyMode = KeyMode.fromModernName(string);
           if (Objects.nonNull(myKeyMode))
-            myScore.keyMode = myKeyMode;
+            myScore.setKeyMode(myKeyMode);
         } else if (token.equals("beats"))
           ratio.num = Integer.parseInt(string);
         else if (token.equals("beat-type"))

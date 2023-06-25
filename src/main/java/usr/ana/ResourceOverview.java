@@ -48,7 +48,7 @@ public class ResourceOverview extends OverviewHtml {
     // appendln("<td>" + myScore.comment);
     // appendln("<td>" + myScore.process);
     // appendln("<th>" + myScore.myKeySignature.type + "=" + myScore.myKeySignature);
-    appendln("<th>" + score.keyMode);
+    appendln("<th>" + score.keyMode());
     // appendln("<td>" + "v=" + myScore.voices());
     appendln("<td>");
     try {

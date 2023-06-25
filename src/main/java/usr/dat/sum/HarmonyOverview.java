@@ -79,7 +79,7 @@ public class HarmonyOverview extends CommonOverviewHtml {
         // myMeasureCounter.setTraditional(true);
         TriadFormat myChordFormat = SheafFormat.from(myScore);
         // new TheoryFormat(myScore.myKeySignature, new ChromaticUnicode());
-        HarmonicType myHarmonicType = new HarmonicType(myScore.keySignature, myScore.keyMode);
+        HarmonicType myHarmonicType = new HarmonicType(myScore.keySignature, myScore.keyMode());
         NavigableMap<Integer, Chord> myInstanceMap = new TreeMap<>(); // beg -> end
         for (ChordCoverage myChordCoverage : myScoreChordsInstance.map.values())
           for (int ticks : myChordCoverage.navigableMap.keySet())

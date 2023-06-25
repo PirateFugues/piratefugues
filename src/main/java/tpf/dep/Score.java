@@ -7,6 +7,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.NavigableMap;
+import java.util.Objects;
 import java.util.SortedMap;
 import java.util.SortedSet;
 import java.util.TreeMap;
@@ -44,7 +45,16 @@ public class Score extends VoiceScore {
   public String title = "untitled"; // Wohl-Temperirtes Clavier I - Fuga 01
   public String comment = ""; // bwv 847
   public KeySignature keySignature = KeySignature.C;
-  public KeyMode keyMode = KeyMode.Ionian;
+  private KeyMode keyMode = KeyMode.Ionian;
+
+  public KeyMode keyMode() {
+    return keyMode;
+  }
+
+  public void setKeyMode(KeyMode keyMode) {
+    this.keyMode = Objects.requireNonNull(keyMode);
+  }
+
   public transient boolean isKeyModeValid = true;
   public transient boolean hasDiatonicPrecision = true;
   public int quarter = 2; // ticks per quarter
@@ -215,7 +225,8 @@ public class Score extends VoiceScore {
   }
 
   public boolean hasKeyMode(KeyMode keyMode) {
-    return isKeyModeValid && this.keyMode.equals(keyMode);
+    return isKeyModeValid //
+        && this.keyMode.equals(keyMode);
   }
 
   public void takesHeaderFrom(Score score) { // use voice=0 for adaptive scores

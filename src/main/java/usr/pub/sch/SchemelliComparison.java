@@ -37,9 +37,9 @@ public class SchemelliComparison {
           } else
             myHtmlUtf8.append("<td><td>");
           // ---
-          if (s1.keyMode != s2.keyMode) {
-            myHtmlUtf8.append("<td>" + s1.keyMode);
-            myHtmlUtf8.append("<td>" + s2.keyMode);
+          if (s1.keyMode() != s2.keyMode()) {
+            myHtmlUtf8.append("<td>" + s1.keyMode());
+            myHtmlUtf8.append("<td>" + s2.keyMode());
           } else
             myHtmlUtf8.append("<td><td>");
           // ---
@@ -55,8 +55,8 @@ public class SchemelliComparison {
             else
               myHtmlUtf8.append("<td>");
             // ---
-            if (s1.keyMode != s3.keyMode)
-              myHtmlUtf8.append("<td>" + s3.keyMode);
+            if (s1.keyMode() != s3.keyMode())
+              myHtmlUtf8.append("<td>" + s3.keyMode());
             else
               myHtmlUtf8.append("<td>");
             // ---

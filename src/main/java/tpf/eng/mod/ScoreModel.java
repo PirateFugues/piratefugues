@@ -240,7 +240,7 @@ public class ScoreModel {
     else {
       keyModeSet.addAll(EnumSet.of(KeyMode.Ionian, KeyMode.Aeolian));
       if (score.isKeyModeValid)
-        keyModeSet.addAll(EnumSet.of(score.keyMode));
+        keyModeSet.addAll(EnumSet.of(score.keyMode()));
     }
     // ---
     for (String myString : manager.getListString("Rating.Block", "", ","))
@@ -498,7 +498,7 @@ public class ScoreModel {
   }
 
   public CadenceSheaf getCadenceSheaf() {
-    return CadenceStatic.getDatabase().of(myScore.keyMode);
+    return CadenceStatic.getDatabase().of(myScore.keyMode());
   }
 
   public void setBlank(int blank) {
@@ -631,7 +631,7 @@ public class ScoreModel {
   }
 
   public Theory getTheory() {
-    return theoryType.getTheory(myScore.keySignature, myScore.keyMode);
+    return theoryType.getTheory(myScore.keySignature, myScore.keyMode());
   }
 
   public void setNoteEditor(NoteEditor myNoteEditor) {

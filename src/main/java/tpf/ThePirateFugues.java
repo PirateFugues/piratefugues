@@ -102,7 +102,7 @@ public class ThePirateFugues extends ToolbarFrame {
       jButtonOpen.setToolTipText("open score");
       // jButtonOpen.setBackground(Color.gray);
       jButtonOpen.addActionListener(actionEvent -> openAction());
-      JButton jButton = GlobalInfoMenu.createJButton2();
+      JButton jButton = ComponentFactory.getJButton("icon.sh1.png", "support menu");
       StandardMenu.bind(jButton, () -> new GlobalInfoMenu());
       // ---
       createColumn(jButton, jButtonOpen);
@@ -183,7 +183,7 @@ public class ThePirateFugues extends ToolbarFrame {
 
   @Override
   public int getWidth() {
-    return 789 + 53 - 20 + 500;
+    return 842;
   }
 
   @Override
@@ -215,9 +215,9 @@ public class ThePirateFugues extends ToolbarFrame {
       if (DesignThemes.values().isEmpty())
         DesignThemeBuilder.manifestAll();
       // ---
-      SplashScreen splashScreen = GlobalSwitch.GLOBAL.splashScreenNul //
-          ? null
-          : SplashScreen.create(ResourceData.bufferedImage("/tpf/img/cover/splash_blue.jpg"));
+      SplashScreen splashScreen = GlobalSwitch.GLOBAL.showSplashScreen //
+          ? SplashScreen.create(ResourceData.bufferedImage("/tpf/img/cover/splash_blue.jpg"))
+          : null;
       HcSvntDracones.thePirateFugues = new ThePirateFugues();
       if (Objects.nonNull(splashScreen))
         splashScreen.dispose();

@@ -35,14 +35,6 @@ public class GlobalInfoMenu extends StandardMenu {
   // ObjProp: 1 string
   final Manager user = LocalStatic.getUserManager(getClass());
 
-  public static JButton createJButton2() {
-    JButton jButton = ComponentFactory.getJButton("icon.sh1.png", "support menu");
-    // jButton.setBackground(Color.gray); // only relevant when opaque (?)
-    // JToggleButton myJToggleButton = ComponentFactory.getJToggleButton("icon.sh1.png", "support menu");
-    // myJToggleButton.setPreferredSize(new Dimension(28, 28));
-    return jButton;
-  }
-
   public static JButton createJButton() {
     JButton jButton = ComponentFactory.getJButton("icon.sh1.png", "support menu");
     // jButton.setBackground(Color.gray); // only relevant when opaque (?)
@@ -58,12 +50,6 @@ public class GlobalInfoMenu extends StandardMenu {
 
   @Override
   protected void design(JPopupMenu jPopupMenu) {
-    {
-      JMenuItem jMenuItem = new JMenuItem("about " + ThePirateFugues.class.getSimpleName(), //
-          ComponentFactory.getIcon("icon.info.png"));
-      jMenuItem.addActionListener(actionEvent -> new AboutDialog().setVisible(true));
-      jPopupMenu.add(jMenuItem);
-    }
     {
       JMenuItem jMenuItem = new JMenuItem("resource locator", ComponentFactory.getIcon("icon.cogs.png"));
       jMenuItem.addActionListener(actionEvent -> //
@@ -140,6 +126,13 @@ public class GlobalInfoMenu extends StandardMenu {
       jPopupMenu.add(jMenuItem);
     }
     // ---
+    jPopupMenu.addSeparator();
+    {
+      JMenuItem jMenuItem = new JMenuItem("about " + ThePirateFugues.class.getSimpleName(), //
+          ComponentFactory.getIcon("icon.info.png"));
+      jMenuItem.addActionListener(actionEvent -> new AboutDialog().setVisible(true));
+      jPopupMenu.add(jMenuItem);
+    }
     jPopupMenu.addSeparator();
     jPopupMenu.add(new JMenuItem("close menu", ComponentFactory.getIcon("icon.nop.gif")));
   }

@@ -87,7 +87,7 @@ class NonChords {
     for (Musedata musedata : Composers.fromString("Bach").getList())
       musedata.getTagStream().forEach(tag -> {
         Score score = ScoreIO.read(tag);
-        if (score.isKeyModeValid && score.keyMode.equals(keyMode))
+        if (score.isKeyModeValid && score.keyMode().equals(keyMode))
           nonChords.feed(score);
       });
     nonChords.printFile(keyMode);

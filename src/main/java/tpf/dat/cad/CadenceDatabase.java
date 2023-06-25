@@ -20,7 +20,7 @@ public class CadenceDatabase implements Serializable {
   boolean feed(Score score) {
     boolean myBoolean = score.isKeyModeValid;
     if (myBoolean)
-      of(score.keyMode).feed(score);
+      of(score.keyMode()).feed(score);
     return myBoolean;
   }
 

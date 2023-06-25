@@ -29,7 +29,7 @@ class MatlabFormat extends AbstractFormat implements DiatonicPrecision {
     printStream.println("score.quarter=" + score.quarter + "; % ticks per quarter");
     printStream.println("score.division=" + score.division + "; % ticks in measure = " + score.measure());
     printStream.println("score.keySignature=" + score.keySignature.type() + "; % " + score.keySignature);
-    printStream.println("score.keyMode=" + toMString(score.keyMode.toString()) + ";");
+    printStream.println("score.keyMode=" + toMString(score.keyMode().toString()) + ";");
     printStream.println("score.bpm=" + score.bpm + ";");
     printStream.println("r=NaN;");
     ScoreArray myScoreArray = ScoreArrays.create(score);

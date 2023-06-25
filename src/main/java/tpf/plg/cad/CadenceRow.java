@@ -60,7 +60,7 @@ public final class CadenceRow extends AbstractRow {
     {
       int pix = 0;
       graphics.setFont(new Font(Font.DIALOG, Font.PLAIN, dimension.height - 2));
-      HarmonicType harmonicType = new HarmonicType(scoreModel.myScore.keySignature, scoreModel.myScore.keyMode); // because these chords are in C/a
+      HarmonicType harmonicType = new HarmonicType(scoreModel.myScore.keySignature, scoreModel.myScore.keyMode()); // because these chords are in C/a
       // FontMetrics myFontMetrics = myGraphics.getFontMetrics();
       Chord myCPrev = null;
       int index = 0;

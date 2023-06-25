@@ -84,8 +84,8 @@ class KeyGrid extends PanelGrid {
       jPanel.add(LayoutUtils.getSeparator());
       {
         spinnerKeyMode.setMenuHover(true);
+        spinnerKeyMode.addSpinnerListener(scoreModel.myScore::setKeyMode);
         spinnerKeyMode.addSpinnerListener(myKeyMode -> {
-          scoreModel.myScore.keyMode = myKeyMode;
           if (scoreModel instanceof TagModel tagModel)
             KeyModeDatabase.INSTANCE.setKeyMode(tagModel.sourceTag, myKeyMode);
           scoreModel.cadenceModel.buildMap();
@@ -175,7 +175,8 @@ class KeyGrid extends PanelGrid {
 
   private void updateLabels() {
     spinnerKeySignature.setValue(scoreModel.myScore.keySignature);
-    spinnerKeyMode.setValue(scoreModel.myScore.keyMode);
+    System.out.println("scoreModel.myScore.keyMode=" + scoreModel.myScore.keyMode());
+    spinnerKeyMode.setValue(scoreModel.myScore.keyMode());
     jLabelAccidentals.setText(scoreModel.myScore.keySignature.getAccidentalsUnicode());
     spinnerTranspose.setValue(scoreModel.transpose);
   }

@@ -9,6 +9,7 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -135,8 +136,8 @@ public class TagSelectorMenu extends StandardMenu {
 
   public static JMenuItem createJMenuItem(TagSelector tagSelector, Tag tag) {
     String tempo = TempoDatabase.getInstance().containsKey(tag) ? "\u3000\u2669=" + TempoDatabase.getInstance().getTempo(tag, SI.PER_MINUTE.quantity(-1)) : "";
-    KeyMode keyMode = KeyModeDatabase.INSTANCE.getKeyMode(tag, false);
-    String mode = keyMode == null ? "" : "\u3000" + keyMode;
+    Optional<KeyMode> optional = KeyModeDatabase.INSTANCE.getKeyMode(tag, false);
+    String mode = optional.isPresent() ? "\u3000" + optional.orElseThrow() : "";
     final JMenuItem jMenuItem = new JMenuItem(tag.title + tempo + mode);
     jMenuItem.addMouseListener(new MouseAdapter() {
       volatile boolean myBoolean = false;

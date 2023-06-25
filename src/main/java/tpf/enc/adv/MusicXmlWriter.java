@@ -138,7 +138,7 @@ public class MusicXmlWriter extends XmlWriter {
               writeln("<divisions>" + myScore.quarter + "</divisions>");
               push("key");
               writeln("<fifths>" + myScore.keySignature.type() + "</fifths>");
-              writeln(XmlMeta.toModeString(myScore.keyMode));
+              writeln(XmlMeta.toModeString(myScore.keyMode()));
               pop(); // key
               Meter meter = Meter.of(myScore.quarter, myScore.division);
               push("time");
