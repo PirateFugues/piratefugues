@@ -180,7 +180,7 @@ public abstract class StaffRow extends TickedRow {
   }
 
   public void renderPitchFilter(Graphics myGraphics, int ticks, int pitch) {
-    int ivory = scoreModel.myScore.keySignature.chromaticScale().getIvoryOfPitch(pitch).ivory();
+    int ivory = scoreModel.myScore.keySignature.chromaticScale().getIvory(pitch).ivory();
     Point myPoint = getPoint(ticks, ivory);
     Polygon myPolygon = ModernRender.getHeadPolygon(ivory_unit, myPoint.x, myPoint.y);
     myGraphics.setColor(Colors.alpha064(Color.WHITE));

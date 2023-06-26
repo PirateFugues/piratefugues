@@ -84,7 +84,7 @@ class FugalRow extends FilterTowerRow {
       if (shapeObject != null) {
         Seed seed = (Seed) shapeObject.object;
         seedPressed = seed;
-        ivoryPressed = scale.getIvoryOfPitch(seed.pitch);
+        ivoryPressed = scale.getIvory(seed.pitch);
         pointPressed = mouseEvent.getPoint();
       }
     }

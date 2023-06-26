@@ -66,9 +66,9 @@ public class FilterTowerRow extends TowerRow { // for manual click to fix pitch
             if (pitch == null) {
               final PitchRange pitchRange = stackBuilder.getRange(voice, ticks);
               if (!pitchRange.isEmpty()) {
-                final Ivory ivoryMin = chromaticScale.getIvoryOfPitch(pitchRange.min());
+                final Ivory ivoryMin = chromaticScale.getIvory(pitchRange.min());
                 final Point pointMin = getPoint(ticks, ivoryMin.ivory());
-                final Ivory ivoryMax = chromaticScale.getIvoryOfPitch(pitchRange.max());
+                final Ivory ivoryMax = chromaticScale.getIvory(pitchRange.max());
                 final Point pointMax = getPoint(ticks, ivoryMax.ivory());
                 {
                   graphics.setColor(color);

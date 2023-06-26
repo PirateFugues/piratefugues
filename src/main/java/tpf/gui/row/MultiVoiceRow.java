@@ -201,7 +201,7 @@ public abstract class MultiVoiceRow extends StaffRow {
   public final int getIvory_zero() {
     ivory_unit = abstractPlugin.zoom() + 3; // TODO TPF magic formula
     // ---
-    int center_ivory = KeySignature.C.chromaticScale().getIvoryOfPitch(Ivory.from(getStaffClef().center_ivory).white() + scoreModel.transpose).ivory();
+    int center_ivory = KeySignature.C.chromaticScale().getIvory(Ivory.from(getStaffClef().center_ivory).white() + scoreModel.transpose).ivory();
     ivory_zero = Math.round(jComponent_getSize().height / 2 + center_ivory * ivory_unit);
     return ivory_zero;
   }
