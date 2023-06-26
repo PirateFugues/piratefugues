@@ -81,7 +81,7 @@ public class AudioModel {
   public Dynamics master = Dynamics.mf;
   /** use getChordVelocity() for chord velocity */
   public int chordVelocity; // assigned in constructor; also used for figuredBass
-  public int chordMean = 0;
+  public int chordMean = 60;
   /** play all chords by default */
   public boolean chordFilter = false;
   /** play notes pitch neutralized */

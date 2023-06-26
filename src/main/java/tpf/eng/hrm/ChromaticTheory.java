@@ -110,32 +110,32 @@ class ChromaticTheory implements AbstractTheory {
   }
 
   @Override
-  public Chord major(int pitch) {
-    return createChord(Triad.major(pitch - tonic), Triad.major(pitch));
+  public Chord major(Natur pitch) {
+    return createChord(Triad.major(pitch.ascend(-tonic)), Triad.major(pitch));
   }
 
   @Override
-  public Chord minor(int pitch) {
-    return createChord(Triad.minor(pitch - tonic), Triad.minor(pitch));
+  public Chord minor(Natur pitch) {
+    return createChord(Triad.minor(pitch.ascend(-tonic)), Triad.minor(pitch));
   }
 
   @Override
-  public Chord augmented(int pitch) {
-    return createChord(Triad.augmented(pitch - tonic), Triad.augmented(pitch));
+  public Chord augmented(Natur pitch) {
+    return createChord(Triad.augmented(pitch.ascend(-tonic)), Triad.augmented(pitch));
   }
 
   @Override
-  public Chord diminished(int pitch) {
-    return createChord(Triad.diminished(pitch - tonic), Triad.diminished(pitch));
+  public Chord diminished(Natur pitch) {
+    return createChord(Triad.diminished(pitch.ascend(-tonic)), Triad.diminished(pitch));
   }
 
   @Override
-  public Chord majorSixth(int pitch) {
-    return createChord(Triad.majorSixth(pitch - tonic), Triad.majorSixth(pitch));
+  public Chord majorSixth(Natur pitch) {
+    return createChord(Triad.majorSixth(pitch.ascend(-tonic)), Triad.majorSixth(pitch));
   }
 
   @Override
-  public Chord diminishedSeventh(int pitch) {
-    return createChord(Triad.diminishedSeventh(pitch - tonic), Triad.diminishedSeventh(pitch));
+  public Chord diminishedSeventh(Natur pitch) {
+    return createChord(Triad.diminishedSeventh(pitch.ascend(-tonic)), Triad.diminishedSeventh(pitch));
   }
 }

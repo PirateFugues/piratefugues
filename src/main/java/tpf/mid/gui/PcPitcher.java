@@ -13,7 +13,6 @@ public class PcPitcher {
   private static final Map<Integer, Character> pitch2char = new HashMap<>();
 
   private static void put(int myInt, String string) {
-    
     int pitch = NativeNoteFormat.INSTANCE.parseNote(string + " 1").tone().pitch();
     myInteger[myInt] = pitch;
     pitch2char.put(pitch, (char) myInt);

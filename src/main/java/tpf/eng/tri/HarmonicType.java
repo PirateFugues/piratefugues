@@ -7,6 +7,7 @@ import java.util.Map;
 import eng.Harmony;
 import eng.KeyMode;
 import eng.KeySignature;
+import eng.Natur;
 import eng.Triad;
 
 public class HarmonicType {
@@ -16,19 +17,22 @@ public class HarmonicType {
     for (Harmony harmony : Harmony.values()) {
       final int type = harmony.type();
       final int value = type;
-      int pitch = keySignature.tonic() + keyMode.tonic + harmony.tonic();
-      put(Triad.major(pitch), value);
-      put(Triad.minor(pitch), value);
-      put(Triad.diminished(pitch), value);
-      put(Triad.majorSixth(pitch), value);
+      int _pitch = keySignature.tonic() + keyMode.tonic + harmony.tonic();
+      Natur natur = Natur.fromPitch(_pitch);
+      put(Triad.major(natur), value);
+      put(Triad.minor(natur), value);
+      put(Triad.diminished(natur), value);
+      put(Triad.majorSixth(natur), value);
     }
     for (int type : new int[] { -1, 0, 1 }) {
-      int pitch = keySignature.tonic() + keyMode.tonic + type * 7;
-      put(Triad.diminishedSeventh(pitch), type); // why uppercase!?
+      int _pitch = keySignature.tonic() + keyMode.tonic + type * 7;
+      Natur natur = Natur.fromPitch(_pitch);
+      put(Triad.diminishedSeventh(natur), type); // why uppercase!?
     }
     for (int type : new int[] { -1, 0, 1, 2 }) {
-      int pitch = keySignature.tonic() + keyMode.tonic + type * 7;
-      put(Triad.augmented(pitch), type);
+      int _pitch = keySignature.tonic() + keyMode.tonic + type * 7;
+      Natur natur = Natur.fromPitch(_pitch);
+      put(Triad.augmented(natur), type);
     }
   }
 

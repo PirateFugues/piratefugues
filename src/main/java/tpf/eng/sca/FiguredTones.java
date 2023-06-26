@@ -33,7 +33,6 @@ public class FiguredTones {
   public Tone getTone(Figure myFigure) {
     Note myMove = null;
     ScaleTranspose scaleTranspose = new ScaleTranspose(keySignature.diatonicScale());
-    
     myMove = scaleTranspose.transpose(note, myFigure.delta_diatonic()); // apply diatonic shift
     Tone myTone = Tone.from(myMove.tone().ivory().ivory(), myMove.tone().diatoneAlter().alter().delta() + myFigure.suffix.delta());
     return myTone;
@@ -57,9 +56,9 @@ public class FiguredTones {
 
   public String getLilypondString(Figure figure) {
     final Tone myTone = getTone(figure);
-    
     if (figure.number == 3)
-      return keySignature.diatonicScale().containsExact(myTone.diatoneAlter()) ? figure.toString() : "_" + lilypondFigureAbsoluteAccidentals[myTone.diatoneAlter().alter().delta() + 2];
+      return keySignature.diatonicScale().containsExact(myTone.diatoneAlter()) ? figure.toString()
+          : "_" + lilypondFigureAbsoluteAccidentals[myTone.diatoneAlter().alter().delta() + 2];
     // ---
     if (keySignature.diatonicScale().containsExact(myTone.diatoneAlter()))
       return figure.toString();

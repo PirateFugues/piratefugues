@@ -210,7 +210,6 @@ public class VoiceModel {
    * @return */
   private static void increment(DodecatonicScale chromaticScale, Note myNote, int delta) {
     ScaleTranspose scaleTranspose = new ScaleTranspose(chromaticScale);
-    
     myNote.setTone(scaleTranspose.transpose(myNote, delta).tone());
   }
 

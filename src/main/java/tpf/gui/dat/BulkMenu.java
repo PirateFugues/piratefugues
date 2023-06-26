@@ -66,13 +66,13 @@ public class BulkMenu {
       for (OverviewHtml overviewHtml : new OverviewHtml[] { //
           // ---
           new HeaderOverview(), //
-//          new HarmonyOverview(false), //
-//          new HarmonyOverview(true), //
-//          new HeptaOverview(false), //
-//          new HeptaOverview(true), //
+          // new HarmonyOverview(false), //
+          // new HarmonyOverview(true), //
+          // new HeptaOverview(false), //
+          // new HeptaOverview(true), //
           new TagDatabaseOverview(), //
           new BwvIndexOverview(), //
-//          new ToneUsageOverview(), //
+          // new ToneUsageOverview(), //
           new LyricsOverview(), //
           new ResourceOverview(), //
       }) {

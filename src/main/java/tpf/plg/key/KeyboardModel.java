@@ -34,7 +34,6 @@ public final class KeyboardModel {
 
   // /** is allowed to be null, in which case the previous configuration is preserved (relevant during playback) */
   public void setJoint1(Joint joint) {
-    
     if (joint != null) {
       this.joint = joint;
       pressedExtra.clear();

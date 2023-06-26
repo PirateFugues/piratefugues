@@ -166,10 +166,10 @@ class KeyGrid extends PanelGrid {
       ScoreEntry scoreEntry = entry.getKey();
       Tone tone = entry.getValue().tone();
       // FIXME TPF
-//      if (!scoreModel.heptaModel.getDodecatonicScaleAt(scoreEntry.ticks()).containsExact(tone.diatoneAlter())) {
-//        scoreModel.frameGroup.requestTicksVisible(scoreEntry.ticks());
-//        break;
-//      }
+      // if (!scoreModel.heptaModel.getDodecatonicScaleAt(scoreEntry.ticks()).containsExact(tone.diatoneAlter())) {
+      // scoreModel.frameGroup.requestTicksVisible(scoreEntry.ticks());
+      // break;
+      // }
     }
   }
 

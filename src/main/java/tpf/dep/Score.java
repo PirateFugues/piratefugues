@@ -66,7 +66,7 @@ public class Score extends VoiceScore {
   /** The character | separates multiple voices (Musedata standard), see choral256_01 for instance. */
   /** values are labels from IntrinsicFormat.absolute */
   public NavigableMap<Integer, Triad> triad = new TreeMap<>();
-//  public NavigableMap<Integer, Hepta> hepta = new TreeMap<>();
+  // public NavigableMap<Integer, Hepta> hepta = new TreeMap<>();
   public NavigableMap<Integer, String> text = new TreeMap<>();
   @Deprecated // TODO TPF should be provided through inputreader mechanism
   public transient StringBuilder process = new StringBuilder(); // technical information on how the score was post processed after import
@@ -171,7 +171,7 @@ public class Score extends VoiceScore {
       shiftMap(voice.motif, beg, end);
     }
     shiftMap(triad, beg, end);
-//    shiftMap(hepta, beg, end);
+    // shiftMap(hepta, beg, end);
     shiftMap(text, beg, end);
   }
 
@@ -191,7 +191,7 @@ public class Score extends VoiceScore {
       voice0.motif.putAll(voice1.motif);
     }
     triad.putAll(score.triad);
-//    hepta.putAll(score.hepta);
+    // hepta.putAll(score.hepta);
     text.putAll(score.text);
   }
 
@@ -249,8 +249,8 @@ public class Score extends VoiceScore {
     triad.clear();
     triad.putAll(score.triad);
     // ---
-//    hepta.clear();
-//    hepta.putAll(score.hepta);
+    // hepta.clear();
+    // hepta.putAll(score.hepta);
     // ---
     text.clear();
     text.putAll(score.text);

@@ -22,7 +22,7 @@ import sys.mat.IntRange;
 import tpf.dep.Score;
 
 public abstract class ChordScore {
-  protected int pitch_mean = 0;
+  protected int pitch_mean = 60;
   public final int channel;
   final Score myScore = Score.create(0);
   List<Voice> voicesHi = new ArrayList<>(); // treble
@@ -92,6 +92,7 @@ public abstract class ChordScore {
     final int vel = (int) Math.round(velocity);
     if (0 < vel) {
       final int rgb = 255 - 2 * vel;
+      System.out.println("pitch=" + pitch);
       Note note = myScore.keySignature.chromaticScale().getNote(pitch, ticks);
       Attributes attributes = new Attributes(rgb);
       attributes.velocity = vel;
@@ -130,7 +131,7 @@ public abstract class ChordScore {
   // TODO TPF move function?
   public static Score testChord(ChordScore chordScore, int velocity) {
     for (int c0 : IntRange.positive(12 + 1))
-      chordScore.put(c0, 1, Triad.major(c0).set(), velocity);
+      chordScore.put(c0, 1, Triad.major(Natur.fromPitch(c0)).set(), velocity);
     chordScore.setBpm(SI.PER_MINUTE.quantity(80));
     return chordScore.getScore();
   }

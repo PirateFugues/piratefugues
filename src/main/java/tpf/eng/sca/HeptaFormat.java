@@ -1,8 +1,8 @@
 //// code by jpg
-//package tpf.eng.sca;
+// package tpf.eng.sca;
 //
-//import eng.Hepta;
+// import eng.Hepta;
 //
-//public interface HeptaFormat {
-//  String format(Hepta hepta);
-//}
+// public interface HeptaFormat {
+// String format(Hepta hepta);
+// }

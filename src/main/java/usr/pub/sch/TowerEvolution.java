@@ -206,10 +206,9 @@ class TowerEvolution {
           scoreModel.towerModel.install(myTower);
           // ---
           Repertoire repertoire = myScore.getRepertoire();
-          RepertoireModel repertoireModel = new RepertoireModel(repertoire, scoreModel.getDiatonicVariations(false),
-              false //
-//              scoreModel.inlayBuilder.variationSet.contains(Variation.SWAP45)
-              );
+          RepertoireModel repertoireModel = new RepertoireModel(repertoire, scoreModel.getDiatonicVariations(false), false //
+          // scoreModel.inlayBuilder.variationSet.contains(Variation.SWAP45)
+          );
           for (VoiceModel voiceModel : scoreModel.voiceModelList)
             if (voiceModel.inlayMap.isEmpty())
               repertoireModel.factor(voiceModel.voice); // this flattens

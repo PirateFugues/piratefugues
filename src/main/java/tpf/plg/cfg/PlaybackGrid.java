@@ -72,7 +72,7 @@ class PlaybackGrid extends PanelGrid {
         spinnerLabel.addToComponent(jPanel, "chord volume offset from master");
       }
       {
-        SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(-12, 12).boxed().toList());
+        SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(60 - 12, 60 + 12).boxed().toList());
         spinnerLabel.addSpinnerListener(myType -> audioModel.chordMean = myType);
         spinnerLabel.setValue(audioModel.chordMean);
         spinnerLabel.addToComponent(jPanel, "pitch mean of notes in chord");

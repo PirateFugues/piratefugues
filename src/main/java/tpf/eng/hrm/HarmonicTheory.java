@@ -100,7 +100,7 @@ class HarmonicTheory implements AbstractTheory { // this class is not used, but 
   }
 
   @Override
-  public Chord major(int pitch) {
+  public Chord major(Natur pitch) {
     Triad triad = Triad.major(pitch);
     int index = labels.indexOf(sheafFormat.format(triad));
     Collection<Natur> myCollection = EnumSet.noneOf(Natur.class);
@@ -117,27 +117,27 @@ class HarmonicTheory implements AbstractTheory { // this class is not used, but 
   }
 
   @Override
-  public Chord minor(int pitch) {
+  public Chord minor(Natur pitch) {
     return null;
   }
 
   @Override
-  public Chord augmented(int pitch) {
+  public Chord augmented(Natur pitch) {
     return null;
   }
 
   @Override
-  public Chord diminished(int pitch) {
+  public Chord diminished(Natur pitch) {
     return null;
   }
 
   @Override
-  public Chord majorSixth(int pitch) {
+  public Chord majorSixth(Natur pitch) {
     return null;
   }
 
   @Override
-  public Chord diminishedSeventh(int pitch) {
+  public Chord diminishedSeventh(Natur pitch) {
     return null;
   }
 }

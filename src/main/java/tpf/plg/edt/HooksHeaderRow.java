@@ -219,11 +219,11 @@ public class HooksHeaderRow extends StaffHeaderRow {
       if (voiceModel.canTranspose(torrent.list, delta)) {
         KeySignature keySignature = scoreModel.myScore.keySignature;
         try {
-//          Scale scale = isChromatic ? keySignature.chromaticScale()
-//              : AdaptedDiatonic.create(keySignature.diatonicScale(), torrent.list.stream().map(n -> n.tone()));
-//          new ScaleTranspose(scale).transposeInstance(torrent, delta);
-//          int ticks = shapeObject.getTicks();
-//          scoreModel.fireChange(ticks, ticks + torrent.ticks());
+          // Scale scale = isChromatic ? keySignature.chromaticScale()
+          // : AdaptedDiatonic.create(keySignature.diatonicScale(), torrent.list.stream().map(n -> n.tone()));
+          // new ScaleTranspose(scale).transposeInstance(torrent, delta);
+          // int ticks = shapeObject.getTicks();
+          // scoreModel.fireChange(ticks, ticks + torrent.ticks());
         } catch (Exception exception) {
           System.out.println(exception.getMessage());
         }

@@ -105,7 +105,7 @@ public class ScoreModel {
   public ScoreChords scoreChordsAmbience;
   public ScoreChords scoreChordsInstance;
   public Map<Integer, Triad> chordProjectMap; // = new HashMap<>();
-//  public HeptaCoverage heptaCoverage;
+  // public HeptaCoverage heptaCoverage;
   public FlattenPolicy flattenPolicy = FlattenPolicy.factor;
   /** not ideal since redundant, better to do computations using score.period */
   public TangentsScore tangentsScore = null;
@@ -292,7 +292,7 @@ public class ScoreModel {
       chordProjectMap = coverageBundle.projectOnsets();
     }
     // ---
-//    heptaCoverage = new HeptaCoverage(score);
+    // heptaCoverage = new HeptaCoverage(score);
     // ---
     try {
       if (manager.containsKey("TheoryType"))
@@ -408,7 +408,7 @@ public class ScoreModel {
     // System.out.println(" 1 "+mySequenceMatcher.myVector.size());
     // }
     // ---
-//    heptaCoverage = new HeptaCoverage(myScore);
+    // heptaCoverage = new HeptaCoverage(myScore);
     // myHeptaModel.update();
     // ---
     inlayBuilder.queue(new IntRange(lo, hi), snapshot, repertoire); // because called from

@@ -37,18 +37,21 @@ public class SheafFormat extends TriadFormat {
         ++count; // hack
       } else
         myString = subdom[type + 6];
-      final int pitch = keySignature.tonic() + keyMode.tonic + myHarmony.tonic();
+      final int _pitch = keySignature.tonic() + keyMode.tonic + myHarmony.tonic();
+      Natur pitch = Natur.fromPitch(_pitch);
       put(Triad.major(pitch), myString.toUpperCase());
       put(Triad.minor(pitch), myString.toLowerCase());
       put(Triad.diminished(pitch), myString.toUpperCase() + 'o');
       put(Triad.majorSixth(pitch), myString.toUpperCase() + '6');
     }
     for (int type : new int[] { -1, 0, 1 }) {
-      int pitch = keySignature.tonic() + keyMode.tonic + type * 7;
+      int _pitch = keySignature.tonic() + keyMode.tonic + type * 7;
+      Natur pitch = Natur.fromPitch(_pitch);
       put(Triad.diminishedSeventh(pitch), getRoman(type).toUpperCase() + "o7");
     }
     for (int type : new int[] { -1, 0, 1, 2 }) {
-      int pitch = keySignature.tonic() + keyMode.tonic + type * 7;
+      int _pitch = keySignature.tonic() + keyMode.tonic + type * 7;
+      Natur pitch = Natur.fromPitch(_pitch);
       put(Triad.augmented(pitch), getRoman(type).toUpperCase() + "+");
     }
     check();

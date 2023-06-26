@@ -38,15 +38,16 @@ public class Theory implements Iterable<Chord> {
 
   public Theory(AbstractTheory abstractTheory) {
     for (Harmony harmony : Harmony.values()) {
-      add(abstractTheory.major(harmony.tonic()));
-      add(abstractTheory.minor(harmony.tonic()));
-      add(abstractTheory.diminished(harmony.tonic()));
-      add(abstractTheory.majorSixth(harmony.tonic()));
+      Natur natur = Natur.fromPitch(harmony.tonic());
+      add(abstractTheory.major(natur));
+      add(abstractTheory.minor(natur));
+      add(abstractTheory.diminished(natur));
+      add(abstractTheory.majorSixth(natur));
     }
     for (int type : new int[] { -1, 0, 1 }) // TODO TPF these iterators should be provided by
-      add(abstractTheory.diminishedSeventh(type * 7));
+      add(abstractTheory.diminishedSeventh(Natur.fromPitch(type * 7)));
     for (int type : new int[] { -1, 0, 1, 2 })
-      add(abstractTheory.augmented(type * 7));
+      add(abstractTheory.augmented(Natur.fromPitch(type * 7)));
     Integers.requireEquals(collection.size(), Triad.values().length);
   }
 

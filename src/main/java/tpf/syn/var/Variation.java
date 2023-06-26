@@ -10,13 +10,13 @@ import eng.gui.ComponentFactory;
 
 public enum Variation {
   TRANSPOSE(scale -> new TransposeVariation(scale)), // TransposeVariation
+
   /** TODO TPF the following is not very elegant !!! use ChromaticBlur for non-diatonic scales! */
-//  SWAP45(scale -> scale instanceof DiatonicScale ? new Swap45Variation(scale) : new ChromaticVariation((ChromaticScale) scale)), // HarmonyVariation
-//  INVERSION(scale -> new InversionVariation(scale)), // InversionVariation
+  // SWAP45(scale -> scale instanceof DiatonicScale ? new Swap45Variation(scale) : new ChromaticVariation((ChromaticScale) scale)), // HarmonyVariation
+  // INVERSION(scale -> new InversionVariation(scale)), // InversionVariation
   // RETROGRADE, // = reverse // not yet implemented
   // AUGMENTATION, // Augmentation // not yet implemented
   ;
-
   // ---
   private final Function<Scale, AbstractVariation> function;
   public final ImageIcon imageIcon = ComponentFactory.getIcon("variation/icon." + toString().toLowerCase() + ".png");

@@ -2,17 +2,18 @@
 package tpf.eng.hrm;
 
 import eng.Chord;
+import eng.Natur;
 
 interface AbstractTheory {
-  Chord major(int pitch);
+  Chord major(Natur pitch);
 
-  Chord minor(int pitch);
+  Chord minor(Natur pitch);
 
-  Chord augmented(int pitch);
+  Chord augmented(Natur pitch);
 
-  Chord diminished(int pitch);
+  Chord diminished(Natur pitch);
 
-  Chord majorSixth(int pitch);
+  Chord majorSixth(Natur pitch);
 
-  Chord diminishedSeventh(int pitch);
+  Chord diminishedSeventh(Natur pitch);
 }

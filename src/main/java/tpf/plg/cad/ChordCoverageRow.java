@@ -54,39 +54,39 @@ public class ChordCoverageRow extends ChordRow {
   @Override
   protected void enterPaint(Graphics2D graphics) {
     // BEGIN: render diatoneMaps
-//    graphics.setFont(new Font(Font.DIALOG, Font.PLAIN, row_height));
-//    FontMetrics fontMetrics = graphics.getFontMetrics();
-//    IntRange ticksRange = abstractPlugin.getTicksRange((NavigableSet<Integer>) scoreModel.heptaCoverage.navigableMap.keySet());
-//    final int ref = scoreModel.myScore.keySignature.type();
-//    HeptaFormat heptaFormat = new ChromaticHeptaUnicode(ref);
-//    for (Entry<Integer, Hepta> entry //
-//    : scoreModel.heptaCoverage.navigableMap.subMap(ticksRange.min(), ticksRange.max()).entrySet()) {
-//      int ticks = entry.getKey();
-//      Hepta hepta = entry.getValue();
-//      int pix = ticks * ticks_unit;
-//      boolean isUnique = hepta.isTypeCandidateUnique();
-//      int index = hepta.getType(ref) - ref;
-//      {
-//        IntRange myRange = scoreModel.heptaCoverage.getTicksRange(ticks);
-//        // final Color myColor = myScoreModel.myDisplayConfiguration.myPalette.getColorCyclic(index, 1, 1, 1);
-//        final Color color = scoreModel.displayConfiguration.getColor(index, 1, 1, 1);
-//        Rectangle rectangle = new Rectangle(pix, 0, (myRange.max() - myRange.min()) * ticks_unit - 1, 2 * row_height);
-//        graphics.setPaint(new GradientPaint( //
-//            rectangle.x, rectangle.y, Colors.withAlpha(color, isUnique ? 96 : 32), //
-//            rectangle.x, rectangle.y + rectangle.height, Colors.withAlpha(color, 0)));
-//        graphics.fill(rectangle);
-//      }
-//      String string = heptaFormat.format(hepta); // myDiatoneMap.toPlausibleString(ref, true);
-//      int width = Math.max(ticks_unit, fontMetrics.stringWidth(string));
-//      {
-//        Rectangle rectangle = new Rectangle(pix, 0, width, row_height);
-//        addShape(ShapeType.DIATONE_STRING, hepta, new ScoreEntry(ticks, -1), rectangle);
-//      }
-//      // final Color myColor = myScoreModel.myDisplayConfiguration.myPalette.getColorCyclic(index, 1, .5, 1);
-//      final Color color = scoreModel.displayConfiguration.getColor(index, 1, .5, 1);
-//      graphics.setColor(color);
-//      graphics.drawString(string, pix, row_height - 2);
-//    }
+    // graphics.setFont(new Font(Font.DIALOG, Font.PLAIN, row_height));
+    // FontMetrics fontMetrics = graphics.getFontMetrics();
+    // IntRange ticksRange = abstractPlugin.getTicksRange((NavigableSet<Integer>) scoreModel.heptaCoverage.navigableMap.keySet());
+    // final int ref = scoreModel.myScore.keySignature.type();
+    // HeptaFormat heptaFormat = new ChromaticHeptaUnicode(ref);
+    // for (Entry<Integer, Hepta> entry //
+    // : scoreModel.heptaCoverage.navigableMap.subMap(ticksRange.min(), ticksRange.max()).entrySet()) {
+    // int ticks = entry.getKey();
+    // Hepta hepta = entry.getValue();
+    // int pix = ticks * ticks_unit;
+    // boolean isUnique = hepta.isTypeCandidateUnique();
+    // int index = hepta.getType(ref) - ref;
+    // {
+    // IntRange myRange = scoreModel.heptaCoverage.getTicksRange(ticks);
+    // // final Color myColor = myScoreModel.myDisplayConfiguration.myPalette.getColorCyclic(index, 1, 1, 1);
+    // final Color color = scoreModel.displayConfiguration.getColor(index, 1, 1, 1);
+    // Rectangle rectangle = new Rectangle(pix, 0, (myRange.max() - myRange.min()) * ticks_unit - 1, 2 * row_height);
+    // graphics.setPaint(new GradientPaint( //
+    // rectangle.x, rectangle.y, Colors.withAlpha(color, isUnique ? 96 : 32), //
+    // rectangle.x, rectangle.y + rectangle.height, Colors.withAlpha(color, 0)));
+    // graphics.fill(rectangle);
+    // }
+    // String string = heptaFormat.format(hepta); // myDiatoneMap.toPlausibleString(ref, true);
+    // int width = Math.max(ticks_unit, fontMetrics.stringWidth(string));
+    // {
+    // Rectangle rectangle = new Rectangle(pix, 0, width, row_height);
+    // addShape(ShapeType.DIATONE_STRING, hepta, new ScoreEntry(ticks, -1), rectangle);
+    // }
+    // // final Color myColor = myScoreModel.myDisplayConfiguration.myPalette.getColorCyclic(index, 1, .5, 1);
+    // final Color color = scoreModel.displayConfiguration.getColor(index, 1, .5, 1);
+    // graphics.setColor(color);
+    // graphics.drawString(string, pix, row_height - 2);
+    // }
     // END: render diatoneMaps
   }
 
@@ -118,20 +118,20 @@ public class ChordCoverageRow extends ChordRow {
   }
 
   private void rotateChord(ChordCoverage chordCoverage, int ticks, int delta) {
-//    Chord chord = chordCoverage.getChord();
-//    Triad triad = chord.triad;
-//    Entry<Integer, Integer> interval = chordCoverage.navigableMap.lowerEntry(ticks + 1);
-//    Scale scale = TriadScale.createFrom(triad, scoreModel.myScore.keySignature);
-//    for (Voice voice : scoreModel.myScore.voices)
-//      for (int c0 = interval.getKey(); c0 < interval.getValue(); ++c0) {
-//        boolean exact = c0 != interval.getKey(); // for head ticks look into past
-//        Note note = voice.getNote(c0, exact);
-//        if (note != null && triad.set().contains(note.tone().natur()))
-//          scale.transposeInstance(note, delta);
-//        // TODO TPF may want to prevent that notes are transposed out of bounds! make option in GUI
-//      }
-//    // ---
-//    scoreModel.fireChange(interval.getKey(), interval.getValue());
+    // Chord chord = chordCoverage.getChord();
+    // Triad triad = chord.triad;
+    // Entry<Integer, Integer> interval = chordCoverage.navigableMap.lowerEntry(ticks + 1);
+    // Scale scale = TriadScale.createFrom(triad, scoreModel.myScore.keySignature);
+    // for (Voice voice : scoreModel.myScore.voices)
+    // for (int c0 = interval.getKey(); c0 < interval.getValue(); ++c0) {
+    // boolean exact = c0 != interval.getKey(); // for head ticks look into past
+    // Note note = voice.getNote(c0, exact);
+    // if (note != null && triad.set().contains(note.tone().natur()))
+    // scale.transposeInstance(note, delta);
+    // // TODO TPF may want to prevent that notes are transposed out of bounds! make option in GUI
+    // }
+    // // ---
+    // scoreModel.fireChange(interval.getKey(), interval.getValue());
   }
 
   @Override
@@ -141,13 +141,13 @@ public class ChordCoverageRow extends ChordRow {
       final int ticks = shapeObject.getTicks();
       switch (shapeObject.shapeType) {
       case DIATONE_STRING:
-//        final Hepta hepta = (Hepta) shapeObject.object;
+        // final Hepta hepta = (Hepta) shapeObject.object;
         switch (mouseEvent.getButton()) {
         case MouseEvent.BUTTON1:
-//          scoreModel.heptaModel.installHepta(ticks, hepta);
+          // scoreModel.heptaModel.installHepta(ticks, hepta);
           break;
         case MouseEvent.BUTTON2:
-//          scoreModel.searchThread(new HeptaMatcher(hepta));
+          // scoreModel.searchThread(new HeptaMatcher(hepta));
           break;
         }
         break;
