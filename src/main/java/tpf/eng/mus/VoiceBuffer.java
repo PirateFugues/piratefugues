@@ -55,8 +55,8 @@ public class VoiceBuffer {
 
   public void lyric(String string, int ticks) {
     if (!string.isEmpty()) {
-      Note myNote = voice.getNote(ticks, true);
-      if (myNote == null)
+      Note note = voice.getNote(ticks, true);
+      if (note == null)
         // if (myTicks <= ticks)
         System.out.println("lyric::warning, no note over " + ticks + " [" + string + "]");
       voice.lyric.put(ticks, string);

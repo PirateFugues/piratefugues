@@ -641,9 +641,9 @@ public class ScoreModel {
     return theoryType.getTheory(myScore.keySignature, myScore.keyMode());
   }
 
-  public void setNoteEditor(NoteEditor myNoteEditor) {
-    displayConfiguration.noteEditor = myNoteEditor;
-    editorSubscribers.forEach(myEditorSubscriber -> myEditorSubscriber.noteEditorChanged(myNoteEditor));
+  public void setNoteEditor(NoteEditor noteEditor) {
+    displayConfiguration.noteEditor = noteEditor;
+    editorSubscribers.forEach(editorSubscriber -> editorSubscriber.noteEditorChanged(noteEditor));
   }
 
   public final List<MusedataVisitor> prependMusedataVisitors(MusedataVisitor... myVarargin) {

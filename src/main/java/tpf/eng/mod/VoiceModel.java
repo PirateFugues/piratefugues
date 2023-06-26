@@ -83,10 +83,10 @@ public class VoiceModel {
         // Playback myPlayback = myScoreModel.myVoiceFlavor.getPlayback(0, getIndex());
         MidiLive.play(Relation.kill(pitch), scoreModel.transpose, Midi.NOTEOFF_VELOCITY_DEFAULT, voice.channel);
         int ticks = (int) Math.ceil(Math.max(1, duration_ms) / SI.MILLISECONDS.doubleValue(scoreModel.myScore.seconds(1)));
-        Note myNote = new Note(scoreModel.myScore.keySignature.chromaticScale().getTone(pitch), ticks);
-        installNote(cursor_ticks, myNote);
+        Note note = new Note(scoreModel.myScore.keySignature.chromaticScale().getTone(pitch), ticks);
+        installNote(cursor_ticks, note);
         // previously null, null. true
-        scoreModel.fireChange(cursor_ticks, cursor_ticks + myNote.ticks()); // previously used to pass mouse_ticks
+        scoreModel.fireChange(cursor_ticks, cursor_ticks + note.ticks()); // previously used to pass mouse_ticks
       }
     }
 
@@ -129,16 +129,16 @@ public class VoiceModel {
    * notes.
    * 
    * @param ticks
-   * @param myNote */
-  public boolean installNote(int ticks, Note myNote) {
+   * @param note */
+  public boolean installNote(int ticks, Note note) {
     if (voice.getNote(ticks, false) == null) {
-      Torrent myTorrent = new Torrent();
-      myTorrent.list.add(myNote);
+      Torrent torrent = new Torrent();
+      torrent.list.add(note);
       Integer myInteger = voice.navigableMap.higherKey(ticks);
       if (myInteger != null)
-        myNote.setTicks(Math.min(myNote.ticks(), myInteger - ticks));
-      voice.navigableMap.put(ticks, myTorrent);
-      cursor_ticks = ticks + myNote.ticks();
+        note.setTicks(Math.min(note.ticks(), myInteger - ticks));
+      voice.navigableMap.put(ticks, torrent);
+      cursor_ticks = ticks + note.ticks();
       // fireChange(ticks, ticks + myNote.ticks, false);
       scoreModel.requestTickedRepaint();
       return true;
@@ -153,22 +153,22 @@ public class VoiceModel {
       voice.navigableMap.remove(offset);
       // ---
       int index = myEntry.getValue().getIndexOfNoteAt(ticks - offset, false); //
-      Note myNote = myEntry.getValue().list.get(index);
+      Note note = myEntry.getValue().list.get(index);
       // ---
       if (0 < index) {
-        Torrent myTorrent = new Torrent(myEntry.getValue().attributes);
+        Torrent torrent = new Torrent(myEntry.getValue().attributes);
         for (Note myPeek : myEntry.getValue().list.subList(0, index))
-          myTorrent.list.add(myPeek.copy());
-        voice.navigableMap.put(offset, myTorrent);
-        offset += myTorrent.ticks();
+          torrent.list.add(myPeek.copy());
+        voice.navigableMap.put(offset, torrent);
+        offset += torrent.ticks();
       }
       // ---
-      Torrent myTorrent = myEntry.getValue();
-      myTorrent.list = myTorrent.list.subList(index + 1, myTorrent.list.size());
-      if (0 < myTorrent.list.size())
-        voice.navigableMap.put(offset + myNote.ticks(), myTorrent);
+      Torrent torrent = myEntry.getValue();
+      torrent.list = torrent.list.subList(index + 1, torrent.list.size());
+      if (0 < torrent.list.size())
+        voice.navigableMap.put(offset + note.ticks(), torrent);
       // ---
-      scoreModel.fireChange(offset, offset + myNote.ticks());
+      scoreModel.fireChange(offset, offset + note.ticks());
     }
   }
 
@@ -223,11 +223,11 @@ public class VoiceModel {
     return canTranspose(Arrays.asList(myNote), delta);
   }
 
-  public boolean canTranspose(Collection<Note> myCollection, int pitch_delta) {
+  public boolean canTranspose(Collection<Note> collection, int pitch_delta) {
     boolean myBoolean = true;
     final PitchRange myPitchRange = scoreModel.clefBoundsModel.getPitchRange(voice.clef);
-    for (Note myNote : myCollection)
-      myBoolean &= myPitchRange.isInside(myNote.tone().pitch() + pitch_delta);
+    for (Note note : collection)
+      myBoolean &= myPitchRange.isInside(note.tone().pitch() + pitch_delta);
     return myBoolean;
   }
 
@@ -242,10 +242,10 @@ public class VoiceModel {
   }
 
   public Torrent removeTorrent(int ticks) {
-    Torrent myTorrent = voice.navigableMap.get(ticks);
-    if (myTorrent != null) {
+    Torrent torrent = voice.navigableMap.get(ticks);
+    if (torrent != null) {
       voice.navigableMap.remove(ticks);
-      int end = ticks + myTorrent.ticks();
+      int end = ticks + torrent.ticks();
       voice.shake.subMap(ticks, end).clear();
       voice.press.subMap(ticks, end).clear();
       voice.lyric.subMap(ticks, end).clear();
@@ -253,7 +253,7 @@ public class VoiceModel {
       voice.motif.subMap(ticks, end).clear();
       scoreModel.fireChange(ticks, end);
     }
-    return myTorrent;
+    return torrent;
   }
 
   /** install of myInlay only occurs if there is sufficient space

@@ -55,9 +55,10 @@ public enum Stylist {
     // ---
     Ratio myRatio = myVoice.ivoryNotesRatio();
     double cmp = 100;
+    // TODO TPF use ArgMin on list!
     Clef myBest = mySet.iterator().next();
     for (Clef myClef : mySet) {
-      double dif = Math.abs(myClef.center_ivory - myRatio.toDouble());
+      double dif = Math.abs(myClef.center_ivory.ivory() - myRatio.toDouble());
       if (dif < cmp) {
         myBest = myClef;
         cmp = dif;

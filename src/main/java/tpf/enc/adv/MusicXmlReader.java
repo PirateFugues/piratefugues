@@ -314,8 +314,8 @@ public class MusicXmlReader extends XmlReader {
             if (scoreBuffer.isFreeAt(ticks, xmlNote.voice)) {
               if (Objects.nonNull(graceNote) && xmlNote.ornament == null) {
                 try {
-                  Note myNote = xmlNote.toNote();
-                  int delta = myNote.tone().ivory().ivory() - graceNote.tone().ivory().ivory();
+                  Note note = xmlNote.toNote();
+                  int delta = note.tone().ivory().ivory() - graceNote.tone().ivory().ivory();
                   switch (delta) {
                   case 1:
                     xmlNote.ornament = Ornament.UpAcciaccatura;
@@ -327,7 +327,7 @@ public class MusicXmlReader extends XmlReader {
                     myScore.appendText(ticks, graceNote.toString(), true);
                     break;
                   }
-                  log("grace " + graceNote + " to " + myNote + " => " + xmlNote.ornament, true);
+                  log("grace " + graceNote + " to " + note + " => " + xmlNote.ornament, true);
                 } catch (Exception exception) {
                   log(exception.getMessage(), false);
                 }

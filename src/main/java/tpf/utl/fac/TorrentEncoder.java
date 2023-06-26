@@ -17,15 +17,15 @@ public class TorrentEncoder {
     int count = -1;
     Note myPrev = null;
     int encode = 0; // char 0 is not the most elegant if duration==false, but acceptable
-    for (Note myNote : torrent) {
+    for (Note note : torrent) {
       if (0 <= count) {
-        int jump = swap45 ? IvoryDeltaEncoder.encodeJump(myPrev, myNote) : IvoryDeltaEncoder.encodeJumpExact(myPrev, myNote); // encode pitch
+        int jump = swap45 ? IvoryDeltaEncoder.encodeJump(myPrev, note) : IvoryDeltaEncoder.encodeJumpExact(myPrev, note); // encode pitch
         myChar[count] = (char) (encode + jump);
       }
-      myPrev = myNote;
+      myPrev = note;
       // the bit shift by 5 means * 32 where 32 is larger than Flow.values().length
       if (duration)
-        encode = myNote.ticks() << 5; // encode ticks, zero length as '0' should never happen
+        encode = note.ticks() << 5; // encode ticks, zero length as '0' should never happen
       ++count;
     }
     return new String(myChar);
@@ -35,13 +35,13 @@ public class TorrentEncoder {
     char[] myChar = new char[torrent.list.size() - 1]; // last byte is always zero
     int count = -1;
     Note myPrev = null;
-    for (Note myNote : torrent) {
+    for (Note note : torrent) {
       if (0 <= count) {
         int natur = Natur.mod12(myPrev.tone().pitch() - tonic);
-        int jump = Math.min(Math.max(-24, myPrev.tone().pitch() - myNote.tone().pitch()), 24); // encode pitch
+        int jump = Math.min(Math.max(-24, myPrev.tone().pitch() - note.tone().pitch()), 24); // encode pitch
         myChar[count] = (char) (natur + ((24 + jump) << 4));
       }
-      myPrev = myNote;
+      myPrev = note;
       ++count;
     }
     return new String(myChar);
@@ -50,8 +50,8 @@ public class TorrentEncoder {
   public static String encodeToneMod12(Torrent torrent) {
     char[] myChar = new char[torrent.list.size()]; // last byte is always zero
     int count = 0;
-    for (Note myNote : torrent) {
-      Tone myTone = myNote.tone();
+    for (Note note : torrent) {
+      Tone myTone = note.tone();
       int hash = 8 + myTone.ivory().ivory() * 5 + myTone.diatoneAlter().alter().ordinal();
       if (hash <= 0)
         throw new RuntimeException("change hash formula");

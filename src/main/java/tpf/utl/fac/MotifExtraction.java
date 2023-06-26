@@ -24,11 +24,11 @@ public class MotifExtraction {
     int repertoireSize;
     int allNotes = (int) myScore.allNotes().count();
     Analysis.assertTicksValid(myScore);
-    List<Voice> myVoices = new ArrayList<>();
+    List<Voice> voices = new ArrayList<>();
     for (Voice myVoice : myScore.voices) {
       Voice myNew = new Voice();
       myNew.clef = myVoice.clef;
-      myVoices.add(myNew);
+      voices.add(myNew);
     }
     Repertoire myRepertoire = new Repertoire(myScore.division.valueAtSafe(myScore.period));
     do {
@@ -69,8 +69,8 @@ public class MotifExtraction {
               StringAbstract myAbstract = myEntry.getKey();
               for (Integer myInteger : myEntry.getValue()) {
                 count = myAbstract.ticks() + myAbstract.torrent.ticksBeforeNote(myInteger);
-                Torrent myTorrent = Torrent.from(myAbstract.torrent.list.subList(myInteger, myInteger + code_size)); // , myInstance.myAttributes
-                myVoices.get(myAbstract.voice()).navigableMap.put(count, myTorrent);
+                Torrent torrent = Torrent.from(myAbstract.torrent.list.subList(myInteger, myInteger + code_size)); // , myInstance.myAttributes
+                voices.get(myAbstract.voice()).navigableMap.put(count, torrent);
                 // myInstance.myAttributes.mySortedSet.add(myScore.myDivision.modMeasure(count));
               }
             }
@@ -96,8 +96,8 @@ public class MotifExtraction {
                 for (Integer myInteger : myEntry.getValue())
                   if (myAbstract.takes(code_size, myBeacon, myInteger)) {
                     hasDuplicates = true;
-                    Torrent myTorrent = myVoices.get(myAbstract.voice()).navigableMap.get(myAbstract.ticks() + myAbstract.torrent.ticksBeforeNote(myInteger));
-                    myTorrent.list.add(myAbstract.torrent.list.get(myInteger + code_size - 1).copy());
+                    Torrent torrent = voices.get(myAbstract.voice()).navigableMap.get(myAbstract.ticks() + myAbstract.torrent.ticksBeforeNote(myInteger));
+                    torrent.list.add(myAbstract.torrent.list.get(myInteger + code_size - 1).copy());
                     myAbstract.reserved[myInteger + code_size - 1] = true;
                   }
               }
@@ -112,11 +112,11 @@ public class MotifExtraction {
         int length;
         for (Entry<Integer, Integer> myEntry : myAbstract.segmentation().entrySet()) {
           length = myEntry.getValue() - myEntry.getKey();
-          Torrent myTorrent = Torrent.from(myAbstract.torrent.list.subList(myEntry.getKey(), myEntry.getValue()));
+          Torrent torrent = Torrent.from(myAbstract.torrent.list.subList(myEntry.getKey(), myEntry.getValue()));
           if (length < 4 || repertoireSize == myRepertoire.size())
-            myVoices.get(myAbstract.voice()).navigableMap.put(myAbstract.ticks() + myAbstract.torrent.ticksBeforeNote(myEntry.getKey()), myTorrent);
+            voices.get(myAbstract.voice()).navigableMap.put(myAbstract.ticks() + myAbstract.torrent.ticksBeforeNote(myEntry.getKey()), torrent);
           else
-            myScore.voices.get(myAbstract.voice()).navigableMap.put(myAbstract.ticks() + myAbstract.torrent.ticksBeforeNote(myEntry.getKey()), myTorrent);
+            myScore.voices.get(myAbstract.voice()).navigableMap.put(myAbstract.ticks() + myAbstract.torrent.ticksBeforeNote(myEntry.getKey()), torrent);
         }
       }
       // END
@@ -129,13 +129,13 @@ public class MotifExtraction {
       // END: truncate beacons to maximum size present in score
     } while (repertoireSize != myRepertoire.size());
     // ---
-    for (int voice : IntRange.positive(myVoices.size())) {
+    for (int voice : IntRange.positive(voices.size())) {
       Voice myVoiceOld = myScore.voices.get(voice);
-      Voice myVoiceNew = myVoices.get(voice);
+      Voice myVoiceNew = voices.get(voice);
       for (int ticks : myVoiceOld.navigableMap.keySet())
         if (!myVoiceNew.navigableMap.containsKey(ticks))
           throw new RuntimeException("ticks " + ticks + " not contained in new voice");
-      myVoiceOld.navigableMap.putAll(myVoices.get(voice).navigableMap);
+      myVoiceOld.navigableMap.putAll(voices.get(voice).navigableMap);
     }
     // // myScore.myVoices = myVoices; // does not preserve clef ... however, repertoire() is used at times of import, and the dressing of voices is done
     // afterwards anyways

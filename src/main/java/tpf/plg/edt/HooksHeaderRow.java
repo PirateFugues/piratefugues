@@ -148,9 +148,9 @@ public class HooksHeaderRow extends StaffHeaderRow {
       } else {
         switch (mouseEvent.getButton()) {
         case MouseEvent.BUTTON2:
-          Torrent myTorrent = ScoreClipboard.global.pasteTorrent();
-          if (myTorrent != null) {
-            boolean myBoolean = voiceModel.installTorrent(mouse_ticks, myTorrent);
+          Torrent torrent = ScoreClipboard.global.pasteTorrent();
+          if (torrent != null) {
+            boolean myBoolean = voiceModel.installTorrent(mouse_ticks, torrent);
             if (!myBoolean)
               scoreModel.displayConfiguration.flashString("does not fit");
           }
@@ -163,7 +163,7 @@ public class HooksHeaderRow extends StaffHeaderRow {
   private void tangentsAction(int ticks, Tangents tangents) {
     Score score = scoreModel.myScore;
     TangentsGeodesic tangentsGeodesic = new TangentsGeodesic(score, voiceModel.voice, ticks);
-    Note myNote = voiceModel.voice.getNote(ticks - 1, false);
+    Note note = voiceModel.voice.getNote(ticks - 1, false);
     InlayBuffer inlayBuffer = new InlayBuffer();
     tangentsGeodesic.extendAt(inlayBuffer, tangents, TangentsBundle.singleton(scoreModel.tangentsScore), false); // score intrinsic
     if (scoreModel.conditionerTangentsBundle)
@@ -173,13 +173,13 @@ public class HooksHeaderRow extends StaffHeaderRow {
     { // add scale up
       Torrent torrent = new Torrent();
       for (int delta = 1; delta <= 7; ++delta)
-        torrent.list.add(score.keySignature.diatonicScale().getNoteFromIvory(myNote.tone().ivory().ivory() + delta, myNote.ticks()));
+        torrent.list.add(new Note(score.keySignature.diatonicScale().getToneFromIvory(note.tone().ivory().add(+delta)), note.ticks()));
       inlayBuffer.add(torrent.cloneUntil(end));
     }
     { // add scale down
       Torrent torrent = new Torrent();
       for (int delta = 1; delta <= 7; ++delta)
-        torrent.list.add(score.keySignature.diatonicScale().getNoteFromIvory(myNote.tone().ivory().ivory() - delta, myNote.ticks()));
+        torrent.list.add(new Note(score.keySignature.diatonicScale().getToneFromIvory(note.tone().ivory().add(-delta)), note.ticks()));
       inlayBuffer.add(torrent.cloneUntil(end));
     }
     if (!inlayBuffer.isEmpty()) {

@@ -40,12 +40,12 @@ class MeasureChop {
         myList.addAll(restDurations.getRestList(ticks, delta));
         ticks += delta;
       }
-      Torrent myTorrent = myEntry.getValue();
-      Attributes myAttributes = myTorrent.attributes;
+      Torrent torrent = myEntry.getValue();
+      Attributes myAttributes = torrent.attributes;
       Color color = myAttributes.isAppended() ? HuePalette.LUMA.getColor(myAttributes.getIndex()) : Color.gray; // darker()
-      for (Note myNote : myEntry.getValue()) {
-        myList.addAll(noteDurations.getList(ticks, myNote, color));
-        ticks += myNote.ticks();
+      for (Note note : myEntry.getValue()) {
+        myList.addAll(noteDurations.getList(ticks, note, color));
+        ticks += note.ticks();
       }
     }
     int delta = total - ticks;

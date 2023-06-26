@@ -26,16 +26,16 @@ public class TimescalePacker {
     // ---
     for (Entry<ScoreEntry, Note> myEntry : ScoreOps.getNoteEntries(myScore).entrySet()) {
       ScoreEntry myScoreEntry = myEntry.getKey();
-      Note myNote = myEntry.getValue();
+      Note note = myEntry.getValue();
       ticks = myScoreEntry.ticks();
       gcd = IntegerMath.gcd(gcd, ticks);
       if (!canPack()) {
         myString = "entry at " + myScoreEntry;
         return;
       }
-      gcd = IntegerMath.gcd(gcd, myNote.ticks());
+      gcd = IntegerMath.gcd(gcd, note.ticks());
       if (!canPack()) {
-        myString = "note at " + myScoreEntry + " with length " + myNote.ticks();
+        myString = "note at " + myScoreEntry + " with length " + note.ticks();
         return;
       }
     }

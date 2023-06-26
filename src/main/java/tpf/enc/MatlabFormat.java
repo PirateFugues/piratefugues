@@ -49,14 +49,14 @@ class MatlabFormat extends AbstractFormat implements DiatonicPrecision {
     // ---
     printStream.println("score.notes=[ % voice tick pitch alter length");
     for (Entry<ScoreEntry, Note> entry : ScoreOps.getNoteEntries(score).entrySet()) {
-      ScoreEntry myScoreEntry = entry.getKey();
-      Note myNote = entry.getValue();
+      ScoreEntry scoreEntry = entry.getKey();
+      Note note = entry.getValue();
       printStream.println(String.format("%d %d %d %d %d", //
-          myScoreEntry.voice(), //
-          myScoreEntry.ticks(), //
-          myNote.tone().pitch(), //
-          myNote.tone().diatoneAlter().alter().delta(), //
-          myNote.ticks()));
+          scoreEntry.voice(), //
+          scoreEntry.ticks(), //
+          note.tone().pitch(), //
+          note.tone().diatoneAlter().alter().delta(), //
+          note.ticks()));
     }
     printStream.println("];");
     // ---

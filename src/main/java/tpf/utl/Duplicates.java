@@ -91,12 +91,12 @@ public enum Duplicates {
     int count = 0;
     for (Entry<Integer, Note> myEntry : myVoice.getNoteMapAbsolute().entrySet()) {
       int ticks = myEntry.getKey();
-      Note myNote = myEntry.getValue();
+      Note note = myEntry.getValue();
       boolean myBoolean = false;
       for (Map<Integer, Note> myMap : myList)
-        myBoolean |= myMap.containsKey(ticks) && myMap.get(ticks).equals(myNote);
+        myBoolean |= myMap.containsKey(ticks) && myMap.get(ticks).equals(note);
       if (!myBoolean)
-        myVoiceBuffer.put(myNote, false, ticks);
+        myVoiceBuffer.put(note, false, ticks);
       else
         ++count;
     }

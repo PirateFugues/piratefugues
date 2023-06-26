@@ -37,14 +37,14 @@ public enum PitchDeltaEncoder {
   }
 
   public static Torrent relative(List<Relation> list, ChromaticScale chromaticScale) {
-    Torrent myTorrent = new Torrent();
+    Torrent torrent = new Torrent();
     Relation myHead = list.get(0);
     int pitch_abs = myHead.pitchAnte();
-    myTorrent.list.add(new Note(chromaticScale.getTone(pitch_abs), 1));
+    torrent.list.add(new Note(chromaticScale.getTone(pitch_abs), 1));
     for (Relation myRelation : list) {
       pitch_abs += myRelation.integer1;
-      myTorrent.list.add(new Note(chromaticScale.getTone(pitch_abs), 1));
+      torrent.list.add(new Note(chromaticScale.getTone(pitch_abs), 1));
     }
-    return myTorrent;
+    return torrent;
   }
 }

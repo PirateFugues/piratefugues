@@ -38,7 +38,6 @@ import javax.swing.JPanel;
 
 import eng.Clef;
 import eng.Dynamics;
-import eng.Ivory;
 import eng.KeySignature;
 import eng.Note;
 import eng.Ornament;
@@ -201,7 +200,7 @@ public abstract class MultiVoiceRow extends StaffRow {
   public final int getIvory_zero() {
     ivory_unit = abstractPlugin.zoom() + 3; // TODO TPF magic formula
     // ---
-    int center_ivory = KeySignature.C.chromaticScale().getIvory(Ivory.from(getStaffClef().center_ivory).white() + scoreModel.transpose).ivory();
+    int center_ivory = KeySignature.C.chromaticScale().getIvory(getStaffClef().center_ivory.white() + scoreModel.transpose).ivory();
     ivory_zero = Math.round(jComponent_getSize().height / 2 + center_ivory * ivory_unit);
     return ivory_zero;
   }
@@ -404,13 +403,13 @@ public abstract class MultiVoiceRow extends StaffRow {
         for (int ticks : myTicksRange) {
           ScoreEntry myScoreEntry = new ScoreEntry(ticks, voice);
           if (myStalemateProjection.navigableMap.containsKey(myScoreEntry)) {
-            Note myNote = myVoice.getNote(ticks, false);
+            Note note = myVoice.getNote(ticks, false);
             // Pitch myPitch = myScoreModel.mySnapshot.myScoreArray.getPitch(myScoreEntry.voice(), myScoreEntry.ticks());
-            if (myNote != null) {
+            if (note != null) {
               Point2D myPoint = myRenderAttributes.getNoteLeft( //
                   myScoreEntry.ticks(), //
                   // myScoreModel.myScore.myKeySignature.myChromaticScale.getTone(myNote.myTone.pitch)
-                  myNote.tone());
+                  note.tone());
               Rectangle2D myRectangle2D = new Rectangle2D.Double( //
                   myPoint.getX(), myPoint.getY() - ivory_unit, //
                   ticks_unit * 0.2, 2 * ivory_unit);

@@ -313,7 +313,7 @@ public class EditorPlugin extends ScorePlugin {
       {
         DiatonicScale diatonicScale = scoreModel.myScore.keySignature.diatonicScale();
         JMenuItem jMenuItem = new JMenuItem("to diatonic scale " + diatonicScale.map().values());
-        jMenuItem.addActionListener(actionEvent -> applyNoteMap(myNote -> diatonicScale.projectNote(myNote), beg, end));
+        jMenuItem.addActionListener(actionEvent -> applyNoteMap(note -> diatonicScale.projectNote(note), beg, end));
         jMenu.add(jMenuItem);
       }
       jPopupMenu.add(jMenu);

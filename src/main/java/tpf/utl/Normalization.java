@@ -30,13 +30,13 @@ public class Normalization {
     List<Note> myList = myScore.allNotes().collect(Collectors.toList());
     if (!myList.isEmpty()) {
       Ratio myRatio = new Ratio();
-      for (Note myNote : myList) {
-        myRatio.num += myNote.tone().pitch() * myNote.ticks();
-        myRatio.den += myNote.ticks();
+      for (Note note : myList) {
+        myRatio.num += note.tone().pitch() * note.ticks();
+        myRatio.den += note.ticks();
       }
       int octave = (int) Math.round((myScore.keySignature.tonic() - myRatio.toDouble()) / 12);
-      for (Note myNote : myList)
-        myNote.setTone(myNote.tone().transposeByOctaves(octave));
+      for (Note note : myList)
+        note.setTone(note.tone().transposeByOctaves(octave));
       Stylist.defaultStyle(myScore);
     }
   }

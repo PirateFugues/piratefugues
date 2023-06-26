@@ -37,19 +37,19 @@ public class ScoreJoint1 extends ScoreJoint {
       Entry<Integer, Note> myPrev = null;
       for (Entry<Integer, Note> myEntry : myVoice.getNoteMapAbsolute().entrySet()) {
         int ticks = myEntry.getKey();
-        Note myNote = myEntry.getValue();
+        Note note = myEntry.getValue();
         if (myPrev != null) {
           if (myPrev.getKey() + myPrev.getValue().ticks() < ticks) {
             map.get(myPrev.getKey() + myPrev.getValue().ticks()).add(Relation.kill(myPrev.getValue().tone().pitch()));
-            map.get(ticks).add(Relation.live(myNote.tone().pitch()));
+            map.get(ticks).add(Relation.live(note.tone().pitch()));
           } else {
             int pitch = myPrev.getValue().tone().pitch();
-            map.get(ticks).add(Relation.jump(pitch, myNote.tone().pitch() - pitch));
+            map.get(ticks).add(Relation.jump(pitch, note.tone().pitch() - pitch));
           }
         } else
-          map.get(ticks).add(Relation.live(myNote.tone().pitch()));
-        for (int immed : navigableSet.subSet(ticks + 1, ticks + myNote.ticks()))
-          map.get(immed).add(Relation.hold(myNote.tone().pitch()));
+          map.get(ticks).add(Relation.live(note.tone().pitch()));
+        for (int immed : navigableSet.subSet(ticks + 1, ticks + note.ticks()))
+          map.get(immed).add(Relation.hold(note.tone().pitch()));
         myPrev = myEntry;
       }
       if (myPrev != null)

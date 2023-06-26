@@ -39,12 +39,12 @@ enum MonoAudit {
             int ivory = myBridge.ivory;
             int span = (myBridge.list.size() - 1) * delta_ticks;
             for (int voice : myBridge.list) {
-              Note myNote = myScore.voices.get(voice).getNote(ticks, true);
-              boolean myBoolean = myNote.tone().ivory().ivory() == ivory;
+              Note note = myScore.voices.get(voice).getNote(ticks, true);
+              boolean myBoolean = note.tone().ivory().ivory() == ivory;
               if (!myBoolean)
                 throw new RuntimeException();
               NoteVelocity myNoteVelocity = new NoteVelocity();
-              myNoteVelocity.note = myNote;
+              myNoteVelocity.note = note;
               myNoteVelocity.velocity = Midi.clip7bit(Math.max(myNoteVelocity.velocity, 70 + span));
               ScoreEntry myScoreEntry = new ScoreEntry(ticks, voice);
               if (mySortedMap.containsKey(myScoreEntry)) {

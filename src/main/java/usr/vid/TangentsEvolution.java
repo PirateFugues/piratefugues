@@ -107,10 +107,10 @@ class TangentsEvolution {
           if (0 < last) {
             Entry<Integer, Torrent> entry = mySrc.voices.get(voice).getEntryOver(last);
             if (entry != null) {
-              Torrent myTorrent = entry.getValue();
-              int begin = myTorrent.getIndexOfNoteAt(last - entry.getKey(), true);
+              Torrent torrent = entry.getValue();
+              int begin = torrent.getIndexOfNoteAt(last - entry.getKey(), true);
               if (0 <= begin) {
-                List<Note> myList = myTorrent.list.subList(begin, myTorrent.list.size());
+                List<Note> list = torrent.list.subList(begin, torrent.list.size());
                 // System.out.println("index " + index);
                 // Tangents myTangents = myScoreModel.myTangents;
                 // THIS IS NOW BROKEN!
@@ -120,10 +120,10 @@ class TangentsEvolution {
                 int max = 0;
                 for (Torrent myDstTorrent : myInlayBuffer) {
                   int cmp = 0;
-                  for (Note myNote : myDstTorrent.list) {
-                    if (cmp < myList.size()) {
-                      Note myRef = myList.get(cmp);
-                      if (myRef.tone().ivory().equals(myNote.tone().ivory()) && myRef.ticks() == myNote.ticks()) {
+                  for (Note note : myDstTorrent.list) {
+                    if (cmp < list.size()) {
+                      Note myRef = list.get(cmp);
+                      if (myRef.tone().ivory().equals(note.tone().ivory()) && myRef.ticks() == note.ticks()) {
                         // void
                       } else
                         break;
@@ -135,7 +135,7 @@ class TangentsEvolution {
                 }
                 if (0 < max) {
                   VoiceModel voiceModel = scoreModel.voiceModelList.get(voice);
-                  voiceModel.installTorrent(last, Torrent.from(myList.subList(0, max))); // , myInserted
+                  voiceModel.installTorrent(last, Torrent.from(list.subList(0, max))); // , myInserted
                 }
               }
             }

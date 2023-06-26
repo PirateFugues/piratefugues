@@ -181,17 +181,17 @@ public class LilypondScore {
           boolean singleRest = myList.size() == 1 && myList.get(0).isRest();
           for (XmlNote myXmlNote : myList) {
             if (myVoice.navigableMap.containsKey(ticks)) {
-              Torrent myTorrent = myVoice.navigableMap.get(ticks);
-              Attributes myAttributes = myTorrent.attributes;
-              if (myAttributes.isAppended()) {
+              Torrent torrent = myVoice.navigableMap.get(ticks);
+              Attributes attributes = torrent.attributes;
+              if (attributes.isAppended()) {
                 if (myExportOptions.color) {
                   // in the pdf colors come out bright, thus 'value' darker
                   {
-                    Color color = HuePalette.LUMA.getColor(myAttributes.getIndex(), 1, .8, 1);
+                    Color color = HuePalette.LUMA.getColor(attributes.getIndex(), 1, .8, 1);
                     writeln("\n    \\override Voice.NoteHead #'color = " + LilypondConstants.rgbColor(color));
                   }
                   {
-                    Color color = HuePalette.LUMA.getColor(myAttributes.getIndex(), 1, .7, 1);
+                    Color color = HuePalette.LUMA.getColor(attributes.getIndex(), 1, .7, 1);
                     writeln("    \\override Voice.Stem #'color = " + LilypondConstants.rgbColor(color));
                   }
                   // {
@@ -199,10 +199,10 @@ public class LilypondScore {
                   // writeln(" \\override Voice.Beam #'color = " + rgbColor(myColor));
                   // }
                   write("    ");
-                  resetColor = ticks + myTorrent.ticks();
+                  resetColor = ticks + torrent.ticks();
                 }
                 if (myExportOptions.index)
-                  myIndex = "-" + (myAttributes.getIndex() + 1);
+                  myIndex = "-" + (attributes.getIndex() + 1);
               }
             }
             myTupletCacher.handle(myXmlNote);
@@ -277,16 +277,16 @@ public class LilypondScore {
           insertMap(entry, myMeasureChop.fromIntercepts((NavigableSet<Integer>) fbass.keySet(), entry, total), new LilypondMap() {
             @Override
             public void intercept(int ticks, XmlNote myXmlNote) {
-              Note myNote = myVoice.getNote(ticks, false);
+              Note note = myVoice.getNote(ticks, false);
               String duration = myXmlNote.toLyString().substring(1); // substring(1) because of rest prefix r/s/R
               FiguredBass myFiguredBass = fbass.get(ticks);
               if (myFiguredBass == null || myFiguredBass.isDefault())
                 write("s" + duration); // rest in between chords
               else {
-                if (myNote == null) {
+                if (note == null) {
                   write("<" + myFiguredBass.toStringReversed() + ">" + duration);
                 } else {
-                  FiguredTones myFiguredTones = new FiguredTones(score.keySignature, myNote.tone());
+                  FiguredTones myFiguredTones = new FiguredTones(score.keySignature, note.tone());
                   write("<" + myFiguredBass.figuresReversed().stream() //
                       .map(myFiguredTones::getLilypondString) //
                       .collect(Collectors.joining(" ")) + ">" + duration);

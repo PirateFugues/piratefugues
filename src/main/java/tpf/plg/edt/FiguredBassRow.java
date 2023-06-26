@@ -98,12 +98,12 @@ public class FiguredBassRow extends TickedRow {
         graphics.fillRect(pix, 0, ticks_unit - 1, height);
       }
       graphics.setColor(scoreModel.displayConfiguration.getColor(new Attributes(), .9, 1, 1));
-      Note myNote = voiceModel.voice.getNote(ticks, false);
+      Note note = voiceModel.voice.getNote(ticks, false);
       Stream<String> stream;
-      if (myNote == null) {
+      if (note == null) {
         stream = figuredBass.figuresReversed().stream().map(Figure::toString);
       } else {
-        FiguredTones figuredTones = new FiguredTones(voiceModel.scoreModel.myScore.keySignature, myNote.tone());
+        FiguredTones figuredTones = new FiguredTones(voiceModel.scoreModel.myScore.keySignature, note.tone());
         stream = figuredBass.figuresReversed().stream().map(figuredTones::getConventionalString);
       }
       int piy = 0;

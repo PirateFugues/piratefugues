@@ -45,9 +45,9 @@ public class MuellerFiltration {
     }
     for (Entry<Integer, Torrent> myEntry : myVoice) {
       int ticks = myEntry.getKey();
-      for (Note myNote : myEntry.getValue()) {
-        myScoreArray.set(myNavigableMap.lowerEntry(myNote.ticks() + 1).getValue(), ticks, myNote);
-        ticks += myNote.ticks();
+      for (Note note : myEntry.getValue()) {
+        myScoreArray.set(myNavigableMap.lowerEntry(note.ticks() + 1).getValue(), ticks, note);
+        ticks += note.ticks();
       }
     }
     new ScoreMerge(myScoreArray).updateVoices(myClone);

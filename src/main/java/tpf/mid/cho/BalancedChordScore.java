@@ -31,7 +31,6 @@ public class BalancedChordScore extends ChordScore {
   @Override
   public void put(int ticks, int duration, Set<Natur> set, int velocity) {
     List<Torrent> list = new LinkedList<>();
-    System.out.println("pitch_mean=" + pitch_mean);
     for (Natur natur : set) {
       int mod = Math.floorMod(natur.ordinal() - pitch_mean, 12);
       for (int d = -order - 1; d <= order; ++d) { // this is not optimized

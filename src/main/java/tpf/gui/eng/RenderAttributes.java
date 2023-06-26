@@ -54,10 +54,10 @@ public final class RenderAttributes {
         Colors.withAlpha(colorDarker, 160) };
   }
 
-  public Point2D getNoteCenter(int ticks, Note myNote) {
+  public Point2D getNoteCenter(int ticks, Note note) {
     return new Point2D.Double( //
         (ticks + 0.5) * ticks_unit, //
-        locationY(myNote.tone().ivory().ivory())); // + 0.5
+        locationY(note.tone().ivory().ivory())); // + 0.5
   }
 
   public Point2D getNoteLeft(int ticks, Tone myTone) {

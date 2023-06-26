@@ -9,6 +9,7 @@ import java.util.Set;
 
 import ch.alpine.bridge.lang.SI;
 import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.ext.Integers;
 import eng.Attributes;
 import eng.Clef;
 import eng.Division;
@@ -33,7 +34,9 @@ public abstract class ChordScore {
   }
 
   public void setPitchMean(int mean) {
-    pitch_mean = mean;
+    pitch_mean = Integers.clip(60 - 12, 60 + 12).applyAsInt(mean);
+    if (pitch_mean != mean)
+      System.out.println("truncating pitch_mean from " + mean);
   }
 
   public void initFromScore(Score score) {
