@@ -42,25 +42,25 @@ class KernColumn {
           }
         } else {
           if (KernMeta.containsNote(string)) {
-            Note myNote = KernMeta.parseNote(string, basis);
+            Note note = KernMeta.parseNote(string, basis);
             if (0 <= string.indexOf('['))
-              tieMap.put(myNote.tone().pitch, voice);
+              tieMap.put(note.tone().pitch(), voice);
             if (0 <= string.indexOf(']')) {
-              if (!tieMap.containsKey(myNote.tone().pitch))
-                throw new RuntimeException("untie has no match for " + myNote + " in column " + column);
-              int myInt = tieMap.get(myNote.tone().pitch);
+              if (!tieMap.containsKey(note.tone().pitch()))
+                throw new RuntimeException("untie has no match for " + note + " in column " + column);
+              int myInt = tieMap.get(note.tone().pitch());
               if (myInt != voice)
                 throw new RuntimeException("untie has match in different voice in column " + column);
-              tieMap.remove(myNote.tone().pitch);
+              tieMap.remove(note.tone().pitch());
             }
-            boolean tie = tieMap.containsKey(myNote.tone().pitch) && tieMap.get(myNote.tone().pitch) == voice;
+            boolean tie = tieMap.containsKey(note.tone().pitch()) && tieMap.get(note.tone().pitch()) == voice;
             try {
-              scoreBuffer.put(myNote, tie, ticks, voice_offset + voice);
+              scoreBuffer.put(note, tie, ticks, voice_offset + voice);
             } catch (Exception exception) {
               scoreBuffer.untie(voice_offset + voice);
-              scoreBuffer.put(myNote, tie, ticks, voice_offset + voice);
+              scoreBuffer.put(note, tie, ticks, voice_offset + voice);
             }
-            uniqueValue.set(myNote.getTicks());
+            uniqueValue.set(note.getTicks());
           }
           if (KernMeta.containsRest(string)) {
             uniqueValue.set(KernMeta.getTicks(string, basis));

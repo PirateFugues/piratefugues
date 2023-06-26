@@ -7,10 +7,10 @@ import java.awt.geom.Path2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 
+import eng.Alter;
 import eng.KeySignature;
 import eng.Note;
 import eng.Stem;
-import eng.Tone;
 
 class MensurRender extends CoreRender {
   static AffineTransform rotation = new AffineTransform();
@@ -73,9 +73,9 @@ class MensurRender extends CoreRender {
     double pfy = point.getY() + (1 - stem.signature() * 3) * ivory_unit;
     // ---
     if (!keySignature.diatonicScale().containsTone(note.tone())) {
-      String string = note.tone().getAccidental();
+      String string = note.tone().diatoneAlter().alter().getAccidental();
       if (string.isEmpty())
-        string = Tone.neutralUnicode;
+        string = Alter.neutralUnicode;
       graphics.drawString(string, //
           (float) (point.getX() - ivory_unit - end), //
           (float) (pfy));

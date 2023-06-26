@@ -5,7 +5,7 @@ import eng.Tone;
 
 public class ChromaticUnicode extends ChromaticText {
   public static String of(Tone tone) {
-    return tone.toIvoryAccidentalUnicode().toUpperCase();
+    return tone.diatoneAlter().toStringUnicode().toUpperCase();
   }
 
   @Override

@@ -31,7 +31,7 @@ public class Normalization {
     if (!myList.isEmpty()) {
       Ratio myRatio = new Ratio();
       for (Note myNote : myList) {
-        myRatio.num += myNote.tone().pitch * myNote.getTicks();
+        myRatio.num += myNote.tone().pitch() * myNote.getTicks();
         myRatio.den += myNote.getTicks();
       }
       int octave = (int) Math.round((myScore.keySignature.tonic() - myRatio.toDouble()) / 12);

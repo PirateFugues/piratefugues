@@ -15,6 +15,7 @@ import ch.alpine.tensor.RationalScalar;
 import ch.alpine.tensor.Scalar;
 import eng.Division;
 import eng.Note;
+import eng.Tone;
 import sys.mat.IntRange;
 import sys.mat.Ratio;
 
@@ -95,7 +96,7 @@ class XmlDurationMap {
       xmlNote = new XmlNote();
       xmlNote.step = XmlMeta.stepOf(note.tone());
       xmlNote.alter = note.tone().alter;
-      xmlNote.octave = note.tone().ivory().octave() + XmlNote.MIDDLE_OCTAVE;
+      xmlNote.octave = note.tone().ivory().octave() - Tone.CENTER_OCTAVE + XmlNote.MIDDLE_OCTAVE;
       xmlNote.duration = entry.getValue().duration;
       xmlNote.tie = true;
       xmlNote.voice = 1;

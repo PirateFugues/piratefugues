@@ -16,10 +16,10 @@ import javax.swing.ImageIcon;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import eng.Chord;
+import eng.DiatoneAlter;
 import eng.Hepta;
 import eng.Note;
 import eng.QuintenZirkel;
-import eng.Tone;
 import eng.TriadFormat;
 import eng.gui.ComponentFactory;
 import sys.col.HuePalette;
@@ -95,15 +95,15 @@ public class HarmonyOverview extends CommonOverviewHtml {
           appendln("<tr>");
           appendln("<td>" + myMeasureCounter.measureOf(ticks));
           // ---
-          Set<Tone> myOrdinals = new HashSet<>(); // this must not be TreeSet
+          Set<DiatoneAlter> myOrdinals = new HashSet<>(); // this must not be TreeSet
           for (NavigableMap<Integer, Note> myNavigableMap2 : myCollection)
             for (Entry<Integer, Note> myEntry : myNavigableMap2.subMap(ticks, ticks + measure).entrySet()) {
               Note myNote = myEntry.getValue();
-              myOrdinals.add(myNote.tone().getMod12());
+              myOrdinals.add(myNote.tone().diatoneAlter());
             }
-          for (Tone myTone : QuintenZirkel.tones()) {
-            if (myOrdinals.contains(myTone))
-              append("<td bgcolor='#" + getColor(myScore.keySignature.diatonicScale().containsTone(myTone)) + "'>\u3000"); //
+          for (DiatoneAlter diatoneAlter : QuintenZirkel.all()) {
+            if (myOrdinals.contains(diatoneAlter))
+              append("<td bgcolor='#" + getColor(myScore.keySignature.diatonicScale().contains(diatoneAlter)) + "'>\u3000"); //
             else
               append("<td>");
             append("</td>");
@@ -152,8 +152,8 @@ public class HarmonyOverview extends CommonOverviewHtml {
   private void printHeaderRow() {
     append("<tr>");
     append("<td>");
-    for (Tone myTone : QuintenZirkel.tones())
-      append("<td><small>" + myTone.toIvoryAccidentalUnicode() + "</small>");
+    for (DiatoneAlter diatoneAlter : QuintenZirkel.all())
+      append("<td><small>" + diatoneAlter.toStringUnicode() + "</small>");
     append("<td><small>instance</small>");
     append("<td><small>ambience</small>");
     append("<td><small>diatones</small>");

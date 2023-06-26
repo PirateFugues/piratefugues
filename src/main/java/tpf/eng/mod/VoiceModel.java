@@ -185,7 +185,7 @@ public class VoiceModel {
         scoreModel.playbackModel.restoreSilence();
         // ---
         final int playLive_final = scoreModel.playbackModel.playLive( //
-            myNote.tone().pitch, scoreModel.audioModel.getNormalVelocity(), voice.channel);
+            myNote.tone().pitch(), scoreModel.audioModel.getNormalVelocity(), voice.channel);
         new Thread(new Runnable() {
           @Override
           public void run() {
@@ -213,7 +213,7 @@ public class VoiceModel {
 
   private static boolean incrementAccidental(Note myNote, int delta) {
     Tone myTone = myNote.tone();
-    myNote.setTone(Tone.from(myTone.ivory().ivory(), Math.min(Math.max(-2, myTone.alter + delta), 2)));
+    myNote.setTone(Tone.from(myTone.ivory().ivory(), Math.min(Math.max(-2, myTone.diatoneAlter().alter().delta() + delta), 2)));
     return !myNote.tone().equals(myTone);
   }
 
@@ -225,7 +225,7 @@ public class VoiceModel {
     boolean myBoolean = true;
     final PitchRange myPitchRange = scoreModel.clefBoundsModel.getPitchRange(voice.clef);
     for (Note myNote : myCollection)
-      myBoolean &= myPitchRange.isInside(myNote.tone().pitch + pitch_delta);
+      myBoolean &= myPitchRange.isInside(myNote.tone().pitch() + pitch_delta);
     return myBoolean;
   }
 

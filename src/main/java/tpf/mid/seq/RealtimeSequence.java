@@ -28,7 +28,7 @@ public class RealtimeSequence extends MidiSequence {
     int channel = voices.get(voice).channel; // between 0 ... 15
     int vel = Midi.clip7bit(torrent.attributes.velocity);
     for (Note note : torrent) {
-      int pitch = Midi.clip7bit(Midi.MIDDLE_C4 + note.tone().pitch); // + myScore.transpose valid range taken from MidiChannel.noteOn
+      int pitch = Midi.clip7bit(note.tone().pitch); // + myScore.transpose valid range taken from MidiChannel.noteOn
       track.add(createMidiEvent(new ShortMessage(ShortMessage.NOTE_ON, channel, pitch, vel), ticks)); // into track of voice
       ticks += note.getTicks();
       track0.add(noteOffEvent(channel, pitch, vel, ticks)); // into track 0

@@ -5,7 +5,6 @@ import java.io.File;
 
 import javax.swing.JOptionPane;
 
-import sys.mat.IntegerMath;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.dat.ScoreIO;

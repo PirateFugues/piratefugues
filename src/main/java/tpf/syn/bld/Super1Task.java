@@ -72,7 +72,7 @@ public class Super1Task extends InlayTask {
           Note note0 = list.get(0);
           if ((ticks - offset) % modus_ticks == 0) {
             int ticks1 = ticks + note0.getTicks();
-            int delta0 = list.get(1).tone().pitch - note0.tone().pitch;
+            int delta0 = list.get(1).tone().pitch() - note0.tone().pitch();
             Collection<Relation> collection = super1SetProjection.navigableMap.get(ticks1);
             if (collection != null)
               for (Relation relation : collection) {
@@ -140,7 +140,7 @@ public class Super1Task extends InlayTask {
 
   static List<Torrent> allTransposes(Torrent torrent, int ticks_max, PitchRange pitchRange) {
     List<Torrent> list = new ArrayList<>();
-    int pitch = torrent.list.get(0).tone().pitch;
+    int pitch = torrent.list.get(0).tone().pitch();
     final int octave = 12;
     int min = IntegerMath.findMin(pitch, octave, pitchRange.min());
     int max = StaticHelper.findMax(pitch, octave, pitchRange.max());

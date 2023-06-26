@@ -39,7 +39,7 @@ abstract class TastaturRow extends AbstractRow {
     total_ivory = ivoryEnd.ivory() - ivoryBeg.ivory() + 1;
     for (int pitch = ivoryBeg.white(); pitch <= ivoryEnd.white(); ++pitch) {
       Tone tone = scale.getTone(pitch);
-      if (!tone.hasNoAccidentals())
+      if (!tone.diatoneAlter().alter().hasNoAccidentals())
         addTaste(new BlackTaste(tone, ivoryBeg));
     }
     Collections.reverse(tastePoints);
@@ -48,7 +48,7 @@ abstract class TastaturRow extends AbstractRow {
   private void addTaste(Taste taste) {
     tasteVector.add(taste);
     tastePoints.add(taste);
-    tasteMap.put(taste.myTone.pitch, taste);
+    tasteMap.put(taste.myTone.pitch(), taste);
   }
 
   protected final PitchRange getPitchCover() {
@@ -64,7 +64,7 @@ abstract class TastaturRow extends AbstractRow {
     graphics.setFont(font);
     // PerformanceNode.push("renderTastatur");
     for (Taste taste : tasteVector) { // order matters
-      int pitch = taste.myTone.pitch;
+      int pitch = taste.myTone.pitch();
       taste.isPressed = keyboardModel.drawAsPressed(pitch);
       taste.allowLive = keyboardModel.allowedSet.contains(Relation.live(pitch));
       taste.allowHold = keyboardModel.allowedSet.contains(Relation.hold(pitch));
@@ -80,7 +80,7 @@ abstract class TastaturRow extends AbstractRow {
   protected int getUpperX(int pitch) {
     Taste taste = tasteMap.get(pitch);
     int value = taste.rectangle.x + taste.rectangle.width;
-    if (taste.myTone.hasNoAccidentals() && tasteMap.containsKey(pitch + 1)) {
+    if (taste.myTone.diatoneAlter().alter().hasNoAccidentals() && tasteMap.containsKey(pitch + 1)) {
       taste = tasteMap.get(pitch + 1);
       value = taste.rectangle.x;
     }
@@ -90,7 +90,7 @@ abstract class TastaturRow extends AbstractRow {
   protected int getLowerX(int pitch) {
     Taste taste = tasteMap.get(pitch);
     int value = taste.rectangle.x;
-    if (taste.myTone.hasNoAccidentals() && tasteMap.containsKey(pitch - 1)) {
+    if (taste.myTone.diatoneAlter().alter().hasNoAccidentals() && tasteMap.containsKey(pitch - 1)) {
       taste = tasteMap.get(pitch - 1);
       value = taste.rectangle.x + taste.rectangle.width;
     }

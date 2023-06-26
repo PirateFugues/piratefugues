@@ -24,18 +24,18 @@ class JointFormat {
       // ---
       break;
     case HOLD:
-      myString += keySignature.chromaticScale().getTone(myRelation.integer0).toIvoryAccidentalUnicode();
+      myString += keySignature.chromaticScale().getTone(myRelation.integer0).diatoneAlter().toStringUnicode();
       break;
     case LIVE:
-      myString += "(" + keySignature.chromaticScale().getTone(myRelation.integer0).toIvoryAccidentalUnicode();
+      myString += "(" + keySignature.chromaticScale().getTone(myRelation.integer0).diatoneAlter().toStringUnicode();
       break;
     case KILL:
-      myString += keySignature.chromaticScale().getTone(myRelation.integer0).toIvoryAccidentalUnicode() + ")";
+      myString += keySignature.chromaticScale().getTone(myRelation.integer0).diatoneAlter().toStringUnicode() + ")";
       break;
     case JUMP:
-      myString += keySignature.chromaticScale().getTone(myRelation.integer0).toIvoryAccidentalUnicode();
+      myString += keySignature.chromaticScale().getTone(myRelation.integer0).diatoneAlter().toStringUnicode();
       myString += "\u2192";
-      myString += keySignature.chromaticScale().getTone(myRelation.integer0 + myRelation.integer1).toIvoryAccidentalUnicode();
+      myString += keySignature.chromaticScale().getTone(myRelation.integer0 + myRelation.integer1).diatoneAlter().toStringUnicode();
       break;
     }
     return myString;

@@ -21,7 +21,7 @@ public enum Scales {
   public static Torrent inversion(Scale scale, Torrent torrent, int delta) {
     Torrent myReturn = new Torrent(torrent.attributes);
     for (Note note : torrent)
-      myReturn.list.add(new Note(scale.getToneFromIndex(delta - scale.indexOf(note.tone().pitch)), note.getTicks()));
+      myReturn.list.add(new Note(scale.getToneFromIndex(delta - scale.indexOf(note.tone().pitch())), note.getTicks()));
     return myReturn;
   }
 

@@ -61,7 +61,7 @@ public class ScoreNatur {
             FiguredTones figuredTones = new FiguredTones(keySignature, note.tone());
             Set<Natur> set = navigableMap.get(ticks);
             for (Figure figure : figuredBass.figures())
-              set.add(Natur.fromPitch(figuredTones.getTone(figure).pitch));
+              set.add(Natur.fromPitch(figuredTones.getTone(figure).pitch()));
           }
         }
     }

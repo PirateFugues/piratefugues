@@ -125,7 +125,7 @@ public class ChordScoreEmit {
             // FiguredBase.getCompleteBass(myFiguredBass) //
             figuredBass //
         ))
-          set.add(Natur.fromPitch(tone.pitch));
+          set.add(Natur.fromPitch(tone.pitch()));
         if (excludeCommon) {
           Entry<Integer, Joint> jointEntry = scoreJoint.navigableMap.lowerEntry(ticks + 1);
           if (jointEntry != null)
@@ -145,7 +145,7 @@ public class ChordScoreEmit {
         Torrent torrent = entry.getValue();
         final int vel = velocity == null ? torrent.attributes.velocity : velocity;
         for (Note note : torrent) {
-          chordScore.put(ticks, note.getTicks(), EnumSet.of(Natur.fromPitch(note.tone().pitch)), vel);
+          chordScore.put(ticks, note.getTicks(), EnumSet.of(note.tone().natur()), vel);
           ticks += note.getTicks();
         }
       }

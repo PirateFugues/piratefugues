@@ -37,8 +37,8 @@ public class TorrentEncoder {
     Note myPrev = null;
     for (Note myNote : torrent) {
       if (0 <= count) {
-        int natur = Natur.mod12(myPrev.tone().pitch - tonic);
-        int jump = Math.min(Math.max(-24, myPrev.tone().pitch - myNote.tone().pitch), 24); // encode pitch
+        int natur = Natur.mod12(myPrev.tone().pitch() - tonic);
+        int jump = Math.min(Math.max(-24, myPrev.tone().pitch() - myNote.tone().pitch()), 24); // encode pitch
         myChar[count] = (char) (natur + ((24 + jump) << 4));
       }
       myPrev = myNote;

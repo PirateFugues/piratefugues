@@ -10,6 +10,6 @@ public class ChromaticHeptaAscii extends ChromaticHepta {
 
   @Override
   String forTone(Tone tone) {
-    return tone.toIvoryAccidentalString();
+    return tone.diatoneAlter().toString();
   }
 }

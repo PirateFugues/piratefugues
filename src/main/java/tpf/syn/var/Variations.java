@@ -8,6 +8,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import eng.KeySignature;
+import eng.Tone;
 import eng.Torrent;
 
 public class Variations {
@@ -18,12 +19,12 @@ public class Variations {
    * @return set of torrents that each begin with a note between c0 and b0 */
   public final Set<Torrent> getAll(Torrent template, Set<Torrent> set) {
     template = template.cloneTorrent();
-    template.transposeByOctave(-template.first().tone().ivory().octave());
+    template.transposeByOctave(-(template.first().tone().ivory().octave() - Tone.CENTER_OCTAVE));
     set.add(template);
     for (AbstractVariation abstractVariation : list)
       for (Torrent clone : new HashSet<>(set))
         abstractVariation.vary(clone).forEach(myTorrent -> {
-          myTorrent.transposeByOctave(-myTorrent.first().tone().ivory().octave());
+          myTorrent.transposeByOctave(-(myTorrent.first().tone().ivory().octave() - Tone.CENTER_OCTAVE));
           set.add(myTorrent);
         });
     return set;

@@ -110,7 +110,7 @@ public final class EnvelopeRow extends TastaturRow {
   private IntRange getPixelRange(PitchRange pitchRange) {
     Taste tasteMin = tasteMap.higherEntry(pitchRange.min() - 1).getValue();
     Taste tasteMax = tasteMap.lowerEntry(pitchRange.max()).getValue();
-    return new IntRange(getLowerX(tasteMin.myTone.pitch), getUpperX(tasteMax.myTone.pitch));
+    return new IntRange(getLowerX(tasteMin.myTone.pitch()), getUpperX(tasteMax.myTone.pitch()));
   }
 
   @Override
@@ -119,13 +119,13 @@ public final class EnvelopeRow extends TastaturRow {
     if (taste != null) {
       switch (mouseEvent.getButton()) {
       case MouseEvent.BUTTON1:
-        if (getPitchRange().max() < taste.myTone.pitch)
-          setPitchRange(getPitchRange().withMax(taste.myTone.pitch));
+        if (getPitchRange().max() < taste.myTone.pitch())
+          setPitchRange(getPitchRange().withMax(taste.myTone.pitch()));
         else
-          setPitchRange(getPitchRange().withMin(taste.myTone.pitch));
+          setPitchRange(getPitchRange().withMin(taste.myTone.pitch()));
         break;
       case MouseEvent.BUTTON3:
-        setPitchRange(new PitchRange(Math.min(getPitchRange().min(), taste.myTone.pitch), taste.myTone.pitch + 1));
+        setPitchRange(new PitchRange(Math.min(getPitchRange().min(), taste.myTone.pitch()), taste.myTone.pitch() + 1));
         break;
       }
       jComponent.repaint();
@@ -145,7 +145,7 @@ public final class EnvelopeRow extends TastaturRow {
   public void lazyDragged(MouseEvent mouseEvent) {
     Taste taste = getTasteOver(mouseEvent.getPoint());
     if (tastePressed != null && taste != null) {
-      int delta = taste.myTone.pitch - tastePressed.myTone.pitch;
+      int delta = taste.myTone.pitch() - tastePressed.myTone.pitch();
       if (delta - offset_pressed != 0) {
         setPitchRange(getPitchRange().translate(delta - offset_pressed));
         offset_pressed = delta;

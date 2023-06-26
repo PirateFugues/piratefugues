@@ -59,7 +59,7 @@ public abstract class ChordScore {
   protected void append(List<Torrent> list, int ticks, int duration) {
     int _voice = 0;
     for (Torrent torrent : list) {
-      final boolean treble = 0 <= torrent.first().tone().pitch;
+      final boolean treble = 0 <= torrent.first().tone().pitch();
       final List<Voice> voices = treble ? voicesHi : voicesLo;
       boolean myBoolean = false;
       for (; _voice < voices.size(); ++_voice) { // find voice that can insert
@@ -113,9 +113,9 @@ public abstract class ChordScore {
   public static Score testScale(ChordScore chordScore, int velocity) {
     chordScore.setBpm(SI.PER_MINUTE.quantity(120));
     List<Natur> list = new LinkedList<>();
-    list.addAll(KeySignature.fromType(0).diatonicScale().set());
-    list.addAll(KeySignature.fromType(3).diatonicScale().set());
-    list.addAll(KeySignature.fromType(-3).diatonicScale().set());
+    list.addAll(KeySignature.fromType(0).diatonicScale().map().keySet());
+    list.addAll(KeySignature.fromType(3).diatonicScale().map().keySet());
+    list.addAll(KeySignature.fromType(-3).diatonicScale().map().keySet());
     list.add(list.get(0));
     int ticks = 0;
     for (Natur natur : list) {

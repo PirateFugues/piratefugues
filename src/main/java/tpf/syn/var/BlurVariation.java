@@ -38,7 +38,7 @@ abstract class BlurVariation extends ScalarVariation {
     int count = 0;
     int[] ticks = new int[torrent.list.size()];
     for (Note myNote : torrent) {
-      int index = scale.indexOf(myNote.tone().pitch);
+      int index = scale.indexOf(myNote.tone().pitch());
       if (myBoolean)
         first = index;
       else

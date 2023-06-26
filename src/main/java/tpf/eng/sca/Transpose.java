@@ -57,7 +57,7 @@ public class Transpose {
 
   Tone apply(Tone tone) {
     Tone next = QuintenZirkel.byOrdinal(QuintenZirkel.ordinalOf(tone) + index_delta);
-    int delta = Scalars.intValueExact(RationalScalar.of(pitch_delta - (next.pitch - tone.pitch), 12));
+    int delta = Scalars.intValueExact(RationalScalar.of(pitch_delta - (next.pitch() - tone.pitch()), 12));
     return next.transposeByOctaves(delta);
   }
 

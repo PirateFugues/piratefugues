@@ -11,7 +11,7 @@ public final class ChromaticFormat extends TriadFormat {
   public ChromaticFormat(KeySignature keySignature, ChromaticTriads chromaticTriads) {
     Scale scale = keySignature.chromaticScale();
     for (Tone tone : scale.map().values()) {
-      int pitch = tone.pitch;
+      int pitch = tone.pitch();
       put(Triad.major(pitch), chromaticTriads.major(tone));
       put(Triad.minor(pitch), chromaticTriads.minor(tone));
       put(Triad.diminished(pitch), chromaticTriads.diminished(tone));

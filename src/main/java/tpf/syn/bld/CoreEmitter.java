@@ -142,6 +142,7 @@ class CoreEmitter {
   class CoreImplant {
     ScoreArray scoreArray;
     final ScoreArrayListener scoreArrayListener;
+    // TODO TPF should be of type NATUR
     Integer[] natur0 = new Integer[voices];
     Integer[] natur1 = new Integer[voices];
     boolean[] free0 = new boolean[voices];

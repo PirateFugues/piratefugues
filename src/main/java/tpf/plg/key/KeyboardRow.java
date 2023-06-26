@@ -78,8 +78,8 @@ public class KeyboardRow extends TastaturRow {
   }
 
   private static void renderJump(Graphics2D graphics, Taste deTaste, Taste adTaste) {
-    int dePitch = deTaste.myTone.pitch;
-    int adPitch = adTaste.myTone.pitch;
+    int dePitch = deTaste.myTone.pitch();
+    int adPitch = adTaste.myTone.pitch();
     if (dePitch == adPitch) {
       int pix = deTaste.getCenterX();
       int piy = 20;
@@ -112,7 +112,7 @@ public class KeyboardRow extends TastaturRow {
     case MouseEvent.BUTTON1:
       tastePressed = getTasteOver(mouseEvent.getPoint());
       if (tastePressed != null)
-        keyboardModel.attemptPress(new Link[] { Link.LIVE, Link.HOLD }, tastePressed.myTone.pitch);
+        keyboardModel.attemptPress(new Link[] { Link.LIVE, Link.HOLD }, tastePressed.myTone.pitch());
     }
   }
 
@@ -137,7 +137,7 @@ public class KeyboardRow extends TastaturRow {
 
   private void liftTastePressed() {
     if (tastePressed != null) {
-      keyboardModel.attemptLift(tastePressed.myTone.pitch);
+      keyboardModel.attemptLift(tastePressed.myTone.pitch());
       tastePressed = null;
     }
   }

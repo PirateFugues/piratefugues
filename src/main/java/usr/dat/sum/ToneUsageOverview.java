@@ -13,10 +13,10 @@ import java.util.stream.Collectors;
 import javax.swing.ImageIcon;
 
 import ch.alpine.bridge.io.HtmlUtf8;
+import eng.DiatoneAlter;
 import eng.KeySignature;
 import eng.Note;
 import eng.QuintenZirkel;
-import eng.Tone;
 import eng.gui.ComponentFactory;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
@@ -26,17 +26,17 @@ import tpf.dep.Score;
 class DiatonicEntry {
   final Tag tag;
   final String myString;
-  final Map<Tone, Integer> map = new HashMap<>();
+  final Map<DiatoneAlter, Integer> map = new HashMap<>();
 
   DiatonicEntry(Tag tag, String myString) {
     this.tag = tag;
     this.myString = myString;
-    for (Tone myTone : QuintenZirkel.tones())
+    for (DiatoneAlter myTone : QuintenZirkel.all())
       map.put(myTone, 0);
   }
 
   void increment(Note myNote) {
-    Tone myTone = myNote.tone().getMod12();
+    DiatoneAlter myTone = myNote.tone().diatoneAlter();
     map.put(myTone, map.get(myTone) + 1);
   }
 }
@@ -77,16 +77,16 @@ public class ToneUsageOverview extends OverviewHtml {
       append("<h1>" + keySignature.toString() + " " + keySignature.getAccidentalsUnicode() + "</h1>\n");
       append("<table border=1>\n");
       append("<tr><td>");
-      for (Tone myTone : QuintenZirkel.tones())
-        append("<td>" + myTone.toIvoryAccidentalUnicode());
+      for (DiatoneAlter myTone : QuintenZirkel.all())
+        append("<td>" + myTone.toStringUnicode());
       append("</tr>\n");
       for (DiatonicEntry myDiatonicEntry : myEntry.getValue()) {
         append("<tr><td>");
         // FIXME TPF acronym is deprecated
         append("<acronym title='" + myDiatonicEntry.myString.replace('\'', ' ') + "'>" + myDiatonicEntry.tag + "</acronym>\n");
-        for (Tone myTone : QuintenZirkel.tones()) {
+        for (DiatoneAlter myTone : QuintenZirkel.all()) {
           int myInt = myDiatonicEntry.map.get(myTone);
-          String myString = keySignature.diatonicScale().containsTone(myTone) ? " bgcolor='#a0ffa0'>" : ">";
+          String myString = keySignature.diatonicScale().contains(myTone) ? " bgcolor='#a0ffa0'>" : ">";
           append("<td" + myString + (0 < myInt ? "" + myInt : ""));
         }
         append("</tr>\n");

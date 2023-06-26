@@ -82,7 +82,7 @@ public enum Analysis {
 
   public static Distribution getPitchQ(Voice voice) {
     Map<Integer, Long> map = voice.allNotes() //
-        .collect(Collectors.groupingBy(note -> note.tone().pitch, Collectors.counting()));
+        .collect(Collectors.groupingBy(note -> note.tone().pitch(), Collectors.counting()));
     return Distribution.createFrom(map);
   }
 

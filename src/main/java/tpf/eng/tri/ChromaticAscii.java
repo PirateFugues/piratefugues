@@ -6,7 +6,7 @@ import eng.Tone;
 public class ChromaticAscii extends ChromaticText {
   @Override
   String getString(Tone tone) {
-    return tone.toIvoryAccidentalString().toUpperCase();
+    return tone.diatoneAlter().toString().toUpperCase();
     // return myNote.getMatch().upperCase + myNote.getAccidental();
   }
 

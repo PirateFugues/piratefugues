@@ -18,7 +18,7 @@ public class BlackTaste extends Taste {
 
   public BlackTaste(Tone tone, Ivory ivory) {
     super(tone, ivory);
-    delta = tone.alter;
+    delta = tone.diatoneAlter().alter().delta();
   }
 
   @Override

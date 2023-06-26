@@ -2,7 +2,6 @@
 package tpf.eng.tri;
 
 import java.util.Collection;
-import java.util.stream.Collectors;
 
 import eng.KeySignature;
 import eng.Natur;
@@ -17,8 +16,8 @@ public class VerbatimFormat extends TriadFormat {
 
   public static String getString(KeySignature keySignature, Collection<Natur> collection) {
     return collection.stream() //
-        .map(myNatur -> keySignature.chromaticScale().map().get(myNatur).toIvoryAccidentalString()) //
-        .collect(Collectors.toList()) //
+        .map(natur -> keySignature.chromaticScale().getDiatoneAlter(natur).toString()) //
+        .toList() //
         .toString().replace(" ", "");
   }
 }

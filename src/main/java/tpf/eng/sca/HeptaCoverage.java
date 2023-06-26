@@ -37,7 +37,7 @@ public class HeptaCoverage {
       final int ticks = entry.getKey().ticks();
       final Note myNote = entry.getValue();
       Tone myTone = myNote.tone();
-      myMap.put(myTone.diatone, myTone);
+      myMap.put(myTone.diatoneAlter().diatone(), myTone);
       if (myMap.size() == 7) {
         Hepta myHepta = Hepta.from(myMap.values());
         Entry<Integer, Hepta> myLowerEntry = navigableMap.lowerEntry(ticks + 1);

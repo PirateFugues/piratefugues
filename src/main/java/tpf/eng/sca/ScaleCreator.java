@@ -28,7 +28,7 @@ class ScaleCreator {
     ScaleCreator myScaleCreator = new ScaleCreator();
     for (int pitch : myInt) {
       Tone myTone = myScale.getTone(pitch + tonic);
-      myScaleCreator.map.put(Natur.fromPitch(myTone.pitch), myTone);
+      myScaleCreator.map.put(Natur.fromPitch(myTone.pitch()), myTone);
     }
     return myScaleCreator.compile();
   }

@@ -12,13 +12,13 @@ import java.util.Collection;
 import java.util.EnumSet;
 import java.util.Map.Entry;
 
+import eng.Alter;
 import eng.Dynamics;
 import eng.Natur;
 import eng.Note;
 import eng.Ornament;
 import eng.Relation;
 import eng.Stem;
-import eng.Tone;
 import eng.Torrent;
 import eng.Triad;
 import eng.Voice;
@@ -168,9 +168,9 @@ public abstract class TorrentRow extends MultiVoiceRow {
       graphics.drawPolygon(polygon);
       Score score = scoreModel.myScore;
       if (!score.keySignature.diatonicScale().containsTone(mouseNote.note.tone())) { // technically, this is redundant code
-        String string = mouseNote.note.tone().getAccidental();
+        String string = mouseNote.note.tone().diatoneAlter().alter().getAccidental();
         if (string.isEmpty())
-          string = Tone.neutralUnicode;
+          string = Alter.neutralUnicode;
         Stem stem = Stem.UP; // getFirstVoiceModel().myVoice.myStem;
         int pfy = point.y + (1 - stem.signature() * 3) * ivory_unit;
         graphics.drawString(string, point.x - ivory_unit, pfy);
@@ -231,7 +231,7 @@ public abstract class TorrentRow extends MultiVoiceRow {
             notePressed = getNoteHint(mouse_ticks, mouse_ivory, lastTicks);
             voiceModel.installNote(mouse_ticks, notePressed);
             MidiLive.play( //
-                Relation.live(notePressed.tone().pitch), //
+                Relation.live(notePressed.tone().pitch()), //
                 scoreModel.transpose, //
                 scoreModel.audioModel.getNormalVelocity(), //
                 voiceModel.voice.channel);
@@ -461,7 +461,7 @@ public abstract class TorrentRow extends MultiVoiceRow {
     switch (mouseEvent.getButton()) {
     case MouseEvent.BUTTON1:
       if (notePressed != null) {
-        MidiLive.play(Relation.kill(notePressed.tone().pitch), //
+        MidiLive.play(Relation.kill(notePressed.tone().pitch()), //
             scoreModel.transpose, //
             scoreModel.audioModel.getNormalVelocity(), //
             voiceModelPressed.voice.channel); // previously getFirstVoiceModel()

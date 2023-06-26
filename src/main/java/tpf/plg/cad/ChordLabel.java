@@ -187,7 +187,7 @@ class ChordLabel implements LazyMouseListener {
           for (Voice voice : score.voices) {
             Torrent torrent = voice.navigableMap.get(0);
             last = scoreModel.playbackModel.playLive( //
-                torrent.first().tone().pitch, torrent.attributes.velocity, defaultChannel);
+                torrent.first().tone().pitch(), torrent.attributes.velocity, defaultChannel);
           }
           final int playLive_final = last;
           new Thread(() -> {

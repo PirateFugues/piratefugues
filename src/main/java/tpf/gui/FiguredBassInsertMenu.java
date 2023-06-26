@@ -36,12 +36,12 @@ public abstract class FiguredBassInsertMenu extends StandardMenu {
   protected void design(JPopupMenu jPopupMenu) {
     FiguredTones figuredTones = new FiguredTones(keySignature, base);
     final Hepta hepta = keySignature.hepta;
-    final int ivory_offset = base.diatone.ordinal();
+    final int ivory_offset = base.diatoneAlter().diatone().ordinal();
     for (int number : Figure.VALID_RANGE.reversed()) {
       final int ivory = ivory_offset + number - 1;
       final Diatone diatone = Diatones.fromIvory(ivory);
       final Tone tone = hepta.getTone(ivory);
-      JMenu jMenu = new JMenu(number + " " + tone.toIvoryAccidentalUnicode());
+      JMenu jMenu = new JMenu(number + " " + tone.diatoneAlter().toStringUnicode());
       for (int alter : IntRange.closed(-2, 2)) {
         Hepta heptaItem = hepta.withModified(diatone, alter);
         if (heptaItem.isMonotonous()) {
@@ -50,12 +50,12 @@ public abstract class FiguredBassInsertMenu extends StandardMenu {
           final boolean inScale = keySignature.chromaticScale().containsTone(myAlter);
           // myKeySignature.myHepta.
           // ;
-          int alter_delta = alter - tone.alter;
+          int alter_delta = alter - tone.diatoneAlter().alter().delta();
           Figure figure = new Figure(number, Suffix.fromDelta(alter_delta));
           JMenuItem jMenuItem = new JMenuItem( //
               figure + "  " + //
                   figuredTones.getConventionalString(figure) + "  " + //
-                  myAlter.toIvoryAccidentalUnicode()
+                  myAlter.diatoneAlter().toStringUnicode()
           // + " " + myHeptaItem.toString() //
           );
           {

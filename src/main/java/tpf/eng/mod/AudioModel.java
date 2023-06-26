@@ -247,7 +247,7 @@ public class AudioModel {
             Joint joint = scoreJoint1.navigableMap.get(noteEntry.prev_ticks);
             List<Integer> ante = joint.pitchAnteSorted();
             List<Integer> post = joint.pitchPostUnsortedList();
-            List<Integer> postNote = Arrays.asList(noteEntry.prev_note.tone().pitch);
+            List<Integer> postNote = Arrays.asList(noteEntry.prev_note.tone().pitch());
             {
               vel += (post.size() - voices * 0.5) * dynamicsCoverage * 0.01;
               // ---
@@ -407,7 +407,7 @@ public class AudioModel {
     playScore.voices.stream() //
         .flatMap(myVoice -> myVoice.navigableMap.values().stream()) //
         .flatMap(myTorrent -> myTorrent.list.stream()) //
-        .forEach(myNote -> myNote.setTone(KeySignature.C.chromaticScale().getTone(myNote.tone().pitch + scoreModel.transpose)));
+        .forEach(myNote -> myNote.setTone(KeySignature.C.chromaticScale().getTone(myNote.tone().pitch() + scoreModel.transpose)));
     // for (Voice myVoice : myPlayScore.myVoices)
     // for (Torrent myTorrent : myVoice.myNavigableMap.values())
     // for (Note myNote : myTorrent.myList)

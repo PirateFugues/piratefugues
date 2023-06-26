@@ -59,7 +59,7 @@ class ChordNoteStatistic {
       for (Voice myVoice : score.voices) {
         NavigableMap<Integer, Note> navigableMap = myVoice.getNoteMapAbsolute();
         for (Entry<Integer, Note> myEntry : navigableMap.entrySet()) {
-          myNoteMap.put(new ScoreEntry(myEntry.getKey(), voice), Natur.fromPitch(myEntry.getValue().tone().pitch));
+          myNoteMap.put(new ScoreEntry(myEntry.getKey(), voice), Natur.fromPitch(myEntry.getValue().tone().pitch()));
         }
         ++voice;
       }

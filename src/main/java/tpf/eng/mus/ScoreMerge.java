@@ -6,7 +6,6 @@ import java.util.NavigableMap;
 
 import eng.ChromaticScale;
 import eng.Clef;
-import eng.Diatone;
 import eng.Note;
 import eng.Pitch;
 import eng.ScoreArray;
@@ -42,7 +41,7 @@ public class ScoreMerge { // TODO TPF please document
     Voice myVoice = new Voice();
     myVoice.clef = clef;
     boolean sticky = false;
-    Note note = new Note(Tone.mod12(Diatone.c, 0), 1); // dummy init to prevent compiler warning/error
+    Note note = new Note(Tone.from(35, 0), 1); // dummy init to prevent compiler warning/error
     Torrent torrent = new Torrent();
     for (int ticks : IntRange.positive(scoreArray.ticks())) {
       Pitch pitch = scoreArray.getPitch(voice, ticks);
@@ -53,10 +52,10 @@ public class ScoreMerge { // TODO TPF please document
             note = navigableMap.lowerEntry(ticks + 1).getValue().getNote(pitch.pitch(), 1);
             torrent.list.add(note);
           } else {
-            if (pitch.pitch() != note.tone().pitch) {
+            if (pitch.pitch() != note.tone().pitch()) {
               // this is an important check, add fixme if commented out
               System.out.println(toString());
-              throw new RuntimeException("pitch has changed: " + pitch + " != " + note.tone().pitch);
+              throw new RuntimeException("pitch has changed: " + pitch + " != " + note.tone().pitch());
             }
             note.setTicks(note.getTicks() + 1);
           }

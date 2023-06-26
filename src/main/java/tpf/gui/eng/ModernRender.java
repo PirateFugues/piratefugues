@@ -11,10 +11,10 @@ import java.awt.geom.Path2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 
+import eng.Alter;
 import eng.KeySignature;
 import eng.Note;
 import eng.Stem;
-import eng.Tone;
 
 public class ModernRender extends CoreRender {
   static final double Math_PI2 = Math.PI * 2;
@@ -103,9 +103,9 @@ public class ModernRender extends CoreRender {
     double pfy = point.getY() + (1 - stem.signature() * 3) * ivory_unit;
     // ---
     if (!keySignature.diatonicScale().containsTone(note.tone())) {
-      String string = note.tone().getAccidental();
+      String string = note.tone().diatoneAlter().alter().getAccidental();
       if (string.isEmpty())
-        string = Tone.neutralUnicode;
+        string = Alter.neutralUnicode;
       // ---
       Rectangle2D rectangle2D = getBounds(graphics.getFont(), string);
       graphics.drawString(string, //

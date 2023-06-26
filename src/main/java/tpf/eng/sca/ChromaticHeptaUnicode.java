@@ -10,6 +10,6 @@ public class ChromaticHeptaUnicode extends ChromaticHepta {
 
   @Override
   String forTone(Tone tone) {
-    return tone.toIvoryAccidentalUnicode();
+    return tone.diatoneAlter().toStringUnicode();
   }
 }

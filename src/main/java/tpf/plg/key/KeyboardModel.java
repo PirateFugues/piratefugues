@@ -49,7 +49,7 @@ public final class KeyboardModel {
   public void setAllowedRelation(Collection<Relation> collection) {
     allowedSet.clear();
     if (collection == null)
-      for (int myInt = myLo.pitch; myInt <= myHi.pitch; ++myInt) {
+      for (int myInt = myLo.pitch(); myInt <= myHi.pitch(); ++myInt) {
         allowedSet.add(Relation.live(myInt));
         allowedSet.add(Relation.hold(myInt));
       }
