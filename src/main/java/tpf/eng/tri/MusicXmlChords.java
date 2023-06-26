@@ -1,8 +1,8 @@
 // code by jph
 package tpf.eng.tri;
 
-import eng.Tone;
-import tpf.enc.adv.XmlMeta;
+import eng.DiatoneAlter;
+import eng.xml.XmlMeta;
 
 /** Chord labels of Sibelius match chord labels of Lilypond.
  * 
@@ -12,12 +12,12 @@ public class MusicXmlChords implements ChromaticTriads {
    * @param myText is not used to encourage application canonic chord labels
    * @param myKind
    * @return */
-  static String of(Tone tone, String myText, String myKind) {
+  static String of(DiatoneAlter tone, String myText, String myKind) {
     StringBuilder myStringBuffer = new StringBuilder();
     myStringBuffer.append("<harmony>");
     myStringBuffer.append("<root>");
     myStringBuffer.append("<root-step>" + XmlMeta.stepOf(tone) + "</root-step>");
-    int alter = tone.alter;
+    int alter = tone.alter().delta();
     if (alter != 0)
       myStringBuffer.append("<root-alter>" + alter + "</root-alter>");
     myStringBuffer.append("</root>");
@@ -29,32 +29,32 @@ public class MusicXmlChords implements ChromaticTriads {
   }
 
   @Override
-  public String major(Tone tone) {
+  public String major(DiatoneAlter tone) {
     return of(tone, "", "major");
   }
 
   @Override
-  public String minor(Tone tone) {
+  public String minor(DiatoneAlter tone) {
     return of(tone, "m", "minor");
   }
 
   @Override
-  public String diminished(Tone tone) {
+  public String diminished(DiatoneAlter tone) {
     return of(tone, "o", "diminished");
   }
 
   @Override
-  public String majorSixth(Tone tone) {
+  public String majorSixth(DiatoneAlter tone) {
     return of(tone, "6", "major-sixth");
   }
 
   @Override
-  public String augmented(Tone tone) {
+  public String augmented(DiatoneAlter tone) {
     return of(tone, "+", "augmented");
   }
 
   @Override
-  public String diminishedSeventh(Tone tone) {
+  public String diminishedSeventh(DiatoneAlter tone) {
     return of(tone, "o7", "diminished-seventh");
   }
 }

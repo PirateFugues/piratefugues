@@ -16,8 +16,8 @@ import java.util.NavigableSet;
 import java.util.SortedMap;
 
 import eng.Chord;
+import eng.NativeNoteFormat;
 import eng.Note;
-import eng.Notes;
 import eng.ScoreEntry;
 import eng.Torrent;
 import eng.Triad;
@@ -217,7 +217,7 @@ public class EditorHeaderRow extends HooksHeaderRow {
     Score score = scoreModel.myScore;
     if (score.triad.containsKey(mouse_ticks) && voiceModel.voice.getEntryOver(mouse_ticks) == null) {
       System.out.println("WHAT IS THIS");
-      Note seed = Notes.create("c0 1");
+      Note seed = NativeNoteFormat.INSTANCE.parseNote("c0 1");
       {
         Entry<Integer, Torrent> entry = voiceModel.voice.navigableMap.lowerEntry(mouse_ticks);
         if (entry != null)

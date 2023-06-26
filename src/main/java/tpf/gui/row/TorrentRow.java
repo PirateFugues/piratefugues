@@ -167,7 +167,7 @@ public abstract class TorrentRow extends MultiVoiceRow {
       Polygon polygon = ModernRender.getHeadPolygon(ivory_unit, point.x, point.y);
       graphics.drawPolygon(polygon);
       Score score = scoreModel.myScore;
-      if (!score.keySignature.diatonicScale().containsTone(mouseNote.note.tone())) { // technically, this is redundant code
+      if (!score.keySignature.diatonicScale().containsExact(mouseNote.note.tone().diatoneAlter())) { // technically, this is redundant code
         String string = mouseNote.note.tone().diatoneAlter().alter().getAccidental();
         if (string.isEmpty())
           string = Alter.neutralUnicode;
@@ -355,7 +355,7 @@ public abstract class TorrentRow extends MultiVoiceRow {
           switch (mouseEvent.getButton()) {
           case MouseEvent.BUTTON1:
             Note note = (Note) shapeObject.object;
-            scoreModel.heptaModel.installTone(ticks, note.tone());
+//            scoreModel.heptaModel.installTone(ticks, note.tone());
             // System.out.println();
             break;
           }
@@ -388,20 +388,22 @@ public abstract class TorrentRow extends MultiVoiceRow {
     // }
   }
 
-  private Note super_getNoteHint(int mouse_ticks, int mouse_ivory, int ticks) {
-    return scoreModel.heptaModel.getHeptatonicScaleAt(mouse_ticks).getNoteFromIvory(mouse_ivory, lastTicks);
-  }
+//  private Note super_getNoteHint(int mouse_ticks, int mouse_ivory, int ticks) {
+//    return scoreModel.heptaModel.getHeptatonicScaleAt(mouse_ticks).getNoteFromIvory(mouse_ivory, lastTicks);
+//  }
 
   private Note getNoteHint(int mouse_ticks, int mouse_ivory, int ticks) {
     Note note = getChordNote(mouse_ticks, mouse_ivory, ticks);
-    return note == null ? super_getNoteHint(mouse_ticks, mouse_ivory, ticks) : note;
+//    return note == null ? super_getNoteHint(mouse_ticks, mouse_ivory, ticks) : note;
+    // FIXME
+    return note;
   }
 
   private Note getChordNote(int mouse_ticks, int mouse_ivory, int ticks) {
     Score score = scoreModel.myScore;
     if (score.triad.containsKey(mouse_ticks)) {
       Triad triad = score.triad.get(mouse_ticks);
-      for (Natur natur : triad.set) {
+      for (Natur natur : triad.set()) {
         Note note = //
             score.keySignature.chromaticScale().getNote(natur.ordinal(), ticks);
         final int delta = mouse_ivory - note.tone().ivory().ivory();

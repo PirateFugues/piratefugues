@@ -107,7 +107,7 @@ public class ChordFilterRow extends ChordRow {
     switch (buttonPressed) {
     case MouseEvent.BUTTON1: { // make chord audible
       Triad triad = scoreModel.cadenceModel.getSelectedTriad();
-      Score score = ChordScoreEmit.singleChord(scoreModel.myScore, triad.set, //
+      Score score = ChordScoreEmit.singleChord(scoreModel.myScore, triad.set(), //
           HcSvntDracones.getVirtualStudio().createChordScore(), //
           scoreModel.audioModel.getChordVelocity() //
       );
@@ -136,7 +136,7 @@ public class ChordFilterRow extends ChordRow {
           ScoreJoint scoreJoint = ScoreJoint1.create(scoreModel.myScore.voices, 0, 0);
           Entry<Integer, Joint> entry = scoreJoint.navigableMap.lowerEntry(ticks + 1);
           if (entry != null) {
-            Set<Natur> set = Natur.fromPitch(entry.getValue().pitchPostUnsortedList()).collect(Collectors.toSet());
+            Set<Natur> set = entry.getValue().pitchPostUnsorted().map(Natur::fromPitch).collect(Collectors.toSet());
             {
               Score score = scoreModel.myScore;
               for (Voice voice : score.voices)

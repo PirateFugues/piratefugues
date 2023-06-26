@@ -12,7 +12,6 @@ import javax.sound.midi.Track;
 import eng.Note;
 import eng.Torrent;
 import eng.Voice;
-import mid.Midi;
 import tpf.dep.Score;
 import tpf.enc.MidiFormat;
 

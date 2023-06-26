@@ -51,8 +51,8 @@ public class TorrentEncoder {
     char[] myChar = new char[torrent.list.size()]; // last byte is always zero
     int count = 0;
     for (Note myNote : torrent) {
-      Tone myTone = myNote.tone().getMod12();
-      int hash = 8 + myTone.ivory().ivory() * 5 + myTone.alter;
+      Tone myTone = myNote.tone();
+      int hash = 8 + myTone.ivory().ivory() * 5 + myTone.diatoneAlter().alter().ordinal();
       if (hash <= 0)
         throw new RuntimeException("change hash formula");
       myChar[count] = (char) hash;

@@ -122,13 +122,13 @@ class ChordNoteStatistic {
           myHtmlUtf8.append("<td>\n");
           final int sum = myChordNoteStatistic.map.containsKey(triad) ? myChordNoteStatistic.map.get(triad) : 0;
           int max = 0;
-          for (Natur myNatur : triad.set) {
+          for (Natur myNatur : triad.set()) {
             max = Math.max(myChordNoteStatistic.bivariateMap.get(triad, myNatur), max);
           }
           myHtmlUtf8.append("<small>" + sum + "</small>");
           myStringBuffer.append("{");
-          for (Natur myNatur : Natur.values()) {
-            int myInt = myChordNoteStatistic.bivariateMap.get(triad, myNatur);
+          for (Natur natur : Natur.values()) {
+            int myInt = myChordNoteStatistic.bivariateMap.get(triad, natur);
             Ratio myRatio = new Ratio(myInt, Math.max(1, max + 1));
             int prc = (int) (myRatio.toDouble() * 100);
             myStringBuffer.append(prc + ", ");
@@ -139,7 +139,7 @@ class ChordNoteStatistic {
             // myColor = new Color(192, 255, 192);
             if (prc <= 20)
               myColor = new Color(255, 192, 192);
-            boolean mh = triad.set.contains(myNatur);
+            boolean mh = triad.set().contains(natur);
             if (mh)
               myColor = Color.green;
             myHtmlUtf8.append("<td bgcolor='" + HtmlUtf8.color(myColor) + "'>");

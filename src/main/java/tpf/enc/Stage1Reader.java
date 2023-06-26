@@ -9,8 +9,8 @@ import java.util.Objects;
 import java.util.SortedMap;
 import java.util.StringTokenizer;
 
+import eng.MusedataNoteFormat;
 import eng.Note;
-import eng.Notes;
 import sys.mat.IntRange;
 import tpf.dep.Score;
 import tpf.eng.mus.ScoreBuffer;
@@ -111,16 +111,16 @@ class Stage1Reader extends StageReader {
             try {
               Note note;
               if (string.startsWith(" ")) {
-                note = Notes.create(new StringTokenizer(string).nextToken(), ticks_prev);
+                note = new Note(MusedataNoteFormat.INSTANCE.parseTone(new StringTokenizer(string).nextToken()), ticks_prev);
                 ticks -= ticks_next;
                 ++voice_offset;
               } else {
-                note = Notes.create(string.substring(0, 7));
+                note = MusedataNoteFormat.INSTANCE.parseNote(string.substring(0, 7));
                 ticks_prev = note.getTicks();
                 voice_offset = 0;
               }
               note.setTicks(note.getTicks() * (score.measure() / measure));
-              note.setTone(note.tone().transposeByOctaves(-4));
+              // note.setTone(note.tone().transposeByOctaves(-4));
               boolean tie = 7 < string.length() && string.charAt(7) == '-';
               try {
                 scoreBuffer.put(note, tie, ticks * score.measure() / measure, voice + voice_offset);

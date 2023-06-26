@@ -1,6 +1,8 @@
 // code by jph
 package tpf.enc.adv;
 
+import eng.xml.XmlNote;
+
 interface LilypondMap {
   /** function is required to write a LilyPond element of the same duration as myXmlNote
    * 

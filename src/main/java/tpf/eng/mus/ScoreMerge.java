@@ -14,7 +14,6 @@ import eng.Torrent;
 import eng.Voice;
 import sys.mat.IntRange;
 import tpf.dep.Score;
-import tpf.eng.sca.Heptas;
 
 public class ScoreMerge { // TODO TPF please document
   final ScoreArray scoreArray;
@@ -25,7 +24,8 @@ public class ScoreMerge { // TODO TPF please document
 
   /** @param score 1) can be empty, 2) */
   public void updateVoices(Score score) {
-    updateVoices(Heptas.getCoverMap(score), score.voices);
+    // FIXME
+    // updateVoices(Heptas.getCoverMap(score), score.voices);
   }
 
   private void updateVoices(NavigableMap<Integer, ChromaticScale> navigableMap, List<Voice> list) {

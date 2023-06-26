@@ -4,7 +4,7 @@ package tpf.mid.gui;
 import java.util.HashMap;
 import java.util.Map;
 
-import eng.Notes;
+import eng.NativeNoteFormat;
 
 /** converts key codes "qwe...[]\" and "123...0-=" into pitch
  * while "<" and ">" de-/increment octave */
@@ -13,7 +13,8 @@ public class PcPitcher {
   private static final Map<Integer, Character> pitch2char = new HashMap<>();
 
   private static void put(int myInt, String string) {
-    int pitch = Notes.create(string + " 1").tone().pitch();
+    
+    int pitch = NativeNoteFormat.INSTANCE.parseNote(string + " 1").tone().pitch();
     myInteger[myInt] = pitch;
     pitch2char.put(pitch, (char) myInt);
   }

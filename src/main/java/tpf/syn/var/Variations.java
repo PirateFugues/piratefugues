@@ -37,15 +37,16 @@ public class Variations {
   }
 
   public static Set<Torrent> createTonal(Set<Variation> variationSet, Torrent torrent, Set<Torrent> set) {
-    for (KeySignature keySignature : KeySignature.values())
-      // TODO TPF not all KeySignatures are realistic, possibly use from Musedata plugin +-7n
-      if (keySignature.diatonicScale().containsAll(torrent.list.stream().map(myNote -> myNote.tone()))) {
-        Variations variations = new Variations();
-        variations.list.addAll(variationSet.stream() //
-            .map(myVariation -> myVariation.getAbstractVariation(keySignature.diatonicScale())).collect(Collectors.toList()));
-        set.addAll(variations.getAll(torrent, new HashSet<>()));
-      }
-    return set;
+//    for (KeySignature keySignature : KeySignature.values())
+//      // TODO TPF not all KeySignatures are realistic, possibly use from Musedata plugin +-7n
+//      if (keySignature.diatonicScale().containsAll(torrent.list.stream().map(myNote -> myNote.tone()))) {
+//        Variations variations = new Variations();
+//        variations.list.addAll(variationSet.stream() //
+//            .map(myVariation -> myVariation.getAbstractVariation(keySignature.diatonicScale())).collect(Collectors.toList()));
+//        set.addAll(variations.getAll(torrent, new HashSet<>()));
+//      }
+//    return set;
+    return Set.of();
   }
 
   public static Set<Torrent> createAtonal(KeySignature keySignature, Set<Variation> variationSet, Torrent torrent, Set<Torrent> set) {

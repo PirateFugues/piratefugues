@@ -332,17 +332,17 @@ public abstract class MultiVoiceRow extends StaffRow {
         for (Entry<Integer, Note> noteEntry : navigableMap.subMap(beg, beg + segment).entrySet()) {
           int ticks = noteEntry.getKey();
           Note note = noteEntry.getValue();
-          boolean inHepta = scoreModel.heptaModel.isToneInsideAt(ticks, note.tone());
-          if (!inHepta) {
-            boolean isImplied = scoreModel.heptaModel.isToneImpliedAt(ticks, note.tone());
-            Point point = getPoint(ticks, note.tone().ivory().ivory());
-            int cen = stem.signature() * 3 * ivory_unit;
-            Shape shape = new Rectangle2D.Double(ticks * ticks_unit, point.y - cen - 2 * ivory_unit, ticks_unit, 4 * ivory_unit);
-            addShape(ShapeType.TONE_NOT_IMPLIED, note, new ScoreEntry(ticks, _voice), shape); // TODO TPF and then modif hepta
-            Color color = isImplied ? new Color(255, 255, 128, 96) : new Color(255, 128, 128, 96);
-            graphics.setColor(color);
-            graphics.fill(shape);
-          }
+//          boolean inHepta = scoreModel.heptaModel.isToneInsideAt(ticks, note.tone());
+//          if (!inHepta) {
+//            boolean isImplied = scoreModel.heptaModel.isToneImpliedAt(ticks, note.tone());
+//            Point point = getPoint(ticks, note.tone().ivory().ivory());
+//            int cen = stem.signature() * 3 * ivory_unit;
+//            Shape shape = new Rectangle2D.Double(ticks * ticks_unit, point.y - cen - 2 * ivory_unit, ticks_unit, 4 * ivory_unit);
+//            addShape(ShapeType.TONE_NOT_IMPLIED, note, new ScoreEntry(ticks, _voice), shape); // TODO TPF and then modif hepta
+//            Color color = isImplied ? new Color(255, 255, 128, 96) : new Color(255, 128, 128, 96);
+//            graphics.setColor(color);
+//            graphics.fill(shape);
+//          }
           // ---
           renderAttributes.ticks = ticks;
           renderAttributes.note = note;

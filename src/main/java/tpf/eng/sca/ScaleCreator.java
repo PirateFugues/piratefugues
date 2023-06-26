@@ -4,6 +4,7 @@ package tpf.eng.sca;
 import java.util.EnumMap;
 import java.util.Map;
 
+import eng.DiatoneAlter;
 import eng.KeySignature;
 import eng.Natur;
 import eng.Scale;
@@ -11,7 +12,7 @@ import eng.Tone;
 
 /** blues and pentatonic scales taken from Alyanaki 2011 */
 class ScaleCreator {
-  private final Map<Natur, Tone> map = new EnumMap<>(Natur.class);
+  private final Map<Natur, DiatoneAlter> map = new EnumMap<>(Natur.class);
 
   private ScaleCreator() {
   }
@@ -24,13 +25,13 @@ class ScaleCreator {
    * @param tonic for transposition into scale in tonic
    * @return */
   public static Scale fromPitchList(int[] myInt, int tonic) {
-    Scale myScale = KeySignature.fromTonic(tonic).chromaticScale(); // not tested
-    ScaleCreator myScaleCreator = new ScaleCreator();
+    Scale scale = KeySignature.fromTonic(tonic).chromaticScale(); // not tested
+    ScaleCreator scaleCreator = new ScaleCreator();
     for (int pitch : myInt) {
-      Tone myTone = myScale.getTone(pitch + tonic);
-      myScaleCreator.map.put(Natur.fromPitch(myTone.pitch()), myTone);
+      Tone tone = scale.getTone(pitch + tonic);
+      scaleCreator.map.put(tone.natur(), tone.diatoneAlter());
     }
-    return myScaleCreator.compile();
+    return scaleCreator.compile();
   }
 
   /** Characteristic of Blues, close relative to Minor Pentatonic.

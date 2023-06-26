@@ -1,21 +1,6 @@
 // code by jph
 package tpf.eng.sca;
 
-import java.util.IntSummaryStatistics;
-import java.util.Map;
-import java.util.Map.Entry;
-import java.util.NavigableMap;
-import java.util.TreeMap;
-import java.util.stream.Collectors;
-
-import eng.ChromaticScale;
-import eng.Hepta;
-import eng.Natur;
-import eng.QuintenZirkel;
-import eng.Scale;
-import eng.Tone;
-import tpf.dep.Score;
-
 public class Heptas {
 //  public static ChromaticScale cover(final int type, Hepta myHepta) {
 //    IntSummaryStatistics myIntSummaryStatistics = myHepta.getNaturMap().values().stream() //

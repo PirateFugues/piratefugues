@@ -8,6 +8,7 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 import eng.Voice;
+import eng.xml.XmlNote;
 
 class MusicXmlPart {
   final MeasureChop myMeasureChop;

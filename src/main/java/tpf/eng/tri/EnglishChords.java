@@ -1,7 +1,7 @@
 // code by jph
 package tpf.eng.tri;
 
-import eng.Tone;
+import eng.DiatoneAlter;
 
 /** identical names as in {@link MusicXmlChords} */
 public enum EnglishChords implements ChromaticTriads {
@@ -9,32 +9,32 @@ public enum EnglishChords implements ChromaticTriads {
 
   // ---
   @Override
-  public String major(Tone tone) {
+  public String major(DiatoneAlter tone) {
     return ChromaticUnicode.of(tone) + " major";
   }
 
   @Override
-  public String minor(Tone tone) {
+  public String minor(DiatoneAlter tone) {
     return ChromaticUnicode.of(tone) + " minor";
   }
 
   @Override
-  public String diminished(Tone tone) {
+  public String diminished(DiatoneAlter tone) {
     return ChromaticUnicode.of(tone) + " diminished";
   }
 
   @Override
-  public String majorSixth(Tone tone) {
+  public String majorSixth(DiatoneAlter tone) {
     return ChromaticUnicode.of(tone) + " major-sixth";
   }
 
   @Override
-  public String augmented(Tone tone) {
+  public String augmented(DiatoneAlter tone) {
     return ChromaticUnicode.of(tone) + " augmented";
   }
 
   @Override
-  public String diminishedSeventh(Tone tone) {
+  public String diminishedSeventh(DiatoneAlter tone) {
     return ChromaticUnicode.of(tone) + " diminished-seventh";
   }
 }

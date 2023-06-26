@@ -20,11 +20,11 @@ import ch.alpine.tensor.chq.IntegerQ;
 import eng.Division;
 import eng.KeySignature;
 import eng.Note;
+import eng.ScaleTranspose;
 import eng.ScoreEntry;
 import eng.Torrent;
 import eng.Voice;
 import tpf.dep.Score;
-import tpf.eng.sca.Scales;
 
 public class TangentsScore {
   /** reference */
@@ -93,7 +93,8 @@ public class TangentsScore {
             }
             if (!torrent.list.isEmpty()) {
               // used to be myScore.myKeyS...
-              Scales.transposeInstance(keySignature.diatonicScale(), torrent, myPoke.tone().ivory().ivory() - peek.tone().ivory().ivory());
+              ScaleTranspose scaleTranspose = new ScaleTranspose(keySignature.diatonicScale());
+              scaleTranspose.transposeInstance(torrent, myPoke.tone().ivory().ivory() - peek.tone().ivory().ivory());
               sortedSet.add(torrent);
             }
           }

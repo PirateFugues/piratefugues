@@ -97,8 +97,8 @@ class ChromaticTheory implements AbstractTheory {
   private Chord createChord(Triad myRef, Triad triad) {
     final String myString = formatC.format(myRef);
     final int index = listC.indexOf(myString);
-    Collection<Natur> myCollection = EnumSet.copyOf(triad.set);
-    Collection<Natur> myTolerance = EnumSet.copyOf(triad.set); // TODO TPF not used
+    Collection<Natur> myCollection = EnumSet.copyOf(triad.set());
+    Collection<Natur> myTolerance = EnumSet.copyOf(triad.set()); // TODO TPF not used
     for (Natur myNatur : Natur.values()) {
       int prc = naturC[index][myNatur.ordinal()];
       if (20 < prc)

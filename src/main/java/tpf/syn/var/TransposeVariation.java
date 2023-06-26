@@ -6,21 +6,24 @@ import java.util.LinkedList;
 import java.util.stream.Stream;
 
 import eng.Scale;
+import eng.ScaleTranspose;
 import eng.Torrent;
 import sys.mat.IntRange;
-import tpf.eng.sca.Scales;
 
 /** shifts all notes by a constant offset along a scale */
 class TransposeVariation extends ScalarVariation {
+  private final ScaleTranspose scaleTranspose;
+
   TransposeVariation(Scale scale) {
     super(scale);
+    scaleTranspose = new ScaleTranspose(scale);
   }
 
   @Override
   public Stream<Torrent> vary(Torrent torrent) {
     Collection<Torrent> collection = new LinkedList<>();
-    for (int delta : IntRange.positive(scale.getPeriod()))
-      collection.add(Scales.transpose(scale, torrent, delta));
+    for (int delta : IntRange.positive(scale.size()))
+      collection.add(scaleTranspose.transpose(torrent, delta));
     return collection.stream();
   }
 }

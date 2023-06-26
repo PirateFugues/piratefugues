@@ -7,6 +7,7 @@ import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
 
+import eng.Alter;
 import eng.Dynamics;
 import eng.Ornament;
 import sys.Filename;
@@ -131,8 +132,8 @@ public abstract class NotationFont extends SvgFont {
     return (float) (height * scale * probe / rectangle2D.getHeight());
   }
 
-  public final String getAccidental(int alter) {
-    return accidental[alter + 2];
+  public final String getAccidental(Alter alter) {
+    return accidental[alter.ordinal()];
   }
 
   protected abstract String getTitle();

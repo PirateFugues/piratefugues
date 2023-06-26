@@ -10,7 +10,6 @@ import java.util.Map.Entry;
 
 import eng.Dynamics;
 import eng.FiguredBass;
-import eng.Hepta;
 import eng.Note;
 import eng.Ornament;
 import eng.ScoreEntry;
@@ -52,8 +51,8 @@ class NativeWriter {
       for (Entry<Integer, Triad> entry : score.triad.entrySet())
         writer.write("Chord@" + entry.getKey() + "=" + entry.getValue() + "\n");
       // ---
-      for (Entry<Integer, Hepta> entry : score.hepta.entrySet())
-        writer.write("Hepta@" + entry.getKey() + "=" + entry.getValue() + "\n");
+      // for (Entry<Integer, Hepta> entry : score.hepta.entrySet())
+      // writer.write("Hepta@" + entry.getKey() + "=" + entry.getValue() + "\n");
       // ---
       for (int voice : IntRange.positive(score.voices())) {
         for (Entry<Integer, Ornament> entry : score.voices.get(voice).shake.entrySet()) {

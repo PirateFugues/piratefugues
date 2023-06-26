@@ -176,7 +176,7 @@ class ChordLabel implements LazyMouseListener {
             nrpn -> MidiLive.sendNrpnAndData(virtualStudio.nrpn_channel, nrpn, 0x7f));
         Score score = ChordScoreEmit.singleChord( //
             scoreModel.myScore, //
-            triad.set, //
+            triad.set(), //
             chordScore, //
             scoreModel.audioModel.getNormalVelocity() //
         );

@@ -22,6 +22,7 @@ import eng.Torrent;
 import eng.Triad;
 import eng.TriadFormat;
 import eng.Voice;
+import eng.xml.XmlNote;
 import sys.col.HuePalette;
 import sys.mat.IntRange;
 import tpf.dep.Score;
@@ -136,7 +137,7 @@ public class LilypondScore {
     }
     // BEGIN: voice & notes
     int staff_count = 0;
-    final String key = LilypondTriads.of(score.keySignature.diatonicScale().getTone(score.keySignature.tonic() + score.keyMode().tonic));
+    final String key = LilypondTriads.of(score.keySignature.diatonicScale().getTone(score.keySignature.tonic() + score.keyMode().tonic).diatoneAlter());
     for (List<Voice> myStaffRaw : myExportOptions.getStaffList(score)) {
       // TODO TPF ensure that myStaffRaw.is
       List<Voice> myStaffOrd = new LinkedList<>();

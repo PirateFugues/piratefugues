@@ -4,7 +4,6 @@ package tpf.eng.mod;
 import eng.ClipboardMap;
 import eng.Dynamics;
 import eng.FiguredBass;
-import eng.Hepta;
 import eng.Ornament;
 import eng.ScoreArray;
 import eng.Torrent;
@@ -48,7 +47,7 @@ public class ScoreClipboard {
   private ClipboardMapList<String> lyric = new ClipboardMapList<>();
   private ClipboardMapList<FiguredBass> fbass = new ClipboardMapList<>();
   // ---
-  private ClipboardMap<Hepta> hepta = new ClipboardMap<>();
+  // private ClipboardMap<Hepta> hepta = new ClipboardMap<>();
   ClipboardMap<Triad> chord = new ClipboardMap<>();
   private ClipboardMap<String> text = new ClipboardMap<>();
 
@@ -58,7 +57,7 @@ public class ScoreClipboard {
     lyric.setContent(beg, score.voices.stream().map(myVoice -> myVoice.lyric.subMap(beg, end)));
     fbass.setContent(beg, score.voices.stream().map(myVoice -> myVoice.fbass.subMap(beg, end)));
     // ---
-    hepta.setContent(beg, score.hepta.subMap(beg, end));
+    // hepta.setContent(beg, score.hepta.subMap(beg, end));
     chord.setContent(beg, score.triad.subMap(beg, end));
     text.setContent(beg, score.text.subMap(beg, end));
   }
@@ -69,7 +68,7 @@ public class ScoreClipboard {
     lyric.getContent(beg, score.voices.stream().map(myVoice -> myVoice.lyric));
     fbass.getContent(beg, score.voices.stream().map(myVoice -> myVoice.fbass));
     // ---
-    hepta.getContent(beg, score.hepta);
+    // hepta.getContent(beg, score.hepta);
     chord.getContent(beg, score.triad);
     text.getContent(beg, score.text);
   }

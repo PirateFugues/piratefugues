@@ -16,6 +16,7 @@ import eng.Note;
 import eng.Ornament;
 import eng.PitchRange;
 import eng.Relation;
+import eng.ScaleTranspose;
 import eng.Stem;
 import eng.Tone;
 import eng.Torrent;
@@ -177,7 +178,7 @@ public class VoiceModel {
       if (isShift)
         myBoolean = incrementAccidental(myNote, delta);
       else {
-        DodecatonicScale myChromaticScale = scoreModel.heptaModel.getDodecatonicScaleAt(ticks);
+        DodecatonicScale myChromaticScale = scoreModel.myScore.keySignature.chromaticScale();
         increment(myChromaticScale, myNote, delta);
       }
       // ---
@@ -207,8 +208,10 @@ public class VoiceModel {
   /** @param myNote used by reference, possibly modified on return
    * @param delta
    * @return */
-  private static void increment(DodecatonicScale myChromaticScale, Note myNote, int delta) {
-    myNote.setTone(myChromaticScale.transpose(myNote, delta).tone());
+  private static void increment(DodecatonicScale chromaticScale, Note myNote, int delta) {
+    ScaleTranspose scaleTranspose = new ScaleTranspose(chromaticScale);
+    
+    myNote.setTone(scaleTranspose.transpose(myNote, delta).tone());
   }
 
   private static boolean incrementAccidental(Note myNote, int delta) {

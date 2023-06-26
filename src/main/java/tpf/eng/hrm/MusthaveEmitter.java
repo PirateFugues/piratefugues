@@ -19,6 +19,6 @@ class MusthaveEmitter extends InvariantEmitter {
    * (or equivalently, every member of this set is contained in the specified set). */
   @Override
   public boolean sustains(Set<Natur> set) {
-    return set.equals(chord.triad.set);
+    return set.equals(chord.triad.set());
   }
 }

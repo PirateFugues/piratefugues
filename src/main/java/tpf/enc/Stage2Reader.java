@@ -13,8 +13,8 @@ import java.util.TreeSet;
 
 import eng.Figure;
 import eng.FiguredBass;
+import eng.MusedataNoteFormat;
 import eng.Note;
-import eng.Notes;
 import eng.ScoreEntry;
 import eng.Suffix;
 import sys.mat.TokenStream;
@@ -202,7 +202,7 @@ class Stage2Reader extends StageReader {
               valid |= myByte == '@'; //
               valid |= myByte == '&'; // comment !?
               if (!valid) {
-                Note note = Notes.create(string.substring(0, 8));
+                Note note = MusedataNoteFormat.INSTANCE.parseNote(string.substring(0, 8));
                 if (string.startsWith(" ")) {
                   ticks -= ticks_next;
                   ++voice_offset;
@@ -211,7 +211,7 @@ class Stage2Reader extends StageReader {
                     voice_offset = 0;
                 }
                 note.setTicks(note.getTicks() * (score.measure() / measure));
-                note.setTone(note.tone().transposeByOctaves(-4));
+                // note.setTone(note.tone().transposeByOctaves(-4));
                 final int ticks_now = ticks * score.measure() / measure;
                 final ScoreEntry scoreEntry = new ScoreEntry(ticks_now, voice + voice_offset);
                 try {

@@ -11,14 +11,15 @@ import java.util.Set;
 
 import eng.Joint;
 import eng.Link;
+import eng.NativeNoteFormat;
 import eng.Relation;
 import eng.Tone;
 import tpf.eng.sub.SubscriberList;
 
 /** shall not have an a priori pitch limitation */
 public final class KeyboardModel {
-  public static final Tone myLo = Tone.from("c-4");
-  public static final Tone myHi = Tone.from("c4");
+  public static final Tone myLo = NativeNoteFormat.INSTANCE.parseTone("c-4");
+  public static final Tone myHi = NativeNoteFormat.INSTANCE.parseTone("c4");
   // ---
   public Set<Relation> allowedSet = new HashSet<>();
   public Map<Integer, Long> pressed = new HashMap<>();
@@ -33,6 +34,7 @@ public final class KeyboardModel {
 
   // /** is allowed to be null, in which case the previous configuration is preserved (relevant during playback) */
   public void setJoint1(Joint joint) {
+    
     if (joint != null) {
       this.joint = joint;
       pressedExtra.clear();

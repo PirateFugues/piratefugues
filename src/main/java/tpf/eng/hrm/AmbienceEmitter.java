@@ -23,7 +23,7 @@ class AmbienceEmitter extends ChordEmitter {
       if (!isStarted) {
         isStarted = true;
         beg = ticks;
-        myTodo.addAll(chord.triad.set);
+        myTodo.addAll(chord.triad.set());
       }
       myTodo.removeAll(set);
     } else {
@@ -48,8 +48,8 @@ class AmbienceEmitter extends ChordEmitter {
   /** @param set
    * @return true if mySet contains at least one of musthave and is subset of covering */
   private boolean sustains(Set<Natur> set) {
-    for (Natur myNatur : set)
-      if (chord.triad.set.contains(myNatur))
+    for (Natur natur : set)
+      if (chord.triad.set().contains(natur))
         return chord.covering.containsAll(set);
     return false;
   }

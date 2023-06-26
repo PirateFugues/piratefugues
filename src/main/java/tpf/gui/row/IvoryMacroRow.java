@@ -13,6 +13,7 @@ import eng.Attributes;
 import eng.KeySignature;
 import eng.Note;
 import eng.PitchRange;
+import eng.ScaleTranspose;
 import eng.Torrent;
 import mid.put.rmi.RuntimeMidiPut;
 import sys.col.Colors;
@@ -104,9 +105,10 @@ public class IvoryMacroRow extends TickedRow {
           int delta = Normalization.estimateIvoryDelta(torrent, material);
           KeySignature keySignature = scoreModel.myScore.keySignature;
           Note note = keySignature.diatonicScale().getNote(keySignature.tonic(), 1);
-          note = keySignature.diatonicScale().transpose(note, delta);
+          ScaleTranspose scaleTranspose = new ScaleTranspose(keySignature.diatonicScale());
+          note = scaleTranspose.transpose(note, delta);
           // KeySignature myKeySignature = myScoreModel.myScore.myKeySignature.incrementByTonic(res);
-          String myString = note.tone().toIvoryAccidentalUnicode() + " " + delta;
+          String myString = note.tone().diatoneAlter().toStringUnicode() + " " + delta;
           if (fontMetrics.stringWidth(myString) < torrent.ticks() * ticks_unit || true) {
             // myGraphics.setColor(myTorrent.myAttributes.myColor.darker());
             graphics.drawString(myString, entry.getKey() * ticks_unit, offset);

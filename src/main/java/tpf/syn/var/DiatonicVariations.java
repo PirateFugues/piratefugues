@@ -8,7 +8,6 @@ import java.util.stream.Stream;
 
 import eng.DiatonicScale;
 import eng.Torrent;
-import tpf.eng.sca.Scales;
 
 public class DiatonicVariations {
   final DiatonicScale diatonicScale;
@@ -22,7 +21,7 @@ public class DiatonicVariations {
   }
 
   public Stream<Torrent> fromSafe(Torrent torrent) {
-    return from(Scales.projectTorrent(diatonicScale, torrent));
+    return from(diatonicScale.projectTorrent(torrent));
   }
 
   public Stream<Torrent> from(Torrent torrent) {

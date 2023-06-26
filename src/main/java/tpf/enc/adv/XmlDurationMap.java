@@ -16,6 +16,9 @@ import ch.alpine.tensor.Scalar;
 import eng.Division;
 import eng.Note;
 import eng.Tone;
+import eng.xml.XmlMeta;
+import eng.xml.XmlNote;
+import eng.xml.XmlType;
 import sys.mat.IntRange;
 import sys.mat.Ratio;
 
@@ -94,8 +97,8 @@ class XmlDurationMap {
       }
       // ---
       xmlNote = new XmlNote();
-      xmlNote.step = XmlMeta.stepOf(note.tone());
-      xmlNote.alter = note.tone().alter;
+      xmlNote.step = XmlMeta.stepOf(note.tone().diatoneAlter());
+      xmlNote.alter = note.tone().diatoneAlter().alter();
       xmlNote.octave = note.tone().ivory().octave() - Tone.CENTER_OCTAVE + XmlNote.MIDDLE_OCTAVE;
       xmlNote.duration = entry.getValue().duration;
       xmlNote.tie = true;

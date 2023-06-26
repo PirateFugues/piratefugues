@@ -48,7 +48,6 @@ import tpf.prj.bas.Conditioner;
 import tpf.prj.cmp.Rating;
 import tpf.prj.cmp.RatingResult;
 import tpf.syn.Tower;
-import tpf.syn.var.Variation;
 import tpf.utl.lin.IvoryProgression;
 import usr.dat.sum.CanonConstants;
 
@@ -208,7 +207,9 @@ class TowerEvolution {
           // ---
           Repertoire repertoire = myScore.getRepertoire();
           RepertoireModel repertoireModel = new RepertoireModel(repertoire, scoreModel.getDiatonicVariations(false),
-              scoreModel.inlayBuilder.variationSet.contains(Variation.SWAP45));
+              false //
+//              scoreModel.inlayBuilder.variationSet.contains(Variation.SWAP45)
+              );
           for (VoiceModel voiceModel : scoreModel.voiceModelList)
             if (voiceModel.inlayMap.isEmpty())
               repertoireModel.factor(voiceModel.voice); // this flattens

@@ -8,6 +8,7 @@ import eng.Figure;
 import eng.FiguredBass;
 import eng.KeySignature;
 import eng.Note;
+import eng.ScaleTranspose;
 import eng.Suffix;
 import eng.Tone;
 
@@ -17,7 +18,7 @@ public class FiguredTones {
 
   public FiguredTones(KeySignature keySignature, Tone tone) {
     this.keySignature = keySignature;
-    note = keySignature.diatonicScale().getNoteFromIvory(tone.ivory().ivory(), 1); // project tone to note in diatonic scale
+    note = keySignature.diatonicScale().getNoteFromIvory(tone.ivory(), 1); // project tone to note in diatonic scale
   }
 
   /** @param myTone
@@ -31,20 +32,22 @@ public class FiguredTones {
 
   public Tone getTone(Figure myFigure) {
     Note myMove = null;
-    myMove = keySignature.diatonicScale().transpose(note, myFigure.delta_diatonic()); // apply diatonic shift
-    Tone myTone = Tone.from(myMove.tone().ivory().ivory(), myMove.tone().alter + myFigure.suffix.delta());
+    ScaleTranspose scaleTranspose = new ScaleTranspose(keySignature.diatonicScale());
+    
+    myMove = scaleTranspose.transpose(note, myFigure.delta_diatonic()); // apply diatonic shift
+    Tone myTone = Tone.from(myMove.tone().ivory().ivory(), myMove.tone().diatoneAlter().alter().delta() + myFigure.suffix.delta());
     return myTone;
   }
 
   public String getConventionalString(Figure myFigure) {
     final Tone myTone = getTone(myFigure);
     if (myFigure.number == 3)
-      return keySignature.diatonicScale().containsTone(myTone) ? myFigure.toString() : myTone.getAccidentalAbsolute();
+      return keySignature.diatonicScale().containsExact(myTone.diatoneAlter()) ? myFigure.toString() : myTone.diatoneAlter().alter().getAccidentalAbsolute();
     // ---
-    if (keySignature.diatonicScale().containsTone(myTone))
+    if (keySignature.diatonicScale().containsExact(myTone.diatoneAlter()))
       return myFigure.toString();
     // ---
-    return myFigure.number + myTone.getAccidentalAbsolute();
+    return myFigure.number + myTone.diatoneAlter().alter().getAccidentalAbsolute();
     // if (myFigure.equals(new Figure(6,Suffix.INCR)))
     // return "6̶";
     // return myFigure.toString();
@@ -52,17 +55,18 @@ public class FiguredTones {
 
   private static final String[] lilypondFigureAbsoluteAccidentals = { "--", "-", "!", "+", "++" };
 
-  public String getLilypondString(Figure myFigure) {
-    final Tone myTone = getTone(myFigure);
-    if (myFigure.number == 3)
-      return keySignature.diatonicScale().containsTone(myTone) ? myFigure.toString() : "_" + lilypondFigureAbsoluteAccidentals[myTone.alter + 2];
+  public String getLilypondString(Figure figure) {
+    final Tone myTone = getTone(figure);
+    
+    if (figure.number == 3)
+      return keySignature.diatonicScale().containsExact(myTone.diatoneAlter()) ? figure.toString() : "_" + lilypondFigureAbsoluteAccidentals[myTone.diatoneAlter().alter().delta() + 2];
     // ---
-    if (keySignature.diatonicScale().containsTone(myTone))
-      return myFigure.toString();
+    if (keySignature.diatonicScale().containsExact(myTone.diatoneAlter()))
+      return figure.toString();
     // ---
-    if (myFigure.equals(new Figure(4, Suffix.INCR)) || myFigure.equals(new Figure(6, Suffix.INCR)))
-      return myFigure.number + "\\\\";
+    if (figure.equals(new Figure(4, Suffix.INCR)) || figure.equals(new Figure(6, Suffix.INCR)))
+      return figure.number + "\\\\";
     // ---
-    return myFigure.number + lilypondFigureAbsoluteAccidentals[myTone.alter + 2];
+    return figure.number + lilypondFigureAbsoluteAccidentals[myTone.diatoneAlter().alter().delta() + 2];
   }
 }

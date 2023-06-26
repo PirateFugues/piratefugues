@@ -31,17 +31,18 @@ public class Transpose {
    * @param collection typically ScoreOps.getTones(myScore)
    * @return */
   public static List<Transpose> getValid(final int pitch_delta, final int index_now, Collection<Tone> collection) {
-    IntSummaryStatistics intSummaryStatistics = collection.stream().collect(Collectors.summarizingInt(QuintenZirkel::ordinalOf));
-    List<Transpose> list = new LinkedList<>();
-    for (int index_delta = -15; index_delta <= 19; ++index_delta)
-      if (-7 <= index_now + index_delta && index_now + index_delta <= 7 && //
-          Natur.mod12(index_delta * 7 - pitch_delta) == 0) {
-        int min = intSummaryStatistics.getMin() + index_delta;
-        int max = intSummaryStatistics.getMax() + index_delta;
-        if (-15 <= min && max <= 19)
-          list.add(new Transpose(pitch_delta, index_delta)); // -15 and 19 are magic const derived from Quintenzirkel
-      }
-    return list;
+//    IntSummaryStatistics intSummaryStatistics = collection.stream().collect(Collectors.summarizingInt(QuintenZirkel::ordinalOf));
+//    List<Transpose> list = new LinkedList<>();
+//    for (int index_delta = -15; index_delta <= 19; ++index_delta)
+//      if (-7 <= index_now + index_delta && index_now + index_delta <= 7 && //
+//          Natur.mod12(index_delta * 7 - pitch_delta) == 0) {
+//        int min = intSummaryStatistics.getMin() + index_delta;
+//        int max = intSummaryStatistics.getMax() + index_delta;
+//        if (-15 <= min && max <= 19)
+//          list.add(new Transpose(pitch_delta, index_delta)); // -15 and 19 are magic const derived from Quintenzirkel
+//      }
+//    return list;
+    return List.of();
   }
 
   // ---
@@ -56,9 +57,10 @@ public class Transpose {
   }
 
   Tone apply(Tone tone) {
-    Tone next = QuintenZirkel.byOrdinal(QuintenZirkel.ordinalOf(tone) + index_delta);
-    int delta = Scalars.intValueExact(RationalScalar.of(pitch_delta - (next.pitch() - tone.pitch()), 12));
-    return next.transposeByOctaves(delta);
+//    Tone next = QuintenZirkel.byOrdinal(QuintenZirkel.ordinalOf(tone) + index_delta);
+//    int delta = Scalars.intValueExact(RationalScalar.of(pitch_delta - (next.pitch() - tone.pitch()), 12));
+//    return next.transposeByOctaves(delta);
+    return tone;
   }
 
   void noteInstance(Note note) {

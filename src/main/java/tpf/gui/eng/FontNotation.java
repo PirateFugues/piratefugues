@@ -11,6 +11,7 @@ import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
 
+import eng.Alter;
 import eng.Clef;
 import eng.Dynamics;
 import eng.KeySignature;
@@ -53,7 +54,7 @@ final class FontRender extends AbstractRender {
     for (HeadType headType : HeadType.values())
       headBounds.put(headType, GlyphLayout2.getBounds(font, noteMap.get(headType)));
     // ---
-    for (int alter : new int[] { -2, -1, 1, 2 })
+    for (Alter alter : Alter.values())
       putAccidBounds(notationFont.getAccidental(alter));
     putAccidBounds(notationFont.neutral);
     // ---
@@ -104,8 +105,8 @@ final class FontRender extends AbstractRender {
     KeySignature keySignature = renderAttributes.keySignature;
     Stem stem = renderAttributes.stem;
     // ---
-    if (!keySignature.diatonicScale().containsTone(note.tone())) {
-      String string = notationFont.getAccidental(note.tone().alter);
+    if (!keySignature.diatonicScale().containsExact(note.tone().diatoneAlter())) {
+      String string = notationFont.getAccidental(note.tone().diatoneAlter().alter());
       if (string.isEmpty())
         string = notationFont.neutral;
       // ---

@@ -1,15 +1,15 @@
 // code by jph
 package tpf.eng.tri;
 
-import eng.Tone;
+import eng.DiatoneAlter;
 
 public class ChromaticUnicode extends ChromaticText {
-  public static String of(Tone tone) {
-    return tone.diatoneAlter().toStringUnicode().toUpperCase();
+  public static String of(DiatoneAlter tone) {
+    return tone.toStringUnicode().toUpperCase();
   }
 
   @Override
-  String getString(Tone tone) {
+  String getString(DiatoneAlter tone) {
     return of(tone); // .toIvoryAccidentalUnicode().toUpperCase();
   }
 

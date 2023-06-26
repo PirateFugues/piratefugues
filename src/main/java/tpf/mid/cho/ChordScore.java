@@ -130,7 +130,7 @@ public abstract class ChordScore {
   // TODO TPF move function?
   public static Score testChord(ChordScore chordScore, int velocity) {
     for (int c0 : IntRange.positive(12 + 1))
-      chordScore.put(c0, 1, Triad.major(c0).set, velocity);
+      chordScore.put(c0, 1, Triad.major(c0).set(), velocity);
     chordScore.setBpm(SI.PER_MINUTE.quantity(80));
     return chordScore.getScore();
   }

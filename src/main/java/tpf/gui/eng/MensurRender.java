@@ -72,7 +72,7 @@ class MensurRender extends CoreRender {
     double end = ivory_unit * ModernRender.fac[0]; // introduced to reproduce old behaviour, not very elegant
     double pfy = point.getY() + (1 - stem.signature() * 3) * ivory_unit;
     // ---
-    if (!keySignature.diatonicScale().containsTone(note.tone())) {
+    if (!keySignature.diatonicScale().containsExact(note.tone().diatoneAlter())) {
       String string = note.tone().diatoneAlter().alter().getAccidental();
       if (string.isEmpty())
         string = Alter.neutralUnicode;

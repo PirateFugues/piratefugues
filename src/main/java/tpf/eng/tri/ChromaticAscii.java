@@ -1,12 +1,12 @@
 // code by jph
 package tpf.eng.tri;
 
-import eng.Tone;
+import eng.DiatoneAlter;
 
 public class ChromaticAscii extends ChromaticText {
   @Override
-  String getString(Tone tone) {
-    return tone.diatoneAlter().toString().toUpperCase();
+  String getString(DiatoneAlter tone) {
+    return tone.toString().toUpperCase();
     // return myNote.getMatch().upperCase + myNote.getAccidental();
   }
 

@@ -29,7 +29,6 @@ import sys.col.Colors;
 import sys.mat.IntRange;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.sca.FiguredTones;
-import tpf.gui.FiguredBassInsertMenu;
 import tpf.gui.row.ShapeObject;
 import tpf.gui.row.ShapeType;
 import tpf.gui.row.TickedRow;
@@ -161,16 +160,16 @@ public class FiguredBassRow extends TickedRow {
       if (note == null) {
         scoreModel.displayConfiguration.flashString("no note in voice");
       } else {
-        FiguredBassInsertMenu figuredBassInsertMenu = new FiguredBassInsertMenu( //
-            voiceModel.scoreModel.myScore.keySignature, //
-            voiceModel.voice.fbass.get(mouse_ticks), note.tone()) {
-          @Override
-          public void selectedAction(FiguredBass figuredBass) {
-            voiceModel.voice.fbass.put(mouse_ticks, figuredBass);
-            fireChange(mouse_ticks);
-          }
-        };
-        figuredBassInsertMenu.atMouse(jComponent); // TODO TPF placement not ideal
+//        FiguredBassInsertMenu figuredBassInsertMenu = new FiguredBassInsertMenu( //
+//            voiceModel.scoreModel.myScore.keySignature, //
+//            voiceModel.voice.fbass.get(mouse_ticks), note.tone()) {
+//          @Override
+//          public void selectedAction(FiguredBass figuredBass) {
+//            voiceModel.voice.fbass.put(mouse_ticks, figuredBass);
+//            fireChange(mouse_ticks);
+//          }
+//        };
+//        figuredBassInsertMenu.atMouse(jComponent); // TODO TPF placement not ideal
       }
       break;
     case MouseEvent.BUTTON3:

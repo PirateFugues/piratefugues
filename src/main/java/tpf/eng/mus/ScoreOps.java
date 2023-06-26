@@ -38,8 +38,8 @@ public class ScoreOps {
     score.triad.clear();
     MapOperations.translate(scoreModel_myScore.triad.subMap(beg, end), -beg + delay, score.triad);
     // ---
-    score.hepta.clear();
-    MapOperations.translate(scoreModel_myScore.hepta.subMap(beg, end), -beg + delay, score.hepta);
+    // score.hepta.clear();
+    // MapOperations.translate(scoreModel_myScore.hepta.subMap(beg, end), -beg + delay, score.hepta);
     // ---
     score.text.clear();
     MapOperations.translate(scoreModel_myScore.text.subMap(beg, end), -beg + delay, score.text);

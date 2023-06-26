@@ -35,12 +35,9 @@ import tpf.plg.edt.TextMatcher;
 import usr.ana.ResourceOverview;
 import usr.dat.XspfPlaylist;
 import usr.dat.sum.BwvIndexOverview;
-import usr.dat.sum.HarmonyOverview;
 import usr.dat.sum.HeaderOverview;
-import usr.dat.sum.HeptaOverview;
 import usr.dat.sum.LyricsOverview;
 import usr.dat.sum.TagDatabaseOverview;
-import usr.dat.sum.ToneUsageOverview;
 
 public class BulkMenu {
   final Manager manager = LocalStatic.getUserManager(getClass());
@@ -69,13 +66,13 @@ public class BulkMenu {
       for (OverviewHtml overviewHtml : new OverviewHtml[] { //
           // ---
           new HeaderOverview(), //
-          new HarmonyOverview(false), //
-          new HarmonyOverview(true), //
-          new HeptaOverview(false), //
-          new HeptaOverview(true), //
+//          new HarmonyOverview(false), //
+//          new HarmonyOverview(true), //
+//          new HeptaOverview(false), //
+//          new HeptaOverview(true), //
           new TagDatabaseOverview(), //
           new BwvIndexOverview(), //
-          new ToneUsageOverview(), //
+//          new ToneUsageOverview(), //
           new LyricsOverview(), //
           new ResourceOverview(), //
       }) {

@@ -7,6 +7,7 @@ import java.util.Map.Entry;
 import org.junit.jupiter.api.Test;
 
 import eng.Division;
+import eng.xml.XmlNote;
 
 class XmlDurationMapTest {
   @Test

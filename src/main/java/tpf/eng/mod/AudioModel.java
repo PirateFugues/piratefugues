@@ -20,8 +20,6 @@ import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.tmp.ResamplingMethod;
 import ch.alpine.tensor.tmp.TimeSeries;
 import eng.Dynamics;
-import eng.Hepta;
-import eng.HeptatonicScale;
 import eng.Joint;
 import eng.KeySignature;
 import eng.Link;
@@ -263,8 +261,8 @@ public class AudioModel {
           // ---
           {
             // disruptors
-            if (scoreModel.heptaCoverage.disrupt.containsKey(new ScoreEntry(noteEntry.prev_ticks, voice)))
-              vel += heptaDisrupt * 0.02;
+            // if (scoreModel.heptaCoverage.disrupt.containsKey(new ScoreEntry(noteEntry.prev_ticks, voice)))
+            // vel += heptaDisrupt * 0.02;
           }
           // ---
           if (Objects.nonNull(trackingProjection)) {
@@ -360,11 +358,11 @@ public class AudioModel {
               final int unit = ornament.getUnit(factor, scoreModel.myScore.quarter, scoreModel.myScore.atom);
               if (canConvert(scoreModel.myScore, noteEntry.next_note.getTicks(), ornament))
                 try {
-                  HeptatonicScale heptatonicScale = scoreModel.myScore.keySignature.diatonicScale();
-                  Hepta hepta = scoreModel.heptaCoverage.estimateDiatones(noteEntry.prev_ticks);
-                  if (hepta != null)
-                    heptatonicScale = new HeptatonicScale(hepta);
-                  torrent.list.addAll(ornament.convert(noteEntry.next_note, unit, heptatonicScale).list);
+                  // HeptatonicScale heptatonicScale = scoreModel.myScore.keySignature.diatonicScale();
+                  // Hepta hepta = scoreModel.heptaCoverage.estimateDiatones(noteEntry.prev_ticks);
+                  // if (hepta != null)
+                  // heptatonicScale = new HeptatonicScale(hepta);
+                  // torrent.list.addAll(ornament.convert(noteEntry.next_note, unit, heptatonicScale).list);
                 } catch (Exception exception) {
                   System.out.println(exception.getMessage());
                 }

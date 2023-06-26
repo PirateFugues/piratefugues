@@ -55,7 +55,7 @@ public class TensionRegion {
     for (int ticks = beg; ticks < end; ++ticks) {
       Entry<Integer, Joint> entry = scoreJoint.navigableMap.lowerEntry(ticks + 1);
       // collect pitches
-      Set<Natur> set = Natur.fromPitch(entry.getValue().pitchPostUnsortedList()).collect(Collectors.toSet());
+      Set<Natur> set = entry.getValue().pitchPostUnsorted().map(Natur::fromPitch).collect(Collectors.toSet());
       if (!set.isEmpty()) {
         Set<String> collection = new HashSet<>();
         // (TODO TPF this should use SM.getTheory?)

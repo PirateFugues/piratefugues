@@ -13,10 +13,9 @@ import eng.Clef;
 import eng.Division;
 import eng.Dynamics;
 import eng.FiguredBass;
-import eng.Hepta;
 import eng.KeyMode;
 import eng.KeySignature;
-import eng.Notes;
+import eng.NativeNoteFormat;
 import eng.Ornament;
 import eng.ScoreEntry;
 import eng.Torrent;
@@ -83,7 +82,7 @@ class NativeReader {
             score.voices.get(voice).navigableMap.put(ticks, torrent);
         } else //
         if (Objects.nonNull(torrent))
-          torrent.list.add(Notes.create(myLine));
+          torrent.list.add(NativeNoteFormat.INSTANCE.parseNote(myLine));
     }
     for (Entry<String, String> entry : manager.entrySet())
       try {
@@ -121,11 +120,11 @@ class NativeReader {
             score.triad.put(Integer.parseInt(key.substring(6)), triad);
         } else //
         if (key.startsWith("Hepta@")) {
-          Hepta myHepta = Hepta.from(value);
-          if (myHepta == null)
-            System.out.println("cannot parse to hepta: " + value);
-          else
-            score.hepta.put(Integer.parseInt(key.substring(6)), myHepta);
+//          Hepta myHepta = Hepta.from(value);
+//          if (myHepta == null)
+//            System.out.println("cannot parse to hepta: " + value);
+//          else
+//            score.hepta.put(Integer.parseInt(key.substring(6)), myHepta);
         } else //
         if (key.startsWith("Text@"))
           score.text.put(Integer.parseInt(key.substring(5)), value);

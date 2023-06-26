@@ -32,6 +32,7 @@ import eng.Natur;
 import eng.Note;
 import eng.Ornament;
 import eng.Scale;
+import eng.ScaleTranspose;
 import eng.ScoreArray;
 import eng.Triad;
 import eng.Voice;
@@ -53,8 +54,6 @@ import tpf.eng.hrm.Theory;
 import tpf.eng.hrm.TheoryType;
 import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.ScoreMerge;
-import tpf.eng.sca.AdaptedDiatonic;
-import tpf.eng.sca.HeptaCoverage;
 import tpf.eng.sub.CloseSubscriber;
 import tpf.eng.sub.ConditionerSubscriber;
 import tpf.eng.sub.EditorSubscriber;
@@ -106,7 +105,7 @@ public class ScoreModel {
   public ScoreChords scoreChordsAmbience;
   public ScoreChords scoreChordsInstance;
   public Map<Integer, Triad> chordProjectMap; // = new HashMap<>();
-  public HeptaCoverage heptaCoverage;
+//  public HeptaCoverage heptaCoverage;
   public FlattenPolicy flattenPolicy = FlattenPolicy.factor;
   /** not ideal since redundant, better to do computations using score.period */
   public TangentsScore tangentsScore = null;
@@ -122,7 +121,7 @@ public class ScoreModel {
   public List<VoiceModel> voiceModelList = new ArrayList<>();
   public KeyboardModel keyboardModel = new KeyboardModel();
   public final CadenceModel cadenceModel;
-  public final HeptaModel heptaModel;
+  // public final HeptaModel heptaModel;
   public PlaybackModel playbackModel = new PlaybackModel() {
     @Override
     public int getTranspose() {
@@ -199,12 +198,12 @@ public class ScoreModel {
     clefBoundsModel.init(manager);
     displayConfiguration = new DisplayConfiguration(manager);
     cadenceModel = new CadenceModel(this);
-    heptaModel = new HeptaModel(score) {
-      @Override
-      public void heptaChanged() {
-        requestTickedRepaint();
-      }
-    };
+    // heptaModel = new HeptaModel(score) {
+    // @Override
+    // public void heptaChanged() {
+    // requestTickedRepaint();
+    // }
+    // };
     // ---
     // redundant: also in implied() !
     snapshot = new Snapshot(ScoreArrays.create(score.voices, ticksWithBlank()));
@@ -293,7 +292,7 @@ public class ScoreModel {
       chordProjectMap = coverageBundle.projectOnsets();
     }
     // ---
-    heptaCoverage = new HeptaCoverage(score);
+//    heptaCoverage = new HeptaCoverage(score);
     // ---
     try {
       if (manager.containsKey("TheoryType"))
@@ -375,7 +374,9 @@ public class ScoreModel {
       repertoire = myScore.getRepertoire();
       RepertoireModel myRepertoireModel = new RepertoireModel( //
           repertoire, getDiatonicVariations(false), //
-          inlayBuilder.variationSet.contains(Variation.SWAP45));
+          false
+      // inlayBuilder.variationSet.contains(Variation.SWAP45)
+      );
       for (VoiceModel myVoiceModel : voiceModelList)
         if (myVoiceModel.inlayMap.isEmpty())
           myRepertoireModel.factor(myVoiceModel.voice); // this flattens
@@ -407,7 +408,7 @@ public class ScoreModel {
     // System.out.println(" 1 "+mySequenceMatcher.myVector.size());
     // }
     // ---
-    heptaCoverage = new HeptaCoverage(myScore);
+//    heptaCoverage = new HeptaCoverage(myScore);
     // myHeptaModel.update();
     // ---
     inlayBuilder.queue(new IntRange(lo, hi), snapshot, repertoire); // because called from
@@ -477,15 +478,16 @@ public class ScoreModel {
       collection.addAll(voice.getNoteMapAbsolute().subMap(beg, end).values());
     KeySignature keySignature = myScore.keySignature;
     Scale scale = keySignature.chromaticScale();
-    if (diatonic)
-      try {
-        scale = AdaptedDiatonic.create(keySignature.diatonicScale(), collection.stream().map(myNote -> myNote.tone()));
-      } catch (Exception exception) {
-        System.out.println(exception.getMessage());
-      }
-    if (scale.containsAll(collection.stream().map(myNote -> myNote.tone()))) {
-      for (Note myNote : collection)
-        scale.transposeInstance(myNote, delta);
+    // if (diatonic)
+    // try {
+    // scale = AdaptedDiatonic.create(keySignature.diatonicScale(), collection.stream().map(myNote -> myNote.tone()));
+    // } catch (Exception exception) {
+    // System.out.println(exception.getMessage());
+    // }
+    if (collection.stream().map(note -> note.tone().diatoneAlter()).allMatch(scale::containsExact)) {
+      ScaleTranspose scaleTranspose = new ScaleTranspose(scale);
+      for (Note note : collection)
+        scaleTranspose.transposeInstance(note, delta);
       if (scale instanceof ChromaticScale chromaticScale) {
         chromaticScale.transposeChords(myScore.triad, myScore.triad.subMap(beg, end), delta);
       }
@@ -594,7 +596,7 @@ public class ScoreModel {
     Set<Variation> mySet = EnumSet.copyOf(inlayBuilder.variationSet);
     if (!leaveTranspose) {
       mySet.remove(Variation.TRANSPOSE);
-      mySet.remove(Variation.SWAP45);
+      // mySet.remove(Variation.SWAP45);
     }
     return new DiatonicVariations(myScore.keySignature.diatonicScale(), mySet);
   }

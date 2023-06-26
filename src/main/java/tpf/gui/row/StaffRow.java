@@ -50,7 +50,7 @@ public abstract class StaffRow extends TickedRow {
   abstract int getIvory_zero();
 
   protected Ivory getIvory(Point point) {
-    return Ivory.from(Math.min(Math.max(-36, (int) Math.round((ivory_zero - point.y) / (double) ivory_unit)), 36));
+    return Ivory.from(Math.min(Math.max(0, (int) Math.round((ivory_zero - point.y) / (double) ivory_unit)), Ivory.SIZE - 1));
   }
 
   protected int getWhite(Point point) {
@@ -176,7 +176,7 @@ public abstract class StaffRow extends TickedRow {
 
   protected int pitch2pixel(int pitch) {
     Tone myNote = scoreModel.myScore.keySignature.chromaticScale().getTone(pitch);
-    return ivory_zero - myNote.ivory().ivory() * ivory_unit - myNote.alter * ivory_unit / 2;
+    return ivory_zero - myNote.ivory().ivory() * ivory_unit - myNote.diatoneAlter().alter().delta() * ivory_unit / 2;
   }
 
   public void renderPitchFilter(Graphics myGraphics, int ticks, int pitch) {

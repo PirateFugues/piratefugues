@@ -87,7 +87,9 @@ public final class TowerBuilder extends StackBuilder {
         Condition.Order0Raw, //
         Condition.Tracking, //
         Condition.Crossing, Condition.Handling, Condition.Hovering, //
-        Condition.Instance, Condition.Sevenish);
+        Condition.Instance
+//        , Condition.Sevenish
+        );
   }
 
   @Override

@@ -19,6 +19,8 @@ import eng.Meter;
 import eng.Triad;
 import eng.TriadFormat;
 import eng.Voice;
+import eng.xml.XmlMeta;
+import eng.xml.XmlNote;
 import sys.io.XmlReader;
 import sys.io.XmlWriter;
 import sys.mat.IntRange;

@@ -13,7 +13,6 @@ import java.util.NavigableSet;
 
 import eng.KeySignature;
 import eng.Note;
-import eng.Scale;
 import eng.ScoreEntry;
 import eng.Torrent;
 import sys.col.Colors;
@@ -22,8 +21,6 @@ import sys.mat.IntRange;
 import tpf.dep.Score;
 import tpf.eng.mod.ScoreClipboard;
 import tpf.eng.mod.VoiceModel;
-import tpf.eng.sca.AdaptedDiatonic;
-import tpf.eng.sca.Scales;
 import tpf.gui.row.ShapeObject;
 import tpf.gui.row.ShapeType;
 import tpf.gui.row.StaffHeaderRow;
@@ -222,11 +219,11 @@ public class HooksHeaderRow extends StaffHeaderRow {
       if (voiceModel.canTranspose(torrent.list, delta)) {
         KeySignature keySignature = scoreModel.myScore.keySignature;
         try {
-          Scale scale = isChromatic ? keySignature.chromaticScale()
-              : AdaptedDiatonic.create(keySignature.diatonicScale(), torrent.list.stream().map(n -> n.tone()));
-          Scales.transposeInstance(scale, torrent, delta);
-          int ticks = shapeObject.getTicks();
-          scoreModel.fireChange(ticks, ticks + torrent.ticks());
+//          Scale scale = isChromatic ? keySignature.chromaticScale()
+//              : AdaptedDiatonic.create(keySignature.diatonicScale(), torrent.list.stream().map(n -> n.tone()));
+//          new ScaleTranspose(scale).transposeInstance(torrent, delta);
+//          int ticks = shapeObject.getTicks();
+//          scoreModel.fireChange(ticks, ticks + torrent.ticks());
         } catch (Exception exception) {
           System.out.println(exception.getMessage());
         }

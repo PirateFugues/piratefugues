@@ -4,6 +4,7 @@ package tpf.eng.hrm;
 import java.util.HashSet;
 import java.util.Set;
 
+import eng.DiatoneAlter;
 import eng.Scale;
 import eng.Tone;
 
@@ -11,7 +12,7 @@ import eng.Tone;
 public class AmbienceScaleEmitter extends ScaleEmitter {
   private boolean isStarted; // initialized in super.constructor by calling finish()
   private int beg; // initialized in super.constructor by calling finish()
-  private Set<Tone> myTodo; // initialized in super.constructor by calling finish()
+  private Set<DiatoneAlter> myTodo; // initialized in super.constructor by calling finish()
 
   public AmbienceScaleEmitter(Scale myScale) {
     super(myScale);
@@ -48,6 +49,6 @@ public class AmbienceScaleEmitter extends ScaleEmitter {
   /** @param mySet
    * @return true if mySet contains at least one of musthave and is subset of covering */
   private boolean sustains(Set<Tone> mySet) {
-    return scale.containsAll(mySet.stream());
+    return mySet.stream().map(Tone::diatoneAlter).allMatch(scale::containsExact);
   }
 }

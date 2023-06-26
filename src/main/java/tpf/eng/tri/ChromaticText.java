@@ -1,43 +1,43 @@
 // code by jph
 package tpf.eng.tri;
 
-import eng.Tone;
+import eng.DiatoneAlter;
 
 /** inspired by Lilypond format and documentation
  * used in gui */
 abstract class ChromaticText implements ChromaticTriads {
   @Override
-  public String major(Tone tone) {
+  public String major(DiatoneAlter tone) {
     return getString(tone);
   }
 
   @Override
-  public String minor(Tone tone) {
+  public String minor(DiatoneAlter tone) {
     return getString(tone) + 'm';
   }
 
   @Override
-  public String diminished(Tone tone) {
+  public String diminished(DiatoneAlter tone) {
     // TODO TPF offer alternative G7 instead of Bo
     return getString(tone) + oChar();
   }
 
   @Override
-  public String majorSixth(Tone tone) {
+  public String majorSixth(DiatoneAlter tone) {
     return getString(tone) + six(); // major sixth
   }
 
   @Override
-  public String augmented(Tone tone) {
+  public String augmented(DiatoneAlter tone) {
     return getString(tone) + '+';
   }
 
   @Override
-  public String diminishedSeventh(Tone tone) {
+  public String diminishedSeventh(DiatoneAlter tone) {
     return getString(tone) + oChar() + "" + seven();
   }
 
-  abstract String getString(Tone tone);
+  abstract String getString(DiatoneAlter tone);
 
   abstract char oChar();
 

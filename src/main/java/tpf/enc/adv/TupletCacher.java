@@ -3,6 +3,7 @@ package tpf.enc.adv;
 
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
+import eng.xml.XmlNote;
 
 /** Lilypond specific PropertyCacher for tuplets */
 abstract class TupletCacher extends PropertyCacher {

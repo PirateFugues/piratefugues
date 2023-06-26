@@ -22,14 +22,14 @@ public class ChordLookup {
 
   public ChordLookup(Theory theory) {
     for (Triad triad : Triad.values()) {
-      put(triad.set, triad);
+      put(triad.set(), triad);
       // ---
       { // add single note from covering to musthave
         Chord chord = theory.getChord(triad);
         Set<Natur> diff = EnumSet.copyOf(chord.covering);
-        diff.removeAll(triad.set);
+        diff.removeAll(triad.set());
         for (Natur natur : diff) {
-          Set<Natur> set = EnumSet.copyOf(triad.set);
+          Set<Natur> set = EnumSet.copyOf(triad.set());
           set.add(natur);
           put(set, triad);
         }

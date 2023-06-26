@@ -23,6 +23,7 @@ import ch.alpine.tensor.RationalScalar;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
+import eng.Alter;
 import eng.Clef;
 import eng.Divisions;
 import eng.KeyMode;
@@ -32,6 +33,9 @@ import eng.Note;
 import eng.Ornament;
 import eng.ScoreEntry;
 import eng.Voice;
+import eng.xml.XmlMeta;
+import eng.xml.XmlNote;
+import eng.xml.XmlType;
 import sys.dat.UniqueValue;
 import sys.io.XmlReader;
 import sys.mat.IntRange;
@@ -412,7 +416,7 @@ public class MusicXmlReader extends XmlReader {
       if (token.equals("step"))
         xmlNote.step = string;
       else if (token.equals("alter"))
-        xmlNote.alter = Integer.parseInt(string);
+        xmlNote.alter = Alter.fromDelta(Integer.parseInt(string));
       else if (token.equals("octave"))
         xmlNote.octave = Integer.parseInt(string);
       else if (token.equals("duration"))

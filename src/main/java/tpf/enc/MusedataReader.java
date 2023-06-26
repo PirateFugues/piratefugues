@@ -13,8 +13,8 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalars;
 import eng.Divisions;
 import eng.KeySignature;
+import eng.MusedataNoteFormat;
 import eng.Note;
-import eng.Notes;
 import eng.Ornament;
 import tpf.dep.Score;
 import tpf.eng.mus.ScoreBuffer;
@@ -67,8 +67,7 @@ class MusedataReader extends AbstractFormat implements KeyModeDatabaseRequest, T
               final byte myByte = (byte) string.charAt(0);
               if ('A' <= myByte && myByte <= 'G') { // A B ... G (H is not used in musedata)
                 valid = true;
-                Note note = Notes.create(string.substring(0, 8));
-                note.setTone(note.tone().transposeByOctaves(-4));
+                Note note = MusedataNoteFormat.INSTANCE.parseNote(string.substring(0, 8));
                 int voice = string.charAt(14) - 48;
                 if (scoreBuffer.isFreeAt(ticks, voice))
                   try {

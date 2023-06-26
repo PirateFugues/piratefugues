@@ -12,6 +12,8 @@ import eng.Attributes;
 import eng.Note;
 import eng.Torrent;
 import eng.Voice;
+import eng.xml.XmlBeam;
+import eng.xml.XmlNote;
 import sys.col.HuePalette;
 import sys.mat.IntRange;
 

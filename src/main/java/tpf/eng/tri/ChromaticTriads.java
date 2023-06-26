@@ -1,18 +1,18 @@
 // code by jph
 package tpf.eng.tri;
 
-import eng.Tone;
+import eng.DiatoneAlter;
 
 public interface ChromaticTriads {
-  String major(Tone tone);
+  String major(DiatoneAlter tone);
 
-  String minor(Tone tone);
+  String minor(DiatoneAlter tone);
 
-  String diminished(Tone tone);
+  String diminished(DiatoneAlter tone);
 
-  String majorSixth(Tone tone);
+  String majorSixth(DiatoneAlter tone);
 
-  String augmented(Tone tone);
+  String augmented(DiatoneAlter tone);
 
-  String diminishedSeventh(Tone tone);
+  String diminishedSeventh(DiatoneAlter tone);
 }

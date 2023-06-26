@@ -1,7 +1,11 @@
 // code by jph
 package tpf.eng.tri;
 
+import java.util.Map.Entry;
+
+import eng.DiatoneAlter;
 import eng.KeySignature;
+import eng.Natur;
 import eng.Scale;
 import eng.Tone;
 import eng.Triad;
@@ -10,22 +14,24 @@ import eng.TriadFormat;
 public final class ChromaticFormat extends TriadFormat {
   public ChromaticFormat(KeySignature keySignature, ChromaticTriads chromaticTriads) {
     Scale scale = keySignature.chromaticScale();
-    for (Tone tone : scale.map().values()) {
-      int pitch = tone.pitch();
-      put(Triad.major(pitch), chromaticTriads.major(tone));
-      put(Triad.minor(pitch), chromaticTriads.minor(tone));
-      put(Triad.diminished(pitch), chromaticTriads.diminished(tone));
-      put(Triad.majorSixth(pitch), chromaticTriads.majorSixth(tone));
+    for (Entry<Natur, DiatoneAlter> entry : scale.map().entrySet()) {
+      Natur natur = entry.getKey();
+      DiatoneAlter diatoneAlter = entry.getValue();
+      int pitch = natur.ordinal();
+      put(Triad.major(pitch), chromaticTriads.major(diatoneAlter));
+      put(Triad.minor(pitch), chromaticTriads.minor(diatoneAlter));
+      put(Triad.diminished(pitch), chromaticTriads.diminished(diatoneAlter));
+      put(Triad.majorSixth(pitch), chromaticTriads.majorSixth(diatoneAlter));
     }
     for (int type : new int[] { -1, 0, 1 }) {
       int pitch = keySignature.tonic() + type * 7;
-      Tone tone = scale.getTone(pitch);
-      put(Triad.diminishedSeventh(pitch), chromaticTriads.diminishedSeventh(tone));
+      DiatoneAlter diatoneAlter = scale.getTone(pitch).diatoneAlter();
+      put(Triad.diminishedSeventh(pitch), chromaticTriads.diminishedSeventh(diatoneAlter));
     }
     for (int type : new int[] { -1, 0, 1, 2 }) {
       int pitch = keySignature.tonic() + type * 7;
       Tone tone = scale.getTone(pitch);
-      put(Triad.augmented(pitch), chromaticTriads.augmented(tone));
+      put(Triad.augmented(pitch), chromaticTriads.augmented(tone.diatoneAlter()));
     }
   }
 }
