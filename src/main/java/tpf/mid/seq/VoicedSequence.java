@@ -34,7 +34,7 @@ public class VoicedSequence extends MidiSequence {
     Track track = tracks.get(voice); // voice==0 retrieves track1 etc. (because track0 is reserved)
     final int channel = voice;
     for (Note note : torrent) {
-      int pitch = Midi.clip7bit(note.tone().pitch); // + myScore.transpose valid range taken from MidiChannel.noteOn
+      int pitch = note.tone().pitch(); // + myScore.transpose valid range taken from MidiChannel.noteOn
       int vel = 64; // ??? myTorrent.myAttributes.velocity;
       track.add(createMidiEvent(new ShortMessage(ShortMessage.NOTE_ON, channel, pitch, vel), ticks));
       ticks += note.getTicks();
