@@ -203,7 +203,7 @@ public class AudioModel {
         final int ticks = entry.getKey();
         final Note note = entry.getValue().copy();
         noteList.addEntry(ticks, note, //
-            ticks * factor, new Note(note.tone(), note.getTicks() * factor));
+            ticks * factor, new Note(note.tone(), note.ticks() * factor));
       }
       noteLists.add(noteList);
     }
@@ -231,7 +231,7 @@ public class AudioModel {
               vel += ornament.velocity_delta;
           }
           // ---
-          final int log = playScore.division.log(noteEntry.prev_note.getTicks()); // 0 1 2 3 ...
+          final int log = playScore.division.log(noteEntry.prev_note.ticks()); // 0 1 2 3 ...
           vel += (log - maxDepth * 0.5) * duration * 0.015; //
           // ---
           vel += (maxDepth * 0.5 - playScore.division.depthAt(noteEntry.prev_ticks)) * division * 0.015; //
@@ -297,15 +297,15 @@ public class AudioModel {
             if (swingHelper.allClear(noteLists.get(voice).navigableSet.subSet(beg, beg + range))) {
               int delta = swingHelper.getRyhtmDelta(pos);
               noteEntry.next_ticks += swingLevel * delta;
-              noteEntry.next_note.setTicks(noteEntry.next_note.getTicks() - swingLevel * delta);
+              noteEntry.next_note.setTicks(noteEntry.next_note.ticks() - swingLevel * delta);
             }
           }
           { // check end
-            int pos = noteEntry.prev_ticks + noteEntry.prev_note.getTicks();
+            int pos = noteEntry.prev_ticks + noteEntry.prev_note.ticks();
             int beg = Math.floorDiv(pos, range) * range;
             if (swingHelper.allClear(noteLists.get(voice).navigableSet.subSet(beg, beg + range))) {
               int delta = swingHelper.getRyhtmDelta(pos);
-              noteEntry.next_note.setTicks(noteEntry.next_note.getTicks() + swingLevel * delta);
+              noteEntry.next_note.setTicks(noteEntry.next_note.ticks() + swingLevel * delta);
             }
           }
         }
@@ -354,9 +354,9 @@ public class AudioModel {
             Ornament ornament = scoreModel.myScore.voices.get(voice).shake.get(noteEntry.prev_ticks);
             if (playshake && ornament != null) {
               if (ornament.equals(Ornament.Fermata))
-                fermatas.union(new IntRange(noteEntry.next_ticks, noteEntry.next_ticks + noteEntry.next_note.getTicks()));
+                fermatas.union(new IntRange(noteEntry.next_ticks, noteEntry.next_ticks + noteEntry.next_note.ticks()));
               final int unit = ornament.getUnit(factor, scoreModel.myScore.quarter, scoreModel.myScore.atom);
-              if (canConvert(scoreModel.myScore, noteEntry.next_note.getTicks(), ornament))
+              if (canConvert(scoreModel.myScore, noteEntry.next_note.ticks(), ornament))
                 try {
                   // HeptatonicScale heptatonicScale = scoreModel.myScore.keySignature.diatonicScale();
                   // Hepta hepta = scoreModel.heptaCoverage.estimateDiatones(noteEntry.prev_ticks);
@@ -379,13 +379,13 @@ public class AudioModel {
       for (int voice : IntRange.positive(voices)) {
         Map<Integer, Torrent> map = playScore.voices.get(voice).navigableMap;
         for (NoteEntry noteEntry : noteLists.get(voice)) {
-          int log = scoreModel.myScore.division.log(noteEntry.prev_note.getTicks());
+          int log = scoreModel.myScore.division.log(noteEntry.prev_note.ticks());
           if (log <= staccatoDepth) {
             Torrent torrent = map.get(noteEntry.next_ticks);
             if (torrent.list.size() == 1) { // equivalent: no ornament installed. staccato leaves ornaments alone
               Note note = torrent.first();
-              note.setTicks(note.getTicks() - staccatoLevel * (log + 1));
-              note.setTicks(Math.max(1, note.getTicks()));
+              note.setTicks(note.ticks() - staccatoLevel * (log + 1));
+              note.setTicks(Math.max(1, note.ticks()));
             }
           }
         }

@@ -71,7 +71,7 @@ public class Super1Task extends InlayTask {
           final List<Note> list = torrent.list.subList(start, list_size);
           Note note0 = list.get(0);
           if ((ticks - offset) % modus_ticks == 0) {
-            int ticks1 = ticks + note0.getTicks();
+            int ticks1 = ticks + note0.ticks();
             int delta0 = list.get(1).tone().pitch() - note0.tone().pitch();
             Collection<Relation> collection = super1SetProjection.navigableMap.get(ticks1);
             if (collection != null)
@@ -81,7 +81,7 @@ public class Super1Task extends InlayTask {
                   if (relations != null) {
                     Torrent myInsert = PitchDeltaEncoder.relative(relations, scoreModel.myScore.keySignature.chromaticScale());
                     for (int index : IntRange.positive(myInsert.list.size()))
-                      myInsert.list.get(index).setTicks(list.get(index).getTicks());
+                      myInsert.list.get(index).setTicks(list.get(index).ticks());
                     // System.out.println(myInsert.myList);
                     for (int voice : IntRange.positive(scoreModel.myScore.voices())) {
                       int total_max = myFreeAt.get(voice);
@@ -109,7 +109,7 @@ public class Super1Task extends InlayTask {
                 }
               }
           }
-          offset += note0.getTicks();
+          offset += note0.ticks();
           if (anteOnly && ticks < offset)
             break;
         }
@@ -121,12 +121,12 @@ public class Super1Task extends InlayTask {
     List<Relation> relations = PitchDeltaEncoder.relative(pitch0, list);
     // no need to test the first one
     if (!super1SetProjection.navigableMap //
-        .get(ticks + list.get(0).getTicks()) //
+        .get(ticks + list.get(0).ticks()) //
         .contains(relations.get(0)))
       throw new RuntimeException();
     int index = 0;
     while (index < relations.size()) {
-      ticks += list.get(index).getTicks();
+      ticks += list.get(index).ticks();
       Relation relation = relations.get(index);
       Collection<Relation> collection = super1SetProjection.navigableMap.get(ticks);
       if (collection == null || !collection.contains(relation))
@@ -152,7 +152,7 @@ public class Super1Task extends InlayTask {
       int ticks = 0;
       for (Note note : torrent.list) {
         Note myNew = note.cloneTransposeByOctave(delta);
-        ticks += myNew.getTicks();
+        ticks += myNew.ticks();
         if (!pitchRange.isInside(myNew.tone().pitch()) || ticks_max < ticks)
           break;
         myClone.list.add(myNew);

@@ -84,7 +84,7 @@ class XmlDurationMap {
 
   public List<XmlNote> getList(int ticks, Note note, Color color) {
     List<XmlNote> list = new LinkedList<>();
-    int duration = note.getTicks();
+    int duration = note.ticks();
     XmlNote xmlNote = null;
     while (0 != duration) {
       Entry<Integer, XmlNote> entry = map.get(division.modMeasure(ticks)).lowerEntry(duration + 1);

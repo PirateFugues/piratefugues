@@ -25,7 +25,7 @@ public class TorrentEncoder {
       myPrev = myNote;
       // the bit shift by 5 means * 32 where 32 is larger than Flow.values().length
       if (duration)
-        encode = myNote.getTicks() << 5; // encode ticks, zero length as '0' should never happen
+        encode = myNote.ticks() << 5; // encode ticks, zero length as '0' should never happen
       ++count;
     }
     return new String(myChar);

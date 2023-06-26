@@ -17,14 +17,14 @@ class NoteList implements Iterable<NoteEntry> {
   public void addEntry(int prev_ticks, Note prev_note, int next_ticks, Note next_note) {
     list.add(new NoteEntry(prev_ticks, prev_note, next_ticks, next_note));
     navigableSet.add(prev_ticks);
-    navigableSet.add(prev_ticks + prev_note.getTicks());
+    navigableSet.add(prev_ticks + prev_note.ticks());
   }
 
   void assertConsistent() {
     int ticks = 0;
     for (NoteEntry noteEntry : this) {
       Integers.requireLessEquals(ticks, noteEntry.next_ticks);
-      ticks = noteEntry.next_ticks + noteEntry.next_note.getTicks();
+      ticks = noteEntry.next_ticks + noteEntry.next_note.ticks();
     }
   }
 

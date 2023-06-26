@@ -49,7 +49,7 @@ public enum Timescale {
 
   private static Torrent pack(final Torrent myTorrent, final int gcd) {
     for (Note myNote : myTorrent)
-      myNote.setTicks(myNote.getTicks() / gcd);
+      myNote.setTicks(myNote.ticks() / gcd);
     return myTorrent;
   }
 
@@ -90,7 +90,7 @@ public enum Timescale {
 
   private static Torrent stretch(final Torrent myTorrent, final int gcd) {
     for (Note myNote : myTorrent)
-      myNote.setTicks(myNote.getTicks() * gcd);
+      myNote.setTicks(myNote.ticks() * gcd);
     return myTorrent;
   }
 

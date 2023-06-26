@@ -123,7 +123,7 @@ class TangentsEvolution {
                   for (Note myNote : myDstTorrent.list) {
                     if (cmp < myList.size()) {
                       Note myRef = myList.get(cmp);
-                      if (myRef.tone().ivory().equals(myNote.tone().ivory()) && myRef.getTicks() == myNote.getTicks()) {
+                      if (myRef.tone().ivory().equals(myNote.tone().ivory()) && myRef.ticks() == myNote.ticks()) {
                         // void
                       } else
                         break;

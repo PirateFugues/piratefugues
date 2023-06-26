@@ -471,12 +471,11 @@ public class ScoreModel {
     // ScoreClipboard.global.myText.getContent(beg, myScore.text);
     // fireChange(beg, myScoreArray.ticks); // TODO TPF needs care
   }
-  
+
   private static final void transposeChords(Map<Integer, Triad> dst, Map<Integer, Triad> src, int delta) {
     src.entrySet().stream() //
         .forEach(entry -> dst.put(entry.getKey(), entry.getValue().transposed(delta)));
   }
-
 
   public void transpose(int beg, int end, int delta, boolean diatonic) {
     Collection<Note> collection = new LinkedList<>();

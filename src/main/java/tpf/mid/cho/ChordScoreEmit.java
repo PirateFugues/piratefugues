@@ -136,8 +136,8 @@ public class ChordScoreEmit {
         Torrent torrent = entry.getValue();
         final int vel = velocity == null ? torrent.attributes.velocity : velocity;
         for (Note note : torrent) {
-          chordScore.put(ticks, note.getTicks(), EnumSet.of(note.tone().natur()), vel);
-          ticks += note.getTicks();
+          chordScore.put(ticks, note.ticks(), EnumSet.of(note.tone().natur()), vel);
+          ticks += note.ticks();
         }
       }
     return chordScore.getScore();

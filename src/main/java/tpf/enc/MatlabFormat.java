@@ -56,7 +56,7 @@ class MatlabFormat extends AbstractFormat implements DiatonicPrecision {
           myScoreEntry.ticks(), //
           myNote.tone().pitch(), //
           myNote.tone().diatoneAlter().alter().delta(), //
-          myNote.getTicks()));
+          myNote.ticks()));
     }
     printStream.println("];");
     // ---

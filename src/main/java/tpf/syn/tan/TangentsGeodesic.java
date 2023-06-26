@@ -22,11 +22,11 @@ public class TangentsGeodesic {
 
   public void extendAt(InlayBuffer inlayBuffer, Tangents tangents, TangentsBundle tangentsBundle, boolean glueRight) {
     Note last = voice.getEntryOver(mouse_ticks - 1).getValue().last();
-    final int ticks = mouse_ticks - last.getTicks();
+    final int ticks = mouse_ticks - last.ticks();
     // ---
     final Note note = voice.getNote(ticks, true);
     final Entry<Integer, Torrent> next = voice.navigableMap.higherEntry(ticks);
-    final Integer maxWidth = next == null ? null : next.getKey() - ticks - note.getTicks();
+    final Integer maxWidth = next == null ? null : next.getKey() - ticks - note.ticks();
     for (TangentsScore tangentsScore : tangentsBundle.collection)
       for (Torrent torrent : tangentsScore.solutionSet(tangents, myScore.division, note, myScore.keySignature, maxWidth)) {
         boolean myBoolean = true;

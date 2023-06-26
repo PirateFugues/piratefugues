@@ -85,7 +85,7 @@ public abstract class AbstractBeam {
     double line_width = renderAttributes.stemLineWidth();
     int quarter = renderAttributes.quarter;
     // ---
-    HeadType headType = HeadType.of(note.getTicks(), quarter);
+    HeadType headType = HeadType.of(note.ticks(), quarter);
     Point2D point = renderAttributes.getNoteCenter(ticks, note);
     double cix_offset = stemOffsetX(headType);
     if (renderAttributes.stem.equals(Stem.UP))
@@ -103,7 +103,7 @@ public abstract class AbstractBeam {
       graphics.fill(rectangle2D);
     }
     // ---
-    final int flags = getFlags(note.getTicks());
+    final int flags = getFlags(note.ticks());
     if (0 < flags) {
       renderAttributes.ticks = ticks;
       renderAttributes.note = note;
@@ -122,7 +122,7 @@ public abstract class AbstractBeam {
   }
 
   final void drawDuration(Graphics2D graphics, int ticks, Note note) { // indicate note duration with box
-    if (1 < note.getTicks()) {
+    if (1 < note.ticks()) {
       int ivory_unit = renderAttributes.ivory_unit;
       int ticks_unit = renderAttributes.ticks_unit;
       graphics.setColor(renderAttributes.color);
@@ -130,7 +130,7 @@ public abstract class AbstractBeam {
       graphics.draw3DRect( //
           (int) Math.round(point.getX() + ticks_unit * 0.66666666666), //
           (int) Math.round(point.getY() - ivory_unit * 0.5), //
-          (int) Math.round((note.getTicks() - 1.5) * ticks_unit), //
+          (int) Math.round((note.ticks() - 1.5) * ticks_unit), //
           ivory_unit - 1, true);
     }
   }

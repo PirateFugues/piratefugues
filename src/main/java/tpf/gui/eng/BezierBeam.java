@@ -43,7 +43,7 @@ final class BezierBeam extends PrintedBeam {
     for (Note note : list) {
       doman.add(cix_offset + ticks * ticks_unit);
       curve.add(renderAttributes.locationY(note.tone().ivory().ivory()) - stem_height);
-      ticks += note.getTicks();
+      ticks += note.ticks();
     }
     int samples = (doman.size() - 1) * insert + 1;
     doman = BezierBeam.curve(doman, samples);
@@ -56,7 +56,7 @@ final class BezierBeam extends PrintedBeam {
       for (Note note : list) {
         int target = ivory_zero - (note.tone().ivory().ivory() * ivory_unit + stem_height);
         shift = Math.max(shift, (int) (Math.round(curve.get(index)) - target) * sign);
-        ticks += note.getTicks();
+        ticks += note.ticks();
         index += insert;
       }
       List<Double> curveNew = new LinkedList<>();
@@ -65,7 +65,7 @@ final class BezierBeam extends PrintedBeam {
       curve = curveNew;
     }
     // ---
-    int myFirst_ticks = list.get(0).getTicks();
+    int myFirst_ticks = list.get(0).ticks();
     int flags = getFlags(myFirst_ticks);
     // ---
     final double unit = reasonableBeamHeight(flags);
@@ -83,7 +83,7 @@ final class BezierBeam extends PrintedBeam {
     int count = 0;
     for (Note note : list) {
       myTips[count] = (int) Math.round(curve.get(index));
-      ticks += note.getTicks();
+      ticks += note.ticks();
       index += insert;
       ++count;
     }

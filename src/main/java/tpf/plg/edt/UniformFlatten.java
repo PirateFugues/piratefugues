@@ -21,7 +21,7 @@ public class UniformFlatten implements Consumer<Voice> {
       int ticks = entry.getKey();
       for (Note note : entry.getValue()) {
         voiceBuffer.put(note, false, ticks);
-        ticks += note.getTicks();
+        ticks += note.ticks();
       }
     }
     return voiceBuffer.getVoice(); // clef ? etc.

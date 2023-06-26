@@ -159,7 +159,7 @@ public class EditorHeaderRow extends HooksHeaderRow {
         if (scoreEntry.voice() == voice) {
           final int value = scoreEntryProjection.getInteger(scoreEntry);
           final String string = "" + value;
-          final int ticks = atNotes ? map.get(scoreEntry.ticks()).getTicks() : 1;
+          final int ticks = atNotes ? map.get(scoreEntry.ticks()).ticks() : 1;
           final int width = Math.min(Math.max(ticks_unit, fontMetrics.stringWidth(string) + 1), ticks * ticks_unit);
           final int ticks_offset = scoreEntry.ticks() * ticks_unit;
           Shape shape = new Rectangle(ticks_offset, 0, width, height);

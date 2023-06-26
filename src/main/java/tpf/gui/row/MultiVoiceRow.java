@@ -353,17 +353,17 @@ public abstract class MultiVoiceRow extends StaffRow {
             int upr = Math.min(-stem.signature() * stemHeight, -ovr);
             addShape(ShapeType.NOTE, note, new ScoreEntry(ticks, _voice), //
                 new Rectangle2D.Double(ticks * ticks_unit, point.getY() + upr * ivory_unit, //
-                    note.getTicks() * ticks_unit, ivory_unit * (stemHeight + ovr)));
+                    note.ticks() * ticks_unit, ivory_unit * (stemHeight + ovr)));
             if (1 == voiceModelList.size()) // does not yield
               addShape(ShapeType.NOTE_SINGLE, note, new ScoreEntry(ticks, _voice), //
                   new Rectangle2D.Double(ticks * ticks_unit, 0, //
-                      note.getTicks() * ticks_unit, height));
+                      note.ticks() * ticks_unit, height));
           }
           {
             Ornament ornament = voice.shake.get(ticks);
             if (ornament != null) {
               renderAttributes.ornament = ornament;
-              renderAttributes.ornament_canConvert = AudioModel.canConvertOriginal(score, note.getTicks(), ornament);
+              renderAttributes.ornament_canConvert = AudioModel.canConvertOriginal(score, note.ticks(), ornament);
               // final int unit = myOrnament.getUnit(AudioModel.factor, myScore);
               // myRenderAttributes.myOrnament_canConvert = myOrnament.canConvert(myNote.ticks * AudioModel.factor, unit);
               Shape shape = abstractRender.paintOrnament(graphics, renderAttributes);
@@ -375,8 +375,8 @@ public abstract class MultiVoiceRow extends StaffRow {
           boolean myBoolean = false;
           if (lowerEntry != null) {
             Note prev = lowerEntry.getValue().get(lowerEntry.getValue().size() - 1);
-            myBoolean = groupMap.containsKey(note.getTicks()) && groupMap.containsKey(prev.getTicks())
-                && groupMap.get(note.getTicks()).equals(groupMap.get(prev.getTicks()));
+            myBoolean = groupMap.containsKey(note.ticks()) && groupMap.containsKey(prev.ticks())
+                && groupMap.get(note.ticks()).equals(groupMap.get(prev.ticks()));
             if (myBoolean)
               lowerEntry.getValue().add(note);
           }
@@ -441,21 +441,21 @@ public abstract class MultiVoiceRow extends StaffRow {
         final int ivory = note.tone().ivory().ivory();
         bivariateMap.put(ticks_local, ivory, //
             bivariateMap.containsKey(ticks_local, ivory) ? //
-                Math.min(bivariateMap.get(ticks_local, ivory), note.getTicks()) : note.getTicks());
+                Math.min(bivariateMap.get(ticks_local, ivory), note.ticks()) : note.ticks());
         ScoreEntry scoreEntry = new ScoreEntry(ticks + ticks_local, ivory);
         if (myBlock.add(scoreEntry)) {
           // TODO TPF reuse ModernRender.protected_paintHead
           Point point = getPoint(ticks + ticks_local, ivory);
           // Polygon myPolygon = ModernRender.getHeadPolygon(ivory_unit - 1, myPoint.x, myPoint.y);
           Path2D path2D = ModernRender.getHeadPath(ivory_unit - 1, point.x, point.y);
-          if (note.getTicks() < quarter * 2)
+          if (note.ticks() < quarter * 2)
             // myGraphics.fillPolygon(myPolygon);
             graphics.fill(path2D);
           else
             // myGraphics.drawPolygon(myPolygon);
             graphics.draw(path2D);
         }
-        ticks_local += note.getTicks();
+        ticks_local += note.ticks();
         navigableSet.add(ticks_local);
       }
     }

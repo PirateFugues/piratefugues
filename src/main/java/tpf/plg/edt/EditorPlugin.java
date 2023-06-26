@@ -307,7 +307,7 @@ public class EditorPlugin extends ScorePlugin {
       {
         ChromaticScale chromaticScale = scoreModel.myScore.keySignature.chromaticScale();
         JMenuItem jMenuItem = new JMenuItem("to chromatic scale " + chromaticScale.map().values());
-        jMenuItem.addActionListener(actionEvent -> applyNoteMap(myNote -> new Note(chromaticScale.getTone(myNote.tone().pitch()), myNote.getTicks()), beg, end));
+        jMenuItem.addActionListener(actionEvent -> applyNoteMap(myNote -> new Note(chromaticScale.getTone(myNote.tone().pitch()), myNote.ticks()), beg, end));
         jMenu.add(jMenuItem);
       }
       {

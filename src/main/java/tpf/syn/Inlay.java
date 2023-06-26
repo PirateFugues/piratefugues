@@ -99,9 +99,9 @@ public abstract class Inlay {
       int ticks = offset;
       for (Note note : torrent) {
         variations.get(ticks).add(Relation.live(note.tone().pitch()));
-        for (NavigableSet<Relation> set : variations.subMap(ticks + 1, ticks + note.getTicks()).values())
+        for (NavigableSet<Relation> set : variations.subMap(ticks + 1, ticks + note.ticks()).values())
           set.add(Relation.hold(note.tone().pitch()));
-        ticks += note.getTicks();
+        ticks += note.ticks();
       }
       for (NavigableSet<Relation> set : variations.tailMap(ticks).values())
         set.add(Relation.nada); // per set only add once

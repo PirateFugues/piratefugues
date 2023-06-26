@@ -24,8 +24,8 @@ public class VoiceBuffer {
       if (!noteTie.tone().equals(note.tone()))
         throw new RuntimeException("tie pitch mismatch: " + noteTie.tone() + " vs. " + note.tone());
       Entry<Integer, Torrent> myEntry = voice.navigableMap.lowerEntry(ticks + 1);
-      myEntry.getValue().last().setTicks(myEntry.getValue().last().getTicks() + note.getTicks());
-      myTicks += note.getTicks();
+      myEntry.getValue().last().setTicks(myEntry.getValue().last().ticks() + note.ticks());
+      myTicks += note.ticks();
     }
     noteTie = tie ? note : null;
   }
@@ -77,7 +77,7 @@ public class VoiceBuffer {
       throw new RuntimeException("note overlap, insert " + note + " at " + ticks + " but voice ends at " + prev);
     Entry<Integer, Torrent> myEntry = voice.navigableMap.lowerEntry(ticks + 1);
     myEntry.getValue().list.add(note);
-    myTicks += note.getTicks();
+    myTicks += note.ticks();
   }
 
   public boolean canAppendAt(int ticks) {

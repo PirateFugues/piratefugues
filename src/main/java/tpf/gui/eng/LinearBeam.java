@@ -42,17 +42,17 @@ final class LinearBeam extends PrintedBeam {
       double location = 0;
       for (Note note : myList) {
         ivory_mean += note.tone().ivory().ivory();
-        location += note.getTicks();
+        location += note.ticks();
       }
       ivory_mean /= myList.size();
       location *= -0.5;
       // ---
       double total = 0;
       for (Note note : myList) {
-        double weight = location + note.getTicks() * 0.5;
+        double weight = location + note.ticks() * 0.5;
         inclination += (note.tone().ivory().ivory() - ivory_mean) * weight;
         total += weight * weight;
-        location += note.getTicks();
+        location += note.ticks();
       }
       inclination *= ivory_unit / total;
       inclination *= slope_damping;
@@ -62,12 +62,12 @@ final class LinearBeam extends PrintedBeam {
     int ticks = 0;
     for (Note note : myList) {
       shift_max = Math.max(shift_max, (note.tone().ivory().ivory() * ivory_unit + stem_height - inclination * ticks) * stem.signature());
-      ticks += note.getTicks();
+      ticks += note.ticks();
     }
-    int ticks_last = ticks - myList.get(myList.size() - 1).getTicks();
+    int ticks_last = ticks - myList.get(myList.size() - 1).ticks();
     int offset = (int) Math.round(shift_max * stem.signature());
     // --- draw bars
-    int flags = getFlags(myList.get(0).getTicks());
+    int flags = getFlags(myList.get(0).ticks());
     double unit = reasonableBeamHeight(flags);
     // ---
     setPaint(graphics, flags, unit, //
@@ -80,7 +80,7 @@ final class LinearBeam extends PrintedBeam {
     int count = 0;
     for (Note note : myList) {
       myTips[count] = (int) Math.round(ivory_zero - offset - inclination * ticks);
-      ticks += note.getTicks();
+      ticks += note.ticks();
       ++count;
     }
     // ---

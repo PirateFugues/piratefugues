@@ -31,7 +31,7 @@ public class OrnamentMatcher extends ItemMatcher {
           Note note = voice.getNote(ticks, true);
           if (note != null) {
             String string = "m" + (ticks / score.division.measure);
-            reportMatch(new ScoreEntry(ticks, _voice), string, new IntRange(ticks, ticks + note.getTicks()));
+            reportMatch(new ScoreEntry(ticks, _voice), string, new IntRange(ticks, ticks + note.ticks()));
           }
         }
       }

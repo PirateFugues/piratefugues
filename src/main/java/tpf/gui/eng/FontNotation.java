@@ -86,7 +86,7 @@ final class FontRender extends AbstractRender {
     Font prev = graphics.getFont();
     graphics.setFont(font);
     // ---
-    HeadType headType = HeadType.of(note.getTicks(), quarter);
+    HeadType headType = HeadType.of(note.ticks(), quarter);
     double pix = point.getX() - 0.5 * headBounds.get(headType).getWidth();
     graphics.drawString(noteMap.get(headType), (float) pix, (float) point.getY());
     // ---

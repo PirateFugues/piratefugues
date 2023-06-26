@@ -331,15 +331,15 @@ public abstract class TorrentRow extends MultiVoiceRow {
             switch (scoreModel.displayConfiguration.noteEditor) {
             case ORNAMENT:
               voiceModel.installOrnament(ticks);
-              scoreModel.audioModel.ensureSelected(ticks, ticks + ((Note) shapeObject.object).getTicks());
+              scoreModel.audioModel.ensureSelected(ticks, ticks + ((Note) shapeObject.object).ticks());
               break;
             case DYNAMICS:
               voiceModel.installDynamics(ticks);
-              scoreModel.audioModel.ensureSelected(ticks, ticks + ((Note) shapeObject.object).getTicks());
+              scoreModel.audioModel.ensureSelected(ticks, ticks + ((Note) shapeObject.object).ticks());
               break;
             case LYRICS:
               scoreModel.frameGroup.stringInputs.get(voice).setQueryAt(ticks);
-              scoreModel.audioModel.ensureSelected(ticks, ticks + ((Note) shapeObject.object).getTicks());
+              scoreModel.audioModel.ensureSelected(ticks, ticks + ((Note) shapeObject.object).ticks());
               break;
             default:
               break;
@@ -427,7 +427,7 @@ public abstract class TorrentRow extends MultiVoiceRow {
         }
         if (myBoolean) {
           int ticks = Math.max(0, mouse_ticks - beg) + 1;
-          if (notePressed.getTicks() != ticks) {
+          if (notePressed.ticks() != ticks) {
             voiceModelPressed.cursor_ticks = mouse_ticks + 1;
             notePressed.setTicks(ticks);
             lastTicks = ticks;
@@ -467,7 +467,7 @@ public abstract class TorrentRow extends MultiVoiceRow {
             voiceModelPressed.voice.channel); // previously getFirstVoiceModel()
         // ---
         int beg = getTicksFromPoint(mousePressed);
-        int end = beg + notePressed.getTicks();
+        int end = beg + notePressed.ticks();
         voiceModelPressed.cursor_ticks = end;
         // ---
         scoreModel.audioModel.ensureSelected(beg, end);
@@ -502,13 +502,13 @@ public abstract class TorrentRow extends MultiVoiceRow {
         Entry<Integer, Torrent> entry = voiceModel.voice.navigableMap.lowerEntry(ticks + 1);
         int end = entry.getKey() + entry.getValue().ticks();
         if (wheelRotation == 1) {
-          if (1 < note.getTicks()) {
-            note.setTicks(note.getTicks() - 1);
+          if (1 < note.ticks()) {
+            note.setTicks(note.ticks() - 1);
             scoreModel.fireChange(ticks, end);
           }
         } else // wheelRotation == -1
         if (0 < voiceModel.voice.freeAt(end)) {
-          note.setTicks(note.getTicks() + 1);
+          note.setTicks(note.ticks() + 1);
           scoreModel.fireChange(ticks, end + 1);
         }
       }

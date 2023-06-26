@@ -134,8 +134,8 @@ public final class ScoreMacroRow extends TickedRow {
           graphics.fill(new Rectangle2D.Double( //
               pix, piy - 1, width, pitchSystem.ivory_unit + 2));
           graphics.fill(new Rectangle2D.Double( //
-              pix, piy, note.getTicks() * ticks_unit, pitchSystem.ivory_unit));
-          ticks += note.getTicks();
+              pix, piy, note.ticks() * ticks_unit, pitchSystem.ivory_unit));
+          ticks += note.ticks();
         }
       }
     // END: draw notes

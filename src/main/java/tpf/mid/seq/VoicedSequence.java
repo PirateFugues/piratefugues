@@ -36,7 +36,7 @@ public class VoicedSequence extends MidiSequence {
       int pitch = note.tone().pitch(); // + myScore.transpose valid range taken from MidiChannel.noteOn
       int vel = 64; // ??? myTorrent.myAttributes.velocity;
       track.add(createMidiEvent(new ShortMessage(ShortMessage.NOTE_ON, channel, pitch, vel), ticks));
-      ticks += note.getTicks();
+      ticks += note.ticks();
       track.add(noteOffEvent(channel, pitch, vel, ticks));
     }
   }

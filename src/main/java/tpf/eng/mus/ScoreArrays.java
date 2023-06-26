@@ -50,7 +50,7 @@ public enum ScoreArrays {
         torrent.list.add(note);
       } else //
       if (note != null)
-        note.setTicks(note.getTicks() + 1);
+        note.setTicks(note.ticks() + 1);
       else
         throw new RuntimeException("torrent extraction must start on begin of note");
     }
@@ -65,7 +65,7 @@ public enum ScoreArrays {
         int ticks = entry.getKey();
         for (Note note : entry.getValue().list) {
           navigableSet.add(ticks);
-          ticks += note.getTicks();
+          ticks += note.ticks();
         }
         navigableSet.add(ticks);
       }

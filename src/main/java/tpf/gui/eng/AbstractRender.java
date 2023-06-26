@@ -52,7 +52,7 @@ public abstract class AbstractRender {
     Shape shape = protected_paintHead(graphics, renderAttributes);
     {
       int whole = quarter * 4;
-      Scalar fraction = RationalScalar.of(note.getTicks(), whole);
+      Scalar fraction = RationalScalar.of(note.ticks(), whole);
       double pfy = point.getY() + (1 - stem.signature() * 3) * ivory_unit;
       graphics.setColor(renderAttributes.colorDarker);
       int num = Numerator.intValueExact(fraction);
@@ -62,9 +62,9 @@ public abstract class AbstractRender {
             (float) (point.getX() + ivory_unit * 2), //
             (float) (point.getY() + end - 1));
       } else //
-      if (1 < num && 2 * whole != note.getTicks())
+      if (1 < num && 2 * whole != note.ticks())
         graphics.drawString(fraction.toString(), //
-            (float) (point.getX() + (note.getTicks() - 3) * renderAttributes.ticks_unit / 2), //
+            (float) (point.getX() + (note.ticks() - 3) * renderAttributes.ticks_unit / 2), //
             (float) (pfy));
     }
     return shape;

@@ -28,7 +28,7 @@ class MutualFlatten implements Consumer<Voice> {
       VoiceBuffer voiceBuffer = map.get(attributes);
       for (Note note : torrent) {
         voiceBuffer.put(note, false, ticks);
-        ticks += note.getTicks();
+        ticks += note.ticks();
       }
     }
     voice.navigableMap.clear();

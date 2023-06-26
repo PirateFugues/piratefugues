@@ -60,7 +60,7 @@ class KernColumn {
               scoreBuffer.untie(voice_offset + voice);
               scoreBuffer.put(note, tie, ticks, voice_offset + voice);
             }
-            uniqueValue.set(note.getTicks());
+            uniqueValue.set(note.ticks());
           }
           if (KernMeta.containsRest(string)) {
             uniqueValue.set(KernMeta.getTicks(string, basis));

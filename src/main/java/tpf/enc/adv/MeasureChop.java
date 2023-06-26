@@ -45,7 +45,7 @@ class MeasureChop {
       Color color = myAttributes.isAppended() ? HuePalette.LUMA.getColor(myAttributes.getIndex()) : Color.gray; // darker()
       for (Note myNote : myEntry.getValue()) {
         myList.addAll(noteDurations.getList(ticks, myNote, color));
-        ticks += myNote.getTicks();
+        ticks += myNote.ticks();
       }
     }
     int delta = total - ticks;

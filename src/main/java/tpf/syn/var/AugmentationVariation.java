@@ -27,7 +27,7 @@ class AugmentationVariation implements AbstractVariation {
     Collection<Torrent> collection = new LinkedList<>();
     Torrent clone = torrent.cloneTorrent(); // ??? implement explicitly
     for (Note note : clone)
-      note.setTicks(Math.max(1, Scalars.intValueExact(fraction.multiply(RealScalar.of(note.getTicks())))));
+      note.setTicks(Math.max(1, Scalars.intValueExact(fraction.multiply(RealScalar.of(note.ticks())))));
     collection.add(clone);
     return collection.stream();
   }

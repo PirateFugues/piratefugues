@@ -57,7 +57,7 @@ public class ScoreMerge { // TODO TPF please document
               System.out.println(toString());
               throw new RuntimeException("pitch has changed: " + pitch + " != " + note.tone().pitch());
             }
-            note.setTicks(note.getTicks() + 1);
+            note.setTicks(note.ticks() + 1);
           }
         } else {
           if (!myBoolean) {

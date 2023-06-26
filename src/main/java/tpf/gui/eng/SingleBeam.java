@@ -15,7 +15,7 @@ class SingleBeam extends AbstractBeam {
   protected void drawDuration(Graphics2D graphics, int ticks, List<Note> list) {
     for (Note note : list) {
       drawDuration(graphics, ticks, note);
-      ticks += note.getTicks();
+      ticks += note.ticks();
     }
   }
 
@@ -23,7 +23,7 @@ class SingleBeam extends AbstractBeam {
   protected void drawFlagBeamStem(Graphics2D graphics, int ticks, List<Note> list) {
     for (Note note : list) {
       drawFlagStem(graphics, ticks, note);
-      ticks += note.getTicks();
+      ticks += note.ticks();
     }
   }
 }

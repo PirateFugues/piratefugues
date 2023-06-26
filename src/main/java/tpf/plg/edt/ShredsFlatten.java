@@ -27,7 +27,7 @@ public class ShredsFlatten implements Consumer<Voice> {
         Torrent torrent = new Torrent(attributes);
         torrent.list.add(note);
         map.put(ticks, torrent);
-        ticks += note.getTicks();
+        ticks += note.ticks();
       }
     }
     voice.navigableMap.clear();

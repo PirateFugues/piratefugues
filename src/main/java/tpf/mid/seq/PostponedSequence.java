@@ -80,7 +80,7 @@ public class PostponedSequence extends MidiSequence {
         Map<Integer, Set<Integer>> map = holdKill.get(channel);
         Map<Integer, NavigableSet<Integer>> myOff = noteOff.get(channel);
         for (Note note : torrent) {
-          ticks += note.getTicks();
+          ticks += note.ticks();
           if (!(map.containsKey(ticks) && map.get(ticks).contains(note.tone().pitch()))) { // NOTE_OFF is allowed here
             if (!myOff.containsKey(note.tone().pitch()))
               myOff.put(note.tone().pitch(), new TreeSet<>());
@@ -104,7 +104,7 @@ public class PostponedSequence extends MidiSequence {
       track.add(createMidiEvent(new ShortMessage(ShortMessage.NOTE_ON, channel, pitch, vel), //
           ticks)); // into track of voice
       track0.add(noteOffEvent(channel, pitch, vel, noteOff.get(channel).get(note.tone().pitch()).higher(ticks))); // into track 0
-      ticks += note.getTicks();
+      ticks += note.ticks();
     }
   }
 }

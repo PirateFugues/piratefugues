@@ -152,7 +152,7 @@ public class Score extends VoiceScore {
         if (note == null)
           break;
         torrent.list.add(note.copy());
-        ticks += note.getTicks();
+        ticks += note.ticks();
       }
       if (Voice.MOTIF_LENGTH_MIN <= torrent.list.size())
         repertoire.append(scoreEntry, torrent);

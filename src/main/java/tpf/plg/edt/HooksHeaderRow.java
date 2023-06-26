@@ -173,13 +173,13 @@ public class HooksHeaderRow extends StaffHeaderRow {
     { // add scale up
       Torrent torrent = new Torrent();
       for (int delta = 1; delta <= 7; ++delta)
-        torrent.list.add(score.keySignature.diatonicScale().getNoteFromIvory(myNote.tone().ivory().ivory() + delta, myNote.getTicks()));
+        torrent.list.add(score.keySignature.diatonicScale().getNoteFromIvory(myNote.tone().ivory().ivory() + delta, myNote.ticks()));
       inlayBuffer.add(torrent.cloneUntil(end));
     }
     { // add scale down
       Torrent torrent = new Torrent();
       for (int delta = 1; delta <= 7; ++delta)
-        torrent.list.add(score.keySignature.diatonicScale().getNoteFromIvory(myNote.tone().ivory().ivory() - delta, myNote.getTicks()));
+        torrent.list.add(score.keySignature.diatonicScale().getNoteFromIvory(myNote.tone().ivory().ivory() - delta, myNote.ticks()));
       inlayBuffer.add(torrent.cloneUntil(end));
     }
     if (!inlayBuffer.isEmpty()) {

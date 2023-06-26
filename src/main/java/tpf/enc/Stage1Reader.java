@@ -116,10 +116,10 @@ class Stage1Reader extends StageReader {
                 ++voice_offset;
               } else {
                 note = MusedataNoteFormat.INSTANCE.parseNote(string.substring(0, 7));
-                ticks_prev = note.getTicks();
+                ticks_prev = note.ticks();
                 voice_offset = 0;
               }
-              note.setTicks(note.getTicks() * (score.measure() / measure));
+              note.setTicks(note.ticks() * (score.measure() / measure));
               // note.setTone(note.tone().transposeByOctaves(-4));
               boolean tie = 7 < string.length() && string.charAt(7) == '-';
               try {

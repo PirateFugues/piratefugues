@@ -95,8 +95,8 @@ public class IvoryMacroRow extends TickedRow {
         Color color = scoreModel.displayConfiguration.getColor(attributes, .8, 1, 192 / 255.);
         graphics.setColor(color);
         // myGraphics.fillRect(pix, piy - 1, pix, piy + 1);
-        graphics.fillRect(pix, piy, note.getTicks() * ticks_unit, pitch_unit);
-        ticks += note.getTicks();
+        graphics.fillRect(pix, piy, note.ticks() * ticks_unit, pitch_unit);
+        ticks += note.ticks();
       }
       if (torrent.attributes.isAppended())
         try {

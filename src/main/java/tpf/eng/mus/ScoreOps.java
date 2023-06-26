@@ -56,7 +56,7 @@ public class ScoreOps {
         int ticks = entry.getKey();
         for (Note note : entry.getValue().list) {
           navigableMap.put(new ScoreEntry(ticks, _voice), note);
-          ticks += note.getTicks();
+          ticks += note.ticks();
         }
       }
       ++_voice;

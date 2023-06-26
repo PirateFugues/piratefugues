@@ -81,7 +81,7 @@ public class TangentsScore {
               Scalar myModus = RationalScalar.of(modus * division.measure, score.measure());
               if (IntegerQ.of(myModus) && score.division.depthAt(ticks) == division.depthAt(Scalars.intValueExact(myModus))) {
                 Note note = next.getValue();
-                Scalar myDurat = RationalScalar.of(note.getTicks() * division.measure, score.measure());
+                Scalar myDurat = RationalScalar.of(note.ticks() * division.measure, score.measure());
                 if (IntegerQ.of(myDurat)) {
                   note = keySignature.diatonicScale().projectNote(note); // used to be myScore.myKeyS...
                   note.setTicks(Scalars.intValueExact(myDurat));

@@ -90,7 +90,7 @@ public final class InlayRow extends MultiVoiceRow {
           for (Note note : torrent) {
             int piy = ivory_zero - ivory_unit * note.tone().ivory().ivory();
             int pix = ticks * ticks_unit;
-            ticks += note.getTicks();
+            ticks += note.ticks();
             int pjx = ticks * ticks_unit;
             int lev = 2 * ivory_unit;
             list2.append(Tensors.vector(pix, piy - lev));

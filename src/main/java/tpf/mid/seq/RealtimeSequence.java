@@ -30,7 +30,7 @@ public class RealtimeSequence extends MidiSequence {
     for (Note note : torrent) {
       int pitch = note.tone().pitch(); // + myScore.transpose valid range taken from MidiChannel.noteOn
       track.add(createMidiEvent(new ShortMessage(ShortMessage.NOTE_ON, channel, pitch, vel), ticks)); // into track of voice
-      ticks += note.getTicks();
+      ticks += note.ticks();
       track0.add(noteOffEvent(channel, pitch, vel, ticks)); // into track 0
     }
   }

@@ -58,7 +58,7 @@ public class ModernRender extends CoreRender {
         renderAttributes.measureLineWidth(); // reuse is sort of an abuse
     // ---
     Path2D path2D = getHeadPath(ivory_unit, point.getX(), point.getY());
-    if (note.getTicks() < quarter * 2)
+    if (note.ticks() < quarter * 2)
       graphics.fill(path2D);
     else {
       Stroke stroke = graphics.getStroke();
@@ -69,7 +69,7 @@ public class ModernRender extends CoreRender {
     }
     // ---
     int whole = quarter * 4;
-    if (2 * whole <= note.getTicks()) { // breve
+    if (2 * whole <= note.ticks()) { // breve
       double notedx = ivory_unit * fac[0];
       {
         Rectangle2D rectangle2D = new Rectangle2D.Double( //

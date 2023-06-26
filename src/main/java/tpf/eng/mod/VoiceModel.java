@@ -86,7 +86,7 @@ public class VoiceModel {
         Note myNote = new Note(scoreModel.myScore.keySignature.chromaticScale().getTone(pitch), ticks);
         installNote(cursor_ticks, myNote);
         // previously null, null. true
-        scoreModel.fireChange(cursor_ticks, cursor_ticks + myNote.getTicks()); // previously used to pass mouse_ticks
+        scoreModel.fireChange(cursor_ticks, cursor_ticks + myNote.ticks()); // previously used to pass mouse_ticks
       }
     }
 
@@ -136,9 +136,9 @@ public class VoiceModel {
       myTorrent.list.add(myNote);
       Integer myInteger = voice.navigableMap.higherKey(ticks);
       if (myInteger != null)
-        myNote.setTicks(Math.min(myNote.getTicks(), myInteger - ticks));
+        myNote.setTicks(Math.min(myNote.ticks(), myInteger - ticks));
       voice.navigableMap.put(ticks, myTorrent);
-      cursor_ticks = ticks + myNote.getTicks();
+      cursor_ticks = ticks + myNote.ticks();
       // fireChange(ticks, ticks + myNote.ticks, false);
       scoreModel.requestTickedRepaint();
       return true;
@@ -166,9 +166,9 @@ public class VoiceModel {
       Torrent myTorrent = myEntry.getValue();
       myTorrent.list = myTorrent.list.subList(index + 1, myTorrent.list.size());
       if (0 < myTorrent.list.size())
-        voice.navigableMap.put(offset + myNote.getTicks(), myTorrent);
+        voice.navigableMap.put(offset + myNote.ticks(), myTorrent);
       // ---
-      scoreModel.fireChange(offset, offset + myNote.getTicks());
+      scoreModel.fireChange(offset, offset + myNote.ticks());
     }
   }
 
@@ -191,7 +191,7 @@ public class VoiceModel {
           @Override
           public void run() {
             try {
-              long myLong = SI.MILLISECONDS.longValue(scoreModel.myScore.seconds(myNote.getTicks()));
+              long myLong = SI.MILLISECONDS.longValue(scoreModel.myScore.seconds(myNote.ticks()));
               Thread.sleep(Math.min(myLong, 800));
             } catch (Exception exception) {
               exception.printStackTrace();

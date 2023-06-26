@@ -15,10 +15,10 @@ import eng.Note;
 public final class Tangents {
   static Tangents createFrom(Division division, int modus, Note prev, Note note) {
     Scalar location = RationalScalar.of(modus, division.measure);
-    Scalar ticks_post = RationalScalar.of(note.getTicks(), division.measure);
+    Scalar ticks_post = RationalScalar.of(note.ticks(), division.measure);
     if (prev == null)
       return new Tangents(location, ticks_post); //
-    Scalar ticks_ante = RationalScalar.of(prev.getTicks(), division.measure);
+    Scalar ticks_ante = RationalScalar.of(prev.ticks(), division.measure);
     return new Tangents(location, note.tone().ivory().ivory() - prev.tone().ivory().ivory(), ticks_ante, ticks_post);
   }
 

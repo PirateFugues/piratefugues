@@ -40,9 +40,9 @@ abstract class PrintedBeam extends AbstractBeam {
   protected void drawDuration(Graphics2D graphics, int ticks, List<Note> list) { // indicate note duration with box
     int index = list.size() - 1;
     Note note = list.get(index);
-    if (1 < note.getTicks()) {
+    if (1 < note.ticks()) {
       for (Note prev : list.subList(0, index))
-        ticks += prev.getTicks();
+        ticks += prev.ticks();
       drawDuration(graphics, ticks, note);
     }
   }
@@ -65,7 +65,7 @@ abstract class PrintedBeam extends AbstractBeam {
       int tip = myTips[count] + cor;
       Rectangle2D rectangle2D = new Rectangle2D.Double(cix, Math.min(tip, ciy) + 1, line_width, Math.abs(ciy - tip));
       graphics.fill(rectangle2D);
-      ticks += note.getTicks();
+      ticks += note.ticks();
       ++count;
     }
   }

@@ -55,7 +55,7 @@ class MensurRender extends CoreRender {
     int quarter = renderAttributes.quarter;
     int ivory_unit = renderAttributes.ivory_unit;
     Path2D path2D = getHeadPath( //
-        ivory_unit, point.getX(), point.getY(), note.getTicks() < quarter * 2);
+        ivory_unit, point.getX(), point.getY(), note.ticks() < quarter * 2);
     graphics.fill(path2D);
     // ---
     drawAccid(graphics, renderAttributes);

@@ -29,7 +29,7 @@ public class TangentsVoice {
         Tangents tangents = Tangents.createFrom(division, division.modMeasure(ticks), prev, note);
         navigableMap.put(ticks, tangents);
         prev = note;
-        ticks += note.getTicks();
+        ticks += note.ticks();
       }
     }
   }

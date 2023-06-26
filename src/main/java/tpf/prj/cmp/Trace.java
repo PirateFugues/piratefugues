@@ -30,7 +30,7 @@ class Trace {
     jump_delta = new int[length];
     for (int index : IntRange.positive(length)) {
       Note myPost = list.get(index + 1);
-      int ticks = myAnte.getTicks(); // 1, 2, ...
+      int ticks = myAnte.ticks(); // 1, 2, ...
       int delta = PitchFlow.delta2Flow.get(myPost.tone().pitch() - myAnte.tone().pitch()).ordinal(); // 0, ..., 27
       // ---
       byteBuffer.put((byte) ticks);
@@ -61,7 +61,7 @@ class Trace {
       myBoolean &= myTrace.jump_delta[c0] == jump_delta[c0];
       ticks += myTrace.note_ticks[c0];
     }
-    int last = myList.get(length).getTicks(); // duration of last note
+    int last = myList.get(length).ticks(); // duration of last note
     if (length < 3)
       /** at this point temp_ticks[length] has not been used, and
        * the interval temp_delta[length] has yet to occur */

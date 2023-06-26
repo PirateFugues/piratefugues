@@ -210,7 +210,7 @@ class Stage2Reader extends StageReader {
                   if (ticks_sink == -1)
                     voice_offset = 0;
                 }
-                note.setTicks(note.getTicks() * (score.measure() / measure));
+                note.setTicks(note.ticks() * (score.measure() / measure));
                 // note.setTone(note.tone().transposeByOctaves(-4));
                 final int ticks_now = ticks * score.measure() / measure;
                 final ScoreEntry scoreEntry = new ScoreEntry(ticks_now, voice + voice_offset);

@@ -33,9 +33,9 @@ public class TimescalePacker {
         myString = "entry at " + myScoreEntry;
         return;
       }
-      gcd = IntegerMath.gcd(gcd, myNote.getTicks());
+      gcd = IntegerMath.gcd(gcd, myNote.ticks());
       if (!canPack()) {
-        myString = "note at " + myScoreEntry + " with length " + myNote.getTicks();
+        myString = "note at " + myScoreEntry + " with length " + myNote.ticks();
         return;
       }
     }
