@@ -151,7 +151,7 @@ public class Score extends VoiceScore {
         Note note = noteMaps.get(voice).get(ticks);
         if (note == null)
           break;
-        torrent.list.add(note.clone());
+        torrent.list.add(note.copy());
         ticks += note.getTicks();
       }
       if (Voice.MOTIF_LENGTH_MIN <= torrent.list.size())

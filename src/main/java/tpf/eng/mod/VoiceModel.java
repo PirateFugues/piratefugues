@@ -83,7 +83,7 @@ public class VoiceModel {
         // Playback myPlayback = myScoreModel.myVoiceFlavor.getPlayback(0, getIndex());
         MidiLive.play(Relation.kill(pitch), scoreModel.transpose, Midi.NOTEOFF_VELOCITY_DEFAULT, voice.channel);
         int ticks = (int) Math.ceil(Math.max(1, duration_ms) / SI.MILLISECONDS.doubleValue(scoreModel.myScore.seconds(1)));
-        Note myNote = scoreModel.myScore.keySignature.chromaticScale().getNote(pitch, ticks);
+        Note myNote = new Note(scoreModel.myScore.keySignature.chromaticScale().getTone(pitch), ticks);
         installNote(cursor_ticks, myNote);
         // previously null, null. true
         scoreModel.fireChange(cursor_ticks, cursor_ticks + myNote.getTicks()); // previously used to pass mouse_ticks
@@ -158,7 +158,7 @@ public class VoiceModel {
       if (0 < index) {
         Torrent myTorrent = new Torrent(myEntry.getValue().attributes);
         for (Note myPeek : myEntry.getValue().list.subList(0, index))
-          myTorrent.list.add(myPeek.clone());
+          myTorrent.list.add(myPeek.copy());
         voice.navigableMap.put(offset, myTorrent);
         offset += myTorrent.ticks();
       }

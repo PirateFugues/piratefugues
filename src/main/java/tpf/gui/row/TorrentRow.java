@@ -403,8 +403,7 @@ public abstract class TorrentRow extends MultiVoiceRow {
     if (score.triad.containsKey(mouse_ticks)) {
       Triad triad = score.triad.get(mouse_ticks);
       for (Natur natur : triad.set()) {
-        Note note = //
-            score.keySignature.chromaticScale().getNote(natur.ordinal(), ticks);
+        Note note = new Note(score.keySignature.chromaticScale().getTone(natur.ordinal()), ticks);
         final int delta = mouse_ivory - note.tone().ivory().ivory();
         if (delta % 7 == 0) {
           note.setTone(note.tone().transposeByOctaves(delta / 7));

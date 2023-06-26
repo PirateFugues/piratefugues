@@ -7,6 +7,7 @@ import java.util.Set;
 import java.util.Stack;
 
 import eng.KeySignature;
+import eng.Note;
 
 public class Fortune {
   final KeySignature keySignature;
@@ -37,7 +38,7 @@ public class Fortune {
         if (myInteger == null) // holding note
           contrapunct.list.get(count).last().setTicks(contrapunct.list.get(count).last().getTicks() + 1);
         else
-          contrapunct.list.get(count).list.add(keySignature.chromaticScale().getNote(myInteger, 1));
+          contrapunct.list.get(count).list.add(new Note(keySignature.chromaticScale().getTone(myInteger), 1));
         ++count;
       }
       vector.add(contrapunct);

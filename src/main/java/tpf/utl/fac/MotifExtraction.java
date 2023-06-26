@@ -97,7 +97,7 @@ public class MotifExtraction {
                   if (myAbstract.takes(code_size, myBeacon, myInteger)) {
                     hasDuplicates = true;
                     Torrent myTorrent = myVoices.get(myAbstract.voice()).navigableMap.get(myAbstract.ticks() + myAbstract.torrent.ticksBeforeNote(myInteger));
-                    myTorrent.list.add(myAbstract.torrent.list.get(myInteger + code_size - 1).clone());
+                    myTorrent.list.add(myAbstract.torrent.list.get(myInteger + code_size - 1).copy());
                     myAbstract.reserved[myInteger + code_size - 1] = true;
                   }
               }

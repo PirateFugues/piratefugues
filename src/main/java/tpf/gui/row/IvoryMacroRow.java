@@ -104,7 +104,7 @@ public class IvoryMacroRow extends TickedRow {
           Torrent material = scoreModel.repertoire.getByIndex(index);
           int delta = Normalization.estimateIvoryDelta(torrent, material);
           KeySignature keySignature = scoreModel.myScore.keySignature;
-          Note note = keySignature.diatonicScale().getNote(keySignature.tonic(), 1);
+          Note note = new Note(keySignature.diatonicScale().getTone(keySignature.tonic()), 1);
           ScaleTranspose scaleTranspose = new ScaleTranspose(keySignature.diatonicScale());
           note = scaleTranspose.transpose(note, delta);
           // KeySignature myKeySignature = myScoreModel.myScore.myKeySignature.incrementByTonic(res);

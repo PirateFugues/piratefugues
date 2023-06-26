@@ -34,8 +34,8 @@ public abstract class ClefBoundsModel {
   public PitchRange getPitchRange(Clef clef) {
     DiatonicScale diatonicScale = getKeySignature().diatonicScale();
     return new PitchRange( //
-        diatonicScale.getNoteFromIvory(Ivory.from(clef.center_ivory - margin_ivory), 1).pitch(), //
-        diatonicScale.getNoteFromIvory(Ivory.from(clef.center_ivory + margin_ivory), 1).pitch() + 1 //
+        diatonicScale.getNoteFromIvory(Ivory.from(clef.center_ivory - margin_ivory), 1).tone().pitch(), //
+        diatonicScale.getNoteFromIvory(Ivory.from(clef.center_ivory + margin_ivory), 1).tone().pitch() + 1 //
     ).translate(-getTranspose());
   }
 

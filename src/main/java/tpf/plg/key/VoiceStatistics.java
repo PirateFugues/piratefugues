@@ -5,6 +5,7 @@ import java.util.Map;
 
 import ch.alpine.tensor.red.Tally;
 import eng.Note;
+import eng.Tone;
 import eng.Torrent;
 import eng.Voice;
 
@@ -14,6 +15,8 @@ class VoiceStatistics {
   VoiceStatistics(Voice voice) {
     map = Tally.of( //
         voice.navigableMap.values().stream() //
-            .flatMap(Torrent::noteStream).map(Note::pitch));
+            .flatMap(Torrent::noteStream) //
+            .map(Note::tone) //
+            .map(Tone::pitch));
   }
 }

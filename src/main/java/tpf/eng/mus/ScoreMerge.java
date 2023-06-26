@@ -49,7 +49,7 @@ public class ScoreMerge { // TODO TPF please document
         boolean myBoolean = pitch.isHits(); // getBoolean(voice, c1);
         if (sticky) {
           if (myBoolean) {
-            note = navigableMap.lowerEntry(ticks + 1).getValue().getNote(pitch.pitch(), 1);
+            note = new Note(navigableMap.lowerEntry(ticks + 1).getValue().getTone(pitch.pitch()), 1);
             torrent.list.add(note);
           } else {
             if (pitch.pitch() != note.tone().pitch()) {
@@ -65,7 +65,7 @@ public class ScoreMerge { // TODO TPF please document
             System.out.println(toString());
             throw new RuntimeException("boolean should be true at (" + voice + ", " + ticks + ")");
           }
-          note = navigableMap.lowerEntry(ticks + 1).getValue().getNote(pitch.pitch(), 1);
+          note = new Note(navigableMap.lowerEntry(ticks + 1).getValue().getTone(pitch.pitch()), 1);
           torrent = new Torrent();
           torrent.list.add(note);
           myVoice.navigableMap.put(ticks, torrent);

@@ -128,7 +128,7 @@ public final class ScoreMacroRow extends TickedRow {
         for (Note note : torrent) {
           double pix = ticks * ticks_unit;
           Note noteProject = scoreModel.myScore.keySignature.diatonicScale().getNoteFromIvory(note.tone().ivory().ivory(), 1);
-          int accid = note.pitch() - noteProject.pitch();
+          int accid = note.tone().pitch() - noteProject.tone().pitch();
           double piy = pitchSystem.ivory2piy( //
               note.tone().ivory().ivory() + (accid * 0.5));
           graphics.fill(new Rectangle2D.Double( //

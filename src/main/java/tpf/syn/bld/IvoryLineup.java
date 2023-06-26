@@ -21,7 +21,7 @@ public class IvoryLineup {
     // this.myAttributes = myAttributes;
     // this.note_seed = note_seed;
     for (Natur natur : chord.triad.set()) {
-      Note note = closest(seed, keySignature.chromaticScale().getNote(natur.ordinal(), ticks));
+      Note note = closest(seed, new Note(keySignature.chromaticScale().getTone(natur.ordinal()), ticks));
       // System.out.println(myNote);
       Torrent torrent = new Torrent();
       torrent.list.add(note);
@@ -35,7 +35,7 @@ public class IvoryLineup {
     for (Torrent torrent : inlayBuffer) {
       Note seed = torrent.last();
       for (Natur natur : chord.triad.set()) {
-        Note note = closest(seed, keySignature.chromaticScale().getNote(natur.ordinal(), ticks));
+        Note note = closest(seed, new Note(keySignature.chromaticScale().getTone(natur.ordinal()), ticks));
         int delta = Math.abs(seed.tone().ivory().ivory() - note.tone().ivory().ivory());
         if (delta <= 1) {
           Torrent clone = torrent.cloneTorrent();

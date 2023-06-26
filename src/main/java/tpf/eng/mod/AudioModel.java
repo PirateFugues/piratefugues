@@ -201,7 +201,7 @@ public class AudioModel {
       NoteList noteList = new NoteList();
       for (Entry<Integer, Note> entry : playScore.voices.get(voice).getNoteMapAbsolute().entrySet()) {
         final int ticks = entry.getKey();
-        final Note note = entry.getValue().clone();
+        final Note note = entry.getValue().copy();
         noteList.addEntry(ticks, note, //
             ticks * factor, new Note(note.tone(), note.getTicks() * factor));
       }

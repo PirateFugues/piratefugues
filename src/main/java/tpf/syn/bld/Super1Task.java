@@ -153,7 +153,7 @@ public class Super1Task extends InlayTask {
       for (Note note : torrent.list) {
         Note myNew = note.cloneTransposeByOctave(delta);
         ticks += myNew.getTicks();
-        if (!pitchRange.isInside(myNew.pitch()) || ticks_max < ticks)
+        if (!pitchRange.isInside(myNew.tone().pitch()) || ticks_max < ticks)
           break;
         myClone.list.add(myNew);
       }

@@ -46,7 +46,7 @@ public enum ScoreArrays {
       if (pitch == null)
         break;
       if (pitch.isHits()) {
-        note = keySignature.chromaticScale().getNote(pitch.pitch(), 1);
+        note = new Note(keySignature.chromaticScale().getTone(pitch.pitch()), 1);
         torrent.list.add(note);
       } else //
       if (note != null)
