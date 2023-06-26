@@ -29,7 +29,7 @@ class ScaleCreator {
     ScaleCreator scaleCreator = new ScaleCreator();
     for (int pitch : myInt) {
       Tone tone = scale.getTone(pitch + tonic);
-      scaleCreator.map.put(tone.natur(), tone.diatoneAlter());
+      scaleCreator.map.put(tone.diatoneAlter().natur(), tone.diatoneAlter());
     }
     return scaleCreator.compile();
   }

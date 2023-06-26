@@ -22,19 +22,19 @@ public class FiguredTones {
   }
 
   /** @param myTone
-   * @param myFiguredBass usually completed bass
+   * @param figuredBass usually completed bass
    * @return list of tones. myTone is member if myFiguredBass contains 1 */
-  public List<Tone> getTones(FiguredBass myFiguredBass) {
-    return myFiguredBass.figures().stream() //
+  public List<Tone> getTones(FiguredBass figuredBass) {
+    return figuredBass.figures().stream() //
         .map(this::getTone) //
         .collect(Collectors.toList());
   }
 
-  public Tone getTone(Figure myFigure) {
+  public Tone getTone(Figure figure) {
     Note myMove = null;
     ScaleTranspose scaleTranspose = new ScaleTranspose(keySignature.diatonicScale());
-    myMove = scaleTranspose.transpose(note, myFigure.delta_diatonic()); // apply diatonic shift
-    Tone myTone = Tone.from(myMove.tone().ivory().ivory(), myMove.tone().diatoneAlter().alter().delta() + myFigure.suffix.delta());
+    myMove = scaleTranspose.transpose(note, figure.delta_diatonic()); // apply diatonic shift
+    Tone myTone = Tone.from(myMove.tone().ivory().ivory(), myMove.tone().diatoneAlter().alter().delta() + figure.suffix.delta());
     return myTone;
   }
 

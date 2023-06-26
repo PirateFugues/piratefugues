@@ -213,10 +213,10 @@ public class VoiceModel {
     myNote.setTone(scaleTranspose.transpose(myNote, delta).tone());
   }
 
-  private static boolean incrementAccidental(Note myNote, int delta) {
-    Tone myTone = myNote.tone();
-    myNote.setTone(Tone.from(myTone.ivory().ivory(), Math.min(Math.max(-2, myTone.diatoneAlter().alter().delta() + delta), 2)));
-    return !myNote.tone().equals(myTone);
+  private static boolean incrementAccidental(Note note, int delta) {
+    Tone tone = note.tone();
+    note.setTone(Tone.from(tone.ivory(), Math.min(Math.max(-2, tone.diatoneAlter().alter().delta() + delta), 2)));
+    return !note.tone().equals(tone);
   }
 
   private boolean canTranspose(Note myNote, int delta) {

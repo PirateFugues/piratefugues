@@ -146,7 +146,7 @@ public class ChordFilterRow extends ChordRow {
                   if (note != null) {
                     FiguredTones figuredTones = new FiguredTones(score.keySignature, note.tone());
                     for (Figure figure : figuredBass.figures())
-                      set.add(figuredTones.getTone(figure).natur());
+                      set.add(figuredTones.getTone(figure).diatoneAlter().natur());
                     // System.out.println(mySet);
                   }
                 }
