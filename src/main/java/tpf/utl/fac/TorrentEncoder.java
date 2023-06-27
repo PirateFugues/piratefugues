@@ -1,10 +1,10 @@
 // code by jph
 package tpf.utl.fac;
 
-import eng.Natur;
 import eng.Note;
 import eng.Tone;
 import eng.Torrent;
+import eng.util.TpfStatics;
 import sys.mat.IntRange;
 
 public class TorrentEncoder {
@@ -37,7 +37,7 @@ public class TorrentEncoder {
     Note myPrev = null;
     for (Note note : torrent) {
       if (0 <= count) {
-        int natur = Natur.mod12(myPrev.tone().pitch() - tonic);
+        int natur = TpfStatics.mod12(myPrev.tone().pitch() - tonic);
         int jump = Math.min(Math.max(-24, myPrev.tone().pitch() - note.tone().pitch()), 24); // encode pitch
         myChar[count] = (char) (natur + ((24 + jump) << 4));
       }

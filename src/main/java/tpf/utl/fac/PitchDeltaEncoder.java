@@ -5,11 +5,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 import eng.DodecatonicScale;
-import eng.Natur;
 import eng.Note;
 import eng.PitchFlow;
 import eng.Relation;
 import eng.Torrent;
+import eng.util.TpfStatics;
 
 public enum PitchDeltaEncoder {
   ;
@@ -29,7 +29,7 @@ public enum PitchDeltaEncoder {
     for (Note myNext : list.subList(1, list.size())) {
       final int myInt1 = myNext.tone().pitch() - myPrev.tone().pitch();
       myReturn.add(Relation.jump( //
-          Natur.mod12(pitch), myInt1));
+          TpfStatics.mod12(pitch), myInt1));
       pitch += myInt1;
       myPrev = myNext;
     }

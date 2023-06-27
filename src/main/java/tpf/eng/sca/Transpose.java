@@ -6,9 +6,9 @@ import java.util.List;
 
 import ch.alpine.tensor.ext.Integers;
 import eng.KeySignature;
-import eng.Natur;
 import eng.Note;
 import eng.Tone;
+import eng.util.TpfStatics;
 import tpf.dep.Score;
 
 public class Transpose {
@@ -47,7 +47,7 @@ public class Transpose {
     this.pitch_delta = pitch_delta;
     this.index_delta = index_delta;
     // ---
-    Integers.requireEquals(0, Natur.mod12(index_delta * 7 - pitch_delta));
+    Integers.requireEquals(0, TpfStatics.mod12(index_delta * 7 - pitch_delta));
   }
 
   Tone apply(Tone tone) {

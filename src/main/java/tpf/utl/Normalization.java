@@ -7,10 +7,10 @@ import java.util.Map.Entry;
 import java.util.stream.Collectors;
 
 import eng.Diatone;
-import eng.Natur;
 import eng.Note;
 import eng.ScoreArray;
 import eng.Torrent;
+import eng.util.TpfStatics;
 import sys.mat.IntRange;
 import sys.mat.Ratio;
 import tpf.dep.Score;
@@ -50,7 +50,7 @@ public class Normalization {
     int[] myInt = new int[12];
     long[] myLong = new long[12]; // result
     for (Entry<Integer, Integer> myEntry : myMap.entrySet())
-      myInt[Natur.mod12(myEntry.getKey())] += myEntry.getValue();
+      myInt[TpfStatics.mod12(myEntry.getKey())] += myEntry.getValue();
     long cmp = 0;
     int tonic = 0;
     for (int c0 : IntRange.positive(12)) { // assume tonica is c0

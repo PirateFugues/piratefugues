@@ -15,11 +15,11 @@ import java.util.stream.Stream;
 import ch.alpine.tensor.ext.Integers;
 import eng.Clef;
 import eng.Joint;
-import eng.Natur;
 import eng.Pitch;
 import eng.PitchRange;
 import eng.Relation;
 import eng.ScoreArray;
+import eng.util.TpfStatics;
 import sys.mat.IntPermutations;
 import sys.mat.IntRange;
 import sys.mat.IntegerMath;
@@ -167,10 +167,10 @@ class CoreEmitter {
       // ---
       for (int voice : IntRange.positive(voices)) {
         Integer myInt0 = scoreArray.getInteger(voice, 0); // hit does not matter
-        natur0[voice] = myInt0 == null ? null : Natur.mod12(myInt0); // myScoreArray.getNatur(voice, 0); // 0, 1, ... 11
+        natur0[voice] = myInt0 == null ? null : TpfStatics.mod12(myInt0); // myScoreArray.getNatur(voice, 0); // 0, 1, ... 11
         Pitch myPitch1 = scoreArray.getPitch(voice, 1);
         if (myPitch1 != null) {
-          natur1[voice] = Natur.mod12(myPitch1.pitch()); // 0, 1, ... 11
+          natur1[voice] = TpfStatics.mod12(myPitch1.pitch()); // 0, 1, ... 11
           hit1[voice] = myPitch1.isHits();
         }
         // ---
@@ -259,7 +259,7 @@ class CoreEmitter {
             case JUMP: // cover 2
               myBoolean &= (free0[voice] && canInsert0[voice]) || integerEqualsInt(natur0[voice], relation.integer0);
               myBoolean &= (free1[voice] && canInsert1[voice]) || //
-                  integerEqualsInt(natur1[voice], Natur.mod12(relation.integer0 + relation.integer1));
+                  integerEqualsInt(natur1[voice], TpfStatics.mod12(relation.integer0 + relation.integer1));
               if (!free0[voice] && !free1[voice]) // special condition if both voices occupied
                 myBoolean &= hit1[voice] && scoreArray.getInteger(voice, 0) + relation.integer1 == scoreArray.getInteger(voice, 1);
               else if (!free0[voice] && free1[voice]) {

@@ -10,10 +10,10 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import eng.Division;
-import eng.Natur;
 import eng.Note;
 import eng.ScoreArray;
 import eng.Voice;
+import eng.util.TpfStatics;
 import sys.mat.IntRange;
 import tpf.dep.Score;
 import tpf.eng.mus.ScoreArrays;
@@ -48,7 +48,7 @@ public enum Duplicates {
         if (c0 != v0 && 0 < myInt[c0]) {
           for (int c1 : myNavigableSet)
             if (myScoreArray.getPitch(c0, c1) != null && myScoreArray.getPitch(v0, c1) != null
-                && Natur.mod12(myScoreArray.getPitch(c0, c1).pitch() - myScoreArray.getPitch(v0, c1).pitch()) == 0)
+                && TpfStatics.mod12(myScoreArray.getPitch(c0, c1).pitch() - myScoreArray.getPitch(v0, c1).pitch()) == 0)
               ++myDouble[c0][v0];
           myDouble[c0][v0] /= myInt[c0];
         }
