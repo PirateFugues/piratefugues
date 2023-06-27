@@ -14,7 +14,7 @@ import tpf.syn.tan.TangentsReport;
 class TangentsReportTest {
   public static void main(String[] args) {
     Collection<Musedata> myCollection = Canon.load(CanonConstants.WellTemperedClavier).musedataSet;
-    Conditioner.quickStaticBuild(EnumSet.allOf(KeyMode.class), EnumSet.of(Natur.c), myCollection); // false
+    Conditioner.quickStaticBuild(EnumSet.allOf(KeyMode.class), EnumSet.of(Natur.C), myCollection); // false
     TangentsReport myTangentsReport = new TangentsReport(Conditioner.getInstance().tangentsBundle);
     myTangentsReport.toHtml();
     // DesktopHelper.open(myConditionerReport.asHtml());

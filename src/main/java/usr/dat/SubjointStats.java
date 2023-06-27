@@ -52,7 +52,7 @@ public class SubjointStats {
 
   public static void main(String[] args) {
     Canon myCanon = Canon.load(CanonConstants.BenchmarkBach);
-    Conditioner.quickStaticBuild(EnumSet.allOf(KeyMode.class), EnumSet.of(Natur.c), myCanon.musedataSet); // false
+    Conditioner.quickStaticBuild(EnumSet.allOf(KeyMode.class), EnumSet.of(Natur.C), myCanon.musedataSet); // false
     // ---
     SubjointStats mySubjointStats = new SubjointStats();
     Order1DivBase myOrder1DivBase = Conditioner.getInstance().getOrder1DivBase();

@@ -77,7 +77,7 @@ public class JointCompleteness {
 
   public static void main(String[] args) {
     Collection<Musedata> collection = Canon.load(CanonConstants.WellTemperedClavier).musedataSet;
-    Conditioner.quickStaticBuild(EnumSet.allOf(KeyMode.class), EnumSet.of(Natur.c), collection); // false
+    Conditioner.quickStaticBuild(EnumSet.allOf(KeyMode.class), EnumSet.of(Natur.C), collection); // false
     Order1DivBase order1DivBase = Conditioner.getInstance().getOrder1DivBase();
     // ---
     File myDir = LocalStatic.dumpOf(JointCompleteness.class);
