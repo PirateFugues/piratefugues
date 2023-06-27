@@ -15,7 +15,7 @@ import eng.util.TpfStatics;
 import sys.mat.IntRange;
 import sys.mat.Ratio;
 import tpf.dep.Score;
-import tpf.eng.mus.ScoreArrays2;
+import tpf.eng.mus.ScoreOps;
 import tpf.eng.sca.Transpose;
 
 public class Normalization {
@@ -43,7 +43,7 @@ public class Normalization {
 
   public static int estimateTonic(final Score score, List<Long> myList) {
     myList.clear();
-    ScoreArray myScoreArray = ScoreArrays2.create(score);
+    ScoreArray myScoreArray = ScoreOps.create(score);
     ScoreJoint0 myScoreJoint0 = new ScoreJoint0(myScoreArray, 0, myScoreArray.ticks());
     myScoreJoint0.reduce();
     Map<Integer, Integer> myMap = myScoreJoint0.getPitchMap();

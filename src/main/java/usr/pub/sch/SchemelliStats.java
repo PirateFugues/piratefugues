@@ -27,7 +27,7 @@ import tpf.dat.Tag;
 import tpf.dat.can.Canon;
 import tpf.dep.Score;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.mus.ScoreArrays2;
+import tpf.eng.mus.ScoreOps;
 import tpf.prj.BooleanProjection;
 import tpf.prj.JointProjection;
 import tpf.prj.Projection;
@@ -116,7 +116,7 @@ class SchemelliStats {
     for (Tag tag : myList) {
       Score score = ScoreIO.read(tag);
       BooleanProjection myBooleanProjection = (BooleanProjection) Condition.Handling.getProjection();
-      ScoreImages myScoreImages = ScoreImages.create(score, ScoreArrays2.create(score), 0);
+      ScoreImages myScoreImages = ScoreImages.create(score, ScoreOps.create(score), 0);
       myBooleanProjection.update(myScoreImages);
       int size = myBooleanProjection.navigableMap.size();
       if (size == 0)

@@ -9,7 +9,7 @@ import sys.mat.IntRange;
 import tpf.dat.Tag;
 import tpf.dep.Score;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.mus.ScoreArrays2;
+import tpf.eng.mus.ScoreOps;
 import tpf.plg.Plugin;
 import tpf.prj.BooleanProjection;
 import tpf.prj.ScoreImages;
@@ -26,7 +26,7 @@ public class ProjectionMatcher extends ItemMatcher {
   @Override
   protected void protected_visit(Tag tag, Score score) {
     BooleanProjection myBooleanProjection = (BooleanProjection) myCondition.getProjection();
-    myBooleanProjection.update(new ScoreImages(score, ScoreArrays2.create(score), null));
+    myBooleanProjection.update(new ScoreImages(score, ScoreOps.create(score), null));
     NavigableSet<Integer> myNavigableSet = null;
     for (int ticks : myBooleanProjection.navigableMap.keySet()) {
       if (myNavigableSet == null)

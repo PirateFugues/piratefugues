@@ -34,8 +34,8 @@ import tpf.dep.Score;
 import tpf.eng.mod.RepertoireModel;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.VoiceModel;
-import tpf.eng.mus.ScoreArrays2;
 import tpf.eng.mus.ScoreMerge;
+import tpf.eng.mus.ScoreOps;
 import tpf.gui.eng.NoteFlavor;
 import tpf.gui.ttf.LyricsFont;
 import tpf.gui.ttf.LyricsFonts;
@@ -72,7 +72,7 @@ class TowerEvolution {
     root.mkdir();
     GlobalSwitch.open(root);
     myMaster = ScoreIO.read(tag);
-    myMasterArray = ScoreArrays2.create(myMaster);
+    myMasterArray = ScoreOps.create(myMaster);
     myScore = ScoreIO.read(tag);
     myScore.triad.clear();
     scoreModel = new ScoreModel(new Manager(), myScore, Condition.scoremodelDefault);
@@ -154,7 +154,7 @@ class TowerEvolution {
 
   List<File> process(int mouse_ticks) {
     scoreModel.towerBuilder.limit_ticks = Math.min(mouse_ticks + 4 * myScore.measure(), myScore.ticks());
-    ScoreArray myScoreArray = ScoreArrays2.create(myScore);
+    ScoreArray myScoreArray = ScoreOps.create(myScore);
     myScoreArray = myMasterArray.extract(0, mouse_ticks).concat(myScoreArray.extract(mouse_ticks, myScoreArray.ticks()));
     new ScoreMerge(myScoreArray).updateVoices(myScore);
     scoreModel.fireChange(0, myScore.ticks());

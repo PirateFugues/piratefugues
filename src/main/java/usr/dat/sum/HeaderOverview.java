@@ -23,7 +23,7 @@ import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.sum.OverviewHtml;
 import tpf.dep.Score;
-import tpf.eng.mus.ScoreArrays2;
+import tpf.eng.mus.ScoreOps;
 import tpf.prj.BooleanProjection;
 import tpf.prj.CrossingProjection;
 import tpf.prj.ProjectionAttributes;
@@ -177,7 +177,7 @@ public class HeaderOverview extends OverviewHtml {
         try {
           BooleanProjection myBooleanProjection = new CrossingProjection();
           myBooleanProjection.setAttributes(new ProjectionAttributes());
-          myBooleanProjection.update(new ScoreImages(score, ScoreArrays2.create(score), null));
+          myBooleanProjection.update(new ScoreImages(score, ScoreOps.create(score), null));
           myInt = myBooleanProjection.navigableMap.size();
         } catch (Exception exception) {
           exception.printStackTrace();

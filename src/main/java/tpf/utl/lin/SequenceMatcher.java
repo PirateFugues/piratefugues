@@ -17,7 +17,6 @@ import sys.mat.IntRange;
 import tpf.dat.Tag;
 import tpf.dep.Score;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.mus.ScoreArrays2;
 import tpf.eng.mus.ScoreOps;
 import tpf.plg.Plugin;
 import tpf.prj.mat.ItemMatcher;
@@ -62,7 +61,7 @@ public class SequenceMatcher extends ItemMatcher {
       }
       // ---
       int ticks = -1;
-      ScoreArray myScoreArray = ScoreArrays2.create(myScore);
+      ScoreArray myScoreArray = ScoreOps.create(myScore);
       while (myMarks.higher(ticks) != null) {
         ticks = myMarks.higher(ticks);
         List<Integer> myList = myNavigableMap.subMap(ScoreEntry.ticksMark(ticks), ScoreEntry.ticksMark(ticks + width)) //

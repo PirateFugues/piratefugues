@@ -10,8 +10,8 @@ import eng.ScoreArray;
 import eng.jnt.ScoreJoint;
 import eng.jnt.ScoreJoint1;
 import tpf.dep.Score;
-import tpf.eng.mus.ScoreArrays2;
 import tpf.eng.mus.ScoreMerge;
+import tpf.eng.mus.ScoreOps;
 
 public enum Rhythm {
   ;
@@ -52,7 +52,7 @@ public enum Rhythm {
   public static int relax(Score score, int beg, int end) {
     if (score.division.modMeasure(beg) != 0)
       throw new RuntimeException("relax only works on entire measures");
-    ScoreArray myScoreArray = ScoreArrays2.create(score);
+    ScoreArray myScoreArray = ScoreOps.create(score);
     ScoreJoint myScoreJoint = new ScoreJoint1(myScoreArray, 0, myScoreArray.ticks());
     int myInt = relax(myScoreJoint.navigableMap, beg, end, 0, score.division);
     if (0 < myInt) {

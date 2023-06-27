@@ -16,7 +16,6 @@ import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dep.Score;
-import tpf.eng.mus.ScoreArrays2;
 import tpf.eng.mus.ScoreOps;
 import tpf.eng.sca.Transpose;
 import tpf.eng.sub.ConditionerSubscriber;
@@ -88,7 +87,7 @@ public class ConditionerBuild extends BaseMusedataVisitor {
           delta_sum += pitch_delta;
           if (!(-6 <= delta_sum && delta_sum < 6))
             throw new RuntimeException(); // otherwise not optimal
-          ScoreImages myScoreImages = new ScoreImages(score, ScoreArrays2.create(score), null);
+          ScoreImages myScoreImages = new ScoreImages(score, ScoreOps.create(score), null);
           conditioner.getProjectionBaseStream() //
               .forEach(myProjectionBase -> myProjectionBase.add(myScoreImages));
         } else {

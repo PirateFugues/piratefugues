@@ -11,16 +11,19 @@ import java.util.TreeMap;
 import java.util.stream.Collectors;
 
 import eng.Note;
+import eng.ScoreArray;
 import eng.ScoreEntry;
 import eng.Tone;
 import eng.Torrent;
 import eng.Voice;
+import eng.jnt.ScoreArrays;
 import sys.mat.MapOperations;
 import tpf.dep.Score;
 import tpf.utl.TimescalePacker;
 import tpf.utl.Timeshift;
 
-public class ScoreOps {
+public enum ScoreOps {
+  ;
   public static Score clonePart(Score scoreModel_myScore, int beg, int end) {
     Score score = scoreModel_myScore.cloneScore();
     // myScore.comment += " " + myMeasureCounter.textInterval(beg, end);
@@ -72,5 +75,11 @@ public class ScoreOps {
     for (Voice voice : score.voices)
       voice.navigableMap = Collections.unmodifiableNavigableMap(voice.navigableMap);
     score.voices = Collections.unmodifiableList(score.voices);
+  }
+
+  /** @param score
+   * @return */
+  public static ScoreArray create(Score score) {
+    return ScoreArrays.create(score.voices, score.ticks());
   }
 }
