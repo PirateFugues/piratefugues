@@ -2,7 +2,6 @@
 package tpf.plg.cfg;
 
 import java.awt.Dimension;
-import java.awt.GridLayout;
 import java.awt.Toolkit;
 import java.awt.datatransfer.StringSelection;
 import java.awt.event.MouseAdapter;
@@ -61,7 +60,6 @@ class MeasureGrid extends PanelGrid {
       });
       spinnerMeasure.addToComponent(jPanel, "ticks of measure");
       // ---
-      final JPanel rows = new JPanel(new GridLayout(2, 1));
       spinnerDivision.addSpinnerListener(myType -> {
         int index = allDivisionsString.indexOf(spinnerDivision.getValue());
         if (0 <= index) {
@@ -82,10 +80,9 @@ class MeasureGrid extends PanelGrid {
           }
         }
       });
-      spinnerDivision.addToComponent(rows, "factors of division");
+      spinnerDivision.addToComponent(jPanel, "factors of division");
       jLabelDivision.setPreferredSize(spinnerDivision.getPreferredSize());
-      rows.add(jLabelDivision);
-      jPanel.add(rows);
+      jPanel.add(jLabelDivision);
       jPanel.add(spinnerDivision);
       // ---
       jLabelMeter.setOpaque(true);

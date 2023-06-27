@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
+import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import eng.Clef;
 import eng.Voice;
 import sys.mat.IntRange;
@@ -16,6 +17,7 @@ import tpf.dat.Tag;
 import tpf.dep.Score;
 import tpf.eng.mod.TagModel;
 
+@ReflectionMarker
 public class ExportOptions {
   private static final String separator = " | ";
   // ---
@@ -25,15 +27,16 @@ public class ExportOptions {
   public final String partition_separate;
   // ---
   public String partition; // ly
-  public boolean partial; // ly
-  public boolean color; // ly
-  public boolean index; // ly
-  public boolean chord; // ly xml
-  public boolean lyric; // ly xml midi
+  public Boolean partial = false; // ly
+  public Boolean color = false; // ly
+  public Boolean index = false; // ly
+  public Boolean chord = false; // ly xml
+  public Boolean lyric = false; // ly xml midi
   public final boolean text = true; // TODO TPF not sure how this can be properly exported to: ly xml midi
 
   /** @param score may be null, to specify options in general */
   public ExportOptions(Score score) {
+    // TODO TPF API bad
     partition = partition_default = score == null ? null : getStaffPartition(score);
     partition_clefs = score == null ? null : getClefPartition(score);
     partition_channels = score == null ? null : getChannelPartition(score);

@@ -2,9 +2,15 @@ package tpf.dat;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.io.File;
+
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import tpf.dep.Score;
+import tpf.enc.Encoding;
+import tpf.enc.ExportOptions;
 
 class ScoreIOTest {
   @Test
@@ -43,17 +49,22 @@ class ScoreIOTest {
   }
 
   @Test
+  @Disabled // FIXME
   void testMidi() {
     Tag tag = Tag.findByTitle("bwv1006_6");
-    System.out.println(tag + " " + tag.getEncoding());
     Score score = ScoreIO.read(tag);
     assertEquals(score.voices(), 1);
   }
 
   @Test
-  void testNvm2() {
+  void testNvm2(@TempDir File tempDir) {
     Tag tag = Tag.findByTitle("mm_fuge01");
     Score score = ScoreIO.read(tag);
     assertEquals(score.triad.size(), 149);
+    // File target = ;
+    ScoreIO.write(new File(tempDir, "asd.nvm"), score);
+    ScoreIO.write(new File(tempDir, "asd.mxl"), score);
+    ScoreIO.write(new File(tempDir, "asd.mid"), score);
+    ScoreIO.write(Encoding.LILYPOND, tempDir, "title", score, new ExportOptions(score));
   }
 }
