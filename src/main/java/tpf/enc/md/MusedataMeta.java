@@ -1,5 +1,5 @@
 // code by jph
-package tpf.enc;
+package tpf.enc.md;
 
 import java.util.Arrays;
 import java.util.List;
@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 
 import eng.scr.Score;
 import sys.mat.TokenStream;
+import tpf.enc.st.Stage2Reader;
 
 /** methods are valid for {@link MusedataReader} and {@link Stage2Reader} */
 public class MusedataMeta {
@@ -24,7 +25,7 @@ public class MusedataMeta {
    * 
    * @param string
    * @return */
-  static String format(String string) { // only used by Stage2Format
+  public  static String format(String string) { // only used by Stage2Format
     // ===
     string = string.replace("\\A3", "\u00C4"); // Ae
     string = string.replace("\\a8", "\u00E0"); // a\ ariodant_04
@@ -98,12 +99,12 @@ public class MusedataMeta {
   }
 
   // used in MD Stage2
-  static int getTicks(String string) {
+  public  static int getTicks(String string) {
     return Integer.parseInt(string.substring(5, 8).trim());
   }
 
   // used in MD Stage2
-  static void handleLine(Score score, int line_count, String string) {
+  public  static void handleLine(Score score, int line_count, String string) {
     switch (line_count) {
     case 4: {
       score.comment = TokenStream.of(string).collect(Collectors.joining(" "));

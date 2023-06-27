@@ -1,5 +1,5 @@
 // code by jph
-package tpf.enc;
+package tpf.enc.md;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -20,12 +20,17 @@ import eng.scr.Score;
 import eng.scr.ScoreBuffer;
 import eng.utl.Stylist;
 import eng.utl.TimescalePacker;
+import tpf.enc.AbstractFormat;
+import tpf.enc.DiatonicPrecision;
+import tpf.enc.KeyModeDatabaseRequest;
+import tpf.enc.TempoDatabaseRequest;
+import tpf.enc.st.Stage2Ornaments;
 
-class MusedataReader extends AbstractFormat implements KeyModeDatabaseRequest, TempoDatabaseRequest, DiatonicPrecision {
+public class MusedataReader extends AbstractFormat implements KeyModeDatabaseRequest, TempoDatabaseRequest, DiatonicPrecision {
   // 0/0 encodes C with thru-line, same as $ is S with thru-line
   // 24/24 has something to do with triplets
   @Override
-  protected Score get(File file) throws Exception {
+  public Score get(File file) throws Exception {
     int ticks = 0;
     int line_count = 0;
     boolean launched = false;

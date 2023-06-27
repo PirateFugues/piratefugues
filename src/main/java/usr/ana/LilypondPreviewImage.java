@@ -7,7 +7,7 @@ import ch.alpine.tensor.Scalar;
 import eng.scr.Score;
 import tpf.cfg.LocalStatic;
 import tpf.enc.ExportOptions;
-import tpf.enc.LilypondFormat;
+import tpf.enc.ly.LilypondFormat;
 import tpf.utl.ext.Lilypond;
 
 /** renders first system

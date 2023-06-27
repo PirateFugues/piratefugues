@@ -1,5 +1,5 @@
 // code by jph
-package tpf.enc;
+package tpf.enc.mid;
 
 import java.io.File;
 import java.util.EnumSet;
@@ -13,6 +13,9 @@ import eng.seq.MidiSequence;
 import eng.seq.VoicedSequence;
 import mid.Midi;
 import sys.Filename;
+import tpf.enc.AbstractFormat;
+import tpf.enc.ExportOptions;
+import tpf.enc.ExportParam;
 
 /** Support for MIDI format type 1.
  * 

@@ -1,5 +1,5 @@
 // code by jph
-package tpf.enc;
+package tpf.enc.st;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -15,7 +15,7 @@ import eng.scr.Score;
 import eng.scr.ScoreBuffer;
 import sys.mat.IntRange;
 
-class Stage1Reader extends StageReader {
+public class Stage1Reader extends StageReader {
   @Override
   protected final StageHeader getHeader(File file) throws Exception {
     StageHeader stageHeader = new StageHeader();

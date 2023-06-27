@@ -13,8 +13,15 @@ import ch.alpine.tensor.ext.Integers;
 import eng.gui.ComponentFactory;
 import eng.scr.Score;
 import tpf.enc.htm.HtmlFormat;
+import tpf.enc.krn.KernFormat;
+import tpf.enc.ly.LilypondFormat;
+import tpf.enc.md.MusedataReader;
+import tpf.enc.mid.MidiFormat;
 import tpf.enc.mxl.MusicMxlFormat;
 import tpf.enc.mxl.MusicXmlFormat;
+import tpf.enc.nvm.NativeFormat;
+import tpf.enc.st.Stage1Reader;
+import tpf.enc.st.Stage2Reader;
 
 // {Native=4453, MUSEDATA=123, STAGE1=1425, STAGE2=1423, MUSIC_MXL=148, MUSIC_XML=49, MIDI=96, KERN=472}
 public enum Encoding {

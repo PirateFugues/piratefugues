@@ -1,5 +1,5 @@
 // code by jph
-package tpf.enc;
+package tpf.enc.st;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -21,10 +21,11 @@ import eng.scr.Score;
 import eng.scr.ScoreBuffer;
 import eng.utl.Timeshift;
 import sys.mat.TokenStream;
+import tpf.enc.md.MusedataMeta;
 
 /** only Stanford format that encodes figured bass */
 // ??? in reject haendel clori/triosonata -> requires that Q:8 Q:2 Q:4 multiple quarters
-class Stage2Reader extends StageReader {
+public class Stage2Reader extends StageReader {
   @Override
   protected StageHeader getHeader(File file) throws Exception {
     StageHeader stageHeader = new StageHeader();

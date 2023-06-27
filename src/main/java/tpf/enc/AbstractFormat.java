@@ -23,7 +23,7 @@ public abstract class AbstractFormat {
     throw new RuntimeException("export to " + getClass().getName() + " is not implemented");
   }
 
-  boolean extraAcceptCondition(File root, String string) {
+  public boolean extraAcceptCondition(File root, String string) {
     return true;
   }
 

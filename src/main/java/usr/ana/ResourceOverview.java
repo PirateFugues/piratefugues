@@ -24,7 +24,7 @@ import tpf.dat.can.Canon;
 import tpf.dat.sum.OverviewHtml;
 import tpf.enc.Encoding;
 import tpf.enc.ExportOptions;
-import tpf.enc.MidiFormat;
+import tpf.enc.mid.MidiFormat;
 import tpf.gui.dat.MusedataProgressBar;
 
 public class ResourceOverview extends OverviewHtml {

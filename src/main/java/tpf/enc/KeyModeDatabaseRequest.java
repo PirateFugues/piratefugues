@@ -4,6 +4,6 @@ package tpf.enc;
 import eng.KeyMode;
 
 /** indicates that {@link AbstractFormat} requires {@link KeyMode} from external source */
-interface KeyModeDatabaseRequest {
+public interface KeyModeDatabaseRequest {
   // Marker interface pattern
 }

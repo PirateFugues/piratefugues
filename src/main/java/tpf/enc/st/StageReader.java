@@ -1,5 +1,5 @@
 // code by jph
-package tpf.enc;
+package tpf.enc.st;
 
 import java.io.File;
 import java.util.Arrays;
@@ -18,10 +18,14 @@ import eng.utl.TimescalePacker;
 import eng.utl.Timeshift;
 import sys.dat.UniqueValue;
 import sys.mat.IntegerMath;
+import tpf.enc.AbstractFormat;
+import tpf.enc.DiatonicPrecision;
+import tpf.enc.KeyModeDatabaseRequest;
+import tpf.enc.TempoDatabaseRequest;
 import tpf.utl.ext.Analysis;
 
 /** provides common functionality for {@link Stage1Reader} and {@link Stage2Reader} */
-abstract class StageReader extends AbstractFormat implements KeyModeDatabaseRequest, TempoDatabaseRequest, DiatonicPrecision {
+public abstract class StageReader extends AbstractFormat implements KeyModeDatabaseRequest, TempoDatabaseRequest, DiatonicPrecision {
   protected abstract StageHeader getHeader(File myFile) throws Exception;
 
   protected abstract void getContent(Score score, SortedMap<File, StageHeader> sortedMap) throws Exception;

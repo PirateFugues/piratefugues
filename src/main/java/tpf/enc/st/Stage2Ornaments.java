@@ -1,15 +1,16 @@
 // code by jph
-package tpf.enc;
+package tpf.enc.st;
 
 import java.util.LinkedList;
 import java.util.List;
 import java.util.StringTokenizer;
 
 import eng.Ornament;
+import tpf.enc.md.MusedataReader;
 
 /** used in {@link MusedataReader} and {@link Stage2Reader} */
-class Stage2Ornaments {
-  static Ornament getFromLine(String myString) {
+public class Stage2Ornaments {
+  public  static Ornament getFromLine(String myString) {
     final int length = myString.length();
     if (31 < length && !myString.substring(31, Math.min(33, length)).trim().isEmpty())
       return get(new StringTokenizer(myString.substring(31)).nextToken()); // get only first

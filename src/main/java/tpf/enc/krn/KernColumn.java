@@ -1,5 +1,5 @@
 // code by jph
-package tpf.enc;
+package tpf.enc.krn;
 
 import java.util.HashMap;
 import java.util.List;

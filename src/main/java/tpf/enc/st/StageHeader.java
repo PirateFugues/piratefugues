@@ -1,5 +1,5 @@
 // code by jph
-package tpf.enc;
+package tpf.enc.st;
 
 import java.util.HashSet;
 import java.util.Set;

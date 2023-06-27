@@ -1,5 +1,5 @@
 // code by jph
-package tpf.enc;
+package tpf.enc.krn;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -36,6 +36,11 @@ import sys.dat.UniqueValue;
 import sys.mat.IntRange;
 import sys.mat.IntegerMath;
 import tmp.HtmlConversion;
+import tpf.enc.AbstractFormat;
+import tpf.enc.DiatonicPrecision;
+import tpf.enc.KeyModeDatabaseRequest;
+import tpf.enc.TempoDatabaseRequest;
+import tpf.enc.md.MusedataMeta;
 
 class Chunk {
   int[] myInt; // max number of spaces + 1

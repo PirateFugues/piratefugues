@@ -11,7 +11,7 @@ import sys.Filename;
 import tpf.dat.Exports;
 import tpf.dat.Tag;
 import tpf.enc.Encoding;
-import tpf.enc.LilypondFormat;
+import tpf.enc.ly.LilypondFormat;
 import tpf.eng.mod.TagModel;
 import tpf.eng.sub.SaveSubscriber;
 

@@ -1,5 +1,5 @@
 // code by jph
-package tpf.enc;
+package tpf.enc.nvm;
 
 import java.io.BufferedWriter;
 import java.io.File;
