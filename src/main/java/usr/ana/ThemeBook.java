@@ -24,9 +24,9 @@ import tpf.dat.Tag;
 import tpf.dat.can.Canon;
 import tpf.dat.sum.Overview;
 import tpf.enc.ExportOptions;
-import tpf.enc.adv.LilypondHeader;
-import tpf.enc.adv.LilypondScore;
-import tpf.enc.adv.LilypondWriter;
+import tpf.enc.ly.LilypondHeader;
+import tpf.enc.ly.LilypondScore;
+import tpf.enc.ly.LilypondWriter;
 import tpf.utl.ext.Normalization;
 import usr.dat.sum.CanonConstants;
 

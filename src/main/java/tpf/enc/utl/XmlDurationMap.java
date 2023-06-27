@@ -1,5 +1,5 @@
 // code by jph
-package tpf.enc.adv;
+package tpf.enc.utl;
 
 import java.awt.Color;
 import java.util.HashMap;
@@ -22,8 +22,8 @@ import eng.xml.XmlType;
 import sys.mat.IntRange;
 import sys.mat.Ratio;
 
-class XmlDurationMap {
-  final Division division;
+public class XmlDurationMap {
+  public final Division division;
   final int[] grad;
   Map<Integer, NavigableMap<Integer, XmlNote>> map = new HashMap<>();
 

@@ -1,5 +1,5 @@
 // code by jph
-package tpf.enc.adv;
+package tpf.enc.mxl;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -9,6 +9,7 @@ import java.util.stream.IntStream;
 
 import eng.Voice;
 import eng.xml.XmlNote;
+import tpf.enc.utl.MeasureChop;
 
 class MusicXmlPart {
   final MeasureChop myMeasureChop;

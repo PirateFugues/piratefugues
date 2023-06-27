@@ -1,5 +1,5 @@
 // code by jph
-package tpf.enc.adv;
+package tpf.enc.ly;
 
 abstract class PropertyCacher {
   private boolean elevated;

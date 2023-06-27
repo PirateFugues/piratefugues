@@ -29,7 +29,7 @@ import tpf.dat.sum.Overview;
 import tpf.dat.sum.OverviewHtml;
 import tpf.enc.Encoding;
 import tpf.enc.ExportOptions;
-import tpf.enc.adv.LilypondWriter;
+import tpf.enc.ly.LilypondWriter;
 import tpf.eng.mod.ScoreModel;
 import tpf.plg.edt.TextMatcher;
 import usr.ana.ResourceOverview;

@@ -1,8 +1,8 @@
 // code by jph
-package tpf.enc.adv;
+package tpf.enc.utl;
 
 /** estimates measure uses bar lines to keep track of correct tick count */
-class BarLine {
+public class BarLine {
   private int bar1;
   private int bar2;
   private int count = 0;

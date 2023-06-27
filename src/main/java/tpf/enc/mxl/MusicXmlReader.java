@@ -1,5 +1,5 @@
 // code by jph
-package tpf.enc.adv;
+package tpf.enc.mxl;
 
 import java.io.InputStream;
 import java.io.PrintStream;
@@ -48,6 +48,7 @@ import sys.mat.IntRange;
 import sys.mat.IntegerMath;
 import sys.mat.MapOperations;
 import sys.mat.Ratio;
+import tpf.enc.utl.BarLine;
 
 /** known issues: <staff> tag is ignored (<staff> tag is like voice tag; also: <staves>2</staves> has a meaning)
  * 

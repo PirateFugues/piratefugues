@@ -1,5 +1,5 @@
 // code by jph
-package tpf.enc;
+package tpf.enc.mxl;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -10,12 +10,12 @@ import java.util.zip.ZipOutputStream;
 
 import eng.scr.Score;
 import sys.Filename;
-import tpf.enc.adv.MusicXmlWriter;
+import tpf.enc.ExportOptions;
 
 /** information about content is contained in
  * META-INF/container.xml (if present)
  * however, the implementation finds xml files in root directory */
-class MusicMxlFormat extends MusicXmlAbstract {
+public class MusicMxlFormat extends MusicXmlAbstract {
   @Override
   protected Score get(File file) throws Exception {
     Score score = null;

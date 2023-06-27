@@ -11,9 +11,9 @@ import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.dat.ScoreIO;
 import tpf.enc.ExportOptions;
-import tpf.enc.adv.LilypondHeader;
-import tpf.enc.adv.LilypondScore;
-import tpf.enc.adv.LilypondWriter;
+import tpf.enc.ly.LilypondHeader;
+import tpf.enc.ly.LilypondScore;
+import tpf.enc.ly.LilypondWriter;
 
 /* package */ enum MatchExport {
   ;

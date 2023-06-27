@@ -13,7 +13,7 @@ import eng.Voice;
 import eng.scr.Score;
 import eng.utl.Stylist;
 import sys.Filename;
-import tpf.enc.adv.MusicXmlReader;
+import tpf.enc.mxl.MusicXmlReader;
 
 class JosquinSplit {
   final Consumer<List<Score>> consumer;

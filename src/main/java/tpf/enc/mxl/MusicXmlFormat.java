@@ -1,5 +1,5 @@
 // code by jph
-package tpf.enc;
+package tpf.enc.mxl;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -8,14 +8,14 @@ import java.io.InputStream;
 import java.io.OutputStream;
 
 import eng.scr.Score;
-import tpf.enc.adv.MusicXmlWriter;
+import tpf.enc.ExportOptions;
 
 /** MusicXML is for score interchange between music notation softwares.
  * Import and Export tested with
  * Finale 2014,
  * Sibelius 7.5,
  * MuseScore 2.0.3 */
-class MusicXmlFormat extends MusicXmlAbstract {
+public class MusicXmlFormat extends MusicXmlAbstract {
   @Override
   protected Score get(File file) throws Exception {
     try (InputStream inputStream = new FileInputStream(file)) {

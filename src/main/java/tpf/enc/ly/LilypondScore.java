@@ -1,5 +1,5 @@
 // code by jph
-package tpf.enc.adv;
+package tpf.enc.ly;
 
 import java.awt.Color;
 import java.util.ArrayList;
@@ -31,6 +31,8 @@ import eng.xml.XmlNote;
 import sys.col.HuePalette;
 import sys.mat.IntRange;
 import tpf.enc.ExportOptions;
+import tpf.enc.utl.MeasureChop;
+import tpf.enc.utl.XmlDurationMap;
 import tpf.eng.mod.CoverageBundle;
 
 public class LilypondScore {
@@ -112,8 +114,8 @@ public class LilypondScore {
       // if desired more interception points can be inserted (for instance using ScoreJoint)
       insertMap(entry, myMeasureChop.fromIntercepts((NavigableSet<Integer>) chord.keySet(), entry, total), new LilypondMap() {
         @Override
-        public void intercept(int ticks, XmlNote myXmlNote) {
-          String duration = myXmlNote.toLyString().substring(1); // substring(1) because of rest prefix r/s/R
+        public void intercept(int ticks, XmlNote xmlNote) {
+          String duration = xmlNote.toLyString().substring(1); // substring(1) because of rest prefix r/s/R
           if (chord.containsKey(ticks)) {
             String myName = triadFormat.format(chord.get(ticks));
             int index = myName.indexOf(':'); // TODO TPF what is this!?

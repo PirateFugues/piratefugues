@@ -1,5 +1,5 @@
 // code by jph
-package tpf.enc.adv;
+package tpf.enc.mxl;
 
 import java.io.BufferedWriter;
 import java.io.OutputStream;
@@ -29,6 +29,8 @@ import sys.io.XmlWriter;
 import sys.mat.IntRange;
 import tpf.ThePirateFugues;
 import tpf.enc.ExportOptions;
+import tpf.enc.utl.MeasureChop;
+import tpf.enc.utl.XmlDurationMap;
 import tpf.eng.mod.CoverageBundle;
 
 /** implementation does NOT support: partial measures; in-between figured-bass */

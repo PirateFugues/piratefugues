@@ -1,15 +1,17 @@
 // code by jph
-package tpf.enc;
+package tpf.enc.mxl;
 
 import java.io.InputStream;
 import java.util.EnumSet;
 import java.util.Set;
 
 import eng.scr.Score;
-import tpf.enc.adv.MusicXmlReader;
+import tpf.enc.AbstractFormat;
+import tpf.enc.DiatonicPrecision;
+import tpf.enc.ExportParam;
 
 /** provides common functionality for MusicXML based encoding */
-abstract class MusicXmlAbstract extends AbstractFormat implements DiatonicPrecision {
+public abstract class MusicXmlAbstract extends AbstractFormat implements DiatonicPrecision {
   protected static Score fromStream(InputStream inputStream) throws Exception {
     MusicXmlReader musicXmlReader = new MusicXmlReader();
     musicXmlReader.read(inputStream);

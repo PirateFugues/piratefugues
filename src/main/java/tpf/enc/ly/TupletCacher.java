@@ -1,5 +1,5 @@
 // code by jph
-package tpf.enc.adv;
+package tpf.enc.ly;
 
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -9,12 +9,12 @@ import eng.xml.XmlNote;
 abstract class TupletCacher extends PropertyCacher {
   private Scalar tuplet = RealScalar.ONE;
 
-  public void handle(XmlNote myXmlNote) {
-    boolean hasTimeModification = myXmlNote.hasTimeModification();
+  public void handle(XmlNote xmlNote) {
+    boolean hasTimeModification = xmlNote.hasTimeModification();
     if (hasTimeModification)
-      if (!tuplet.equals(RealScalar.ONE) && !tuplet.equals(myXmlNote.getTuplet()))
+      if (!tuplet.equals(RealScalar.ONE) && !tuplet.equals(xmlNote.getTuplet()))
         handle(false); // tear down old tuplet, and right away open new below
-    tuplet = myXmlNote.getTuplet();
+    tuplet = xmlNote.getTuplet();
     handle(hasTimeModification);
   }
 

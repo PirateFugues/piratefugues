@@ -1,13 +1,11 @@
 // code by jph
-package tpf.enc.adv;
+package tpf.enc.ly;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
-
-import tpf.ThePirateFugues;
 
 public class LilypondHeader {
   public static final String version = "2.19.46"; // 2.18.0
@@ -54,7 +52,7 @@ public class LilypondHeader {
     if (!tagline)
       writeln("  tagline = ##f");
     // ---
-    writeln("  encodingsoftware = " + ThePirateFugues.class.getSimpleName());
+    writeln("  encodingsoftware = ThePirateFugues");
     writeln("  encodingdate = " + LilypondConstants.inQuotes(new SimpleDateFormat("yyyy-MM-dd").format(new Date())));
     // dedication = "xyz"
     if (Objects.nonNull(title) && !title.isEmpty())

@@ -39,7 +39,7 @@ import sys.gui.WindowAncestor;
 import tmp.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.dat.ScoreIO;
-import tpf.enc.adv.LilypondWriter;
+import tpf.enc.ly.LilypondWriter;
 import tpf.eng.mod.AudioConfiguration;
 import tpf.eng.mod.ScoreModel;
 import tpf.gui.ZoomSpinner;

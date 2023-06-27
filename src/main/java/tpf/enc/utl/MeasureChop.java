@@ -1,5 +1,5 @@
 // code by jph
-package tpf.enc.adv;
+package tpf.enc.utl;
 
 import java.awt.Color;
 import java.util.ArrayList;
@@ -18,10 +18,10 @@ import sys.col.HuePalette;
 import sys.mat.IntRange;
 
 /** XML decomposition requires rest notes & ties, i.e. different from MultiVoiceRow */
-class MeasureChop {
+public class MeasureChop {
   final XmlDurationMap noteDurations;
   final XmlDurationMap restDurations;
-  final int measure;
+  public final int measure;
 
   public MeasureChop(XmlDurationMap noteDurations, XmlDurationMap restDurations) {
     this.noteDurations = noteDurations;
