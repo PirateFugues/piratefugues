@@ -5,9 +5,9 @@ import java.util.Map.Entry;
 
 import eng.Joint;
 import eng.ScoreEntry;
+import eng.jnt.ScoreJoint;
+import eng.jnt.ScoreJoint1;
 import sys.mat.IntRange;
-import tpf.eng.mus.ScoreJoint;
-import tpf.eng.mus.ScoreJoint1;
 import tpf.prj.bas.Conditioner;
 import tpf.prj.bas.Order1DivBase;
 

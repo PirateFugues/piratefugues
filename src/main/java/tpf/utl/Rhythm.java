@@ -7,10 +7,10 @@ import java.util.SortedMap;
 import eng.Division;
 import eng.Joint;
 import eng.ScoreArray;
+import eng.jnt.ScoreJoint;
+import eng.jnt.ScoreJoint1;
 import tpf.dep.Score;
-import tpf.eng.mus.ScoreArrays;
-import tpf.eng.mus.ScoreJoint;
-import tpf.eng.mus.ScoreJoint1;
+import tpf.eng.mus.ScoreArrays2;
 import tpf.eng.mus.ScoreMerge;
 
 public enum Rhythm {
@@ -49,15 +49,15 @@ public enum Rhythm {
     return myInt;
   }
 
-  public static int relax(Score myScore, int beg, int end) {
-    if (myScore.division.modMeasure(beg) != 0)
+  public static int relax(Score score, int beg, int end) {
+    if (score.division.modMeasure(beg) != 0)
       throw new RuntimeException("relax only works on entire measures");
-    ScoreArray myScoreArray = ScoreArrays.create(myScore);
+    ScoreArray myScoreArray = ScoreArrays2.create(score);
     ScoreJoint myScoreJoint = new ScoreJoint1(myScoreArray, 0, myScoreArray.ticks());
-    int myInt = relax(myScoreJoint.navigableMap, beg, end, 0, myScore.division);
+    int myInt = relax(myScoreJoint.navigableMap, beg, end, 0, score.division);
     if (0 < myInt) {
       ScoreArray myRelaxed = ScoreJoint1.toScoreArray(myScoreJoint.navigableMap, myScoreArray.voices(), myScoreArray.ticks());
-      new ScoreMerge(myRelaxed).updateVoices(myScore);
+      new ScoreMerge(myRelaxed).updateVoices(score);
     }
     return myInt;
   }

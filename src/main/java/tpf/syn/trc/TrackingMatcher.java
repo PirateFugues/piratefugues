@@ -12,7 +12,7 @@ import sys.mat.IntRange;
 import tpf.dat.Tag;
 import tpf.dep.Score;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.mus.ScoreArrays;
+import tpf.eng.mus.ScoreArrays2;
 import tpf.plg.Plugin;
 import tpf.prj.mat.ItemMatcher;
 import tpf.prj.mat.MatchItem;
@@ -33,7 +33,7 @@ public class TrackingMatcher extends ItemMatcher {
   @Override
   protected void protected_visit(Tag tag, Score score) {
     Normalization.keySignature0(score);
-    ScoreArray scoreArray = ScoreArrays.create(score);
+    ScoreArray scoreArray = ScoreArrays2.create(score);
     NavigableMap<ScoreEntry, TrackingCurve> navigableMap = TrackingUtils.project(scoreArray, tracking_length);
     navigableMap.entrySet().stream() //
         .filter(myEntry -> myEntry.getValue().equals(trackingCurve)) //

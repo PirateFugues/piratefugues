@@ -5,9 +5,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import eng.Voice;
+import eng.jnt.ScoreArrays;
 import sys.mat.IntPermutations;
 import tpf.dep.Score;
-import tpf.eng.mus.ScoreArrays;
 import tpf.prj.BooleanProjection;
 import tpf.prj.CrossingProjection;
 import tpf.prj.ProjectionAttributes;

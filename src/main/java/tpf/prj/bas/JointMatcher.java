@@ -7,11 +7,11 @@ import ch.alpine.tensor.RationalScalar;
 import ch.alpine.tensor.Scalar;
 import eng.Joint;
 import eng.ScoreEntry;
+import eng.jnt.ScoreJoint;
 import sys.mat.IntRange;
 import tpf.dat.Tag;
 import tpf.dep.Score;
-import tpf.eng.mus.ScoreArrays;
-import tpf.eng.mus.ScoreJoint;
+import tpf.eng.mus.ScoreArrays2;
 import tpf.prj.JointProjection;
 import tpf.prj.Order1DivProjection;
 import tpf.prj.ScoreImages;
@@ -30,7 +30,7 @@ public class JointMatcher extends ItemMatcher {
   @Override
   public void protected_visit(Tag tag, Score score) {
     Normalization.keySignature0(score);
-    ScoreJoint scoreJoint = jointProjection.project(new ScoreImages(score, ScoreArrays.create(score), null));
+    ScoreJoint scoreJoint = jointProjection.project(new ScoreImages(score, ScoreArrays2.create(score), null));
     for (Entry<Integer, Joint> entry : scoreJoint.navigableMap.entrySet())
       if (entry.getValue().equals(myJoint)) {
         int ticks = entry.getKey();

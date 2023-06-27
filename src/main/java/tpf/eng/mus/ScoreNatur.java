@@ -17,6 +17,7 @@ import eng.KeySignature;
 import eng.Natur;
 import eng.Note;
 import eng.Voice;
+import eng.jnt.ScoreJoint;
 import tpf.dep.Score;
 import tpf.eng.sca.FiguredTones;
 

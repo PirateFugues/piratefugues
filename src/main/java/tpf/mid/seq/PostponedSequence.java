@@ -21,10 +21,10 @@ import eng.Link;
 import eng.Note;
 import eng.Torrent;
 import eng.Voice;
+import eng.jnt.ScoreJoint;
+import eng.jnt.ScoreJoint1;
 import mid.Midi;
 import tpf.dep.Score;
-import tpf.eng.mus.ScoreJoint;
-import tpf.eng.mus.ScoreJoint1;
 
 /** sequencing optimized for playback with
  * 1) Propellerhead Reason 5;

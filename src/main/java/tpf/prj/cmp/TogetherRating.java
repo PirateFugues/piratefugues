@@ -7,8 +7,8 @@ import java.util.Map.Entry;
 import eng.Joint;
 import eng.Link;
 import eng.Relation;
+import eng.jnt.ScoreJoint;
 import sys.mat.TwoLists;
-import tpf.eng.mus.ScoreJoint;
 import tpf.syn.Tower;
 
 /** rewards small symmetric difference between pitch before list and pitch after list

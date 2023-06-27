@@ -17,12 +17,12 @@ import eng.Tone;
 import eng.Torrent;
 import eng.Voice;
 import eng.hrm.Theory;
+import eng.jnt.ScoreJoint;
+import eng.jnt.ScoreJoint1;
 import eng.tri.Chord;
 import eng.tri.Triad;
 import tpf.dep.Score;
 import tpf.eng.mod.CoverageBundle;
-import tpf.eng.mus.ScoreJoint;
-import tpf.eng.mus.ScoreJoint1;
 import tpf.eng.sca.FiguredTones;
 
 public class ChordScoreEmit {

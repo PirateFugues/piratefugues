@@ -16,7 +16,7 @@ import eng.Voice;
 import eng.util.TpfStatics;
 import sys.mat.IntRange;
 import tpf.dep.Score;
-import tpf.eng.mus.ScoreArrays;
+import tpf.eng.mus.ScoreArrays2;
 import tpf.eng.mus.VoiceBuffer;
 
 public enum Duplicates {
@@ -31,10 +31,10 @@ public enum Duplicates {
 
   /** computes how much each voice is contained in any other voice
    * 
-   * @param myScore
+   * @param score
    * @return */
-  public static double[][] redundant(Score myScore) {
-    ScoreArray myScoreArray = ScoreArrays.create(myScore);
+  public static double[][] redundant(Score score) {
+    ScoreArray myScoreArray = ScoreArrays2.create(score);
     int voices = myScoreArray.voices();
     double[][] myDouble = new double[voices][voices];
     int[] myInt = new int[voices];

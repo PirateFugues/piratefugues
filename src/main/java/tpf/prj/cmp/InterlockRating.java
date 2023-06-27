@@ -8,8 +8,8 @@ import java.util.Set;
 import eng.Joint;
 import eng.Relation;
 import eng.ScoreArray;
-import tpf.eng.mus.ScoreJoint;
-import tpf.eng.mus.ScoreJoint0;
+import eng.jnt.ScoreJoint;
+import eng.jnt.ScoreJoint0;
 import tpf.syn.Tower;
 
 /** evaluates rhythmical interlock, originally: sum min(#hold, #live) */

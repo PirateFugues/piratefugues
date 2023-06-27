@@ -49,4 +49,11 @@ class ScoreIOTest {
     Score score = ScoreIO.read(tag);
     assertEquals(score.voices(), 1);
   }
+
+  @Test
+  void testNvm2() {
+    Tag tag = Tag.findByTitle("mm_fuge01");
+    Score score = ScoreIO.read(tag);
+    assertEquals(score.triad.size(), 149);
+  }
 }

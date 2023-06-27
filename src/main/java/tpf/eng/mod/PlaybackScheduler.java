@@ -4,10 +4,10 @@ package tpf.eng.mod;
 import java.util.Timer;
 import java.util.TimerTask;
 
+import eng.jnt.ScoreJoint;
+import eng.jnt.ScoreJoint1;
 import mid.put.rmi.RuntimeMidiPut;
 import tmp.Manager;
-import tpf.eng.mus.ScoreJoint;
-import tpf.eng.mus.ScoreJoint1;
 import tpf.eng.sub.AudioSubscriber;
 import tpf.eng.sub.SubscriberList;
 import tpf.mid.seq.MidiCompiler;

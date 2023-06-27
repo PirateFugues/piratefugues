@@ -7,8 +7,8 @@ import java.util.stream.Stream;
 
 import eng.Joint;
 import eng.Relation;
-import tpf.eng.mus.ScoreJoint;
-import tpf.eng.mus.ScoreJoint1;
+import eng.jnt.ScoreJoint;
+import eng.jnt.ScoreJoint1;
 import tpf.prj.JointProjection;
 import tpf.prj.ScoreImages;
 

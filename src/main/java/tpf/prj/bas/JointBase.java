@@ -5,7 +5,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import eng.Joint;
-import tpf.eng.mus.ScoreJoint;
+import eng.jnt.ScoreJoint;
 import tpf.prj.JointProjection;
 import tpf.prj.ScoreImages;
 

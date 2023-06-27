@@ -13,9 +13,9 @@ import eng.Joint;
 import eng.Relation;
 import eng.ScoreArray;
 import eng.ScoreEntry;
+import eng.jnt.ScoreJoint;
+import eng.jnt.ScoreJoint1;
 import sys.mat.IntRange;
-import tpf.eng.mus.ScoreJoint;
-import tpf.eng.mus.ScoreJoint1;
 
 public enum TrackingUtils {
   ;

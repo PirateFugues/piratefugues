@@ -5,8 +5,8 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 import eng.Joint;
-import tpf.eng.mus.ScoreJoint;
-import tpf.eng.mus.ScoreJoint0;
+import eng.jnt.ScoreJoint;
+import eng.jnt.ScoreJoint0;
 import tpf.prj.bas.Conditioner;
 import tpf.prj.bas.JointBase;
 

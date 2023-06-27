@@ -21,10 +21,10 @@ import java.util.stream.Stream;
 
 import eng.Joint;
 import eng.ScoreEntry;
+import eng.jnt.ScoreJoint;
 import sys.col.Colors;
 import sys.mat.IntRange;
 import tpf.eng.mus.JointDecomposition;
-import tpf.eng.mus.ScoreJoint;
 import tpf.prj.BooleanProjection;
 import tpf.prj.Order1DivProjection;
 import tpf.prj.Projection;

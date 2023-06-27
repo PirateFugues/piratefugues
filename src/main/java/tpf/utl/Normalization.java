@@ -10,12 +10,12 @@ import eng.Diatone;
 import eng.Note;
 import eng.ScoreArray;
 import eng.Torrent;
+import eng.jnt.ScoreJoint0;
 import eng.util.TpfStatics;
 import sys.mat.IntRange;
 import sys.mat.Ratio;
 import tpf.dep.Score;
-import tpf.eng.mus.ScoreArrays;
-import tpf.eng.mus.ScoreJoint0;
+import tpf.eng.mus.ScoreArrays2;
 import tpf.eng.sca.Transpose;
 
 public class Normalization {
@@ -41,9 +41,9 @@ public class Normalization {
     }
   }
 
-  public static int estimateTonic(final Score myScore, List<Long> myList) {
+  public static int estimateTonic(final Score score, List<Long> myList) {
     myList.clear();
-    ScoreArray myScoreArray = ScoreArrays.create(myScore);
+    ScoreArray myScoreArray = ScoreArrays2.create(score);
     ScoreJoint0 myScoreJoint0 = new ScoreJoint0(myScoreArray, 0, myScoreArray.ticks());
     myScoreJoint0.reduce();
     Map<Integer, Integer> myMap = myScoreJoint0.getPitchMap();
@@ -55,7 +55,7 @@ public class Normalization {
     int tonic = 0;
     for (int c0 : IntRange.positive(12)) { // assume tonica is c0
       for (Diatone diatone : Diatone.values())
-        myLong[c0] += myInt[(diatone.white() + c0) % 12];
+        myLong[c0] += myInt[(diatone.white_delta() + c0) % 12];
       myList.add(myLong[c0]);
       if (cmp < myLong[c0]) {
         cmp = myLong[c0];

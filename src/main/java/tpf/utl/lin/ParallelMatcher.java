@@ -10,11 +10,11 @@ import ch.alpine.tensor.red.Tally;
 import eng.Joint;
 import eng.Link;
 import eng.ScoreEntry;
+import eng.jnt.ScoreJoint;
+import eng.jnt.ScoreJoint1;
 import sys.mat.IntRange;
 import tpf.dat.Tag;
 import tpf.dep.Score;
-import tpf.eng.mus.ScoreJoint;
-import tpf.eng.mus.ScoreJoint1;
 import tpf.prj.mat.ItemMatcher;
 
 /** parallel perfect intervals

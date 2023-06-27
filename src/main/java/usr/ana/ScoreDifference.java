@@ -6,18 +6,18 @@ import java.util.Map.Entry;
 
 import eng.Joint;
 import eng.ScoreArray;
+import eng.jnt.ScoreJoint;
+import eng.jnt.ScoreJoint1;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dep.Score;
-import tpf.eng.mus.ScoreArrays;
-import tpf.eng.mus.ScoreJoint;
-import tpf.eng.mus.ScoreJoint1;
+import tpf.eng.mus.ScoreArrays2;
 import tpf.gui.MeasureCounter;
 
 class ScoreDifference {
   public ScoreDifference(Score scoreA, Score scoreB) {
-    ScoreArray myScoreArrayA = ScoreArrays.create(scoreA);
-    ScoreArray myScoreArrayB = ScoreArrays.create(scoreB);
+    ScoreArray myScoreArrayA = ScoreArrays2.create(scoreA);
+    ScoreArray myScoreArrayB = ScoreArrays2.create(scoreB);
     ScoreJoint myScoreJointA = new ScoreJoint1(myScoreArrayA, 0, myScoreArrayA.ticks());
     ScoreJoint myScoreJointB = new ScoreJoint1(myScoreArrayB, 0, myScoreArrayB.ticks());
     MeasureCounter myMeasureCounter = MeasureCounter.createFor(scoreA);

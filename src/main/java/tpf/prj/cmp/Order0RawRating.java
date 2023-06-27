@@ -5,7 +5,7 @@ import java.util.Map.Entry;
 import java.util.NavigableMap;
 import java.util.Optional;
 
-import tpf.eng.mus.ScoreJoint;
+import eng.jnt.ScoreJoint;
 import tpf.prj.JointProjection;
 import tpf.prj.Order0RawProjection;
 import tpf.prj.ScoreImages;

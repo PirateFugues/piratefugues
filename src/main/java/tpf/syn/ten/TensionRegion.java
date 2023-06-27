@@ -13,6 +13,8 @@ import eng.AlgebraicTick;
 import eng.Joint;
 import eng.Natur;
 import eng.hrm.Theory;
+import eng.jnt.ScoreJoint;
+import eng.jnt.ScoreJoint1;
 import eng.tri.Chord;
 import eng.tri.ChordTranslator;
 import eng.tri.IntrinsicFormat;
@@ -20,8 +22,6 @@ import eng.tri.Triad;
 import eng.tri.TriadFormat;
 import tpf.dat.cad.CadenceStatic;
 import tpf.dep.Score;
-import tpf.eng.mus.ScoreJoint;
-import tpf.eng.mus.ScoreJoint1;
 
 public class TensionRegion {
   final Score myScore;

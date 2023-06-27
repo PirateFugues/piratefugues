@@ -13,7 +13,7 @@ import sys.Filename;
 import sys.mat.IntRange;
 import tpf.ThePirateFugues;
 import tpf.dep.Score;
-import tpf.eng.mus.ScoreArrays;
+import tpf.eng.mus.ScoreArrays2;
 import tpf.eng.mus.ScoreOps;
 
 class MatlabFormat extends AbstractFormat implements DiatonicPrecision {
@@ -32,7 +32,7 @@ class MatlabFormat extends AbstractFormat implements DiatonicPrecision {
     printStream.println("score.keyMode=" + toMString(score.keyMode().toString()) + ";");
     printStream.println("score.bpm=" + score.bpm + ";");
     printStream.println("r=NaN;");
-    ScoreArray myScoreArray = ScoreArrays.create(score);
+    ScoreArray myScoreArray = ScoreArrays2.create(score);
     printStream.println("% voices = " + myScoreArray.voices());
     printStream.println("% ticks = " + myScoreArray.ticks());
     // ---

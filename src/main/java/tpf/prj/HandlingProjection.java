@@ -6,9 +6,9 @@ import java.util.Map.Entry;
 
 import eng.Joint;
 import eng.ScoreArray;
+import eng.jnt.ScoreJoint;
+import eng.jnt.ScoreJoint0;
 import sys.mat.IntRange;
-import tpf.eng.mus.ScoreJoint;
-import tpf.eng.mus.ScoreJoint0;
 
 /** ensures that score can be played with two hands, each covering an interval of Joint.interval (usually 12)
  * does not depend on myTicks */

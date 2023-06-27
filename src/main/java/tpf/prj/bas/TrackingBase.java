@@ -12,9 +12,9 @@ import java.util.TreeMap;
 
 import eng.ScoreArray;
 import eng.ScoreEntry;
+import eng.jnt.ScoreJoint;
+import eng.jnt.ScoreJoint1;
 import sys.mat.IntRange;
-import tpf.eng.mus.ScoreJoint;
-import tpf.eng.mus.ScoreJoint1;
 import tpf.prj.ScoreImages;
 import tpf.syn.trc.TrackingCurve;
 import tpf.syn.trc.TrackingUtils;

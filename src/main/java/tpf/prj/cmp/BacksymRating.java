@@ -10,8 +10,8 @@ import eng.Link;
 import eng.PitchFlow;
 import eng.Relation;
 import eng.ScoreArray;
-import tpf.eng.mus.ScoreJoint;
-import tpf.eng.mus.ScoreJoint1;
+import eng.jnt.ScoreJoint;
+import eng.jnt.ScoreJoint1;
 import tpf.syn.Tower;
 
 /** counts similar rhythmic patterns as well as interval jumps

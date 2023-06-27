@@ -7,9 +7,9 @@ import java.util.stream.Collectors;
 
 import eng.Joint;
 import eng.Relation;
+import eng.jnt.ScoreJoint;
+import eng.jnt.ScoreJoint1;
 import sys.mat.IntRange;
-import tpf.eng.mus.ScoreJoint;
-import tpf.eng.mus.ScoreJoint1;
 import tpf.prj.bas.Conditioner;
 import tpf.prj.bas.Order1DivBase;
 

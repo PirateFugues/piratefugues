@@ -1,7 +1,7 @@
 // code by jph
 package tpf.prj;
 
-import tpf.eng.mus.ScoreJoint;
+import eng.jnt.ScoreJoint;
 
 public abstract class JointProjection extends TicksProjection<Integer> {
   public abstract ScoreJoint project(ScoreImages scoreImages, int beg, int end);

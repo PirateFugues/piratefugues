@@ -23,7 +23,7 @@ import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.sum.OverviewHtml;
 import tpf.dep.Score;
-import tpf.eng.mus.ScoreArrays;
+import tpf.eng.mus.ScoreArrays2;
 import tpf.prj.BooleanProjection;
 import tpf.prj.CrossingProjection;
 import tpf.prj.ProjectionAttributes;
@@ -64,7 +64,7 @@ public class HeaderOverview extends OverviewHtml {
     return myStringBuffer.toString();
   }
 
-  private static String rowOf(Tag tag, Score myScore) {
+  private static String rowOf(Tag tag, Score score) {
     StringBuilder myStringBuffer = new StringBuilder();
     myStringBuffer.append("<tr>\n");
     myStringBuffer.append("<td>\n");
@@ -72,22 +72,22 @@ public class HeaderOverview extends OverviewHtml {
     myStringBuffer.append("<acronym title='" + tag.musedata + "'><b>" + tag.title + "</b></acronym><br/>\n");
     myStringBuffer.append("<small>" + tag.getEncoding().toString() + "</small>\n");
     myStringBuffer.append("<td>\n");
-    myStringBuffer.append(myScore.title);
-    if (!myScore.comment.isEmpty())
-      myStringBuffer.append("<br/><i>" + myScore.comment + "</i>\n");
-    if (0 < myScore.process.length())
-      myStringBuffer.append("<br/>" + myScore.process.toString() + "\n");
-    myStringBuffer.append("<td>" + myScore.keySignature.toStringUnicode() + "\n");
-    if (myScore.isKeyModeValid)
-      myStringBuffer.append("<br/>" + myScore.keyMode() + "\n");
+    myStringBuffer.append(score.title);
+    if (!score.comment.isEmpty())
+      myStringBuffer.append("<br/><i>" + score.comment + "</i>\n");
+    if (0 < score.process.length())
+      myStringBuffer.append("<br/>" + score.process.toString() + "\n");
+    myStringBuffer.append("<td>" + score.keySignature.toStringUnicode() + "\n");
+    if (score.isKeyModeValid)
+      myStringBuffer.append("<br/>" + score.keyMode() + "\n");
     else
       myStringBuffer.append("<br/>?\n");
-    Set<Integer> myFactor = new HashSet<>(myScore.division.getFactorList());
+    Set<Integer> myFactor = new HashSet<>(score.division.getFactorList());
     myStringBuffer.append(myFactor.size() == 1 ? "<td>" : "<td bgcolor='#ffe0a6'>");
-    myStringBuffer.append("#m=<b>" + myScore.measures() + "</b><br/>\n");
-    myStringBuffer.append(myScore.measure() + "=" + Division.toPlainString(myScore.division.getFactorList()) + "<br/>\n");
+    myStringBuffer.append("#m=<b>" + score.measures() + "</b><br/>\n");
+    myStringBuffer.append(score.measure() + "=" + Division.toPlainString(score.division.getFactorList()) + "<br/>\n");
     // myStringBuffer.append(Division.toPlainString(myScore.myDivision.getList()) );
-    myStringBuffer.append("\u2669=" + myScore.quarter + " " + myScore.getMeter().toString() + "\n");
+    myStringBuffer.append("\u2669=" + score.quarter + " " + score.getMeter().toString() + "\n");
     // List<Note> myList = myScore.allNotes().collect(Collectors.toList());
     // Ratio myRatio = new Ratio(myList.stream().mapToInt(n -> n.myTone.pitch).summaryStatistics());
     // for (Note myNote : myList) {
@@ -97,8 +97,8 @@ public class HeaderOverview extends OverviewHtml {
     myStringBuffer.append("<td>\n");
     // myStringBuffer.append(String.format("%.1f", myRatio.toDouble()) + "<br/>\n");
     myStringBuffer.append("<table border=0>\n");
-    Iterator<String> myIterator = means(myScore).iterator();
-    for (Voice myVoice : myScore.voices) {
+    Iterator<String> myIterator = means(score).iterator();
+    for (Voice myVoice : score.voices) {
       myStringBuffer.append("<tr>");
       myStringBuffer.append("<td>");
       if (0 != myVoice.channel)
@@ -139,7 +139,7 @@ public class HeaderOverview extends OverviewHtml {
       StringBuilder myDuplicatesTable = new StringBuilder();
       boolean hasDuplicates = false;
       myDuplicatesTable.append("<table border=1>\n");
-      double[][] myDouble = Duplicates.redundant(myScore);
+      double[][] myDouble = Duplicates.redundant(score);
       myDuplicatesTable.append("<tr><td>");
       for (int c1 : IntRange.positive(myDouble.length))
         myDuplicatesTable.append("<th>" + c1);
@@ -165,11 +165,11 @@ public class HeaderOverview extends OverviewHtml {
     {
       myStringBuffer.append("<td>");
       {
-        int myInt = myScore.triad.size();
+        int myInt = score.triad.size();
         myStringBuffer.append((myInt == 0 ? "." : "C" + myInt) + "<br/>\n");
       }
       {
-        int myInt = myScore.text.size();
+        int myInt = score.text.size();
         myStringBuffer.append((myInt == 0 ? "." : "T" + myInt) + "<br/>\n");
       }
       {
@@ -177,7 +177,7 @@ public class HeaderOverview extends OverviewHtml {
         try {
           BooleanProjection myBooleanProjection = new CrossingProjection();
           myBooleanProjection.setAttributes(new ProjectionAttributes());
-          myBooleanProjection.update(new ScoreImages(myScore, ScoreArrays.create(myScore), null));
+          myBooleanProjection.update(new ScoreImages(score, ScoreArrays2.create(score), null));
           myInt = myBooleanProjection.navigableMap.size();
         } catch (Exception exception) {
           exception.printStackTrace();

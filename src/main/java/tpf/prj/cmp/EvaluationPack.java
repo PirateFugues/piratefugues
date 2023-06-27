@@ -2,10 +2,10 @@
 package tpf.prj.cmp;
 
 import eng.ScoreArray;
+import eng.jnt.ScoreJoint;
+import eng.jnt.ScoreJoint1;
 import tpf.dep.Score;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.mus.ScoreJoint;
-import tpf.eng.mus.ScoreJoint1;
 import tpf.prj.ScoreImages;
 import tpf.syn.Tower;
 

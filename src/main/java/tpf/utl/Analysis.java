@@ -15,7 +15,7 @@ import eng.Voice;
 import sys.mat.IntRange;
 import tmp.Distribution;
 import tpf.dep.Score;
-import tpf.eng.mus.ScoreArrays;
+import tpf.eng.mus.ScoreArrays2;
 import tpf.eng.mus.VoiceBuffer;
 
 public enum Analysis {
@@ -93,7 +93,7 @@ public enum Analysis {
   public static double moreThan5Voices(Score myScore) {
     if (myScore.voices() < 6)
       return 0;
-    ScoreArray scoreArray = ScoreArrays.create(myScore);
+    ScoreArray scoreArray = ScoreArrays2.create(myScore);
     int voices = scoreArray.voices();
     // ?? more efficient using scoreJoint
     NavigableSet<Integer> navigableMap = scoreArray.getHits();

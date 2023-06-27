@@ -1,7 +1,7 @@
 package tpf.eng.mod;
 
+import eng.jnt.ScoreJoint1;
 import tpf.dep.Score;
-import tpf.eng.mus.ScoreJoint1;
 import tpf.eng.mus.ScoreNatur;
 
 public enum ScoreChordsExt {
