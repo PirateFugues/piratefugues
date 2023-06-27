@@ -6,7 +6,6 @@ import tpf.eng.mus.ScoreNatur;
 
 public enum ScoreChordsExt {
   ;
-
   public static ScoreChords updateCoverage(ScoreChords scoreChords, Score score) {
     int ticks_total = score.ticks();
     ScoreNatur scoreNatur = new ScoreNatur(ScoreJoint1.create(score.voices));
