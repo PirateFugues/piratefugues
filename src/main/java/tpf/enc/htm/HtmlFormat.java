@@ -1,5 +1,5 @@
 // code by jph
-package tpf.enc;
+package tpf.enc.htm;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -14,10 +14,12 @@ import sys.col.Colors;
 import sys.gui.ImageExport;
 import sys.mat.IntRange;
 import tpf.cfg.LocalStatic;
+import tpf.enc.AbstractFormat;
+import tpf.enc.ExportOptions;
 import tpf.gui.Offscreen;
 import tpf.plg.Plugin;
 
-class HtmlFormat extends AbstractFormat {
+public class HtmlFormat extends AbstractFormat {
   @Override
   protected void put(File file, Score score, ExportOptions exportOptions) throws Exception {
     file.mkdirs();

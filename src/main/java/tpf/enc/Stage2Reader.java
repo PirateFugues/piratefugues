@@ -18,8 +18,8 @@ import eng.ScoreEntry;
 import eng.Suffix;
 import eng.io.MusedataNoteFormat;
 import eng.scr.Score;
+import eng.scr.ScoreBuffer;
 import sys.mat.TokenStream;
-import tpf.eng.mus.ScoreBuffer;
 import tpf.utl.Timeshift;
 
 /** only Stanford format that encodes figured bass */

@@ -34,11 +34,15 @@ public abstract class TagModel extends ScoreModel {
   }
 
   public static File getTagDirectory(Tag tag) {
-    File myFile = new File(getRoot(), tag.musedata.toString());
-    myFile.mkdir();
-    myFile = new File(myFile, tag.title);
-    myFile.mkdir();
-    return myFile;
+    return getTagDirectory(getRoot(), tag);
+  }
+
+  public static File getTagDirectory(File root, Tag tag) {
+    File dir = new File(root, tag.musedata.toString());
+    dir.mkdir();
+    dir = new File(dir, tag.title);
+    dir.mkdir();
+    return dir;
   }
 
   public static boolean existsTagDirectory(Tag tag) {

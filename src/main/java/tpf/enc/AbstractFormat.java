@@ -6,10 +6,9 @@ import java.util.EnumSet;
 import java.util.Set;
 
 import eng.scr.Score;
-import tpf.gui.dat.ExportOptionsDialog;
 
 /** class is accessed via {@link Encoding} */
-abstract class AbstractFormat {
+public abstract class AbstractFormat {
   /** @param file is complete filename
    * @return
    * @throws Exception */
@@ -28,7 +27,7 @@ abstract class AbstractFormat {
     return true;
   }
 
-  /** hint for user interface whether to display {@link ExportOptionsDialog}
+  /** hint for user interface whether to display ExportOptionsDialog
    * 
    * @return true if getExportParams() is non-empty */
   protected final boolean useExportOptionsHint() {

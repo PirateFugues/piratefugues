@@ -9,8 +9,8 @@ import java.util.TreeSet;
 
 import eng.Note;
 import eng.io.KernNoteFormat;
+import eng.scr.ScoreBuffer;
 import sys.dat.UniqueValue;
-import tpf.eng.mus.ScoreBuffer;
 
 class KernColumn {
   int ticks = 0;

@@ -12,8 +12,8 @@ import java.util.StringTokenizer;
 import eng.Note;
 import eng.io.MusedataNoteFormat;
 import eng.scr.Score;
+import eng.scr.ScoreBuffer;
 import sys.mat.IntRange;
-import tpf.eng.mus.ScoreBuffer;
 
 class Stage1Reader extends StageReader {
   @Override
