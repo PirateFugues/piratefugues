@@ -15,11 +15,11 @@ import java.util.Map.Entry;
 import java.util.NavigableSet;
 import java.util.SortedMap;
 
-import eng.NativeNoteFormat;
 import eng.Note;
 import eng.ScoreEntry;
 import eng.Torrent;
 import eng.hrm.Theory;
+import eng.io.NativeNoteFormat;
 import eng.tri.Chord;
 import eng.tri.Triad;
 import sys.col.Colors;

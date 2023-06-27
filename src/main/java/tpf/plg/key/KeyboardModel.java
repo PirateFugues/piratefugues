@@ -11,9 +11,9 @@ import java.util.Set;
 
 import eng.Joint;
 import eng.Link;
-import eng.NativeNoteFormat;
 import eng.Relation;
 import eng.Tone;
+import eng.io.NativeNoteFormat;
 import tpf.eng.sub.SubscriberList;
 
 /** shall not have an a priori pitch limitation */

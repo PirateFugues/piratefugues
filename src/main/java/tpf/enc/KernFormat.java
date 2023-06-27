@@ -23,6 +23,7 @@ import ch.alpine.tensor.Scalars;
 import eng.Divisions;
 import eng.KeySignature;
 import eng.Voice;
+import eng.io.KernNoteFormat;
 import sys.dat.UniqueValue;
 import sys.mat.IntRange;
 import sys.mat.IntegerMath;
@@ -142,8 +143,8 @@ public class KernFormat extends AbstractFormat implements //
                 String[] splitSpace = tab.split(" ");
                 chunk.max(col, splitSpace.length);
                 for (String space : splitSpace)
-                  if (KernMeta.containsNote(space) || KernMeta.containsRest(space)) {
-                    Matcher matcher = KernMeta.PATTERN_DIGIT.matcher(space);
+                  if (KernNoteFormat.containsNote(space) || KernNoteFormat.containsRest(space)) {
+                    Matcher matcher = KernNoteFormat.PATTERN_DIGIT.matcher(space);
                     matcher.find();
                     int value = Integer.parseInt(matcher.group());
                     if (value != 0)

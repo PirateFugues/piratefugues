@@ -9,8 +9,8 @@ import java.util.Objects;
 import java.util.SortedMap;
 import java.util.StringTokenizer;
 
-import eng.MusedataNoteFormat;
 import eng.Note;
+import eng.io.MusedataNoteFormat;
 import sys.mat.IntRange;
 import tpf.dep.Score;
 import tpf.eng.mus.ScoreBuffer;

@@ -8,6 +8,7 @@ import java.util.SortedSet;
 import java.util.TreeSet;
 
 import eng.Note;
+import eng.io.KernNoteFormat;
 import sys.dat.UniqueValue;
 import tpf.eng.mus.ScoreBuffer;
 
@@ -41,8 +42,9 @@ class KernColumn {
             throw new RuntimeException("ticks " + modulus + " vs. " + (abs % measure) + " at measure " + string + " absolute " + abs);
           }
         } else {
-          if (KernMeta.containsNote(string)) {
-            Note note = KernMeta.parseNote(string, basis);
+          if (KernNoteFormat.containsNote(string)) {
+            KernNoteFormat kernNoteFormat = new KernNoteFormat(basis);
+            Note note = kernNoteFormat.parseNote(string);
             if (0 <= string.indexOf('['))
               tieMap.put(note.tone().pitch(), voice);
             if (0 <= string.indexOf(']')) {
@@ -62,8 +64,8 @@ class KernColumn {
             }
             uniqueValue.set(note.ticks());
           }
-          if (KernMeta.containsRest(string)) {
-            uniqueValue.set(KernMeta.getTicks(string, basis));
+          if (KernNoteFormat.containsRest(string)) {
+            uniqueValue.set(KernNoteFormat.getTicks(string, basis));
           }
         }
         ++voice;

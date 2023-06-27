@@ -157,7 +157,7 @@ public class MidiStage {
     // ---
     score.bpm = bpm;
     if (Objects.nonNull(bpm))
-      score.process.append(String.format("/tempo%6.1f", bpm));
+      score.process.append(String.format("/tempo%s", bpm));
     // ---
     text.entrySet().forEach(myEntry -> score.text.put(getTicks(myEntry.getKey()), myEntry.getValue()));
     // for (Entry<Long, String> myEntry : text.entrySet())

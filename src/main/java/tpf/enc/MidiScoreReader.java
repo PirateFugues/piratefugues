@@ -52,10 +52,10 @@ class MidiScoreReader {
         Relation relation = null;
         switch (myByte[0] & 0xf0) {
         case ShortMessage.NOTE_ON:
-          relation = 0 == myByte[2] ? Relation.kill(myByte[1] - 60) : Relation.live(myByte[1] - 60);
+          relation = 0 == myByte[2] ? Relation.kill(myByte[1]) : Relation.live(myByte[1]);
           break;
         case ShortMessage.NOTE_OFF:
-          relation = Relation.kill(myByte[1] - 60);
+          relation = Relation.kill(myByte[1]);
           break;
         }
         if (Objects.nonNull(relation)) {
