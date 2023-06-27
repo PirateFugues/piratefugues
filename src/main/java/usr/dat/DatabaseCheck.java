@@ -7,13 +7,13 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
+import eng.enc.Encoding;
 import tpf.dat.BaseMusedataVisitor;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;
 import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.enc.Encoding;
 
 /** Bach_Cantatas
  * Bach_Motets

@@ -1,5 +1,6 @@
 package tpf.eng.mod;
 
+import eng.enc.utl.ScoreChords;
 import eng.jnt.ScoreJoint1;
 import eng.scr.Score;
 import eng.utl.ScoreNatur;

@@ -9,6 +9,7 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
+import eng.enc.Encoding;
 import eng.gui.ComponentFactory;
 import eng.scr.Score;
 import sys.Filename;
@@ -20,7 +21,6 @@ import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.enc.Encoding;
 import tpf.eng.sub.SaveSubscriber;
 import tpf.eng.sub.SubscriberList;
 import tpf.gui.dat.CreateDialog;

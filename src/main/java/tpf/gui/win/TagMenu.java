@@ -14,6 +14,7 @@ import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
 import eng.Voice;
+import eng.enc.Encoding;
 import eng.gui.ComponentFactory;
 import eng.scr.Score;
 import eng.utl.Duplicates;
@@ -28,7 +29,6 @@ import tpf.HcSvntDracones;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Exports;
-import tpf.enc.Encoding;
 import tpf.eng.mod.TagModel;
 import tpf.gui.Offscreen;
 import tpf.gui.Textures;

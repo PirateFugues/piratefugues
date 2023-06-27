@@ -13,6 +13,8 @@ import java.util.Map.Entry;
 
 import eng.KeyMode;
 import eng.KeySignature;
+import eng.enc.utl.CoverageBundle;
+import eng.enc.utl.ScoreChords;
 import eng.hrm.HarmonicSequence;
 import eng.hrm.Theory;
 import eng.scr.Score;
@@ -21,9 +23,7 @@ import eng.tri.Triad;
 import eng.tri.TriadTransition;
 import sys.dat.BivariateMap;
 import sys.mat.MapComparator;
-import tpf.eng.mod.CoverageBundle;
 import tpf.eng.mod.HarmonicProjection;
-import tpf.eng.mod.ScoreChords;
 import tpf.eng.mod.ScoreChordsExt;
 
 /** class stores sequences of chords and statistics about the collection */

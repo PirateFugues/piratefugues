@@ -7,8 +7,8 @@ import java.util.Map.Entry;
 import org.junit.jupiter.api.Test;
 
 import eng.Division;
+import eng.enc.utl.XmlDurationMap;
 import eng.xml.XmlNote;
-import tpf.enc.utl.XmlDurationMap;
 
 class XmlDurationMapTest {
   @Test

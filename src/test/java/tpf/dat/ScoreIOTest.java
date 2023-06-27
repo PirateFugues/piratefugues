@@ -8,9 +8,9 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import eng.enc.Encoding;
+import eng.enc.api.ExportOptions;
 import eng.scr.Score;
-import tpf.enc.Encoding;
-import tpf.enc.ExportOptions;
 
 class ScoreIOTest {
   @Test

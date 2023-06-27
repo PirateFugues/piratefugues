@@ -10,6 +10,9 @@ import java.util.Set;
 import javax.swing.ImageIcon;
 
 import eng.Voice;
+import eng.enc.Encoding;
+import eng.enc.api.ExportOptions;
+import eng.enc.mid.MidiFormat;
 import eng.gui.ComponentFactory;
 import eng.lyr.LyricsFormatter;
 import eng.scr.Score;
@@ -22,9 +25,6 @@ import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.can.Canon;
 import tpf.dat.sum.OverviewHtml;
-import tpf.enc.Encoding;
-import tpf.enc.ExportOptions;
-import tpf.enc.mid.MidiFormat;
 import tpf.gui.dat.MusedataProgressBar;
 
 public class ResourceOverview extends OverviewHtml {

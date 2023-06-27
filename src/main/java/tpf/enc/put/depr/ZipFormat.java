@@ -1,5 +1,5 @@
 // code by jph
-package tpf.enc;
+package tpf.enc.put.depr;
 
 import java.io.File;
 import java.util.EnumSet;
@@ -8,6 +8,11 @@ import java.util.Set;
 import javax.sound.midi.Sequence;
 
 import ch.alpine.bridge.io.ZipDirectory;
+import eng.enc.Encoding;
+import eng.enc.api.AbstractFormat;
+import eng.enc.api.DiatonicPrecision;
+import eng.enc.api.ExportOptions;
+import eng.enc.api.ExportParam;
 import eng.scr.Score;
 import eng.seq.MidiSequence;
 import eng.seq.PostponedSequence;
@@ -19,7 +24,7 @@ import tpf.mid.cho.ChordScoreEmit;
 import tpf.mid.vst.VirtualStudios;
 import usr.dat.MuellerFiltration;
 
-class ZipFormat extends AbstractFormat implements DiatonicPrecision {
+public class ZipFormat extends AbstractFormat implements DiatonicPrecision {
   private static final boolean compress = true;
   private static final int max_count = 50;
   private static final int velocity = 64;
@@ -94,7 +99,7 @@ class ZipFormat extends AbstractFormat implements DiatonicPrecision {
   }
 
   @Override
-  protected Set<ExportParam> getExportParams() {
+  public Set<ExportParam> getExportParams() {
     return EnumSet.of(ExportParam.PARTITION, ExportParam.PARTIAL, ExportParam.COLOR, ExportParam.INDEX, ExportParam.CHORD, ExportParam.LYRIC);
   }
 }

@@ -6,10 +6,10 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
+import eng.enc.Encoding;
 import eng.scr.Score;
 import tmp.Manager;
 import tpf.cfg.LocalStatic;
-import tpf.enc.Encoding;
 
 public abstract class TagDatabase {
   private final Manager manager = new Manager( //

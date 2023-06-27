@@ -6,12 +6,12 @@ import java.io.File;
 import javax.swing.JComponent;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
+import eng.enc.Encoding;
+import eng.enc.ly.LilypondFormat;
 import sys.DesktopHelper;
 import sys.Filename;
 import tpf.dat.Exports;
 import tpf.dat.Tag;
-import tpf.enc.Encoding;
-import tpf.enc.ly.LilypondFormat;
 import tpf.eng.mod.TagModel;
 import tpf.eng.sub.SaveSubscriber;
 

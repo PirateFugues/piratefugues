@@ -2,12 +2,12 @@ package usr.dat.hub;
 
 import java.io.File;
 
+import eng.enc.Encoding;
 import eng.scr.Score;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.enc.Encoding;
 
 public class GitHubIf {
   public static File dest = new File("/home/datahaki/Documents/tpf-database");

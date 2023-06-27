@@ -35,6 +35,8 @@ import eng.Scale;
 import eng.ScaleTranspose;
 import eng.ScoreArray;
 import eng.Voice;
+import eng.enc.utl.CoverageBundle;
+import eng.enc.utl.ScoreChords;
 import eng.hrm.Theory;
 import eng.hrm.TheoryType;
 import eng.jnt.ScoreArrays;

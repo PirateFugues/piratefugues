@@ -1,11 +1,11 @@
 // code by jph
 package usr.dat.sum;
 
+import eng.enc.Encoding;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.can.Canon;
-import tpf.enc.Encoding;
 
 class FiguredBassBulkTest {
   public static void main(String[] args) {

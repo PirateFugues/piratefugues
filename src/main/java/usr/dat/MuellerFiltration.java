@@ -15,10 +15,10 @@ import eng.Note;
 import eng.ScoreArray;
 import eng.Torrent;
 import eng.Voice;
+import eng.enc.Encoding;
 import eng.scr.Score;
 import eng.utl.ScoreMerge;
 import sys.mat.IntRange;
-import tpf.enc.Encoding;
 
 /** arrangement for my friend Mathias Mueller, according to his idea
  * "[...] also zb 32+16tel midikanal1, 8tel+4tel midikanal2, halbe+ganze noten kanal3" */

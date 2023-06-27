@@ -10,10 +10,10 @@ import java.util.function.Consumer;
 import ch.alpine.bridge.lang.SI;
 import eng.Clef;
 import eng.Voice;
+import eng.enc.mxl.MusicXmlReader;
 import eng.scr.Score;
 import eng.utl.Stylist;
 import sys.Filename;
-import tpf.enc.mxl.MusicXmlReader;
 
 class JosquinSplit {
   final Consumer<List<Score>> consumer;

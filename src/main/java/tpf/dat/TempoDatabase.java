@@ -3,8 +3,8 @@ package tpf.dat;
 
 import ch.alpine.bridge.lang.SI;
 import ch.alpine.tensor.Scalar;
+import eng.enc.Encoding;
 import eng.scr.Score;
-import tpf.enc.Encoding;
 
 public class TempoDatabase extends TagDatabase {
   private static TempoDatabase instance;

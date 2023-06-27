@@ -3,15 +3,15 @@ package tpf.dat.sum;
 
 import java.io.File;
 
+import eng.enc.api.ExportOptions;
+import eng.enc.ly.LilypondHeader;
+import eng.enc.ly.LilypondScore;
+import eng.enc.ly.LilypondWriter;
 import eng.scr.Score;
 import sys.Filename;
 import tpf.cfg.GlobalSwitch;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.enc.ExportOptions;
-import tpf.enc.ly.LilypondHeader;
-import tpf.enc.ly.LilypondScore;
-import tpf.enc.ly.LilypondWriter;
 
 public class MusedataBook extends Overview {
   final File file;
@@ -35,7 +35,7 @@ public class MusedataBook extends Overview {
   public void visit(Tag tag) {
     Score score = ScoreIO.read(tag);
     ExportOptions myExportSpec = new ExportOptions(score); // create default
-    myExportSpec.load(tag); //
+    // myExportSpec.load(tag); //
     myExportOptions.partition = myExportSpec.partition; // only partition is used
     lilypondWriter.append(new LilypondScore(score, myExportOptions));
   }

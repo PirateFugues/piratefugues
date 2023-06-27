@@ -6,8 +6,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import eng.enc.Encoding;
 import sys.Filename;
-import tpf.enc.Encoding;
 
 /** Tag stores musedata type and file name. Tag uniquely identifies a score in the database. */
 public class Tag implements Comparable<Tag> {

@@ -21,11 +21,11 @@ import javax.swing.JTextField;
 import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
 
+import eng.enc.api.ExportOptions;
+import eng.enc.api.ExportParam;
 import eng.gui.ComponentFactory;
 import tmp.Manager;
 import tpf.cfg.LocalStatic;
-import tpf.enc.ExportOptions;
-import tpf.enc.ExportParam;
 import tpf.gui.DecorativePanel;
 
 public class ExportOptionsDialog {

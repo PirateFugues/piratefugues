@@ -14,10 +14,10 @@ import javax.swing.JToolBar;
 
 import eng.Clef;
 import eng.Voice;
+import eng.enc.utl.ChordCoverage;
+import eng.enc.utl.CoverageBundle;
 import eng.gui.ComponentFactory;
 import sys.mat.IntRange;
-import tpf.eng.mod.ChordCoverage;
-import tpf.eng.mod.CoverageBundle;
 import tpf.eng.mod.ScoreClipboard;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.MeasureCounter;

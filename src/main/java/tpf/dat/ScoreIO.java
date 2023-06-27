@@ -5,11 +5,11 @@ import java.io.File;
 import java.util.List;
 
 import ch.alpine.tensor.ext.Cache;
+import eng.enc.Encoding;
+import eng.enc.api.ExportOptions;
 import eng.scr.Score;
 import sys.Filename;
 import tpf.cfg.GlobalSwitch;
-import tpf.enc.Encoding;
-import tpf.enc.ExportOptions;
 
 public enum ScoreIO {
   ;

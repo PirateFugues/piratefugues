@@ -4,6 +4,7 @@ package usr.pub.sia;
 import java.io.File;
 
 import ch.alpine.tensor.ext.FileNameJoin;
+import eng.enc.Encoding;
 import eng.scr.Score;
 import sys.dat.CharsetGerman;
 import sys.io.FileUtils;
@@ -12,7 +13,6 @@ import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.enc.Encoding;
 
 enum SingenImAdventMp3 {
   ;

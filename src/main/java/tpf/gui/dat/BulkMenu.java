@@ -13,6 +13,9 @@ import javax.swing.JOptionPane;
 import javax.swing.JPopupMenu;
 
 import ch.alpine.bridge.awt.LazyMouse;
+import eng.enc.Encoding;
+import eng.enc.api.ExportOptions;
+import eng.enc.ly.LilypondWriter;
 import eng.gui.ComponentFactory;
 import eng.scr.Score;
 import tmp.Manager;
@@ -27,9 +30,6 @@ import tpf.dat.Tag;
 import tpf.dat.sum.MusedataBook;
 import tpf.dat.sum.Overview;
 import tpf.dat.sum.OverviewHtml;
-import tpf.enc.Encoding;
-import tpf.enc.ExportOptions;
-import tpf.enc.ly.LilypondWriter;
 import tpf.eng.mod.ScoreModel;
 import tpf.plg.edt.TextMatcher;
 import usr.ana.ResourceOverview;
@@ -62,7 +62,7 @@ public class BulkMenu {
     final long total = musedataSet.stream().mapToLong(myMusedata -> myMusedata.getTagStream().count()).sum();
     {
       JMenu jMenu = new JMenu("browse summary");
-      jMenu.setIcon(Encoding.HTML.imageIcon);
+      jMenu.setIcon(Encoding.NATIVE.imageIcon); // HTML icon!
       for (OverviewHtml overviewHtml : new OverviewHtml[] { //
           // ---
           new HeaderOverview(), //
@@ -195,7 +195,7 @@ public class BulkMenu {
               }
             }
             ExportOptions exportSpec = new ExportOptions(score);
-            exportSpec.load(tag);
+            // exportSpec.load(tag); // TODO
             exportOptions.partition = exportSpec.partition;
             encoding.putScore(root, //
                 tag.title, score, exportOptions);

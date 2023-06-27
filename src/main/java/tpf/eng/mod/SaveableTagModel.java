@@ -6,9 +6,9 @@ import java.util.Set;
 
 import javax.swing.JOptionPane;
 
+import eng.enc.Encoding;
 import eng.scr.Score;
 import tpf.dat.Tag;
-import tpf.enc.Encoding;
 import tpf.prj.bas.Condition;
 
 class SaveableTagModel extends TagModel {

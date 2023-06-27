@@ -8,8 +8,8 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import sys.mat.TokenStream;
+import tmp.ManagerOp;
 import tpf.cfg.Local;
-import tpf.dat.ManagerOp;
 
 /** configuration required prior use
  * 

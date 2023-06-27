@@ -15,11 +15,11 @@ import java.util.Map.Entry;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
+import eng.enc.utl.ChordCoverage;
+import eng.enc.utl.CoverageBundle;
 import eng.gui.ComponentFactory;
 import eng.tri.Chord;
 import sys.col.Colors;
-import tpf.eng.mod.ChordCoverage;
-import tpf.eng.mod.CoverageBundle;
 import tpf.gui.eng.TriadTextMenu;
 import tpf.gui.row.ShapeObject;
 import tpf.gui.row.ShapeType;

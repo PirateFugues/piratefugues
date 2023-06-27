@@ -7,7 +7,7 @@ import java.util.EnumMap;
 import org.junit.jupiter.api.Test;
 
 import ch.alpine.tensor.ext.HomeDirectory;
-import tpf.enc.Encoding;
+import eng.enc.Encoding;
 
 class ImportFileFilterTest {
   private static final EnumMap<Encoding, Integer> MAP = new EnumMap<>(Encoding.class);

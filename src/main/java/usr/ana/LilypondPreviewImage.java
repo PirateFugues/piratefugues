@@ -4,10 +4,11 @@ package usr.ana;
 import java.io.File;
 
 import ch.alpine.tensor.Scalar;
+import eng.enc.api.ExportOptions;
+import eng.enc.ly.LilypondFormat;
 import eng.scr.Score;
+import tpf.cfg.Local;
 import tpf.cfg.LocalStatic;
-import tpf.enc.ExportOptions;
-import tpf.enc.ly.LilypondFormat;
 import tpf.utl.ext.Lilypond;
 
 /** renders first system
@@ -30,7 +31,7 @@ class LilypondPreviewImage {
     Lilypond myLilypond = new Lilypond(myFile);
     myLilypond.png = true;
     myLilypond.preview = true;
-    myLilypond.compile();
+    myLilypond.compile(Local.GLOBAL.lilypond.toString());
     previewPng = new File(myDirectory, myTitle + ".preview.png");
     if (!previewPng.exists())
       throw new RuntimeException("missing " + previewPng);

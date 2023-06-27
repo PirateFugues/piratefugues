@@ -20,6 +20,13 @@ import javax.imageio.ImageIO;
 import javax.sound.midi.Sequence;
 
 import eng.Voice;
+import eng.enc.Encoding;
+import eng.enc.api.ExportOptions;
+import eng.enc.api.ExportParam;
+import eng.enc.ly.LilypondConstants;
+import eng.enc.ly.LilypondHeader;
+import eng.enc.ly.LilypondScore;
+import eng.enc.ly.LilypondWriter;
 import eng.scr.Score;
 import eng.seq.MidiListings;
 import eng.seq.MidiSequence;
@@ -32,14 +39,8 @@ import sys.ProcessManager;
 import sys.col.ImageConvert;
 import sys.gui.ImageExport;
 import tpf.cfg.GlobalSwitch;
+import tpf.cfg.Local;
 import tpf.cfg.LocalStatic;
-import tpf.enc.Encoding;
-import tpf.enc.ExportOptions;
-import tpf.enc.ExportParam;
-import tpf.enc.ly.LilypondConstants;
-import tpf.enc.ly.LilypondHeader;
-import tpf.enc.ly.LilypondScore;
-import tpf.enc.ly.LilypondWriter;
 import tpf.eng.mod.AudioConfiguration;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.TagModel;
@@ -66,18 +67,18 @@ public enum Exports {
 
   public static boolean showExportOptionsDialog(Set<ExportParam> set, TagModel tagModel) {
     ExportOptions exportOptions = ExportOptions.natural(tagModel.myScore);
-    exportOptions.load(tagModel.sourceTag);
+    // exportOptions.load(tagModel.sourceTag);
     ExportOptionsDialog exportOptionsDialog = new ExportOptionsDialog(exportOptions, set, tagModel.sourceTag.toString());
     boolean accepted = exportOptionsDialog.accepted;
-    if (accepted)
-      exportOptions.manifest(tagModel.sourceTag);
+    // if (accepted)
+    // exportOptions.manifest(tagModel.sourceTag);
     return accepted;
   }
 
   public static File withoutUi(Encoding encoding, Score score, Tag sourceTag) {
     ExportOptions exportOptions = ExportOptions.natural(score);
-    if (encoding.usesExportOptions())
-      exportOptions.load(sourceTag);
+    // if (encoding.usesExportOptions())
+    // exportOptions.load(sourceTag);
     try {
       return encoding.putScore(getFormatFile(encoding, ""), sourceTag.title, score, exportOptions);
     } catch (Exception exception) {
@@ -92,14 +93,14 @@ public enum Exports {
     ExportOptions exportOptions = ExportOptions.natural(tagModel.myScore);
     boolean accepted = true;
     if (encoding.usesExportOptions()) {
-      exportOptions.load(tagModel.sourceTag);
+      // exportOptions.load(tagModel.sourceTag);
       ExportOptionsDialog exportOptionsDialog = new ExportOptionsDialog( //
           exportOptions, //
           ExportParam.getRelevant(tagModel.myScore, encoding.getExportParams()), //
           tagModel.sourceTag.toString());
       accepted &= exportOptionsDialog.accepted;
-      if (accepted)
-        exportOptions.manifest(tagModel.sourceTag);
+      // if (accepted)
+      // exportOptions.manifest(tagModel.sourceTag);
     }
     if (accepted)
       try {
@@ -126,7 +127,7 @@ public enum Exports {
         lilypond.png = true;
         lilypond.setResolutionFor1280x720();
         // myLilypond.setResolutionFor720x1280();
-        lilypond.compile();
+        lilypond.compile(Local.GLOBAL.lilypond.toString());
         for (File myOut : lilypond.getFiles()) {
           Filename filename = new Filename(myOut);
           if (filename.hasExtension("png"))

@@ -1,8 +1,8 @@
 // code by jph
 package tpf.dat;
 
+import eng.enc.Encoding;
 import eng.scr.Score;
-import tpf.enc.Encoding;
 
 public class DiatonicDatabase extends TagDatabase {
   private static DiatonicDatabase instance;

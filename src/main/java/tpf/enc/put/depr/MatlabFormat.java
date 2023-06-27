@@ -1,5 +1,5 @@
 // code by jph
-package tpf.enc;
+package tpf.enc.put.depr;
 
 import java.io.File;
 import java.io.PrintStream;
@@ -9,6 +9,9 @@ import eng.Note;
 import eng.Pitch;
 import eng.ScoreArray;
 import eng.ScoreEntry;
+import eng.enc.api.AbstractFormat;
+import eng.enc.api.DiatonicPrecision;
+import eng.enc.api.ExportOptions;
 import eng.scr.Score;
 import eng.utl.ScoreOps;
 import sys.Filename;
@@ -16,7 +19,7 @@ import sys.mat.IntRange;
 
 class MatlabFormat extends AbstractFormat implements DiatonicPrecision {
   @Override
-  protected void put(File file, Score score, ExportOptions exportOptions) throws Exception {
+  public void put(File file, Score score, ExportOptions exportOptions) throws Exception {
     file.getParentFile().mkdir();
     Filename myFilename = new Filename(file);
     PrintStream printStream = new PrintStream(file);

@@ -15,6 +15,7 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.sca.Round;
 import eng.Division;
 import eng.Voice;
+import eng.enc.Analysis;
 import eng.gui.ComponentFactory;
 import eng.prj.bol.BooleanProjection;
 import eng.prj.bol.CrossingProjection;
@@ -29,7 +30,6 @@ import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.sum.OverviewHtml;
-import tpf.utl.ext.Analysis;
 
 public class HeaderOverview extends OverviewHtml {
   @Override

@@ -16,6 +16,7 @@ import eng.Note;
 import eng.Tone;
 import eng.Torrent;
 import eng.Voice;
+import eng.enc.utl.CoverageBundle;
 import eng.hrm.Theory;
 import eng.jnt.ScoreJoint;
 import eng.jnt.ScoreJoint1;
@@ -23,7 +24,6 @@ import eng.scr.Score;
 import eng.tri.Chord;
 import eng.tri.Triad;
 import eng.utl.FiguredTones;
-import tpf.eng.mod.CoverageBundle;
 
 public class ChordScoreEmit {
   /** duration of chord is quarter

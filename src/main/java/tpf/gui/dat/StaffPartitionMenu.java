@@ -4,9 +4,9 @@ package tpf.gui.dat;
 import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
+import eng.enc.api.ExportOptions;
 import eng.gui.ComponentFactory;
 import sys.gui.StandardMenu;
-import tpf.enc.ExportOptions;
 
 abstract class StaffPartitionMenu extends StandardMenu {
   final ExportOptions myExportOptions;

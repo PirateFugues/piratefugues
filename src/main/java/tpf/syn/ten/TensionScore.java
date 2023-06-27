@@ -19,13 +19,13 @@ import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.chq.IntegerQ;
 import eng.AlgebraicTick;
 import eng.Division;
+import eng.enc.utl.ChordCoverage;
+import eng.enc.utl.CoverageBundle;
+import eng.enc.utl.ScoreChords;
 import eng.hrm.Theory;
 import eng.scr.Score;
 import eng.tri.SheafFormat;
 import eng.tri.TriadFormat;
-import tpf.eng.mod.ChordCoverage;
-import tpf.eng.mod.CoverageBundle;
-import tpf.eng.mod.ScoreChords;
 import tpf.eng.mod.ScoreChordsExt;
 
 public class TensionScore {

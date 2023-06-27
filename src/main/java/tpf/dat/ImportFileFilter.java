@@ -8,9 +8,9 @@ import java.util.Objects;
 
 import javax.swing.filechooser.FileFilter;
 
+import eng.enc.Encoding;
 import sys.Filename;
 import tpf.ThePirateFugues;
-import tpf.enc.Encoding;
 
 public class ImportFileFilter extends FileFilter implements java.io.FileFilter {
   private static final Map<String, Encoding> MAP = new HashMap<>();

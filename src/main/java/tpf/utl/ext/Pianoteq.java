@@ -10,9 +10,9 @@ import java.util.stream.Collectors;
 
 import ch.alpine.tensor.ext.FileNameJoin;
 import sys.ProcessManager;
+import tmp.ManagerOp;
 import tpf.cfg.Local;
 import tpf.cfg.LocalStatic;
-import tpf.dat.ManagerOp;
 import tpf.mid.vst.PianoteqPreset;
 
 // pianoteq command line to convert midi:

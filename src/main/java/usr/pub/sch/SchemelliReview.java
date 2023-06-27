@@ -2,16 +2,16 @@ package usr.pub.sch;
 
 import java.io.File;
 
+import eng.enc.api.ExportOptions;
+import eng.enc.ly.LilypondHeader;
+import eng.enc.ly.LilypondScore;
+import eng.enc.ly.LilypondWriter;
 import eng.scr.Score;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.enc.ExportOptions;
-import tpf.enc.ly.LilypondHeader;
-import tpf.enc.ly.LilypondScore;
-import tpf.enc.ly.LilypondWriter;
 
 public class SchemelliReview {
   public static void main(String[] args) {
@@ -23,7 +23,7 @@ public class SchemelliReview {
       System.out.println(tag);
       Score score = ScoreIO.read(tag);
       ExportOptions myExportOptions = new ExportOptions(score);
-      myExportOptions.load(tag);
+      // myExportOptions.load(tag);
       myLilypondWriter.pageBreak();
       myLilypondWriter.append(new LilypondScore(score, myExportOptions));
     }

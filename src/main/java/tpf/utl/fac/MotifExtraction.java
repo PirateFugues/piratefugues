@@ -11,10 +11,10 @@ import java.util.TreeSet;
 
 import eng.Torrent;
 import eng.Voice;
+import eng.enc.Analysis;
 import eng.scr.Repertoire;
 import eng.scr.Score;
 import sys.mat.IntRange;
-import tpf.utl.ext.Analysis;
 
 public class MotifExtraction {
   // ??? does not prioritize by ticks, but voice!? wtc108

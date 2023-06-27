@@ -15,14 +15,14 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import ch.alpine.bridge.io.HtmlUtf8;
+import eng.enc.Encoding;
+import eng.enc.api.ExportOptions;
 import eng.scr.Score;
 import sys.dat.CharsetGerman;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.enc.Encoding;
-import tpf.enc.ExportOptions;
 
 class DigitalMusedata {
   public static final File ROOT_schemelli = new File("/media/datahaki/data/djtascha_de", "schemellis-gesangbuch");

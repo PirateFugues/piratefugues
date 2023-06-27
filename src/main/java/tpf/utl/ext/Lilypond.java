@@ -19,7 +19,6 @@ import sys.Filename;
 import sys.OperatingSystem;
 import sys.ProcessManager;
 import tpf.ThePirateFugues;
-import tpf.cfg.Local;
 import tpf.cfg.LocalStatic;
 
 /** We write "Lilypond" since it represents a single concept (the official spelling is "LilyPond").
@@ -66,12 +65,8 @@ import tpf.cfg.LocalStatic;
 public class Lilypond {
   static final Set<String> extensions = new HashSet<>(Arrays.asList("bat", "log", "svg", "png", "pdf"));
 
-  private static String getExecutable() {
-    return Local.GLOBAL.lilypond.toString();
-  }
-
-  public static String version() {
-    ProcessManager processManager = new ProcessManager(new ProcessBuilder(Arrays.asList(getExecutable(), "--version")));
+  public static String version(String executable) {
+    ProcessManager processManager = new ProcessManager(new ProcessBuilder(Arrays.asList(executable, "--version")));
     try {
       Process process = processManager.executeSafeWaitFor(LocalStatic.getProcessFile(Lilypond.class));
       try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(process.getInputStream()))) {
@@ -155,7 +150,7 @@ public class Lilypond {
 
   /** Function clears previous png and pdf files in the directory of myFile. Then, a batch file is generated and executed to process the ly file. The console
    * output by Lilypond is redirected to a log file. */
-  public void compile() {
+  public void compile(String executable) {
     /** delete old files */
     if (delete_old)
       for (File file : getFiles()) {
@@ -164,7 +159,7 @@ public class Lilypond {
       }
     // ---
     List<String> list = new ArrayList<>();
-    list.add(getExecutable());
+    list.add(executable);
     if (resolution != null)
       list.add("-dresolution=" + resolution);
     list.add("-dno-point-and-click"); // drops all hyper-links, resulting in significantly smaller

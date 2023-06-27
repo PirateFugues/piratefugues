@@ -9,13 +9,13 @@ import java.util.Map.Entry;
 import eng.Clef;
 import eng.Torrent;
 import eng.Voice;
+import eng.enc.utl.ChordCoverage;
+import eng.enc.utl.ScoreChords;
 import eng.hrm.Theory;
 import eng.scr.Score;
 import eng.tri.Chord;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.eng.mod.ChordCoverage;
-import tpf.eng.mod.ScoreChords;
 import tpf.eng.mod.ScoreChordsExt;
 import tpf.utl.ext.Normalization;
 

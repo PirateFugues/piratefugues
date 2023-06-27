@@ -1,5 +1,5 @@
 // code by jph
-package tpf.enc.htm;
+package tpf.enc.put.depr;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -9,19 +9,19 @@ import java.io.File;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import eng.Voice;
+import eng.enc.api.AbstractFormat;
+import eng.enc.api.ExportOptions;
 import eng.scr.Score;
 import sys.col.Colors;
 import sys.gui.ImageExport;
 import sys.mat.IntRange;
 import tpf.cfg.LocalStatic;
-import tpf.enc.AbstractFormat;
-import tpf.enc.ExportOptions;
 import tpf.gui.Offscreen;
 import tpf.plg.Plugin;
 
 public class HtmlFormat extends AbstractFormat {
   @Override
-  protected void put(File file, Score score, ExportOptions exportOptions) throws Exception {
+  public void put(File file, Score score, ExportOptions exportOptions) throws Exception {
     file.mkdirs();
     int height = 100;
     {

@@ -1,11 +1,11 @@
 // code by jph
 package tpf.dat.can;
 
+import eng.enc.Encoding;
 import tpf.cfg.TpfLocal;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
-import tpf.enc.Encoding;
 
 public enum CanonBuilder {
   ;

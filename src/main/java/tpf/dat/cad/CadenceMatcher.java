@@ -7,14 +7,14 @@ import java.util.Map.Entry;
 import java.util.stream.Collectors;
 
 import eng.ScoreEntry;
+import eng.enc.utl.CoverageBundle;
+import eng.enc.utl.ScoreChords;
 import eng.hrm.Theory;
 import eng.scr.Score;
 import eng.tri.Triad;
 import eng.tri.TriadText;
 import sys.mat.IntRange;
 import tpf.dat.Tag;
-import tpf.eng.mod.CoverageBundle;
-import tpf.eng.mod.ScoreChords;
 import tpf.eng.mod.ScoreChordsExt;
 import tpf.eng.mod.ScoreModel;
 import tpf.plg.Plugin;

@@ -5,15 +5,15 @@ import java.io.File;
 
 import javax.swing.JOptionPane;
 
+import eng.enc.api.ExportOptions;
+import eng.enc.ly.LilypondHeader;
+import eng.enc.ly.LilypondScore;
+import eng.enc.ly.LilypondWriter;
 import eng.scr.Score;
 import eng.utl.ScoreOps;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.dat.ScoreIO;
-import tpf.enc.ExportOptions;
-import tpf.enc.ly.LilypondHeader;
-import tpf.enc.ly.LilypondScore;
-import tpf.enc.ly.LilypondWriter;
 
 /* package */ enum MatchExport {
   ;
