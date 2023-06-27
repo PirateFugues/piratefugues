@@ -21,6 +21,10 @@ import eng.ScoreEntry;
 import eng.Triad;
 import eng.TriadFormat;
 import eng.Voice;
+import eng.tri.ChromaticAscii;
+import eng.tri.ChromaticFormat;
+import eng.tri.ChromaticUnicode;
+import eng.tri.SheafFormat;
 import sys.dat.BivariateMap;
 import sys.mat.Ratio;
 import tpf.cfg.GlobalSwitch;
@@ -33,10 +37,6 @@ import tpf.eng.hrm.ChordCoverage;
 import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.hrm.ScoreChords;
 import tpf.eng.hrm.Theory;
-import tpf.eng.tri.ChromaticAscii;
-import tpf.eng.tri.ChromaticFormat;
-import tpf.eng.tri.ChromaticUnicode;
-import tpf.eng.tri.SheafFormat;
 import tpf.utl.Normalization;
 
 // TODO TPF make part of analysis

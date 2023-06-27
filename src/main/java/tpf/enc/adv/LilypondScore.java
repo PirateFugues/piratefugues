@@ -22,6 +22,8 @@ import eng.Torrent;
 import eng.Triad;
 import eng.TriadFormat;
 import eng.Voice;
+import eng.tri.ChromaticFormat;
+import eng.tri.LilypondTriads;
 import eng.xml.XmlNote;
 import sys.col.HuePalette;
 import sys.mat.IntRange;
@@ -30,8 +32,6 @@ import tpf.enc.ExportOptions;
 import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.mus.LyricsFormatter;
 import tpf.eng.sca.FiguredTones;
-import tpf.eng.tri.ChromaticFormat;
-import tpf.eng.tri.LilypondTriads;
 
 public class LilypondScore {
   public final Score myScore;

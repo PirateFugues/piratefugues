@@ -15,14 +15,13 @@ import eng.Joint;
 import eng.Natur;
 import eng.Triad;
 import eng.TriadFormat;
+import eng.tri.ChordTranslator;
+import eng.tri.IntrinsicFormat;
 import tpf.dat.cad.CadenceStatic;
 import tpf.dep.Score;
 import tpf.eng.hrm.Theory;
 import tpf.eng.mus.ScoreJoint;
 import tpf.eng.mus.ScoreJoint1;
-import tpf.eng.tri.ChordTranslator;
-import tpf.eng.tri.IntrinsicFormat;
-import tpf.eng.tri.SheafFormat;
 
 public class TensionRegion {
   final Score myScore;
@@ -48,7 +47,7 @@ public class TensionRegion {
     this.end = end;
     alg_beg = new AlgebraicTick(beg, score.division);
     alg_end = new AlgebraicTick(end, score.division);
-    triadFormat = SheafFormat.from(score); // I, V, ... depending on keySign and keyMode
+    triadFormat = TensionScore.from(score); // I, V, ... depending on keySign and keyMode
     // ---
     ScoreJoint scoreJoint = ScoreJoint1.create(score.voices); // not too elegant
     scoreJoint.navigableMap.put(-1, Joint.empty());

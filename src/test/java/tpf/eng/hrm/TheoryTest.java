@@ -5,8 +5,8 @@ import org.junit.jupiter.api.Test;
 import eng.Chord;
 import eng.KeySignature;
 import eng.TriadFormat;
-import tpf.eng.tri.ChromaticAscii;
-import tpf.eng.tri.ChromaticFormat;
+import eng.tri.ChromaticAscii;
+import eng.tri.ChromaticFormat;
 
 class TheoryTest {
   @Test

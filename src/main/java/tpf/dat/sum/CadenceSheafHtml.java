@@ -11,13 +11,13 @@ import eng.KeySignature;
 import eng.Triad;
 import eng.TriadFormat;
 import eng.TriadTransition;
+import eng.tri.ChromaticFormat;
+import eng.tri.ChromaticUnicode;
+import eng.tri.EnglishChords;
+import eng.tri.VerbatimFormat;
 import sys.mat.MapComparator;
 import tpf.dat.cad.CadenceResultSet;
 import tpf.dat.cad.CadenceSheaf;
-import tpf.eng.tri.ChromaticFormat;
-import tpf.eng.tri.ChromaticUnicode;
-import tpf.eng.tri.EnglishChords;
-import tpf.eng.tri.VerbatimFormat;
 
 /** does not delete existing files
  * deleting is done outside for instance in {@link CadenceDatabaseHtml} */

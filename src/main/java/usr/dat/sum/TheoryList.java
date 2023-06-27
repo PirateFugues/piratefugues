@@ -13,18 +13,18 @@ import eng.KeyMode;
 import eng.KeySignature;
 import eng.Triad;
 import eng.TriadFormat;
+import eng.tri.ChromaticFormat;
+import eng.tri.ChromaticUnicode;
+import eng.tri.EnglishChords;
+import eng.tri.HarmonicType;
+import eng.tri.IntrinsicFormat;
+import eng.tri.LilypondTriads;
+import eng.tri.SheafFormat;
+import eng.tri.VerbatimFormat;
 import sys.col.HuePalette;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.eng.hrm.Theory;
-import tpf.eng.tri.ChromaticFormat;
-import tpf.eng.tri.ChromaticUnicode;
-import tpf.eng.tri.EnglishChords;
-import tpf.eng.tri.HarmonicType;
-import tpf.eng.tri.IntrinsicFormat;
-import tpf.eng.tri.LilypondTriads;
-import tpf.eng.tri.SheafFormat;
-import tpf.eng.tri.VerbatimFormat;
 
 class TheoryList {
   public File toHtml(Theory myTheory, File myFile) {

@@ -20,12 +20,12 @@ import ch.alpine.tensor.chq.IntegerQ;
 import eng.AlgebraicTick;
 import eng.Division;
 import eng.TriadFormat;
+import eng.tri.SheafFormat;
 import tpf.dep.Score;
 import tpf.eng.hrm.ChordCoverage;
 import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.hrm.ScoreChords;
 import tpf.eng.hrm.Theory;
-import tpf.eng.tri.SheafFormat;
 
 public class TensionScore {
   final Score myScore;
@@ -35,7 +35,7 @@ public class TensionScore {
 
   public TensionScore(Score score) {
     this.myScore = score;
-    TriadFormat triadFormat = SheafFormat.from(score); // I, IV, V, ...
+    TriadFormat triadFormat = TensionScore.from(score); // I, IV, V, ...
     triadFormat.labels().forEach(myString -> map.put(myString, new TreeSet<>()));
     // ---
     // instance is strict: demands all musthave and tolerates any covering
@@ -110,5 +110,9 @@ public class TensionScore {
 
   public String getTitle() {
     return myScore.title + ", " + myScore.comment;
+  }
+
+  public static SheafFormat from(Score score) {
+    return new SheafFormat(score.keySignature, score.keyMode());
   }
 }

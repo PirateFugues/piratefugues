@@ -11,8 +11,8 @@ import eng.KeySignature;
 import eng.Natur;
 import eng.Triad;
 import eng.TriadFormat;
-import tpf.eng.tri.ChromaticAscii;
-import tpf.eng.tri.ChromaticFormat;
+import eng.tri.ChromaticAscii;
+import eng.tri.ChromaticFormat;
 
 // this has to be data driven! call AdaptedTheory!?
 @Deprecated

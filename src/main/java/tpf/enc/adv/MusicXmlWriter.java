@@ -19,6 +19,8 @@ import eng.Meter;
 import eng.Triad;
 import eng.TriadFormat;
 import eng.Voice;
+import eng.tri.ChromaticFormat;
+import eng.tri.MusicXmlChords;
 import eng.xml.XmlMeta;
 import eng.xml.XmlNote;
 import sys.io.XmlReader;
@@ -28,8 +30,6 @@ import tpf.ThePirateFugues;
 import tpf.dep.Score;
 import tpf.enc.ExportOptions;
 import tpf.eng.hrm.CoverageBundle;
-import tpf.eng.tri.ChromaticFormat;
-import tpf.eng.tri.MusicXmlChords;
 
 /** implementation does NOT support: partial measures; in-between figured-bass */
 public class MusicXmlWriter extends XmlWriter {

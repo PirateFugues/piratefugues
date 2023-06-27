@@ -5,7 +5,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import eng.Triad;
-import tpf.eng.tri.ChordTranslator;
+import eng.tri.ChordTranslator;
 
 public class TensionMap implements Comparable<TensionMap> {
   public static TensionMap from(Map<Integer, String> map, ChordTranslator chordTranslator, String string, int compare) {

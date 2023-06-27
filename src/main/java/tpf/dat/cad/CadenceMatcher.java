@@ -8,6 +8,7 @@ import java.util.stream.Collectors;
 
 import eng.ScoreEntry;
 import eng.Triad;
+import eng.tri.TriadText;
 import sys.mat.IntRange;
 import tpf.dat.Tag;
 import tpf.dep.Score;
@@ -15,7 +16,6 @@ import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.hrm.ScoreChords;
 import tpf.eng.hrm.Theory;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.tri.TriadText;
 import tpf.plg.Plugin;
 import tpf.prj.mat.ItemMatcher;
 import tpf.prj.mat.MatchItem;

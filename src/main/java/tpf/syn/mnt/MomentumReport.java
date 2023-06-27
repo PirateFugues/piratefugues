@@ -15,10 +15,10 @@ import ch.alpine.bridge.io.HtmlUtf8;
 import eng.KeySignature;
 import eng.Triad;
 import eng.TriadFormat;
+import eng.tri.ChromaticFormat;
+import eng.tri.ChromaticUnicode;
 import sys.mat.MapComparator;
 import tpf.cfg.LocalStatic;
-import tpf.eng.tri.ChromaticFormat;
-import tpf.eng.tri.ChromaticUnicode;
 
 public class MomentumReport {
   File root = LocalStatic.dumpOf(getClass());
