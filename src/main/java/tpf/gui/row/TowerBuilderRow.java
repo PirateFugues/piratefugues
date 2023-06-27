@@ -9,10 +9,10 @@ import java.awt.event.MouseEvent;
 import java.awt.geom.Rectangle2D;
 import java.util.SortedSet;
 
+import eng.prj.bol.BooleanProjection;
 import sys.col.Colors;
 import sys.mat.IntRange;
 import tpf.gui.eng.RenderAttributes;
-import tpf.prj.BooleanProjection;
 import tpf.prj.bas.Condition;
 import tpf.syn.Tower;
 import tpf.syn.bld.TowerBuilder;

@@ -13,7 +13,7 @@ import eng.hrm.MusthaveEmitter;
 import eng.hrm.Theory;
 import eng.tri.Chord;
 import eng.tri.Triad;
-import tpf.eng.mus.ScoreNatur;
+import eng.utl.ScoreNatur;
 
 public class ScoreChords {
   public final Map<Chord, ChordCoverage> map = new HashMap<>();

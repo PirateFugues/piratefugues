@@ -12,7 +12,7 @@ import eng.KeySignature;
 import eng.Natur;
 import eng.hrm.ChordEmitter;
 import eng.tri.Chord;
-import tpf.eng.mus.ScoreNatur;
+import eng.utl.ScoreNatur;
 
 public class ChordCoverage implements Serializable {
   public final ChordEmitter chordEmitter;

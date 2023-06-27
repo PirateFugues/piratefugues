@@ -18,8 +18,8 @@ import eng.Ornament;
 import eng.io.MusedataNoteFormat;
 import eng.scr.Score;
 import eng.scr.ScoreBuffer;
-import tpf.utl.Stylist;
-import tpf.utl.TimescalePacker;
+import eng.utl.Stylist;
+import eng.utl.TimescalePacker;
 
 class MusedataReader extends AbstractFormat implements KeyModeDatabaseRequest, TempoDatabaseRequest, DiatonicPrecision {
   // 0/0 encodes C with thru-line, same as $ is S with thru-line

@@ -9,16 +9,16 @@ import java.util.function.Supplier;
 import javax.swing.ImageIcon;
 
 import eng.gui.ComponentFactory;
+import eng.prj.bol.CrossingProjection;
+import eng.prj.bol.HoveringProjection;
+import eng.prj.bol.Projection;
+import eng.prj.bol.ProjectionAttributes;
 import tpf.prj.ContainsProjection;
-import tpf.prj.CrossingProjection;
 import tpf.prj.ExchangeProjection;
 import tpf.prj.HandlingProjection;
-import tpf.prj.HoveringProjection;
 import tpf.prj.InstanceProjection;
 import tpf.prj.Order0RawProjection;
 import tpf.prj.Order1DivProjection;
-import tpf.prj.Projection;
-import tpf.prj.ProjectionAttributes;
 import tpf.prj.StalemateProjection;
 import tpf.prj.Super1SetProjection;
 import tpf.prj.TrackingProjection;
@@ -97,7 +97,16 @@ public enum Condition {
       Projection projection = condition.getProjection();
       if (!projection.getClass().getSimpleName().endsWith(Projection.class.getSimpleName()))
         throw new RuntimeException();
-      projection.getCondition();
+      getCondition(projection);
     }
+  }
+
+  /** code style is bad but the success of method is guaranteed in static Condition code
+   * 
+   * @return */
+  public static final Condition getCondition(Projection projection) {
+    final int length = "Projection".length();
+    String string = projection.getClass().getSimpleName();
+    return Condition.valueOf(string.substring(0, string.length() - length)); // remove "Projection" from name
   }
 }

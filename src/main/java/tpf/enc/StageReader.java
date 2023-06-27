@@ -13,12 +13,12 @@ import java.util.TreeSet;
 import eng.Divisions;
 import eng.KeySignature;
 import eng.scr.Score;
+import eng.utl.Stylist;
+import eng.utl.TimescalePacker;
+import eng.utl.Timeshift;
 import sys.dat.UniqueValue;
 import sys.mat.IntegerMath;
-import tpf.utl.Analysis;
-import tpf.utl.Stylist;
-import tpf.utl.TimescalePacker;
-import tpf.utl.Timeshift;
+import tpf.utl.ext.Analysis;
 
 /** provides common functionality for {@link Stage1Reader} and {@link Stage2Reader} */
 abstract class StageReader extends AbstractFormat implements KeyModeDatabaseRequest, TempoDatabaseRequest, DiatonicPrecision {

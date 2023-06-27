@@ -32,6 +32,7 @@ import eng.jnt.ScoreJoint;
 import eng.jnt.ScoreJoint1;
 import eng.scr.Score;
 import eng.tri.Triad;
+import eng.utl.Timescale;
 import mid.Midi;
 import mid.put.rmi.RuntimeMidiPut;
 import sys.mat.IntRange;
@@ -50,7 +51,6 @@ import tpf.prj.bas.Condition;
 import tpf.prj.bas.Conditioner;
 import tpf.prj.bas.TrackingBaseSummary;
 import tpf.syn.Inlay;
-import tpf.utl.Timescale;
 
 // TODO TPF midi playback in hauptwerk is flawed at the beginning if multi voices use same channel but only one voice defines dynamics at the beginning
 // TODO TPF note down is silent when organ is selected

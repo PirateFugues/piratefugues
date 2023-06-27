@@ -8,9 +8,9 @@ import java.util.Set;
 import eng.Joint;
 import eng.ScoreArray;
 import eng.jnt.ScoreJoint;
+import eng.prj.bol.ScoreImages;
 import eng.scr.Score;
 import tpf.prj.JointProjection;
-import tpf.prj.ScoreImages;
 import tpf.prj.bas.Condition;
 import tpf.syn.Tower;
 

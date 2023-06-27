@@ -6,6 +6,7 @@ import java.util.Map.Entry;
 
 import eng.Joint;
 import eng.jnt.ScoreJoint;
+import eng.prj.bol.ScoreImages;
 import tpf.prj.bas.Conditioner;
 import tpf.prj.bas.Order1DivBase;
 

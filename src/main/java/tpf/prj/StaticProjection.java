@@ -3,6 +3,7 @@ package tpf.prj;
 import eng.Pitch;
 import eng.PitchRange;
 import eng.ScoreArray;
+import eng.prj.bol.ProjectionAttributes;
 import sys.mat.IntRange;
 import tpf.syn.bnd.PitchBounds;
 

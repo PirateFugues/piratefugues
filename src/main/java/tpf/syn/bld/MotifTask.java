@@ -8,12 +8,12 @@ import java.util.Set;
 
 import eng.ScoreArray;
 import eng.Torrent;
+import eng.prj.bol.Projection;
+import eng.prj.bol.ProjectionAttributes;
+import eng.prj.bol.ScoreImages;
 import sys.mat.IntRange;
 import tpf.eng.mod.ScoreModel;
 import tpf.prj.ContainsProjection;
-import tpf.prj.Projection;
-import tpf.prj.ProjectionAttributes;
-import tpf.prj.ScoreImages;
 import tpf.prj.bas.Condition;
 import tpf.syn.InlayBuffer;
 import tpf.syn.var.Variations;

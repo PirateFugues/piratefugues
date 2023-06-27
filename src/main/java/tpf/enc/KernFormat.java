@@ -27,15 +27,15 @@ import eng.io.KernNoteFormat;
 import eng.scr.Score;
 import eng.scr.ScoreBuffer;
 import eng.scr.UniformFlatten;
+import eng.utl.Duplicates;
+import eng.utl.Shuffler;
+import eng.utl.Stylist;
+import eng.utl.TimescalePacker;
+import eng.utl.Timeshift;
 import sys.dat.UniqueValue;
 import sys.mat.IntRange;
 import sys.mat.IntegerMath;
 import tmp.HtmlConversion;
-import tpf.utl.Duplicates;
-import tpf.utl.Shuffler;
-import tpf.utl.Stylist;
-import tpf.utl.TimescalePacker;
-import tpf.utl.Timeshift;
 
 class Chunk {
   int[] myInt; // max number of spaces + 1

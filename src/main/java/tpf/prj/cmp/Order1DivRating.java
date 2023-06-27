@@ -5,9 +5,9 @@ import java.util.Map.Entry;
 import java.util.NavigableMap;
 import java.util.Optional;
 
+import eng.prj.bol.ScoreImages;
 import tpf.prj.JointProjection;
 import tpf.prj.Order1DivProjection;
-import tpf.prj.ScoreImages;
 import tpf.prj.bas.Conditioner;
 import tpf.syn.Tower;
 

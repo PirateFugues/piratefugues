@@ -6,6 +6,8 @@ import java.util.Map.Entry;
 import java.util.NavigableMap;
 
 import eng.ScoreEntry;
+import eng.prj.bol.Projection;
+import eng.prj.bol.ScoreImages;
 import tpf.prj.bas.Conditioner;
 import tpf.prj.bas.TrackingBase;
 import tpf.syn.trc.TrackingCurve;

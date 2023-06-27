@@ -17,7 +17,7 @@ import tpf.dat.Tag;
 import tpf.eng.mod.ChordCoverage;
 import tpf.eng.mod.ScoreChords;
 import tpf.eng.mod.ScoreChordsExt;
-import tpf.utl.Normalization;
+import tpf.utl.ext.Normalization;
 
 class ThemeScore {
   public ThemeScore(Score score, Collection<Integer> myCollection) {

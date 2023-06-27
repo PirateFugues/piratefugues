@@ -35,6 +35,10 @@ import eng.ScoreEntry;
 import eng.Voice;
 import eng.scr.Score;
 import eng.scr.ScoreBuffer;
+import eng.utl.Stylist;
+import eng.utl.Timescale;
+import eng.utl.TimescalePacker;
+import eng.utl.Timeshift;
 import eng.xml.XmlMeta;
 import eng.xml.XmlNote;
 import eng.xml.XmlType;
@@ -44,10 +48,6 @@ import sys.mat.IntRange;
 import sys.mat.IntegerMath;
 import sys.mat.MapOperations;
 import sys.mat.Ratio;
-import tpf.utl.Stylist;
-import tpf.utl.Timescale;
-import tpf.utl.TimescalePacker;
-import tpf.utl.Timeshift;
 
 /** known issues: <staff> tag is ignored (<staff> tag is like voice tag; also: <staves>2</staves> has a meaning)
  * 

@@ -11,9 +11,9 @@ import ch.alpine.bridge.lang.SI;
 import eng.Clef;
 import eng.Voice;
 import eng.scr.Score;
+import eng.utl.Stylist;
 import sys.Filename;
 import tpf.enc.adv.MusicXmlReader;
-import tpf.utl.Stylist;
 
 class JosquinSplit {
   final Consumer<List<Score>> consumer;

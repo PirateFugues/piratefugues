@@ -8,9 +8,9 @@ import java.util.TreeMap;
 
 import eng.hrm.ChordLookup;
 import eng.hrm.Theory;
+import eng.prj.bol.ScoreImages;
 import eng.tri.Triad;
 import sys.mat.IntRange;
-import tpf.prj.ScoreImages;
 import tpf.syn.mnt.Momentum;
 
 public class MomentumBase implements ProjectionBase {

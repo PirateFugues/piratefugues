@@ -5,7 +5,7 @@ import java.util.List;
 
 import eng.ScoreArray;
 import eng.scr.Score;
-import tpf.eng.mus.ScoreMerge;
+import eng.utl.ScoreMerge;
 import tpf.syn.Tower;
 import tpf.utl.lin.Bridge;
 import tpf.utl.lin.Bridges;

@@ -14,8 +14,8 @@ import eng.ScoreArray;
 import eng.ScoreEntry;
 import eng.jnt.ScoreJoint;
 import eng.jnt.ScoreJoint1;
+import eng.prj.bol.ScoreImages;
 import sys.mat.IntRange;
-import tpf.prj.ScoreImages;
 import tpf.syn.trc.TrackingCurve;
 import tpf.syn.trc.TrackingUtils;
 

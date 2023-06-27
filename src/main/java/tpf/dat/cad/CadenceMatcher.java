@@ -20,7 +20,7 @@ import tpf.eng.mod.ScoreModel;
 import tpf.plg.Plugin;
 import tpf.prj.mat.ItemMatcher;
 import tpf.prj.mat.MatchItem;
-import tpf.utl.Normalization;
+import tpf.utl.ext.Normalization;
 
 /** only sequence matters, not location in division */
 public class CadenceMatcher extends ItemMatcher {

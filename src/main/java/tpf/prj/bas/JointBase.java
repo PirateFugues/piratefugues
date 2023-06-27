@@ -6,8 +6,8 @@ import java.util.Map;
 
 import eng.Joint;
 import eng.jnt.ScoreJoint;
+import eng.prj.bol.ScoreImages;
 import tpf.prj.JointProjection;
-import tpf.prj.ScoreImages;
 
 public abstract class JointBase implements ProjectionBase {
   public final Map<Joint, Integer> baseJointMap = new HashMap<>();

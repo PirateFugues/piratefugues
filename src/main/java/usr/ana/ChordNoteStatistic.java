@@ -38,7 +38,7 @@ import tpf.eng.mod.ChordCoverage;
 import tpf.eng.mod.CoverageBundle;
 import tpf.eng.mod.ScoreChords;
 import tpf.eng.mod.ScoreChordsExt;
-import tpf.utl.Normalization;
+import tpf.utl.ext.Normalization;
 
 // TODO TPF make part of analysis
 class ChordNoteStatistic {

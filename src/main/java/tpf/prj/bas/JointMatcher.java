@@ -8,15 +8,15 @@ import ch.alpine.tensor.Scalar;
 import eng.Joint;
 import eng.ScoreEntry;
 import eng.jnt.ScoreJoint;
+import eng.prj.bol.ScoreImages;
 import eng.scr.Score;
+import eng.utl.ScoreOps;
 import sys.mat.IntRange;
 import tpf.dat.Tag;
-import tpf.eng.mus.ScoreOps;
 import tpf.prj.JointProjection;
 import tpf.prj.Order1DivProjection;
-import tpf.prj.ScoreImages;
 import tpf.prj.mat.ItemMatcher;
-import tpf.utl.Normalization;
+import tpf.utl.ext.Normalization;
 
 public class JointMatcher extends ItemMatcher {
   final JointProjection jointProjection;

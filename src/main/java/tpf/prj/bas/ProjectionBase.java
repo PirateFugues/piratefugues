@@ -1,7 +1,7 @@
 // code by jph
 package tpf.prj.bas;
 
-import tpf.prj.ScoreImages;
+import eng.prj.bol.ScoreImages;
 
 public interface ProjectionBase { // use to be non-public
   /** only called from db build

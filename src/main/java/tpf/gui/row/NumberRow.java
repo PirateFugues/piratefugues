@@ -16,12 +16,12 @@ import eng.Joint;
 import eng.Relation;
 import eng.ScoreEntry;
 import eng.jnt.ScoreJoint;
+import eng.prj.bol.ScoreImages;
+import eng.prj.bol.TicksProjection;
 import sys.col.Colors;
 import sys.mat.IntRange;
 import tpf.prj.JointProjection;
-import tpf.prj.ScoreImages;
 import tpf.prj.Super1SetProjection;
-import tpf.prj.TicksProjection;
 import tpf.prj.bas.Condition;
 import tpf.prj.bas.Conditioner;
 import tpf.prj.bas.JointMatcher;
@@ -136,7 +136,7 @@ public class NumberRow extends TickedRow {
   }
 
   boolean isShaded() {
-    Condition condition = ticksProjection.getCondition();
+    Condition condition = Condition.getCondition(ticksProjection);
     return conditionBuilder == null //
         || conditionBuilder.getUseless().contains(condition) //
         || conditionBuilder.conditionSet.contains(condition);

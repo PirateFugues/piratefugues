@@ -27,7 +27,7 @@ import tpf.enc.ExportOptions;
 import tpf.enc.adv.LilypondHeader;
 import tpf.enc.adv.LilypondScore;
 import tpf.enc.adv.LilypondWriter;
-import tpf.utl.Normalization;
+import tpf.utl.ext.Normalization;
 import usr.dat.sum.CanonConstants;
 
 class ThemeBook extends Overview {

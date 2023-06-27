@@ -22,6 +22,9 @@ import eng.Note;
 import eng.Voice;
 import eng.gui.ComponentFactory;
 import eng.scr.Score;
+import eng.utl.Duplicates;
+import eng.utl.Rhythm;
+import eng.utl.ScoreOps;
 import sys.mat.IntRange;
 import tpf.HcSvntDracones;
 import tpf.dat.Exports;
@@ -31,7 +34,6 @@ import tpf.enc.ExportParam;
 import tpf.eng.mod.ScoreClipboard;
 import tpf.eng.mod.TagModel;
 import tpf.eng.mod.VoiceModel;
-import tpf.eng.mus.ScoreOps;
 import tpf.gui.MeasureCounter;
 import tpf.gui.dat.CreateDialog;
 import tpf.gui.row.TextRow;
@@ -40,8 +42,6 @@ import tpf.prj.bas.Conditioner;
 import tpf.syn.ten.TensionInlay;
 import tpf.syn.ten.TensionMatcher;
 import tpf.syn.ten.TensionRegion;
-import tpf.utl.Duplicates;
-import tpf.utl.Rhythm;
 
 public class EditorPlugin extends ScorePlugin {
   boolean pdf_fused = false;

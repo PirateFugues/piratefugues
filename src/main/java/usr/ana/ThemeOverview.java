@@ -12,7 +12,7 @@ import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.sum.OverviewHtml;
 import tpf.gui.MeasureCounter;
-import tpf.utl.Normalization;
+import tpf.utl.ext.Normalization;
 import tpf.utl.fac.MotifExtraction;
 
 class ThemeOverview extends OverviewHtml {

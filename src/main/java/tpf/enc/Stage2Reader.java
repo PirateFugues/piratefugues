@@ -19,8 +19,8 @@ import eng.Suffix;
 import eng.io.MusedataNoteFormat;
 import eng.scr.Score;
 import eng.scr.ScoreBuffer;
+import eng.utl.Timeshift;
 import sys.mat.TokenStream;
-import tpf.utl.Timeshift;
 
 /** only Stanford format that encodes figured bass */
 // ??? in reject haendel clori/triosonata -> requires that Q:8 Q:2 Q:4 multiple quarters

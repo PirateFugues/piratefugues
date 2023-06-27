@@ -6,7 +6,7 @@ import java.util.Map.Entry;
 import java.util.NavigableMap;
 
 import eng.Relation;
-import tpf.prj.ScoreImages;
+import eng.prj.bol.ScoreImages;
 import tpf.prj.Super1SetProjection;
 import tpf.syn.Tower;
 

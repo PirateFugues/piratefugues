@@ -9,9 +9,9 @@ import java.util.TreeMap;
 import java.util.stream.Stream;
 
 import eng.Joint;
+import eng.jnt.JointDecomposition;
 import sys.mat.IntRange;
 import sys.mat.TwoLists;
-import tpf.eng.mus.JointDecomposition;
 
 /** only super class is {@link Order1DivBase} */
 abstract class DivisionBase implements ProjectionBase {

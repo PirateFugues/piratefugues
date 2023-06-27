@@ -9,17 +9,17 @@ import java.util.Set;
 import eng.KeyMode;
 import eng.KeySignature;
 import eng.Natur;
+import eng.prj.bol.ScoreImages;
 import eng.scr.Score;
-import eng.util.TpfStatics;
+import eng.utl.ScoreOps;
+import eng.utl.TpfStatics;
 import sys.mat.IntegerMath;
 import tpf.dat.BaseMusedataVisitor;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.eng.mus.ScoreOps;
 import tpf.eng.sca.Transpose;
 import tpf.eng.sub.ConditionerSubscriber;
-import tpf.prj.ScoreImages;
 
 public class ConditionerBuild extends BaseMusedataVisitor {
   private final Conditioner conditioner;

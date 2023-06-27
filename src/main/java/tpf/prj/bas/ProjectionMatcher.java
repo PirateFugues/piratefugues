@@ -5,14 +5,14 @@ import java.util.NavigableSet;
 
 import eng.ScoreEntry;
 import eng.jnt.ScoreArrays;
+import eng.prj.bol.BooleanProjection;
+import eng.prj.bol.ScoreImages;
 import eng.scr.Score;
+import eng.utl.ScoreOps;
 import sys.mat.IntRange;
 import tpf.dat.Tag;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.mus.ScoreOps;
 import tpf.plg.Plugin;
-import tpf.prj.BooleanProjection;
-import tpf.prj.ScoreImages;
 import tpf.prj.mat.ItemMatcher;
 import tpf.prj.mat.MatchItem;
 

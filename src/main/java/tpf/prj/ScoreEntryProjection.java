@@ -6,6 +6,8 @@ import java.util.SortedMap;
 import java.util.TreeMap;
 
 import eng.ScoreEntry;
+import eng.prj.bol.Projection;
+import eng.prj.bol.ScoreImages;
 
 public abstract class ScoreEntryProjection<Type> extends Projection {
   public final NavigableMap<ScoreEntry, Type> navigableMap = new TreeMap<>();

@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 
 import eng.Joint;
 import eng.Relation;
+import eng.jnt.JointDecomposition;
 
 class JointDecompositionTest {
   @Test

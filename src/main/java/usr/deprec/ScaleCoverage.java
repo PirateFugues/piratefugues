@@ -15,10 +15,10 @@ import eng.ScoreEntry;
 import eng.Tone;
 import eng.hrm.ScaleEmitter;
 import eng.scr.Score;
+import eng.utl.ScoreOps;
 import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.eng.mod.AmbienceScaleEmitter;
-import tpf.eng.mus.ScoreOps;
 
 @Deprecated
 class ScaleCoverage implements Serializable {

@@ -1,5 +1,5 @@
 // code by jph
-package tpf.utl;
+package tpf.utl.ext;
 
 import java.util.List;
 import java.util.Map;
@@ -12,13 +12,15 @@ import eng.ScoreArray;
 import eng.Torrent;
 import eng.jnt.ScoreJoint0;
 import eng.scr.Score;
-import eng.util.TpfStatics;
+import eng.utl.ScoreOps;
+import eng.utl.Stylist;
+import eng.utl.TpfStatics;
 import sys.mat.IntRange;
 import sys.mat.Ratio;
-import tpf.eng.mus.ScoreOps;
 import tpf.eng.sca.Transpose;
 
-public class Normalization {
+public enum Normalization {
+  ;
   /** @param myScore to be transposed to C/a
    * @return can be used in scoreModel.transpose to playback at original pitch */
   public static void keySignature0(Score myScore) {

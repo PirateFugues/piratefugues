@@ -22,12 +22,12 @@ import eng.ScoreArray;
 import eng.ScoreEntry;
 import eng.jnt.ScoreJoint1;
 import eng.scr.Score;
+import eng.utl.Duplicates;
+import eng.utl.ScoreMerge;
+import eng.utl.Shuffler;
+import eng.utl.Stylist;
 import sys.Filename;
 import sys.mat.IntRange;
-import tpf.eng.mus.ScoreMerge;
-import tpf.utl.Duplicates;
-import tpf.utl.Shuffler;
-import tpf.utl.Stylist;
 
 /** does not read lyrics */
 class MidiScoreReader {

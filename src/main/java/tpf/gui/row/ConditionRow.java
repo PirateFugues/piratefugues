@@ -21,14 +21,14 @@ import java.util.stream.Stream;
 
 import eng.Joint;
 import eng.ScoreEntry;
+import eng.jnt.JointDecomposition;
 import eng.jnt.ScoreJoint;
+import eng.prj.bol.BooleanProjection;
+import eng.prj.bol.Projection;
+import eng.prj.bol.ScoreImages;
 import sys.col.Colors;
 import sys.mat.IntRange;
-import tpf.eng.mus.JointDecomposition;
-import tpf.prj.BooleanProjection;
 import tpf.prj.Order1DivProjection;
-import tpf.prj.Projection;
-import tpf.prj.ScoreImages;
 import tpf.prj.bas.Condition;
 import tpf.prj.bas.Conditioner;
 import tpf.prj.bas.ProjectionMatcher;

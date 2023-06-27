@@ -16,20 +16,20 @@ import ch.alpine.tensor.sca.Round;
 import eng.Division;
 import eng.Voice;
 import eng.gui.ComponentFactory;
+import eng.prj.bol.BooleanProjection;
+import eng.prj.bol.CrossingProjection;
+import eng.prj.bol.ProjectionAttributes;
+import eng.prj.bol.ScoreImages;
 import eng.scr.Score;
+import eng.utl.Duplicates;
+import eng.utl.ScoreOps;
 import sys.mat.IntRange;
 import tmp.Distribution;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.sum.OverviewHtml;
-import tpf.eng.mus.ScoreOps;
-import tpf.prj.BooleanProjection;
-import tpf.prj.CrossingProjection;
-import tpf.prj.ProjectionAttributes;
-import tpf.prj.ScoreImages;
-import tpf.utl.Analysis;
-import tpf.utl.Duplicates;
+import tpf.utl.ext.Analysis;
 
 public class HeaderOverview extends OverviewHtml {
   @Override

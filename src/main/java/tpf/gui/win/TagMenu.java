@@ -16,6 +16,7 @@ import javax.swing.JPopupMenu;
 import eng.Voice;
 import eng.gui.ComponentFactory;
 import eng.scr.Score;
+import eng.utl.Duplicates;
 import sys.col.Colors;
 import sys.gui.CommonFileChooser;
 import sys.gui.ImageExport;
@@ -33,7 +34,6 @@ import tpf.gui.Offscreen;
 import tpf.gui.Textures;
 import tpf.plg.AbstractPlugin;
 import tpf.plg.Plugin;
-import tpf.utl.Duplicates;
 import tpf.utl.ext.LameBatch;
 import usr.vid.WavUtils;
 

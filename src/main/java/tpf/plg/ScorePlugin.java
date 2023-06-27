@@ -8,6 +8,8 @@ import java.util.Arrays;
 import java.util.List;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
+import eng.prj.bol.BooleanProjection;
+import eng.prj.bol.TicksProjection;
 import tpf.HcSvntDracones;
 import tpf.gui.row.ConditionRow;
 import tpf.gui.row.NumberRow;
@@ -17,8 +19,6 @@ import tpf.plg.cad.ChordFilterRow;
 import tpf.plg.cad.ChordRow;
 import tpf.plg.cad.HeptaFilterRow;
 import tpf.plg.edt.NoteEditor;
-import tpf.prj.BooleanProjection;
-import tpf.prj.TicksProjection;
 import tpf.prj.bas.Condition;
 import tpf.syn.bld.ConditionBuilder;
 

@@ -25,13 +25,13 @@ import eng.tri.ChromaticFormat;
 import eng.tri.LilypondTriads;
 import eng.tri.Triad;
 import eng.tri.TriadFormat;
+import eng.utl.FiguredTones;
 import eng.xml.XmlNote;
 import sys.col.HuePalette;
 import sys.mat.IntRange;
 import tpf.enc.ExportOptions;
 import tpf.eng.mod.CoverageBundle;
 import tpf.eng.mus.LyricsFormatter;
-import tpf.eng.sca.FiguredTones;
 
 public class LilypondScore {
   public final Score myScore;

@@ -4,9 +4,11 @@ package tpf.prj;
 import java.util.Map.Entry;
 
 import eng.Joint;
+import eng.jnt.JointDecomposition;
 import eng.jnt.ScoreJoint;
+import eng.prj.bol.BooleanProjection;
+import eng.prj.bol.ScoreImages;
 import sys.mat.IntRange;
-import tpf.eng.mus.JointDecomposition;
 import tpf.prj.bas.Conditioner;
 import tpf.prj.bas.Order1DivBase;
 

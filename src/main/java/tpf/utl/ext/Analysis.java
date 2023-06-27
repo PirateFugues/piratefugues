@@ -1,5 +1,5 @@
 // code by jph
-package tpf.utl;
+package tpf.utl.ext;
 
 import java.util.LinkedList;
 import java.util.List;
@@ -14,9 +14,9 @@ import eng.Torrent;
 import eng.Voice;
 import eng.scr.Score;
 import eng.scr.VoiceBuffer;
+import eng.utl.ScoreOps;
 import sys.mat.IntRange;
 import tmp.Distribution;
-import tpf.eng.mus.ScoreOps;
 
 public enum Analysis {
   ;

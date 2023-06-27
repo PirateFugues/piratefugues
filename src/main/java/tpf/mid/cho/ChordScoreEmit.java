@@ -22,8 +22,8 @@ import eng.jnt.ScoreJoint1;
 import eng.scr.Score;
 import eng.tri.Chord;
 import eng.tri.Triad;
+import eng.utl.FiguredTones;
 import tpf.eng.mod.CoverageBundle;
-import tpf.eng.sca.FiguredTones;
 
 public class ChordScoreEmit {
   /** duration of chord is quarter

@@ -9,8 +9,8 @@ import eng.Joint;
 import eng.Relation;
 import eng.jnt.ScoreJoint;
 import eng.jnt.ScoreJoint1;
+import eng.prj.bol.ScoreImages;
 import tpf.prj.JointProjection;
-import tpf.prj.ScoreImages;
 
 public final class Order1DivBase extends DivisionBase {
   public static int static_offset = 1; // TODO TPF possibly make configurable... ?

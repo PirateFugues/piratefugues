@@ -9,14 +9,14 @@ import eng.ScoreArray;
 import eng.ScoreEntry;
 import eng.Tone;
 import eng.scr.Score;
+import eng.utl.ScoreOps;
 import sys.mat.IntRange;
 import tpf.dat.Tag;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.mus.ScoreOps;
 import tpf.plg.Plugin;
 import tpf.prj.mat.ItemMatcher;
 import tpf.prj.mat.MatchItem;
-import tpf.utl.Normalization;
+import tpf.utl.ext.Normalization;
 
 public class TrackingMatcher extends ItemMatcher {
   final TrackingCurve trackingCurve;

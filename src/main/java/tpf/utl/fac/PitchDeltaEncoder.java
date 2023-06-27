@@ -9,7 +9,7 @@ import eng.Note;
 import eng.PitchFlow;
 import eng.Relation;
 import eng.Torrent;
-import eng.util.TpfStatics;
+import eng.utl.TpfStatics;
 
 public enum PitchDeltaEncoder {
   ;

@@ -8,6 +8,8 @@ import eng.Joint;
 import eng.ScoreArray;
 import eng.jnt.ScoreJoint;
 import eng.jnt.ScoreJoint0;
+import eng.prj.bol.BooleanProjection;
+import eng.prj.bol.ScoreImages;
 import sys.mat.IntRange;
 
 /** ensures that score can be played with two hands, each covering an interval of Joint.interval (usually 12)

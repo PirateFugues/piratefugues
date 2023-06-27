@@ -39,7 +39,7 @@ import tpf.prj.bas.Conditioner;
 import tpf.syn.bld.IvoryLineup;
 import tpf.syn.tan.Tangents;
 import tpf.syn.tan.TangentsVoice;
-import tpf.utl.Normalization;
+import tpf.utl.ext.Normalization;
 
 public class EditorHeaderRow extends HooksHeaderRow {
   /** @param voiceModel should not be {@link MaterialModel} */
