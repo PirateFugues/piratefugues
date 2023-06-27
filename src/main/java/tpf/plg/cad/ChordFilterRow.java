@@ -15,16 +15,16 @@ import java.util.stream.Collectors;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 
-import eng.Chord;
 import eng.Figure;
 import eng.FiguredBass;
 import eng.Joint;
 import eng.Natur;
 import eng.Note;
 import eng.Torrent;
-import eng.Triad;
 import eng.Voice;
 import eng.gui.ComponentFactory;
+import eng.tri.Chord;
+import eng.tri.Triad;
 import sys.col.Colors;
 import sys.gui.MouseUtil;
 import tpf.HcSvntDracones;

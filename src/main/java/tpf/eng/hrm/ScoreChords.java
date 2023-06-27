@@ -6,9 +6,9 @@ import java.util.Map;
 import java.util.Objects;
 
 import ch.alpine.tensor.ext.Integers;
-import eng.Chord;
 import eng.KeySignature;
-import eng.Triad;
+import eng.tri.Chord;
+import eng.tri.Triad;
 import tpf.dep.Score;
 import tpf.eng.mus.ScoreJoint1;
 import tpf.eng.mus.ScoreNatur;

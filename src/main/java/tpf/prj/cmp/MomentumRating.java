@@ -7,7 +7,7 @@ import java.util.NavigableMap;
 import java.util.stream.Collectors;
 
 import eng.ScoreArray;
-import eng.Triad;
+import eng.tri.Triad;
 import tpf.eng.hrm.ChordLookup;
 import tpf.eng.hrm.Theory;
 import tpf.prj.bas.Conditioner;

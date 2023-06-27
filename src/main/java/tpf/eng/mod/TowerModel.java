@@ -6,7 +6,7 @@ import java.util.Map.Entry;
 import java.util.NavigableMap;
 import java.util.TreeMap;
 
-import eng.Triad;
+import eng.tri.Triad;
 import tpf.eng.sub.SubscriberList;
 import tpf.eng.sub.TowerSubscriber;
 import tpf.syn.Tower;

@@ -1,8 +1,8 @@
 // code by jph
 package tpf.eng.hrm;
 
-import eng.Chord;
 import eng.Natur;
+import eng.tri.Chord;
 
 interface AbstractTheory {
   Chord major(Natur pitch);

@@ -9,15 +9,15 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
 
-import eng.Chord;
 import eng.FiguredBass;
 import eng.Joint;
 import eng.Natur;
 import eng.Note;
 import eng.Tone;
 import eng.Torrent;
-import eng.Triad;
 import eng.Voice;
+import eng.tri.Chord;
+import eng.tri.Triad;
 import tpf.dep.Score;
 import tpf.eng.hrm.CoverageBundle;
 import tpf.eng.hrm.Theory;

@@ -17,12 +17,12 @@ import java.util.NavigableSet;
 
 import javax.swing.JViewport;
 
-import eng.Chord;
 import eng.KeyMode;
 import eng.KeySignature;
 import eng.ScoreEntry;
-import eng.TriadFormat;
+import eng.tri.Chord;
 import eng.tri.HarmonicType;
+import eng.tri.TriadFormat;
 import eng.tri.VerbatimFormat;
 import sys.col.Colors;
 import sys.mat.IntRange;

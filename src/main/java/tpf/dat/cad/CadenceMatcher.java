@@ -7,7 +7,7 @@ import java.util.Map.Entry;
 import java.util.stream.Collectors;
 
 import eng.ScoreEntry;
-import eng.Triad;
+import eng.tri.Triad;
 import eng.tri.TriadText;
 import sys.mat.IntRange;
 import tpf.dat.Tag;

@@ -6,13 +6,13 @@ import java.util.Collection;
 import java.util.EnumSet;
 import java.util.List;
 
-import eng.Chord;
 import eng.KeySignature;
 import eng.Natur;
-import eng.Triad;
-import eng.TriadFormat;
+import eng.tri.Chord;
 import eng.tri.ChromaticAscii;
 import eng.tri.ChromaticFormat;
+import eng.tri.Triad;
+import eng.tri.TriadFormat;
 
 // this has to be data driven! call AdaptedTheory!?
 @Deprecated

@@ -10,8 +10,8 @@ import java.util.NavigableMap;
 import java.util.Objects;
 import java.util.TreeMap;
 
-import eng.Chord;
-import eng.Triad;
+import eng.tri.Chord;
+import eng.tri.Triad;
 import sys.mat.IntRange;
 
 /** bundle preserves all information */

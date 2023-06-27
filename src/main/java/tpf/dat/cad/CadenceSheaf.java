@@ -13,9 +13,9 @@ import java.util.Map.Entry;
 
 import eng.KeyMode;
 import eng.KeySignature;
-import eng.Triad;
-import eng.TriadTransition;
 import eng.tri.SheafFormat;
+import eng.tri.Triad;
+import eng.tri.TriadTransition;
 import sys.dat.BivariateMap;
 import sys.mat.MapComparator;
 import tpf.dep.Score;

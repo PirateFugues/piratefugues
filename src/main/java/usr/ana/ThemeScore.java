@@ -6,10 +6,10 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.Map.Entry;
 
-import eng.Chord;
 import eng.Clef;
 import eng.Torrent;
 import eng.Voice;
+import eng.tri.Chord;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dep.Score;

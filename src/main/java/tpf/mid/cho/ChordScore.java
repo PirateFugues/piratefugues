@@ -17,8 +17,8 @@ import eng.KeySignature;
 import eng.Natur;
 import eng.Note;
 import eng.Torrent;
-import eng.Triad;
 import eng.Voice;
+import eng.tri.Triad;
 import sys.mat.IntRange;
 import tpf.dep.Score;
 

@@ -26,8 +26,8 @@ import eng.Meter;
 import eng.Note;
 import eng.ScoreEntry;
 import eng.Torrent;
-import eng.Triad;
 import eng.Voice;
+import eng.tri.Triad;
 import sys.mat.IntRange;
 
 /** basic information of musical score */

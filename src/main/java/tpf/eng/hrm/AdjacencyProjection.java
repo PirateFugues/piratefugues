@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Map.Entry;
 import java.util.NavigableMap;
 
-import eng.Chord;
+import eng.tri.Chord;
 
 abstract class AdjacencyProjection { // TODO TPF only used in CadenceSheaf
   public void run(CoverageBundle myCoverageBundle) {

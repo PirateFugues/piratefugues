@@ -12,7 +12,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import eng.ScoreArray;
-import eng.Triad;
+import eng.tri.Triad;
 import tpf.dat.cad.CadenceResultSet;
 import tpf.eng.hrm.ChordLookup;
 import tpf.eng.hrm.Theory;

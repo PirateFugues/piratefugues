@@ -13,10 +13,10 @@ import java.util.stream.Collectors;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import eng.KeySignature;
-import eng.Triad;
-import eng.TriadFormat;
 import eng.tri.ChromaticFormat;
 import eng.tri.ChromaticUnicode;
+import eng.tri.Triad;
+import eng.tri.TriadFormat;
 import sys.mat.MapComparator;
 import tpf.cfg.LocalStatic;
 

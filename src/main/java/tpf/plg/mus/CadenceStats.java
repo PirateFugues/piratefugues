@@ -12,7 +12,7 @@ import java.util.Set;
 import javax.swing.JComponent;
 
 import eng.KeyMode;
-import eng.Triad;
+import eng.tri.Triad;
 import sys.col.Colors;
 import tpf.dat.cad.CadenceSheaf;
 import tpf.dat.cad.CadenceStatic;

@@ -8,9 +8,9 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
 
-import eng.Chord;
 import eng.KeySignature;
 import eng.Natur;
+import eng.tri.Chord;
 import tpf.eng.mus.ScoreNatur;
 
 public class ChordCoverage implements Serializable {

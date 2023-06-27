@@ -14,13 +14,13 @@ import java.util.List;
 
 import javax.swing.SwingConstants;
 
-import eng.Chord;
 import eng.Division;
 import eng.Dynamics;
-import eng.Triad;
-import eng.TriadFormat;
 import eng.Voice;
+import eng.tri.Chord;
 import eng.tri.HarmonicType;
+import eng.tri.Triad;
+import eng.tri.TriadFormat;
 import mid.put.rmi.RuntimeMidiPut;
 import sys.col.Colors;
 import tpf.HcSvntDracones;

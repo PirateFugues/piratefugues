@@ -8,12 +8,12 @@ import java.util.List;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import eng.KeySignature;
-import eng.Triad;
-import eng.TriadFormat;
-import eng.TriadTransition;
 import eng.tri.ChromaticFormat;
 import eng.tri.ChromaticUnicode;
 import eng.tri.EnglishChords;
+import eng.tri.Triad;
+import eng.tri.TriadFormat;
+import eng.tri.TriadTransition;
 import eng.tri.VerbatimFormat;
 import sys.mat.MapComparator;
 import tpf.dat.cad.CadenceResultSet;

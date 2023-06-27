@@ -10,13 +10,13 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import eng.AlgebraicTick;
-import eng.Chord;
 import eng.Joint;
 import eng.Natur;
-import eng.Triad;
-import eng.TriadFormat;
+import eng.tri.Chord;
 import eng.tri.ChordTranslator;
 import eng.tri.IntrinsicFormat;
+import eng.tri.Triad;
+import eng.tri.TriadFormat;
 import tpf.dat.cad.CadenceStatic;
 import tpf.dep.Score;
 import tpf.eng.hrm.Theory;

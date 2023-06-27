@@ -5,7 +5,7 @@ import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
 
-import eng.Triad;
+import eng.tri.Triad;
 import sys.mat.IntRange;
 
 /** 55^3 == 166375 */

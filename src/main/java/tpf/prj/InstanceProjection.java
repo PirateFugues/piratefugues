@@ -1,9 +1,9 @@
 // code by jph
 package tpf.prj;
 
-import eng.Chord;
 import eng.Natur;
-import eng.Triad;
+import eng.tri.Chord;
+import eng.tri.Triad;
 import sys.mat.IntRange;
 import tpf.eng.hrm.Theory;
 

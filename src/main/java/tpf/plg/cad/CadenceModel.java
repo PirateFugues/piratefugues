@@ -11,8 +11,8 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-import eng.Triad;
-import eng.TriadFormat;
+import eng.tri.Triad;
+import eng.tri.TriadFormat;
 import eng.tri.TriadText;
 import sys.mat.MapComparator;
 import tmp.Manager;

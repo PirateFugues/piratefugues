@@ -15,8 +15,8 @@ import java.util.Map.Entry;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
-import eng.Chord;
 import eng.gui.ComponentFactory;
+import eng.tri.Chord;
 import sys.col.Colors;
 import tpf.eng.hrm.ChordCoverage;
 import tpf.eng.hrm.CoverageBundle;

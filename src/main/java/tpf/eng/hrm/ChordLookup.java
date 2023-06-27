@@ -10,11 +10,11 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.TreeMap;
 
-import eng.Chord;
 import eng.Natur;
 import eng.Pitch;
 import eng.ScoreArray;
-import eng.Triad;
+import eng.tri.Chord;
+import eng.tri.Triad;
 import sys.mat.IntRange;
 
 public class ChordLookup {

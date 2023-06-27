@@ -5,10 +5,10 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.stream.Stream;
 
-import eng.Chord;
 import eng.KeySignature;
 import eng.Natur;
-import eng.Triad;
+import eng.tri.Chord;
+import eng.tri.Triad;
 
 /** universal compromise among chord theories */
 class UniformTheory implements AbstractTheory {

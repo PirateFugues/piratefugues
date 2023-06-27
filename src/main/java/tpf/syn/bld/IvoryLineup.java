@@ -4,11 +4,11 @@ package tpf.syn.bld;
 import java.util.HashSet;
 import java.util.Set;
 
-import eng.Chord;
 import eng.KeySignature;
 import eng.Natur;
 import eng.Note;
 import eng.Torrent;
+import eng.tri.Chord;
 import tpf.syn.InlayBuffer;
 
 public class IvoryLineup {

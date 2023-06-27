@@ -3,8 +3,8 @@ package tpf.eng.hrm;
 
 import java.util.Set;
 
-import eng.Chord;
 import eng.Natur;
+import eng.tri.Chord;
 
 abstract class InvariantEmitter extends ChordEmitter {
   private boolean isStarted;

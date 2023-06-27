@@ -10,11 +10,11 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 import ch.alpine.tensor.ext.Integers;
-import eng.Chord;
 import eng.Harmony;
 import eng.KeySignature;
 import eng.Natur;
-import eng.Triad;
+import eng.tri.Chord;
+import eng.tri.Triad;
 
 /** chords other than covered by Theory are:
  * 

@@ -6,12 +6,12 @@ import java.util.Collection;
 import java.util.EnumSet;
 import java.util.List;
 
-import eng.Chord;
 import eng.KeyMode;
 import eng.KeySignature;
 import eng.Natur;
-import eng.Triad;
+import eng.tri.Chord;
 import eng.tri.SheafFormat;
+import eng.tri.Triad;
 
 // this has to be data driven! call AdaptedTheory!?
 @Deprecated

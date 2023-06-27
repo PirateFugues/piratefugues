@@ -11,7 +11,7 @@ import java.util.NavigableSet;
 import java.util.Objects;
 import java.util.TreeSet;
 
-import eng.Triad;
+import eng.tri.Triad;
 
 public class HarmonicSequence implements Serializable {
   public final List<Triad> list = new ArrayList<>();

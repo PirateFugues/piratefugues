@@ -2,11 +2,11 @@ package tpf.eng.hrm;
 
 import org.junit.jupiter.api.Test;
 
-import eng.Chord;
 import eng.KeySignature;
-import eng.TriadFormat;
+import eng.tri.Chord;
 import eng.tri.ChromaticAscii;
 import eng.tri.ChromaticFormat;
+import eng.tri.TriadFormat;
 
 class TheoryTest {
   @Test

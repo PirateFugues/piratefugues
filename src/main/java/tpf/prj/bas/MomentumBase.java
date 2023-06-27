@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.NavigableMap;
 import java.util.TreeMap;
 
-import eng.Triad;
+import eng.tri.Triad;
 import sys.mat.IntRange;
 import tpf.eng.hrm.ChordLookup;
 import tpf.eng.hrm.Theory;
