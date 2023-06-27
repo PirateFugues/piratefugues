@@ -3,11 +3,11 @@ package usr.dat;
 
 import java.io.File;
 
+import eng.scr.Score;
 import sys.DesktopHelper;
 import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.dep.Score;
 import tpf.enc.ExportOptions;
 import tpf.enc.adv.LilypondConstants;
 import tpf.enc.adv.LilypondHeader;

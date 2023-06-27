@@ -5,8 +5,8 @@ import java.util.Optional;
 
 import ch.alpine.bridge.lang.FriendlyFormat;
 import ch.alpine.tensor.RationalScalar;
+import eng.scr.Score;
 import sys.mat.IntRange;
-import tpf.dep.Score;
 
 public class MeasureCounter {
   /** number of ticks per measure */

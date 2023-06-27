@@ -11,6 +11,7 @@ import java.util.TreeMap;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import ch.alpine.tensor.ext.FileNameJoin;
+import eng.scr.Score;
 import sys.io.FileUtils;
 import sys.mat.IntRange;
 import tmp.Manager;
@@ -21,7 +22,6 @@ import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.can.Canon;
-import tpf.dep.Score;
 import tpf.enc.Encoding;
 import tpf.eng.mus.LyricsFormatter;
 import tpf.gui.row.NumberRow;

@@ -24,7 +24,7 @@ import eng.ScaleTranspose;
 import eng.ScoreEntry;
 import eng.Torrent;
 import eng.Voice;
-import tpf.dep.Score;
+import eng.scr.Score;
 
 public class TangentsScore {
   /** reference */

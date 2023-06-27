@@ -15,10 +15,10 @@ import java.util.List;
 import java.util.Map;
 
 import ch.alpine.bridge.awt.RenderQuality;
+import eng.scr.Score;
 import sys.gui.ImageExport;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.dep.Score;
 import tpf.gui.ttf.LyricsFont;
 import tpf.gui.ttf.LyricsFonts;
 

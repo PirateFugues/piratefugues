@@ -10,11 +10,11 @@ import java.util.stream.Collectors;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import eng.Clef;
 import eng.Voice;
+import eng.scr.Score;
 import sys.mat.IntRange;
 import sys.mat.TokenStream;
 import tmp.Manager;
 import tpf.dat.Tag;
-import tpf.dep.Score;
 import tpf.eng.mod.TagModel;
 
 @ReflectionMarker

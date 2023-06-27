@@ -14,11 +14,11 @@ import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
 import eng.gui.ComponentFactory;
+import eng.scr.Score;
 import sys.gui.StandardMenu;
 import tpf.HcSvntDracones;
 import tpf.dat.Musedata;
 import tpf.dat.Tag;
-import tpf.dep.Score;
 import tpf.eng.mod.TagModel;
 import tpf.prj.bas.Condition;
 import tpf.prj.mat.MatchDialog;

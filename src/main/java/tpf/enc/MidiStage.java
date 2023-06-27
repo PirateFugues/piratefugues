@@ -25,11 +25,11 @@ import ch.alpine.tensor.num.GCD;
 import eng.Divisions;
 import eng.KeySignature;
 import eng.Metric;
+import eng.scr.Score;
 import mid.Midi;
 import sys.dat.UniqueValue;
 import sys.mat.IntRange;
 import sys.mat.Ratio;
-import tpf.dep.Score;
 
 public class MidiStage {
   static final Charset CHARSET = StandardCharsets.UTF_8;

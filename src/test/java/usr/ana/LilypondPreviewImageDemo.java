@@ -1,9 +1,9 @@
 package usr.ana;
 
+import eng.scr.Score;
 import tpf.cfg.GlobalSwitch;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.dep.Score;
 import tpf.enc.ExportOptions;
 
 enum LilypondPreviewImageDemo {

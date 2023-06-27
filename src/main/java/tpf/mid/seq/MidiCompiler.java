@@ -3,8 +3,8 @@ package tpf.mid.seq;
 
 import javax.sound.midi.Sequence;
 
+import eng.scr.Score;
 import mid.put.rmi.RuntimeMidiPut;
-import tpf.dep.Score;
 
 public enum MidiCompiler {
   ;

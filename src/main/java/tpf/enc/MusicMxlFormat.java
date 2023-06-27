@@ -8,8 +8,8 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 import java.util.zip.ZipOutputStream;
 
+import eng.scr.Score;
 import sys.Filename;
-import tpf.dep.Score;
 import tpf.enc.adv.MusicXmlWriter;
 
 /** information about content is contained in

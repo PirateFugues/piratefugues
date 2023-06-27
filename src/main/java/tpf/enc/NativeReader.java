@@ -20,11 +20,11 @@ import eng.ScoreEntry;
 import eng.Torrent;
 import eng.Voice;
 import eng.io.NativeNoteFormat;
+import eng.scr.Score;
+import eng.scr.UniformFlatten;
 import eng.tri.Triad;
 import tmp.Manager;
 import tpf.dat.ManagerOp;
-import tpf.dep.Score;
-import tpf.plg.edt.UniformFlatten;
 
 class NativeReader {
   Score get(File file) {

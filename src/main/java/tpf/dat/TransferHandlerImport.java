@@ -12,8 +12,8 @@ import java.util.Optional;
 import javax.swing.JOptionPane;
 import javax.swing.TransferHandler;
 
+import eng.scr.Score;
 import tpf.HcSvntDracones;
-import tpf.dep.Score;
 import tpf.eng.mod.TagModel;
 import tpf.gui.dat.TagImportDialog;
 import tpf.prj.bas.Condition;

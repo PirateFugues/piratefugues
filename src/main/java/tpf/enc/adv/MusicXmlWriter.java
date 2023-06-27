@@ -17,6 +17,7 @@ import eng.Dynamics;
 import eng.FiguredBass;
 import eng.Meter;
 import eng.Voice;
+import eng.scr.Score;
 import eng.tri.ChromaticFormat;
 import eng.tri.MusicXmlChords;
 import eng.tri.Triad;
@@ -27,7 +28,6 @@ import sys.io.XmlReader;
 import sys.io.XmlWriter;
 import sys.mat.IntRange;
 import tpf.ThePirateFugues;
-import tpf.dep.Score;
 import tpf.enc.ExportOptions;
 import tpf.eng.mod.CoverageBundle;
 

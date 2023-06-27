@@ -4,8 +4,8 @@ package tpf.utl;
 import java.util.Optional;
 
 import eng.Voice;
+import eng.scr.Score;
 import sys.mat.MapOperations;
-import tpf.dep.Score;
 
 public enum Timeshift {
   ;

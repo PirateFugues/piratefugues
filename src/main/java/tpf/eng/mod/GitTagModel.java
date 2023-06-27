@@ -12,11 +12,11 @@ import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
 import eng.gui.ComponentFactory;
+import eng.scr.Score;
 import sys.gui.ConfirmDialog;
 import tmp.Manager;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.dep.Score;
 import tpf.enc.Encoding;
 import tpf.eng.sub.SaveSubscriber;
 import tpf.eng.sub.StackSubscriber;

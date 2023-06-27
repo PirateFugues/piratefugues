@@ -3,13 +3,13 @@ package usr.ana;
 
 import java.util.Arrays;
 
+import eng.scr.Score;
 import tpf.dat.BaseMusedataVisitor;
 import tpf.dat.MusedataIterator;
 import tpf.dat.MusedataVisitor;
 import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.dep.Score;
 import tpf.gui.dat.MusedataProgressBar;
 
 class ScoreTextSearch {

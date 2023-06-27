@@ -1,9 +1,9 @@
 // code by jph
 package usr.dat.sum;
 
+import eng.scr.Score;
 import tpf.dat.Tag;
 import tpf.dat.sum.OverviewHtml;
-import tpf.dep.Score;
 
 abstract class CommonOverviewHtml extends OverviewHtml {
   protected final void appendTagScoreLine(Tag tag, Score myScore) {

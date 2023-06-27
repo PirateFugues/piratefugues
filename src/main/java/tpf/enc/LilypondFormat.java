@@ -5,8 +5,8 @@ import java.io.File;
 import java.util.EnumSet;
 import java.util.Set;
 
+import eng.scr.Score;
 import sys.Filename;
-import tpf.dep.Score;
 import tpf.enc.adv.LilypondHeader;
 import tpf.enc.adv.LilypondScore;
 import tpf.enc.adv.LilypondWriter;

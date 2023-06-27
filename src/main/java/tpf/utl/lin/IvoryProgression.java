@@ -15,8 +15,8 @@ import java.util.TreeMap;
 import eng.Note;
 import eng.ScoreEntry;
 import eng.Voice;
+import eng.scr.Score;
 import sys.dat.BivariateMap;
-import tpf.dep.Score;
 
 public class IvoryProgression {
   public static final List<Integer> empty = Arrays.asList(new Integer[] {});

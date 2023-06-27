@@ -3,6 +3,7 @@ package usr.pub.sch;
 import java.io.File;
 
 import ch.alpine.bridge.io.HtmlUtf8;
+import eng.scr.Score;
 import sys.DesktopHelper;
 import sys.mat.IntRange;
 import tpf.cfg.LocalStatic;
@@ -10,7 +11,6 @@ import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.dep.Score;
 
 public class SchemelliComparison {
   final Musedata r1 = Musedatas.of("Bach_SchemellisSongs");

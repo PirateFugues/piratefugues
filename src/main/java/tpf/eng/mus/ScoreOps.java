@@ -17,8 +17,8 @@ import eng.Tone;
 import eng.Torrent;
 import eng.Voice;
 import eng.jnt.ScoreArrays;
+import eng.scr.Score;
 import sys.mat.MapOperations;
-import tpf.dep.Score;
 import tpf.utl.TimescalePacker;
 import tpf.utl.Timeshift;
 

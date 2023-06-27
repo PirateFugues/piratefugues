@@ -4,8 +4,8 @@ package tpf.eng.mod;
 import java.util.Objects;
 import java.util.Set;
 
+import eng.scr.Score;
 import tpf.dat.Tag;
-import tpf.dep.Score;
 import tpf.prj.bas.Condition;
 
 public class CloneableTagModel extends TagModel {

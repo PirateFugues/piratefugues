@@ -5,9 +5,9 @@ import java.util.NavigableSet;
 
 import eng.ScoreEntry;
 import eng.jnt.ScoreArrays;
+import eng.scr.Score;
 import sys.mat.IntRange;
 import tpf.dat.Tag;
-import tpf.dep.Score;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.ScoreOps;
 import tpf.plg.Plugin;

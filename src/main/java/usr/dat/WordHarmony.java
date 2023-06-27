@@ -4,12 +4,12 @@ package usr.dat;
 import java.io.File;
 
 import ch.alpine.bridge.io.HtmlUtf8;
+import eng.scr.Score;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.sum.Overview;
-import tpf.dep.Score;
 
 // intention is to make musical dictionary: which words occur on which "chords"
 class WordHarmony extends Overview {

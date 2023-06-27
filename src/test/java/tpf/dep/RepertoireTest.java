@@ -5,6 +5,8 @@ import java.util.Map.Entry;
 import org.junit.jupiter.api.Test;
 
 import eng.Torrent;
+import eng.scr.Repertoire;
+import eng.scr.Score;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 

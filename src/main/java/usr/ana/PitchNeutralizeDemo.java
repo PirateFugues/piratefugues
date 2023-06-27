@@ -9,13 +9,13 @@ import java.util.EnumSet;
 
 import eng.KeyMode;
 import eng.Voice;
+import eng.scr.Score;
 import sys.col.Colors;
 import sys.gui.ImageExport;
 import sys.mat.IntRange;
 import tmp.Manager;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.dep.Score;
 import tpf.eng.mod.ScoreModel;
 import tpf.gui.eng.NoteFlavor;
 import tpf.gui.win.AbstractFrame;

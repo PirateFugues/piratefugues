@@ -6,12 +6,12 @@ import java.io.File;
 import java.io.InputStreamReader;
 import java.util.Arrays;
 
+import eng.scr.Score;
 import sys.OperatingSystem;
 import sys.ProcessManager;
 import sys.dat.CharsetGerman;
 import tpf.cfg.Local;
 import tpf.cfg.LocalStatic;
-import tpf.dep.Score;
 
 /** LAME 64bits version 3.99.5 (http://lame.sf.net) */
 public class LameBatch extends AbstractBatch {

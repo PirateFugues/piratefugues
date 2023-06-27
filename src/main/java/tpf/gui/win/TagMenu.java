@@ -15,6 +15,7 @@ import javax.swing.JPopupMenu;
 
 import eng.Voice;
 import eng.gui.ComponentFactory;
+import eng.scr.Score;
 import sys.col.Colors;
 import sys.gui.CommonFileChooser;
 import sys.gui.ImageExport;
@@ -26,7 +27,6 @@ import tpf.HcSvntDracones;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Exports;
-import tpf.dep.Score;
 import tpf.enc.Encoding;
 import tpf.eng.mod.TagModel;
 import tpf.gui.Offscreen;

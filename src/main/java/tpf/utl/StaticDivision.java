@@ -9,8 +9,8 @@ import java.util.TreeMap;
 import eng.Division;
 import eng.Divisions;
 import eng.ScoreArray;
+import eng.scr.Score;
 import sys.mat.IntRange;
-import tpf.dep.Score;
 import tpf.eng.mus.ScoreOps;
 
 // ??? many functions require 5, 7

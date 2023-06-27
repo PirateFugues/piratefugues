@@ -19,9 +19,9 @@ import eng.Voice;
 import eng.hrm.Theory;
 import eng.jnt.ScoreJoint;
 import eng.jnt.ScoreJoint1;
+import eng.scr.Score;
 import eng.tri.Chord;
 import eng.tri.Triad;
-import tpf.dep.Score;
 import tpf.eng.mod.CoverageBundle;
 import tpf.eng.sca.FiguredTones;
 

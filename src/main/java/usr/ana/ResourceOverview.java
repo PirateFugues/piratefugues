@@ -11,6 +11,7 @@ import javax.swing.ImageIcon;
 
 import eng.Voice;
 import eng.gui.ComponentFactory;
+import eng.scr.Score;
 import sys.io.XmlWriter;
 import sys.mat.IntRange;
 import tpf.dat.Musedata;
@@ -20,7 +21,6 @@ import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.can.Canon;
 import tpf.dat.sum.OverviewHtml;
-import tpf.dep.Score;
 import tpf.enc.Encoding;
 import tpf.enc.ExportOptions;
 import tpf.enc.MidiFormat;

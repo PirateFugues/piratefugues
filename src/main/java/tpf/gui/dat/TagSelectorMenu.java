@@ -24,6 +24,7 @@ import javax.swing.event.MenuListener;
 import ch.alpine.bridge.lang.SI;
 import eng.KeyMode;
 import eng.gui.ComponentFactory;
+import eng.scr.Score;
 import sys.gui.StandardMenu;
 import tpf.cfg.GlobalSwitch;
 import tpf.dat.Composer;
@@ -32,7 +33,6 @@ import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.TempoDatabase;
-import tpf.dep.Score;
 import tpf.eng.mod.GitTagModels;
 import tpf.eng.mod.TagModel;
 

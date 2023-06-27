@@ -2,11 +2,11 @@
 package tpf.prj.mat;
 
 import eng.ScoreEntry;
+import eng.scr.Score;
 import sys.mat.IntRange;
 import tpf.dat.BaseMusedataVisitor;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.dep.Score;
 import tpf.eng.mod.ScoreModel;
 import tpf.plg.Plugin;
 

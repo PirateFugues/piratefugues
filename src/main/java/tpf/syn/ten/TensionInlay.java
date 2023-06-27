@@ -14,9 +14,9 @@ import java.util.NavigableMap;
 import java.util.Set;
 import java.util.TreeMap;
 
+import eng.scr.Score;
 import sys.dat.BivariateMap;
 import sys.mat.MapComparator;
-import tpf.dep.Score;
 
 public class TensionInlay {
   public final int beg;

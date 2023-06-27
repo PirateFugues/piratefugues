@@ -16,11 +16,11 @@ import javax.swing.event.ListSelectionListener;
 
 import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.awt.LazyMouseListener;
+import eng.scr.Score;
 import sys.col.Colors;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.dep.Score;
 
 public class TagFilterDialog extends AbstractTagFilterDialog implements TagSelector {
   private Tag tag = null;

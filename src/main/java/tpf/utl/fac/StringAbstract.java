@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import eng.Torrent;
+import eng.scr.TorrentEncoder;
 import sys.mat.IntRange;
 
 /** only used by {@link MotifExtraction} */

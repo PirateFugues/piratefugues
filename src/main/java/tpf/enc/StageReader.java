@@ -12,9 +12,9 @@ import java.util.TreeSet;
 
 import eng.Divisions;
 import eng.KeySignature;
+import eng.scr.Score;
 import sys.dat.UniqueValue;
 import sys.mat.IntegerMath;
-import tpf.dep.Score;
 import tpf.utl.Analysis;
 import tpf.utl.Stylist;
 import tpf.utl.TimescalePacker;

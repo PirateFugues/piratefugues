@@ -31,11 +31,11 @@ import javax.swing.JViewport;
 
 import eng.Attributes;
 import eng.ScoreEntry;
+import eng.scr.Score;
 import sys.col.Colors;
 import sys.gui.MouseUtil;
 import sys.mat.IntRange;
 import tpf.cfg.GlobalSwitch;
-import tpf.dep.Score;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.ttf.LyricsFont;
 import tpf.plg.ScorePlugin;

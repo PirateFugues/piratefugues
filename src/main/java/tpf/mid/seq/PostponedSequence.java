@@ -23,8 +23,8 @@ import eng.Torrent;
 import eng.Voice;
 import eng.jnt.ScoreJoint;
 import eng.jnt.ScoreJoint1;
+import eng.scr.Score;
 import mid.Midi;
-import tpf.dep.Score;
 
 /** sequencing optimized for playback with
  * 1) Propellerhead Reason 5;

@@ -1,7 +1,7 @@
 // code by jph
 package tpf.enc.adv;
 
-import tpf.dep.Score;
+import eng.scr.Score;
 
 /** for export to Lilypond */
 enum Acciaccaturas {

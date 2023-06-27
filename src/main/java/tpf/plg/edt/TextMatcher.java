@@ -6,9 +6,9 @@ import java.util.NavigableMap;
 
 import eng.ScoreEntry;
 import eng.Voice;
+import eng.scr.Score;
 import sys.mat.IntRange;
 import tpf.dat.Tag;
-import tpf.dep.Score;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.LyricString;
 import tpf.eng.mus.LyricsFormatter;

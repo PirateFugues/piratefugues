@@ -6,8 +6,8 @@ import java.util.Set;
 
 import javax.swing.JOptionPane;
 
+import eng.scr.Score;
 import tpf.dat.Tag;
-import tpf.dep.Score;
 import tpf.enc.Encoding;
 import tpf.prj.bas.Condition;
 

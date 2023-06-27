@@ -12,11 +12,11 @@ import eng.Ornament;
 import eng.ScoreArray;
 import eng.Torrent;
 import eng.Voice;
+import eng.scr.Score;
+import eng.scr.VoiceBuffer;
 import sys.mat.IntRange;
 import tmp.Distribution;
-import tpf.dep.Score;
 import tpf.eng.mus.ScoreOps;
-import tpf.eng.mus.VoiceBuffer;
 
 public enum Analysis {
   ;

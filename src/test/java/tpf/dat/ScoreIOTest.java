@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-import tpf.dep.Score;
+import eng.scr.Score;
 import tpf.enc.Encoding;
 import tpf.enc.ExportOptions;
 

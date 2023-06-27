@@ -13,11 +13,11 @@ import eng.Division;
 import eng.Note;
 import eng.ScoreArray;
 import eng.Voice;
+import eng.scr.Score;
+import eng.scr.VoiceBuffer;
 import eng.util.TpfStatics;
 import sys.mat.IntRange;
-import tpf.dep.Score;
 import tpf.eng.mus.ScoreOps;
-import tpf.eng.mus.VoiceBuffer;
 
 public enum Duplicates {
   ;

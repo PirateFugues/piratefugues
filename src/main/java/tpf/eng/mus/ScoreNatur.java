@@ -18,7 +18,7 @@ import eng.Natur;
 import eng.Note;
 import eng.Voice;
 import eng.jnt.ScoreJoint;
-import tpf.dep.Score;
+import eng.scr.Score;
 import tpf.eng.sca.FiguredTones;
 
 /** purpose of class is to help compute chord coverage

@@ -9,11 +9,11 @@ import java.io.File;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import eng.Voice;
+import eng.scr.Score;
 import sys.col.Colors;
 import sys.gui.ImageExport;
 import sys.mat.IntRange;
 import tpf.cfg.LocalStatic;
-import tpf.dep.Score;
 import tpf.gui.Offscreen;
 import tpf.plg.Plugin;
 

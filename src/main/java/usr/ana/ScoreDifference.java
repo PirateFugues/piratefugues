@@ -8,9 +8,9 @@ import eng.Joint;
 import eng.ScoreArray;
 import eng.jnt.ScoreJoint;
 import eng.jnt.ScoreJoint1;
+import eng.scr.Score;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.dep.Score;
 import tpf.eng.mus.ScoreOps;
 import tpf.gui.MeasureCounter;
 

@@ -9,7 +9,7 @@ import eng.Joint;
 import eng.ScoreArray;
 import eng.jnt.ScoreJoint;
 import eng.jnt.ScoreJoint1;
-import tpf.dep.Score;
+import eng.scr.Score;
 import tpf.eng.mus.ScoreMerge;
 import tpf.eng.mus.ScoreOps;
 

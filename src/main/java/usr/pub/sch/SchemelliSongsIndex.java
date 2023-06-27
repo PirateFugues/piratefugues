@@ -6,12 +6,12 @@ import java.util.TreeSet;
 
 import eng.Ornament;
 import eng.Voice;
+import eng.scr.Score;
 import sys.mat.IntRange;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.dep.Score;
 
 class SchemelliSongsIndex {
   final Musedata myBwv = Musedatas.of("Bach_SchemellisSongs");

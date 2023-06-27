@@ -1,9 +1,9 @@
 // code by jph
 package usr.ana;
 
+import eng.scr.Score;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.dep.Score;
 
 class ScoreAppend {
   public static void main(String[] args) {

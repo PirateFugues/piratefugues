@@ -6,12 +6,12 @@ import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 
+import eng.scr.Score;
 import sys.io.FileUtils;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.dep.Score;
 
 enum VideoConcat {
   ;

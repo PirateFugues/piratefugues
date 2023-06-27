@@ -7,8 +7,8 @@ import eng.FiguredBass;
 import eng.Ornament;
 import eng.ScoreArray;
 import eng.Torrent;
+import eng.scr.Score;
 import eng.tri.Triad;
-import tpf.dep.Score;
 
 public class ScoreClipboard {
   public static ScoreClipboard global = new ScoreClipboard();

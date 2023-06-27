@@ -14,9 +14,9 @@ import eng.Scale;
 import eng.ScoreEntry;
 import eng.Tone;
 import eng.hrm.ScaleEmitter;
+import eng.scr.Score;
 import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
-import tpf.dep.Score;
 import tpf.eng.mod.AmbienceScaleEmitter;
 import tpf.eng.mus.ScoreOps;
 

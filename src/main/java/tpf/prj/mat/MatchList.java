@@ -7,12 +7,12 @@ import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 import eng.ScoreEntry;
+import eng.scr.Score;
 import sys.mat.IntRange;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.dep.Score;
 
 public class MatchList {
   public String title = "untitled";

@@ -11,9 +11,9 @@ import ch.alpine.tensor.RationalScalar;
 import ch.alpine.tensor.sca.Ceiling;
 import eng.Clef;
 import eng.Voice;
+import eng.scr.Score;
 import sys.mat.IntRange;
 import sys.mat.Ratio;
-import tpf.dep.Score;
 
 public enum Stylist {
   ;

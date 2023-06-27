@@ -6,10 +6,10 @@ import java.text.DateFormat;
 import java.util.Date;
 import java.util.Locale;
 
+import eng.scr.Score;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.dep.Score;
 import tpf.enc.Encoding;
 
 class CreateInfo {

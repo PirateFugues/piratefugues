@@ -11,7 +11,7 @@ import eng.Division;
 import eng.Note;
 import eng.Torrent;
 import eng.Voice;
-import tpf.plg.edt.UniformFlatten;
+import eng.scr.UniformFlatten;
 
 public class TangentsVoice {
   public final Voice voice;

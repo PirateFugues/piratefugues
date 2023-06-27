@@ -8,7 +8,7 @@ import java.util.Set;
 import eng.Joint;
 import eng.ScoreArray;
 import eng.jnt.ScoreJoint;
-import tpf.dep.Score;
+import eng.scr.Score;
 import tpf.prj.JointProjection;
 import tpf.prj.ScoreImages;
 import tpf.prj.bas.Condition;

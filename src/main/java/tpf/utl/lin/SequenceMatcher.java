@@ -13,9 +13,9 @@ import java.util.stream.Collectors;
 
 import eng.ScoreArray;
 import eng.ScoreEntry;
+import eng.scr.Score;
 import sys.mat.IntRange;
 import tpf.dat.Tag;
-import tpf.dep.Score;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mus.ScoreOps;
 import tpf.plg.Plugin;

@@ -5,9 +5,9 @@ import java.io.File;
 import java.util.List;
 
 import ch.alpine.tensor.ext.Cache;
+import eng.scr.Score;
 import sys.Filename;
 import tpf.cfg.GlobalSwitch;
-import tpf.dep.Score;
 import tpf.enc.Encoding;
 import tpf.enc.ExportOptions;
 

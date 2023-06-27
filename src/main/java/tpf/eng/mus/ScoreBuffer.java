@@ -12,6 +12,7 @@ import eng.Note;
 import eng.Ornament;
 import eng.ScoreEntry;
 import eng.Voice;
+import eng.scr.VoiceBuffer;
 
 public class ScoreBuffer {
   private SortedMap<Integer, VoiceBuffer> sortedMap = new TreeMap<>();

@@ -5,7 +5,7 @@ import java.io.File;
 import java.util.EnumSet;
 import java.util.Set;
 
-import tpf.dep.Score;
+import eng.scr.Score;
 import tpf.gui.dat.ExportOptionsDialog;
 
 /** class is accessed via {@link Encoding} */

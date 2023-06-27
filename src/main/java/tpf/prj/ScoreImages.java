@@ -5,8 +5,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import eng.ScoreArray;
+import eng.scr.Score;
 import sys.mat.IntRange;
-import tpf.dep.Score;
 
 /** ScoreImages holds all the information to perform the projections on a {@link ScoreArray}.
  * 

@@ -8,8 +8,8 @@ import java.util.Map.Entry;
 import eng.Division;
 import eng.Note;
 import eng.ScoreEntry;
+import eng.scr.Score;
 import sys.mat.IntegerMath;
-import tpf.dep.Score;
 import tpf.eng.mus.ScoreOps;
 
 public class TimescalePacker {

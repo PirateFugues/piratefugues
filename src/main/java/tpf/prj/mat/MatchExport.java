@@ -5,10 +5,10 @@ import java.io.File;
 
 import javax.swing.JOptionPane;
 
+import eng.scr.Score;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.dat.ScoreIO;
-import tpf.dep.Score;
 import tpf.enc.ExportOptions;
 import tpf.enc.adv.LilypondHeader;
 import tpf.enc.adv.LilypondScore;

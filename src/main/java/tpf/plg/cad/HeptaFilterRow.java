@@ -7,7 +7,7 @@ import java.awt.FontMetrics;
 import java.awt.Graphics2D;
 import java.awt.event.MouseEvent;
 
-import tpf.dep.Score;
+import eng.scr.Score;
 import tpf.gui.row.MeasureRow;
 import tpf.gui.row.ShapeObject;
 import tpf.gui.row.ShapeType;

@@ -7,9 +7,9 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.chq.IntegerQ;
 import eng.ScoreEntry;
+import eng.scr.Score;
 import sys.mat.IntRange;
 import tpf.dat.Tag;
-import tpf.dep.Score;
 import tpf.prj.mat.ItemMatcher;
 
 public class TangentsMatcher extends ItemMatcher {

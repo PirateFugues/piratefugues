@@ -31,10 +31,10 @@ import ch.alpine.tensor.sca.exp.Log;
 import eng.Meter;
 import eng.Torrent;
 import eng.Voice;
+import eng.scr.Score;
 import mid.Midi;
 import sys.mat.IntRange;
 import tpf.ThePirateFugues;
-import tpf.dep.Score;
 import tpf.eng.mus.LyricsFormatter;
 
 /** Sequence.PPQ */

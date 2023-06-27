@@ -15,8 +15,8 @@ import eng.Note;
 import eng.ScoreArray;
 import eng.Torrent;
 import eng.Voice;
+import eng.scr.Score;
 import sys.mat.IntRange;
-import tpf.dep.Score;
 import tpf.enc.Encoding;
 import tpf.eng.mus.ScoreMerge;
 

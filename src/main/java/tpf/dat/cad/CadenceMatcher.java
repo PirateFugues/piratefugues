@@ -8,11 +8,11 @@ import java.util.stream.Collectors;
 
 import eng.ScoreEntry;
 import eng.hrm.Theory;
+import eng.scr.Score;
 import eng.tri.Triad;
 import eng.tri.TriadText;
 import sys.mat.IntRange;
 import tpf.dat.Tag;
-import tpf.dep.Score;
 import tpf.eng.mod.CoverageBundle;
 import tpf.eng.mod.ScoreChords;
 import tpf.eng.mod.ScoreChordsExt;

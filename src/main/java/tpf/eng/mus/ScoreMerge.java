@@ -12,8 +12,8 @@ import eng.ScoreArray;
 import eng.Tone;
 import eng.Torrent;
 import eng.Voice;
+import eng.scr.Score;
 import sys.mat.IntRange;
-import tpf.dep.Score;
 
 public class ScoreMerge { // TODO TPF please document
   final ScoreArray scoreArray;

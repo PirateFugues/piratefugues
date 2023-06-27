@@ -8,9 +8,9 @@ import java.util.Set;
 import javax.sound.midi.Sequence;
 
 import ch.alpine.bridge.io.ZipDirectory;
+import eng.scr.Score;
 import sys.Filename;
 import sys.io.DeleteDirectoryWrap;
-import tpf.dep.Score;
 import tpf.mid.cho.ChordScoreEmit;
 import tpf.mid.seq.MidiSequence;
 import tpf.mid.seq.PostponedSequence;

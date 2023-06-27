@@ -13,8 +13,8 @@ import eng.Metric;
 import eng.Note;
 import eng.Torrent;
 import eng.Voice;
+import eng.scr.Score;
 import sys.mat.MapOperations;
-import tpf.dep.Score;
 
 public enum Timescale {
   ;

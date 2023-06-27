@@ -4,7 +4,7 @@ package tpf.dat;
 import java.util.Arrays;
 import java.util.List;
 
-import tpf.dep.Score;
+import eng.scr.Score;
 import tpf.enc.Encoding;
 
 public enum TagDatabases {

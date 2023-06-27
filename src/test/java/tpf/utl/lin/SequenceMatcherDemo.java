@@ -3,9 +3,9 @@ package tpf.utl.lin;
 
 import java.util.Collections;
 
+import eng.scr.Score;
 import tmp.Manager;
 import tpf.dat.can.Canon;
-import tpf.dep.Score;
 import tpf.eng.mod.ScoreModel;
 
 enum SequenceMatcherDemo {

@@ -14,6 +14,7 @@ import javax.swing.JPopupMenu;
 
 import ch.alpine.bridge.awt.LazyMouse;
 import eng.gui.ComponentFactory;
+import eng.scr.Score;
 import tmp.Manager;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
@@ -26,7 +27,6 @@ import tpf.dat.Tag;
 import tpf.dat.sum.MusedataBook;
 import tpf.dat.sum.Overview;
 import tpf.dat.sum.OverviewHtml;
-import tpf.dep.Score;
 import tpf.enc.Encoding;
 import tpf.enc.ExportOptions;
 import tpf.enc.adv.LilypondWriter;

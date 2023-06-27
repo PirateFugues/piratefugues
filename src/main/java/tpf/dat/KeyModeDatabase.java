@@ -4,7 +4,7 @@ package tpf.dat;
 import java.util.Optional;
 
 import eng.KeyMode;
-import tpf.dep.Score;
+import eng.scr.Score;
 import tpf.enc.Encoding;
 
 public class KeyModeDatabase extends TagDatabase {

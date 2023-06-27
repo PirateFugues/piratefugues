@@ -10,8 +10,8 @@ import ch.alpine.bridge.lang.SI;
 import eng.Division;
 import eng.KeyMode;
 import eng.KeySignature;
+import eng.scr.Score;
 import tmp.Manager;
-import tpf.dep.Score;
 
 public class MidiProperties {
   public static final String key_title = "Score.Title";

@@ -2,8 +2,8 @@
 package tpf.syn.ten;
 
 import eng.ScoreEntry;
+import eng.scr.Score;
 import tpf.dat.Tag;
-import tpf.dep.Score;
 import tpf.prj.mat.ItemMatcher;
 
 public class TensionMatcher extends ItemMatcher implements TensionReceiver { // ??? not sure what is the status

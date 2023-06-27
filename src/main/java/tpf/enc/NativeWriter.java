@@ -15,10 +15,10 @@ import eng.Ornament;
 import eng.ScoreEntry;
 import eng.Torrent;
 import eng.Voice;
+import eng.scr.Score;
 import eng.tri.Triad;
 import sys.mat.IntRange;
 import tmp.Manager;
-import tpf.dep.Score;
 
 class NativeWriter {
   void put(File file, Score score) throws Exception {

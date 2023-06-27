@@ -8,8 +8,8 @@ import ch.alpine.tensor.ext.Integers;
 import eng.KeySignature;
 import eng.Note;
 import eng.Tone;
+import eng.scr.Score;
 import eng.util.TpfStatics;
-import tpf.dep.Score;
 
 public class Transpose {
   /** potentially unsafe since tones are not checked

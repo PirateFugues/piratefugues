@@ -21,7 +21,7 @@ import eng.Divisions;
 import eng.Meter;
 import eng.Metric;
 import eng.gui.ComponentFactory;
-import tpf.dep.Score;
+import eng.scr.Score;
 import tpf.eng.mod.ScoreModel;
 import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;

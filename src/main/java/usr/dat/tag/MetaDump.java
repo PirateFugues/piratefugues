@@ -7,6 +7,7 @@ import java.util.SortedMap;
 import java.util.TreeMap;
 
 import ch.alpine.bridge.io.HtmlUtf8;
+import eng.scr.Score;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.cfg.TpfLocal;
@@ -14,7 +15,6 @@ import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.sum.Overview;
-import tpf.dep.Score;
 import tpf.gui.dat.MusedataProgressBar;
 
 class MetaDump extends Overview {

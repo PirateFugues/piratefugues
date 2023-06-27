@@ -8,7 +8,7 @@ import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.nio.charset.StandardCharsets;
 
-import tpf.dep.Score;
+import eng.scr.Score;
 
 /** LilypondWriter is typically optimized for the latest Lilypond version.
  * The ly-file is saved in UTF-8.

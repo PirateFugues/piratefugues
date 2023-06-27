@@ -10,7 +10,7 @@ import eng.Attributes;
 import eng.Note;
 import eng.Torrent;
 import eng.Voice;
-import tpf.eng.mus.VoiceBuffer;
+import eng.scr.VoiceBuffer;
 
 /** joins adjacent notes if they have the same {@link Attributes} */
 class MutualFlatten implements Consumer<Voice> {

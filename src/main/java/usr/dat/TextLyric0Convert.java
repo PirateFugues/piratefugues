@@ -1,9 +1,9 @@
 // code by jph
 package usr.dat;
 
+import eng.scr.Score;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.dep.Score;
 
 enum TextLyric0Convert {
   ;

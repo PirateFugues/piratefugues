@@ -4,7 +4,8 @@ package tpf.utl.fac;
 import java.util.function.BiFunction;
 
 import eng.Torrent;
-import tpf.dep.Score;
+import eng.scr.Score;
+import eng.scr.TorrentEncoder;
 import tpf.prj.mat.ItemMatcher;
 
 public enum TorrentMatchers {

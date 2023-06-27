@@ -8,9 +8,9 @@ import java.util.Set;
 import javax.sound.midi.MidiSystem;
 import javax.sound.midi.Sequence;
 
+import eng.scr.Score;
 import mid.Midi;
 import sys.Filename;
-import tpf.dep.Score;
 import tpf.mid.seq.MidiListings;
 import tpf.mid.seq.MidiSequence;
 import tpf.mid.seq.VoicedSequence;

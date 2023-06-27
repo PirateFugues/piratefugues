@@ -4,8 +4,8 @@ package usr.ana;
 import java.io.File;
 
 import ch.alpine.tensor.Scalar;
+import eng.scr.Score;
 import tpf.cfg.LocalStatic;
-import tpf.dep.Score;
 import tpf.enc.ExportOptions;
 import tpf.enc.LilypondFormat;
 import tpf.utl.ext.Lilypond;

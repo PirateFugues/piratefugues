@@ -15,13 +15,13 @@ import eng.Natur;
 import eng.hrm.Theory;
 import eng.jnt.ScoreJoint;
 import eng.jnt.ScoreJoint1;
+import eng.scr.Score;
 import eng.tri.Chord;
 import eng.tri.ChordTranslator;
 import eng.tri.IntrinsicFormat;
 import eng.tri.Triad;
 import eng.tri.TriadFormat;
 import tpf.dat.cad.CadenceStatic;
-import tpf.dep.Score;
 
 public class TensionRegion {
   final Score myScore;

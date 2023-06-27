@@ -11,10 +11,10 @@ import eng.Note;
 import eng.ScoreArray;
 import eng.Torrent;
 import eng.jnt.ScoreJoint0;
+import eng.scr.Score;
 import eng.util.TpfStatics;
 import sys.mat.IntRange;
 import sys.mat.Ratio;
-import tpf.dep.Score;
 import tpf.eng.mus.ScoreOps;
 import tpf.eng.sca.Transpose;
 

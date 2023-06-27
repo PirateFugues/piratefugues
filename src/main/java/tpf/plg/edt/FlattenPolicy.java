@@ -4,6 +4,7 @@ package tpf.plg.edt;
 import java.util.function.Consumer;
 
 import eng.Voice;
+import eng.scr.UniformFlatten;
 import tpf.eng.mod.ScoreModel;
 
 public enum FlattenPolicy {

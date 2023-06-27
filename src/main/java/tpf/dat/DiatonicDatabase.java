@@ -1,7 +1,7 @@
 // code by jph
 package tpf.dat;
 
-import tpf.dep.Score;
+import eng.scr.Score;
 import tpf.enc.Encoding;
 
 public class DiatonicDatabase extends TagDatabase {

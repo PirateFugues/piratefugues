@@ -10,8 +10,8 @@ import java.util.function.Consumer;
 import ch.alpine.bridge.lang.SI;
 import eng.Clef;
 import eng.Voice;
+import eng.scr.Score;
 import sys.Filename;
-import tpf.dep.Score;
 import tpf.enc.adv.MusicXmlReader;
 import tpf.utl.Stylist;
 

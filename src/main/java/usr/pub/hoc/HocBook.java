@@ -11,12 +11,12 @@ import java.util.List;
 import java.util.Set;
 
 import eng.Voice;
+import eng.scr.Score;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.dep.Score;
 import tpf.enc.ExportOptions;
 import tpf.enc.adv.LilypondConstants;
 import tpf.enc.adv.LilypondHeader;

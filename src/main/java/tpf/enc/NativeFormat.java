@@ -3,8 +3,8 @@ package tpf.enc;
 
 import java.io.File;
 
+import eng.scr.Score;
 import tpf.ThePirateFugues;
-import tpf.dep.Score;
 
 /** {@link ThePirateFugues} native encoding */
 class NativeFormat extends AbstractFormat implements DiatonicPrecision {

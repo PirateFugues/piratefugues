@@ -4,7 +4,7 @@ package tpf.plg.edt;
 import java.util.function.Consumer;
 
 import eng.Voice;
-import tpf.dep.Repertoire;
+import eng.scr.Repertoire;
 
 class FactorFlatten implements Consumer<Voice> {
   final Repertoire repertoire;

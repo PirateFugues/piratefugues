@@ -8,9 +8,9 @@ import eng.Note;
 import eng.Ornament;
 import eng.ScoreEntry;
 import eng.Voice;
+import eng.scr.Score;
 import sys.mat.IntRange;
 import tpf.dat.Tag;
-import tpf.dep.Score;
 import tpf.prj.mat.ItemMatcher;
 
 /** selected range is note with ornament */

@@ -12,7 +12,7 @@ import javax.sound.midi.Track;
 import eng.Note;
 import eng.Torrent;
 import eng.Voice;
-import tpf.dep.Score;
+import eng.scr.Score;
 import tpf.enc.MidiFormat;
 
 /** Each voice has own track and channel for convenient sheet reconstruction.

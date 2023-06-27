@@ -4,7 +4,7 @@ package tpf.syn.bld;
 import java.util.List;
 
 import eng.ScoreArray;
-import tpf.dep.Score;
+import eng.scr.Score;
 import tpf.eng.mod.ScoreModel;
 import tpf.syn.InlayBuffer;
 

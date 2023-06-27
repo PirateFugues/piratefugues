@@ -12,9 +12,9 @@ import eng.Link;
 import eng.ScoreEntry;
 import eng.jnt.ScoreJoint;
 import eng.jnt.ScoreJoint1;
+import eng.scr.Score;
 import sys.mat.IntRange;
 import tpf.dat.Tag;
-import tpf.dep.Score;
 import tpf.prj.mat.ItemMatcher;
 
 /** parallel perfect intervals

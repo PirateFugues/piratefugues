@@ -16,7 +16,7 @@ import eng.KeySignature;
 import eng.Note;
 import eng.Ornament;
 import eng.io.MusedataNoteFormat;
-import tpf.dep.Score;
+import eng.scr.Score;
 import tpf.eng.mus.ScoreBuffer;
 import tpf.utl.Stylist;
 import tpf.utl.TimescalePacker;

@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 import eng.KeySignature;
 import eng.Torrent;
 import eng.io.NativeNoteFormat;
-import tpf.dep.Score;
+import eng.scr.Score;
 
 class VariationsTest {
   @Test

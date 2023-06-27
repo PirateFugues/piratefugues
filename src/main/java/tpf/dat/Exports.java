@@ -20,13 +20,13 @@ import javax.imageio.ImageIO;
 import javax.sound.midi.Sequence;
 
 import eng.Voice;
+import eng.scr.Score;
 import sys.Filename;
 import sys.ProcessManager;
 import sys.col.ImageConvert;
 import sys.gui.ImageExport;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
-import tpf.dep.Score;
 import tpf.enc.Encoding;
 import tpf.enc.ExportOptions;
 import tpf.enc.ExportParam;

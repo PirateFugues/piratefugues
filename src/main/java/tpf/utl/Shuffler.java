@@ -6,8 +6,8 @@ import java.util.List;
 
 import eng.Voice;
 import eng.jnt.ScoreArrays;
+import eng.scr.Score;
 import sys.mat.IntPermutations;
-import tpf.dep.Score;
 import tpf.prj.BooleanProjection;
 import tpf.prj.CrossingProjection;
 import tpf.prj.ProjectionAttributes;

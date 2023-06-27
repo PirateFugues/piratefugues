@@ -3,7 +3,7 @@ package tpf.prj.cmp;
 
 import eng.ScoreArray;
 import eng.Voice;
-import tpf.dep.Score;
+import eng.scr.Score;
 import tpf.eng.mod.ScoreModel;
 import tpf.syn.Tower;
 import tpf.syn.tan.TangentsBundle;

@@ -3,11 +3,11 @@ package tpf.dat.sum;
 
 import java.io.File;
 
+import eng.scr.Score;
 import sys.Filename;
 import tpf.cfg.GlobalSwitch;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
-import tpf.dep.Score;
 import tpf.enc.ExportOptions;
 import tpf.enc.adv.LilypondHeader;
 import tpf.enc.adv.LilypondScore;

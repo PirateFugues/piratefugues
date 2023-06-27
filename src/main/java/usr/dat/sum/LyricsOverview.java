@@ -9,6 +9,7 @@ import javax.swing.ImageIcon;
 
 import eng.Voice;
 import eng.gui.ComponentFactory;
+import eng.scr.Score;
 import sys.io.XmlWriter;
 import sys.mat.IntRange;
 import tpf.dat.MusedataIterator;
@@ -16,7 +17,6 @@ import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.sum.OverviewHtml;
-import tpf.dep.Score;
 import tpf.eng.mus.LyricsFormatter;
 import tpf.gui.dat.MusedataProgressBar;
 

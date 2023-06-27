@@ -9,10 +9,10 @@ import eng.Note;
 import eng.Pitch;
 import eng.ScoreArray;
 import eng.ScoreEntry;
+import eng.scr.Score;
 import sys.Filename;
 import sys.mat.IntRange;
 import tpf.ThePirateFugues;
-import tpf.dep.Score;
 import tpf.eng.mus.ScoreOps;
 
 class MatlabFormat extends AbstractFormat implements DiatonicPrecision {

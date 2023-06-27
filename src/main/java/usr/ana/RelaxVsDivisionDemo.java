@@ -6,10 +6,10 @@ import java.util.List;
 
 import eng.Division;
 import eng.Divisions;
+import eng.scr.Score;
 import tpf.cfg.TpfLocal;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
-import tpf.dep.Score;
 import tpf.utl.Rhythm;
 
 enum RelaxVsDivisionDemo {
