@@ -9,6 +9,7 @@ import javax.swing.ImageIcon;
 
 import eng.Voice;
 import eng.gui.ComponentFactory;
+import eng.lyr.LyricsFormatter;
 import eng.scr.Score;
 import sys.io.XmlWriter;
 import sys.mat.IntRange;
@@ -17,7 +18,6 @@ import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.sum.OverviewHtml;
-import tpf.eng.mus.LyricsFormatter;
 import tpf.gui.dat.MusedataProgressBar;
 
 public class LyricsOverview extends CommonOverviewHtml {
@@ -35,7 +35,7 @@ public class LyricsOverview extends CommonOverviewHtml {
     for (int pass : IntRange.positive(myLyricsFormatter.max_pass)) {
       appendln("<p>");
       appendln("<b>" + pass + "</b> ");
-      myLyricsFormatter.getStream(pass).forEach(myLyricString -> appendln(XmlWriter.convertChars(myLyricString.myString)));
+      myLyricsFormatter.getStream(pass).forEach(myLyricString -> appendln(XmlWriter.convertChars(myLyricString.string)));
       appendln("</p>");
     }
   }

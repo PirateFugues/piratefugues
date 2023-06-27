@@ -11,6 +11,7 @@ import javax.swing.ImageIcon;
 
 import eng.Voice;
 import eng.gui.ComponentFactory;
+import eng.lyr.LyricsFormatter;
 import eng.scr.Score;
 import sys.io.XmlWriter;
 import sys.mat.IntRange;
@@ -24,7 +25,6 @@ import tpf.dat.sum.OverviewHtml;
 import tpf.enc.Encoding;
 import tpf.enc.ExportOptions;
 import tpf.enc.MidiFormat;
-import tpf.eng.mus.LyricsFormatter;
 import tpf.gui.dat.MusedataProgressBar;
 
 public class ResourceOverview extends OverviewHtml {
@@ -89,7 +89,7 @@ public class ResourceOverview extends OverviewHtml {
     for (int pass : IntRange.positive(myLyricsFormatter.max_pass)) {
       appendln("<p>");
       // appendln("<b>" + pass + "</b> ");
-      myLyricsFormatter.getStream(pass).forEach(ls -> appendln(XmlWriter.convertChars(ls.myString)));
+      myLyricsFormatter.getStream(pass).forEach(ls -> appendln(XmlWriter.convertChars(ls.string)));
       appendln("</p>");
     }
   }

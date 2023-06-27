@@ -18,6 +18,7 @@ import eng.Division;
 import eng.Dynamics;
 import eng.Voice;
 import eng.scr.Score;
+import eng.seq.MidiCompiler;
 import eng.tri.Chord;
 import eng.tri.HarmonicType;
 import eng.tri.Triad;
@@ -30,7 +31,6 @@ import tpf.dat.cad.CadenceSheaf;
 import tpf.eng.mod.ScoreModel;
 import tpf.gui.row.AbstractRow;
 import tpf.mid.cho.ChordScoreEmit;
-import tpf.mid.seq.MidiCompiler;
 
 public final class CadenceRow extends AbstractRow {
   private ChordLabel chordLabel;

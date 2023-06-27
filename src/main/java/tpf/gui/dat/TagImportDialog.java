@@ -6,12 +6,12 @@ import java.io.File;
 import javax.swing.JOptionPane;
 
 import eng.scr.Score;
+import eng.seq.MidiListings;
 import sys.Filename;
 import tpf.dat.ImportFileFilter;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.enc.Encoding;
-import tpf.mid.seq.MidiListings;
 
 public abstract class TagImportDialog extends ImportDialog {
   @Override

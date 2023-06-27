@@ -6,12 +6,12 @@ import java.util.NavigableMap;
 
 import eng.ScoreEntry;
 import eng.Voice;
+import eng.lyr.LyricString;
+import eng.lyr.LyricsFormatter;
 import eng.scr.Score;
 import sys.mat.IntRange;
 import tpf.dat.Tag;
 import tpf.eng.mod.ScoreModel;
-import tpf.eng.mus.LyricString;
-import tpf.eng.mus.LyricsFormatter;
 import tpf.gui.StringInputDialog;
 import tpf.prj.mat.ItemMatcher;
 
@@ -56,8 +56,8 @@ public class TextMatcher extends ItemMatcher {
   private void handle(int voice, NavigableMap<Integer, String> text) {
     LyricsFormatter lyricsFormatter = new LyricsFormatter(text, true);
     for (LyricString lyricString : lyricsFormatter.list)
-      if (0 <= lyricString.myString.toLowerCase().indexOf(string))
-        reportMatch(new ScoreEntry(lyricString.myTicksRange.min(), voice), lyricString.myString, lyricString.myTicksRange);
+      if (0 <= lyricString.string.toLowerCase().indexOf(string))
+        reportMatch(new ScoreEntry(lyricString.ticksRange.min(), voice), lyricString.string, lyricString.ticksRange);
   }
 
   @Override

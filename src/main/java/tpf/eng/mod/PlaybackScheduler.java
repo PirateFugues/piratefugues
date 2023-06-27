@@ -6,12 +6,12 @@ import java.util.TimerTask;
 
 import eng.jnt.ScoreJoint;
 import eng.jnt.ScoreJoint1;
+import eng.seq.MidiCompiler;
+import eng.seq.MidiSequence;
 import mid.put.rmi.RuntimeMidiPut;
 import tmp.Manager;
 import tpf.eng.sub.AudioSubscriber;
 import tpf.eng.sub.SubscriberList;
-import tpf.mid.seq.MidiCompiler;
-import tpf.mid.seq.MidiSequence;
 
 public class PlaybackScheduler {
   private final ScoreModel scoreModel;

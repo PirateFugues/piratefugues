@@ -21,6 +21,12 @@ import javax.sound.midi.Sequence;
 
 import eng.Voice;
 import eng.scr.Score;
+import eng.seq.MidiListings;
+import eng.seq.MidiSequence;
+import eng.seq.PostponedSequence;
+import eng.seq.RealtimeSequence;
+import eng.seq.VoicedSequence;
+import mid.Midi;
 import sys.Filename;
 import sys.ProcessManager;
 import sys.col.ImageConvert;
@@ -30,7 +36,6 @@ import tpf.cfg.LocalStatic;
 import tpf.enc.Encoding;
 import tpf.enc.ExportOptions;
 import tpf.enc.ExportParam;
-import tpf.enc.MidiFormat;
 import tpf.enc.adv.LilypondConstants;
 import tpf.enc.adv.LilypondHeader;
 import tpf.enc.adv.LilypondScore;
@@ -39,11 +44,6 @@ import tpf.eng.mod.AudioConfiguration;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.TagModel;
 import tpf.gui.dat.ExportOptionsDialog;
-import tpf.mid.seq.MidiListings;
-import tpf.mid.seq.MidiSequence;
-import tpf.mid.seq.PostponedSequence;
-import tpf.mid.seq.RealtimeSequence;
-import tpf.mid.seq.VoicedSequence;
 import tpf.mid.vst.PianoteqPreset;
 import tpf.utl.ext.LameBatch;
 import tpf.utl.ext.Lilypond;
@@ -159,7 +159,7 @@ public enum Exports {
     File file = new File(dir, title + ".mid");
     try {
       Sequence sequence = MidiSequence.createFrom(midiSequence);
-      MidiFormat.write(sequence, file);
+      Midi.write(sequence, file);
       MidiListings.defaultExportHtml(file);
       List<ProcessBuilder> list = new LinkedList<>();
       list.add(new Pianoteq().midi2wav(file, PianoteqPreset.getInstance(), folder));
@@ -185,7 +185,7 @@ public enum Exports {
       try {
         File file = new File(dir, title + "_" + entry.getKey() + ".mid");
         Sequence sequence = MidiSequence.createFrom(midiSequence);
-        MidiFormat.write(sequence, file);
+        Midi.write(sequence, file);
         MidiListings.defaultExportHtml(file);
         {
           // final StringBuilder myStringBuilder = new StringBuilder();

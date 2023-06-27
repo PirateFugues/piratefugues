@@ -9,12 +9,13 @@ import javax.sound.midi.Sequence;
 
 import ch.alpine.bridge.io.ZipDirectory;
 import eng.scr.Score;
+import eng.seq.MidiSequence;
+import eng.seq.PostponedSequence;
+import eng.seq.VoicedSequence;
+import mid.Midi;
 import sys.Filename;
 import sys.io.DeleteDirectoryWrap;
 import tpf.mid.cho.ChordScoreEmit;
-import tpf.mid.seq.MidiSequence;
-import tpf.mid.seq.PostponedSequence;
-import tpf.mid.seq.VoicedSequence;
 import tpf.mid.vst.VirtualStudios;
 import usr.dat.MuellerFiltration;
 
@@ -47,14 +48,14 @@ class ZipFormat extends AbstractFormat implements DiatonicPrecision {
       MidiSequence midiSequence = new PostponedSequence(score, score.voices);
       midiSequence.setText(exportOptions.lyric);
       Sequence sequence = MidiSequence.createFrom(midiSequence);
-      MidiFormat.write(sequence, new File(file.getParentFile(), filename.title() + "_recording.mid"));
+      Midi.write(sequence, new File(file.getParentFile(), filename.title() + "_recording.mid"));
     }
     { // export EnsembleSequence even if chords is empty
       Score myClone = ensembleCopy(score, score.voices(), velocity);
       MidiSequence midiSequence = new PostponedSequence(myClone, myClone.voices);
       midiSequence.setText(exportOptions.lyric);
       Sequence sequence = MidiSequence.createFrom(midiSequence);
-      MidiFormat.write(sequence, new File(directory, filename.title() + "_playback.mid"));
+      Midi.write(sequence, new File(directory, filename.title() + "_playback.mid"));
     }
     VoicedSequence.bulk(directory, filename.title(), score);
     {

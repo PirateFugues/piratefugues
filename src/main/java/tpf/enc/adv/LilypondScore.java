@@ -20,6 +20,7 @@ import eng.Meter;
 import eng.Note;
 import eng.Torrent;
 import eng.Voice;
+import eng.lyr.LyricsFormatter;
 import eng.scr.Score;
 import eng.tri.ChromaticFormat;
 import eng.tri.LilypondTriads;
@@ -31,7 +32,6 @@ import sys.col.HuePalette;
 import sys.mat.IntRange;
 import tpf.enc.ExportOptions;
 import tpf.eng.mod.CoverageBundle;
-import tpf.eng.mus.LyricsFormatter;
 
 public class LilypondScore {
   public final Score myScore;

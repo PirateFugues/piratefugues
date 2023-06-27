@@ -5,15 +5,14 @@ import java.io.File;
 import java.util.EnumSet;
 import java.util.Set;
 
-import javax.sound.midi.MidiSystem;
 import javax.sound.midi.Sequence;
 
 import eng.scr.Score;
+import eng.seq.MidiListings;
+import eng.seq.MidiSequence;
+import eng.seq.VoicedSequence;
 import mid.Midi;
 import sys.Filename;
-import tpf.mid.seq.MidiListings;
-import tpf.mid.seq.MidiSequence;
-import tpf.mid.seq.VoicedSequence;
 
 /** Support for MIDI format type 1.
  * 
@@ -32,15 +31,6 @@ import tpf.mid.seq.VoicedSequence;
  * 
  * {@link MidiFormat} does not make use of {@link ExportOptions}. All voices and text are exported. */
 public class MidiFormat extends AbstractFormat {
-  /** invokes MidiSystem::write for file type 1
-   * 
-   * @param sequence
-   * @param file
-   * @throws Exception */
-  public static void write(Sequence sequence, File file) throws Exception {
-    MidiSystem.write(sequence, Midi.SUPPORTED_FILETYPE, file);
-  }
-
   /** @param file recommended with extension ".mid"
    * @param score
    * @param exportOptions
@@ -49,7 +39,7 @@ public class MidiFormat extends AbstractFormat {
     MidiSequence midiSequence = new VoicedSequence(score, score.voices);
     midiSequence.setText(exportOptions.lyric);
     Sequence mySequence = MidiSequence.createFrom(midiSequence);
-    write(mySequence, file);
+    Midi.write(mySequence, file);
   }
 
   @Override

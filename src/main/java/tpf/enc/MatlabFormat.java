@@ -13,7 +13,6 @@ import eng.scr.Score;
 import eng.utl.ScoreOps;
 import sys.Filename;
 import sys.mat.IntRange;
-import tpf.ThePirateFugues;
 
 class MatlabFormat extends AbstractFormat implements DiatonicPrecision {
   @Override
@@ -22,7 +21,7 @@ class MatlabFormat extends AbstractFormat implements DiatonicPrecision {
     Filename myFilename = new Filename(file);
     PrintStream printStream = new PrintStream(file);
     printStream.println("function score=" + myFilename.title());
-    printStream.println("% exported by " + ThePirateFugues.class.getSimpleName());
+    printStream.println("% exported by ThePirateFugues");
     printStream.println("score.title=" + toMString(score.title) + ";");
     printStream.println("score.comment=" + toMString(score.comment) + ";");
     printStream.println("score.quarter=" + score.quarter + "; % ticks per quarter");

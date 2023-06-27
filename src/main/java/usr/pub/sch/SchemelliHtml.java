@@ -11,6 +11,7 @@ import java.util.TreeMap;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import ch.alpine.tensor.ext.FileNameJoin;
+import eng.lyr.LyricsFormatter;
 import eng.scr.Score;
 import sys.io.FileUtils;
 import sys.mat.IntRange;
@@ -23,7 +24,6 @@ import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dat.can.Canon;
 import tpf.enc.Encoding;
-import tpf.eng.mus.LyricsFormatter;
 import tpf.gui.row.NumberRow;
 import tpf.prj.bas.Condition;
 import usr.dat.sum.CanonConstants;
@@ -377,20 +377,20 @@ class SchemelliHtml {
           int offset = -1;
           if (2 == myLyricsFormatter.max_pass) {
             int final_offset = myLyricsFormatter.getStream(1) //
-                .mapToInt(ls -> ls.myTicksRange.max()) //
+                .mapToInt(ls -> ls.ticksRange.max()) //
                 .max().getAsInt();
             myLyricsFormatter.getStream(0) //
-                .filter(ls -> ls.myTicksRange.min() < final_offset) //
-                .forEach(ls -> htmlUtf8.append(ls.myString + " "));
+                .filter(ls -> ls.ticksRange.min() < final_offset) //
+                .forEach(ls -> htmlUtf8.append(ls.string + " "));
             offset = final_offset;
             myLyricsFormatter.getStream(1) //
-                .forEach(ls -> htmlUtf8.append(ls.myString + " "));
+                .forEach(ls -> htmlUtf8.append(ls.string + " "));
           }
           {
             int final_offset = offset;
             myLyricsFormatter.getStream(0) //
-                .filter(ls -> ls.myTicksRange.min() >= final_offset) //
-                .forEach(ls -> htmlUtf8.append(ls.myString + " "));
+                .filter(ls -> ls.ticksRange.min() >= final_offset) //
+                .forEach(ls -> htmlUtf8.append(ls.string + " "));
           }
         }
         htmlUtf8.append("</small>\n");

@@ -16,11 +16,11 @@ import eng.PitchRange;
 import eng.ScaleTranspose;
 import eng.Torrent;
 import eng.scr.Score;
+import eng.seq.MidiCompiler;
 import mid.put.rmi.RuntimeMidiPut;
 import sys.col.Colors;
 import sys.mat.IntRange;
 import tpf.eng.mod.VoiceModel;
-import tpf.mid.seq.MidiCompiler;
 import tpf.utl.ext.Normalization;
 
 public class IvoryMacroRow extends TickedRow {
