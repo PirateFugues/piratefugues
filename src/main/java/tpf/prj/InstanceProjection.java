@@ -2,10 +2,10 @@
 package tpf.prj;
 
 import eng.Natur;
+import eng.hrm.Theory;
 import eng.tri.Chord;
 import eng.tri.Triad;
 import sys.mat.IntRange;
-import tpf.eng.hrm.Theory;
 
 /** evaluates if all pitches are in score.chord coverage */
 public class InstanceProjection extends BooleanProjection {

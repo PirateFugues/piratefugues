@@ -12,6 +12,7 @@ import java.util.stream.Collectors;
 import eng.AlgebraicTick;
 import eng.Joint;
 import eng.Natur;
+import eng.hrm.Theory;
 import eng.tri.Chord;
 import eng.tri.ChordTranslator;
 import eng.tri.IntrinsicFormat;
@@ -19,7 +20,6 @@ import eng.tri.Triad;
 import eng.tri.TriadFormat;
 import tpf.dat.cad.CadenceStatic;
 import tpf.dep.Score;
-import tpf.eng.hrm.Theory;
 import tpf.eng.mus.ScoreJoint;
 import tpf.eng.mus.ScoreJoint1;
 

@@ -28,5 +28,5 @@ abstract class TupletCacher extends PropertyCacher {
     writeTuplet("} ");
   }
 
-  public abstract void writeTuplet(String myString);
+  public abstract void writeTuplet(String string);
 }

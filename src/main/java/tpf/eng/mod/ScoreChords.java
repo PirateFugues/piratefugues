@@ -1,5 +1,5 @@
 // code by jph
-package tpf.eng.hrm;
+package tpf.eng.mod;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -7,10 +7,12 @@ import java.util.Objects;
 
 import ch.alpine.tensor.ext.Integers;
 import eng.KeySignature;
+import eng.hrm.AmbienceEmitter;
+import eng.hrm.InstanceEmitter;
+import eng.hrm.MusthaveEmitter;
+import eng.hrm.Theory;
 import eng.tri.Chord;
 import eng.tri.Triad;
-import tpf.dep.Score;
-import tpf.eng.mus.ScoreJoint1;
 import tpf.eng.mus.ScoreNatur;
 
 public class ScoreChords {
@@ -39,17 +41,9 @@ public class ScoreChords {
     return scoreChords;
   }
 
-  private void updateCoverage(KeySignature keySignature, ScoreNatur scoreNatur, int ticks_total) {
+  public void updateCoverage(KeySignature keySignature, ScoreNatur scoreNatur, int ticks_total) {
     for (ChordCoverage chordCoverage : map.values())
       chordCoverage.updateMap(keySignature, scoreNatur, ticks_total);
-  }
-
-  public ScoreChords updateCoverage(Score score) {
-    int ticks_total = score.ticks();
-    ScoreNatur scoreNatur = new ScoreNatur(ScoreJoint1.create(score.voices));
-    scoreNatur.addFiguredBass(score);
-    updateCoverage(score.keySignature, scoreNatur, ticks_total);
-    return this;
   }
 
   public int numel() {

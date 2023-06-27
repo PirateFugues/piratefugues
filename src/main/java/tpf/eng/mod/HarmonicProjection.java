@@ -1,9 +1,10 @@
 // code by jph
-package tpf.eng.hrm;
+package tpf.eng.mod;
 
 import java.util.LinkedList;
 import java.util.List;
 
+import eng.hrm.HarmonicSequence;
 import eng.tri.Chord;
 import eng.tri.Triad;
 

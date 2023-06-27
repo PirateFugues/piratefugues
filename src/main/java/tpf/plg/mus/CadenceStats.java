@@ -12,11 +12,11 @@ import java.util.Set;
 import javax.swing.JComponent;
 
 import eng.KeyMode;
+import eng.hrm.Theory;
 import eng.tri.Triad;
 import sys.col.Colors;
 import tpf.dat.cad.CadenceSheaf;
 import tpf.dat.cad.CadenceStatic;
-import tpf.eng.hrm.Theory;
 import tpf.eng.mod.ScoreModel;
 
 class CadenceStats {

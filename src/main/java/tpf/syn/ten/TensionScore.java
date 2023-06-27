@@ -19,13 +19,14 @@ import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.chq.IntegerQ;
 import eng.AlgebraicTick;
 import eng.Division;
+import eng.hrm.Theory;
 import eng.tri.SheafFormat;
 import eng.tri.TriadFormat;
 import tpf.dep.Score;
-import tpf.eng.hrm.ChordCoverage;
-import tpf.eng.hrm.CoverageBundle;
-import tpf.eng.hrm.ScoreChords;
-import tpf.eng.hrm.Theory;
+import tpf.eng.mod.ChordCoverage;
+import tpf.eng.mod.CoverageBundle;
+import tpf.eng.mod.ScoreChords;
+import tpf.eng.mod.ScoreChordsExt;
 
 public class TensionScore {
   final Score myScore;
@@ -41,7 +42,8 @@ public class TensionScore {
     // instance is strict: demands all musthave and tolerates any covering
     // that way for now, we don't get bullshit results
     // TODO TPF (this is not enough, since onset is typically before??!)
-    ScoreChords scoreChords = ScoreChords.instance(Theory.uniform).updateCoverage(score);
+    ScoreChords in = ScoreChords.instance(Theory.uniform);
+    ScoreChords scoreChords = ScoreChordsExt.updateCoverage(in, score);
     CoverageBundle coverageBundle = new CoverageBundle(scoreChords);
     // BEGIN: algorithm that projects _onsets_ of _winning_ chords
     for (Entry<Integer, NavigableMap<Integer, List<ChordCoverage>>> entry : coverageBundle.navigableMap.entrySet()) {

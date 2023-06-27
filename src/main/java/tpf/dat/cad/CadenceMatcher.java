@@ -7,14 +7,15 @@ import java.util.Map.Entry;
 import java.util.stream.Collectors;
 
 import eng.ScoreEntry;
+import eng.hrm.Theory;
 import eng.tri.Triad;
 import eng.tri.TriadText;
 import sys.mat.IntRange;
 import tpf.dat.Tag;
 import tpf.dep.Score;
-import tpf.eng.hrm.CoverageBundle;
-import tpf.eng.hrm.ScoreChords;
-import tpf.eng.hrm.Theory;
+import tpf.eng.mod.CoverageBundle;
+import tpf.eng.mod.ScoreChords;
+import tpf.eng.mod.ScoreChordsExt;
 import tpf.eng.mod.ScoreModel;
 import tpf.plg.Plugin;
 import tpf.prj.mat.ItemMatcher;
@@ -36,7 +37,8 @@ public class CadenceMatcher extends ItemMatcher {
   public void protected_visit(Tag tag, Score score) {
     Normalization.keySignature0(score);
     Theory theory = Theory.uniform;
-    CoverageBundle coverageBundle = new CoverageBundle(ScoreChords.ambience(theory).updateCoverage(score));
+    ScoreChords scoreChords = ScoreChords.ambience(theory);
+    CoverageBundle coverageBundle = new CoverageBundle(ScoreChordsExt.updateCoverage(scoreChords, score));
     List<Entry<Integer, Triad>> entries = new ArrayList<>(coverageBundle.projectOnsets().entrySet());
     for (int count = size; count < entries.size(); ++count) {
       List<Entry<Integer, Triad>> sub = entries.subList(count - size, count);

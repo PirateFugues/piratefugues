@@ -9,19 +9,21 @@ import java.util.Map.Entry;
 import eng.Clef;
 import eng.Torrent;
 import eng.Voice;
+import eng.hrm.Theory;
 import eng.tri.Chord;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 import tpf.dep.Score;
-import tpf.eng.hrm.ChordCoverage;
-import tpf.eng.hrm.ScoreChords;
-import tpf.eng.hrm.Theory;
+import tpf.eng.mod.ChordCoverage;
+import tpf.eng.mod.ScoreChords;
+import tpf.eng.mod.ScoreChordsExt;
 import tpf.utl.Normalization;
 
 class ThemeScore {
   public ThemeScore(Score score, Collection<Integer> myCollection) {
     Normalization.keySignature0(score);
-    ScoreChords myScoreChords = ScoreChords.instance(Theory.getChromaticTheory(score.keySignature)).updateCoverage(score);
+    ScoreChords in = ScoreChords.instance(Theory.getChromaticTheory(score.keySignature));
+    ScoreChords myScoreChords = ScoreChordsExt.updateCoverage(in, score);
     for (Entry<Chord, ChordCoverage> myEntry : myScoreChords.map.entrySet()) {
       Chord chord = myEntry.getKey();
       ChordCoverage myChordCoverage = myEntry.getValue();

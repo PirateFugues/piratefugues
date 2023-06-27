@@ -1,5 +1,5 @@
 // code by jph
-package tpf.eng.hrm;
+package tpf.eng.mod;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -7,6 +7,7 @@ import java.util.Set;
 import eng.DiatoneAlter;
 import eng.Scale;
 import eng.Tone;
+import eng.hrm.ScaleEmitter;
 
 /** for match: demands 1 musthave at all times and tolerates any covering */
 public class AmbienceScaleEmitter extends ScaleEmitter {

@@ -35,6 +35,8 @@ import eng.Scale;
 import eng.ScaleTranspose;
 import eng.ScoreArray;
 import eng.Voice;
+import eng.hrm.Theory;
+import eng.hrm.TheoryType;
 import eng.tri.Triad;
 import snd.smp.Metronome;
 import sys.mat.IntRange;
@@ -48,10 +50,6 @@ import tpf.dat.cad.CadenceSheaf;
 import tpf.dat.cad.CadenceStatic;
 import tpf.dep.Repertoire;
 import tpf.dep.Score;
-import tpf.eng.hrm.CoverageBundle;
-import tpf.eng.hrm.ScoreChords;
-import tpf.eng.hrm.Theory;
-import tpf.eng.hrm.TheoryType;
 import tpf.eng.mus.ScoreArrays;
 import tpf.eng.mus.ScoreMerge;
 import tpf.eng.sub.CloseSubscriber;
@@ -285,8 +283,10 @@ public class ScoreModel {
     // myPianoBuilder.mySpiceList.add(myMeasureSpice);
     // ---
     cadenceModel.buildMap();
-    scoreChordsAmbience = ScoreChords.ambience(getTheory()).updateCoverage(score);
-    scoreChordsInstance = ScoreChords.instance(getTheory()).updateCoverage(score);
+    ScoreChords am = ScoreChords.ambience(getTheory());
+    scoreChordsAmbience = ScoreChordsExt.updateCoverage(am, score);
+    ScoreChords in = ScoreChords.instance(getTheory());
+    scoreChordsInstance = ScoreChordsExt.updateCoverage(in, score);
     {
       CoverageBundle coverageBundle = new CoverageBundle(scoreChordsInstance);
       chordProjectMap = coverageBundle.projectOnsets();
@@ -391,8 +391,10 @@ public class ScoreModel {
       projection.update(scoreImages, lo, hi);
     // if (beg < end) {
     ivoryProgression.update(myScore);
-    scoreChordsAmbience = ScoreChords.ambience(getTheory()).updateCoverage(myScore);
-    scoreChordsInstance = ScoreChords.instance(getTheory()).updateCoverage(myScore);
+    ScoreChords am = ScoreChords.ambience(getTheory());
+    scoreChordsAmbience = ScoreChordsExt.updateCoverage(am, myScore);
+    ScoreChords in = ScoreChords.instance(getTheory());
+    scoreChordsInstance = ScoreChordsExt.updateCoverage(in, myScore);
     {
       CoverageBundle coverageBundle = new CoverageBundle(scoreChordsInstance);
       chordProjectMap = coverageBundle.projectOnsets();

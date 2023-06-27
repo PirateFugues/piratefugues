@@ -1,5 +1,5 @@
 // code by jph
-package tpf.eng.hrm;
+package tpf.eng.mod;
 
 import java.io.Serializable;
 import java.util.Map.Entry;
@@ -10,6 +10,7 @@ import java.util.TreeMap;
 
 import eng.KeySignature;
 import eng.Natur;
+import eng.hrm.ChordEmitter;
 import eng.tri.Chord;
 import tpf.eng.mus.ScoreNatur;
 

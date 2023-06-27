@@ -10,6 +10,7 @@ import ch.alpine.bridge.io.HtmlUtf8;
 import ch.alpine.tensor.img.ColorDataLists;
 import eng.KeyMode;
 import eng.KeySignature;
+import eng.hrm.Theory;
 import eng.tri.Chord;
 import eng.tri.ChromaticFormat;
 import eng.tri.ChromaticUnicode;
@@ -24,7 +25,6 @@ import eng.tri.VerbatimFormat;
 import sys.col.HuePalette;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
-import tpf.eng.hrm.Theory;
 
 class TheoryList {
   public File toHtml(Theory myTheory, File myFile) {

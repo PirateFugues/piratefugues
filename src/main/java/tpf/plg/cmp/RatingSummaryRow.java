@@ -12,10 +12,10 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import eng.ScoreArray;
+import eng.hrm.ChordLookup;
+import eng.hrm.Theory;
 import eng.tri.Triad;
 import tpf.dat.cad.CadenceResultSet;
-import tpf.eng.hrm.ChordLookup;
-import tpf.eng.hrm.Theory;
 import tpf.eng.sub.TowerSubscriber;
 import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;

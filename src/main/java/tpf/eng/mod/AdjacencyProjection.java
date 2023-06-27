@@ -1,5 +1,5 @@
 // code by jph
-package tpf.eng.hrm;
+package tpf.eng.mod;
 
 import java.util.List;
 import java.util.Map.Entry;
@@ -7,11 +7,11 @@ import java.util.NavigableMap;
 
 import eng.tri.Chord;
 
-abstract class AdjacencyProjection { // TODO TPF only used in CadenceSheaf
-  public void run(CoverageBundle myCoverageBundle) {
+public abstract class AdjacencyProjection { // TODO TPF only used in CadenceSheaf
+  public void run(CoverageBundle coverageBundle) {
     // ticks -> map (chord_end, ChordCoverage)
     int last = 0;
-    for (Entry<Integer, NavigableMap<Integer, List<ChordCoverage>>> myEntry : myCoverageBundle.navigableMap.entrySet()) {
+    for (Entry<Integer, NavigableMap<Integer, List<ChordCoverage>>> myEntry : coverageBundle.navigableMap.entrySet()) {
       int ticks = myEntry.getKey();
       if (last < ticks)
         separator(last, ticks);

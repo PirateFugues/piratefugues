@@ -5,7 +5,7 @@ import javax.swing.JPanel;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
 import eng.gui.ComponentFactory;
-import tpf.eng.hrm.TheoryType;
+import eng.hrm.TheoryType;
 import tpf.eng.mod.ScoreModel;
 import tpf.plg.PanelGrid;
 

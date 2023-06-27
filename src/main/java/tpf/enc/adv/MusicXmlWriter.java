@@ -29,7 +29,7 @@ import sys.mat.IntRange;
 import tpf.ThePirateFugues;
 import tpf.dep.Score;
 import tpf.enc.ExportOptions;
-import tpf.eng.hrm.CoverageBundle;
+import tpf.eng.mod.CoverageBundle;
 
 /** implementation does NOT support: partial measures; in-between figured-bass */
 public class MusicXmlWriter extends XmlWriter {

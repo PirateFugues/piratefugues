@@ -19,6 +19,7 @@ import eng.Natur;
 import eng.Note;
 import eng.ScoreEntry;
 import eng.Voice;
+import eng.hrm.Theory;
 import eng.tri.ChromaticAscii;
 import eng.tri.ChromaticFormat;
 import eng.tri.ChromaticUnicode;
@@ -33,10 +34,10 @@ import tpf.cfg.TpfLocal;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dep.Score;
-import tpf.eng.hrm.ChordCoverage;
-import tpf.eng.hrm.CoverageBundle;
-import tpf.eng.hrm.ScoreChords;
-import tpf.eng.hrm.Theory;
+import tpf.eng.mod.ChordCoverage;
+import tpf.eng.mod.CoverageBundle;
+import tpf.eng.mod.ScoreChords;
+import tpf.eng.mod.ScoreChordsExt;
 import tpf.utl.Normalization;
 
 // TODO TPF make part of analysis
@@ -66,8 +67,10 @@ class ChordNoteStatistic {
     }
     // ScoreChords myScoreChords = ScoreChords.instance(myScore);
     Theory theory = Theory.uniform;
-    CoverageBundle myCoverageBundle = new CoverageBundle(ScoreChords.musthave(theory).updateCoverage(score));
-    CoverageBundle myCoverageRestpo = new CoverageBundle(ScoreChords.instance(theory).updateCoverage(score));
+    ScoreChords mh = ScoreChords.musthave(theory);
+    CoverageBundle myCoverageBundle = new CoverageBundle(ScoreChordsExt.updateCoverage(mh, score));
+    ScoreChords in = ScoreChords.instance(theory);
+    CoverageBundle myCoverageRestpo = new CoverageBundle(ScoreChordsExt.updateCoverage(in, score));
     for (int myInt : myCoverageBundle.navigableMap.keySet()) {
       Integer myHi = myCoverageRestpo.navigableMap.higherKey(myInt);
       if (myHi != null) {

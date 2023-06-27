@@ -1,5 +1,5 @@
 // code by jph
-package tpf.eng.hrm;
+package tpf.eng.mod;
 
 import java.io.Serializable;
 import java.util.Collections;
@@ -10,6 +10,7 @@ import java.util.NavigableMap;
 import java.util.Objects;
 import java.util.TreeMap;
 
+import eng.hrm.Theory;
 import eng.tri.Chord;
 import eng.tri.Triad;
 import sys.mat.IntRange;

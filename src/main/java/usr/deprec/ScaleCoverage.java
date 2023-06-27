@@ -13,11 +13,11 @@ import eng.Note;
 import eng.Scale;
 import eng.ScoreEntry;
 import eng.Tone;
+import eng.hrm.ScaleEmitter;
 import tpf.dat.Musedatas;
 import tpf.dat.ScoreIO;
 import tpf.dep.Score;
-import tpf.eng.hrm.AmbienceScaleEmitter;
-import tpf.eng.hrm.ScaleEmitter;
+import tpf.eng.mod.AmbienceScaleEmitter;
 import tpf.eng.mus.ScoreOps;
 
 @Deprecated

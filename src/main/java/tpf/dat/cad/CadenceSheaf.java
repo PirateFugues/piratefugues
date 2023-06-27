@@ -13,17 +13,18 @@ import java.util.Map.Entry;
 
 import eng.KeyMode;
 import eng.KeySignature;
+import eng.hrm.HarmonicSequence;
+import eng.hrm.Theory;
 import eng.tri.SheafFormat;
 import eng.tri.Triad;
 import eng.tri.TriadTransition;
 import sys.dat.BivariateMap;
 import sys.mat.MapComparator;
 import tpf.dep.Score;
-import tpf.eng.hrm.CoverageBundle;
-import tpf.eng.hrm.HarmonicProjection;
-import tpf.eng.hrm.HarmonicSequence;
-import tpf.eng.hrm.ScoreChords;
-import tpf.eng.hrm.Theory;
+import tpf.eng.mod.CoverageBundle;
+import tpf.eng.mod.HarmonicProjection;
+import tpf.eng.mod.ScoreChords;
+import tpf.eng.mod.ScoreChordsExt;
 
 /** class stores sequences of chords and statistics about the collection */
 public class CadenceSheaf implements Serializable {
@@ -62,7 +63,8 @@ public class CadenceSheaf implements Serializable {
       throw new RuntimeException(score.keySignature.toString()); // assert that score is normalized
     // ---
     Theory myTheory = Theory.uniform;
-    CoverageBundle myCoverageBundle = new CoverageBundle(ScoreChords.ambience(myTheory).updateCoverage(score));
+    ScoreChords scoreChords = ScoreChords.ambience(myTheory);
+    CoverageBundle myCoverageBundle = new CoverageBundle(ScoreChordsExt.updateCoverage(scoreChords, score));
     // TODO TPF once position in incorp. AdjacencyProjection can be replaced by other method
     HarmonicProjection harmonicProjection = new HarmonicProjection(myCoverageBundle);
     collection.addAll(harmonicProjection.list);

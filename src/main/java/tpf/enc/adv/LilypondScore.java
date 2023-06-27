@@ -29,7 +29,7 @@ import sys.col.HuePalette;
 import sys.mat.IntRange;
 import tpf.dep.Score;
 import tpf.enc.ExportOptions;
-import tpf.eng.hrm.CoverageBundle;
+import tpf.eng.mod.CoverageBundle;
 import tpf.eng.mus.LyricsFormatter;
 import tpf.eng.sca.FiguredTones;
 
