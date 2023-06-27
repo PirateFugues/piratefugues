@@ -4,6 +4,7 @@ package usr.dat.sum;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -12,10 +13,14 @@ import javax.swing.ImageIcon;
 
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.pdf.Distribution;
+import ch.alpine.tensor.pdf.InverseCDF;
+import ch.alpine.tensor.pdf.d.CategoricalDistribution;
 import ch.alpine.tensor.sca.Round;
 import eng.Division;
 import eng.Voice;
-import eng.enc.Analysis;
 import eng.gui.ComponentFactory;
 import eng.prj.bol.BooleanProjection;
 import eng.prj.bol.CrossingProjection;
@@ -25,7 +30,6 @@ import eng.scr.Score;
 import eng.utl.Duplicates;
 import eng.utl.ScoreOps;
 import sys.mat.IntRange;
-import tmp.Distribution;
 import tpf.dat.Musedata;
 import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
@@ -105,10 +109,11 @@ public class HeaderOverview extends OverviewHtml {
         myStringBuffer.append("c<i>" + myVoice.channel + "</i>");
       myStringBuffer.append("<td>n" + myVoice.allNotes().count());
       myStringBuffer.append("<td>");
-      Distribution distribution = Analysis.getPitchQ(myVoice);
-      Entry<Double, Integer> myLo = distribution.navigableMap.lowerEntry(0.1);
-      Entry<Double, Integer> myHi = distribution.navigableMap.lowerEntry(0.9);
-      myStringBuffer.append("[" + (myLo == null ? "null" : myLo.getValue()) + " " + (myHi == null ? "null" : myHi.getValue()) + "] \n");
+      Distribution distribution = getPitchQ(myVoice);
+      InverseCDF inverseCDF = InverseCDF.of(distribution);
+      Scalar s_lo = inverseCDF.quantile(RealScalar.of(0.1));
+      Scalar s_hi = inverseCDF.quantile(RealScalar.of(0.9));
+      myStringBuffer.append("[" + s_lo + " " + s_hi + "] \n");
       myStringBuffer.append(myIterator.next());
       myStringBuffer.append("<td>");
       if (0 < myVoice.shake.size())
@@ -188,6 +193,16 @@ public class HeaderOverview extends OverviewHtml {
     myStringBuffer.append("</tr>\n");
     return myStringBuffer.toString();
   }
+  
+  public static Distribution getPitchQ(Voice voice) {
+    Map<Integer, Long> map = voice.allNotes() //
+        .collect(Collectors.groupingBy(note -> note.tone().pitch(), Collectors.counting()));
+    Tensor unscaledPDF = Tensors.vector(i->RealScalar.of(map.getOrDefault(i, 0L)),128);
+    return CategoricalDistribution.fromUnscaledPDF(unscaledPDF);
+//    return Distribution.createFrom(map);
+  }
+
+
 
   private static List<String> means(Score myScore) {
     return myScore.voices.stream() //
