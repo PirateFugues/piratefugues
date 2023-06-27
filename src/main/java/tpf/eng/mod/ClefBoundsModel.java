@@ -4,7 +4,7 @@ package tpf.eng.mod;
 import java.util.List;
 
 import eng.Clef;
-import eng.DiatonicScale;
+import eng.HeptatonicScale;
 import eng.KeySignature;
 import eng.Melody;
 import eng.PitchRange;
@@ -31,7 +31,7 @@ public abstract class ClefBoundsModel {
   /** @param clef
    * @return closed interval, i.e. membership is determined by IntRange::contains */
   public PitchRange getPitchRange(Clef clef) {
-    DiatonicScale diatonicScale = getKeySignature().diatonicScale();
+    HeptatonicScale diatonicScale = getKeySignature().diatonicScale();
     return new PitchRange( //
         diatonicScale.getToneFromIvory(clef.center_ivory.add(-margin_ivory)).pitch(), //
         diatonicScale.getToneFromIvory(clef.center_ivory.add(+margin_ivory)).pitch() + 1 //

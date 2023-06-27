@@ -6,7 +6,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.RandomAccess;
 
-import eng.ChromaticScale;
+import eng.DodecatonicScale;
 import eng.KeySignature;
 import eng.Tone;
 
@@ -48,7 +48,7 @@ public class TrackingCurve implements Comparable<TrackingCurve> {
     this.code = code;
   }
 
-  public List<Tone> toTones(ChromaticScale chromaticScale) {
+  public List<Tone> toTones(DodecatonicScale chromaticScale) {
     List<Tone> list = new LinkedList<>();
     ByteBuffer byteBuffer = ByteBuffer.wrap(new byte[8]);
     byteBuffer.putLong(code);

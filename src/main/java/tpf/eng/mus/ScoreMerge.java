@@ -4,8 +4,8 @@ package tpf.eng.mus;
 import java.util.List;
 import java.util.NavigableMap;
 
-import eng.ChromaticScale;
 import eng.Clef;
+import eng.DodecatonicScale;
 import eng.Note;
 import eng.Pitch;
 import eng.ScoreArray;
@@ -28,7 +28,7 @@ public class ScoreMerge { // TODO TPF please document
     // updateVoices(Heptas.getCoverMap(score), score.voices);
   }
 
-  private void updateVoices(NavigableMap<Integer, ChromaticScale> navigableMap, List<Voice> list) {
+  private void updateVoices(NavigableMap<Integer, DodecatonicScale> navigableMap, List<Voice> list) {
     int index = 0;
     for (Voice voice : list) {
       Voice temp = getVoice(navigableMap, voice.clef, index++);
@@ -37,7 +37,7 @@ public class ScoreMerge { // TODO TPF please document
     }
   }
 
-  private Voice getVoice(NavigableMap<Integer, ChromaticScale> navigableMap, Clef clef, int voice) {
+  private Voice getVoice(NavigableMap<Integer, DodecatonicScale> navigableMap, Clef clef, int voice) {
     Voice myVoice = new Voice();
     myVoice.clef = clef;
     boolean sticky = false;

@@ -23,7 +23,7 @@ import java.util.stream.Collectors;
 
 import javax.swing.JOptionPane;
 
-import eng.ChromaticScale;
+import eng.DodecatonicScale;
 import eng.Dynamics;
 import eng.Harmony;
 import eng.KeyMode;
@@ -493,7 +493,7 @@ public class ScoreModel {
       ScaleTranspose scaleTranspose = new ScaleTranspose(scale);
       for (Note note : collection)
         scaleTranspose.transposeInstance(note, delta);
-      if (scale instanceof ChromaticScale chromaticScale) {
+      if (scale instanceof DodecatonicScale chromaticScale) {
         transposeChords(myScore.triad, myScore.triad.subMap(beg, end), delta);
       }
       // Factorization.factor(myRepertoire, myScore.myVoices);

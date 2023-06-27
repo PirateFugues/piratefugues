@@ -11,7 +11,7 @@ import java.util.Collection;
 import java.util.EnumSet;
 import java.util.Map.Entry;
 
-import eng.ChromaticScale;
+import eng.DodecatonicScale;
 import eng.Ivory;
 import eng.Pitch;
 import eng.PitchRange;
@@ -55,7 +55,7 @@ public class FilterTowerRow extends TowerRow { // for manual click to fix pitch
     // BEGIN: shading of pitch range
     {
       IntRange ticksRange = abstractPlugin.getTicksRange();
-      ChromaticScale chromaticScale = scoreModel.myScore.keySignature.chromaticScale();
+      DodecatonicScale chromaticScale = scoreModel.myScore.keySignature.chromaticScale();
       final int height = 1 * ivory_unit;
       for (VoiceModel voiceModel : voiceModelList) {
         int voice = voiceModel.getIndex();

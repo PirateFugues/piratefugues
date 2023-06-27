@@ -15,7 +15,7 @@ import java.util.stream.Collectors;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import ch.alpine.tensor.red.Tally;
-import eng.ChromaticScale;
+import eng.DodecatonicScale;
 import eng.KeySignature;
 import eng.Tone;
 import sys.col.Colors;
@@ -25,7 +25,7 @@ class TrackingReportLength {
   final File directory;
   final NavigableMap<TrackingCurve, Integer> baseMap;
   final int maxlength;
-  ChromaticScale chromaticScale = KeySignature.C.chromaticScale();
+  DodecatonicScale chromaticScale = KeySignature.C.chromaticScale();
 
   TrackingReportLength(File directory, NavigableMap<TrackingCurve, Integer> myBaseMap, int maxlength) {
     this.directory = directory;

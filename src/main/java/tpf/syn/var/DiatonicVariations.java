@@ -6,14 +6,14 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import eng.DiatonicScale;
+import eng.HeptatonicScale;
 import eng.Torrent;
 
 public class DiatonicVariations {
-  final DiatonicScale diatonicScale;
+  final HeptatonicScale diatonicScale;
   final List<AbstractVariation> abstractVariations;
 
-  public DiatonicVariations(DiatonicScale diatonicScale, Set<Variation> variationSet) {
+  public DiatonicVariations(HeptatonicScale diatonicScale, Set<Variation> variationSet) {
     this.diatonicScale = diatonicScale;
     // ---
     abstractVariations = variationSet.stream() //

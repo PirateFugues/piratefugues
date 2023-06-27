@@ -4,7 +4,7 @@ package tpf.utl.fac;
 import java.util.ArrayList;
 import java.util.List;
 
-import eng.ChromaticScale;
+import eng.DodecatonicScale;
 import eng.Natur;
 import eng.Note;
 import eng.PitchFlow;
@@ -36,7 +36,7 @@ public enum PitchDeltaEncoder {
     return myReturn;
   }
 
-  public static Torrent relative(List<Relation> list, ChromaticScale chromaticScale) {
+  public static Torrent relative(List<Relation> list, DodecatonicScale chromaticScale) {
     Torrent torrent = new Torrent();
     Relation myHead = list.get(0);
     int pitch_abs = myHead.pitchAnte();

@@ -16,8 +16,8 @@ import javax.swing.JToggleButton;
 import javax.swing.JToolBar;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
-import eng.ChromaticScale;
-import eng.DiatonicScale;
+import eng.DodecatonicScale;
+import eng.HeptatonicScale;
 import eng.Note;
 import eng.Voice;
 import eng.gui.ComponentFactory;
@@ -305,13 +305,13 @@ public class EditorPlugin extends ScorePlugin {
       JMenu jMenu = new JMenu("project " + myMeasureCounter.textInterval(ticksRange));
       jMenu.setIcon(ComponentFactory.getIcon("icon.neu.png"));
       {
-        ChromaticScale chromaticScale = scoreModel.myScore.keySignature.chromaticScale();
+        DodecatonicScale chromaticScale = scoreModel.myScore.keySignature.chromaticScale();
         JMenuItem jMenuItem = new JMenuItem("to chromatic scale " + chromaticScale.map().values());
         jMenuItem.addActionListener(actionEvent -> applyNoteMap(myNote -> new Note(chromaticScale.getTone(myNote.tone().pitch()), myNote.ticks()), beg, end));
         jMenu.add(jMenuItem);
       }
       {
-        DiatonicScale diatonicScale = scoreModel.myScore.keySignature.diatonicScale();
+        HeptatonicScale diatonicScale = scoreModel.myScore.keySignature.diatonicScale();
         JMenuItem jMenuItem = new JMenuItem("to diatonic scale " + diatonicScale.map().values());
         jMenuItem.addActionListener(actionEvent -> applyNoteMap(note -> diatonicScale.projectNote(note), beg, end));
         jMenu.add(jMenuItem);
