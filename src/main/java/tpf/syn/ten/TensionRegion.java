@@ -59,7 +59,7 @@ public class TensionRegion {
         Set<String> collection = new HashSet<>();
         // (TODO TPF this should use SM.getTheory?)
         for (Chord chord : myBoolean ? Theory.uniform.getMusthave(set) : Theory.uniform.getCovering(set))
-          collection.add(triadFormat.format(chord.triad));
+          collection.add(triadFormat.format(chord.triad()));
         superset.put(ticks, collection);
       }
     }

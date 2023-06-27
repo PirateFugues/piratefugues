@@ -26,7 +26,7 @@ public class ChordLookup {
       // ---
       { // add single note from covering to musthave
         Chord chord = theory.getChord(triad);
-        Set<Natur> diff = EnumSet.copyOf(chord.covering);
+        Set<Natur> diff = EnumSet.copyOf(chord.covering());
         diff.removeAll(triad.set());
         for (Natur natur : diff) {
           Set<Natur> set = EnumSet.copyOf(triad.set());

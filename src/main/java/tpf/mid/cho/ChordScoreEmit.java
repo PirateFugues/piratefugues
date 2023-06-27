@@ -66,11 +66,11 @@ public class ChordScoreEmit {
         Entry<Integer, Joint> soundEntry = scoreJoint.navigableMap.lowerEntry(ticks + 1);
         if (soundEntry != null) {
           Set<Natur> set = soundEntry.getValue().pitchPostUnsorted().map(Natur::fromPitch).collect(Collectors.toSet());
-          myBoolean = chord.covering.containsAll(set); // TODO TPF extract functionality to function of Chord
+          myBoolean = chord.covering().containsAll(set); // TODO TPF extract functionality to function of Chord
         }
       }
       if (myBoolean) {
-        Set<Natur> set = new HashSet<>(chord.triad.set());
+        Set<Natur> set = new HashSet<>(chord.triad().set());
         if (excludeCommon) {
           Entry<Integer, Joint> jointEntry = scoreJoint.navigableMap.lowerEntry(ticks + 1);
           if (jointEntry != null)

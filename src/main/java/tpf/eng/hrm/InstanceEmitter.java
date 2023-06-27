@@ -15,6 +15,6 @@ class InstanceEmitter extends InvariantEmitter {
 
   @Override
   boolean sustains(Set<Natur> set) {
-    return set.containsAll(chord.triad.set()) && chord.covering.containsAll(set);
+    return set.containsAll(chord.triad().set()) && chord.covering().containsAll(set);
   }
 }

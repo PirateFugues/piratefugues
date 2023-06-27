@@ -66,10 +66,10 @@ class TheoryList {
         }
         myHtmlUtf8.append("</tr>");
         for (Chord chord : myTheory) {
-          Triad triad = chord.triad;
+          Triad triad = chord.triad();
           myHtmlUtf8.append("<tr>");
           myHtmlUtf8.append("<td><b>" + triad.set() + "</b>");
-          myHtmlUtf8.append("<td>" + chord.covering);
+          myHtmlUtf8.append("<td>" + chord.covering());
           myHtmlUtf8.append("<td><small>" + myEnglishFormat.format(triad) + "</small>");
           myHtmlUtf8.append("<td>" + myVerbatimFormat.format(triad));
           myHtmlUtf8.append("<td>" + myIntrinsicFormat.format(triad));

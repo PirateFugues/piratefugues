@@ -22,7 +22,7 @@ public class HarmonicProjection extends AdjacencyProjection { // TODO TPF only u
       harmonicSequence = new HarmonicSequence();
       list.add(harmonicSequence);
     }
-    harmonicSequence.add(chord.triad);
+    harmonicSequence.add(chord.triad());
   }
 
   @Override

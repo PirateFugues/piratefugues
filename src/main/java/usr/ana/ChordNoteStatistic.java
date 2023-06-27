@@ -82,7 +82,7 @@ class ChordNoteStatistic {
             throw new RuntimeException();
           }
           ChordCoverage myChordCoverage = myList.get(0);
-          Triad triad = myChordCoverage.getChord().triad;
+          Triad triad = myChordCoverage.getChord().triad();
           map.put(triad, map.containsKey(triad) ? map.get(triad) + 1 : 1);
           for (Entry<ScoreEntry, Natur> myEntry : myNoteMap.subMap(ScoreEntry.ticksMark(myInt), ScoreEntry.ticksMark(hi)).entrySet()) {
             // int ticks = myEntry.getKey().ticks;

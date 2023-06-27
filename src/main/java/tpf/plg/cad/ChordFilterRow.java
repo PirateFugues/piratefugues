@@ -154,11 +154,11 @@ public class ChordFilterRow extends ChordRow {
             Set<Triad> collection = new HashSet<>();
             if (!scoreModel.cadenceModel.extendedSuggestions)
               for (Chord chord : Theory.uniform.getMusthave(set))
-                collection.add(chord.triad);
+                collection.add(chord.triad());
             // ---
             if (collection.isEmpty() || scoreModel.cadenceModel.extendedSuggestions)
               for (Chord chord : Theory.uniform.getCovering(set))
-                collection.add(chord.triad);
+                collection.add(chord.triad());
             // ---
             if (collection.isEmpty()) {
               scoreModel.displayConfiguration.flashString("empty");

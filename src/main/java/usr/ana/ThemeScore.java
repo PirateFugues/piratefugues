@@ -26,7 +26,7 @@ class ThemeScore {
       Chord chord = myEntry.getKey();
       ChordCoverage myChordCoverage = myEntry.getValue();
       for (int myInt : myChordCoverage.navigableMap.keySet())
-        score.triad.put(myInt, chord.triad);
+        score.triad.put(myInt, chord.triad());
     }
     // ---
     for (Voice myVoice : score.voices) {

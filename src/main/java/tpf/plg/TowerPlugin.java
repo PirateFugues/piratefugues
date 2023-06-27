@@ -118,7 +118,7 @@ public final class TowerPlugin extends StackPlugin {
           if (list.size() == 1) {
             ChordCoverage chordCoverage = list.get(0);
             for (int ticks = ticks_beg; ticks < ticks_end; ++ticks)
-              scoreModel.myScore.triad.put(ticks, chordCoverage.getChord().triad);
+              scoreModel.myScore.triad.put(ticks, chordCoverage.getChord().triad());
           }
         }
         scoreModel.fireChange(beg, end);

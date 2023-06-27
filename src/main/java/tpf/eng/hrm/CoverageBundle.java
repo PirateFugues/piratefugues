@@ -60,7 +60,7 @@ public class CoverageBundle implements Serializable {
   public NavigableMap<Integer, Triad> projectOnsets() {
     NavigableMap<Integer, Triad> projection = new TreeMap<>();
     for (Entry<Integer, NavigableMap<Integer, List<ChordCoverage>>> entry : navigableMap.entrySet())
-      projection.put(entry.getKey(), entry.getValue().lastEntry().getValue().get(0).getChord().triad);
+      projection.put(entry.getKey(), entry.getValue().lastEntry().getValue().get(0).getChord().triad());
     return projection;
   }
 

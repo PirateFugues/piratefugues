@@ -14,7 +14,7 @@ class TheoryTest {
     final KeySignature keySignature = KeySignature.G;
     TriadFormat triadFormat = new ChromaticFormat(keySignature, new ChromaticAscii());
     for (Chord chord : Theory.getChromaticTheory(keySignature)) {
-      System.out.println(triadFormat.format(chord.triad) + "\t" + chord);
+      System.out.println(triadFormat.format(chord.triad()) + "\t" + chord);
     }
   }
 }

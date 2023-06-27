@@ -113,7 +113,7 @@ public abstract class ChordRow extends TickedRow {
           }
           // ---
           Chord chord = chordCoverage.getChord();
-          Integer myInteger = harmonicType.getType(chord.triad);
+          Integer myInteger = harmonicType.getType(chord.triad());
           Color color = scoreModel.displayConfiguration.getColorCyclic(myInteger == null ? 6 : myInteger, 1, 1.1, 1);
           Rectangle rectangle = getChordRectangle(ticks, end - ticks, row);
           graphics.setPaint(new GradientPaint( //
@@ -130,7 +130,7 @@ public abstract class ChordRow extends TickedRow {
             drawChordShading(graphics, getChordRectangle(sub.getKey(), sub.getValue() - sub.getKey(), row));
           // ---
           // suggestion: scale down font, in case of lack of space to the right
-          ChordLabel.renderString(graphics, triadFormat.format(chord.triad), rectangle);
+          ChordLabel.renderString(graphics, triadFormat.format(chord.triad()), rectangle);
         }
       }
     }
@@ -146,11 +146,11 @@ public abstract class ChordRow extends TickedRow {
       KeySignature keySignature = scoreModel.myScore.keySignature;
       TriadFormat triadFormat = scoreModel.cadenceModel.triadText.getTriadFormat(keySignature, scoreModel.myScore.keyMode());
       StringBuilder stringBuilder = new StringBuilder();
-      stringBuilder.append(triadFormat.format(chord.triad));
+      stringBuilder.append(triadFormat.format(chord.triad()));
       stringBuilder.append(" = ");
-      stringBuilder.append(new VerbatimFormat(keySignature).format(chord.triad));
+      stringBuilder.append(new VerbatimFormat(keySignature).format(chord.triad()));
       stringBuilder.append(" = ");
-      stringBuilder.append(chord.triad.toString());
+      stringBuilder.append(chord.triad().toString());
       jComponent.setToolTipText(stringBuilder.toString());
     } else
       jComponent.setToolTipText(null);
@@ -165,7 +165,7 @@ public abstract class ChordRow extends TickedRow {
     case MouseEvent.BUTTON2:
       ChordCoverage chordCoverage = getChordCoverageAt(mouseEvent.getPoint());
       if (chordCoverage != null)
-        scoreModel.cadenceModel.toggleSelected(chordCoverage.getChord().triad);
+        scoreModel.cadenceModel.toggleSelected(chordCoverage.getChord().triad());
       break;
     }
   }

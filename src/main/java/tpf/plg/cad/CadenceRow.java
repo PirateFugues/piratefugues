@@ -66,7 +66,7 @@ public final class CadenceRow extends AbstractRow {
       int index = 0;
       for (Triad triad : list) {
         Chord chord = scoreModel.getTheory().getChord(triad);
-        Integer myInteger = harmonicType.getType(chord.triad);
+        Integer myInteger = harmonicType.getType(chord.triad());
         Color color = scoreModel.displayConfiguration.palette.getColor(myInteger == null ? 6 : myInteger, .7, 1, .8);
         // HueFromColor hueFromColor = HueFromColor.of(color2);
         // Color color = Hue.of(hueFromColor.hue, .7, 1, .8);

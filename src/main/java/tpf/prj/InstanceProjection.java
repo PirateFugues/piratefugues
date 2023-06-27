@@ -20,7 +20,7 @@ public class InstanceProjection extends BooleanProjection {
         for (int voice : IntRange.positive(scoreImages.scoreArray.voices())) {
           Integer myInteger = scoreImages.scoreArray.getInteger(voice, ticks);
           if (myInteger != null)
-            myBoolean &= chord.covering.contains(Natur.fromPitch(myInteger));
+            myBoolean &= chord.covering().contains(Natur.fromPitch(myInteger));
         }
         if (!myBoolean)
           addViolationAt(ticks);

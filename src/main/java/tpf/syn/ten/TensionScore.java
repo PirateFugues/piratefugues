@@ -50,7 +50,7 @@ public class TensionScore {
       if (list.size() == 1) { // chord is unique
         ChordCoverage chordCoverage = list.get(0);
         int ticks = entry.getKey();
-        put(ticks, triadFormat.format(chordCoverage.getChord().triad));
+        put(ticks, triadFormat.format(chordCoverage.getChord().triad()));
       }
     }
     // END: algorithm that extracts winning chords
