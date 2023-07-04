@@ -12,8 +12,8 @@ import mid.put.rmi.RuntimeMidiPut;
 import tpf.cfg.LocalStatic;
 import tpf.dat.MusedataIterator;
 import tpf.dat.MusedataVisitor;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.TagModel;
 import tpf.eng.sub.CloseSubscriber;
@@ -59,7 +59,7 @@ public enum HcSvntDracones {
     if (MAP.containsKey(tag))
       MAP.get(tag).frameGroup.requestFocus();
     else {
-      Score score = ScoreIO.read(tag);
+      Score score = TagIO.read(tag);
       return score == null ? null : TagModel.create(tag, score, Condition.scoremodelDefault);
     }
     return null;

@@ -19,8 +19,8 @@ import ch.alpine.bridge.awt.LazyMouseListener;
 import eng.scr.Score;
 import sys.col.Colors;
 import tpf.dat.Musedata;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 
 public class TagFilterDialog extends AbstractTagFilterDialog implements TagSelector {
   private Tag tag = null;
@@ -175,7 +175,7 @@ public class TagFilterDialog extends AbstractTagFilterDialog implements TagSelec
         Tag tag = getSelectedTag();
         if (tag != null)
           try {
-            Score score = ScoreIO.read(tag);
+            Score score = TagIO.read(tag);
             if (tag.equals(getSelectedTag())) {
               jLabel.setIcon(tag.getEncoding().imageIcon);
               jLabel.setText(getString(tag, score));

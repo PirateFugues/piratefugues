@@ -15,8 +15,8 @@ import eng.Voice;
 import eng.enc.Encoding;
 import eng.scr.Score;
 import tpf.cfg.LocalStatic;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 
 /** not sure what this class was originally intended to do */
 class MotifFiltration {
@@ -82,7 +82,7 @@ class MotifFiltration {
     for (Integer[] myArray : myInteger)
       myList.add(new HashSet<>(Arrays.asList(myArray)));
     System.out.println(myList);
-    new MotifFiltration(ScoreIO.read(Tag.findByTitle(myString)), myList).exportMidi(myString);
+    new MotifFiltration(TagIO.read(Tag.findByTitle(myString)), myList).exportMidi(myString);
   }
 
   public static void someStuff() {

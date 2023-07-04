@@ -2,8 +2,8 @@
 package tpf.dat.cad;
 
 import eng.scr.Score;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 import tpf.dat.sum.CadenceDatabaseHtml;
 import tpf.dat.sum.Overview;
 import tpf.utl.ext.Normalization;
@@ -14,7 +14,7 @@ class CadenceBuilder extends Overview {
 
   @Override
   public void visit(Tag tag) {
-    Score score = ScoreIO.read(tag);
+    Score score = TagIO.read(tag);
     Normalization.keySignature0(score);
     boolean success = cadenceDatabase.feed(score);
     if (!success)

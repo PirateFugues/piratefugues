@@ -8,8 +8,8 @@ import eng.scr.Score;
 import tpf.dat.Exports;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 
 public class WtcReadable {
   public static void main(String[] args) {
@@ -17,7 +17,7 @@ public class WtcReadable {
     System.out.println(myMusedata);
     for (Tag tag : myMusedata.getTagList()) {
       System.out.println(tag);
-      Score myScore = ScoreIO.read(tag);
+      Score myScore = TagIO.read(tag);
       File myDir = Exports.withoutUi(Encoding.LILYPOND, myScore, tag);
       System.out.println(myDir);
     }

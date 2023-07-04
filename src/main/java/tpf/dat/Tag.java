@@ -7,6 +7,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import eng.enc.Encoding;
+import eng.enc.ImportFileFilter;
 import sys.Filename;
 
 /** Tag stores musedata type and file name. Tag uniquely identifies a score in the database. */

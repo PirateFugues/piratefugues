@@ -14,10 +14,10 @@ import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
 
+import eng.enc.ImportFileFilter;
 import sys.Filename;
 import tpf.HcSvntDracones;
 import tpf.cfg.Local;
-import tpf.dat.ImportFileFilter;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
 import tpf.dat.Tag;

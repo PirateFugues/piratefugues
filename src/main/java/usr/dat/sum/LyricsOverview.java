@@ -15,15 +15,15 @@ import sys.io.XmlWriter;
 import sys.mat.IntRange;
 import tpf.dat.MusedataIterator;
 import tpf.dat.Musedatas;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 import tpf.dat.sum.OverviewHtml;
 import tpf.gui.dat.MusedataProgressBar;
 
 public class LyricsOverview extends CommonOverviewHtml {
   @Override
   public void visit(Tag tag) {
-    Score score = ScoreIO.read(tag);
+    Score score = TagIO.read(tag);
     appendTagScoreLine(tag, score);
     for (Voice myVoice : score.voices)
       flushText(myVoice.lyric);

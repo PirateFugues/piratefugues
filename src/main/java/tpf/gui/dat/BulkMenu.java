@@ -13,6 +13,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPopupMenu;
 
 import ch.alpine.bridge.awt.LazyMouse;
+import ch.alpine.bridge.lang.FriendlyFormat;
 import eng.enc.Encoding;
 import eng.enc.api.ExportOptions;
 import eng.enc.ly.LilypondWriter;
@@ -25,8 +26,8 @@ import tpf.cfg.TpfLocal;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 import tpf.dat.sum.MusedataBook;
 import tpf.dat.sum.Overview;
 import tpf.dat.sum.OverviewHtml;
@@ -133,7 +134,7 @@ public class BulkMenu {
       ExportOptionsDialog exportOptionsDialog = new ExportOptionsDialog( //
           exportOptions, Encoding.LILYPOND.getExportParams(), "layout of scores in book");
       if (exportOptionsDialog.accepted) {
-        final File file = new File(LocalStatic.getExportBranch("books"), ScoreIO.reduce(string) + ".ly");
+        final File file = new File(LocalStatic.getExportBranch("books"), FriendlyFormat.reduce(string) + ".ly");
         manager.setProperty("LilypondBook.Title", string);
         manager.manifest();
         try {
@@ -185,7 +186,7 @@ public class BulkMenu {
         @Override
         public void visit(Tag tag) {
           try {
-            Score score = ScoreIO.read(tag);
+            Score score = TagIO.read(tag);
             Composer composer = TpfLocal.INSTANCE.composers.of(tag.musedata);
             if (composer != null) {
               score.comment = composer.getFullname();

@@ -13,7 +13,7 @@ import ch.alpine.bridge.io.FileBlock;
 import ch.alpine.bridge.ref.util.ReflectionMarkers;
 import ch.alpine.bridge.swing.LookAndFeels;
 import ch.alpine.tensor.ext.HomeDirectory;
-import ch.alpine.tensor.io.ResourceData;
+import ch.alpine.tensor.ext.ResourceData;
 import eng.gui.ComponentFactory;
 import sys.SpecialDate;
 import sys.gui.SplashScreen;

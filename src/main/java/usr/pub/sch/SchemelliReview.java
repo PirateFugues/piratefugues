@@ -10,8 +10,8 @@ import eng.scr.Score;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 
 public class SchemelliReview {
   public static void main(String[] args) {
@@ -21,7 +21,7 @@ public class SchemelliReview {
     LilypondWriter myLilypondWriter = new LilypondWriter(myLilypondHeader);
     for (Tag tag : musedata.getTagList()) {
       System.out.println(tag);
-      Score score = ScoreIO.read(tag);
+      Score score = TagIO.read(tag);
       ExportOptions myExportOptions = new ExportOptions(score);
       // myExportOptions.load(tag);
       myLilypondWriter.pageBreak();

@@ -10,8 +10,8 @@ import eng.scr.Score;
 import sys.mat.IntRange;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 
 class SchemelliSongsIndex {
   final Musedata myBwv = Musedatas.of("Bach_SchemellisSongs");
@@ -20,9 +20,9 @@ class SchemelliSongsIndex {
 
   void compareNo(int index) {
     try {
-      Score myScoreBwv = ScoreIO.read(Tag.from(myBwv, String.format("bwv%04d", index)));
-      Score myScoreArr = ScoreIO.read(Tag.from(myArr, String.format("arr%04d", index)));
-      Score myScoreTow = ScoreIO.read(Tag.from(myTow, String.format("tow%04d", index)));
+      Score myScoreBwv = TagIO.read(Tag.from(myBwv, String.format("bwv%04d", index)));
+      Score myScoreArr = TagIO.read(Tag.from(myArr, String.format("arr%04d", index)));
+      Score myScoreTow = TagIO.read(Tag.from(myTow, String.format("tow%04d", index)));
       // System.out.println(myS.voices());
       if (myScoreBwv != null && myScoreArr != null && myScoreTow != null) {
         {

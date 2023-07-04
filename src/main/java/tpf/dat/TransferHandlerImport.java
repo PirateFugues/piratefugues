@@ -12,6 +12,7 @@ import java.util.Optional;
 import javax.swing.JOptionPane;
 import javax.swing.TransferHandler;
 
+import eng.enc.ImportFileFilter;
 import eng.scr.Score;
 import tpf.HcSvntDracones;
 import tpf.eng.mod.TagModel;
@@ -48,7 +49,7 @@ public class TransferHandlerImport extends TransferHandler {
         if (optional.isPresent())
           tag = optional.get();
         if (Objects.nonNull(tag))
-          HcSvntDracones.standardFrames(TagModel.create(tag, ScoreIO.read(tag), Condition.scoremodelDefault));
+          HcSvntDracones.standardFrames(TagModel.create(tag, TagIO.read(tag), Condition.scoremodelDefault));
         else {
           TagImportDialog tagImportDialog = new TagImportDialog() {
             @Override

@@ -11,8 +11,8 @@ import eng.scr.Score;
 import sys.mat.IntRange;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 
 public class MatchList {
   public String title = "untitled";
@@ -40,7 +40,7 @@ public class MatchList {
         Musedata.toTagStream(Musedatas.allValues()) //
             .filter(predicate) //
             .map(tag -> {
-              Score score = ScoreIO.read(tag);
+              Score score = TagIO.read(tag);
               IntRange ticksRange = score.getAudibleRange();
               return new MatchItem(tag, ScoreEntry.ticksMark(ticksRange.min()), ticksRange, "");
             }).collect(Collectors.toList()));

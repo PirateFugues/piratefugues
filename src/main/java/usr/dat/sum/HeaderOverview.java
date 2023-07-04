@@ -5,7 +5,6 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.Map.Entry;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -31,8 +30,8 @@ import eng.utl.Duplicates;
 import eng.utl.ScoreOps;
 import sys.mat.IntRange;
 import tpf.dat.Musedata;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 import tpf.dat.sum.OverviewHtml;
 
 public class HeaderOverview extends OverviewHtml {
@@ -45,7 +44,7 @@ public class HeaderOverview extends OverviewHtml {
   @Override
   public void visit(Tag tag) {
     try {
-      Score myScore = ScoreIO.read(tag);
+      Score myScore = TagIO.read(tag);
       String myString = rowOf(tag, myScore);
       append(myString);
     } catch (Exception exception) {
@@ -193,16 +192,14 @@ public class HeaderOverview extends OverviewHtml {
     myStringBuffer.append("</tr>\n");
     return myStringBuffer.toString();
   }
-  
+
   public static Distribution getPitchQ(Voice voice) {
     Map<Integer, Long> map = voice.allNotes() //
         .collect(Collectors.groupingBy(note -> note.tone().pitch(), Collectors.counting()));
-    Tensor unscaledPDF = Tensors.vector(i->RealScalar.of(map.getOrDefault(i, 0L)),128);
+    Tensor unscaledPDF = Tensors.vector(i -> RealScalar.of(map.getOrDefault(i, 0L)), 128);
     return CategoricalDistribution.fromUnscaledPDF(unscaledPDF);
-//    return Distribution.createFrom(map);
+    // return Distribution.createFrom(map);
   }
-
-
 
   private static List<String> means(Score myScore) {
     return myScore.voices.stream() //

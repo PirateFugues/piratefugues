@@ -21,8 +21,8 @@ import sys.gui.ImageExport;
 import sys.mat.IntRange;
 import tmp.Manager;
 import tpf.cfg.LocalStatic;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.Offscreen;
@@ -193,8 +193,8 @@ class TangentsEvolution {
     Tag tag = Tag.findByTitle("choral262j");
     KeyMode keyMode = KeyMode.Ionian;
     // ---
-    Score score = ScoreIO.read(tag);
-    Score copy = ScoreIO.read(tag);
+    Score score = TagIO.read(tag);
+    Score copy = TagIO.read(tag);
     TangentsEvolution tangentsEvolution = new TangentsEvolution(tag, score, copy, keyMode, 4);
     tangentsEvolution.compile();
     tangentsEvolution.goodBye();

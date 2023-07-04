@@ -5,12 +5,13 @@ import java.io.File;
 
 import javax.swing.JOptionPane;
 
+import ch.alpine.bridge.lang.FriendlyFormat;
 import eng.enc.Encoding;
+import eng.enc.ImportFileFilter;
+import eng.enc.ScoreIO;
 import eng.scr.Score;
 import eng.seq.MidiListings;
 import sys.Filename;
-import tpf.dat.ImportFileFilter;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 
 public abstract class TagImportDialog extends ImportDialog {
@@ -23,7 +24,7 @@ public abstract class TagImportDialog extends ImportDialog {
       // ---
       Score score = ScoreIO.read(encoding, file);
       CreateDialog createDialog = new CreateDialog("Import to ...");
-      createDialog.setTitle(ScoreIO.reduce(new Filename(file).title()), true);
+      createDialog.setTitle(FriendlyFormat.reduce(new Filename(file).title()), true);
       createDialog.setVoices(score.voices(), false);
       if (createDialog.showBlocking()) {
         Tag tag = createDialog.touchScore(score);

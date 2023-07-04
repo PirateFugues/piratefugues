@@ -12,8 +12,8 @@ import tpf.dat.BaseMusedataVisitor;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;
 import tpf.dat.Musedatas;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 
 /** Bach_Cantatas
  * Bach_Motets
@@ -86,7 +86,7 @@ class DatabaseCheck extends BaseMusedataVisitor {
         try {
           System.out.println(tag + " <---");
           // Score myScore =
-          ScoreIO.read(tag);
+          TagIO.read(tag);
         } catch (Exception exception) {
           exception.printStackTrace();
           flag = false;

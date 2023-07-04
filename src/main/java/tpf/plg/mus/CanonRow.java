@@ -10,8 +10,8 @@ import javax.swing.JPanel;
 
 import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.awt.LazyMouseListener;
+import ch.alpine.bridge.lang.FriendlyFormat;
 import ch.alpine.bridge.swing.SpinnerLabel;
-import tpf.dat.ScoreIO;
 import tpf.dat.can.Canon;
 import tpf.dat.can.CanonMenu;
 import tpf.eng.mod.TagModel;
@@ -90,7 +90,7 @@ class CanonRow extends PanelGrid {
             String string = JOptionPane.showInputDialog(null, stringBuilder.toString(), //
                 value == null || value.isSynthetic ? "new" + (System.currentTimeMillis() / 1000) : value.toString());
             if (string != null) {
-              string = ScoreIO.reduce(string);
+              string = FriendlyFormat.reduce(string);
               Canon canon = new Canon(string);
               canon.musedataSet.clear();
               canon.musedataSet.addAll(scoreModel.musedataSet);

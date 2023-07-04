@@ -39,7 +39,7 @@ import mid.put.rmi.RuntimeMidiPut;
 import sys.gui.WindowAncestor;
 import tmp.Manager;
 import tpf.cfg.LocalStatic;
-import tpf.dat.ScoreIO;
+import tpf.dat.TagIO;
 import tpf.eng.mod.AudioConfiguration;
 import tpf.eng.mod.ScoreModel;
 import tpf.gui.ZoomSpinner;
@@ -168,7 +168,7 @@ public class MatchDialog {
     abstractFrame = null;
     // ---
     MatchItem matchItem = jList.getSelectedValue();
-    Score score = ScoreIO.read(matchItem.tag());
+    Score score = TagIO.read(matchItem.tag());
     scoreModel = new ScoreModel(new Manager(), score, Condition.matcherDefault) {
       @Override
       public void manualClose() {

@@ -11,7 +11,7 @@ import java.awt.image.BufferedImage;
 
 import javax.swing.JPanel;
 
-import ch.alpine.tensor.io.ResourceData;
+import ch.alpine.tensor.ext.ResourceData;
 
 public class DecorativePanel {
   private static final BufferedImage BUFFERED_IMAGE = ResourceData.bufferedImage("/tpf/img/cover/decorative.jpg");

@@ -8,8 +8,8 @@ import tpf.dat.BaseMusedataVisitor;
 import tpf.dat.MusedataIterator;
 import tpf.dat.MusedataVisitor;
 import tpf.dat.Musedatas;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 import tpf.gui.dat.MusedataProgressBar;
 
 class ScoreTextSearch {
@@ -22,7 +22,7 @@ class ScoreTextSearch {
   MusedataVisitor myMusedataVisitor = new BaseMusedataVisitor() {
     @Override
     public void visit(Tag tag) {
-      Score score = ScoreIO.read(tag);
+      Score score = TagIO.read(tag);
       int index = (score.title + score.comment).toLowerCase().indexOf(string);
       if (0 <= index) {
         System.out.println(tag);

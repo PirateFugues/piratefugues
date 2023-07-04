@@ -23,8 +23,8 @@ import tpf.cfg.TpfLocal;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 import tpf.dat.can.Canon;
 import tpf.dat.sum.Overview;
 import tpf.utl.ext.Normalization;
@@ -47,7 +47,7 @@ class ThemeBook extends Overview {
 
   @Override
   public void visit(Tag tag) {
-    Score score = ScoreIO.read(tag);
+    Score score = TagIO.read(tag);
     if (score.isKeyModeValid && score.keyMode().equals(keyMode)) {
       Optional<Integer> myOptional = score.entry();
       if (myOptional.isPresent()) {

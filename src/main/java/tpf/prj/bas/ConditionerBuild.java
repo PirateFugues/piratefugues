@@ -16,8 +16,8 @@ import eng.utl.TpfStatics;
 import sys.mat.IntegerMath;
 import tpf.dat.BaseMusedataVisitor;
 import tpf.dat.Musedata;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 import tpf.eng.sca.Transpose;
 import tpf.eng.sub.ConditionerSubscriber;
 
@@ -53,7 +53,7 @@ public class ConditionerBuild extends BaseMusedataVisitor {
 
   @Override
   public final void visit(Tag tag) {
-    Score score = ScoreIO.read(tag);
+    Score score = TagIO.read(tag);
     /** invalid key modes are deliberately taken into account */
     if (score.isKeyModeValid && !keyModeSet.contains(score.keyMode())) {
       // skip score

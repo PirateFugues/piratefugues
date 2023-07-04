@@ -12,8 +12,8 @@ import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.cfg.TpfLocal;
 import tpf.dat.Musedata;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 import tpf.dat.sum.Overview;
 import tpf.gui.dat.MusedataProgressBar;
 
@@ -33,7 +33,7 @@ class MetaDump extends Overview {
     htmlUtf8.append("<td><small>" + tag.musedata + "</small>");
     htmlUtf8.append("<td><small>" + tag.getEncoding().toString().toLowerCase() + "</small>");
     try {
-      Score myScore = ScoreIO.read(tag);
+      Score myScore = TagIO.read(tag);
       htmlUtf8.append("<td>" + myScore.title);
       htmlUtf8.append("<td>" + myScore.comment);
       htmlUtf8.append("<td>" + myScore.process);

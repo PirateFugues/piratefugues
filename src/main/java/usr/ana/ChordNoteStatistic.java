@@ -36,7 +36,7 @@ import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.cfg.TpfLocal;
 import tpf.dat.Musedata;
-import tpf.dat.ScoreIO;
+import tpf.dat.TagIO;
 import tpf.eng.mod.ScoreChordsExt;
 import tpf.utl.ext.Normalization;
 
@@ -172,7 +172,7 @@ class ChordNoteStatistic {
     ChordNoteStatistic myChordNoteIonian = new ChordNoteStatistic(new SheafFormat(KeySignature.C, KeyMode.Ionian));
     // ChordNoteStatistic myChordNoteAeolian = new ChordNoteStatistic(new SheafFormat(KeySignature.C, KeyMode.Aeolian));
     Musedata.toTagStream(TpfLocal.INSTANCE.composers.fromString("Bach").getList()).forEach(tag -> {
-      Score myScore = ScoreIO.read(tag);
+      Score myScore = TagIO.read(tag);
       if (myScore.isKeyModeValid)
         switch (myScore.keyMode()) {
         case Ionian:
@@ -191,7 +191,7 @@ class ChordNoteStatistic {
   public static File joint() {
     ChordNoteStatistic myChordNoteIonian = new ChordNoteStatistic(new ChromaticFormat(KeySignature.C, new ChromaticAscii()));
     Musedata.toTagStream(TpfLocal.INSTANCE.composers.fromString("Bach").getList()).forEach(tag -> {
-      Score myScore = ScoreIO.read(tag);
+      Score myScore = TagIO.read(tag);
       if (myScore.isKeyModeValid)
         myChordNoteIonian.feed(myScore);
     });

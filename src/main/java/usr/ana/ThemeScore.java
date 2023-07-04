@@ -14,8 +14,8 @@ import eng.enc.utl.ScoreChords;
 import eng.hrm.Theory;
 import eng.scr.Score;
 import eng.tri.Chord;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 import tpf.eng.mod.ScoreChordsExt;
 import tpf.utl.ext.Normalization;
 
@@ -53,7 +53,7 @@ class ThemeScore {
   }
 
   public static void main(String[] args) {
-    Score myScore = ScoreIO.read(Tag.findByTitle("wtc108"));
+    Score myScore = TagIO.read(Tag.findByTitle("wtc108"));
     // System.out.println("ok "+myScore);
     new ThemeScore(myScore, Arrays.asList(0, 2, 5));
   }

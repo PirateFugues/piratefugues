@@ -23,8 +23,8 @@ import mid.Midi;
 import sys.col.Colors;
 import sys.gui.ImageExport;
 import sys.mat.IntRange;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.TagModel;
 import tpf.gui.eng.NoteFlavor;
@@ -135,7 +135,7 @@ class MonoEvolution {
 
   public static void main(String[] args) throws IOException {
     Tag tag = Tag.findByTitle("sin02");
-    MonoEvolution monoEvolution = new MonoEvolution(ScoreIO.read(tag), ScoreIO.read(tag));
+    MonoEvolution monoEvolution = new MonoEvolution(TagIO.read(tag), TagIO.read(tag));
     Score score = monoEvolution.myDst;
     ScoreModel scoreModel = TagModel.create(tag, score, Condition.scoremodelDefault);
     // myScoreModel.myKeyMode = KeyMode.Aeolian;

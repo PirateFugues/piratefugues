@@ -3,8 +3,8 @@ package usr.dat.sum;
 
 import eng.enc.Encoding;
 import tpf.dat.Musedata;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 import tpf.dat.can.Canon;
 
 class FiguredBassBulkTest {
@@ -18,7 +18,7 @@ class FiguredBassBulkTest {
           if (tag.getEncoding().equals(Encoding.STAGE2)) {
             System.out.println(" " + tag);
             try {
-              ScoreIO.read(tag);
+              TagIO.read(tag);
             } catch (Exception exception) {
               exception.printStackTrace();
             }

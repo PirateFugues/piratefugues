@@ -14,8 +14,8 @@ import sys.col.Colors;
 import sys.gui.ImageExport;
 import sys.mat.IntRange;
 import tmp.Manager;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 import tpf.eng.mod.ScoreModel;
 import tpf.gui.eng.NoteFlavor;
 import tpf.gui.win.AbstractFrame;
@@ -34,7 +34,7 @@ enum PitchNeutralizeDemo {
   ;
   public static void main(String[] args) {
     Tag tag = Tag.findByTitle("bwv0846_2");
-    Score myScore = ChordScoreEmit.neutralize(ScoreIO.read(tag), PianoteqPreset.getInstance().createChordScore(), 64);
+    Score myScore = ChordScoreEmit.neutralize(TagIO.read(tag), PianoteqPreset.getInstance().createChordScore(), 64);
     ScoreModel myScoreModel = new ScoreModel(new Manager(), myScore, Condition.scoremodelDefault);
     // myScoreModel.myKeyMode = KeyMode.Ionian;
     myScoreModel.setBlank(8);

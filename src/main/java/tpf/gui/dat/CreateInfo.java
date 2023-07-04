@@ -6,10 +6,10 @@ import java.text.DateFormat;
 import java.util.Date;
 import java.util.Locale;
 
+import ch.alpine.bridge.lang.FriendlyFormat;
 import eng.enc.Encoding;
 import eng.scr.Score;
 import tpf.dat.Musedata;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
 
 class CreateInfo {
@@ -19,7 +19,7 @@ class CreateInfo {
 
   CreateInfo(Musedata musedata, String string, int voices) {
     this.musedata = musedata;
-    this.title = ScoreIO.reduce(string);
+    this.title = FriendlyFormat.reduce(string);
     this.voices = voices;
   }
 

@@ -16,13 +16,14 @@ import java.util.stream.Stream;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import eng.enc.Encoding;
+import eng.enc.ScoreIO;
 import eng.enc.api.ExportOptions;
 import eng.scr.Score;
 import sys.dat.CharsetGerman;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 
 class DigitalMusedata {
   public static final File ROOT_schemelli = new File("/media/datahaki/data/djtascha_de", "schemellis-gesangbuch");
@@ -52,7 +53,7 @@ class DigitalMusedata {
     Map<Tag, Score> myMap = new LinkedHashMap<>();
     for (Tag tag : myTags) {
       dumpMxl(tag);
-      myMap.put(tag, ScoreIO.read(tag));
+      myMap.put(tag, TagIO.read(tag));
     }
     List<String> myMp3s = myMp3Function.apply(myPrefix);
     // ---
@@ -175,7 +176,7 @@ class DigitalMusedata {
   }
 
   private static void dumpMxl(Tag tag) {
-    Score score = ScoreIO.read(tag);
+    Score score = TagIO.read(tag);
     File myDir = new File(ROOT, "mxl");
     File myFile = new File(myDir, tag.title + ".mxl");
     if (!myFile.exists()) {

@@ -17,8 +17,8 @@ import java.util.Map;
 import ch.alpine.bridge.awt.RenderQuality;
 import eng.scr.Score;
 import sys.gui.ImageExport;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 import tpf.gui.ttf.LyricsFont;
 import tpf.gui.ttf.LyricsFonts;
 
@@ -79,7 +79,7 @@ class SchemelliHeader {
       final File sub = new File(SchemelliHtml.root, "header2");
       StringBuilder myStringBuilder = new StringBuilder();
       for (Tag tag : myList) {
-        Score score = ScoreIO.read(tag);
+        Score score = TagIO.read(tag);
         BufferedImage myBufferedImage = mySchemelliHeader.produce(score.title);
         File myFile = new File(sub, tag.title + ".png");
         ImageExport.of(myFile, myBufferedImage);

@@ -5,8 +5,8 @@ import eng.ScoreEntry;
 import eng.scr.Score;
 import sys.mat.IntRange;
 import tpf.dat.BaseMusedataVisitor;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 import tpf.eng.mod.ScoreModel;
 import tpf.plg.Plugin;
 
@@ -42,7 +42,7 @@ public abstract class ItemMatcher extends BaseMusedataVisitor {
 
   @Override
   public final void visit(Tag tag) {
-    Score score = ScoreIO.read(tag);
+    Score score = TagIO.read(tag);
     this.tag = tag;
     fused = true;
     if (isBelowLimit())

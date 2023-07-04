@@ -21,8 +21,8 @@ import tmp.ManagerOp;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Exports;
 import tpf.dat.Musedata;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 import tpf.dat.can.Canon;
 import tpf.gui.row.NumberRow;
 import tpf.prj.bas.Condition;
@@ -49,7 +49,7 @@ class SchemelliHtml {
     final List<Tag> list = musedata.getTagList();
     {
       for (Tag tag : list)
-        navigableMap.put(tag, ScoreIO.read(tag));
+        navigableMap.put(tag, TagIO.read(tag));
     }
     try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(root, "menu.htm"))) {
       htmlUtf8.append("<body background='images/decorative.jpg'>\n");

@@ -11,8 +11,8 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
+import ch.alpine.bridge.lang.FriendlyFormat;
 import eng.gui.ComponentFactory;
-import tpf.dat.ScoreIO;
 import tpf.eng.mod.DisplayConfiguration;
 import tpf.eng.mod.ScoreModel;
 import tpf.gui.DesignTheme;
@@ -61,7 +61,7 @@ public class ThemesGrid extends PanelGrid {
               "new" + (System.currentTimeMillis() / 1000) : designTheme_selected.string;
           String string = JOptionPane.showInputDialog(null, "Title of theme:\n" + designTheme.toGuiString(), myDefault);
           if (string != null) {
-            string = ScoreIO.reduce(string);
+            string = FriendlyFormat.reduce(string);
             designTheme.string = string;
             DesignThemes.write(designTheme);
           }

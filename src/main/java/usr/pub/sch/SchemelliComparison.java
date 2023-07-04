@@ -9,8 +9,8 @@ import sys.mat.IntRange;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 
 public class SchemelliComparison {
   final Musedata r1 = Musedatas.of("Bach_SchemellisSongs");
@@ -29,8 +29,8 @@ public class SchemelliComparison {
         System.out.println(t1 + " " + t2);
         myHtmlUtf8.append("<tr><td>" + bwv + "\n");
         {
-          Score s1 = ScoreIO.read(t1);
-          Score s2 = ScoreIO.read(t2);
+          Score s1 = TagIO.read(t1);
+          Score s2 = TagIO.read(t2);
           if (s1.keySignature != s2.keySignature) {
             myHtmlUtf8.append("<td>" + s1.keySignature);
             myHtmlUtf8.append("<td>" + s2.keySignature);
@@ -49,7 +49,7 @@ public class SchemelliComparison {
           } else
             myHtmlUtf8.append("<td><td>");
           if (t3 != null) {
-            Score s3 = ScoreIO.read(t3);
+            Score s3 = TagIO.read(t3);
             if (s1.keySignature != s3.keySignature)
               myHtmlUtf8.append("<td>" + s3.keySignature);
             else

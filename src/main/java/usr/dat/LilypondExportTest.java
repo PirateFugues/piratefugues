@@ -12,14 +12,14 @@ import eng.scr.Score;
 import sys.DesktopHelper;
 import tpf.cfg.Local;
 import tpf.dat.Musedatas;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 import tpf.utl.ext.Lilypond;
 
 public class LilypondExportTest {
   public static void main(String[] args) {
     Tag tag = Tag.from(Musedatas.of("Schemelli_PianoEdition"), "sch0499");
-    Score score = ScoreIO.read(tag);
+    Score score = TagIO.read(tag);
     {
       ExportOptions myExportOptions = ExportOptions.natural(score);
       File myLyFile = new File( //

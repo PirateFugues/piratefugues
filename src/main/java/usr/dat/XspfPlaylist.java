@@ -15,8 +15,8 @@ import javax.swing.ImageIcon;
 import eng.gui.ComponentFactory;
 import eng.scr.Score;
 import tpf.cfg.GlobalSwitch;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 import tpf.dat.sum.Overview;
 
 public abstract class XspfPlaylist extends Overview {
@@ -46,7 +46,7 @@ public abstract class XspfPlaylist extends Overview {
 
   @Override
   public void visit(Tag tag) {
-    Score score = ScoreIO.read(tag);
+    Score score = TagIO.read(tag);
     if (score != null) {
       writeln("<track>");
       writeln(" <location>" + location(tag) + "/" + tag.title + appendix() + ".mp3</location>");

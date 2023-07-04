@@ -17,8 +17,8 @@ import eng.scr.Score;
 import sys.mat.IntRange;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 import tpf.dat.can.Canon;
 import tpf.dat.can.CanonBuilder;
 import tpf.dat.sum.OverviewHtml;
@@ -60,7 +60,7 @@ public class BwvIndexOverview extends OverviewHtml {
             append("<td>" + tag.title.substring(7));
             append("<td>" + tag.getEncoding());
             try {
-              Score myScore = ScoreIO.read(tag);
+              Score myScore = TagIO.read(tag);
               append("<td>" + myScore.comment);
               append("<td>" + myScore.title);
             } catch (Exception exception) {

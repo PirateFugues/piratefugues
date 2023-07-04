@@ -7,8 +7,8 @@ import sys.Filename;
 import tpf.cfg.TpfLocal;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 
 /** Careful! this renames files/folders */
 /* package */ enum Stage2Repair {
@@ -21,7 +21,7 @@ import tpf.dat.Tag;
         System.out.println(tag);
         try {
           // Score myScore =
-          ScoreIO.read(tag);
+          TagIO.read(tag);
         } catch (Exception exception) {
           System.out.println(tag.file);
           Filename filename = new Filename(tag.file);

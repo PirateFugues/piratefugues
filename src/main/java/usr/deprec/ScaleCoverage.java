@@ -17,7 +17,7 @@ import eng.hrm.ScaleEmitter;
 import eng.scr.Score;
 import eng.utl.ScoreOps;
 import tpf.dat.Musedatas;
-import tpf.dat.ScoreIO;
+import tpf.dat.TagIO;
 import tpf.eng.mod.AmbienceScaleEmitter;
 
 @Deprecated
@@ -61,7 +61,7 @@ class ScaleCoverage implements Serializable {
 
   public static void main(String[] args) {
     Musedatas.of("Bach_WellTemperedClavier1").getTagStream().forEach(tag -> {
-      Score score = ScoreIO.read(tag);
+      Score score = TagIO.read(tag);
       System.out.println(score.keySignature + " --- " + tag);
       for (KeySignature keySignature : KeySignature.values()) {
         ScaleCoverage myScaleCoverage = new ScaleCoverage(new AmbienceScaleEmitter(keySignature.diatonicScale()));

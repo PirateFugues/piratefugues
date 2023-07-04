@@ -7,13 +7,13 @@ import org.junit.jupiter.api.Test;
 import eng.Torrent;
 import eng.scr.Repertoire;
 import eng.scr.Score;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 
 class RepertoireTest {
   @Test
   void test() {
-    Score score = ScoreIO.read(Tag.findByTitle("scoremotif"));
+    Score score = TagIO.read(Tag.findByTitle("scoremotif"));
     Repertoire repertoire = score.getRepertoire();
     repertoire.print();
     repertoire.factor(score.voices.get(0));

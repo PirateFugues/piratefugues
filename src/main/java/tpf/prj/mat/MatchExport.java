@@ -5,6 +5,7 @@ import java.io.File;
 
 import javax.swing.JOptionPane;
 
+import ch.alpine.bridge.lang.FriendlyFormat;
 import eng.enc.api.ExportOptions;
 import eng.enc.ly.LilypondHeader;
 import eng.enc.ly.LilypondScore;
@@ -13,7 +14,7 @@ import eng.scr.Score;
 import eng.utl.ScoreOps;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
-import tpf.dat.ScoreIO;
+import tpf.dat.TagIO;
 
 /* package */ enum MatchExport {
   ;
@@ -21,15 +22,15 @@ import tpf.dat.ScoreIO;
     String myTitle = matchList.getTitle();
     int index = myTitle.indexOf(' ');
     String myName = index < 0 ? myTitle : myTitle.substring(0, index) + "_" + myTitle.substring(index + 1);
-    String myString = JOptionPane.showInputDialog(null, "Title of book", ScoreIO.reduce(myName));
+    String myString = JOptionPane.showInputDialog(null, "Title of book", FriendlyFormat.reduce(myName));
     if (myString != null) {
-      myString = ScoreIO.reduce(myString);
+      myString = FriendlyFormat.reduce(myString);
       if (!myString.isEmpty()) {
         LilypondHeader myLilypondHeader = new LilypondHeader();
         myLilypondHeader.title = myTitle;
         LilypondWriter lilypondWriter = new LilypondWriter(myLilypondHeader);
         for (MatchItem matchItem : matchList.collection) {
-          Score myInput = ScoreIO.read(matchItem.tag());
+          Score myInput = TagIO.read(matchItem.tag());
           myInput.appendText(matchItem.ticksRange().min(), "[", false);
           myInput.appendText(matchItem.scoreEntry().ticks(), "*", false);
           myInput.appendText(matchItem.ticksRange().max() - 1, "]", false);

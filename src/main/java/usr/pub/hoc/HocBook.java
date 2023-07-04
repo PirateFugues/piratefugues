@@ -20,8 +20,8 @@ import eng.scr.Score;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 
 /** \change Staff = "s2"
  * \stemUp
@@ -40,7 +40,7 @@ class HocBook {
         // "484",
         "443"));
     for (Tag tag : myMusedata.getTagList()) {
-      Score myScore = ScoreIO.read(tag);
+      Score myScore = TagIO.read(tag);
       // ---
       // if (threeLiner.contains(myScore.comment.substring(4, 7))) {
       // System.out.println("delete chords of " + myScore.comment);

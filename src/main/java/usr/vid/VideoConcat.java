@@ -6,12 +6,13 @@ import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 
+import eng.enc.ScoreIO;
 import eng.scr.Score;
 import sys.io.FileUtils;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 
 enum VideoConcat {
   ;
@@ -44,8 +45,8 @@ enum VideoConcat {
     Tag tag1 = Tag.findByTitle(myTitle + "b");
     System.out.println(tag0);
     System.out.println(tag1);
-    Score score = ScoreIO.read(tag0);
-    score.appendScore(ScoreIO.read(tag1));
+    Score score = TagIO.read(tag0);
+    score.appendScore(TagIO.read(tag1));
     Musedata musedata = Musedatas.of("user_SchemellisStage");
     System.out.println(musedata);
     ScoreIO.write(new File(musedata.directory, myTitle + "c.nvm"), score);

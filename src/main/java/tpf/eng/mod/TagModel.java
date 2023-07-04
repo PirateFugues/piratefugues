@@ -19,8 +19,8 @@ import tmp.Manager;
 import tpf.HcSvntDracones;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 import tpf.eng.sub.SaveSubscriber;
 import tpf.eng.sub.SubscriberList;
 import tpf.gui.dat.CreateDialog;
@@ -202,7 +202,7 @@ public abstract class TagModel extends ScoreModel {
 
   protected void reinvoke() {
     try {
-      HcSvntDracones.standardFrames(TagModel.create(sourceTag, ScoreIO.read(sourceTag), conditionMap.keySet()));
+      HcSvntDracones.standardFrames(TagModel.create(sourceTag, TagIO.read(sourceTag), conditionMap.keySet()));
     } catch (IOException e) {
       e.printStackTrace();
     }

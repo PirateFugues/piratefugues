@@ -6,12 +6,13 @@ import java.util.Map.Entry;
 
 import eng.Joint;
 import eng.ScoreArray;
+import eng.enc.ScoreIO;
 import eng.jnt.ScoreJoint;
 import eng.jnt.ScoreJoint1;
 import eng.scr.Score;
 import eng.utl.ScoreOps;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 import tpf.gui.MeasureCounter;
 
 class ScoreDifference {
@@ -33,7 +34,7 @@ class ScoreDifference {
   }
 
   public static void main(String[] args) {
-    Score myScoreA = ScoreIO.read(Tag.findByTitle("men35_1a"));
+    Score myScoreA = TagIO.read(Tag.findByTitle("men35_1a"));
     Score myScoreB = ScoreIO.read(new File("men35_1a_mmedit.mxl"));
     new ScoreDifference(myScoreA, myScoreB);
   }

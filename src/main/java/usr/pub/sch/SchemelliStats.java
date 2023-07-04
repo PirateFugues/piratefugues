@@ -27,8 +27,8 @@ import tmp.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 import tpf.dat.can.Canon;
 import tpf.eng.mod.ScoreModel;
 import tpf.prj.JointProjection;
@@ -101,7 +101,7 @@ class SchemelliStats {
   void hasAcciaccatura() {
     final List<Tag> myList = smellis.getTagList();
     for (Tag tag : myList) {
-      Score score = ScoreIO.read(tag);
+      Score score = TagIO.read(tag);
       for (Voice myVoice : score.voices) {
         if (myVoice.shake.values().contains(Ornament.DownAcciaccatura) || //
             myVoice.shake.values().contains(Ornament.UpAcciaccatura)) {
@@ -114,7 +114,7 @@ class SchemelliStats {
   static void handling() {
     final List<Tag> myList = smellis.getTagList();
     for (Tag tag : myList) {
-      Score score = ScoreIO.read(tag);
+      Score score = TagIO.read(tag);
       BooleanProjection myBooleanProjection = (BooleanProjection) Condition.Handling.getProjection();
       ScoreImages myScoreImages = ScoreImages.create(score, ScoreOps.create(score), 0);
       myBooleanProjection.update(myScoreImages);
@@ -132,7 +132,7 @@ class SchemelliStats {
     SchemelliStats mySchemelliStats = new SchemelliStats(keySignature, myCanon);
     final List<Tag> myList = smellis.getTagList();
     for (Tag tag : myList) {
-      Score score = ScoreIO.read(tag);
+      Score score = TagIO.read(tag);
       if (score.keySignature == mySchemelliStats.keySignature)
         mySchemelliStats.feed(tag, score);
     }

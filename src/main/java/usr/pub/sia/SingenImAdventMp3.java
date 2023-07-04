@@ -3,6 +3,7 @@ package usr.pub.sia;
 
 import java.io.File;
 
+import ch.alpine.bridge.lang.FriendlyFormat;
 import ch.alpine.tensor.ext.FileNameJoin;
 import eng.enc.Encoding;
 import eng.scr.Score;
@@ -11,8 +12,8 @@ import sys.io.FileUtils;
 import tpf.dat.Exports;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 
 enum SingenImAdventMp3 {
   ;
@@ -21,8 +22,8 @@ enum SingenImAdventMp3 {
   public static void mp3Copy(Tag tag) {
     File myDir = Exports.getFormatFile(Encoding.MIDI, tag.title);
     File mySrc = new File(myDir, tag.title + ".mp3");
-    Score myScore = ScoreIO.read(tag);
-    final String title = tag.title.substring(5) + "-" + ScoreIO.reduce(CharsetGerman.to7bit(myScore.title.replace(' ', '_')));
+    Score myScore = TagIO.read(tag);
+    final String title = tag.title.substring(5) + "-" + FriendlyFormat.reduce(CharsetGerman.to7bit(myScore.title.replace(' ', '_')));
     File myDst = FileNameJoin.of(root, "mp3", title + ".mp3");
     try {
       boolean write = FileUtils.copyFileIfDifferent(mySrc, myDst);
@@ -34,9 +35,9 @@ enum SingenImAdventMp3 {
   }
 
   public static void trDump(Tag tag) {
-    Score myScore = ScoreIO.read(tag);
+    Score myScore = TagIO.read(tag);
     System.out.print("<tr>");
-    final String title = tag.title.substring(5) + "-" + ScoreIO.reduce(CharsetGerman.to7bit(myScore.title.replace(' ', '_')));
+    final String title = tag.title.substring(5) + "-" + FriendlyFormat.reduce(CharsetGerman.to7bit(myScore.title.replace(' ', '_')));
     System.out.print("<td><a href='mp3/" + title + ".mp3'>mp3</a>");
     System.out.print("<td>" + tag.title.substring(5));
     System.out.print("<td>" + CharsetGerman.toHtml(myScore.title));

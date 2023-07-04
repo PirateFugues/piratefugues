@@ -21,8 +21,8 @@ import sys.mat.IntRange;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;
 import tpf.dat.Musedatas;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 import tpf.dat.can.Canon;
 import tpf.dat.sum.OverviewHtml;
 import tpf.gui.dat.MusedataProgressBar;
@@ -41,7 +41,7 @@ public class ResourceOverview extends OverviewHtml {
 
   @Override
   public void visit(Tag tag) {
-    Score score = ScoreIO.read(tag);
+    Score score = TagIO.read(tag);
     appendln("<h2>" + score.title + "</h2>");
     appendln("<table border=0><tr>");
     appendln("<th>" + tag.title);

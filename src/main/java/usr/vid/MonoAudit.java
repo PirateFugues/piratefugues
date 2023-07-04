@@ -14,8 +14,8 @@ import eng.Torrent;
 import eng.Voice;
 import eng.scr.Score;
 import mid.Midi;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 import tpf.utl.lin.Bridge;
 import tpf.utl.lin.Bridges;
 import tpf.utl.lin.IvoryProgression;
@@ -91,7 +91,7 @@ enum MonoAudit {
   }
 
   public static void main(String[] args) {
-    Score myScore = ScoreIO.read(Tag.findByTitle("sin02"));
+    Score myScore = TagIO.read(Tag.findByTitle("sin02"));
     myScore.bpm = SI.PER_MINUTE.quantity(144);
     MonoAudit.of(myScore);
     // ScoreModel myScoreModel = new ScoreModel(myScore, Condition.scoremodel_default);

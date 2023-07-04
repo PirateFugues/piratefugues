@@ -10,12 +10,12 @@ import javax.swing.JComponent;
 import javax.swing.JFileChooser;
 import javax.swing.JTextArea;
 
+import eng.enc.ImportFileFilter;
+import eng.enc.ScoreIO;
 import eng.scr.Score;
 import sys.col.Colors;
 import tmp.Manager;
 import tpf.cfg.LocalStatic;
-import tpf.dat.ImportFileFilter;
-import tpf.dat.ScoreIO;
 
 class DialogFileFilter extends ImportFileFilter {
   @Override

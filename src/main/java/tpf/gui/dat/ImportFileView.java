@@ -6,7 +6,7 @@ import java.io.File;
 import javax.swing.Icon;
 import javax.swing.filechooser.FileView;
 
-import tpf.dat.ImportFileFilter;
+import eng.enc.ImportFileFilter;
 
 public class ImportFileView extends FileView {
   @Override

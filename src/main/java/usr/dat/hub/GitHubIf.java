@@ -3,11 +3,12 @@ package usr.dat.hub;
 import java.io.File;
 
 import eng.enc.Encoding;
+import eng.enc.ScoreIO;
 import eng.scr.Score;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 
 public class GitHubIf {
   public static File dest = new File("/home/datahaki/Documents/tpf-database");
@@ -23,7 +24,7 @@ public class GitHubIf {
     File directory = new File(dest, musedata.get1stPart() + "/" + musedata.get2ndPart());
     directory.mkdirs();
     for (Tag tag : musedata.getTagList()) {
-      Score score = ScoreIO.read(tag);
+      Score score = TagIO.read(tag);
       ScoreIO.write(Encoding.NATIVE, directory, tag.title, score, null);
     }
   }

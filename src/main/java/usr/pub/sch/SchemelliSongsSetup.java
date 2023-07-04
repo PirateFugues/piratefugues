@@ -8,14 +8,15 @@ import java.util.TreeMap;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import eng.Voice;
+import eng.enc.ScoreIO;
 import eng.lyr.LyricsFormatter;
 import eng.scr.Score;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 
 class SchemelliSongsSetup {
   final Musedata myDest = Musedatas.of("User_SchemellisSongs"); // Misc_SchemellisSongs
@@ -29,7 +30,7 @@ class SchemelliSongsSetup {
   public void keyWritesValue() {
     for (Entry<Tag, Tag> myEntry : myMap.entrySet()) {
       Tag key = myEntry.getKey();
-      final Score scoreA = ScoreIO.read(myEntry.getKey());
+      final Score scoreA = TagIO.read(myEntry.getKey());
       if (myEntry.getValue() == null) {
         scoreA.voices.add(1, new Voice());
         scoreA.voices.add(1, new Voice());
@@ -37,7 +38,7 @@ class SchemelliSongsSetup {
       } //
       else {
         Tag tag = myEntry.getValue();
-        Score scoreB = ScoreIO.read(tag);
+        Score scoreB = TagIO.read(tag);
         scoreB.title = scoreA.title;
         scoreB.setKeyMode(scoreA.keyMode());
         boolean eqlen = scoreA.ticks() == scoreB.ticks();
@@ -60,11 +61,11 @@ class SchemelliSongsSetup {
     try (HtmlUtf8 myHtmlUtf8 = HtmlUtf8.page(new File(root, "index.htm"))) {
       myHtmlUtf8.append("<table>");
       for (Entry<Tag, Tag> myEntry : myMap.entrySet()) {
-        Score myScoreA = ScoreIO.read(myEntry.getKey());
+        Score myScoreA = TagIO.read(myEntry.getKey());
         myHtmlUtf8.append("<tr>");
         myHtmlUtf8.append("<td>" + myEntry.getKey().title);
         if (myEntry.getValue() != null) {
-          Score myScoreB = ScoreIO.read(myEntry.getValue());
+          Score myScoreB = TagIO.read(myEntry.getValue());
           myHtmlUtf8.append("<td>" + myScoreA.title + "<br/>" + myScoreB.title);
           myHtmlUtf8.append("<td>" + myScoreA.comment + "<br/>" + myScoreB.comment);
           myHtmlUtf8.append("<td>" + myScoreA.voices() + "<br/>" + myScoreB.voices());

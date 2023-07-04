@@ -7,8 +7,8 @@ import ch.alpine.bridge.io.HtmlUtf8;
 import eng.scr.Score;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 import tpf.dat.sum.Overview;
 
 // intention is to make musical dictionary: which words occur on which "chords"
@@ -23,7 +23,7 @@ class WordHarmony extends Overview {
 
   @Override
   public void visit(Tag tag) {
-    Score myScore = ScoreIO.read(tag);
+    Score myScore = TagIO.read(tag);
     if (!myScore.text.isEmpty()) {
       // text might contain HTML control characters!
       myHtmlUtf8.append("<tr><td>" + tag + "<td>" + myScore.text + "</tr>\n");

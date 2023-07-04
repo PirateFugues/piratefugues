@@ -30,8 +30,8 @@ import tpf.cfg.GlobalSwitch;
 import tpf.dat.Composer;
 import tpf.dat.KeyModeDatabase;
 import tpf.dat.Musedata;
-import tpf.dat.ScoreIO;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 import tpf.dat.TempoDatabase;
 import tpf.eng.mod.GitTagModels;
 import tpf.eng.mod.TagModel;
@@ -148,7 +148,7 @@ public class TagSelectorMenu extends StandardMenu {
         jMenuItem.setIcon(tag.getEncoding().imageIcon);
         new Thread(() -> {
           try {
-            Score score = ScoreIO.read(tag);
+            Score score = TagIO.read(tag);
             if (myBoolean) {
               StringBuilder stringBuilder = new StringBuilder();
               stringBuilder.append(score.title);
