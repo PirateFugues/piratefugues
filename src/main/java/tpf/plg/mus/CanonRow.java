@@ -90,7 +90,7 @@ class CanonRow extends PanelGrid {
             String string = JOptionPane.showInputDialog(null, stringBuilder.toString(), //
                 value == null || value.isSynthetic ? "new" + (System.currentTimeMillis() / 1000) : value.toString());
             if (string != null) {
-              string = FriendlyFormat.reduce(string);
+              string = FriendlyFormat.safeFileTitle(string);
               Canon canon = new Canon(string);
               canon.musedataSet.clear();
               canon.musedataSet.addAll(scoreModel.musedataSet);

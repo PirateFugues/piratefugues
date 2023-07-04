@@ -19,7 +19,7 @@ class CreateInfo {
 
   CreateInfo(Musedata musedata, String string, int voices) {
     this.musedata = musedata;
-    this.title = FriendlyFormat.reduce(string);
+    this.title = FriendlyFormat.safeFileTitle(string);
     this.voices = voices;
   }
 

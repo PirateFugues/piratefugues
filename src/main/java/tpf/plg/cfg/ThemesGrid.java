@@ -61,7 +61,7 @@ public class ThemesGrid extends PanelGrid {
               "new" + (System.currentTimeMillis() / 1000) : designTheme_selected.string;
           String string = JOptionPane.showInputDialog(null, "Title of theme:\n" + designTheme.toGuiString(), myDefault);
           if (string != null) {
-            string = FriendlyFormat.reduce(string);
+            string = FriendlyFormat.safeFileTitle(string);
             designTheme.string = string;
             DesignThemes.write(designTheme);
           }

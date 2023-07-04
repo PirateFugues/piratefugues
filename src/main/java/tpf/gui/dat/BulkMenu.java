@@ -134,7 +134,7 @@ public class BulkMenu {
       ExportOptionsDialog exportOptionsDialog = new ExportOptionsDialog( //
           exportOptions, Encoding.LILYPOND.getExportParams(), "layout of scores in book");
       if (exportOptionsDialog.accepted) {
-        final File file = new File(LocalStatic.getExportBranch("books"), FriendlyFormat.reduce(string) + ".ly");
+        final File file = new File(LocalStatic.getExportBranch("books"), FriendlyFormat.safeFileTitle(string) + ".ly");
         manager.setProperty("LilypondBook.Title", string);
         manager.manifest();
         try {

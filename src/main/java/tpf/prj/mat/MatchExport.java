@@ -22,9 +22,9 @@ import tpf.dat.TagIO;
     String myTitle = matchList.getTitle();
     int index = myTitle.indexOf(' ');
     String myName = index < 0 ? myTitle : myTitle.substring(0, index) + "_" + myTitle.substring(index + 1);
-    String myString = JOptionPane.showInputDialog(null, "Title of book", FriendlyFormat.reduce(myName));
+    String myString = JOptionPane.showInputDialog(null, "Title of book", FriendlyFormat.safeFileTitle(myName));
     if (myString != null) {
-      myString = FriendlyFormat.reduce(myString);
+      myString = FriendlyFormat.safeFileTitle(myString);
       if (!myString.isEmpty()) {
         LilypondHeader myLilypondHeader = new LilypondHeader();
         myLilypondHeader.title = myTitle;

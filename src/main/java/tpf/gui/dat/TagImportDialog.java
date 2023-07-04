@@ -24,7 +24,7 @@ public abstract class TagImportDialog extends ImportDialog {
       // ---
       Score score = ScoreIO.read(encoding, file);
       CreateDialog createDialog = new CreateDialog("Import to ...");
-      createDialog.setTitle(FriendlyFormat.reduce(new Filename(file).title()), true);
+      createDialog.setTitle(FriendlyFormat.safeFileTitle(new Filename(file).title()), true);
       createDialog.setVoices(score.voices(), false);
       if (createDialog.showBlocking()) {
         Tag tag = createDialog.touchScore(score);
