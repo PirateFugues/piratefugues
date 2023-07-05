@@ -9,6 +9,7 @@ import java.util.Set;
 
 import javax.swing.ImageIcon;
 
+import ch.alpine.bridge.lang.FriendlyFormat;
 import eng.Voice;
 import eng.enc.Encoding;
 import eng.enc.api.ExportOptions;
@@ -16,7 +17,6 @@ import eng.enc.mid.MidiFormat;
 import eng.gui.ComponentFactory;
 import eng.lyr.LyricsFormatter;
 import eng.scr.Score;
-import sys.io.XmlWriter;
 import sys.mat.IntRange;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;
@@ -89,7 +89,7 @@ public class ResourceOverview extends OverviewHtml {
     for (int pass : IntRange.positive(myLyricsFormatter.max_pass)) {
       appendln("<p>");
       // appendln("<b>" + pass + "</b> ");
-      myLyricsFormatter.getStream(pass).forEach(ls -> appendln(XmlWriter.convertChars(ls.string)));
+      myLyricsFormatter.getStream(pass).forEach(ls -> appendln(FriendlyFormat.convertChars(ls.string)));
       appendln("</p>");
     }
   }

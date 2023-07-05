@@ -7,11 +7,11 @@ import java.util.NavigableMap;
 
 import javax.swing.ImageIcon;
 
+import ch.alpine.bridge.lang.FriendlyFormat;
 import eng.Voice;
 import eng.gui.ComponentFactory;
 import eng.lyr.LyricsFormatter;
 import eng.scr.Score;
-import sys.io.XmlWriter;
 import sys.mat.IntRange;
 import tpf.dat.MusedataIterator;
 import tpf.dat.Musedatas;
@@ -35,7 +35,7 @@ public class LyricsOverview extends CommonOverviewHtml {
     for (int pass : IntRange.positive(myLyricsFormatter.max_pass)) {
       appendln("<p>");
       appendln("<b>" + pass + "</b> ");
-      myLyricsFormatter.getStream(pass).forEach(myLyricString -> appendln(XmlWriter.convertChars(myLyricString.string)));
+      myLyricsFormatter.getStream(pass).forEach(myLyricString -> appendln(FriendlyFormat.convertChars(myLyricString.string)));
       appendln("</p>");
     }
   }

@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.io.File;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -50,7 +49,6 @@ class TagIOTest {
   }
 
   @Test
-  @Disabled // FIXME
   void testMidi() {
     Tag tag = Tag.findByTitle("bwv1006_6");
     Score score = TagIO.read(tag);
