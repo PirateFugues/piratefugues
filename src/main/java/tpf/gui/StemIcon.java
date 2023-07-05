@@ -15,6 +15,6 @@ public enum StemIcon {
   public static final Map<Stem, ImageIcon> MAP = Stream.of(Stem.values()) //
       .collect(Collectors.toMap( //
           k -> k, //
-          k -> ComponentFactory.getIcon("/tpf/img/stem/icon.arr." + k.toString().toLowerCase() + ".gif"), //
+          k -> ComponentFactory.getIcon("stem/icon.arr." + k.toString().toLowerCase() + ".gif"), //
           MergeIllegal.operator(), () -> new EnumMap<>(Stem.class)));
 }

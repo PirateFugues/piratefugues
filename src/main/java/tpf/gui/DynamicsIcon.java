@@ -23,7 +23,7 @@ public class DynamicsIcon {
   public final BufferedImage faintIcon;
 
   public DynamicsIcon(Dynamics dynamics) {
-    imageIcon = ComponentFactory.getIcon("/tpf/img/dynamics/icon." + dynamics.name() + ".png");
+    imageIcon = ComponentFactory.getIcon("dynamics/icon." + dynamics.name() + ".png");
     lightIcon = ImageConvert.reduceIntensity(imageIcon.getImage(), 0.7);
     faintIcon = ImageConvert.reduceIntensity(imageIcon.getImage(), 0.25);
   }

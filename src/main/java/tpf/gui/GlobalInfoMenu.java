@@ -55,12 +55,6 @@ public class GlobalInfoMenu extends StandardMenu {
       DialogFieldsEditor.show(jPopupMenu, GlobalSwitch.GLOBAL, null, false, LocalStatic.resourceLocator()::trySave));
       jPopupMenu.add(jMenuItem);
     }
-    {
-      JMenuItem jMenuItem = new JMenuItem("global switches", ComponentFactory.getIcon("icon.cogs.png"));
-      jMenuItem.addActionListener(actionEvent -> //
-      DialogFieldsEditor.show(jPopupMenu, GlobalSwitch.GLOBAL, null, false, LocalStatic.resourceLocator()::trySave));
-      jPopupMenu.add(jMenuItem);
-    }
     jPopupMenu.addSeparator();
     {
       JMenuItem jMenuItem = new JMenuItem("browse " + ThePirateFugues.class.getSimpleName() + " website", //

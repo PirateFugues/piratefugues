@@ -24,8 +24,7 @@ public class GlobalSwitch {
   public File lilypond;
   public File pianoteq;
   public File lame;
-// ---
-  
+  // ---
   @FieldLabel("hide splash screen at startup")
   public Boolean showSplashScreen = true;
   @FieldLabel("main window always on top of desktop")
@@ -49,8 +48,8 @@ public class GlobalSwitch {
   public Boolean incompleteFonts = false;
   @FieldLabel("don't use git repository; don't keep undo history")
   public Boolean disableGitUsage = false;
-  @FieldLabel("visualize more data structures, and route through extra checks for validation")
-  public Boolean debugFeaturesOn = false;
+  @FieldLabel("debug features")
+  public Boolean debugFeaturesOn = false; // visualize more data structures, and route through extra checks for validation
 
   /** @param file intended to open in explorer window while selected */
   public static void navigateTo(File file) {
@@ -65,7 +64,7 @@ public class GlobalSwitch {
     if (!GLOBAL.bypassShowFiles)
       DesktopHelper.open(file);
   }
-  
+
   public boolean isValid() {
     return database.isValid() //
         && scores.isValid(); //
@@ -80,5 +79,4 @@ public class GlobalSwitch {
       DialogFieldsEditor.show(null, GLOBAL, null, true, LocalStatic.resourceLocator()::trySave);
     return GLOBAL.isValid();
   }
-
 }
