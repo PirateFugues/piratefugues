@@ -43,6 +43,7 @@ import tpf.dat.TagIO;
 import tpf.eng.mod.AudioConfiguration;
 import tpf.eng.mod.ScoreModel;
 import tpf.gui.ZoomSpinner;
+import tpf.gui.dat.EncodingIcon;
 import tpf.gui.win.AbstractFrame;
 import tpf.gui.win.WindowType;
 import tpf.plg.Plugin;
@@ -204,7 +205,7 @@ public class MatchDialog {
     // number rows are absent because projections are missing
     {
       JLabel jLabel = new JLabel(stringBuilder.toString());
-      jLabel.setIcon(matchItem.tag().getEncoding().imageIcon);
+      jLabel.setIcon(EncodingIcon.MAP.get(matchItem.tag().getEncoding()));
       jLabel.setPreferredSize(new Dimension(400, 28));
       // jLabel.setBackground(Color.WHITE);
       jLabel.setOpaque(true);

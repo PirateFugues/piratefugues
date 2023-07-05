@@ -177,7 +177,7 @@ public class TagFilterDialog extends AbstractTagFilterDialog implements TagSelec
           try {
             Score score = TagIO.read(tag);
             if (tag.equals(getSelectedTag())) {
-              jLabel.setIcon(tag.getEncoding().imageIcon);
+              jLabel.setIcon(EncodingIcon.MAP.get(tag.getEncoding()));
               jLabel.setText(getString(tag, score));
             }
           } catch (Exception exception) {

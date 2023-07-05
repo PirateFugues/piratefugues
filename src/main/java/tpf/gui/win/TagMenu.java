@@ -32,6 +32,7 @@ import tpf.dat.Exports;
 import tpf.eng.mod.TagModel;
 import tpf.gui.Offscreen;
 import tpf.gui.Textures;
+import tpf.gui.dat.EncodingIcon;
 import tpf.plg.AbstractPlugin;
 import tpf.plg.Plugin;
 import tpf.utl.ext.LameBatch;
@@ -97,7 +98,7 @@ public class TagMenu extends StandardMenu {
       JMenu jMenu = new JMenu("export score");
       jMenu.setIcon(ComponentFactory.getIcon("icon.dcu.gif")); // icon.rgo.png
       for (Encoding encoding : Encoding.EXPORTABLE) {
-        JMenuItem jMenuItem = new JMenuItem("to " + encoding, encoding.imageIcon);
+        JMenuItem jMenuItem = new JMenuItem("to " + encoding, EncodingIcon.MAP.get(encoding));
         jMenuItem.setToolTipText("directory " + Exports.getFormatFile(encoding, ""));
         jMenuItem.addActionListener(myActionEvent -> new Thread(() -> {
           if (GlobalSwitch.GLOBAL.hideExportGui)
@@ -113,7 +114,7 @@ public class TagMenu extends StandardMenu {
       JMenu jMenu = new JMenu("export playback");
       jMenu.setIcon(ComponentFactory.getIcon("icon.rad.png"));
       {
-        JMenuItem jMenuItem = new JMenuItem("all midis", Encoding.MIDI.imageIcon);
+        JMenuItem jMenuItem = new JMenuItem("all midis", EncodingIcon.MAP.get(Encoding.MIDI));
         // File myFile = Exports.getFormatFile(myFormat, myTagModel.mySourceTag.myTitle + "_" + myEntry.getKey() + ".mid");
         // myJMenuItem.setToolTipText("target " + myFile);
         jMenuItem.addActionListener(actionEvent -> {
@@ -218,7 +219,7 @@ public class TagMenu extends StandardMenu {
       // ---
       for (int zoom = 14; 9 <= zoom; --zoom) {
         final int global_staff_size = zoom;
-        JMenuItem jMenuItem = new JMenuItem("Lilypond screen pages (zoom=" + global_staff_size + ")", Encoding.LILYPOND.imageIcon);
+        JMenuItem jMenuItem = new JMenuItem("Lilypond screen pages (zoom=" + global_staff_size + ")", EncodingIcon.MAP.get(Encoding.LILYPOND));
         if (manager.getInteger("LilypondScreenPagesZoom", 0) == zoom)
           jMenuItem.setBackground(Colors.activeItem);
         jMenuItem.setToolTipText("produces 1280x720 png's, process runs in background");

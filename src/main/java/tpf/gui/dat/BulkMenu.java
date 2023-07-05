@@ -63,7 +63,7 @@ public class BulkMenu {
     final long total = musedataSet.stream().mapToLong(myMusedata -> myMusedata.getTagStream().count()).sum();
     {
       JMenu jMenu = new JMenu("browse summary");
-      jMenu.setIcon(Encoding.NATIVE.imageIcon); // HTML icon!
+      jMenu.setIcon(EncodingIcon.MAP.get(Encoding.NATIVE)); // HTML icon!
       for (OverviewHtml overviewHtml : new OverviewHtml[] { //
           // ---
           new HeaderOverview(), //
@@ -99,7 +99,7 @@ public class BulkMenu {
       JMenu jMenu = new JMenu("export all");
       jMenu.setIcon(ComponentFactory.getIcon("icon.dcu.gif")); // icon.rgo.png
       for (Encoding encoding : Encoding.EXPORTABLE) {
-        JMenuItem jMenuItem = new JMenuItem("to " + encoding, encoding.imageIcon);
+        JMenuItem jMenuItem = new JMenuItem("to " + encoding, EncodingIcon.MAP.get(encoding));
         jMenuItem.addActionListener(myActionEvent -> bulkExportAction(encoding));
         jMenu.add(jMenuItem);
       }

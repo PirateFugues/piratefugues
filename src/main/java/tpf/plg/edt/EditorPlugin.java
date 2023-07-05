@@ -36,6 +36,7 @@ import tpf.eng.mod.TagModel;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.MeasureCounter;
 import tpf.gui.dat.CreateDialog;
+import tpf.gui.dat.EncodingIcon;
 import tpf.gui.row.TextRow;
 import tpf.plg.ScorePlugin;
 import tpf.prj.bas.Conditioner;
@@ -384,7 +385,7 @@ public class EditorPlugin extends ScorePlugin {
       }
       // ---
       {
-        JMenuItem jMenuItem = new JMenuItem("midi exports " + myMeasureCounter.textInterval(ticksRange), Encoding.MIDI.imageIcon);
+        JMenuItem jMenuItem = new JMenuItem("midi exports " + myMeasureCounter.textInterval(ticksRange), EncodingIcon.MAP.get(Encoding.MIDI));
         jMenuItem.addActionListener(myActionEvent -> Exports.midis(scoreModel, tagModel.sourceTag.title, myTitle));
         jPopupMenu.add(jMenuItem);
       }

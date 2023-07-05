@@ -19,7 +19,6 @@ public class DynamicsIcon {
           k -> k, //
           DynamicsIcon::new, //
           MergeIllegal.operator(), () -> new EnumMap<>(Dynamics.class)));
-
   public final ImageIcon imageIcon;
   public final BufferedImage lightIcon;
   public final BufferedImage faintIcon;
@@ -28,6 +27,5 @@ public class DynamicsIcon {
     imageIcon = new ImageIcon(ResourceData.bufferedImage("/tpf/img/dynamics/icon." + dynamics.name() + ".png"));
     lightIcon = ImageConvert.reduceIntensity(imageIcon.getImage(), 0.7);
     faintIcon = ImageConvert.reduceIntensity(imageIcon.getImage(), 0.25);
-
   }
 }

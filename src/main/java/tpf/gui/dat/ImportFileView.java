@@ -12,7 +12,7 @@ public class ImportFileView extends FileView {
   @Override
   public Icon getIcon(File file) {
     if (ImportFileFilter.static_accept(file))
-      return ImportFileFilter.getEncoding(file).imageIcon;
+      return EncodingIcon.MAP.get(ImportFileFilter.getEncoding(file));
     return super.getIcon(file);
   }
 

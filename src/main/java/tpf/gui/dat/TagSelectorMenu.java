@@ -145,7 +145,7 @@ public class TagSelectorMenu extends StandardMenu {
       @Override
       public void mouseEntered(MouseEvent myMouseEvent) {
         myBoolean = true;
-        jMenuItem.setIcon(tag.getEncoding().imageIcon);
+        jMenuItem.setIcon(EncodingIcon.MAP.get(tag.getEncoding()));
         new Thread(() -> {
           try {
             Score score = TagIO.read(tag);
