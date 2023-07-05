@@ -112,7 +112,7 @@ public class EditorPlugin extends ScorePlugin {
         {
           JButton jButton = ComponentFactory.getJButton("icon.sty.png", "configure export parameters");
           jButton.addActionListener(myActionEvent -> {
-//            Set<ExportParam> set = ExportParam.getRelevant(tagModel.myScore, EnumSet.allOf(ExportParam.class));
+            // Set<ExportParam> set = ExportParam.getRelevant(tagModel.myScore, EnumSet.allOf(ExportParam.class));
             Exports.showExportOptionsDialog(tagModel);
           });
           jToolBar.add(jButton);

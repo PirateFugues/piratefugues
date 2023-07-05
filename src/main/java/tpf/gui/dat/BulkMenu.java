@@ -131,9 +131,9 @@ public class BulkMenu {
         manager.getString("LilypondBook.Title", ""));
     if (string != null) {
       ExportOptions exportOptions = new ExportOptions(null);
-//      ExportOptionsDialog exportOptionsDialog = new ExportOptionsDialog( //
-//          exportOptions, Encoding.LILYPOND.getExportParams(), "layout of scores in book");
-//      if (exportOptionsDialog.accepted) 
+      // ExportOptionsDialog exportOptionsDialog = new ExportOptionsDialog( //
+      // exportOptions, Encoding.LILYPOND.getExportParams(), "layout of scores in book");
+      // if (exportOptionsDialog.accepted)
       {
         final File file = new File(LocalStatic.getExportBranch("books"), FriendlyFormat.safeFileTitle(string) + ".ly");
         manager.setProperty("LilypondBook.Title", string);
@@ -171,10 +171,10 @@ public class BulkMenu {
   private void bulkExportAction(Encoding encoding) {
     ExportOptions exportOptions = new ExportOptions(null);
     boolean accepted = true;
-//    if (encoding.usesExportOptions()) {
-//      ExportOptionsDialog exportOptionsDialog = new ExportOptionsDialog(exportOptions, encoding.getExportParams(), "selected scores");
-//      accepted &= exportOptionsDialog.accepted;
-//    }
+    // if (encoding.usesExportOptions()) {
+    // ExportOptionsDialog exportOptionsDialog = new ExportOptionsDialog(exportOptions, encoding.getExportParams(), "selected scores");
+    // accepted &= exportOptionsDialog.accepted;
+    // }
     if (accepted)
       inThread(new Overview() {
         File root = LocalStatic.getExportBranch(encoding.toString().toLowerCase());

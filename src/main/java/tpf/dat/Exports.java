@@ -51,10 +51,10 @@ public enum Exports {
   ;
   public static void withUi(Encoding encoding, TagModel tagModel) {
     boolean accepted = true;
-//    if (encoding.usesExportOptions()) {
-//      Set<ExportParam> set = ExportParam.getRelevant(tagModel.myScore, encoding.getExportParams());
-//      accepted &= showExportOptionsDialog(set, tagModel);
-//    }
+    // if (encoding.usesExportOptions()) {
+    // Set<ExportParam> set = ExportParam.getRelevant(tagModel.myScore, encoding.getExportParams());
+    // accepted &= showExportOptionsDialog(set, tagModel);
+    // }
     if (accepted) {
       File file = withoutUi(encoding, tagModel.myScore, tagModel.sourceTag);
       GlobalSwitch.navigateTo(file);
@@ -64,9 +64,9 @@ public enum Exports {
   public static boolean showExportOptionsDialog(TagModel tagModel) {
     ExportOptions exportOptions = ExportOptions.natural(tagModel.myScore);
     // exportOptions.load(tagModel.sourceTag);
-//    ExportOptionsDialog exportOptionsDialog = new ExportOptionsDialog(exportOptions, set, tagModel.sourceTag.toString());
-    boolean accepted =true; 
-//        accepted =exportOptionsDialog.accepted;
+    // ExportOptionsDialog exportOptionsDialog = new ExportOptionsDialog(exportOptions, set, tagModel.sourceTag.toString());
+    boolean accepted = true;
+    // accepted =exportOptionsDialog.accepted;
     // if (accepted)
     // exportOptions.manifest(tagModel.sourceTag);
     return accepted;
@@ -89,16 +89,16 @@ public enum Exports {
     final Encoding encoding = Encoding.LILYPOND;
     ExportOptions exportOptions = ExportOptions.natural(tagModel.myScore);
     boolean accepted = true;
-//    if (encoding.usesExportOptions()) {
-//      // exportOptions.load(tagModel.sourceTag);
-//      ExportOptionsDialog exportOptionsDialog = new ExportOptionsDialog( //
-//          exportOptions, //
-//          ExportParam.getRelevant(tagModel.myScore, encoding.getExportParams()), //
-//          tagModel.sourceTag.toString());
-//      accepted &= exportOptionsDialog.accepted;
-//      // if (accepted)
-//      // exportOptions.manifest(tagModel.sourceTag);
-//    }
+    // if (encoding.usesExportOptions()) {
+    // // exportOptions.load(tagModel.sourceTag);
+    // ExportOptionsDialog exportOptionsDialog = new ExportOptionsDialog( //
+    // exportOptions, //
+    // ExportParam.getRelevant(tagModel.myScore, encoding.getExportParams()), //
+    // tagModel.sourceTag.toString());
+    // accepted &= exportOptionsDialog.accepted;
+    // // if (accepted)
+    // // exportOptions.manifest(tagModel.sourceTag);
+    // }
     if (accepted)
       try {
         File file = getImageFile(tagModel.sourceTag.title);
