@@ -11,7 +11,8 @@ import java.util.stream.Stream;
 
 import tpf.cfg.GlobalSwitch;
 
-public class Musedatas {
+public enum Musedatas {
+  ;
   /** keys are lowerCase! use mapKey for consistency */
   private static final Map<String, Musedata> MAP = new LinkedHashMap<>(); // for lookup by name
 

@@ -35,11 +35,9 @@ public class GlobalSwitch {
   public Boolean saveRenderAsJpg = false;
   @FieldLabel("start counting measures from 1 instead of 0")
   public Boolean firstMeasureOne = false;
-  @FieldLabel("cache scores from database for faster loading")
-  public Boolean cacheMuseScores = false;
-  @FieldClip(min = "0", max = "Infinity")
-  @FieldSelectionArray({ "300", "1000", "2000" })
-  public Integer cacheMaxSize = 1000;
+  @FieldClip(min = "0", max = "100000")
+  @FieldSelectionArray({ "300", "1000", "2000", "3000", "5000" })
+  public Integer cacheMaxSize = 3000;
   @FieldLabel("don't show export options dialog")
   public Boolean hideExportGui = false;
   @FieldLabel("don't navigate to created files in folders")

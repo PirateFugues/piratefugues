@@ -18,7 +18,8 @@ import tpf.gui.row.MultiVoiceRow;
 import tpf.utl.lin.Bridge;
 import tpf.utl.lin.Bridges;
 
-public class BridgesRender {
+public enum BridgesRender {
+  ;
   public static void renderBridges(Graphics2D graphics, MultiVoiceRow multiVoiceRow, Set<Integer> set) {
     for (Bridges bridges : multiVoiceRow.scoreModel.ivoryProgression.myBridgesList)
       if (1 < bridges.delta_ticks)
