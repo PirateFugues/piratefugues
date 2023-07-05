@@ -19,13 +19,19 @@ public enum TagIO {
   /** @param tag
    * @return Score with voices flattened */
   public static Score read(Tag tag) {
-    return ScoreIO.read(tag.getEncoding(), tag.file);
+    return read(tag.getEncoding(), tag.file);
   }
 
   public static List<Score> reads(File file) {
     Encoding encoding = ImportFileFilter.getEncoding(file);
     if (encoding.equals(Encoding.MUSIC_XML) || encoding.equals(Encoding.MUSIC_XML))
       return null;
-    return List.of(ScoreIO.read(encoding, file));
+    return List.of(read(encoding, file));
+  }
+
+  public static Score read(Encoding encoding, File file) {
+    Score score = ScoreIO.read(encoding, file);
+    TagDatabases.report(encoding, score);
+    return score;
   }
 }

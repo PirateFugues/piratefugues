@@ -110,8 +110,8 @@ public abstract class MultiVoiceRow extends StaffRow {
         }
       });
       VoiceModel voiceModel = getFirstVoiceModel();
-      voiceModel.clefSubscribers.add(myClef -> jLabel.setIcon(voiceModel.voice.clef.imageIcon));
-      voiceModel.scoreModel.metaSubscribers.add(myScore -> jLabel.setIcon(voiceModel.voice.clef.imageIcon));
+      voiceModel.clefSubscribers.add(myClef -> jLabel.setIcon(ClefMenu.MAP.get(voiceModel.voice.clef)));
+      voiceModel.scoreModel.metaSubscribers.add(myScore -> jLabel.setIcon(ClefMenu.MAP.get(voiceModel.voice.clef)));
       jPanelEast.add("Center", jLabel);
     }
     // ---
