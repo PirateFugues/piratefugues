@@ -2,6 +2,7 @@ package tpf.gui;
 
 import java.awt.Image;
 import java.awt.image.BufferedImage;
+import java.util.Collections;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -15,11 +16,11 @@ import eng.Stem;
 import sys.col.ImageConvert;
 
 public class OrnamentIcon {
-  public static final Map<Ornament, OrnamentIcon> MAP = Stream.of(Ornament.values()) //
+  public static final Map<Ornament, OrnamentIcon> MAP = Collections.unmodifiableMap(Stream.of(Ornament.values()) //
       .collect(Collectors.toMap( //
           k -> k, //
           OrnamentIcon::new, //
-          MergeIllegal.operator(), () -> new EnumMap<>(Ornament.class)));
+          MergeIllegal.operator(), () -> new EnumMap<>(Ornament.class))));
   // ---
   /** for menu */
   public final ImageIcon imageIconHi;

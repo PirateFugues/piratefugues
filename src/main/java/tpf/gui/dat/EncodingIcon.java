@@ -1,5 +1,6 @@
 package tpf.gui.dat;
 
+import java.util.Collections;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -16,9 +17,9 @@ public enum EncodingIcon {
   /**
    * 
    */
-  public static final Map<Encoding, ImageIcon> MAP = Stream.of(Encoding.values()) //
+  public static final Map<Encoding, ImageIcon> MAP = Collections.unmodifiableMap(Stream.of(Encoding.values()) //
       .collect(Collectors.toMap( //
           k -> k, //
-          v -> ComponentFactory.getIcon("format/icon." + v.name().toLowerCase() + ".png"), //
-          MergeIllegal.operator(), () -> new EnumMap<>(Encoding.class)));
+          k -> ComponentFactory.getIcon("format/icon." + k.name().toLowerCase() + ".png"), //
+          MergeIllegal.operator(), () -> new EnumMap<>(Encoding.class))));
 }

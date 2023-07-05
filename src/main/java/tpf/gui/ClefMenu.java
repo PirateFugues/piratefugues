@@ -2,6 +2,7 @@
 package tpf.gui;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -16,17 +17,16 @@ import sys.gui.EnumMenu;
 import tpf.eng.mod.ClefBoundsModel;
 
 public abstract class ClefMenu extends EnumMenu<Clef> {
-  public static final Map<Clef, ImageIcon> MAP = Stream.of(Clef.values()) //
+  public static final Map<Clef, ImageIcon> MAP = Collections.unmodifiableMap(Stream.of(Clef.values()) //
       .collect(Collectors.toMap( //
           k -> k, //
-          v -> ComponentFactory.getIcon("clef/clef." + v.toString().toLowerCase() + ".png"), //
-          MergeIllegal.operator(), () -> new EnumMap<>(Clef.class)));
+          k -> ComponentFactory.getIcon("clef/clef." + k.toString().toLowerCase() + ".png"), //
+          MergeIllegal.operator(), () -> new EnumMap<>(Clef.class))));
   // ---
   final ClefBoundsModel clefBoundsModel;
 
   public ClefMenu(ClefBoundsModel clefBoundsModel) {
     this.clefBoundsModel = clefBoundsModel;
-    
   }
 
   @Override
