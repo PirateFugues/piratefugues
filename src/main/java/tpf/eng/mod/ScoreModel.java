@@ -111,7 +111,7 @@ public class ScoreModel {
   public TangentsScore tangentsScorePlain = null;
   public final IvoryProgression ivoryProgression = new IvoryProgression();
   /** never null */
-  Ornament ornament_selected = Ornament.Prall;
+  Ornament ornament_selected = Ornament.PRALL;
   /** never null */
   Dynamics dynamics_selected = Dynamics.mf;
   // ---

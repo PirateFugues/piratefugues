@@ -76,24 +76,24 @@ public class LilypondFont extends NotationFont {
   @Override
   String glyphId(Ornament ornament, boolean up) {
     switch (ornament) {
-    case Prall:
-    case Mordent:
-    case PrallMordent:
-    case Turn:
-    case ReverseTurn:
-    case UpPrall:
-    case DownPrall:
-    case UpMordent:
-    case DownMordent:
+    case PRALL:
+    case MORDENT:
+    case PRALL_MORDENT:
+    case TURN:
+    case REVERSE_TURN:
+    case UP_PRALL:
+    case DOWN_PRALL:
+    case UP_MORDENT:
+    case DOWN_MORDENT:
       return "scripts." + ornament.toString().toLowerCase();
     // DownAcciaccatura UpAcciaccatura
-    case DownTrill:
+    case DOWN_TRILL:
       return "scripts.trill";
     // UpTrill
-    case Accent:
+    case ACCENT:
       return "scripts.sforzato";
-    case Marcato:
-    case Fermata:
+    case MARCATO:
+    case FERMATA:
       return "scripts." + (up ? "u" : "d") + ornament.toString().toLowerCase();
     default:
       return null;

@@ -4,6 +4,7 @@ package usr.dat;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
@@ -41,7 +42,7 @@ class LilypondFrames {
 
   public LilypondFrames(File file, Scalar framerate) {
     this.framerate = framerate;
-    collection = List.of(file.listFiles());
+    collection = Arrays.asList(file.listFiles());
     Collections.sort((List<File>) collection);
     if (collection.isEmpty())
       throw new RuntimeException("no image files found");

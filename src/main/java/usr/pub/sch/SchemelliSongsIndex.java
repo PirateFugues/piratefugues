@@ -112,8 +112,8 @@ class SchemelliSongsIndex {
       for (int ticks : mySet) {
         boolean eq = true;
         eq &= myVoice0.shake.containsKey(ticks) && myVoice0.shake.get(ticks).equals(myVoice1.shake.get(ticks));
-        eq |= myVoice0.shake.containsKey(ticks) && !myVoice0.shake.get(ticks).equals(Ornament.Fermata);
-        eq |= myVoice1.shake.containsKey(ticks) && !myVoice1.shake.get(ticks).equals(Ornament.Fermata);
+        eq |= myVoice0.shake.containsKey(ticks) && !myVoice0.shake.get(ticks).equals(Ornament.FERMATA);
+        eq |= myVoice1.shake.containsKey(ticks) && !myVoice1.shake.get(ticks).equals(Ornament.FERMATA);
         if (!eq) {
           System.out.println("  " + myS + " ticks " + ticks + " " + myVoice0.shake.get(ticks));
         }

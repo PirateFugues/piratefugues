@@ -352,7 +352,7 @@ public class AudioModel {
             torrent.attributes.velocity = noteEntry.getMidiVelocity();
             Ornament ornament = scoreModel.myScore.voices.get(voice).shake.get(noteEntry.prev_ticks);
             if (playshake && ornament != null) {
-              if (ornament.equals(Ornament.Fermata))
+              if (ornament.equals(Ornament.FERMATA))
                 fermatas.union(new IntRange(noteEntry.next_ticks, noteEntry.next_ticks + noteEntry.next_note.ticks()));
               final int unit = ornament.getUnit(factor, scoreModel.myScore.quarter, scoreModel.myScore.atom);
               if (canConvert(scoreModel.myScore, noteEntry.next_note.ticks(), ornament))

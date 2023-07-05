@@ -93,33 +93,33 @@ public class SmuflFont extends NotationFont {
   @Override
   String glyphId(Ornament ornament, boolean up) {
     switch (ornament) {
-    case Prall:
+    case PRALL:
       return "\uE56C";
-    case Mordent:
+    case MORDENT:
       return "\uE56D";
-    case PrallMordent:
+    case PRALL_MORDENT:
       return "\uE5BD"; // 6D
-    case Turn:
+    case TURN:
       return "\uE567";
-    case ReverseTurn:
+    case REVERSE_TURN:
       return "\uE568";
-    case UpPrall:
+    case UP_PRALL:
       return "\uE5B5";
-    case DownPrall:
+    case DOWN_PRALL:
       return "\uE5B2";
-    case UpMordent:
+    case UP_MORDENT:
       return "\uE5B8";
-    case DownMordent:
+    case DOWN_MORDENT:
       return "\uE5C4";
     // DownAcciaccatura UpAcciaccatura
-    case DownTrill:
+    case DOWN_TRILL:
       return "\uE566";
     // UpTrill
-    case Accent:
+    case ACCENT:
       return up ? "\uE4A0" : "\uE4A1";
-    case Marcato:
+    case MARCATO:
       return up ? "\uE4AC" : "\uE4AD";
-    case Fermata:
+    case FERMATA:
       return up ? "\uE4C0" : "\uE4C1";
     default:
       break;

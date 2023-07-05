@@ -10,6 +10,6 @@ import tpf.gui.OrnamentIcon;
 class OrnamentTest {
   @Test
   void test() {
-    assertEquals(OrnamentIcon.MAP.get(Ornament.Accent).imageIconHi.getIconWidth(), 32);
+    assertEquals(OrnamentIcon.MAP.get(Ornament.ACCENT).imageIconHi.getIconWidth(), 32);
   }
 }

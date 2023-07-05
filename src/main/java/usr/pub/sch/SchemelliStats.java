@@ -103,8 +103,8 @@ class SchemelliStats {
     for (Tag tag : myList) {
       Score score = TagIO.read(tag);
       for (Voice myVoice : score.voices) {
-        if (myVoice.shake.values().contains(Ornament.DownAcciaccatura) || //
-            myVoice.shake.values().contains(Ornament.UpAcciaccatura)) {
+        if (myVoice.shake.values().contains(Ornament.DOWN_ACCIACCATURA) || //
+            myVoice.shake.values().contains(Ornament.UP_ACCIACCATURA)) {
           System.out.println(tag);
         }
       }

@@ -30,9 +30,10 @@ public class OrnamentIcon {
   private final BufferedImage lightIconLo;
 
   public OrnamentIcon(Ornament ornament) {
-    imageIconHi = ComponentFactory.getIcon("ornament_hi/icon." + ornament.name() + ".png");
+    String title = "icon." + ornament.name().toLowerCase() + ".png";
+    imageIconHi = ComponentFactory.getIcon("ornament_hi/" + title);
     // File file = ;
-    ImageIcon myImageIconLo = ComponentFactory.getIcon("ornament_lo/icon." + ornament.name() + ".png");
+    ImageIcon myImageIconLo = ComponentFactory.getIcon("ornament_lo/" + title);
     // TODO NOTATION
     // : imageIconHi;
     boolean nok = imageIconHi == null || imageIconHi.getIconWidth() < 0;

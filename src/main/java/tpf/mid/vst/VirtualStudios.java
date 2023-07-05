@@ -6,6 +6,7 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 public enum VirtualStudios {
   ;
@@ -17,15 +18,16 @@ public enum VirtualStudios {
     LIST.add(new KontaktStudio());
     LIST.add(new ReasonStudio());
     // ---
-    List<File> list = List.of(new File("get", "hauptwerk").listFiles());
-    Collections.sort(list);
-    for (File file : list)
-      if (file.isDirectory() && !file.getName().endsWith("_"))
-        try {
-          LIST.add(HauptwerkOrgan.fromDirectory(file));
-        } catch (Exception exception) {
-          System.out.println("not valid: " + file);
-        }
+    Stream.of(new File("get", "hauptwerk").listFiles()) //
+        .filter(file -> file.isDirectory() && !file.getName().endsWith("_")) //
+        .sorted() //
+        .forEach(file -> {
+          try {
+            LIST.add(HauptwerkOrgan.fromDirectory(file));
+          } catch (Exception exception) {
+            System.out.println("not valid: " + file);
+          }
+        });
   }
 
   public static VirtualStudio getDefault() {
