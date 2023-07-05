@@ -12,6 +12,6 @@ enum ExportOptionsDialogDemo {
   public static void main(String[] args) {
     Tag tag = Tag.findByTitle("bwv0601");
     Score score = TagIO.read(tag);
-    new ExportOptionsDialog(new ExportOptions(score), Encoding.MUSIC_XML.getExportParams(), "demo of dialog");
+//    new ExportOptionsDialog(new ExportOptions(score), Encoding.MUSIC_XML.getExportParams(), "demo of dialog");
   }
 }

@@ -76,11 +76,11 @@ class HocBook {
     // myLilypondHeader.paper.addAll(LilypondConstants.annotate_spacing);
     // myLilypondHeader.paper.add("system-system-spacing.padding = #3");
     LilypondWriter myLilypondWriter = new LilypondWriter(myLilypondHeader);
-    for (Score myScore : myList.subList(0, Math.min(100, myList.size()))) {
-      ExportOptions myExportOptions = ExportOptions.natural(myScore);
-      myExportOptions.partition = myExportOptions.partition_clefs;
+    for (Score score : myList.subList(0, Math.min(100, myList.size()))) {
+      ExportOptions myExportOptions = ExportOptions.natural(score);
+      myExportOptions.partition = ExportOptions.getClefPartition(score);
       myLilypondWriter.pageBreak();
-      LilypondScore myLilypondScore = new LilypondScore(myScore, myExportOptions);
+      LilypondScore myLilypondScore = new LilypondScore(score, myExportOptions);
       myLilypondScore.lyricsAboveStaff = true;
       myLilypondScore.lyricsSwitchStaff = true;
       // myLilypondScore.layout.add(LilypondConstants.layoutStaff(24));

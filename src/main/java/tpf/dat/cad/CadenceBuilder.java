@@ -1,8 +1,8 @@
 // code by jph
 package tpf.dat.cad;
 
-import eng.ops.Normalization;
 import eng.scr.Score;
+import eng.utl.Normalization;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;
 import tpf.dat.sum.CadenceDatabaseHtml;

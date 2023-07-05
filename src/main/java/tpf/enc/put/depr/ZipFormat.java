@@ -2,8 +2,6 @@
 package tpf.enc.put.depr;
 
 import java.io.File;
-import java.util.EnumSet;
-import java.util.Set;
 
 import javax.sound.midi.Sequence;
 
@@ -12,7 +10,6 @@ import eng.enc.Encoding;
 import eng.enc.api.AbstractFormat;
 import eng.enc.api.DiatonicPrecision;
 import eng.enc.api.ExportOptions;
-import eng.enc.api.ExportParam;
 import eng.scr.Score;
 import eng.seq.MidiSequence;
 import eng.seq.PostponedSequence;
@@ -69,11 +66,12 @@ public class ZipFormat extends AbstractFormat implements DiatonicPrecision {
       MuellerFiltration.exportToMidi(myDirectorySub, filename.title(), score, false);
     }
     {
+      // TODO TPF something seems off here
       ExportOptions myExportDefaults = new ExportOptions(score);
       String partition = exportOptions.partition;
-      exportOptions.partition = myExportDefaults.partition_default;
+      exportOptions.partition = ExportOptions.getStaffPartition(score);
       Encoding.LILYPOND.putScore(directory, filename.title(), score, exportOptions);
-      String myString = myExportDefaults.partition_separate;
+      String myString = ExportOptions.getVoicePartition(score);
       if (!exportOptions.partition.equals(myString)) {
         exportOptions.partition = myString;
         Encoding.LILYPOND.putScore(directory, filename.title() + "_voices", score, exportOptions);
@@ -97,9 +95,8 @@ public class ZipFormat extends AbstractFormat implements DiatonicPrecision {
         exception.printStackTrace();
       }
   }
-
-  @Override
-  public Set<ExportParam> getExportParams() {
-    return EnumSet.of(ExportParam.PARTITION, ExportParam.PARTIAL, ExportParam.COLOR, ExportParam.INDEX, ExportParam.CHORD, ExportParam.LYRIC);
-  }
+  // @Override
+  // public Set<ExportParam> getExportParams() {
+  // return EnumSet.of(ExportParam.PARTITION, ExportParam.PARTIAL, ExportParam.COLOR, ExportParam.INDEX, ExportParam.CHORD, ExportParam.LYRIC);
+  // }
 }

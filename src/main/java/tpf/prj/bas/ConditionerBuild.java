@@ -8,10 +8,10 @@ import java.util.Set;
 
 import eng.KeyMode;
 import eng.Natur;
-import eng.ops.ScoreTranspose;
 import eng.prj.bol.ScoreImages;
 import eng.scr.Score;
 import eng.utl.ScoreOps;
+import eng.utl.ScoreTranspose;
 import sys.mat.IntegerMath;
 import tpf.dat.BaseMusedataVisitor;
 import tpf.dat.Musedata;

@@ -2,10 +2,8 @@
 package tpf.plg.edt;
 
 import java.io.IOException;
-import java.util.EnumSet;
 import java.util.LinkedList;
 import java.util.Map.Entry;
-import java.util.Set;
 import java.util.function.Function;
 
 import javax.swing.JButton;
@@ -21,7 +19,6 @@ import eng.HeptatonicScale;
 import eng.Note;
 import eng.Voice;
 import eng.enc.Encoding;
-import eng.enc.api.ExportParam;
 import eng.scr.Score;
 import eng.utl.Duplicates;
 import eng.utl.Rhythm;
@@ -115,8 +112,8 @@ public class EditorPlugin extends ScorePlugin {
         {
           JButton jButton = ComponentFactory.getJButton("icon.sty.png", "configure export parameters");
           jButton.addActionListener(myActionEvent -> {
-            Set<ExportParam> set = ExportParam.getRelevant(tagModel.myScore, EnumSet.allOf(ExportParam.class));
-            Exports.showExportOptionsDialog(set, tagModel);
+//            Set<ExportParam> set = ExportParam.getRelevant(tagModel.myScore, EnumSet.allOf(ExportParam.class));
+            Exports.showExportOptionsDialog(tagModel);
           });
           jToolBar.add(jButton);
         }

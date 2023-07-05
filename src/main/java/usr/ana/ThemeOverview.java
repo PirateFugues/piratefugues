@@ -6,8 +6,8 @@ import java.util.Optional;
 
 import eng.Torrent;
 import eng.Voice;
-import eng.ops.Normalization;
 import eng.scr.Score;
+import eng.utl.Normalization;
 import sys.mat.Ratio;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;

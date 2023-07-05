@@ -32,7 +32,7 @@ public class LilypondExportTest {
         myLilypondHeader.paper.add(LilypondConstants.indentZero);
         myLilypondHeader.paper.add(LilypondConstants.system_system_spacing_padding(5));
         // myLilypondHeader.paper.add(LilypondConstants.annotate_spacing);
-        myExportOptions.partition = myExportOptions.partition_clefs;
+        myExportOptions.partition = ExportOptions.getClefPartition(score);
         // LilypondStatics.singleScore(myLyFile, myScore, myExportOptions, myLilypondHeader);
         LilypondWriter myLilypondWriter = new LilypondWriter(myLilypondHeader);
         {
