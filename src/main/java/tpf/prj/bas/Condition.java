@@ -8,11 +8,11 @@ import java.util.function.Supplier;
 
 import javax.swing.ImageIcon;
 
-import eng.gui.ComponentFactory;
 import eng.prj.bol.CrossingProjection;
 import eng.prj.bol.HoveringProjection;
 import eng.prj.bol.Projection;
 import eng.prj.bol.ProjectionAttributes;
+import tpf.gui.ComponentFactory;
 import tpf.prj.ContainsProjection;
 import tpf.prj.ExchangeProjection;
 import tpf.prj.HandlingProjection;

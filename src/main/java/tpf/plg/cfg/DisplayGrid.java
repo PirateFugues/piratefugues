@@ -9,9 +9,9 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
-import eng.gui.ComponentFactory;
 import tpf.eng.mod.DisplayConfiguration;
 import tpf.eng.mod.ScoreModel;
+import tpf.gui.ComponentFactory;
 import tpf.gui.DesignTheme;
 import tpf.gui.eng.AbstractNotation;
 import tpf.gui.eng.BeamType;

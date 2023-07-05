@@ -15,7 +15,6 @@ import javax.swing.JLabel;
 import javax.swing.JToolBar;
 import javax.swing.SwingConstants;
 
-import eng.gui.ComponentFactory;
 import sys.col.Colors;
 import tpf.cfg.TpfLocal;
 import tpf.dat.Composer;
@@ -23,6 +22,7 @@ import tpf.dat.Musedata;
 import tpf.dat.MusedataVisitor;
 import tpf.dat.Tag;
 import tpf.eng.sub.StackSubscriber;
+import tpf.gui.ComponentFactory;
 import tpf.gui.dat.BulkMenu;
 import tpf.plg.PlainPlugin;
 import tpf.syn.Tower;

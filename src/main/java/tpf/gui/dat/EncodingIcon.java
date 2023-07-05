@@ -9,7 +9,7 @@ import javax.swing.ImageIcon;
 
 import ch.alpine.tensor.ext.MergeIllegal;
 import eng.enc.Encoding;
-import eng.gui.ComponentFactory;
+import tpf.gui.ComponentFactory;
 
 public enum EncodingIcon {
   ;

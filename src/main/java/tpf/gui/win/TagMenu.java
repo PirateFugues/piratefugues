@@ -15,7 +15,6 @@ import javax.swing.JPopupMenu;
 
 import eng.Voice;
 import eng.enc.Encoding;
-import eng.gui.ComponentFactory;
 import eng.scr.Score;
 import eng.utl.Duplicates;
 import sys.col.Colors;
@@ -30,6 +29,7 @@ import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Exports;
 import tpf.eng.mod.TagModel;
+import tpf.gui.ComponentFactory;
 import tpf.gui.Offscreen;
 import tpf.gui.Textures;
 import tpf.gui.dat.EncodingIcon;

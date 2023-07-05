@@ -13,9 +13,9 @@ import javax.swing.JTextArea;
 import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.awt.WindowBounds;
-import eng.gui.ComponentFactory;
 import tpf.ThePirateFugues;
 import tpf.cfg.LocalStatic;
+import tpf.gui.ComponentFactory;
 
 public class AboutDialog extends JDialog {
   public AboutDialog(Window owner) {

@@ -6,11 +6,11 @@ import java.util.Arrays;
 import javax.swing.ImageIcon;
 import javax.swing.JMenuItem;
 
-import eng.gui.ComponentFactory;
 import tpf.dat.BaseMusedataVisitor;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;
 import tpf.dat.can.Canon;
+import tpf.gui.ComponentFactory;
 import tpf.gui.dat.MusedataProgressBar;
 
 /** Overview allows to mass analysis of scores in the {@link Musedata} database */

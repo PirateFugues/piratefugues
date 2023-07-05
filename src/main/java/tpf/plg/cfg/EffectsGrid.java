@@ -4,9 +4,9 @@ package tpf.plg.cfg;
 import javax.swing.JPanel;
 import javax.swing.JToggleButton;
 
-import eng.gui.ComponentFactory;
 import tpf.eng.mod.AudioModel;
 import tpf.eng.mod.ScoreModel;
+import tpf.gui.ComponentFactory;
 import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
 

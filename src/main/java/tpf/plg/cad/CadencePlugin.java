@@ -12,10 +12,10 @@ import javax.swing.JToolBar;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
 import ch.alpine.bridge.swing.SpinnerListener;
-import eng.gui.ComponentFactory;
 import eng.hrm.Theory;
 import sys.mat.IntRange;
 import tpf.dat.cad.CadenceSheaf;
+import tpf.gui.ComponentFactory;
 import tpf.plg.PlainPlugin;
 
 public final class CadencePlugin extends PlainPlugin {

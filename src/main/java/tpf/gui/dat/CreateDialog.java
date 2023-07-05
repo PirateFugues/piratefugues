@@ -23,7 +23,6 @@ import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.awt.WindowBounds;
 import ch.alpine.bridge.swing.SpinnerLabel;
-import eng.gui.ComponentFactory;
 import eng.scr.Score;
 import sys.DesktopHelper;
 import sys.gui.WindowAncestor;
@@ -32,6 +31,7 @@ import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
 import tpf.dat.Tag;
+import tpf.gui.ComponentFactory;
 import tpf.gui.DecorativePanel;
 
 public class CreateDialog {

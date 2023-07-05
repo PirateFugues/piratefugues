@@ -14,7 +14,6 @@ import eng.Voice;
 import eng.enc.Encoding;
 import eng.enc.api.ExportOptions;
 import eng.enc.mid.MidiFormat;
-import eng.gui.ComponentFactory;
 import eng.lyr.LyricsFormatter;
 import eng.scr.Score;
 import sys.mat.IntRange;
@@ -25,6 +24,7 @@ import tpf.dat.Tag;
 import tpf.dat.TagIO;
 import tpf.dat.can.Canon;
 import tpf.dat.sum.OverviewHtml;
+import tpf.gui.ComponentFactory;
 import tpf.gui.dat.MusedataProgressBar;
 
 public class ResourceOverview extends OverviewHtml {

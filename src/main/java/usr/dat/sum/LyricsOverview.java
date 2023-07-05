@@ -9,7 +9,6 @@ import javax.swing.ImageIcon;
 
 import ch.alpine.bridge.lang.FriendlyFormat;
 import eng.Voice;
-import eng.gui.ComponentFactory;
 import eng.lyr.LyricsFormatter;
 import eng.scr.Score;
 import sys.mat.IntRange;
@@ -18,6 +17,7 @@ import tpf.dat.Musedatas;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;
 import tpf.dat.sum.OverviewHtml;
+import tpf.gui.ComponentFactory;
 import tpf.gui.dat.MusedataProgressBar;
 
 public class LyricsOverview extends CommonOverviewHtml {

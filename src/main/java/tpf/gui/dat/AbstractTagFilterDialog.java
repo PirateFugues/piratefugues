@@ -20,13 +20,13 @@ import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingConstants;
 import javax.swing.WindowConstants;
 
-import eng.gui.ComponentFactory;
 import sys.gui.WindowAncestor;
 import tmp.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
 import tpf.dat.Tag;
+import tpf.gui.ComponentFactory;
 import tpf.gui.DecorativePanel;
 
 /** base class for {@link TagFilterDialog} and {@link MultiTagFilterDialog} */

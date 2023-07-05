@@ -3,7 +3,7 @@ package tpf.gui.win;
 
 import javax.swing.JLabel;
 
-import eng.gui.ComponentFactory;
+import tpf.gui.ComponentFactory;
 
 public class MeerkatLabel extends JLabel {
   public MeerkatLabel() {

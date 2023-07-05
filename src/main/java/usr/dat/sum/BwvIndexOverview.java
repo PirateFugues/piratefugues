@@ -12,7 +12,6 @@ import javax.swing.ImageIcon;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import ch.alpine.tensor.img.Hue;
-import eng.gui.ComponentFactory;
 import eng.scr.Score;
 import sys.mat.IntRange;
 import tpf.dat.Musedata;
@@ -22,6 +21,7 @@ import tpf.dat.TagIO;
 import tpf.dat.can.Canon;
 import tpf.dat.can.CanonBuilder;
 import tpf.dat.sum.OverviewHtml;
+import tpf.gui.ComponentFactory;
 import tpf.gui.dat.MusedataProgressBar;
 
 public class BwvIndexOverview extends OverviewHtml {

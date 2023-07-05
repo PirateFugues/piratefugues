@@ -11,7 +11,6 @@ import java.util.stream.Stream;
 import javax.swing.ImageIcon;
 
 import ch.alpine.tensor.ext.MergeIllegal;
-import ch.alpine.tensor.ext.ResourceData;
 import eng.Clef;
 import sys.gui.EnumMenu;
 import tpf.eng.mod.ClefBoundsModel;
@@ -20,13 +19,14 @@ public abstract class ClefMenu extends EnumMenu<Clef> {
   public static final Map<Clef, ImageIcon> MAP = Stream.of(Clef.values()) //
       .collect(Collectors.toMap( //
           k -> k, //
-          v -> new ImageIcon(ResourceData.bufferedImage("/tpf/img/clef/clef." + v.toString().toLowerCase() + ".png")), //
+          v -> ComponentFactory.getIcon("/tpf/img/clef/clef." + v.toString().toLowerCase() + ".png"), //
           MergeIllegal.operator(), () -> new EnumMap<>(Clef.class)));
   // ---
   final ClefBoundsModel clefBoundsModel;
 
   public ClefMenu(ClefBoundsModel clefBoundsModel) {
     this.clefBoundsModel = clefBoundsModel;
+    
   }
 
   @Override

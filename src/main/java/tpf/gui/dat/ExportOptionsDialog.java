@@ -23,9 +23,9 @@ import javax.swing.WindowConstants;
 
 import eng.enc.api.ExportOptions;
 import eng.enc.api.ExportParam;
-import eng.gui.ComponentFactory;
 import tmp.Manager;
 import tpf.cfg.LocalStatic;
+import tpf.gui.ComponentFactory;
 import tpf.gui.DecorativePanel;
 
 public class ExportOptionsDialog {

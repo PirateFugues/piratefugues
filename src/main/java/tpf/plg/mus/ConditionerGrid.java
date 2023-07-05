@@ -14,12 +14,12 @@ import javax.swing.JToggleButton;
 import javax.swing.SwingConstants;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
-import eng.gui.ComponentFactory;
 import eng.prj.bol.ProjectionAttributes;
 import sys.mat.IntRange;
 import tpf.cfg.GlobalSwitch;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.sub.ConditionerSubscriber;
+import tpf.gui.ComponentFactory;
 import tpf.gui.win.PirateBar;
 import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;

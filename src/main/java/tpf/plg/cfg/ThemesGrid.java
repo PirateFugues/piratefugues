@@ -12,9 +12,9 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
 import ch.alpine.bridge.lang.FriendlyFormat;
-import eng.gui.ComponentFactory;
 import tpf.eng.mod.DisplayConfiguration;
 import tpf.eng.mod.ScoreModel;
+import tpf.gui.ComponentFactory;
 import tpf.gui.DesignTheme;
 import tpf.gui.DesignThemeMenu;
 import tpf.gui.DesignThemes;

@@ -7,10 +7,10 @@ import java.util.List;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 
-import eng.gui.ComponentFactory;
 import tpf.cfg.LocalStatic;
 import tpf.dat.BaseMusedataVisitor;
 import tpf.dat.MusedataVisitor;
+import tpf.gui.ComponentFactory;
 
 public class PirateLogo {
   public static JLabel create(String iconString0, String string) {

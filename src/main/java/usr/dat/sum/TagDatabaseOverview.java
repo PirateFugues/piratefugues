@@ -7,7 +7,6 @@ import javax.swing.ImageIcon;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import ch.alpine.tensor.img.Hue;
-import eng.gui.ComponentFactory;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;
 import tpf.dat.Musedatas;
@@ -16,6 +15,7 @@ import tpf.dat.TagDatabase;
 import tpf.dat.TagDatabases;
 import tpf.dat.sum.Overview;
 import tpf.dat.sum.OverviewHtml;
+import tpf.gui.ComponentFactory;
 import tpf.gui.dat.MusedataProgressBar;
 
 public class TagDatabaseOverview extends OverviewHtml {

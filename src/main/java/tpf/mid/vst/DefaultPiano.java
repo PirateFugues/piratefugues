@@ -1,9 +1,9 @@
 // code by jph
 package tpf.mid.vst;
 
-import eng.gui.ComponentFactory;
 import tmp.Manager;
 import tpf.cfg.LocalStatic;
+import tpf.gui.ComponentFactory;
 import tpf.mid.cho.BalancedChordScore;
 import tpf.mid.cho.ChordScore;
 

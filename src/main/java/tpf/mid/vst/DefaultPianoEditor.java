@@ -16,7 +16,6 @@ import javax.swing.JTextField;
 import javax.swing.JToolBar;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
-import eng.gui.ComponentFactory;
 import eng.mid.MidiLive;
 import eng.scr.Score;
 import eng.seq.MidiCompiler;
@@ -24,6 +23,7 @@ import mid.Midi;
 import mid.MidiChannel;
 import mid.put.rmi.RuntimeMidiPut;
 import sys.gui.WindowAncestor;
+import tpf.gui.ComponentFactory;
 import tpf.gui.DecorativePanel;
 import tpf.mid.cho.ChordScore;
 import tpf.plg.LayoutUtils;

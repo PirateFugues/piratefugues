@@ -12,7 +12,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.SwingUtilities;
 
-import eng.gui.ComponentFactory;
+import tpf.gui.ComponentFactory;
 
 /** ResizeCorner is a {@link JLabel} that allows the user to resize the ancestor {@link Window} by mouse drag. */
 public class ResizeCorner {

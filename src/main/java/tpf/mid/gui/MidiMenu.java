@@ -18,7 +18,6 @@ import javax.swing.JRadioButtonMenuItem;
 import ch.alpine.bridge.awt.WindowClosed;
 import ch.alpine.bridge.ref.util.DialogFieldsEditor;
 import ch.alpine.bridge.ref.util.ObjectProperties;
-import eng.gui.ComponentFactory;
 import eng.seq.MidiListings;
 import eng.seq.MidiSafemode;
 import mid.MidiDevices;
@@ -31,6 +30,7 @@ import sys.gui.StandardMenu;
 import tpf.ThePirateFugues;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
+import tpf.gui.ComponentFactory;
 
 public class MidiMenu extends StandardMenu {
   /** purpose of maxMidi is to limit matches of type

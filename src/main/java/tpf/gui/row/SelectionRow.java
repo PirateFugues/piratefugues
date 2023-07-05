@@ -22,13 +22,13 @@ import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
 import eng.ScoreEntry;
-import eng.gui.ComponentFactory;
 import eng.utl.ScoreOps;
 import mid.put.rmi.RuntimeMidiPut;
 import sys.col.Colors;
 import tpf.eng.mod.AudioConfiguration;
 import tpf.eng.mod.AudioModel;
 import tpf.eng.sub.AudioSubscriber;
+import tpf.gui.ComponentFactory;
 import tpf.gui.MeasureCounter;
 
 // ??? facilitate selection of entire measures in public plugin, and improve display

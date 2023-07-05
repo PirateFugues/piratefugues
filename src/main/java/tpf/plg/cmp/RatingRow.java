@@ -23,12 +23,12 @@ import javax.swing.JToggleButton;
 import javax.swing.SwingConstants;
 
 import eng.ScoreArray;
-import eng.gui.ComponentFactory;
 import sys.col.Colors;
 import sys.mat.IntRange;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.sub.SelectorSubscriber;
 import tpf.eng.sub.TowerSubscriber;
+import tpf.gui.ComponentFactory;
 import tpf.gui.row.AbstractRow;
 import tpf.prj.cmp.Rating;
 import tpf.prj.cmp.RatingResult;

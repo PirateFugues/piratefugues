@@ -16,10 +16,10 @@ import javax.swing.ListSelectionModel;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
-import eng.gui.ComponentFactory;
 import tpf.dat.Tag;
 import tpf.eng.mod.GitTagModel;
 import tpf.eng.sub.SaveSubscriber;
+import tpf.gui.ComponentFactory;
 import tpf.gui.row.AbstractRow;
 
 class VersionRow extends AbstractRow implements SaveSubscriber {

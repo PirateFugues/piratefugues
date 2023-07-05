@@ -12,12 +12,12 @@ import java.nio.charset.StandardCharsets;
 
 import javax.swing.ImageIcon;
 
-import eng.gui.ComponentFactory;
 import eng.scr.Score;
 import tpf.cfg.GlobalSwitch;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;
 import tpf.dat.sum.Overview;
+import tpf.gui.ComponentFactory;
 
 public abstract class XspfPlaylist extends Overview {
   static final Charset charset = StandardCharsets.UTF_8;

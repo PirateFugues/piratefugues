@@ -9,7 +9,7 @@ import javax.swing.JPanel;
 import javax.swing.JToolBar;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
-import eng.gui.ComponentFactory;
+import tpf.gui.ComponentFactory;
 import tpf.utl.ext.Pianoteq;
 
 public class PianoteqPresetEditor extends DefaultPianoEditor {

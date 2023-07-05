@@ -29,12 +29,12 @@ import ch.alpine.tensor.RationalScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.sca.Round;
-import eng.gui.ComponentFactory;
 import eng.scr.Score;
 import eng.utl.TpfStatics;
 import mid.put.rmi.RuntimeMidiPut;
 import tpf.dat.Tag;
 import tpf.dat.TempoDatabase;
+import tpf.gui.ComponentFactory;
 
 public abstract class ControlBPM {
   private static final int RES = 10;

@@ -13,13 +13,13 @@ import java.util.Stack;
 
 import eng.Relation;
 import eng.ScoreEntry;
-import eng.gui.ComponentFactory;
 import sys.col.Colors;
 import sys.col.HuePalette;
 import sys.mat.IntRange;
 import tpf.cfg.GlobalSwitch;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.sub.StackSubscriber;
+import tpf.gui.ComponentFactory;
 import tpf.syn.PitchOptions;
 import tpf.syn.Tower;
 import tpf.syn.bld.StackBuilder;

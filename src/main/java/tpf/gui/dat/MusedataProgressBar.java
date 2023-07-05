@@ -10,9 +10,9 @@ import javax.swing.JLabel;
 import javax.swing.JProgressBar;
 
 import ch.alpine.bridge.awt.ScreenRectangles;
-import eng.gui.ComponentFactory;
 import tpf.dat.BaseMusedataVisitor;
 import tpf.dat.Tag;
+import tpf.gui.ComponentFactory;
 
 /** intended for stand-alone score processing */
 public class MusedataProgressBar extends BaseMusedataVisitor {

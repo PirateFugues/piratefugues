@@ -11,9 +11,9 @@ import javax.swing.JToggleButton;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
 import eng.Dynamics;
-import eng.gui.ComponentFactory;
 import tpf.eng.mod.AudioModel;
 import tpf.eng.mod.ScoreModel;
+import tpf.gui.ComponentFactory;
 import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
 

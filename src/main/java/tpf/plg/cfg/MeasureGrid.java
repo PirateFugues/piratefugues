@@ -20,11 +20,11 @@ import eng.Division;
 import eng.Divisions;
 import eng.Meter;
 import eng.Metric;
-import eng.gui.ComponentFactory;
 import eng.scr.Score;
 import eng.utl.Timescale;
 import eng.utl.TimescalePacker;
 import tpf.eng.mod.ScoreModel;
+import tpf.gui.ComponentFactory;
 import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
 

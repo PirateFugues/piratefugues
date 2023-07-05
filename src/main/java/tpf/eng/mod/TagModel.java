@@ -10,7 +10,6 @@ import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
 import eng.enc.Encoding;
-import eng.gui.ComponentFactory;
 import eng.scr.Score;
 import sys.Filename;
 import sys.gui.ConfirmDialog;
@@ -23,6 +22,7 @@ import tpf.dat.Tag;
 import tpf.dat.TagIO;
 import tpf.eng.sub.SaveSubscriber;
 import tpf.eng.sub.SubscriberList;
+import tpf.gui.ComponentFactory;
 import tpf.gui.dat.CreateDialog;
 import tpf.prj.bas.Condition;
 import tpf.utl.ext.Git;

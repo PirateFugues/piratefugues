@@ -19,12 +19,12 @@ import eng.Ivory;
 import eng.Link;
 import eng.Relation;
 import eng.Tone;
-import eng.gui.ComponentFactory;
 import eng.scr.Score;
 import sys.col.Colors;
 import sys.mat.IntRange;
 import tpf.cfg.GlobalSwitch;
 import tpf.eng.mod.VoiceModel;
+import tpf.gui.ComponentFactory;
 import tpf.gui.eng.ModernRender;
 import tpf.gui.eng.RenderAttributes;
 

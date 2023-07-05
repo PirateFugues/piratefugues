@@ -5,8 +5,8 @@ import javax.swing.JToggleButton;
 import javax.swing.JToolBar;
 
 import ch.alpine.bridge.ref.FieldsEditorParam;
-import eng.gui.ComponentFactory;
 import tpf.eng.mod.GitTagModel;
+import tpf.gui.ComponentFactory;
 import tpf.plg.PlainPlugin;
 import tpf.plg.TitleRow;
 

@@ -6,8 +6,8 @@ import java.awt.Dimension;
 import javax.swing.JPanel;
 import javax.swing.JToggleButton;
 
-import eng.gui.ComponentFactory;
 import tpf.eng.mod.ScoreModel;
+import tpf.gui.ComponentFactory;
 import tpf.plg.PanelGrid;
 
 class ActionsGrid extends PanelGrid { // this name is stupid

@@ -7,8 +7,8 @@ import java.util.TimerTask;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import eng.gui.ComponentFactory;
 import tpf.eng.mod.ScoreModel;
+import tpf.gui.ComponentFactory;
 import tpf.plg.PanelGrid;
 
 class TimingGrid extends PanelGrid {

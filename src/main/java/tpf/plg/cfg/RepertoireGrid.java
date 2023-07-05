@@ -6,9 +6,9 @@ import javax.swing.JPanel;
 import javax.swing.JToggleButton;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
-import eng.gui.ComponentFactory;
 import sys.gui.ConfirmDialog;
 import tpf.eng.mod.ScoreModel;
+import tpf.gui.ComponentFactory;
 import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
 import tpf.syn.var.Variation;

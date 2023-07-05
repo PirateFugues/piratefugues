@@ -6,7 +6,7 @@ import javax.swing.ImageIcon;
 import org.junit.jupiter.api.Test;
 
 import eng.enc.Encoding;
-import eng.gui.ComponentFactory;
+import tpf.gui.ComponentFactory;
 
 class EncodingTest {
   @Test

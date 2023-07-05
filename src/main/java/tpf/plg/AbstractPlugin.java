@@ -17,9 +17,9 @@ import javax.swing.JToggleButton;
 import javax.swing.JToolBar;
 import javax.swing.JViewport;
 
-import eng.gui.ComponentFactory;
 import sys.mat.IntRange;
 import tpf.eng.mod.ScoreModel;
+import tpf.gui.ComponentFactory;
 import tpf.gui.row.AbstractRow;
 import tpf.gui.row.SelectionRow;
 import tpf.gui.win.AbstractFrame;

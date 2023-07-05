@@ -13,7 +13,6 @@ import javax.swing.JPopupMenu;
 
 import eng.enc.Encoding;
 import eng.enc.ScoreIO;
-import eng.gui.ComponentFactory;
 import eng.scr.Score;
 import sys.gui.ConfirmDialog;
 import tmp.Manager;
@@ -21,6 +20,7 @@ import tpf.dat.Tag;
 import tpf.eng.sub.SaveSubscriber;
 import tpf.eng.sub.StackSubscriber;
 import tpf.eng.sub.TowerSubscriber;
+import tpf.gui.ComponentFactory;
 import tpf.prj.bas.Condition;
 import tpf.syn.Tower;
 import tpf.syn.bld.TowerEvent;

@@ -13,9 +13,9 @@ import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.awt.WindowBounds;
 import ch.alpine.bridge.awt.WindowClosed;
-import eng.gui.ComponentFactory;
 import sys.gui.WindowAncestor;
 import tpf.cfg.LocalStatic;
+import tpf.gui.ComponentFactory;
 
 abstract class ToolbarFrame {
   final JFrame jFrame = new JFrame(getClass().getSimpleName());

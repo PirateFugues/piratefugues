@@ -17,7 +17,6 @@ import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
 import ch.alpine.tensor.ext.ResourceData;
-import eng.gui.ComponentFactory;
 import sys.Filename;
 import sys.gui.ImageExport;
 import tmp.Manager;

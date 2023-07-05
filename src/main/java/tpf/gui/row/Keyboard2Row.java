@@ -11,10 +11,10 @@ import javax.swing.ImageIcon;
 import eng.Joint;
 import eng.Link;
 import eng.Relation;
-import eng.gui.ComponentFactory;
 import eng.jnt.ScoreJoint0;
 import sys.col.Colors;
 import tpf.eng.mod.ScoreModel;
+import tpf.gui.ComponentFactory;
 
 // make this part of libraryFrame
 public class Keyboard2Row extends AbstractRow {

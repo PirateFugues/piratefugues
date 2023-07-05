@@ -17,6 +17,6 @@ public abstract class OrnamentMenu extends EnumMenu<Ornament> {
 
   @Override
   protected ImageIcon getImageIcon(Ornament ornament) {
-    return ornament.imageIconHi;
+    return OrnamentIcon.MAP.get(ornament).imageIconHi;
   }
 }

@@ -5,8 +5,8 @@ import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
 import eng.enc.api.ExportOptions;
-import eng.gui.ComponentFactory;
 import sys.gui.StandardMenu;
+import tpf.gui.ComponentFactory;
 
 abstract class StaffPartitionMenu extends StandardMenu {
   final ExportOptions myExportOptions;

@@ -11,9 +11,9 @@ import javax.swing.JToolBar;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
 import eng.Clef;
-import eng.gui.ComponentFactory;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.sub.StackSubscriber;
+import tpf.gui.ComponentFactory;
 import tpf.gui.row.FilterTowerRow;
 import tpf.gui.row.StackHeaderRow;
 import tpf.plg.StackPlugin;

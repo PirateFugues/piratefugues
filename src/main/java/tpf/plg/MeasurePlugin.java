@@ -10,9 +10,9 @@ import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JToolBar;
 
-import eng.gui.ComponentFactory;
 import sys.mat.IntRange;
 import tpf.eng.sub.MeasureSubscriber;
+import tpf.gui.ComponentFactory;
 import tpf.gui.row.MeasureRow;
 
 public class MeasurePlugin extends PlainPlugin {

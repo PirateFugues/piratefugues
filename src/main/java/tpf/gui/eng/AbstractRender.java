@@ -24,6 +24,7 @@ import eng.Stem;
 import sys.col.Colors;
 import sys.gui.GlyphLayout2;
 import tpf.gui.DynamicsIcon;
+import tpf.gui.OrnamentIcon;
 
 public abstract class AbstractRender {
   private static final float[] paint_fractions = { 0.0f, 1.0f };
@@ -142,7 +143,7 @@ public abstract class AbstractRender {
       graphics.fill(rectangle2D);
     }
     // ---
-    graphics.drawImage(ornament.getLightIcon(stem), //
+    graphics.drawImage(OrnamentIcon.MAP.get(ornament).getLightIcon(stem), //
         (int) Math.round(rectangle2D.getX()), //
         (int) Math.round(piy), //
         dimension.width, dimension.height, renderAttributes.imageObserver);

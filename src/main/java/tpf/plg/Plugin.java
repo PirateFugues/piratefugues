@@ -5,7 +5,7 @@ import java.util.function.Supplier;
 
 import javax.swing.ImageIcon;
 
-import eng.gui.ComponentFactory;
+import tpf.gui.ComponentFactory;
 import tpf.plg.cad.CadencePlugin;
 import tpf.plg.cfg.ConfigPlugin;
 import tpf.plg.cfg.StylePlugin;

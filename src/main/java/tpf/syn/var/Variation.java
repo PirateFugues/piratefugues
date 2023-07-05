@@ -6,7 +6,7 @@ import java.util.function.Function;
 import javax.swing.ImageIcon;
 
 import eng.Scale;
-import eng.gui.ComponentFactory;
+import tpf.gui.ComponentFactory;
 
 public enum Variation {
   TRANSPOSE(scale -> new TransposeVariation(scale)), // TransposeVariation

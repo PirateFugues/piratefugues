@@ -23,7 +23,6 @@ import javax.swing.event.MenuListener;
 
 import ch.alpine.bridge.lang.SI;
 import eng.KeyMode;
-import eng.gui.ComponentFactory;
 import eng.scr.Score;
 import sys.gui.StandardMenu;
 import tpf.cfg.GlobalSwitch;
@@ -35,6 +34,7 @@ import tpf.dat.TagIO;
 import tpf.dat.TempoDatabase;
 import tpf.eng.mod.GitTagModels;
 import tpf.eng.mod.TagModel;
+import tpf.gui.ComponentFactory;
 
 public class TagSelectorMenu extends StandardMenu {
   public static JButton createJButton(TagSelector tagSelector, Collection<Composer> composers, Collection<Musedata> list) {

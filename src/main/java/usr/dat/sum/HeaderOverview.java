@@ -20,7 +20,6 @@ import ch.alpine.tensor.pdf.d.CategoricalDistribution;
 import ch.alpine.tensor.sca.Round;
 import eng.Division;
 import eng.Voice;
-import eng.gui.ComponentFactory;
 import eng.prj.bol.BooleanProjection;
 import eng.prj.bol.CrossingProjection;
 import eng.prj.bol.ProjectionAttributes;
@@ -33,6 +32,7 @@ import tpf.dat.Musedata;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;
 import tpf.dat.sum.OverviewHtml;
+import tpf.gui.ComponentFactory;
 
 public class HeaderOverview extends OverviewHtml {
   @Override

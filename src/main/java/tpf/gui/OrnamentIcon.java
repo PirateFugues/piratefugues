@@ -1,0 +1,46 @@
+package tpf.gui;
+
+import java.awt.Image;
+import java.awt.image.BufferedImage;
+import java.util.EnumMap;
+import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+import javax.swing.ImageIcon;
+
+import ch.alpine.tensor.ext.MergeIllegal;
+import eng.Ornament;
+import eng.Stem;
+import sys.col.ImageConvert;
+
+public class OrnamentIcon {
+  public static final Map<Ornament, OrnamentIcon> MAP = Stream.of(Ornament.values()) //
+      .collect(Collectors.toMap( //
+          k -> k, //
+          OrnamentIcon::new, //
+          MergeIllegal.operator(), () -> new EnumMap<>(Ornament.class)));
+  // ---
+  /** for menu */
+  public final ImageIcon imageIconHi;
+  /** graphics when stems point upwards */
+  private final BufferedImage lightIconHi;
+  /** graphics when stems point downwards: marcato and fermata */
+  private final BufferedImage lightIconLo;
+
+  public OrnamentIcon(Ornament ornament) {
+    imageIconHi = ComponentFactory.getIcon("ornament_hi/icon." + ornament.name() + ".png");
+    // File file = ;
+    ImageIcon myImageIconLo = ComponentFactory.getIcon("ornament_lo/icon." + ornament.name() + ".png");
+    // TODO NOTATION
+    // : imageIconHi;
+    boolean nok = imageIconHi == null || imageIconHi.getIconWidth() < 0;
+    lightIconHi = nok ? null : ImageConvert.reduceIntensity(imageIconHi.getImage(), 0.7);
+    nok = myImageIconLo == null || myImageIconLo.getIconWidth() < 0;
+    lightIconLo = nok ? null : ImageConvert.reduceIntensity(myImageIconLo.getImage(), 0.7);
+  }
+
+  public Image getLightIcon(Stem stem) {
+    return stem.equals(Stem.UP) ? lightIconHi : lightIconLo;
+  }
+}

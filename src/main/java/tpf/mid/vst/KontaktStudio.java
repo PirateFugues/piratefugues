@@ -1,7 +1,7 @@
 // code by jph
 package tpf.mid.vst;
 
-import eng.gui.ComponentFactory;
+import tpf.gui.ComponentFactory;
 
 class KontaktStudio extends AbstractStudio {
   KontaktStudio() {

@@ -13,7 +13,7 @@ import javax.swing.JLabel;
 import javax.swing.JToggleButton;
 import javax.swing.SwingConstants;
 
-import eng.gui.ComponentFactory;
+import tpf.gui.ComponentFactory;
 
 public enum LayoutUtils {
   ;

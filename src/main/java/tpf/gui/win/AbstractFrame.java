@@ -33,11 +33,11 @@ import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.awt.ScreenRectangles;
 import ch.alpine.bridge.awt.WindowBounds;
-import eng.gui.ComponentFactory;
 import tmp.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.TagModel;
+import tpf.gui.ComponentFactory;
 import tpf.gui.Textures;
 import tpf.gui.ZoomSpinner;
 import tpf.plg.AbstractPlugin;

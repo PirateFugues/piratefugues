@@ -18,8 +18,8 @@ import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.awt.WindowBounds;
-import eng.gui.ComponentFactory;
 import tpf.cfg.LocalStatic;
+import tpf.gui.ComponentFactory;
 
 abstract class VirtualStudioEditor {
   // BEGIN: manage the editors

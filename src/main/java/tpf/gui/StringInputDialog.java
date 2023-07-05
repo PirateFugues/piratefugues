@@ -25,7 +25,6 @@ import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.awt.ScreenRectangles;
-import eng.gui.ComponentFactory;
 import sys.dat.CharsetGerman;
 import sys.gui.WindowAncestor;
 import tmp.Manager;

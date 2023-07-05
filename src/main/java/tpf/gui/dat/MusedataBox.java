@@ -16,12 +16,12 @@ import javax.swing.JPanel;
 import javax.swing.ListCellRenderer;
 import javax.swing.SwingConstants;
 
-import eng.gui.ComponentFactory;
 import sys.col.Colors;
 import tpf.cfg.TpfLocal;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
+import tpf.gui.ComponentFactory;
 
 public class MusedataBox {
   static final ImageIcon nulicon = ComponentFactory.ICON_NULL;

@@ -12,10 +12,10 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
-import eng.gui.ComponentFactory;
 import sys.col.Colors;
 import sys.gui.StandardMenu;
 import sys.mat.IntRange;
+import tpf.gui.ComponentFactory;
 
 public abstract class VirtualStudioMenu extends StandardMenu {
   static ImageIcon symphIcon = ComponentFactory.getIcon("virtualstudio/thumb.symphony.png");

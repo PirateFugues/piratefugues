@@ -45,7 +45,6 @@ import eng.ScoreEntry;
 import eng.Stem;
 import eng.Torrent;
 import eng.Voice;
-import eng.gui.ComponentFactory;
 import eng.scr.Score;
 import sys.col.Colors;
 import sys.dat.BivariateMap;
@@ -55,6 +54,8 @@ import tpf.eng.mod.AudioModel;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.BridgesRender;
 import tpf.gui.ClefMenu;
+import tpf.gui.ComponentFactory;
+import tpf.gui.StemIcon;
 import tpf.gui.eng.AbstractBeam;
 import tpf.gui.eng.AbstractRender;
 import tpf.gui.eng.ModernRender;
@@ -81,9 +82,9 @@ public abstract class MultiVoiceRow extends StaffRow {
         jButton.addActionListener(myActionEvent -> {
           voiceModel.stem = voiceModel.stem.toggle();
           jComponent.repaint();
-          jButton.setIcon(voiceModel.stem.imageIcon());
+          jButton.setIcon(StemIcon.MAP.get(voiceModel.stem));
         });
-        voiceModel.scoreModel.metaSubscribers.add(score -> jButton.setIcon(voiceModel.stem.imageIcon()));
+        voiceModel.scoreModel.metaSubscribers.add(score -> jButton.setIcon(StemIcon.MAP.get(voiceModel.stem)));
       } else {
         jButton = createSmallButton(ComponentFactory.ICON_NULL, "stems disabled");
         jButton.setEnabled(false);

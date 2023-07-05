@@ -6,8 +6,8 @@ import java.util.stream.IntStream;
 import javax.swing.JPanel;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
-import eng.gui.ComponentFactory;
 import tpf.eng.mod.AudioModel;
+import tpf.gui.ComponentFactory;
 import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
 

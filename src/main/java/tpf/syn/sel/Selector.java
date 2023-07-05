@@ -3,7 +3,7 @@ package tpf.syn.sel;
 
 import javax.swing.ImageIcon;
 
-import eng.gui.ComponentFactory;
+import tpf.gui.ComponentFactory;
 
 public enum Selector {
   CONFIG, //

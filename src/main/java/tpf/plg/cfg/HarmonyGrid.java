@@ -4,9 +4,9 @@ package tpf.plg.cfg;
 import javax.swing.JPanel;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
-import eng.gui.ComponentFactory;
 import eng.hrm.TheoryType;
 import tpf.eng.mod.ScoreModel;
+import tpf.gui.ComponentFactory;
 import tpf.plg.PanelGrid;
 
 class HarmonyGrid extends PanelGrid {

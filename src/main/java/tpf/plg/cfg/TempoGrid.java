@@ -7,12 +7,12 @@ import javax.swing.JPanel;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
 import ch.alpine.tensor.Scalar;
-import eng.gui.ComponentFactory;
 import eng.scr.Score;
 import tpf.dat.Tag;
 import tpf.eng.mod.AudioModel;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.TagModel;
+import tpf.gui.ComponentFactory;
 import tpf.mid.gui.ControlBPM;
 import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;

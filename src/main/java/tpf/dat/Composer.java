@@ -11,10 +11,10 @@ import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 
 import ch.alpine.tensor.img.ImageResize;
-import eng.gui.ComponentFactory;
 import sys.Filename;
 import sys.io.FileUtils;
 import tmp.Manager;
+import tpf.gui.ComponentFactory;
 
 /** composer gives a complete partition of Musedata */
 public final class Composer {

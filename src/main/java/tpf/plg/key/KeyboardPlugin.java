@@ -13,13 +13,13 @@ import ch.alpine.bridge.swing.SpinnerLabel;
 import eng.Ivory;
 import eng.Link;
 import eng.Relation;
-import eng.gui.ComponentFactory;
 import eng.mid.RelationReceiver;
 import mid.MidiDevices;
 import mid.get.MidiGetPredicate;
 import sys.mat.IntRange;
 import tpf.eng.mod.ClefBoundsModel;
 import tpf.eng.mod.VoiceModel;
+import tpf.gui.ComponentFactory;
 import tpf.mid.gui.MidiMenu;
 import tpf.plg.PlainPlugin;
 

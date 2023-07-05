@@ -5,10 +5,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
 
 import eng.Ornament;
+import tpf.gui.OrnamentIcon;
 
 class OrnamentTest {
   @Test
   void test() {
-    assertEquals(Ornament.Accent.imageIconHi.getIconWidth(), 32);
+    assertEquals(OrnamentIcon.MAP.get(Ornament.Accent).imageIconHi.getIconWidth(), 32);
   }
 }

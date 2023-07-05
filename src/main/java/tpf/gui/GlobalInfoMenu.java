@@ -16,7 +16,6 @@ import javax.swing.SwingConstants;
 
 import ch.alpine.bridge.ref.util.DialogFieldsEditor;
 import ch.alpine.tensor.ext.FileNameJoin;
-import eng.gui.ComponentFactory;
 import sys.DesktopHelper;
 import sys.gui.StandardMenu;
 import tmp.Manager;

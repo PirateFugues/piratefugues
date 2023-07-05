@@ -8,8 +8,8 @@ import java.util.List;
 import javax.swing.JButton;
 import javax.swing.JToolBar;
 
-import eng.gui.ComponentFactory;
 import tpf.eng.mod.VoiceModel;
+import tpf.gui.ComponentFactory;
 import tpf.plg.StackPlugin;
 import tpf.syn.bld.StackBuilder;
 

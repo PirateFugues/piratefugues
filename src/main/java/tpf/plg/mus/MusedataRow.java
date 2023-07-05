@@ -15,13 +15,13 @@ import java.awt.event.MouseEvent;
 import javax.swing.ImageIcon;
 import javax.swing.JToggleButton;
 
-import eng.gui.ComponentFactory;
 import sys.col.Colors;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.TpfLocal;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;
 import tpf.eng.mod.TagModel;
+import tpf.gui.ComponentFactory;
 import tpf.gui.row.AbstractRow;
 import tpf.prj.bas.Conditioner;
 
