@@ -7,7 +7,6 @@ import java.io.File;
 import java.io.FileFilter;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
@@ -63,10 +62,10 @@ import tpf.cfg.LocalStatic;
  * 
  * Bugs reported by {@link ThePirateFugues}: <a href="http://code.google.com/p/lilypond/issues/detail?id=3790">3790</a>. */
 public class Lilypond {
-  static final Set<String> extensions = new HashSet<>(Arrays.asList("bat", "log", "svg", "png", "pdf"));
+  static final Set<String> extensions = new HashSet<>(List.of("bat", "log", "svg", "png", "pdf"));
 
   public static String version(String executable) {
-    ProcessManager processManager = new ProcessManager(new ProcessBuilder(Arrays.asList(executable, "--version")));
+    ProcessManager processManager = new ProcessManager(new ProcessBuilder(List.of(executable, "--version")));
     try {
       Process process = processManager.executeSafeWaitFor(LocalStatic.getProcessFile(Lilypond.class));
       try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(process.getInputStream()))) {
@@ -100,7 +99,7 @@ public class Lilypond {
   }
 
   public List<File> getFiles() {
-    return Arrays.asList(directory.listFiles(new FileFilter() {
+    return List.of(directory.listFiles(new FileFilter() {
       @Override
       public boolean accept(File file) {
         if (file.isFile()) {

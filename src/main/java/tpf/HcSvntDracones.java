@@ -2,7 +2,6 @@
 package tpf;
 
 import java.io.IOException;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -91,7 +90,7 @@ public enum HcSvntDracones {
   public static List<MusedataVisitor> getMusedataVisitor() {
     return hasRoot() //
         ? thePirateFugues.pirateLogo.createMusedataVisitor()
-        : Arrays.asList(new MusedataProgressBar());
+        : List.of(new MusedataProgressBar());
   }
 
   public static VirtualStudio getVirtualStudio() {

@@ -2,7 +2,6 @@
 package tpf.mid.vst;
 
 import java.io.File;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
@@ -18,7 +17,7 @@ public enum VirtualStudios {
     LIST.add(new KontaktStudio());
     LIST.add(new ReasonStudio());
     // ---
-    List<File> list = Arrays.asList(new File("get", "hauptwerk").listFiles());
+    List<File> list = List.of(new File("get", "hauptwerk").listFiles());
     Collections.sort(list);
     for (File file : list)
       if (file.isDirectory() && !file.getName().endsWith("_"))

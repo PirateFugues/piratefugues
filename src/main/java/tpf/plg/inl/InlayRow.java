@@ -10,8 +10,8 @@ import java.awt.event.MouseEvent;
 import java.awt.event.MouseWheelEvent;
 import java.awt.geom.Path2D;
 import java.awt.geom.Rectangle2D;
-import java.util.Arrays;
 import java.util.EnumSet;
+import java.util.List;
 import java.util.Map.Entry;
 import java.util.NavigableMap;
 import java.util.NavigableSet;
@@ -49,7 +49,7 @@ public final class InlayRow extends MultiVoiceRow {
   InlayPreview inlayPreview = null;
 
   public InlayRow(VoiceModel voiceModel, ScorePlugin scorePlugin) {
-    super(Arrays.asList(voiceModel));
+    super(List.of(voiceModel));
     appendInlayBuilderSubscriber(voiceModel, scorePlugin);
   }
 

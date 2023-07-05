@@ -5,6 +5,7 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.InputStreamReader;
 import java.util.Arrays;
+import java.util.List;
 
 import eng.scr.Score;
 import sys.OperatingSystem;
@@ -39,7 +40,7 @@ public class LameBatch extends AbstractBatch {
    * @param myString
    * @param myScore determines ID3 tag if not-null */
   public ProcessBuilder getProcessBuilder(String myQuality, String myString, Score myScore) {
-    return new ProcessBuilder(Arrays.asList( //
+    return new ProcessBuilder(List.of( //
         getExecutableFile().toString(), //
         "--quiet", //
         myQuality.trim(), //

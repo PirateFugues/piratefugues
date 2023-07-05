@@ -1,7 +1,6 @@
 // code by jph
 package tpf.prj.bas;
 
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.EnumMap;
@@ -51,7 +50,7 @@ public class Conditioner {
   public static void quickStaticEmpty() {
     ConditionerBuild conditionerBuild = new ConditionerBuild(EnumSet.noneOf(KeyMode.class), EnumSet.noneOf(Natur.class));
     conditionerBuild.append(overrideStatic());
-    MusedataIterator.over(new HashSet<>(), Arrays.asList(conditionerBuild));
+    MusedataIterator.over(new HashSet<>(), List.of(conditionerBuild));
   }
 
   // ---

@@ -3,7 +3,6 @@ package usr.ana;
 
 import java.awt.Color;
 import java.io.File;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -185,7 +184,7 @@ class ChordNoteStatistic {
           break;
         }
     });
-    return ChordNoteStatistic.toHtml(Arrays.asList(myChordNoteIonian)); // myChordNoteAeolian
+    return ChordNoteStatistic.toHtml(List.of(myChordNoteIonian)); // myChordNoteAeolian
   }
 
   public static File joint() {
@@ -195,7 +194,7 @@ class ChordNoteStatistic {
       if (myScore.isKeyModeValid)
         myChordNoteIonian.feed(myScore);
     });
-    return ChordNoteStatistic.toHtml(Arrays.asList(myChordNoteIonian));
+    return ChordNoteStatistic.toHtml(List.of(myChordNoteIonian));
   }
 
   public static void main(String[] args) {

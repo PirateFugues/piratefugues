@@ -4,7 +4,6 @@ package usr.dat;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
@@ -34,7 +33,7 @@ class IndexCheck {
   }
 
   ImportFileFilter importFileFilter = new ImportFileFilter();
-  Set<String> set = new HashSet<>(Arrays.asList("", "properties", "txt"));
+  Set<String> set = new HashSet<>(List.of("", "properties", "txt"));
   final Map<String, List<Tag>> myCollisions;
   final Set<Integer> myBWV = new TreeSet<>(range(1, 1128));
 

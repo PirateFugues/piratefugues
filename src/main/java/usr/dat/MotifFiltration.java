@@ -2,7 +2,6 @@
 package usr.dat;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedList;
@@ -80,7 +79,7 @@ class MotifFiltration {
   public static void preprogram(String myString, Integer[][] myInteger) {
     List<Set<Integer>> myList = new LinkedList<>();
     for (Integer[] myArray : myInteger)
-      myList.add(new HashSet<>(Arrays.asList(myArray)));
+      myList.add(new HashSet<>(List.of(myArray)));
     System.out.println(myList);
     new MotifFiltration(TagIO.read(Tag.findByTitle(myString)), myList).exportMidi(myString);
   }

@@ -1,7 +1,6 @@
 // code by jph
 package tpf.gui.eng;
 
-import java.util.Arrays;
 import java.util.List;
 
 import javax.swing.ImageIcon;
@@ -20,7 +19,7 @@ public class TriadTextMenu extends EnumMenu<TriadText> {
 
   @Override
   protected List<TriadText> getList() {
-    return Arrays.asList(TriadText.values());
+    return List.of(TriadText.values());
   }
 
   @Override

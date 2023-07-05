@@ -1,7 +1,6 @@
 // code by jph
 package tpf.utl.lin;
 
-import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map.Entry;
@@ -27,7 +26,7 @@ public class SequenceMatcher extends ItemMatcher {
   final int[] div;
 
   public SequenceMatcher(int deltaIvory, int[] depth) {
-    deltaIvoryList = Arrays.asList(deltaIvory);
+    deltaIvoryList = List.of(deltaIvory);
     this.div = depth;
   }
 

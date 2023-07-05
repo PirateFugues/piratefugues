@@ -1,7 +1,7 @@
 // code by jph
 package tpf.dat.sum;
 
-import java.util.Arrays;
+import java.util.List;
 
 import javax.swing.ImageIcon;
 import javax.swing.JMenuItem;
@@ -51,6 +51,6 @@ public abstract class Overview extends BaseMusedataVisitor {
   public static void quickTest(Overview overview) {
     overview.setOpenWhenDone();
     MusedataIterator.over(new Canon("OverviewTest").musedataSet, //
-        Arrays.asList(overview, new MusedataProgressBar()));
+        List.of(overview, new MusedataProgressBar()));
   }
 }

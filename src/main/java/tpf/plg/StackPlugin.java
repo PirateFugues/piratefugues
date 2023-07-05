@@ -1,7 +1,6 @@
 // code by jph
 package tpf.plg;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.Stack;
 
@@ -59,7 +58,7 @@ public abstract class StackPlugin extends ConditionPlugin {
     getStackBuilder().stackSubscribers.add(stackSubscriber);
     // ---
     {
-      List<Integer> list = Arrays.asList(1000, 2000, 4000, 8000, 16000, 32000);
+      List<Integer> list = List.of(1000, 2000, 4000, 8000, 16000, 32000);
       SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(list);
       spinnerLabel.addSpinnerListener(myInteger -> getStackBuilder().abort_on = myInteger);
       spinnerLabel.setValue(getStackBuilder().abort_on);

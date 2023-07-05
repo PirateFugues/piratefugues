@@ -3,7 +3,6 @@ package usr.pub.sch;
 
 import java.awt.Color;
 import java.io.File;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map.Entry;
 import java.util.NavigableMap;
@@ -29,8 +28,8 @@ import tpf.prj.bas.Condition;
 import usr.dat.sum.CanonConstants;
 
 class SchemelliHtml {
-  static final List<String> choir = Arrays.asList("445", "471", "506");
-  static final List<String> cembalo = Arrays.asList("452", "458");
+  static final List<String> choir = List.of("445", "471", "506");
+  static final List<String> cembalo = List.of("452", "458");
   static final String inactiveColor = "<font color=\"#b0b0b0\">";
   // ---
   static final File root = new File("/media/datahaki/data/djtascha_de/schemellis-gesangbuch");

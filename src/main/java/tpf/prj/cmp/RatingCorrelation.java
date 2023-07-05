@@ -2,7 +2,6 @@
 package tpf.prj.cmp;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
@@ -36,7 +35,7 @@ public class RatingCorrelation {
         throw new RuntimeException(sum + " " + var);
       // ---
       int ordinal = myVector.size();
-      myVector.add(Arrays.asList(myDouble));
+      myVector.add(List.of(myDouble));
       Double[] myEntry = new Double[ordinal + 1];
       for (int count : IntRange.positive(ordinal + 1)) {
         int index = 0;
@@ -46,7 +45,7 @@ public class RatingCorrelation {
           ++index;
         }
       }
-      myTriangle.add(Arrays.asList(myEntry));
+      myTriangle.add(List.of(myEntry));
     }
     // RatingStatics.log(myTower, myTriangle);
   }
@@ -67,7 +66,7 @@ public class RatingCorrelation {
 
   public String getReport(final int ordinal) {
     StringBuilder stringBuilder = new StringBuilder();
-    List<Rating> list = Arrays.asList(Rating.values());
+    List<Rating> list = List.of(Rating.values());
     Collections.sort(list, new Comparator<Rating>() {
       @Override
       public int compare(Rating rating1, Rating rating2) {

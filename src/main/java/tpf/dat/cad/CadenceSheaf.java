@@ -2,7 +2,6 @@
 package tpf.dat.cad;
 
 import java.io.Serializable;
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
@@ -95,14 +94,14 @@ public class CadenceSheaf implements Serializable {
   public CadenceResultSet stepFrom(Triad myBeg) {
     CadenceResultSet cadenceResultSet = new CadenceResultSet();
     for (Entry<Triad, Integer> entry : bivariateMap.getRowMap(myBeg).entrySet())
-      cadenceResultSet.put(Arrays.asList(myBeg, entry.getKey()), entry.getValue());
+      cadenceResultSet.put(List.of(myBeg, entry.getKey()), entry.getValue());
     return cadenceResultSet;
   }
 
   public CadenceResultSet stepTo(Triad myEnd) {
     CadenceResultSet cadenceResultSet = new CadenceResultSet();
     for (Entry<Triad, Integer> myEntry : bivariateMap.getColumnMap(myEnd).entrySet())
-      cadenceResultSet.put(Arrays.asList(myEntry.getKey(), myEnd), myEntry.getValue());
+      cadenceResultSet.put(List.of(myEntry.getKey(), myEnd), myEntry.getValue());
     return cadenceResultSet;
   }
 

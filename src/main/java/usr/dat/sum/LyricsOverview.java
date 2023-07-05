@@ -1,8 +1,8 @@
 // code by jph
 package usr.dat.sum;
 
-import java.util.Arrays;
 import java.util.Collections;
+import java.util.List;
 import java.util.NavigableMap;
 
 import javax.swing.ImageIcon;
@@ -50,6 +50,6 @@ public class LyricsOverview extends CommonOverviewHtml {
     OverviewHtml myOverviewHtml = new LyricsOverview();
     myOverviewHtml.setOpenWhenDone();
     MusedataIterator.over(Collections.singleton(Musedatas.of("Bach_SchemellisSongs")), // Bach_Cantatas Haendel_Ariodant Haendel_Clori
-        Arrays.asList(myOverviewHtml, new MusedataProgressBar()));
+        List.of(myOverviewHtml, new MusedataProgressBar()));
   }
 }

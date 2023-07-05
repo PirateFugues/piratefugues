@@ -17,7 +17,6 @@ import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -381,7 +380,7 @@ public abstract class MultiVoiceRow extends StaffRow {
               lowerEntry.getValue().add(note);
           }
           if (!myBoolean)
-            sortedMap.put(ticks, new LinkedList<>(Arrays.asList(note)));
+            sortedMap.put(ticks, new LinkedList<>(List.of(note)));
         } // end all notes of segment
         if (drawStems) // ... and beams, flags, ...
           for (Entry<Integer, List<Note>> mySegment : sortedMap.entrySet())

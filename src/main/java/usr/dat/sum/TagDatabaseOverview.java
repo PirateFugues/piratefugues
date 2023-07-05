@@ -1,7 +1,7 @@
 // code by jph
 package usr.dat.sum;
 
-import java.util.Arrays;
+import java.util.List;
 
 import javax.swing.ImageIcon;
 
@@ -84,10 +84,10 @@ public class TagDatabaseOverview extends OverviewHtml {
   }
 
   public static void listAll() {
-    Overview myOverview = new TagDatabaseOverview();
-    myOverview.setOpenWhenDone();
+    Overview overview = new TagDatabaseOverview();
+    overview.setOpenWhenDone();
     MusedataIterator.over(Musedatas.allValues(), //
-        Arrays.asList(myOverview, new MusedataProgressBar()));
+        List.of(overview, new MusedataProgressBar()));
   }
 
   public static void main(String[] args) {

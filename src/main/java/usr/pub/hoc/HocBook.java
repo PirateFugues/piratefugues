@@ -3,7 +3,6 @@ package usr.pub.hoc;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -32,7 +31,7 @@ class HocBook {
   public static void main(String[] args) {
     Musedata myMusedata = Musedatas.of("Schemelli_PianoEdition");
     List<Score> myList = new ArrayList<>();
-    Set<String> threeLiner = new HashSet<>(Arrays.asList("456", "490", "464", "492" //
+    Set<String> threeLiner = new HashSet<>(List.of("456", "490", "464", "492" //
         , "507",
         // "450",
         // "461",

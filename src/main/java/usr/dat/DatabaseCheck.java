@@ -1,10 +1,10 @@
 // code by jph
 package usr.dat;
 
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import eng.enc.Encoding;
@@ -72,7 +72,7 @@ class DatabaseCheck extends BaseMusedataVisitor {
     // vivaldi_HarmonicInspiration
     Collection<Musedata> mySet = Collections.singleton(Musedatas.of("vivaldi_HarmonicInspiration")); // Bach_OrganPreludesFugues
     mySet = Musedatas.allValues();
-    MusedataIterator.over(mySet, Arrays.asList(this));
+    MusedataIterator.over(mySet, List.of(this));
   }
 
   int limit = 10000;

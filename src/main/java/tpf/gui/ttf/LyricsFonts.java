@@ -3,7 +3,6 @@ package tpf.gui.ttf;
 
 import java.awt.Font;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -12,7 +11,7 @@ import java.util.Map;
 import ch.alpine.tensor.RealScalar;
 
 public class LyricsFonts {
-  public static final List<String> extensions = Arrays.asList("ttf", "otf");
+  public static final List<String> extensions = List.of("ttf", "otf");
   public static final String java_sans_serif = "Java Sans Serif";
   public static final String java_serif = "Java Serif";
   private static final LyricsFont defaultFont = new LyricsFont(new Font(Font.SANS_SERIF, Font.PLAIN, 10), java_sans_serif, RealScalar.ONE);

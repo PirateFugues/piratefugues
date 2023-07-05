@@ -3,7 +3,6 @@ package tpf.dat.cad;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 
@@ -22,7 +21,7 @@ public class CadenceStatic extends CadenceBuilder {
   public static final Collection<Musedata> collection_default = new Canon(CadenceStatic.class.getSimpleName()).musedataSet;
 
   public static List<MusedataVisitor> getMusedataVisitors() {
-    return Arrays.asList(new CadenceStatic(), new MusedataProgressBar());
+    return List.of(new CadenceStatic(), new MusedataProgressBar());
   }
 
   private static final File FILE = new File(LocalStatic.getBranch("object"), CadenceStatic.class.getSimpleName() + ".object");

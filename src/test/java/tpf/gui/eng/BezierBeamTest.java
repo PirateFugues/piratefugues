@@ -1,6 +1,5 @@
 package tpf.gui.eng;
 
-import java.util.Arrays;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
@@ -16,7 +15,7 @@ import ch.alpine.tensor.sca.Chop;
 class BezierBeamTest {
   @Test
   void testSimple() {
-    List<Double> asList = Arrays.asList(1.0, 2.0, 3.0, 1.0);
+    List<Double> asList = List.of(1.0, 2.0, 3.0, 1.0);
     List<Double> list = BezierBeam.curve(asList, 8);
     Tensor vector = Tensors.vector(asList);
     ScalarTensorFunction scalarTensorFunction = BezierMean.of(RnBiinvariantMean.INSTANCE, vector);

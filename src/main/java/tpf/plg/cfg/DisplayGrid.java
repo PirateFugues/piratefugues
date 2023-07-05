@@ -1,7 +1,6 @@
 // code by jph
 package tpf.plg.cfg;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.stream.IntStream;
 
@@ -117,7 +116,7 @@ class DisplayGrid extends PanelGrid {
       }
       jPanel.add(LayoutUtils.getSeparator());
       {
-        SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(Arrays.asList(0, 1, 2));
+        SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(List.of(0, 1, 2));
         spinnerLabel.addSpinnerListener(myInteger -> {
           displayConfiguration.beamDepth = myInteger;
           scoreModel.requestTickedRepaint();
@@ -127,7 +126,7 @@ class DisplayGrid extends PanelGrid {
         spinnerLabel.addToComponent(jPanel, "beam depth");
       }
       {
-        List<Integer> list = Arrays.asList(5, 6, 7, 8);
+        List<Integer> list = List.of(5, 6, 7, 8);
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(list);
         spinnerLabel.addSpinnerListener(integer -> {
           displayConfiguration.stemHeight = integer;

@@ -1,7 +1,6 @@
 // code by jph
 package tpf.eng.mod;
 
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map.Entry;
@@ -220,7 +219,7 @@ public class VoiceModel {
   }
 
   private boolean canTranspose(Note myNote, int delta) {
-    return canTranspose(Arrays.asList(myNote), delta);
+    return canTranspose(List.of(myNote), delta);
   }
 
   public boolean canTranspose(Collection<Note> collection, int pitch_delta) {
@@ -303,7 +302,7 @@ public class VoiceModel {
   }
 
   public void fireChangeAround(int mouse_ticks) {
-    NavigableSet<Integer> myNavigableSet = ScoreArrays.getAlts(Arrays.asList(voice));
+    NavigableSet<Integer> myNavigableSet = ScoreArrays.getAlts(List.of(voice));
     myNavigableSet.add(scoreModel.myScore.ticks());
     int beg = myNavigableSet.lower(mouse_ticks + 1) == null ? 0 : myNavigableSet.lower(mouse_ticks + 1);
     int end = myNavigableSet.higher(mouse_ticks) == null ? voice.ticks() : myNavigableSet.higher(mouse_ticks);

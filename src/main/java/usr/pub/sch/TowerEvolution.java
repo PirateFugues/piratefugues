@@ -4,7 +4,6 @@ package usr.pub.sch;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.LinkedList;
@@ -242,7 +241,7 @@ class TowerEvolution {
 
   void append(int i) {
     // final int global = (myScore.ticks() - myScore.entry().get()) * subsize + count;
-    List<File> myList = Arrays.asList(root.listFiles());
+    List<File> myList = List.of(root.listFiles());
     Collections.sort(myList);
     File myFile = myList.get(myList.size() - 1);
     Filename myFilename = new Filename(myFile);

@@ -2,7 +2,6 @@
 package tpf.syn.bld;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.EnumSet;
 import java.util.HashSet;
@@ -99,7 +98,7 @@ class CoreEmitter {
       @Override
       public void next(ScoreArray scoreArray, Joint joint) {
         ScoreImages scoreImages = new ScoreImages(scoreModel.myScore, scoreArray, //
-            Arrays.asList(ticks_offset + pos0_local, ticks_offset + pos1_local));
+            List.of(ticks_offset + pos0_local, ticks_offset + pos1_local));
         boolean myBoolean = true;
         final ProjectionAttributes projectionAttributes = scoreModel.getProjectionAttributesCopy();
         for (Condition condition : conditionPre) {

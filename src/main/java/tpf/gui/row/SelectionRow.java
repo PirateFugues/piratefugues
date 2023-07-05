@@ -11,7 +11,7 @@ import java.awt.Rectangle;
 import java.awt.Shape;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseWheelEvent;
-import java.util.Arrays;
+import java.util.List;
 import java.util.NavigableSet;
 import java.util.TreeSet;
 
@@ -161,7 +161,7 @@ public class SelectionRow extends TickedRow {
     return 14 + zoom * 2;
   }
 
-  private static final NavigableSet<Integer> deltaSet = new TreeSet<>(Arrays.asList(1, 2, 4));
+  private static final NavigableSet<Integer> deltaSet = new TreeSet<>(List.of(1, 2, 4));
 
   @Override
   protected void renderShapes(Graphics2D graphics) {

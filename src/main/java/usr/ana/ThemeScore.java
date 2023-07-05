@@ -1,9 +1,9 @@
 // code by jph
 package usr.ana;
 
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map.Entry;
 
 import eng.Clef;
@@ -53,8 +53,8 @@ class ThemeScore {
   }
 
   public static void main(String[] args) {
-    Score myScore = TagIO.read(Tag.findByTitle("wtc108"));
+    Score score = TagIO.read(Tag.findByTitle("wtc108"));
     // System.out.println("ok "+myScore);
-    new ThemeScore(myScore, Arrays.asList(0, 2, 5));
+    new ThemeScore(score, List.of(0, 2, 5));
   }
 }

@@ -2,7 +2,6 @@
 package tpf.utl.lin;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
@@ -19,20 +18,20 @@ import eng.scr.Score;
 import sys.dat.BivariateMap;
 
 public class IvoryProgression {
-  public static final List<Integer> empty = Arrays.asList(new Integer[] {});
-  public static final List<Integer> unison = Arrays.asList(0);
-  public static final List<Integer> sekunde_dn = Arrays.asList(-1);
-  public static final List<Integer> sekunde_up = Arrays.asList(1);
-  public static final List<Integer> sekunde_bi = Arrays.asList(-1, 1);
-  public static final List<Integer> terz_dn = Arrays.asList(-2);
-  public static final List<Integer> terz_up = Arrays.asList(2);
-  public static final List<Integer> terz_bi = Arrays.asList(-2, 2);
-  public static final List<Integer> quarte_dn = Arrays.asList(-3);
-  public static final List<Integer> quarte_up = Arrays.asList(3);
-  public static final List<Integer> quarte_bi = Arrays.asList(-3, 3);
-  public static final List<Integer> quinte_dn = Arrays.asList(-4);
-  public static final List<Integer> quinte_up = Arrays.asList(4);
-  public static final List<Integer> quinte_bi = Arrays.asList(-4, 4);
+  public static final List<Integer> empty = List.of();
+  public static final List<Integer> unison = List.of(0);
+  public static final List<Integer> sekunde_dn = List.of(-1);
+  public static final List<Integer> sekunde_up = List.of(1);
+  public static final List<Integer> sekunde_bi = List.of(-1, 1);
+  public static final List<Integer> terz_dn = List.of(-2);
+  public static final List<Integer> terz_up = List.of(2);
+  public static final List<Integer> terz_bi = List.of(-2, 2);
+  public static final List<Integer> quarte_dn = List.of(-3);
+  public static final List<Integer> quarte_up = List.of(3);
+  public static final List<Integer> quarte_bi = List.of(-3, 3);
+  public static final List<Integer> quinte_dn = List.of(-4);
+  public static final List<Integer> quinte_up = List.of(4);
+  public static final List<Integer> quinte_bi = List.of(-4, 4);
   public static final List<List<Integer>> default_list = new ArrayList<>() {
     {
       add(empty);

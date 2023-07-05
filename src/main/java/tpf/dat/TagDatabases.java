@@ -1,7 +1,6 @@
 // code by jph
 package tpf.dat;
 
-import java.util.Arrays;
 import java.util.List;
 
 import eng.enc.Encoding;
@@ -10,7 +9,7 @@ import eng.scr.Score;
 public enum TagDatabases {
   ;
   public static List<TagDatabase> all() {
-    return Arrays.asList( //
+    return List.of( //
         TempoDatabase.getInstance(), //
         KeyModeDatabase.INSTANCE, //
         DiatonicDatabase.getInstance() //

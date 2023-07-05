@@ -4,7 +4,6 @@ package tpf.utl.ext;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.InputStreamReader;
-import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -66,7 +65,7 @@ public class Pianoteq {
   }
 
   public static String version() {
-    ProcessManager myProcessManager = new ProcessManager(new ProcessBuilder(Arrays.asList(getExecutable(), "--version")));
+    ProcessManager myProcessManager = new ProcessManager(new ProcessBuilder(List.of(getExecutable(), "--version")));
     try {
       Process myProcess = myProcessManager.executeSafeWaitFor(LocalStatic.getProcessFile(Pianoteq.class));
       String string = null;

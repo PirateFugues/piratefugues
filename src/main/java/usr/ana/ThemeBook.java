@@ -2,8 +2,8 @@
 package usr.ana;
 
 import java.io.File;
-import java.util.Arrays;
 import java.util.Collection;
+import java.util.List;
 import java.util.Map.Entry;
 import java.util.NavigableMap;
 import java.util.Optional;
@@ -131,7 +131,7 @@ class ThemeBook extends Overview {
         String title = "Themes in " + myKeyMode + (normalize ? " transposed to KeySignature 0" : "");
         System.out.println(title);
         ThemeBook myThemeBook = new ThemeBook(FileNameJoin.of("put", "lilypond", filename), title, myKeyMode, normalize);
-        MusedataIterator.over(myCollection, Arrays.asList(myThemeBook));
+        MusedataIterator.over(myCollection, List.of(myThemeBook));
       }
   }
 }

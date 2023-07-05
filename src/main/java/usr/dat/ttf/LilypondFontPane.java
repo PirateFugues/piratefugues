@@ -10,7 +10,6 @@ import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.image.BufferedImage;
 import java.io.File;
-import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.LinkedList;
 import java.util.List;
@@ -58,7 +57,7 @@ class LilypondFontPane<T extends NotationFont> {
     // myPairs.add(Arrays.asList("pedal", "*", "e"));
     // ---
     // used in the reply to robert:
-    myPairs.add(Arrays.asList("noteheads", "sM1neomensural", "s2neomensural"));
+    myPairs.add(List.of("noteheads", "sM1neomensural", "s2neomensural"));
   }
 
   void carryOut() {

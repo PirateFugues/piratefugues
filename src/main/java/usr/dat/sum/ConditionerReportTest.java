@@ -1,9 +1,9 @@
 // code by jph
 package usr.dat.sum;
 
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.EnumSet;
+import java.util.List;
 
 import eng.Division;
 import eng.KeyMode;
@@ -19,7 +19,7 @@ class ConditionerReportTest {
     Collection<Musedata> myCollection = Canon.load(CanonConstants.WellTemperedClavier).musedataSet;
     Conditioner.quickStaticBuild(EnumSet.allOf(KeyMode.class), EnumSet.of(Natur.C), myCollection); // false
     ConditionerReport myConditionerReport = new ConditionerReport(Conditioner.getInstance());
-    System.out.println(myConditionerReport.asString(3, new Division(Arrays.asList(12, 6, 2, 1))));
+    System.out.println(myConditionerReport.asString(3, new Division(List.of(12, 6, 2, 1))));
     GlobalSwitch.open(myConditionerReport.asHtml());
   }
 }

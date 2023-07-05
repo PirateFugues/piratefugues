@@ -16,26 +16,25 @@ public enum ShapeType {
   TORRENT_HOOK, // Torrent; in headerRow
   CONDITION, // in string row
   INSTRUCTION, // stack header row
-  // ===
+  // ---
   ORNAMENT, // Ornament
   DYNAMICS, // Dynamics
   LYRIC, // Lyric, and text
   FUGALSEED, //
-  // ===
+  // ---
   TONE_NOT_IMPLIED, //
   NOTE, // Note
   NOTE_SINGLE, // Note
   MOTIF_TORRENT, // Torrent
   INLAY_ATTRIBUTES, // Attributes
-  // ===
+  // ---
   FIGUREDBASS, // FiguredBass
   CHORD, // ChordCoverage and ChordFilter
   DIATONE_STRING, //
-  // ===
+  // ---
   NUMBER, // NumberRow
-  // ===
-  PLAY_START, // SelectionRow
-  ;
+  // ---
+  PLAY_START; // SelectionRow
 
   public static final Set<ShapeType> hover = EnumSet.of( //
       INLAY_SIZE, TANGENTS_ARROW, TANGENTS_POINT, TRACKING_POINT, TORRENT_HOOK, CONDITION, INSTRUCTION, //

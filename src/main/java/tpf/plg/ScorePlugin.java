@@ -4,7 +4,6 @@ package tpf.plg;
 import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.Rectangle;
-import java.util.Arrays;
 import java.util.List;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
@@ -29,7 +28,7 @@ public abstract class ScorePlugin extends SheetPlugin {
         addAbstractRow(new NumberRow(conditionBuilder, (TicksProjection<?>) scoreModel.conditionMap.get(condition)));
     // ---
     addAbstractRow(new HeptaFilterRow());
-    List<ChordRow> list = Arrays.asList(new ChordCoverageRow(), new ChordFilterRow());
+    List<ChordRow> list = List.of(new ChordCoverageRow(), new ChordFilterRow());
     list.forEach(chordRow -> addAbstractRow(chordRow));
     if (!HcSvntDracones.hasRoot())
       list.forEach(chordRow -> scoreModel.musedataVisitors.add(chordRow.musedataVisitor));

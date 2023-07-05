@@ -2,7 +2,7 @@
 package tpf.plg.edt;
 
 import java.awt.Graphics2D;
-import java.util.Arrays;
+import java.util.List;
 import java.util.Map.Entry;
 import java.util.NavigableMap;
 import java.util.NavigableSet;
@@ -20,7 +20,7 @@ import tpf.syn.tan.TangentsVoice;
 
 final class EditorRow extends TorrentRow {
   EditorRow(final VoiceModel voiceModel) {
-    super(Arrays.asList(voiceModel));
+    super(List.of(voiceModel));
   }
 
   @Override

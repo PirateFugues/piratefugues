@@ -2,8 +2,8 @@
 package usr.ana;
 
 import java.io.File;
-import java.util.Arrays;
 import java.util.Collections;
+import java.util.List;
 import java.util.NavigableMap;
 import java.util.Set;
 
@@ -110,7 +110,7 @@ public class ResourceOverview extends OverviewHtml {
     Set<Musedata> mySet = Collections.singleton(Musedatas.of("Bach_SchemellisSongs"));
     mySet = new Canon("ScriptHakenberg").musedataSet;
     MusedataIterator.over(mySet, //
-        Arrays.asList(myOverviewHtml, new MusedataProgressBar()));
+        List.of(myOverviewHtml, new MusedataProgressBar()));
   }
 
   public static void main(String[] args) {

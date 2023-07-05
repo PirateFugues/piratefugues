@@ -2,7 +2,6 @@
 package tpf.plg.cad;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -125,7 +124,7 @@ public class CadenceModel {
         break;
     }
     for (; index < vector.size(); ++index)
-      vector.get(index).setCadence(Arrays.asList(new Triad[] {}), 0);
+      vector.get(index).setCadence(List.of(new Triad[] {}), 0);
   }
 
   public void toggleSelected(Triad triad) {

@@ -2,7 +2,7 @@
 package usr.dat.tag;
 
 import java.io.File;
-import java.util.Arrays;
+import java.util.List;
 import java.util.SortedMap;
 import java.util.TreeMap;
 
@@ -70,6 +70,6 @@ class MetaDump extends Overview {
       }
       sortedMap.put(key, tag);
     });
-    TagIterator.over(sortedMap.values(), Arrays.asList(overview, new MusedataProgressBar()));
+    TagIterator.over(sortedMap.values(), List.of(overview, new MusedataProgressBar()));
   }
 }

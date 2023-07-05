@@ -2,7 +2,6 @@
 package usr.vid;
 
 import java.io.File;
-import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -21,9 +20,9 @@ enum VideoConcat {
   static void frames(String myTitle) {
     // File myFileA = ;
     List<File> list = new LinkedList<>();
-    list.addAll(Arrays.asList(new File(root, myTitle + "a").listFiles()));
-    list.addAll(Arrays.asList(new File(root, myTitle + "b").listFiles()));
-    // myList.addAll(Arrays.asList(new File(root, myTitle + "c").listFiles()));
+    list.addAll(List.of(new File(root, myTitle + "a").listFiles()));
+    list.addAll(List.of(new File(root, myTitle + "b").listFiles()));
+    // myList.addAll(List.of(new File(root, myTitle + "c").listFiles()));
     // ---
     File myDirectory = new File(root, myTitle);
     myDirectory.mkdir();

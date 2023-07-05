@@ -1,7 +1,6 @@
 // code by jph
 package tpf.gui;
 
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.List;
@@ -31,7 +30,7 @@ public abstract class ClefMenu extends EnumMenu<Clef> {
 
   @Override
   protected List<Clef> getList() {
-    return Arrays.asList(Clef.values());
+    return List.of(Clef.values());
   }
 
   @Override

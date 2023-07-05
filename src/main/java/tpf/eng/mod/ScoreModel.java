@@ -7,7 +7,6 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.EnumMap;
 import java.util.EnumSet;
@@ -159,7 +158,7 @@ public class ScoreModel {
   // ---
   public boolean matcherEnabled = false;
   public boolean matcherUnique = true; // TODO TPF this should go to SearchModel
-  public static final List<Integer> matcherLimits = Arrays.asList(200, 500, 1000, 2000);
+  public static final List<Integer> matcherLimits = List.of(200, 500, 1000, 2000);
   public int matcherLimit = 500;
   // ---
   public boolean conditionerTangentsBundle = true; // TODO TPF move somewhere else

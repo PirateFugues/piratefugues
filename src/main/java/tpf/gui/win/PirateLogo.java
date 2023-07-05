@@ -1,7 +1,6 @@
 // code by jph
 package tpf.gui.win;
 
-import java.util.Arrays;
 import java.util.List;
 
 import javax.swing.JComponent;
@@ -29,7 +28,7 @@ public class PirateLogo {
   }
 
   public List<MusedataVisitor> createMusedataVisitor() {
-    return Arrays.asList( //
+    return List.of( //
         pirateBar.createMusedataVisitor(), //
         new BaseMusedataVisitor() {
           @Override

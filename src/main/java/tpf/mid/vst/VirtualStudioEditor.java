@@ -50,7 +50,6 @@ abstract class VirtualStudioEditor {
   }
 
   // END: manage the editors
-  // ==============================================
   // ---
   final VirtualStudio virtualStudio;
   private JDialog jDialog;

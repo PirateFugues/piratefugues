@@ -1,7 +1,7 @@
 // code by jph
 package usr.ana;
 
-import java.util.Arrays;
+import java.util.List;
 
 import eng.scr.Score;
 import tpf.dat.BaseMusedataVisitor;
@@ -32,6 +32,6 @@ class ScoreTextSearch {
 
   public static void main(String[] args) {
     ScoreTextSearch myScoreSearch = new ScoreTextSearch("kripp");
-    MusedataIterator.over(Musedatas.allValues(), Arrays.asList(new MusedataProgressBar(), myScoreSearch.myMusedataVisitor));
+    MusedataIterator.over(Musedatas.allValues(), List.of(new MusedataProgressBar(), myScoreSearch.myMusedataVisitor));
   }
 }

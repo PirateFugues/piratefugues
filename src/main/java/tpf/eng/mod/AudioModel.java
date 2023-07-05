@@ -1,7 +1,6 @@
 // code by jph
 package tpf.eng.mod;
 
-import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
@@ -59,7 +58,7 @@ public class AudioModel {
   private static final int factor = 12;
   private static final Random RANDOM = new Random();
   // ---
-  public static final List<Scalar> fermataFractions = Arrays.asList( //
+  public static final List<Scalar> fermataFractions = List.of( //
       RealScalar.ONE, //
       RationalScalar.of(3, 4), //
       RationalScalar.of(2, 3), //
@@ -245,7 +244,7 @@ public class AudioModel {
             Joint joint = scoreJoint1.navigableMap.get(noteEntry.prev_ticks);
             List<Integer> ante = joint.pitchAnteSorted();
             List<Integer> post = joint.pitchPostUnsortedList();
-            List<Integer> postNote = Arrays.asList(noteEntry.prev_note.tone().pitch());
+            List<Integer> postNote = List.of(noteEntry.prev_note.tone().pitch());
             {
               vel += (post.size() - voices * 0.5) * dynamicsCoverage * 0.01;
               // ---

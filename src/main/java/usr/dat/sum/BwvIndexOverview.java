@@ -2,7 +2,6 @@
 package usr.dat.sum;
 
 import java.io.File;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map.Entry;
 import java.util.NavigableSet;
@@ -142,7 +141,7 @@ public class BwvIndexOverview extends OverviewHtml {
     OverviewHtml myOverviewHtml = new BwvIndexOverview();
     myOverviewHtml.setOpenWhenDone();
     MusedataIterator.inThread(new Canon("ComposerBach").musedataSet, //
-        Arrays.asList(myOverviewHtml, new MusedataProgressBar()));
+        List.of(myOverviewHtml, new MusedataProgressBar()));
     System.out.println("done");
   }
 }

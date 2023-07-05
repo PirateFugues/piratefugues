@@ -2,7 +2,6 @@
 package tpf.cfg;
 
 import java.io.File;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
@@ -69,7 +68,7 @@ public class GlobalSwitch {
   }
 
   public List<File> getDataRoots() {
-    return Arrays.asList(database.directory, scores.directory);
+    return List.of(database.directory, scores.directory);
   }
 
   public static boolean check() {
