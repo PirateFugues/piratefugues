@@ -19,7 +19,6 @@ import sys.gui.SplashScreen;
 import sys.gui.StandardMenu;
 import tmp.Manager;
 import tpf.cfg.GlobalSwitch;
-import tpf.cfg.Local;
 import tpf.cfg.LocalStatic;
 import tpf.cfg.TpfLocal;
 import tpf.dat.Musedata;
@@ -207,7 +206,7 @@ public class ThePirateFugues extends ToolbarFrame {
     ReflectionMarkers.INSTANCE.enableDebugPrint();
     LookAndFeels.LIGHT.updateComponentTreeUI();
     // ---
-    if (Local.check()) {
+    if (GlobalSwitch.check()) {
       System.out.println("CHECKS OK");
       SplashScreen splashScreen = GlobalSwitch.GLOBAL.showSplashScreen //
           ? SplashScreen.create(ResourceData.bufferedImage("/tpf/img/cover/splash_blue.jpg"))

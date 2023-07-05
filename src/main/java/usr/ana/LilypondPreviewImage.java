@@ -7,7 +7,7 @@ import ch.alpine.tensor.Scalar;
 import eng.enc.api.ExportOptions;
 import eng.enc.ly.LilypondFormat;
 import eng.scr.Score;
-import tpf.cfg.Local;
+import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.utl.ext.Lilypond;
 
@@ -31,7 +31,7 @@ class LilypondPreviewImage {
     Lilypond myLilypond = new Lilypond(myFile);
     myLilypond.png = true;
     myLilypond.preview = true;
-    myLilypond.compile(Local.GLOBAL.lilypond.toString());
+    myLilypond.compile(GlobalSwitch.GLOBAL.lilypond.toString());
     previewPng = new File(myDirectory, myTitle + ".preview.png");
     if (!previewPng.exists())
       throw new RuntimeException("missing " + previewPng);

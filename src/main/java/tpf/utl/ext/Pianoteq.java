@@ -11,7 +11,7 @@ import java.util.stream.Collectors;
 import ch.alpine.tensor.ext.FileNameJoin;
 import sys.ProcessManager;
 import tmp.ManagerOp;
-import tpf.cfg.Local;
+import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.mid.vst.PianoteqPreset;
 
@@ -44,7 +44,7 @@ import tpf.mid.vst.PianoteqPreset;
 public class Pianoteq {
   // ---
   public static File getExecutableFile() {
-    return Local.GLOBAL.pianoteq;
+    return GlobalSwitch.GLOBAL.pianoteq;
   }
 
   public static boolean isAvailable() {

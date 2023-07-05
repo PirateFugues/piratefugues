@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import tpf.cfg.Local;
+import tpf.cfg.GlobalSwitch;
 
 public class Musedatas {
   /** keys are lowerCase! use mapKey for consistency */
@@ -21,7 +21,7 @@ public class Musedatas {
   }
 
   static {
-    new DatabaseIndex(Local.GLOBAL.getDataRoots()) {
+    new DatabaseIndex(GlobalSwitch.GLOBAL.getDataRoots()) {
       @Override
       public void invokeMusedata(String string, File directory, String description) {
         if (!MAP.containsKey(mapKey(string))) {

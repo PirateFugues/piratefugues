@@ -10,7 +10,7 @@ import eng.scr.Score;
 import sys.OperatingSystem;
 import sys.ProcessManager;
 import sys.dat.CharsetGerman;
-import tpf.cfg.Local;
+import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 
 /** LAME 64bits version 3.99.5 (http://lame.sf.net) */
@@ -19,7 +19,7 @@ public class LameBatch extends AbstractBatch {
 
   @Override
   public File getExecutableFile() {
-    return Local.GLOBAL.lame;
+    return GlobalSwitch.GLOBAL.lame;
   }
 
   public String version() {

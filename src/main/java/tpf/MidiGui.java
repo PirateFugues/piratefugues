@@ -4,7 +4,6 @@ package tpf;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
-import java.rmi.RemoteException;
 
 import javax.sound.midi.MidiDevice;
 import javax.swing.JButton;
@@ -140,7 +139,7 @@ public class MidiGui extends ToolbarFrame {
     closeServer();
   }
 
-  public static void main(String[] args) throws RemoteException {
+  public static void main(String[] args) {
     if (FileBlock.of(LocalStatic.resourceLocator().root(), MidiGui.class.getSimpleName(), true))
       return;
     ReflectionMarkers.INSTANCE.enableDebugPrint();

@@ -17,7 +17,7 @@ import java.util.TreeSet;
 import eng.enc.ImportFileFilter;
 import sys.Filename;
 import tpf.HcSvntDracones;
-import tpf.cfg.Local;
+import tpf.cfg.GlobalSwitch;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
 import tpf.dat.Tag;
@@ -39,7 +39,7 @@ class IndexCheck {
   final Set<Integer> myBWV = new TreeSet<>(range(1, 1128));
 
   public IndexCheck() {
-    recur(Local.GLOBAL.database.directory);
+    recur(GlobalSwitch.GLOBAL.database.directory);
     myCollisions = new TreeMap<>();
     Musedata.toTagStream(Musedatas.allValues()).forEach(tag -> {
       if (!myCollisions.containsKey(tag.title))

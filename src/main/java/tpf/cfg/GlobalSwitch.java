@@ -2,18 +2,30 @@
 package tpf.cfg;
 
 import java.io.File;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Objects;
 
 import ch.alpine.bridge.ref.ann.FieldClip;
 import ch.alpine.bridge.ref.ann.FieldLabel;
 import ch.alpine.bridge.ref.ann.FieldSelectionArray;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
+import ch.alpine.bridge.ref.util.DialogFieldsEditor;
 import sys.DesktopHelper;
 
 @ReflectionMarker
 public class GlobalSwitch {
   public static final GlobalSwitch GLOBAL = LocalStatic.resourceLocator().tryLoad(new GlobalSwitch());
   // ---
+  public final ScoreDirectory database = new ScoreDirectory();
+  public final ScoreDirectory scores = new ScoreDirectory();
+  // ---
+  public File git;
+  public File lilypond;
+  public File pianoteq;
+  public File lame;
+// ---
+  
   @FieldLabel("hide splash screen at startup")
   public Boolean showSplashScreen = true;
   @FieldLabel("main window always on top of desktop")
@@ -53,4 +65,20 @@ public class GlobalSwitch {
     if (!GLOBAL.bypassShowFiles)
       DesktopHelper.open(file);
   }
+  
+  public boolean isValid() {
+    return database.isValid() //
+        && scores.isValid(); //
+  }
+
+  public List<File> getDataRoots() {
+    return Arrays.asList(database.directory, scores.directory);
+  }
+
+  public static boolean check() {
+    if (!GLOBAL.isValid())
+      DialogFieldsEditor.show(null, GLOBAL, null, true, LocalStatic.resourceLocator()::trySave);
+    return GLOBAL.isValid();
+  }
+
 }

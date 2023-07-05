@@ -5,7 +5,7 @@ import java.io.File;
 
 import sys.io.FileUtils;
 import sys.mat.IntRange;
-import tpf.cfg.Local;
+import tpf.cfg.GlobalSwitch;
 import tpf.utl.ext.Lilypond;
 
 /** in order to recompile on linux */
@@ -20,7 +20,7 @@ public class SchemelliLilypond {
     Lilypond myLilypond = new Lilypond(new File(root, String.format("sch0%d/sch0%d.ly", index, index)));
     myLilypond.png = true;
     myLilypond.pdf = true;
-    myLilypond.compile(Local.GLOBAL.lilypond.toString());
+    myLilypond.compile(GlobalSwitch.GLOBAL.lilypond.toString());
     try {
       {
         File src = new File(root, String.format("sch0%d/sch0%d.png", index, index));

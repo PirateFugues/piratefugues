@@ -9,7 +9,7 @@ import java.util.stream.Collectors;
 
 import sys.mat.TokenStream;
 import tmp.ManagerOp;
-import tpf.cfg.Local;
+import tpf.cfg.GlobalSwitch;
 
 /** configuration required prior use
  * 
@@ -20,7 +20,7 @@ import tpf.cfg.Local;
  * </pre> */
 public class Git {
   private static String getExecutable() {
-    return Local.GLOBAL.git.toString();
+    return GlobalSwitch.GLOBAL.git.toString();
   }
 
   public final File myDirectory;

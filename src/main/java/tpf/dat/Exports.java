@@ -39,7 +39,6 @@ import sys.ProcessManager;
 import sys.col.ImageConvert;
 import sys.gui.ImageExport;
 import tpf.cfg.GlobalSwitch;
-import tpf.cfg.Local;
 import tpf.cfg.LocalStatic;
 import tpf.eng.mod.AudioConfiguration;
 import tpf.eng.mod.ScoreModel;
@@ -127,7 +126,7 @@ public enum Exports {
         lilypond.png = true;
         lilypond.setResolutionFor1280x720();
         // myLilypond.setResolutionFor720x1280();
-        lilypond.compile(Local.GLOBAL.lilypond.toString());
+        lilypond.compile(GlobalSwitch.GLOBAL.lilypond.toString());
         for (File myOut : lilypond.getFiles()) {
           Filename filename = new Filename(myOut);
           if (filename.hasExtension("png"))

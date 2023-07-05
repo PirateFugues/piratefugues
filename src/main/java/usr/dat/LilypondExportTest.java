@@ -10,7 +10,7 @@ import eng.enc.ly.LilypondScore;
 import eng.enc.ly.LilypondWriter;
 import eng.scr.Score;
 import sys.DesktopHelper;
-import tpf.cfg.Local;
+import tpf.cfg.GlobalSwitch;
 import tpf.dat.Musedatas;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;
@@ -49,7 +49,7 @@ public class LilypondExportTest {
         myLilypond.delete_old = true;
         myLilypond.pdf = true;
         myLilypond.png = true;
-        myLilypond.compile(Local.GLOBAL.lilypond.toString()); // ideally the compilation process should happen in a separate thread with
+        myLilypond.compile(GlobalSwitch.GLOBAL.lilypond.toString()); // ideally the compilation process should happen in a separate thread with
         DesktopHelper.navigateTo(myLyFile);
       } catch (Exception exception) {
         exception.printStackTrace();
