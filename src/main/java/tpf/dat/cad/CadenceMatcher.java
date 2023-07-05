@@ -10,6 +10,7 @@ import eng.ScoreEntry;
 import eng.enc.utl.CoverageBundle;
 import eng.enc.utl.ScoreChords;
 import eng.hrm.Theory;
+import eng.ops.Normalization;
 import eng.scr.Score;
 import eng.tri.Triad;
 import eng.tri.TriadText;
@@ -20,7 +21,6 @@ import tpf.eng.mod.ScoreModel;
 import tpf.plg.Plugin;
 import tpf.prj.mat.ItemMatcher;
 import tpf.prj.mat.MatchItem;
-import tpf.utl.ext.Normalization;
 
 /** only sequence matters, not location in division */
 public class CadenceMatcher extends ItemMatcher {

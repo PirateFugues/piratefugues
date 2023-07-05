@@ -175,12 +175,12 @@ public abstract class StaffRow extends TickedRow {
   }
 
   protected int pitch2pixel(int pitch) {
-    Tone myNote = scoreModel.myScore.keySignature.chromaticScale().getTone(pitch);
+    Tone myNote = scoreModel.myScore.keySignature.dodecatonicScale().getTone(pitch);
     return ivory_zero - myNote.ivory().ivory() * ivory_unit - myNote.diatoneAlter().alter().delta() * ivory_unit / 2;
   }
 
   public void renderPitchFilter(Graphics myGraphics, int ticks, int pitch) {
-    int ivory = scoreModel.myScore.keySignature.chromaticScale().getIvory(pitch).ivory();
+    int ivory = scoreModel.myScore.keySignature.dodecatonicScale().getIvory(pitch).ivory();
     Point myPoint = getPoint(ticks, ivory);
     Polygon myPolygon = ModernRender.getHeadPolygon(ivory_unit, myPoint.x, myPoint.y);
     myGraphics.setColor(Colors.alpha064(Color.WHITE));

@@ -42,7 +42,7 @@ class VariationsTest {
       // variations.list.add(new ChromaticVariation(KeySignature.C.chromaticScale()));
       // myVariations.myList.add(new HarmonyVariation(myHarmony));
       // variations.list.add(new InversionVariation(KeySignature.C.chromaticScale()));
-      variations.list.add(new TransposeVariation(KeySignature.C.chromaticScale()));
+      variations.list.add(new TransposeVariation(KeySignature.C.dodecatonicScale()));
       // myVariations.myList.add(new AugmentationVariation(new Fraction(2,1)));
       for (Torrent myTorrent : variations.getAll(myT1, new TreeSet<>())) {
         System.out.println(myTorrent.list);

@@ -38,7 +38,7 @@ public class Fortune {
         if (myInteger == null) // holding note
           contrapunct.list.get(count).last().setTicks(contrapunct.list.get(count).last().ticks() + 1);
         else
-          contrapunct.list.get(count).list.add(new Note(keySignature.chromaticScale().getTone(myInteger), 1));
+          contrapunct.list.get(count).list.add(new Note(keySignature.dodecatonicScale().getTone(myInteger), 1));
         ++count;
       }
       vector.add(contrapunct);

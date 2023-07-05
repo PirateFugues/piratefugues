@@ -10,6 +10,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.function.BiConsumer;
 
 import eng.KeyMode;
 import eng.KeySignature;
@@ -74,7 +75,7 @@ public class CadenceSheaf implements Serializable {
         myTotal.put(myEntry, myTotal.get(myEntry) + 1);
     // ---
     for (HarmonicSequence harmonicSequence : harmonicProjection.list)
-      StaticHelper.fold(this::feedPair, harmonicSequence.list);
+      CadenceSheaf.fold(this::feedPair, harmonicSequence.list);
   }
 
   private void feedPair(Triad myPrev, Triad myNext) {
@@ -110,5 +111,15 @@ public class CadenceSheaf implements Serializable {
     for (HarmonicSequence myHarmonicSequence : collection)
       cadenceResultSet.addAll(myHarmonicSequence.fromTo(myBeg, myEnd, maxLength));
     return cadenceResultSet;
+  }
+
+  /** @param biConsumer is invoked on all consecutive pairs
+   * @param list */
+  public static <T> void fold(BiConsumer<T, T> biConsumer, List<T> list) {
+    if (!list.isEmpty()) {
+      T prev = list.get(0);
+      for (T next : list.subList(1, list.size()))
+        biConsumer.accept(prev, prev = next); // bad style
+    }
   }
 }

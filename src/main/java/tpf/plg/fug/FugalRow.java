@@ -77,7 +77,7 @@ class FugalRow extends FilterTowerRow {
   @Override
   public void mousePressed(MouseEvent mouseEvent) {
     // super.mousePressed(myMouseEvent); note edit
-    Scale scale = scoreModel.myScore.keySignature.chromaticScale();
+    Scale scale = scoreModel.myScore.keySignature.dodecatonicScale();
     if (scoreModel.fugalBuilder.configuration_mode()) {
       seedPressed = null;
       ShapeObject shapeObject = getShapeAt(mouseEvent.getPoint(), ShapeType.FUGALSEED);
@@ -93,7 +93,7 @@ class FugalRow extends FilterTowerRow {
   @Override
   public void lazyDragged(MouseEvent mouseEvent) {
     // super.mouseDragged(myMouseEvent);
-    Scale scale = scoreModel.myScore.keySignature.chromaticScale();
+    Scale scale = scoreModel.myScore.keySignature.dodecatonicScale();
     if (scoreModel.fugalBuilder.configuration_mode())
       if (seedPressed != null) {
         VoiceModel voiceModel = getFirstVoiceModel();

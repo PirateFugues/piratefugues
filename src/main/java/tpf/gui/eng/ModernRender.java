@@ -11,7 +11,6 @@ import java.awt.geom.Path2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 
-import eng.Alter;
 import eng.KeySignature;
 import eng.Note;
 import eng.Stem;
@@ -103,9 +102,7 @@ public class ModernRender extends CoreRender {
     double pfy = point.getY() + (1 - stem.signature() * 3) * ivory_unit;
     // ---
     if (!keySignature.diatonicScale().containsExact(note.tone().diatoneAlter())) {
-      String string = note.tone().diatoneAlter().alter().getAccidental();
-      if (string.isEmpty())
-        string = Alter.neutralUnicode;
+      String string = note.tone().diatoneAlter().alter().getAccidentalAbsolute();
       // ---
       Rectangle2D rectangle2D = getBounds(graphics.getFont(), string);
       graphics.drawString(string, //

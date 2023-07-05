@@ -12,7 +12,6 @@ import java.util.Collection;
 import java.util.EnumSet;
 import java.util.Map.Entry;
 
-import eng.Alter;
 import eng.Dynamics;
 import eng.Natur;
 import eng.Note;
@@ -168,9 +167,7 @@ public abstract class TorrentRow extends MultiVoiceRow {
       graphics.drawPolygon(polygon);
       Score score = scoreModel.myScore;
       if (!score.keySignature.diatonicScale().containsExact(mouseNote.note.tone().diatoneAlter())) { // technically, this is redundant code
-        String string = mouseNote.note.tone().diatoneAlter().alter().getAccidental();
-        if (string.isEmpty())
-          string = Alter.neutralUnicode;
+        String string = mouseNote.note.tone().diatoneAlter().alter().getAccidentalAbsoluteUnicode();
         Stem stem = Stem.UP; // getFirstVoiceModel().myVoice.myStem;
         int pfy = point.y + (1 - stem.signature() * 3) * ivory_unit;
         graphics.drawString(string, point.x - ivory_unit, pfy);
@@ -403,7 +400,7 @@ public abstract class TorrentRow extends MultiVoiceRow {
     if (score.triad.containsKey(mouse_ticks)) {
       Triad triad = score.triad.get(mouse_ticks);
       for (Natur natur : triad.set()) {
-        Note note = new Note(score.keySignature.chromaticScale().getTone(natur.ordinal()), ticks);
+        Note note = new Note(score.keySignature.dodecatonicScale().getTone(natur.ordinal()), ticks);
         final int delta = mouse_ivory - note.tone().ivory().ivory();
         if (delta % 7 == 0) {
           note.setTone(note.tone().transposeByOctaves(delta / 7));

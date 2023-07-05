@@ -8,7 +8,6 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import eng.KeySignature;
-import eng.Tone;
 import eng.Torrent;
 
 public class Variations {
@@ -19,14 +18,15 @@ public class Variations {
    * @return set of torrents that each begin with a note between c0 and b0 */
   public final Set<Torrent> getAll(Torrent template, Set<Torrent> set) {
     template = template.cloneTorrent();
-    template.transposeByOctave(-(template.first().tone().ivory().octave() - Tone.CENTER_OCTAVE));
+    // template.transposeByOctave(-(template.first().tone().ivory().octave() - Tone.CENTER_OCTAVE));
     set.add(template);
     for (AbstractVariation abstractVariation : list)
-      for (Torrent clone : new HashSet<>(set))
-        abstractVariation.vary(clone).forEach(myTorrent -> {
-          myTorrent.transposeByOctave(-(myTorrent.first().tone().ivory().octave() - Tone.CENTER_OCTAVE));
-          set.add(myTorrent);
-        });
+      for (Torrent clone : new HashSet<>(set)) {
+        // abstractVariation.vary(clone).forEach(myTorrent -> {
+        // myTorrent.transposeByOctave(-(myTorrent.first().tone().ivory().octave() - Tone.CENTER_OCTAVE));
+        // set.add(myTorrent);
+        // });
+      }
     return set;
   }
 
@@ -52,7 +52,7 @@ public class Variations {
   public static Set<Torrent> createAtonal(KeySignature keySignature, Set<Variation> variationSet, Torrent torrent, Set<Torrent> set) {
     Variations variations = new Variations();
     variations.list.addAll(variationSet.stream() //
-        .map(myVariation -> myVariation.getAbstractVariation(keySignature.chromaticScale())).collect(Collectors.toList()));
+        .map(myVariation -> myVariation.getAbstractVariation(keySignature.dodecatonicScale())).collect(Collectors.toList()));
     set.addAll(variations.getAll(torrent, new HashSet<>()));
     return set;
   }

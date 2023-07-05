@@ -306,7 +306,7 @@ public class EditorPlugin extends ScorePlugin {
       JMenu jMenu = new JMenu("project " + myMeasureCounter.textInterval(ticksRange));
       jMenu.setIcon(ComponentFactory.getIcon("icon.neu.png"));
       {
-        DodecatonicScale chromaticScale = scoreModel.myScore.keySignature.chromaticScale();
+        DodecatonicScale chromaticScale = scoreModel.myScore.keySignature.dodecatonicScale();
         JMenuItem jMenuItem = new JMenuItem("to chromatic scale " + chromaticScale.map().values());
         jMenuItem.addActionListener(actionEvent -> applyNoteMap(myNote -> new Note(chromaticScale.getTone(myNote.tone().pitch()), myNote.ticks()), beg, end));
         jMenu.add(jMenuItem);

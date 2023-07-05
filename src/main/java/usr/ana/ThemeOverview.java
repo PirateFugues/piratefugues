@@ -6,13 +6,13 @@ import java.util.Optional;
 
 import eng.Torrent;
 import eng.Voice;
+import eng.ops.Normalization;
 import eng.scr.Score;
 import sys.mat.Ratio;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;
 import tpf.dat.sum.OverviewHtml;
 import tpf.gui.MeasureCounter;
-import tpf.utl.ext.Normalization;
 import tpf.utl.fac.MotifExtraction;
 
 class ThemeOverview extends OverviewHtml {

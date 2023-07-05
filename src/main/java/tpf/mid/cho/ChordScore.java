@@ -96,7 +96,7 @@ public abstract class ChordScore {
     if (0 < vel) {
       final int rgb = 255 - 2 * vel;
       // System.out.println("pitch=" + pitch);
-      Note note = new Note(myScore.keySignature.chromaticScale().getTone(pitch), ticks);
+      Note note = new Note(myScore.keySignature.dodecatonicScale().getTone(pitch), ticks);
       Attributes attributes = new Attributes(rgb);
       attributes.velocity = vel;
       Torrent torrent = new Torrent(attributes);

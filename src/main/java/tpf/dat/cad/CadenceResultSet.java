@@ -12,7 +12,7 @@ import java.util.Map;
 import eng.tri.Triad;
 
 public class CadenceResultSet { // TODO TPF class design is extremely crappy
-  private Map<List<Triad>, Integer> map = new HashMap<>();
+  private final Map<List<Triad>, Integer> map = new HashMap<>();
 
   public void addAll(Collection<List<Triad>> collection) {
     collection.forEach(this::add);

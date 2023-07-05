@@ -23,6 +23,7 @@ import eng.KeySignature;
 import eng.Note;
 import eng.ScoreEntry;
 import eng.Tone;
+import eng.ops.ScoreTranspose;
 import eng.scr.Score;
 import eng.utl.ScoreOps;
 import sys.gui.StandardMenu;
@@ -31,7 +32,6 @@ import tpf.dat.KeyModeDatabase;
 import tpf.dat.Tag;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.TagModel;
-import tpf.eng.sca.Transpose;
 import tpf.gui.ComponentFactory;
 import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
@@ -145,8 +145,8 @@ class KeyGrid extends PanelGrid {
       @Override
       public void design(JPopupMenu jPopupMenu) {
         Score score = scoreModel.myScore;
-        for (Transpose transpose : Transpose.getValid(scoreModel.transpose, score.keySignature.type(), ScoreOps.getTones(score))) {
-          JMenuItem jMenuItem = new JMenuItem(transpose.getDescription(score.keySignature));
+        for (ScoreTranspose transpose : ScoreTranspose.getValid(scoreModel.transpose, score.keySignature.type(), ScoreOps.getTones(score))) {
+          JMenuItem jMenuItem = new JMenuItem("transpose");
           jMenuItem.addActionListener(actionEvent -> {
             transpose.scoreInstance(score);
             scoreModel.transpose = 0;

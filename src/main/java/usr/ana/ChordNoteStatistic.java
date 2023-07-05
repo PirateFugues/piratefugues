@@ -23,6 +23,7 @@ import eng.enc.utl.ChordCoverage;
 import eng.enc.utl.CoverageBundle;
 import eng.enc.utl.ScoreChords;
 import eng.hrm.Theory;
+import eng.ops.Normalization;
 import eng.scr.Score;
 import eng.tri.ChromaticAscii;
 import eng.tri.ChromaticFormat;
@@ -38,7 +39,6 @@ import tpf.cfg.TpfLocal;
 import tpf.dat.Musedata;
 import tpf.dat.TagIO;
 import tpf.eng.mod.ScoreChordsExt;
-import tpf.utl.ext.Normalization;
 
 // TODO TPF make part of analysis
 class ChordNoteStatistic {

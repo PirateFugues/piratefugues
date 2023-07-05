@@ -31,7 +31,7 @@ abstract class TastaturRow extends AbstractRow {
   public KeyboardModel keyboardModel = null;
 
   TastaturRow(Ivory ivoryBeg, Ivory ivoryEnd) {
-    Scale scale = KeySignature.C.chromaticScale();
+    Scale scale = KeySignature.C.dodecatonicScale();
     for (int ivory = ivoryBeg.ivory(); ivory <= ivoryEnd.ivory(); ++ivory) {
       Tone tone = scale.getTone(Ivory.from(ivory).white());
       addTaste(new WhiteTaste(tone, ivoryBeg));
@@ -39,7 +39,7 @@ abstract class TastaturRow extends AbstractRow {
     total_ivory = ivoryEnd.ivory() - ivoryBeg.ivory() + 1;
     for (int pitch = ivoryBeg.white(); pitch <= ivoryEnd.white(); ++pitch) {
       Tone tone = scale.getTone(pitch);
-      if (!tone.diatoneAlter().alter().hasNoAccidentals())
+      if (!tone.diatoneAlter().alter().isNeutral())
         addTaste(new BlackTaste(tone, ivoryBeg));
     }
     Collections.reverse(tastePoints);
@@ -80,7 +80,7 @@ abstract class TastaturRow extends AbstractRow {
   protected int getUpperX(int pitch) {
     Taste taste = tasteMap.get(pitch);
     int value = taste.rectangle.x + taste.rectangle.width;
-    if (taste.myTone.diatoneAlter().alter().hasNoAccidentals() && tasteMap.containsKey(pitch + 1)) {
+    if (taste.myTone.diatoneAlter().alter().isNeutral() && tasteMap.containsKey(pitch + 1)) {
       taste = tasteMap.get(pitch + 1);
       value = taste.rectangle.x;
     }
@@ -90,7 +90,7 @@ abstract class TastaturRow extends AbstractRow {
   protected int getLowerX(int pitch) {
     Taste taste = tasteMap.get(pitch);
     int value = taste.rectangle.x;
-    if (taste.myTone.diatoneAlter().alter().hasNoAccidentals() && tasteMap.containsKey(pitch - 1)) {
+    if (taste.myTone.diatoneAlter().alter().isNeutral() && tasteMap.containsKey(pitch - 1)) {
       taste = tasteMap.get(pitch - 1);
       value = taste.rectangle.x + taste.rectangle.width;
     }

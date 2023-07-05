@@ -79,7 +79,7 @@ public class Super1Task extends InlayTask {
                 if (relation.isLink(Link.JUMP) && relation.integer1 == delta0) {
                   List<Relation> relations = propagate(ticks, relation.pitchAnte(), list);
                   if (relations != null) {
-                    Torrent myInsert = PitchDeltaEncoder.relative(relations, scoreModel.myScore.keySignature.chromaticScale());
+                    Torrent myInsert = PitchDeltaEncoder.relative(relations, scoreModel.myScore.keySignature.dodecatonicScale());
                     for (int index : IntRange.positive(myInsert.list.size()))
                       myInsert.list.get(index).setTicks(list.get(index).ticks());
                     // System.out.println(myInsert.myList);

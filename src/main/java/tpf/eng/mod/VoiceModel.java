@@ -83,7 +83,7 @@ public class VoiceModel {
         // Playback myPlayback = myScoreModel.myVoiceFlavor.getPlayback(0, getIndex());
         MidiLive.play(Relation.kill(pitch), scoreModel.transpose, Midi.NOTEOFF_VELOCITY_DEFAULT, voice.channel);
         int ticks = (int) Math.ceil(Math.max(1, duration_ms) / SI.MILLISECONDS.doubleValue(scoreModel.myScore.seconds(1)));
-        Note note = new Note(scoreModel.myScore.keySignature.chromaticScale().getTone(pitch), ticks);
+        Note note = new Note(scoreModel.myScore.keySignature.dodecatonicScale().getTone(pitch), ticks);
         installNote(cursor_ticks, note);
         // previously null, null. true
         scoreModel.fireChange(cursor_ticks, cursor_ticks + note.ticks()); // previously used to pass mouse_ticks
@@ -178,7 +178,7 @@ public class VoiceModel {
       if (isShift)
         myBoolean = incrementAccidental(myNote, delta);
       else {
-        DodecatonicScale myChromaticScale = scoreModel.myScore.keySignature.chromaticScale();
+        DodecatonicScale myChromaticScale = scoreModel.myScore.keySignature.dodecatonicScale();
         increment(myChromaticScale, myNote, delta);
       }
       // ---

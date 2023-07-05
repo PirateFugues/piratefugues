@@ -8,6 +8,7 @@ import eng.KeySignature;
 import eng.ScoreArray;
 import eng.ScoreEntry;
 import eng.Tone;
+import eng.ops.Normalization;
 import eng.scr.Score;
 import eng.utl.ScoreOps;
 import sys.mat.IntRange;
@@ -16,7 +17,6 @@ import tpf.eng.mod.ScoreModel;
 import tpf.plg.Plugin;
 import tpf.prj.mat.ItemMatcher;
 import tpf.prj.mat.MatchItem;
-import tpf.utl.ext.Normalization;
 
 public class TrackingMatcher extends ItemMatcher {
   final TrackingCurve trackingCurve;
@@ -26,7 +26,7 @@ public class TrackingMatcher extends ItemMatcher {
   /** @param trackingCurve normalized with tonic is at 0, for instance use TrackingCurve::normalizeCurve */
   public TrackingMatcher(TrackingCurve trackingCurve, int tracking_length) {
     this.trackingCurve = trackingCurve;
-    this.list = trackingCurve.toTones(KeySignature.C.chromaticScale());
+    this.list = trackingCurve.toTones(KeySignature.C.dodecatonicScale());
     this.tracking_length = tracking_length;
   }
 

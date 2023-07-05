@@ -1,12 +1,12 @@
 // code by jph
 package tpf.dat.cad;
 
+import eng.ops.Normalization;
 import eng.scr.Score;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;
 import tpf.dat.sum.CadenceDatabaseHtml;
 import tpf.dat.sum.Overview;
-import tpf.utl.ext.Normalization;
 
 /** dynamically available component of {@link CadenceStatic} */
 class CadenceBuilder extends Overview {

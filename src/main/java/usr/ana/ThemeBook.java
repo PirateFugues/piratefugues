@@ -18,6 +18,7 @@ import eng.enc.api.ExportOptions;
 import eng.enc.ly.LilypondHeader;
 import eng.enc.ly.LilypondScore;
 import eng.enc.ly.LilypondWriter;
+import eng.ops.Normalization;
 import eng.scr.Score;
 import tpf.cfg.TpfLocal;
 import tpf.dat.Composer;
@@ -27,7 +28,6 @@ import tpf.dat.Tag;
 import tpf.dat.TagIO;
 import tpf.dat.can.Canon;
 import tpf.dat.sum.Overview;
-import tpf.utl.ext.Normalization;
 import usr.dat.sum.CanonConstants;
 
 class ThemeBook extends Overview {

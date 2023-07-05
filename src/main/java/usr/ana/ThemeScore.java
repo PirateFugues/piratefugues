@@ -12,12 +12,12 @@ import eng.Voice;
 import eng.enc.utl.ChordCoverage;
 import eng.enc.utl.ScoreChords;
 import eng.hrm.Theory;
+import eng.ops.Normalization;
 import eng.scr.Score;
 import eng.tri.Chord;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;
 import tpf.eng.mod.ScoreChordsExt;
-import tpf.utl.ext.Normalization;
 
 class ThemeScore {
   public ThemeScore(Score score, Collection<Integer> myCollection) {

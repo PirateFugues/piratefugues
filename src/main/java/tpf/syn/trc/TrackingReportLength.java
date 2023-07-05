@@ -25,7 +25,7 @@ class TrackingReportLength {
   final File directory;
   final NavigableMap<TrackingCurve, Integer> baseMap;
   final int maxlength;
-  DodecatonicScale chromaticScale = KeySignature.C.chromaticScale();
+  DodecatonicScale chromaticScale = KeySignature.C.dodecatonicScale();
 
   TrackingReportLength(File directory, NavigableMap<TrackingCurve, Integer> myBaseMap, int maxlength) {
     this.directory = directory;

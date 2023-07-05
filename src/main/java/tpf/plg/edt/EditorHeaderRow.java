@@ -20,6 +20,7 @@ import eng.ScoreEntry;
 import eng.Torrent;
 import eng.hrm.Theory;
 import eng.io.NativeNoteFormat;
+import eng.ops.Normalization;
 import eng.scr.Score;
 import eng.tri.Chord;
 import eng.tri.Triad;
@@ -39,7 +40,6 @@ import tpf.prj.bas.Conditioner;
 import tpf.syn.bld.IvoryLineup;
 import tpf.syn.tan.Tangents;
 import tpf.syn.tan.TangentsVoice;
-import tpf.utl.ext.Normalization;
 
 public class EditorHeaderRow extends HooksHeaderRow {
   /** @param voiceModel should not be {@link MaterialModel} */

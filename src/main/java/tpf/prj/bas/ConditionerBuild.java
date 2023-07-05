@@ -7,18 +7,16 @@ import java.util.List;
 import java.util.Set;
 
 import eng.KeyMode;
-import eng.KeySignature;
 import eng.Natur;
+import eng.ops.ScoreTranspose;
 import eng.prj.bol.ScoreImages;
 import eng.scr.Score;
 import eng.utl.ScoreOps;
-import eng.utl.TpfStatics;
 import sys.mat.IntegerMath;
 import tpf.dat.BaseMusedataVisitor;
 import tpf.dat.Musedata;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;
-import tpf.eng.sca.Transpose;
 import tpf.eng.sub.ConditionerSubscriber;
 
 public class ConditionerBuild extends BaseMusedataVisitor {
@@ -75,12 +73,13 @@ public class ConditionerBuild extends BaseMusedataVisitor {
         final int natur = myNatur.ordinal();
         final int pitch_delta = IntegerMath.findMin(natur - score.keySignature.tonic(), 12, -6 - delta_sum);
         // ---
-        Transpose transposeFinal = null;
-        for (Transpose myTranspose : Transpose.getValid(pitch_delta, score.keySignature.type(), ScoreOps.getTones(score))) {
-          KeySignature keySignature = myTranspose.keySignature(score.keySignature);
-          // System.out.print(String.format("%2s -> %2s %3d", myScore.myKeySignature.toString(), myKeySignature, delta_sum + pitch_delta));
-          if (keySignature.type() == TpfStatics.invert(natur))
-            transposeFinal = myTranspose;
+        ScoreTranspose transposeFinal = null;
+        // FIXME
+        for (ScoreTranspose myTranspose : ScoreTranspose.getValid(pitch_delta, score.keySignature.type(), ScoreOps.getTones(score))) {
+//          KeySignature keySignature = myTranspose.keySignature(score.keySignature);
+//          // System.out.print(String.format("%2s -> %2s %3d", myScore.myKeySignature.toString(), myKeySignature, delta_sum + pitch_delta));
+//          if (keySignature.type() == TpfStatics.invert(natur))
+//            transposeFinal = myTranspose;
         }
         if (transposeFinal != null) {
           transposeFinal.scoreInstance(score);

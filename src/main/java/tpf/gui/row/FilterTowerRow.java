@@ -55,7 +55,7 @@ public class FilterTowerRow extends TowerRow { // for manual click to fix pitch
     // BEGIN: shading of pitch range
     {
       IntRange ticksRange = abstractPlugin.getTicksRange();
-      DodecatonicScale chromaticScale = scoreModel.myScore.keySignature.chromaticScale();
+      DodecatonicScale chromaticScale = scoreModel.myScore.keySignature.dodecatonicScale();
       final int height = 1 * ivory_unit;
       for (VoiceModel voiceModel : voiceModelList) {
         int voice = voiceModel.getIndex();

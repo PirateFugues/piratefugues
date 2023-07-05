@@ -486,7 +486,7 @@ public class ScoreModel {
     for (Voice voice : myScore.voices)
       collection.addAll(voice.getNoteMapAbsolute().subMap(beg, end).values());
     KeySignature keySignature = myScore.keySignature;
-    Scale scale = keySignature.chromaticScale();
+    Scale scale = keySignature.dodecatonicScale();
     // if (diatonic)
     // try {
     // scale = AdaptedDiatonic.create(keySignature.diatonicScale(), collection.stream().map(myNote -> myNote.tone()));
