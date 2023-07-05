@@ -16,12 +16,12 @@ public abstract class DynamicsMenu extends EnumMenu<Dynamics> {
   }
 
   @Override
-  protected String getString(Dynamics myDynamics) {
-    return myDynamics.string;
+  protected String getString(Dynamics dynamics) {
+    return dynamics.string;
   }
 
   @Override
-  protected ImageIcon getImageIcon(Dynamics myDynamics) {
-    return myDynamics.imageIcon;
+  protected ImageIcon getImageIcon(Dynamics dynamics) {
+    return DynamicsIcon.MAP.get(dynamics).imageIcon;
   }
 }

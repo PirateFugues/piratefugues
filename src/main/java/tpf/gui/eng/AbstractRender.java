@@ -23,6 +23,7 @@ import eng.Ornament;
 import eng.Stem;
 import sys.col.Colors;
 import sys.gui.GlyphLayout2;
+import tpf.gui.DynamicsIcon;
 
 public abstract class AbstractRender {
   private static final float[] paint_fractions = { 0.0f, 1.0f };
@@ -162,7 +163,8 @@ public abstract class AbstractRender {
     Point2D point = new Point2D.Double( //
         renderAttributes.point2D.getX(), //
         alignTop ? height : height - dimension.height);
-    Image image = renderAttributes.dynamics_noHint ? dynamics.lightIcon : dynamics.faintIcon;
+    DynamicsIcon dynamicsIcon = DynamicsIcon.MAP.get(dynamics);
+    Image image = renderAttributes.dynamics_noHint ? dynamicsIcon.lightIcon : dynamicsIcon.faintIcon;
     graphics.drawImage(image, (int) point.getX(), (int) point.getY(), //
         dimension.width, dimension.height, renderAttributes.imageObserver);
     return new Rectangle2D.Double( //
