@@ -173,7 +173,7 @@ public final class CadenceRow extends AbstractRow {
               score, HcSvntDracones.getVirtualStudio().createChordScore(), //
               false, scoreModel.audioModel.getNormalVelocity());
           for (Voice voice : myEmit.voices)
-            voice.press.put(0, Dynamics.mf);
+            voice.press.put(0, Dynamics.MF);
           // TODO TPF for hauptwerk still does not work, has to go through MidiCompiler/VirtualStudio/AudioModel
           MidiCompiler.play(myEmit);
         }

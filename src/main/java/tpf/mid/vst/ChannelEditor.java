@@ -78,7 +78,7 @@ class ChannelEditor {
         list.add(jTextField);
         column.add(jTextField);
         spinnerLabel.setVisible(false);
-        spinnerLabel.setValue(Dynamics.mf);
+        spinnerLabel.setValue(Dynamics.MF);
         collection.add(spinnerLabel);
         spinnerLabel.addToComponent(column, "dynamics");
       }

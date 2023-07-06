@@ -172,7 +172,7 @@ class ChordLabel implements LazyMouseListener {
         scoreModel.cadenceModel.toggleSelected(triad);
         VirtualStudio virtualStudio = HcSvntDracones.getVirtualStudio();
         ChordScore chordScore = virtualStudio.createChordScore();
-        virtualStudio.getNrpnFor(chordScore.channel, Dynamics.mf).forEach( // ??? dynamics value is debatable
+        virtualStudio.getNrpnFor(chordScore.channel, Dynamics.MF).forEach( // ??? dynamics value is debatable
             nrpn -> MidiLive.sendNrpnAndData(virtualStudio.nrpn_channel, nrpn, 0x7f));
         Score score = ChordScoreEmit.singleChord( //
             scoreModel.myScore, //
@@ -199,7 +199,7 @@ class ChordLabel implements LazyMouseListener {
             }
             if (playLive_final == scoreModel.playbackModel.playLive_index) {
               scoreModel.playbackModel.restoreSilence();
-              virtualStudio.getNrpnFor(chordScore.channel, Dynamics.mf).forEach( //
+              virtualStudio.getNrpnFor(chordScore.channel, Dynamics.MF).forEach( //
                   nrpn -> MidiLive.sendNrpnAndData(virtualStudio.nrpn_channel, nrpn, 0));
             }
           }).start();

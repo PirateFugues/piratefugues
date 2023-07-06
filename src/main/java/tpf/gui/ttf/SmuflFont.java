@@ -129,21 +129,21 @@ public class SmuflFont extends NotationFont {
 
   private static String glyphId(Dynamics dynamics) {
     switch (dynamics) {
-    case ppp:
+    case PPP:
       return "\uE52A";
-    case pp:
+    case PP:
       return "\uE52B";
-    case p:
+    case P:
       return "\uE520";
-    case mp:
+    case MP:
       return "\uE52C";
-    case mf:
+    case MF:
       return "\uE52D";
-    case f:
+    case F:
       return "\uE522";
-    case ff:
+    case FF:
       return "\uE52F";
-    case fff:
+    case FFF:
       return "\uE530";
     }
     return null;

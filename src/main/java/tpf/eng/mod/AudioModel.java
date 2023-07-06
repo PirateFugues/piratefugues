@@ -78,7 +78,7 @@ public class AudioModel {
   // ---
   /** use getNormalVelocity() for normal velocity */
   public boolean dynamics = true;
-  public Dynamics master = Dynamics.mf;
+  public Dynamics master = Dynamics.MF;
   /** use getChordVelocity() for chord velocity */
   public int chordVelocity; // assigned in constructor; also used for figuredBass
   public int chordMean = 60;

@@ -114,7 +114,7 @@ public class ScoreModel {
   /** never null */
   Ornament ornament_selected = Ornament.PRALL;
   /** never null */
-  Dynamics dynamics_selected = Dynamics.mf;
+  Dynamics dynamics_selected = Dynamics.MF;
   // ---
   public Set<Rating> ratingBlock = EnumSet.noneOf(Rating.class);
   // ---
