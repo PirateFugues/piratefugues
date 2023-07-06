@@ -21,7 +21,7 @@ import javax.swing.JToggleButton;
 import javax.swing.SwingConstants;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
-import eng.Dynamics;
+import eng.Dynamic;
 import eng.mid.MidiLive;
 import sys.mat.IntRange;
 import tpf.plg.LayoutUtils;
@@ -36,7 +36,7 @@ class ChannelEditor {
   final JPanel jPanel = new JPanel(new BorderLayout());
   private JPanel rows = new JPanel(new GridLayout(maxstops, 1));
   private List<JTextField> list = new LinkedList<>();
-  private List<SpinnerLabel<Dynamics>> collection = new LinkedList<>();
+  private List<SpinnerLabel<Dynamic>> collection = new LinkedList<>();
 
   ChannelEditor(HauptwerkChannel hauptwerkChannel) {
     this.hauptwerkChannel = hauptwerkChannel;
@@ -63,7 +63,7 @@ class ChannelEditor {
       }
       {
         JTextField jTextField = new JTextField();
-        SpinnerLabel<Dynamics> spinnerLabel = SpinnerLabel.of(Dynamics.values());
+        SpinnerLabel<Dynamic> spinnerLabel = SpinnerLabel.of(Dynamic.values());
         spinnerLabel.addSpinnerListener(type -> updateData());
         jTextField.addKeyListener(new KeyAdapter() {
           @Override
@@ -78,7 +78,7 @@ class ChannelEditor {
         list.add(jTextField);
         column.add(jTextField);
         spinnerLabel.setVisible(false);
-        spinnerLabel.setValue(Dynamics.MF);
+        spinnerLabel.setValue(Dynamic.MF);
         collection.add(spinnerLabel);
         spinnerLabel.addToComponent(column, "dynamics");
       }
@@ -94,10 +94,10 @@ class ChannelEditor {
       int index = entry.getValue() - nrpnbase;
       if (0 <= index && index < list.size()) {
         String string = entry.getKey();
-        Dynamics dynamics = hauptwerkChannel.getDynamics(string);
+        Dynamic dynamics = hauptwerkChannel.getDynamics(string);
         if (dynamics != null) {
           list.get(index).setText(string);
-          SpinnerLabel<Dynamics> spinnerLabel = collection.get(index);
+          SpinnerLabel<Dynamic> spinnerLabel = collection.get(index);
           spinnerLabel.setValue(dynamics);
         } else {
           System.out.println("dynamics null for " + string);
@@ -128,7 +128,7 @@ class ChannelEditor {
         jTextField.setToolTipText("duplicate");
       } else
         jTextField.setToolTipText(null);
-      SpinnerLabel<Dynamics> spinnerLabel = collection.get(index);
+      SpinnerLabel<Dynamic> spinnerLabel = collection.get(index);
       spinnerLabel.setVisible(myBoolean);
     }
   }
@@ -139,7 +139,7 @@ class ChannelEditor {
     for (int index : IntRange.positive(maxstops)) {
       int nrpn = nrpnbase + index;
       String string = list.get(index).getText().trim();
-      Dynamics dynamics = collection.get(index).getValue();
+      Dynamic dynamics = collection.get(index).getValue();
       if (!string.isEmpty()) {
         hauptwerkChannel.stops.put(string, nrpn);
         hauptwerkChannel.map.get(dynamics).add(string);

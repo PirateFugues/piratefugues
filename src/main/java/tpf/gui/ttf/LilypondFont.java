@@ -3,7 +3,7 @@ package tpf.gui.ttf;
 
 import java.io.File;
 
-import eng.Dynamics;
+import eng.Dynamic;
 import eng.Ornament;
 import sys.Filename;
 import tpf.cfg.GlobalSwitch;
@@ -101,7 +101,7 @@ public class LilypondFont extends NotationFont {
   }
 
   @Override
-  public String getDynamicsString(Dynamics dynamics) {
+  public String getDynamicsString(Dynamic dynamics) {
     return dynamics.toString();
   }
 

@@ -12,7 +12,7 @@ import java.util.Collection;
 import java.util.EnumSet;
 import java.util.Map.Entry;
 
-import eng.Dynamics;
+import eng.Dynamic;
 import eng.Natur;
 import eng.Note;
 import eng.Ornament;
@@ -27,7 +27,7 @@ import sys.col.Colors;
 import sys.mat.IntRange;
 import tpf.eng.mod.ScoreClipboard;
 import tpf.eng.mod.VoiceModel;
-import tpf.gui.DynamicsMenu;
+import tpf.gui.DynamicMenu;
 import tpf.gui.OrnamentMenu;
 import tpf.gui.StringInput;
 import tpf.gui.eng.ModernRender;
@@ -294,9 +294,9 @@ public abstract class TorrentRow extends MultiVoiceRow {
           switch (mouseEvent.getButton()) {
           case MouseEvent.BUTTON1:
             // myVoiceModel.installDynamics(ticks);
-            DynamicsMenu dynamicsMenu = new DynamicsMenu() {
+            DynamicMenu dynamicsMenu = new DynamicMenu() {
               @Override
-              public void action(Dynamics dynamics) {
+              public void action(Dynamic dynamics) {
                 voiceModel.installDynamics(ticks, dynamics);
               }
             };

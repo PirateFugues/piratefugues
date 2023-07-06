@@ -16,7 +16,7 @@ import java.util.Map.Entry;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import eng.Dynamics;
+import eng.Dynamic;
 import sys.Filename;
 import tmp.Manager;
 
@@ -27,11 +27,11 @@ public class HauptwerkChannel {
    * The rank is engaged and disengaged with a switch on the console called a stop.
    * The stop switches on the console are usually physically either draw-knobs (push-off, pull-on) or tabs. */
   final Map<String, Integer> stops = new HashMap<>();
-  final Map<Dynamics, Collection<String>> map = new EnumMap<>(Dynamics.class);
+  final Map<Dynamic, Collection<String>> map = new EnumMap<>(Dynamic.class);
 
   HauptwerkChannel(int channel) {
     this.channel = channel;
-    for (Dynamics dynamics : Dynamics.values())
+    for (Dynamic dynamics : Dynamic.values())
       map.put(dynamics, new ArrayList<>());
   }
 
@@ -41,7 +41,7 @@ public class HauptwerkChannel {
 
   void clear() {
     stops.clear();
-    for (Dynamics dynamics : Dynamics.values())
+    for (Dynamic dynamics : Dynamic.values())
       map.get(dynamics).clear();
   }
 
@@ -49,17 +49,17 @@ public class HauptwerkChannel {
     return Collections.unmodifiableMap(stops);
   }
 
-  public Set<Integer> getNrpnFor(Dynamics dynamics) {
+  public Set<Integer> getNrpnFor(Dynamic dynamics) {
     Set<Integer> set = new HashSet<>();
-    for (Dynamics ref : Dynamics.values())
+    for (Dynamic ref : Dynamic.values())
       if (ref.leq(dynamics))
         for (String string : map.get(ref))
           set.add(stops.get(string));
     return set;
   }
 
-  public Dynamics getDynamics(String string) {
-    for (Entry<Dynamics, Collection<String>> entry : map.entrySet())
+  public Dynamic getDynamics(String string) {
+    for (Entry<Dynamic, Collection<String>> entry : map.entrySet())
       if (entry.getValue().contains(string))
         return entry.getKey();
     return null;
@@ -67,7 +67,7 @@ public class HauptwerkChannel {
 
   public void writeTo(PrintStream printStream) {
     List<String> list = new LinkedList<>();
-    for (Dynamics dynamics : Dynamics.values())
+    for (Dynamic dynamics : Dynamic.values())
       list.addAll(map.get(dynamics));
     // ---
     int myInt = list.stream().mapToInt(String::length).max().orElse(0);
@@ -76,7 +76,7 @@ public class HauptwerkChannel {
       printStream.println("reg." + pad.substring(0, myInt) + "=" + stops.get(string));
     }
     printStream.println();
-    for (Dynamics dynamics : Dynamics.values()) {
+    for (Dynamic dynamics : Dynamic.values()) {
       printStream.print("set." + (dynamics.toString() + "    ").substring(0, 3) + "=");
       String string = map.get(dynamics).stream().collect(Collectors.joining(" "));
       printStream.println(string);
@@ -94,7 +94,7 @@ public class HauptwerkChannel {
       if (string.startsWith("reg."))
         hauptwerkChannel.stops.put(string.substring(4), Integer.parseInt(entry.getValue()));
     }
-    for (Dynamics dynamics : Dynamics.values()) {
+    for (Dynamic dynamics : Dynamic.values()) {
       List<String> prep = manager.getListString("set." + dynamics, "", " ");
       List<String> list = prep.stream() //
           .filter(hauptwerkChannel.stops::containsKey) //

@@ -10,7 +10,7 @@ import javax.swing.JPanel;
 import javax.swing.JToggleButton;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
-import eng.Dynamics;
+import eng.Dynamic;
 import tpf.eng.mod.AudioModel;
 import tpf.eng.mod.ScoreModel;
 import tpf.gui.ComponentFactory;
@@ -94,7 +94,7 @@ class PlaybackGrid extends PanelGrid {
       }
       {
         String toolTip = "master volume";
-        SpinnerLabel<Dynamics> spinnerLabel = SpinnerLabel.of(Dynamics.values());
+        SpinnerLabel<Dynamic> spinnerLabel = SpinnerLabel.of(Dynamic.values());
         spinnerLabel.addSpinnerListener(myType -> audioModel.master = myType);
         spinnerLabel.setValue(audioModel.master);
         spinnerLabel.addToComponent(jPanel, toolTip);

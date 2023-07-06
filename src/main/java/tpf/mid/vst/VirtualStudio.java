@@ -7,7 +7,7 @@ import java.util.Set;
 
 import javax.swing.ImageIcon;
 
-import eng.Dynamics;
+import eng.Dynamic;
 import sys.col.ImageConvert;
 import tpf.mid.cho.ChordScore;
 
@@ -38,7 +38,7 @@ public abstract class VirtualStudio {
 
   public abstract int getDefaultChannel();
 
-  public Set<Integer> getNrpnFor(int channel, Dynamics dynamics) {
+  public Set<Integer> getNrpnFor(int channel, Dynamic dynamics) {
     return Collections.emptySet();
   }
 

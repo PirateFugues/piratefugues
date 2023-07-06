@@ -2,7 +2,7 @@
 package tpf.eng.mod;
 
 import eng.ClipboardMap;
-import eng.Dynamics;
+import eng.Dynamic;
 import eng.FiguredBass;
 import eng.Ornament;
 import eng.ScoreArray;
@@ -43,7 +43,7 @@ public class ScoreClipboard {
   }
 
   private ClipboardMapList<Ornament> shake = new ClipboardMapList<>();
-  private ClipboardMapList<Dynamics> press = new ClipboardMapList<>();
+  private ClipboardMapList<Dynamic> press = new ClipboardMapList<>();
   private ClipboardMapList<String> lyric = new ClipboardMapList<>();
   private ClipboardMapList<FiguredBass> fbass = new ClipboardMapList<>();
   // ---

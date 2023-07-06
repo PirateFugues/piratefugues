@@ -36,7 +36,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import eng.Clef;
-import eng.Dynamics;
+import eng.Dynamic;
 import eng.KeySignature;
 import eng.Note;
 import eng.Ornament;
@@ -269,7 +269,7 @@ public abstract class MultiVoiceRow extends StaffRow {
     renderAttributes.dynamics_alignTop = alignTop;
     AbstractRender abstractRender = scoreModel.displayConfiguration.abstractNotation.supplyRender(renderAttributes);
     {
-      Entry<Integer, Dynamics> entry = voice.press.lowerEntry(ticksRange.min());
+      Entry<Integer, Dynamic> entry = voice.press.lowerEntry(ticksRange.min());
       if (entry != null) {
         renderAttributes.point2D = new Point2D.Double(abstractPlugin.jViewport_getViewRect().x, 0);
         renderAttributes.dynamics = entry.getValue();
@@ -277,7 +277,7 @@ public abstract class MultiVoiceRow extends StaffRow {
         abstractRender.paintDynamics(graphics, renderAttributes);
       }
     }
-    for (Entry<Integer, Dynamics> entry : ticksRange.capMap(voice.press).entrySet()) {
+    for (Entry<Integer, Dynamic> entry : ticksRange.capMap(voice.press).entrySet()) {
       int ticks = entry.getKey();
       renderAttributes.point2D = new Point2D.Double(ticks * ticks_unit, 0);
       renderAttributes.dynamics = entry.getValue();

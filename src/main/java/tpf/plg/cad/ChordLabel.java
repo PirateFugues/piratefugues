@@ -18,7 +18,7 @@ import javax.swing.SwingConstants;
 import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.awt.LazyMouseListener;
 import ch.alpine.bridge.lang.SI;
-import eng.Dynamics;
+import eng.Dynamic;
 import eng.Torrent;
 import eng.Voice;
 import eng.mid.MidiLive;
@@ -172,7 +172,7 @@ class ChordLabel implements LazyMouseListener {
         scoreModel.cadenceModel.toggleSelected(triad);
         VirtualStudio virtualStudio = HcSvntDracones.getVirtualStudio();
         ChordScore chordScore = virtualStudio.createChordScore();
-        virtualStudio.getNrpnFor(chordScore.channel, Dynamics.MF).forEach( // ??? dynamics value is debatable
+        virtualStudio.getNrpnFor(chordScore.channel, Dynamic.MF).forEach( // ??? dynamics value is debatable
             nrpn -> MidiLive.sendNrpnAndData(virtualStudio.nrpn_channel, nrpn, 0x7f));
         Score score = ChordScoreEmit.singleChord( //
             scoreModel.myScore, //
@@ -199,7 +199,7 @@ class ChordLabel implements LazyMouseListener {
             }
             if (playLive_final == scoreModel.playbackModel.playLive_index) {
               scoreModel.playbackModel.restoreSilence();
-              virtualStudio.getNrpnFor(chordScore.channel, Dynamics.MF).forEach( //
+              virtualStudio.getNrpnFor(chordScore.channel, Dynamic.MF).forEach( //
                   nrpn -> MidiLive.sendNrpnAndData(virtualStudio.nrpn_channel, nrpn, 0));
             }
           }).start();

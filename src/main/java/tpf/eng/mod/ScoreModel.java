@@ -24,7 +24,7 @@ import javax.swing.JOptionPane;
 
 import ch.alpine.bridge.lang.EnumValue;
 import eng.DodecatonicScale;
-import eng.Dynamics;
+import eng.Dynamic;
 import eng.Harmony;
 import eng.KeyMode;
 import eng.KeySignature;
@@ -114,7 +114,7 @@ public class ScoreModel {
   /** never null */
   Ornament ornament_selected = Ornament.PRALL;
   /** never null */
-  Dynamics dynamics_selected = Dynamics.MF;
+  Dynamic dynamics_selected = Dynamic.MF;
   // ---
   public Set<Rating> ratingBlock = EnumSet.noneOf(Rating.class);
   // ---

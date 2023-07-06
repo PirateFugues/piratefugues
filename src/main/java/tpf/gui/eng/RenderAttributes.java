@@ -6,7 +6,7 @@ import java.awt.geom.Point2D;
 import java.awt.image.ImageObserver;
 
 import eng.Clef;
-import eng.Dynamics;
+import eng.Dynamic;
 import eng.KeySignature;
 import eng.Note;
 import eng.Ornament;
@@ -38,7 +38,7 @@ public final class RenderAttributes {
   public Point2D myPointTip;
   public Ornament ornament;
   public boolean ornament_canConvert;
-  public Dynamics dynamics;
+  public Dynamic dynamics;
   public boolean dynamics_alignTop;
   public boolean dynamics_noHint;
   public Clef clef;

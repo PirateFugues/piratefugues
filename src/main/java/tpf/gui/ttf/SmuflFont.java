@@ -3,7 +3,7 @@ package tpf.gui.ttf;
 
 import java.io.File;
 
-import eng.Dynamics;
+import eng.Dynamic;
 import eng.Ornament;
 import sys.Filename;
 import tpf.gui.eng.HeadType;
@@ -127,7 +127,7 @@ public class SmuflFont extends NotationFont {
     return null;
   }
 
-  private static String glyphId(Dynamics dynamics) {
+  private static String glyphId(Dynamic dynamics) {
     switch (dynamics) {
     case PPP:
       return "\uE52A";
@@ -150,7 +150,7 @@ public class SmuflFont extends NotationFont {
   }
 
   @Override
-  public String getDynamicsString(Dynamics dynamics) {
+  public String getDynamicsString(Dynamic dynamics) {
     return getGlyph(glyphId(dynamics));
   }
 

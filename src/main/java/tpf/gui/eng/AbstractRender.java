@@ -17,13 +17,13 @@ import ch.alpine.tensor.RationalScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.num.Numerator;
 import eng.Clef;
-import eng.Dynamics;
+import eng.Dynamic;
 import eng.Note;
 import eng.Ornament;
 import eng.Stem;
 import sys.col.Colors;
 import sys.gui.GlyphLayout2;
-import tpf.gui.DynamicsIcon;
+import tpf.gui.DynamicIcon;
 import tpf.gui.OrnamentIcon;
 
 public abstract class AbstractRender {
@@ -157,14 +157,14 @@ public abstract class AbstractRender {
    * @return */
   public Shape paintDynamics(Graphics2D graphics, RenderAttributes renderAttributes) {
     int height = renderAttributes.height;
-    Dynamics dynamics = renderAttributes.dynamics;
+    Dynamic dynamics = renderAttributes.dynamics;
     boolean alignTop = renderAttributes.dynamics_alignTop;
-    Dimension dimension = Dynamics.getDimension(renderAttributes.zoom);
+    Dimension dimension = Dynamic.getDimension(renderAttributes.zoom);
     // ---
     Point2D point = new Point2D.Double( //
         renderAttributes.point2D.getX(), //
         alignTop ? height : height - dimension.height);
-    DynamicsIcon dynamicsIcon = DynamicsIcon.MAP.get(dynamics);
+    DynamicIcon dynamicsIcon = DynamicIcon.MAP.get(dynamics);
     Image image = renderAttributes.dynamics_noHint ? dynamicsIcon.lightIcon : dynamicsIcon.faintIcon;
     graphics.drawImage(image, (int) point.getX(), (int) point.getY(), //
         dimension.width, dimension.height, renderAttributes.imageObserver);

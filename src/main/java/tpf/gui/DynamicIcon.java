@@ -10,20 +10,20 @@ import java.util.stream.Stream;
 import javax.swing.ImageIcon;
 
 import ch.alpine.tensor.ext.MergeIllegal;
-import eng.Dynamics;
+import eng.Dynamic;
 import sys.col.ImageConvert;
 
-public class DynamicsIcon {
-  public static final Map<Dynamics, DynamicsIcon> MAP = Collections.unmodifiableMap(Stream.of(Dynamics.values()) //
+public class DynamicIcon {
+  public static final Map<Dynamic, DynamicIcon> MAP = Collections.unmodifiableMap(Stream.of(Dynamic.values()) //
       .collect(Collectors.toMap( //
           k -> k, //
-          DynamicsIcon::new, //
-          MergeIllegal.operator(), () -> new EnumMap<>(Dynamics.class))));
+          DynamicIcon::new, //
+          MergeIllegal.operator(), () -> new EnumMap<>(Dynamic.class))));
   public final ImageIcon imageIcon;
   public final BufferedImage lightIcon;
   public final BufferedImage faintIcon;
 
-  public DynamicsIcon(Dynamics dynamics) {
+  public DynamicIcon(Dynamic dynamics) {
     imageIcon = ComponentFactory.getIcon("dynamics/icon." + dynamics.name() + ".png");
     lightIcon = ImageConvert.reduceIntensity(imageIcon.getImage(), 0.7);
     faintIcon = ImageConvert.reduceIntensity(imageIcon.getImage(), 0.25);

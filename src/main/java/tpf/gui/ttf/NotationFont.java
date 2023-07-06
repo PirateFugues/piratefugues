@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import eng.Alter;
-import eng.Dynamics;
+import eng.Dynamic;
 import eng.Ornament;
 import sys.Filename;
 import sys.gui.GlyphLayout2;
@@ -67,7 +67,7 @@ public abstract class NotationFont extends SvgFont {
         ornamentMapDn.put(ornament, getGlyph(glyphId(ornament, false)));
     }
     // ---
-    for (Dynamics dynamics : Dynamics.values())
+    for (Dynamic dynamics : Dynamic.values())
       getDynamicsString(dynamics);
   }
 
@@ -85,7 +85,7 @@ public abstract class NotationFont extends SvgFont {
 
   abstract String glyphId(Ornament ornament, boolean up);
 
-  public abstract String getDynamicsString(Dynamics dynamics);
+  public abstract String getDynamicsString(Dynamic dynamics);
 
   private final void init_modern() {
     for (HeadType headType : HeadType.values())

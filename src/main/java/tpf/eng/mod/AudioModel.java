@@ -19,7 +19,7 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.tmp.ResamplingMethod;
 import ch.alpine.tensor.tmp.TimeSeries;
-import eng.Dynamics;
+import eng.Dynamic;
 import eng.Joint;
 import eng.KeySignature;
 import eng.Link;
@@ -78,7 +78,7 @@ public class AudioModel {
   // ---
   /** use getNormalVelocity() for normal velocity */
   public boolean dynamics = true;
-  public Dynamics master = Dynamics.MF;
+  public Dynamic master = Dynamic.MF;
   /** use getChordVelocity() for chord velocity */
   public int chordVelocity; // assigned in constructor; also used for figuredBass
   public int chordMean = 60;
@@ -127,7 +127,7 @@ public class AudioModel {
     metronome = myManager.getInteger(head + "metronome", metronome);
     // ---
     dynamics = myManager.getBoolean(head + "dynamics", dynamics);
-    master = EnumValue.match(Dynamics.class, myManager.getString(head + "master", master.toString()));
+    master = EnumValue.match(Dynamic.class, myManager.getString(head + "master", master.toString()));
     {
       chordVelocity = -16 * Math.min(Math.max(0, 4 - scoreModel.myScore.voices()), 2);
       chordVelocity = myManager.getInteger(head + "chordVelocity", chordVelocity);
@@ -216,7 +216,7 @@ public class AudioModel {
         for (NoteEntry noteEntry : noteLists.get(voice)) {
           double vel = master.volume();
           if (dynamics) {
-            Entry<Integer, Dynamics> entry = scoreModel.myScore.voices.get(voice).press.lowerEntry(noteEntry.prev_ticks + 1);
+            Entry<Integer, Dynamic> entry = scoreModel.myScore.voices.get(voice).press.lowerEntry(noteEntry.prev_ticks + 1);
             if (Objects.nonNull(entry))
               vel = entry.getValue().volume();
           }
@@ -432,10 +432,10 @@ public class AudioModel {
         Integer higher = navigableMap.higherKey(newAudioFirst - 1);
         if (higher != null && higher < newAudioStops) {
           if (!voice.press.containsKey((int) higher)) {
-            Entry<Integer, Dynamics> myLo = voice.press.lowerEntry(higher + 1);
+            Entry<Integer, Dynamic> myLo = voice.press.lowerEntry(higher + 1);
             voice.press.put(higher, myLo == null ? master : myLo.getValue());
           }
-          for (Entry<Integer, Dynamics> entry : voice.press.subMap(newAudioFirst, newAudioStops).entrySet())
+          for (Entry<Integer, Dynamic> entry : voice.press.subMap(newAudioFirst, newAudioStops).entrySet())
             midiSequence.setNrpn( //
                 voice.channel, //
                 entry.getKey() - newAudioFirst, //

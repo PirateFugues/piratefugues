@@ -13,7 +13,7 @@ import java.util.Map;
 
 import eng.Alter;
 import eng.Clef;
-import eng.Dynamics;
+import eng.Dynamic;
 import eng.KeySignature;
 import eng.Note;
 import eng.Ornament;
@@ -58,7 +58,7 @@ final class FontRender extends AbstractRender {
       putAccidBounds(notationFont.getAccidental(alter));
     putAccidBounds(notationFont.neutral);
     // ---
-    for (Dynamics dynamics : Dynamics.values())
+    for (Dynamic dynamics : Dynamic.values())
       dynamicsBound = dynamicsBound.createUnion( //
           GlyphLayout2.getBounds(font, notationFont.getDynamicsString(dynamics)));
     // ---
@@ -176,7 +176,7 @@ final class FontRender extends AbstractRender {
   public Shape paintDynamics(Graphics2D graphics, RenderAttributes renderAttributes) {
     int height = renderAttributes.height;
     boolean alignTop = renderAttributes.dynamics_alignTop;
-    Dynamics dynamics = renderAttributes.dynamics;
+    Dynamic dynamics = renderAttributes.dynamics;
     // ---
     Point2D point2D = new Point2D.Double( //
         renderAttributes.point2D.getX(), //

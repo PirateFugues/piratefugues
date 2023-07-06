@@ -11,7 +11,7 @@ import java.util.stream.Stream;
 
 import javax.swing.ImageIcon;
 
-import eng.Dynamics;
+import eng.Dynamic;
 import eng.mid.MidiLive;
 import sys.Filename;
 import tmp.Manager;
@@ -128,7 +128,7 @@ public class HauptwerkOrgan extends VirtualStudio {
   }
 
   @Override
-  public Set<Integer> getNrpnFor(int channel, Dynamics dynamics) {
+  public Set<Integer> getNrpnFor(int channel, Dynamic dynamics) {
     if (map.containsKey(channel))
       return map.get(channel).getNrpnFor(dynamics);
     return super.getNrpnFor(channel, dynamics);

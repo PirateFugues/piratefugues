@@ -8,9 +8,10 @@ import java.util.NavigableMap;
 import java.util.NavigableSet;
 import java.util.TreeMap;
 
+import ch.alpine.bridge.lang.EnumValue;
 import ch.alpine.bridge.lang.SI;
 import eng.DodecatonicScale;
-import eng.Dynamics;
+import eng.Dynamic;
 import eng.Note;
 import eng.Ornament;
 import eng.PitchRange;
@@ -332,8 +333,8 @@ public class VoiceModel {
   }
 
   // ---
-  public void installOrnament(int ticks, Ornament myOrnament) {
-    scoreModel.ornament_selected = myOrnament;
+  public void installOrnament(int ticks, Ornament ornament) {
+    scoreModel.ornament_selected = ornament;
     installOrnament(ticks);
   }
 
@@ -343,9 +344,9 @@ public class VoiceModel {
   }
 
   public void rotateOrnament(int ticks, int delta) {
-    Ornament myOrnament = voice.shake.get(ticks);
-    if (myOrnament != null) {
-      scoreModel.ornament_selected = myOrnament.loop(delta);
+    Ornament ornament = voice.shake.get(ticks);
+    if (ornament != null) {
+      scoreModel.ornament_selected = EnumValue.cycle(ornament, delta);
       voice.shake.put(ticks, scoreModel.ornament_selected);
       scoreModel.requestTickedRepaint();
     }
@@ -358,12 +359,12 @@ public class VoiceModel {
   }
 
   // ---
-  public Dynamics getDynamicsSelected() {
+  public Dynamic getDynamicsSelected() {
     return scoreModel.dynamics_selected;
   }
 
-  public void installDynamics(int ticks, Dynamics myDynamics) {
-    scoreModel.dynamics_selected = myDynamics;
+  public void installDynamics(int ticks, Dynamic dynamics) {
+    scoreModel.dynamics_selected = dynamics;
     installDynamics(ticks);
   }
 
@@ -373,17 +374,17 @@ public class VoiceModel {
   }
 
   public void rotateDynamics(int ticks, int delta) {
-    Dynamics myDynamics = voice.press.get(ticks);
-    if (myDynamics != null) {
-      scoreModel.dynamics_selected = myDynamics.loop(delta);
+    Dynamic dynamic = voice.press.get(ticks);
+    if (dynamic != null) {
+      scoreModel.dynamics_selected = EnumValue.cycle(dynamic, delta);
       voice.press.put(ticks, scoreModel.dynamics_selected);
       scoreModel.requestTickedRepaint();
     }
   }
 
   public void removeDynamics(int ticks) {
-    Dynamics myDynamics = voice.press.remove(ticks);
-    if (myDynamics != null)
+    Dynamic dynamics = voice.press.remove(ticks);
+    if (dynamics != null)
       scoreModel.requestTickedRepaint();
   }
 }
