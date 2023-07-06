@@ -22,6 +22,7 @@ import java.util.stream.Collectors;
 
 import javax.swing.JOptionPane;
 
+import ch.alpine.bridge.lang.EnumValue;
 import eng.DodecatonicScale;
 import eng.Dynamics;
 import eng.Harmony;
@@ -230,13 +231,9 @@ public class ScoreModel {
     // ---
     if (manager.containsKey("KeyMode.Set"))
       for (String myString : manager.getListString("KeyMode.Set", "", ","))
-        try {
-          keyModeSet.add(KeyMode.valueOf(myString));
-        } catch (Exception exception) {
-          exception.printStackTrace();
-        }
+        keyModeSet.add(EnumValue.match(KeyMode.class, myString));
     else {
-      keyModeSet.addAll(EnumSet.of(KeyMode.Ionian, KeyMode.Aeolian));
+      keyModeSet.addAll(EnumSet.of(KeyMode.IONIAN, KeyMode.AEOLIAN));
       if (score.isKeyModeValid)
         keyModeSet.addAll(EnumSet.of(score.keyMode()));
     }

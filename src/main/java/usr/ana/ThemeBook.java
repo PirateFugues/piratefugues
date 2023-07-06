@@ -126,7 +126,7 @@ class ThemeBook extends Overview {
     // "Klengel_Fugues", //
     // "Mendelssohn_Op35" });
     for (boolean normalize : new boolean[] { true, false })
-      for (KeyMode myKeyMode : new KeyMode[] { KeyMode.Ionian, KeyMode.Aeolian }) {
+      for (KeyMode myKeyMode : new KeyMode[] { KeyMode.IONIAN, KeyMode.AEOLIAN }) {
         String filename = "themebook_" + myKeyMode + "_" + (normalize ? "key0" : "orig") + ".ly";
         String title = "Themes in " + myKeyMode + (normalize ? " transposed to KeySignature 0" : "");
         System.out.println(title);

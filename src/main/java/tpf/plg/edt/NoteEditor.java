@@ -2,9 +2,8 @@
 package tpf.plg.edt;
 
 public enum NoteEditor {
-  NONE, //
-  ORNAMENT, //
-  DYNAMICS, //
-  LYRICS, //
-  ;
+  NONE,
+  ORNAMENT,
+  DYNAMICS,
+  LYRICS;
 }

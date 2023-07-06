@@ -50,7 +50,7 @@ class SchemelliStats {
         .map(myHarmony -> Natur.fromPitch(keySignature.tonic() + myHarmony.tonic())) //
         .collect(Collectors.toCollection(() -> EnumSet.noneOf(Natur.class)));
     Conditioner.quickStaticBuild( //
-        EnumSet.of(KeyMode.Ionian, KeyMode.Aeolian, KeyMode.Dorian), //
+        EnumSet.of(KeyMode.IONIAN, KeyMode.AEOLIAN, KeyMode.DORIAN), //
         myNaturSet, //
         myCanon.musedataSet);
     // ---

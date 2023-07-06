@@ -191,7 +191,7 @@ class TangentsEvolution {
 
   public static void main(String[] args) {
     Tag tag = Tag.findByTitle("choral262j");
-    KeyMode keyMode = KeyMode.Ionian;
+    KeyMode keyMode = KeyMode.IONIAN;
     // ---
     Score score = TagIO.read(tag);
     Score copy = TagIO.read(tag);

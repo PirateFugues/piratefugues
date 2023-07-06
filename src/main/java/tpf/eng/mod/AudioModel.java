@@ -12,6 +12,7 @@ import java.util.Random;
 import java.util.TreeMap;
 import java.util.function.BiFunction;
 
+import ch.alpine.bridge.lang.EnumValue;
 import ch.alpine.tensor.RationalScalar;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -126,11 +127,7 @@ public class AudioModel {
     metronome = myManager.getInteger(head + "metronome", metronome);
     // ---
     dynamics = myManager.getBoolean(head + "dynamics", dynamics);
-    try {
-      master = Dynamics.valueOf(myManager.getString(head + "master", master.toString()));
-    } catch (Exception exception) {
-      System.out.println(exception);
-    }
+    master = EnumValue.match(Dynamics.class, myManager.getString(head + "master", master.toString()));
     {
       chordVelocity = -16 * Math.min(Math.max(0, 4 - scoreModel.myScore.voices()), 2);
       chordVelocity = myManager.getInteger(head + "chordVelocity", chordVelocity);

@@ -16,7 +16,7 @@ public class CadenceDatabaseHtml {
   public CadenceDatabaseHtml(CadenceDatabase cadenceDatabase) {
     final File root = LocalStatic.dumpOf(cadenceDatabase.getClass());
     myFile = new File(root, "index.html");
-    HtmlUtf8.index(myFile, getClass().getSimpleName(), "cols=\"100,*\"", "modes.html", "modes", KeyMode.Ionian.toString() + "/index.html", "list");
+    HtmlUtf8.index(myFile, getClass().getSimpleName(), "cols=\"100,*\"", "modes.html", "modes", KeyMode.IONIAN.toString() + "/index.html", "list");
     try (HtmlUtf8 menuUtf8 = HtmlUtf8.page(new File(root, "modes.html"))) {
       menuUtf8.append("<h1>Mode</h1>\n");
       menuUtf8.append("<table>");

@@ -1,19 +1,19 @@
 // code by jph
 package snd.smp;
 
-import java.io.File;
+import java.io.InputStream;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.Map;
 
+import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
 
-import ch.alpine.tensor.ext.FileNameJoin;
+import ch.alpine.tensor.ext.ResourceData;
 
 public class Metronome implements AutoCloseable {
-  private static final File FILE = FileNameJoin.of("get", "wav", "metronome");
   /** map is not static for thread safety */
   private final Map<Integer, Collection<Clip>> map = new HashMap<>();
 
@@ -33,7 +33,11 @@ public class Metronome implements AutoCloseable {
       }
     try {
       Clip clip = AudioSystem.getClip();
-      clip.open(AudioSystem.getAudioInputStream(new File(FILE, String.format("standard_%02d.wav", division))));
+      try (InputStream inputStream = ResourceData.class.getResourceAsStream(String.format("/wav/metronome/standard_%02d.wav", division))) {
+        try (AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(inputStream)) {
+          clip.open(audioInputStream);
+        }
+      }
       clip.start();
       collection.add(clip);
     } catch (Exception exception) {

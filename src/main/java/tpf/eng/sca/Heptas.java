@@ -1,6 +1,7 @@
 // code by jph
 package tpf.eng.sca;
 
+@Deprecated
 public class Heptas {
   // public static ChromaticScale cover(final int type, Hepta myHepta) {
   // IntSummaryStatistics myIntSummaryStatistics = myHepta.getNaturMap().values().stream() //

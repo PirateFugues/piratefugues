@@ -168,16 +168,16 @@ class ChordNoteStatistic {
   }
 
   public static File separate() {
-    ChordNoteStatistic myChordNoteIonian = new ChordNoteStatistic(new SheafFormat(KeySignature.C, KeyMode.Ionian));
+    ChordNoteStatistic myChordNoteIonian = new ChordNoteStatistic(new SheafFormat(KeySignature.C, KeyMode.IONIAN));
     // ChordNoteStatistic myChordNoteAeolian = new ChordNoteStatistic(new SheafFormat(KeySignature.C, KeyMode.Aeolian));
     Musedata.toTagStream(TpfLocal.INSTANCE.composers.fromString("Bach").getList()).forEach(tag -> {
       Score myScore = TagIO.read(tag);
       if (myScore.isKeyModeValid)
         switch (myScore.keyMode()) {
-        case Ionian:
+        case IONIAN:
           myChordNoteIonian.feed(myScore);
           break;
-        case Aeolian:
+        case AEOLIAN:
           // myChordNoteAeolian.feed(myScore); // ??? this looks wrong
           break;
         default:

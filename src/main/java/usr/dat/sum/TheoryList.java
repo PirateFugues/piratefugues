@@ -81,7 +81,7 @@ class TheoryList {
             Color color = ColorDataLists._250.cyclic().getColor(type);
             Color myColor = HuePalette.LUMA.getColor(type, 0.4, 1, 1);
             myHtmlUtf8.append(String.format("<td bgcolor=%s>", HtmlUtf8.color(myColor)));
-            boolean myBoolean = myKeyMode.equals(KeyMode.Ionian) || myKeyMode.equals(KeyMode.Aeolian);
+            boolean myBoolean = myKeyMode.equals(KeyMode.IONIAN) || myKeyMode.equals(KeyMode.AEOLIAN);
             if (myBoolean)
               myHtmlUtf8.append("<b>");
             myHtmlUtf8.append("" + myFormatMap.get(myKeyMode).format(triad));

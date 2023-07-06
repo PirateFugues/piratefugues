@@ -2,8 +2,8 @@
 package tpf.plg.edt;
 
 public enum BundleInfo {
-  NONE, //
-  TANGENTS, //
-  TRACKING, //
+  NONE,
+  TANGENTS,
+  TRACKING,
   EXCHANGE;
 }

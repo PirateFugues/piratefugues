@@ -127,7 +127,7 @@ public abstract class AbstractFrame {
       if (!pluginSet.isEmpty()) {
         Plugin myDefault = pluginSet.iterator().next();
         try {
-          Plugin plugin = Enum.valueOf(Plugin.class, manager.getString(string + ".Plugin", "" + myDefault));
+          Plugin plugin = Plugin.valueOf(manager.getString(string + ".Plugin", "" + myDefault));
           setPlugin(pluginSet.contains(plugin) ? plugin : myDefault);
         } catch (Exception exception) {
           System.out.println("correct plugin to " + myDefault);
