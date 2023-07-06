@@ -103,7 +103,7 @@ public class EditorHeaderRow extends HooksHeaderRow {
     TangentsVoice tangentsVoice = new TangentsVoice(scoreModel.myScore.division, voiceModel.voice); // here, so that updated while dragging note
     NavigableSet<Integer> navigableSet = tangentsVoice.extendables();
     for (int ticks : navigableSet.subSet(ticksRange.min(), ticksRange.max())) {
-      Tangents tangents = tangentsVoice.getLowerTransit(ticks); // TODO THIS IS BEST DECIDED/precomputed elsewhere
+      Tangents tangents = tangentsVoice.getLowerTransit(ticks); // TODO TPF THIS IS BEST DECIDED/precomputed elsewhere
       Shape shape = new Rectangle(ticks * ticks_unit, 0, ticks_unit, height);
       addShape(ShapeType.TANGENTS_ARROW, tangents, new ScoreEntry(ticks, voiceModel.getIndex()), shape); // the null is probably not final
       graphics.setColor(Colors.alpha128(Color.WHITE));

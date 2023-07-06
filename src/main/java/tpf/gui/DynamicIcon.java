@@ -24,7 +24,7 @@ public class DynamicIcon {
   public final BufferedImage faintIcon;
 
   public DynamicIcon(Dynamic dynamics) {
-    imageIcon = ComponentFactory.getIcon("dynamics/icon." + dynamics.name() + ".png");
+    imageIcon = ComponentFactory.getIcon("dynamics/icon." + dynamics.name().toLowerCase() + ".png");
     lightIcon = ImageConvert.reduceIntensity(imageIcon.getImage(), 0.7);
     faintIcon = ImageConvert.reduceIntensity(imageIcon.getImage(), 0.25);
   }

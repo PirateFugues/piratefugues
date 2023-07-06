@@ -674,8 +674,8 @@ public class ScoreModel {
         towerBuilder.cancel();
         break;
       case ' ':
-        AudioConfiguration myAudioConfiguration = audioModel.getAudioConfiguration(myScore.voices);
-        audioModel.togglePlay(myAudioConfiguration);
+        AudioConfiguration audioConfiguration = audioModel.getAudioConfiguration(myScore.voices);
+        audioModel.togglePlay(audioConfiguration);
         break;
       case 'f':
         auto_scroll = true;

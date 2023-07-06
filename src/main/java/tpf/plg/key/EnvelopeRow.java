@@ -13,7 +13,7 @@ import java.util.Map.Entry;
 import ch.alpine.bridge.swing.SpinnerLabel;
 import eng.Ivory;
 import eng.PitchRange;
-import mid.MidiChannel;
+import mid.MidiCh;
 import sys.col.Colors;
 import sys.mat.IntRange;
 import tpf.eng.mod.VoiceModel;
@@ -33,12 +33,12 @@ public final class EnvelopeRow extends TastaturRow {
     voiceModel.clefSubscribers.add(clef -> jComponent.repaint());
     // ---
     {
-      SpinnerLabel<MidiChannel> midiChannelSpinner = SpinnerLabel.of(MidiChannel.values());
-      midiChannelSpinner.setValue(MidiChannel._0);
+      SpinnerLabel<MidiCh> midiChannelSpinner = SpinnerLabel.of(MidiCh.values());
+      midiChannelSpinner.setValue(MidiCh._0);
       midiChannelSpinner.setToolTipText("instrument group of voice, and midi channel if supported by virtual studio");
       midiChannelSpinner.addSpinnerListener(myMidiChannel -> voiceModel.voice.channel = myMidiChannel.ordinal());
       voiceModel.scoreModel.metaSubscribers.add(myScore -> midiChannelSpinner.setValue( //
-          MidiChannel.fromOrdinalSafe(voiceModel.voice.channel)));
+          MidiCh.fromOrdinalSafe(voiceModel.voice.channel)));
       jPanel.add("Center", midiChannelSpinner);
     }
   }

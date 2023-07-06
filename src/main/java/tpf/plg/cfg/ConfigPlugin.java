@@ -4,6 +4,7 @@ package tpf.plg.cfg;
 import javax.swing.JToolBar;
 
 import tpf.HcSvntDracones;
+import tpf.eng.mod.VoiceModel;
 import tpf.gui.GlobalInfoMenu;
 import tpf.plg.PlainPlugin;
 import tpf.plg.TitleRow;
@@ -30,6 +31,10 @@ public class ConfigPlugin extends PlainPlugin {
     addAbstractRow(new TempoGrid(scoreModel));
     addSeparator("Playback");
     addAbstractRow(new PlaybackGrid(scoreModel));
+    addSeparator("Instruments");
+    for (VoiceModel voiceModel : scoreModel.voiceModelList) {
+      addAbstractRow(new VoiceGrid(voiceModel));
+    }
     if (!HcSvntDracones.hasRoot()) {
       addSeparator("Instrument");
       addAbstractRow(new VirtualStudioGrid());

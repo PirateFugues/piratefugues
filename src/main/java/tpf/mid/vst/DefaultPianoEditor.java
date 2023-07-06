@@ -20,7 +20,7 @@ import eng.mid.MidiLive;
 import eng.scr.Score;
 import eng.seq.MidiCompiler;
 import mid.Midi;
-import mid.MidiChannel;
+import mid.MidiCh;
 import mid.put.rmi.RuntimeMidiPut;
 import sys.gui.WindowAncestor;
 import tpf.gui.ComponentFactory;
@@ -107,8 +107,8 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
       {
         jToolBar.add(ComponentFactory.getJLabel("CC", "icon.hmr.gif", "send control change", 70));
         // ---
-        SpinnerLabel<MidiChannel> midiChannelSpinner = SpinnerLabel.of(MidiChannel.values());
-        midiChannelSpinner.setValue(MidiChannel._0);
+        SpinnerLabel<MidiCh> midiChannelSpinner = SpinnerLabel.of(MidiCh.values());
+        midiChannelSpinner.setValue(MidiCh._0);
         midiChannelSpinner.addToComponent(jToolBar, "channel");
         // ---
         jToolBar.add(jTextFieldCommand);
@@ -185,8 +185,8 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
       jToolBar.setOpaque(false);
       {
         jToolBar.add(ComponentFactory.getJLabel("Bend", "icon.bea.png", "send pitch bend", 70));
-        SpinnerLabel<MidiChannel> midiChannelSpinner = SpinnerLabel.of(MidiChannel.values());
-        midiChannelSpinner.setValue(MidiChannel._0);
+        SpinnerLabel<MidiCh> midiChannelSpinner = SpinnerLabel.of(MidiCh.values());
+        midiChannelSpinner.setValue(MidiCh._0);
         midiChannelSpinner.addToComponent(jToolBar, "channel");
         JTextField jTextFieldValue = new JTextField();
         JButton jButton = LayoutUtils.getJButton("icon.nul.png");
