@@ -29,7 +29,7 @@ public class WhiteTaste extends Taste {
 
   @Override
   public void drawChar(Graphics2D graphics, int pix) {
-    graphics.setColor(Color.gray);
+    graphics.setColor(Color.GRAY);
     graphics.drawString(myCharacter.toString(), pix, (int) Math.round(rectangle.height * BlackTaste.bw_height) + 20);
   }
 }

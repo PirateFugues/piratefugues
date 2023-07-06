@@ -26,7 +26,7 @@ import tpf.plg.ScorePlugin;
 import tpf.syn.ins.Instruction;
 
 public class MeasureRow extends TickedRow {
-  public static final Color measureHelperColor = Colors.alpha128(Color.gray);
+  public static final Color measureHelperColor = Colors.alpha128(Color.GRAY);
   // ---
   /** CheckBox is in a button group, deselection does not trigger actionListener */
   public List<JCheckBox> list = new ArrayList<>();
@@ -119,7 +119,7 @@ public class MeasureRow extends TickedRow {
         renderInstruction(graphics, new ScoreEntry(ticks, -1), instructions[ticks]); // ??? not sure
     // ---
     // BEGIN: terminating line
-    graphics.setColor(Color.gray);
+    graphics.setColor(Color.GRAY);
     graphics.drawLine(ticks_measure + 1, 0, ticks_measure + 1, height);
     // END: terminating line
   }

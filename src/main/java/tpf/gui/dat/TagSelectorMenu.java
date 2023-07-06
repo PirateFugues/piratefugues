@@ -186,7 +186,7 @@ public class TagSelectorMenu extends StandardMenu {
       public void menuSelected(MenuEvent menuEvent) {
         for (Tag tag : list)
           if (TagModel.getManagerFile(tag).exists())
-            items.get(tag).setBackground(new Color(225, 225, 255));
+            items.get(tag).setBackground(Color.WHITE);
       }
 
       @Override

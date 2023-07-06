@@ -4,15 +4,15 @@ package tpf.plg.cfg;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Insets;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.Map.Entry;
 import java.util.stream.IntStream;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
-import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.JPopupMenu;
 import javax.swing.JToggleButton;
 import javax.swing.SwingConstants;
 
@@ -26,7 +26,6 @@ import eng.Tone;
 import eng.scr.Score;
 import eng.utl.ScoreOps;
 import eng.utl.ScoreTranspose;
-import sys.gui.StandardMenu;
 import tpf.dat.DiatonicDatabase;
 import tpf.dat.KeyModeDatabase;
 import tpf.dat.Tag;
@@ -124,42 +123,34 @@ class KeyGrid extends PanelGrid {
         jButton.setMargin(new Insets(0, 0, 0, 0));
         jButton.setFont(new Font(Font.DIALOG, Font.PLAIN, 12));
         jButton.setPreferredSize(new Dimension(firstLabelWidth, 28));
-        jButton.addActionListener(myActionEvent -> createMenu(jButton));
+        jButton.addActionListener(a);
         jPanel.add(jButton); // ComponentFactory.getIcon("icon.arg.gif")
       }
-      // spinnerTranspose.setStream(); // setStream(IntStream.rangeClosed(-24, 24).boxed());
       spinnerTranspose.addSpinnerListener(myType -> {
         scoreModel.transpose = myType;
         updateLabels();
         scoreModel.requestTickedRepaint();
       });
       spinnerTranspose.setValue(scoreModel.transpose);
-      spinnerTranspose.setMenuEnabled(false);
       spinnerTranspose.addToComponent(jPanel, "transpose by semitones");
     }
     scoreModel.metaSubscribers.add(myScore -> updateLabels());
   }
 
-  private void createMenu(JButton jButton) {
-    new StandardMenu() {
-      @Override
-      public void design(JPopupMenu jPopupMenu) {
-        Score score = scoreModel.myScore;
-        for (ScoreTranspose transpose : ScoreTranspose.getValid(scoreModel.transpose, score.keySignature.type(), ScoreOps.getTones(score))) {
-          JMenuItem jMenuItem = new JMenuItem("transpose");
-          jMenuItem.addActionListener(actionEvent -> {
-            transpose.scoreInstance(score);
-            scoreModel.transpose = 0;
-            scoreModel.cadenceModel.buildMap();
-            scoreModel.cadenceModel.repaintRows();
-            updateLabels();
-            scoreModel.fireChange(0, score.ticks());
-          });
-          jPopupMenu.add(jMenuItem);
-        }
-      }
-    }.south(jButton);
-  }
+  ActionListener a = new ActionListener() {
+    @Override
+    public void actionPerformed(ActionEvent e) {
+      Score score = scoreModel.myScore;
+      KeySignature keySignature = KeySignature.fromTonic(score.keySignature.tonic() + scoreModel.transpose);
+      ScoreTranspose transpose = new ScoreTranspose(keySignature, scoreModel.transpose);
+      transpose.scoreInstance(score);
+      scoreModel.transpose = 0;
+      scoreModel.cadenceModel.buildMap();
+      scoreModel.cadenceModel.repaintRows();
+      updateLabels();
+      scoreModel.fireChange(0, score.ticks());
+    }
+  };
 
   private void goToException() {
     for (Entry<ScoreEntry, Note> entry : ScoreOps.getNoteEntries(scoreModel.myScore).entrySet()) {
@@ -175,7 +166,7 @@ class KeyGrid extends PanelGrid {
 
   private void updateLabels() {
     spinnerKeySignature.setValue(scoreModel.myScore.keySignature);
-    System.out.println("scoreModel.myScore.keyMode=" + scoreModel.myScore.keyMode());
+    // System.out.println("scoreModel.myScore.keyMode=" + scoreModel.myScore.keyMode());
     spinnerKeyMode.setValue(scoreModel.myScore.keyMode());
     jLabelAccidentals.setText(scoreModel.myScore.keySignature.getAccidentalsUnicode());
     spinnerTranspose.setValue(scoreModel.transpose);

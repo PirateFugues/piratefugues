@@ -80,7 +80,7 @@ public class StackBuilderRow extends BuilderRow implements StackSubscriber {
         graphics.fillRect(pix, 0, ticks_unit, height);
         // ---
         String string = towerPeek.getFilterSize() + " (" + count + ") " + towerPeek.process;
-        graphics.setColor(Color.darkGray);
+        graphics.setColor(Color.DARK_GRAY);
         graphics.drawString(string, (beg + adv) * ticks_unit, height - 2);
       }
       // ---

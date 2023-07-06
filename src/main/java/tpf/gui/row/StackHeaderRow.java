@@ -120,7 +120,7 @@ public class StackHeaderRow extends StaffHeaderRow implements StackSubscriber {
       int duration = scoreModel.myScore.division.valueAtSafe(scoreModel.myScore.division.maxDepth - depth);
       if (1 < duration) {
         IntRange ticksRange = abstractPlugin.getTicksRange();
-        graphics.setColor(Colors.alpha064(Color.lightGray));
+        graphics.setColor(Colors.alpha064(Color.LIGHT_GRAY));
         for (int ticks = Math.floorDiv(ticksRange.min(), duration) * duration; //
             ticks < ticksRange.max(); ticks += duration)
           graphics.fillRect(ticks_unit * (ticks + 1), 0, ticks_unit * (duration - 1), height);

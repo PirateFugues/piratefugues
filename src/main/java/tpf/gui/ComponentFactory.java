@@ -16,20 +16,27 @@ import javax.swing.SwingConstants;
 import ch.alpine.bridge.ref.FieldsEditorParam;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.alg.ConstantArray;
+import ch.alpine.tensor.ext.Cache;
 import ch.alpine.tensor.ext.ResourceData;
 import ch.alpine.tensor.io.ImageFormat;
 
 public enum ComponentFactory {
   ;
+  private static final Cache<String, ImageIcon> CACHE = Cache.of(ComponentFactory::loadIcon, 100);
+
   /** @param string
    * @return instance of {@link ImageIcon}, even if no image file found, i.e. never null */
-  public static ImageIcon getIcon(String string) {
+  private static ImageIcon loadIcon(String string) {
     try {
       return new ImageIcon(ResourceData.bufferedImage("/tpf/img/" + string));
     } catch (Exception exception) {
       System.err.println("icon missing " + string);
     }
     return new ImageIcon(ImageFormat.of(ConstantArray.of(RealScalar.of(255), 16, 16, 4)));
+  }
+
+  public static ImageIcon getIcon(String string) {
+    return CACHE.apply(string);
   }
 
   public static final ImageIcon ICON_TRASH = ComponentFactory.getIcon("icon.trs.png");

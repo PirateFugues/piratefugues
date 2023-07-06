@@ -90,7 +90,7 @@ public class NumberRow extends TickedRow {
             int color = Math.min(value, cutoff);
             myForeground = myColor[color < cutoff / 2 ? cutoff : 0];
           } else
-            myForeground = Color.gray;
+            myForeground = Color.GRAY;
           graphics.setColor(Colors.withAlpha(myForeground, 192));
           graphics.drawString("" + value, ticks_unit * ticks + 1, height);
         }

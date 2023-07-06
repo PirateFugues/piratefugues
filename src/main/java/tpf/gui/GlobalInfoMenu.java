@@ -14,6 +14,7 @@ import javax.swing.JPopupMenu;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
+import ch.alpine.bridge.ref.FieldsEditorParam;
 import ch.alpine.bridge.ref.util.DialogFieldsEditor;
 import ch.alpine.tensor.ext.FileNameJoin;
 import sys.DesktopHelper;
@@ -53,6 +54,12 @@ public class GlobalInfoMenu extends StandardMenu {
       JMenuItem jMenuItem = new JMenuItem("resource locator", ComponentFactory.getIcon("icon.cogs.png"));
       jMenuItem.addActionListener(actionEvent -> //
       DialogFieldsEditor.show(jPopupMenu, GlobalSwitch.GLOBAL, null, false, LocalStatic.resourceLocator()::trySave));
+      jPopupMenu.add(jMenuItem);
+    }
+    {
+      JMenuItem jMenuItem = new JMenuItem("layout params", ComponentFactory.getIcon("icon.cogs.png"));
+      jMenuItem.addActionListener(actionEvent -> //
+      DialogFieldsEditor.show(jPopupMenu, FieldsEditorParam.GLOBAL, null, false, LocalStatic.resourceLocator()::trySave));
       jPopupMenu.add(jMenuItem);
     }
     jPopupMenu.addSeparator();

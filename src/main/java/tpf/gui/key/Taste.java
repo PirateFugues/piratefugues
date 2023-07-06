@@ -79,7 +79,7 @@ public abstract class Taste {
       drawChar(graphics, pix);
     }
     if (Natur.fromPitch(myTone.pitch()).equals(Natur.C)) {
-      graphics.setColor(Color.darkGray);
+      graphics.setColor(Color.DARK_GRAY);
       FontMetrics fontMetrics = graphics.getFontMetrics();
       String string = myTone.toString();
       int pix = rectangle.x + (rectangle.width - fontMetrics.stringWidth(string)) / 2;

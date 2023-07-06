@@ -11,8 +11,8 @@ import eng.Tone;
 public class BlackTaste extends Taste {
   private static final double bw_width = 2.0 / 3;
   static final double bw_height = 0.6;
-  private static final Color quietColor = new Color(160, 160, 160, 255); // either blackish or whiteish
-  private static final Color nogoColor = new Color(192 + 16, 96, 96, 255);
+  private static final Color quietColor = new Color(160, 160, 160); // either blackish or whiteish
+  private static final Color nogoColor = new Color(192 + 16, 96, 96);
   // ---
   final int delta;
 
@@ -34,7 +34,7 @@ public class BlackTaste extends Taste {
 
   @Override
   public void drawChar(Graphics2D graphics, int pix) {
-    graphics.setColor(Color.darkGray);
+    graphics.setColor(Color.DARK_GRAY);
     graphics.drawString(myCharacter.toString(), pix, rectangle.height - 10);
   }
 }

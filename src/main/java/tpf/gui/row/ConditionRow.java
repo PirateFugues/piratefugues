@@ -65,7 +65,7 @@ public class ConditionRow extends TickedRow {
             addShape(ShapeType.CONDITION, entry.getKey(), new ScoreEntry(ticks, -1), shape);
             graphics.setPaint(paint);
             graphics.fill(shape);
-            graphics.setColor(Color.gray);
+            graphics.setColor(Color.GRAY);
             graphics.drawString(myString, pix, height - 1);
             pixMap.put(ticks, pix + width);
           }

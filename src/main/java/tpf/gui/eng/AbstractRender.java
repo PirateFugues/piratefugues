@@ -45,12 +45,12 @@ public abstract class AbstractRender {
     int ivory_unit = renderAttributes.ivory_unit;
     Stem stem = renderAttributes.stem;
     // ---
-    Color[] color = renderAttributes.getColors();
+    Color[] colors = renderAttributes.getColors();
     // quite insane workaround
     if (point.getX() < Short.MAX_VALUE - 32)
-      graphics.setPaint(new RadialGradientPaint(point, ivory_unit * 2, paint_fractions, color));
+      graphics.setPaint(new RadialGradientPaint(point, ivory_unit * 2, paint_fractions, colors));
     else
-      graphics.setColor(color[1]);
+      graphics.setColor(colors[1]);
     Shape shape = protected_paintHead(graphics, renderAttributes);
     {
       int whole = quarter * 4;
@@ -139,7 +139,7 @@ public abstract class AbstractRender {
         ticks * ticks_unit + 1, piy, dimension.width, dimension.height);
     // ---
     if (!renderAttributes.ornament_canConvert) {
-      graphics.setColor(Colors.alpha064(Color.red));
+      graphics.setColor(Colors.alpha064(Color.RED));
       graphics.fill(rectangle2D);
     }
     // ---

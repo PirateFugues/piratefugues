@@ -399,7 +399,7 @@ public abstract class MultiVoiceRow extends StaffRow {
       if (scoreModel.conditionMap.containsKey(Condition.Stalemate)) {
         StalemateProjection myStalemateProjection = (StalemateProjection) scoreModel.conditionMap.get(Condition.Stalemate);
         IntRange myTicksRange = abstractPlugin.getTicksRange((NavigableSet<Integer>) myVoice.navigableMap.keySet());
-        myGraphics.setColor(Colors.withAlpha(Color.red, 96));
+        myGraphics.setColor(Colors.withAlpha(Color.RED, 96));
         for (int ticks : myTicksRange) {
           ScoreEntry myScoreEntry = new ScoreEntry(ticks, voice);
           if (myStalemateProjection.navigableMap.containsKey(myScoreEntry)) {

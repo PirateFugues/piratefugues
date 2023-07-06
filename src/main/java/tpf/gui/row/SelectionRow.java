@@ -203,7 +203,7 @@ public class SelectionRow extends TickedRow {
 
   private static JLabel getJLabel(String string) {
     JLabel jLabel = new JLabel("\u3000\u3000" + string);
-    jLabel.setForeground(Color.gray);
+    jLabel.setForeground(Color.GRAY);
     return jLabel;
   }
 

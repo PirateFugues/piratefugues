@@ -28,8 +28,8 @@ public class LameBatch extends AbstractBatch {
     ProcessManager processManager = new ProcessManager(new ProcessBuilder(Arrays.asList(getExecutableFile().toString(), "--help")));
     try {
       Process process = processManager.executeSafeWaitFor(LocalStatic.getProcessFile(LameBatch.class));
-      try (BufferedReader myBufferedReader = new BufferedReader(new InputStreamReader(process.getInputStream()))) {
-        return myBufferedReader.lines().findFirst().get();
+      try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(process.getInputStream()))) {
+        return bufferedReader.lines().findFirst().get();
       }
     } catch (Exception exception) {
       exception.printStackTrace();

@@ -27,7 +27,7 @@ public abstract class BuilderRow extends TickedRow {
     graphics.setColor(Colors.alpha064(new Color(255, 128, 0, 128))); // white
     Rectangle rectangle = new Rectangle(myViewRect.x, 0, length + 4, dimension.height);
     graphics.fill(rectangle);
-    graphics.setColor(Color.gray);
+    graphics.setColor(Color.GRAY);
     graphics.drawString(string, rectangle.x + 2, dimension.height - 5);
   }
 }

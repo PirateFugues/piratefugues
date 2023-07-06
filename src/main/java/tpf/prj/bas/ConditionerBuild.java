@@ -75,7 +75,7 @@ public class ConditionerBuild extends BaseMusedataVisitor {
         // ---
         ScoreTranspose transposeFinal = null;
         // FIXME
-        for (ScoreTranspose myTranspose : ScoreTranspose.getValid(pitch_delta, score.keySignature.type(), ScoreOps.getTones(score))) {
+        for (ScoreTranspose myTranspose : ScoreTranspose.getValid(pitch_delta, score.keySignature.type())) {
           // KeySignature keySignature = myTranspose.keySignature(score.keySignature);
           // // System.out.print(String.format("%2s -> %2s %3d", myScore.myKeySignature.toString(), myKeySignature, delta_sum + pitch_delta));
           // if (keySignature.type() == TpfStatics.invert(natur))

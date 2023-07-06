@@ -40,7 +40,7 @@ public class Keyboard2Row extends AbstractRow {
     int width = jComponent_getSize().width;
     graphics.drawImage(keyboard.getImage(), 0, 0, jComponent); // if this goes to the panel, the image export will not feature keyboard !
     // ---
-    graphics.setColor(Colors.alpha128(Color.green));
+    graphics.setColor(Colors.alpha128(Color.GREEN));
     ScoreJoint0 scoreJoint0 = new ScoreJoint0(scoreModel.snapshot.scoreArray, 0, scoreModel.snapshot.scoreArray.ticks()); // not tested
     scoreJoint0.reduce();
     Map<Integer, Integer> map = scoreJoint0.getPitchMap();
@@ -56,7 +56,7 @@ public class Keyboard2Row extends AbstractRow {
     for (Joint joint : scoreJoint0.navigableMap.values()) {
       for (Relation relation : joint) {
         int pitch = relation.integer0;
-        graphics.setColor(relation.link == Link.LIVE ? Color.red : Color.green);
+        graphics.setColor(relation.link == Link.LIVE ? Color.RED : Color.GREEN);
         graphics.fillRect(45 + ticks * ticks_unit, getPitch(pitch) - 2, ticks_unit, 5);
       }
       ++ticks;
