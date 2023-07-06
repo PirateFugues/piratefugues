@@ -6,6 +6,7 @@ import java.io.File;
 import java.io.InputStreamReader;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 
 import eng.scr.Score;
 import sys.OperatingSystem;
@@ -19,8 +20,8 @@ public class LameBatch extends AbstractBatch {
   public static final String quality_default = "-V5"; // "-V5"
 
   @Override
-  public File getExecutableFile() {
-    return GlobalSwitch.GLOBAL.lame;
+  public Optional<File> getExecutableFile() {
+    return Optional.ofNullable(GlobalSwitch.GLOBAL.lame).filter(File::isFile);
   }
 
   public String version() {

@@ -2,13 +2,11 @@
 package tpf.utl.ext;
 
 import java.io.File;
+import java.util.Optional;
 
+// TODO TPF only used by LameBatch!?
 public abstract class AbstractBatch {
-  public abstract File getExecutableFile();
-
-  public final boolean isAvailable() {
-    return getExecutableFile().exists();
-  }
+  public abstract Optional<File> getExecutableFile();
 
   @Deprecated
   public final String getExecutable() {

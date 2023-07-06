@@ -243,7 +243,7 @@ public class TagMenu extends StandardMenu {
   }
 
   private static void lameCheck(JMenuItem jMenuItem) {
-    if (!new LameBatch().isAvailable()) {
+    if (new LameBatch().getExecutableFile().isEmpty()) {
       jMenuItem.setEnabled(false);
       jMenuItem.setToolTipText("lame is not installed, or configured");
     }
