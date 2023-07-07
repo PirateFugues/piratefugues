@@ -231,7 +231,8 @@ public abstract class TorrentRow extends MultiVoiceRow {
                 Relation.live(notePressed.tone().pitch()), //
                 scoreModel.transpose, //
                 scoreModel.audioModel.getNormalVelocity(), //
-                voiceModel.voice.channel);
+                0 // voiceModel.voice.channel // FIXME TPF CHANNEL
+            );
           } else { // note exists already => mark instance for dragging
             torrentDrag = new TorrentDrag( //
                 voiceModel.voice.getEntryOver(mouse_ticks).getValue(), //
@@ -461,7 +462,8 @@ public abstract class TorrentRow extends MultiVoiceRow {
         MidiLive.play(Relation.kill(notePressed.tone().pitch()), //
             scoreModel.transpose, //
             scoreModel.audioModel.getNormalVelocity(), //
-            voiceModelPressed.voice.channel); // previously getFirstVoiceModel()
+            0 // voiceModelPressed.voice.channel FIXME TPF CHANNEL
+        ); // previously getFirstVoiceModel()
         // ---
         int beg = getTicksFromPoint(mousePressed);
         int end = beg + notePressed.ticks();

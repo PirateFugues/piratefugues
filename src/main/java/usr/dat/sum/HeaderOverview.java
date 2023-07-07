@@ -104,8 +104,8 @@ public class HeaderOverview extends OverviewHtml {
     for (Voice myVoice : score.voices) {
       myStringBuffer.append("<tr>");
       myStringBuffer.append("<td>");
-      if (0 != myVoice.channel)
-        myStringBuffer.append("c<i>" + myVoice.channel + "</i>");
+      // if (0 != myVoice.channel)
+      // myStringBuffer.append("c<i>" + myVoice.channel + "</i>");
       myStringBuffer.append("<td>n" + myVoice.allNotes().count());
       myStringBuffer.append("<td>");
       Distribution distribution = getPitchQ(myVoice);

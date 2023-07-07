@@ -20,6 +20,7 @@ import eng.Torrent;
 import eng.Voice;
 import eng.scr.Score;
 import eng.tri.Triad;
+import mid.MidiInstrument;
 import sys.mat.IntRange;
 
 public abstract class ChordScore {
@@ -80,7 +81,7 @@ public abstract class ChordScore {
         Voice voice = new Voice();
         voice.navigableMap.put(ticks, torrent);
         voice.clef = treble ? Clef.TREBLE : Clef.BASS;
-        voice.channel = channel;
+        voice.midiInstrument = MidiInstrument.GRAND_PIANO;
         voices.add(voice);
         ++_voice;
       }

@@ -420,8 +420,8 @@ public class AudioModel {
     final int newAudioFirst = audio_first * factor;
     final int newAudioStops = audio_stops * factor;
     // ---
-    for (Voice voice : playScore.voices)
-      voice.channel = HcSvntDracones.getVirtualStudio().channel(voice.channel);
+    // for (Voice voice : playScore.voices)
+    // voice.channel = HcSvntDracones.getVirtualStudio().channel(voice.channel);
     // ---
     MidiSequence midiSequence = biFunction.apply(playScore, playScore.extract(newAudioFirst, newAudioStops).voices);
     // BEGIN: nrpn
@@ -435,11 +435,11 @@ public class AudioModel {
             Entry<Integer, Dynamic> myLo = voice.press.lowerEntry(higher + 1);
             voice.press.put(higher, myLo == null ? master : myLo.getValue());
           }
-          for (Entry<Integer, Dynamic> entry : voice.press.subMap(newAudioFirst, newAudioStops).entrySet())
-            midiSequence.setNrpn( //
-                voice.channel, //
-                entry.getKey() - newAudioFirst, //
-                HcSvntDracones.getVirtualStudio().getNrpnFor(voice.channel, entry.getValue()));
+          // for (Entry<Integer, Dynamic> entry : voice.press.subMap(newAudioFirst, newAudioStops).entrySet())
+          // midiSequence.setNrpn( //
+          // voice.channel, //
+          // entry.getKey() - newAudioFirst, //
+          // HcSvntDracones.getVirtualStudio().getNrpnFor(voice.channel, entry.getValue()));
         }
       }
     }

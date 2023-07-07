@@ -16,6 +16,7 @@ import eng.Clef;
 import eng.Voice;
 import eng.enc.utl.ChordCoverage;
 import eng.enc.utl.CoverageBundle;
+import mid.MidiInstrument;
 import sys.mat.IntRange;
 import tpf.eng.mod.ScoreClipboard;
 import tpf.eng.mod.VoiceModel;
@@ -40,17 +41,17 @@ public final class TowerPlugin extends StackPlugin {
 
   @Override
   public void designDetails(JToolBar jToolBar) {
-    int prev_channel = 0;
-    Clef prev_clef = Clef.TREBLE;
+    MidiInstrument prev_channel = null;
+    Clef prev_clef = null;
     Collection<VoiceModel> collection = new LinkedList<>();
     for (VoiceModel voiceModel : scoreModel.voiceModelList) {
       Voice voice = voiceModel.voice;
-      if (prev_channel != voice.channel || prev_clef != voice.clef) {
+      if (!voice.midiInstrument.equals(prev_channel) || !voice.clef.equals(prev_clef)) {
         if (!collection.isEmpty()) {
           add(collection);
           collection = new LinkedList<>();
         }
-        prev_channel = voice.channel;
+        prev_channel = voice.midiInstrument;
         prev_clef = voice.clef;
       }
       addAbstractRow(new StackHeaderRow(voiceModel, getStackBuilder()));

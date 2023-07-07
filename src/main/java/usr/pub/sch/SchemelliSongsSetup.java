@@ -11,6 +11,7 @@ import eng.Voice;
 import eng.enc.ScoreIO;
 import eng.lyr.LyricsFormatter;
 import eng.scr.Score;
+import mid.MidiInstrument;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
@@ -45,10 +46,10 @@ class SchemelliSongsSetup {
         if (eqlen) {
           scoreB.voices.get(0).lyric.clear();
           scoreB.voices.get(0).lyric.putAll(scoreA.voices.get(0).lyric);
-          scoreB.voices.get(0).channel = 2;
-          scoreB.voices.get(1).channel = 1;
-          scoreB.voices.get(2).channel = 1;
-          scoreB.voices.get(3).channel = 0;
+          scoreB.voices.get(0).midiInstrument = MidiInstrument.FRENCH_HORN;
+          scoreB.voices.get(1).midiInstrument = MidiInstrument.GRAND_PIANO;
+          scoreB.voices.get(2).midiInstrument = MidiInstrument.GRAND_PIANO;
+          scoreB.voices.get(3).midiInstrument = MidiInstrument.CHURCH_ORGAN;
           ScoreIO.write(tag.file, scoreB);
           System.out.println(tag);
         }

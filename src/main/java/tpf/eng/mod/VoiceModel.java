@@ -71,7 +71,9 @@ public class VoiceModel {
           }
         }).start();
         // Playback myPlayback = myScoreModel.myVoiceFlavor.getPlayback(0, getIndex());
-        MidiLive.play(Relation.live(pitch), scoreModel.transpose, scoreModel.audioModel.getNormalVelocity(), voice.channel);
+        MidiLive.play(Relation.live(pitch), scoreModel.transpose, scoreModel.audioModel.getNormalVelocity(), //
+            0 // voice.channel FIXME TPF
+        );
       }
     }
 
@@ -81,7 +83,9 @@ public class VoiceModel {
         playLive_index = 0;
         myPitch = null;
         // Playback myPlayback = myScoreModel.myVoiceFlavor.getPlayback(0, getIndex());
-        MidiLive.play(Relation.kill(pitch), scoreModel.transpose, Midi.NOTEOFF_VELOCITY_DEFAULT, voice.channel);
+        MidiLive.play(Relation.kill(pitch), scoreModel.transpose, Midi.NOTEOFF_VELOCITY_DEFAULT, //
+            0 // voice.channel FIXME TPF CHANNEL
+        );
         int ticks = (int) Math.ceil(Math.max(1, duration_ms) / SI.MILLISECONDS.doubleValue(scoreModel.myScore.seconds(1)));
         Note note = new Note(scoreModel.myScore.keySignature.dodecatonicScale().getTone(pitch), ticks);
         installNote(cursor_ticks, note);
@@ -186,7 +190,9 @@ public class VoiceModel {
         scoreModel.playbackModel.restoreSilence();
         // ---
         final int playLive_final = scoreModel.playbackModel.playLive( //
-            myNote.tone().pitch(), scoreModel.audioModel.getNormalVelocity(), voice.channel);
+            myNote.tone().pitch(), scoreModel.audioModel.getNormalVelocity(), //
+            0 // voice.channel // FIXME TPF
+        );
         new Thread(new Runnable() {
           @Override
           public void run() {

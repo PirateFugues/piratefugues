@@ -10,10 +10,8 @@ import java.awt.event.MouseEvent;
 import java.awt.event.MouseWheelEvent;
 import java.util.Map.Entry;
 
-import ch.alpine.bridge.swing.SpinnerLabel;
 import eng.Ivory;
 import eng.PitchRange;
-import mid.MidiCh;
 import sys.col.Colors;
 import sys.mat.IntRange;
 import tpf.eng.mod.VoiceModel;
@@ -31,16 +29,6 @@ public final class EnvelopeRow extends TastaturRow {
     color = voiceModel.scoreModel.displayConfiguration.palette.getColor(voice);
     // ---
     voiceModel.clefSubscribers.add(clef -> jComponent.repaint());
-    // ---
-    {
-      SpinnerLabel<MidiCh> midiChannelSpinner = SpinnerLabel.of(MidiCh.values());
-      midiChannelSpinner.setValue(MidiCh._0);
-      midiChannelSpinner.setToolTipText("instrument group of voice, and midi channel if supported by virtual studio");
-      midiChannelSpinner.addSpinnerListener(myMidiChannel -> voiceModel.voice.channel = myMidiChannel.ordinal());
-      voiceModel.scoreModel.metaSubscribers.add(myScore -> midiChannelSpinner.setValue( //
-          MidiCh.fromOrdinalSafe(voiceModel.voice.channel)));
-      jPanel.add("Center", midiChannelSpinner);
-    }
   }
 
   private final PitchRange getPitchRange() {
