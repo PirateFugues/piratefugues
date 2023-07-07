@@ -23,6 +23,7 @@ import eng.Torrent;
 import eng.Voice;
 import eng.jnt.ScoreArrays;
 import eng.mid.MidiLive;
+import eng.seq.SimpleChannelMap;
 import mid.Midi;
 import tpf.eng.sub.ClefSubscriber;
 import tpf.eng.sub.InlaySubscriber;
@@ -59,6 +60,7 @@ public class VoiceModel {
               ++ticks;
               // compensates for lag
               // () * 60000 / (myScoreModel.myScore.bpm * myScoreModel.myScore.quarter)
+              // TODO TPF use units
               long delay_total = SI.MILLISECONDS.longValue(scoreModel.myScore.seconds(ticks - cursor_ticks));
               long sleep = delay_total - (System.nanoTime() - playLive_final) / 1000000; // nano seconds to ms
               if (0 < sleep) // might be negative if there is lag
@@ -71,9 +73,9 @@ public class VoiceModel {
           }
         }).start();
         // Playback myPlayback = myScoreModel.myVoiceFlavor.getPlayback(0, getIndex());
+        SimpleChannelMap simpleChannelMap = new SimpleChannelMap(scoreModel.myScore.voices);
         MidiLive.play(Relation.live(pitch), scoreModel.audioModel.getNormalVelocity(), //
-            0 // voice.channel FIXME TPF
-        );
+            simpleChannelMap.channel(voice.midiInstrument));
       }
     }
 
@@ -82,10 +84,10 @@ public class VoiceModel {
       if (myPitch != null && myPitch == pitch) {
         playLive_index = 0;
         myPitch = null;
+        SimpleChannelMap simpleChannelMap = new SimpleChannelMap(scoreModel.myScore.voices);
         // Playback myPlayback = myScoreModel.myVoiceFlavor.getPlayback(0, getIndex());
         MidiLive.play(Relation.kill(pitch), Midi.NOTEOFF_VELOCITY_DEFAULT, //
-            0 // voice.channel FIXME TPF CHANNEL
-        );
+            simpleChannelMap.channel(voice.midiInstrument));
         int ticks = (int) Math.ceil(Math.max(1, duration_ms) / SI.MILLISECONDS.doubleValue(scoreModel.myScore.seconds(1)));
         Note note = new Note(scoreModel.myScore.keySignature.dodecatonicScale().getTone(pitch), ticks);
         installNote(cursor_ticks, note);

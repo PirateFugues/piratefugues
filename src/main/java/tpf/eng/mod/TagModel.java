@@ -60,26 +60,30 @@ public abstract class TagModel extends ScoreModel {
   /** @param myBoolean determines if files are to be deleted
    * @throws IOException */
   public static void deleteInvalidProperties(boolean myBoolean) throws IOException {
-    for (File myMusedataFile : getRoot().listFiles())
-      if (myMusedataFile.isDirectory()) {
-        for (File myFile : myMusedataFile.listFiles()) {
-          if (myFile.isDirectory()) {
-            String myString = myMusedataFile.getName() + '.' + new Filename(myFile).title();
-            Tag tag = Tag.fromString(myString);
+    for (File musedataFile : getRoot().listFiles())
+      if (musedataFile.isDirectory()) {
+        for (File file : musedataFile.listFiles()) {
+          if (file.isDirectory()) {
+            String string = musedataFile.getName() + '.' + new Filename(file).title();
+            Tag tag = Tag.fromString(string);
             if (tag == null) {
-              System.out.println("invalid " + myFile);
+              System.out.println("invalid " + file);
               if (myBoolean) {
-                DeleteDirectoryWrap.of(myFile, 5, 1000);
+                try {
+                  DeleteDirectoryWrap.of(file, 6, 2000);
+                } catch (Exception e) {
+                  e.printStackTrace();
+                }
               }
             }
           } else
-            System.out.println("unexpected " + myFile);
+            System.out.println("unexpected " + file);
         }
-        if (myMusedataFile.listFiles().length == 0) {
-          System.out.println("empty " + myMusedataFile);
+        if (musedataFile.listFiles().length == 0) {
+          System.out.println("empty " + musedataFile);
           if (myBoolean) {
-            myMusedataFile.delete();
-            System.out.println("deleted " + myMusedataFile);
+            musedataFile.delete();
+            System.out.println("deleted " + musedataFile);
           }
         }
       }

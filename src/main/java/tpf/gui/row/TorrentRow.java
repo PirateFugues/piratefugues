@@ -13,6 +13,7 @@ import java.util.EnumSet;
 import java.util.Map.Entry;
 
 import eng.Dynamic;
+import eng.Ivory;
 import eng.Natur;
 import eng.Note;
 import eng.Ornament;
@@ -22,6 +23,7 @@ import eng.Torrent;
 import eng.Voice;
 import eng.mid.MidiLive;
 import eng.scr.Score;
+import eng.seq.SimpleChannelMap;
 import eng.tri.Triad;
 import sys.col.Colors;
 import sys.mat.IntRange;
@@ -227,11 +229,11 @@ public abstract class TorrentRow extends MultiVoiceRow {
             int mouse_ivory = getIvory(mouseEvent.getPoint()).ivory();
             notePressed = getNoteHint(mouse_ticks, mouse_ivory, lastTicks);
             voiceModel.installNote(mouse_ticks, notePressed);
+            SimpleChannelMap simpleChannelMap = new SimpleChannelMap(scoreModel.myScore.voices);
             MidiLive.play( //
                 Relation.live(notePressed.tone().pitch()), //
                 scoreModel.audioModel.getNormalVelocity(), //
-                0 // voiceModel.voice.channel // FIXME TPF CHANNEL
-            );
+                simpleChannelMap.channel(voiceModel.voice.midiInstrument));
           } else { // note exists already => mark instance for dragging
             torrentDrag = new TorrentDrag( //
                 voiceModel.voice.getEntryOver(mouse_ticks).getValue(), //
@@ -384,15 +386,16 @@ public abstract class TorrentRow extends MultiVoiceRow {
     // System.out.println(myPitchRange.toFriendlyString());
     // }
   }
-  // private Note super_getNoteHint(int mouse_ticks, int mouse_ivory, int ticks) {
-  // return scoreModel.heptaModel.getHeptatonicScaleAt(mouse_ticks).getNoteFromIvory(mouse_ivory, lastTicks);
-  // }
+
+  private Note super_getNoteHint(int mouse_ticks, int mouse_ivory, int ticks) {
+    System.out.println("mouse_ivory=" + mouse_ivory);
+    Ivory ivory = Ivory.from(mouse_ivory);
+    return new Note(scoreModel.myScore.keySignature.diatonicScale().getToneFromIvory(ivory), lastTicks);
+  }
 
   private Note getNoteHint(int mouse_ticks, int mouse_ivory, int ticks) {
     Note note = getChordNote(mouse_ticks, mouse_ivory, ticks);
-    // return note == null ? super_getNoteHint(mouse_ticks, mouse_ivory, ticks) : note;
-    // FIXME
-    return note;
+    return note == null ? super_getNoteHint(mouse_ticks, mouse_ivory, ticks) : note;
   }
 
   private Note getChordNote(int mouse_ticks, int mouse_ivory, int ticks) {
@@ -458,10 +461,10 @@ public abstract class TorrentRow extends MultiVoiceRow {
     switch (mouseEvent.getButton()) {
     case MouseEvent.BUTTON1:
       if (notePressed != null) {
+        SimpleChannelMap simpleChannelMap = new SimpleChannelMap(scoreModel.myScore.voices);
         MidiLive.play(Relation.kill(notePressed.tone().pitch()), //
             scoreModel.audioModel.getNormalVelocity(), //
-            0 // voiceModelPressed.voice.channel FIXME TPF CHANNEL
-        ); // previously getFirstVoiceModel()
+            simpleChannelMap.channel(voiceModelPressed.voice.midiInstrument));
         // ---
         int beg = getTicksFromPoint(mousePressed);
         int end = beg + notePressed.ticks();
