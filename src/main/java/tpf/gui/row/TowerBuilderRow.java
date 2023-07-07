@@ -10,8 +10,8 @@ import java.awt.geom.Rectangle2D;
 import java.util.SortedSet;
 
 import eng.prj.bol.BooleanProjection;
-import sys.col.Colors;
 import sys.mat.IntRange;
+import tpf.gui.Colors;
 import tpf.gui.eng.RenderAttributes;
 import tpf.prj.bas.Condition;
 import tpf.syn.Tower;

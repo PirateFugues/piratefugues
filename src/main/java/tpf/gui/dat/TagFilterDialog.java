@@ -17,7 +17,7 @@ import javax.swing.event.ListSelectionListener;
 import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.awt.LazyMouseListener;
 import eng.scr.Score;
-import sys.col.Colors;
+import sys.gui.EnumMenu;
 import tpf.dat.Musedata;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;
@@ -71,7 +71,7 @@ public class TagFilterDialog extends AbstractTagFilterDialog implements TagSelec
           jLabel.setOpaque(true);
         } else //
         if (tag.equals(previousTag)) {
-          jLabel.setBackground(Colors.activeItem);
+          jLabel.setBackground(EnumMenu.ACTIVE_ITEM);
           jLabel.setForeground(jList.getForeground());
           jLabel.setOpaque(true);
         } else {

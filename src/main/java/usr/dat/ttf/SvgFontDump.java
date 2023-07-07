@@ -16,12 +16,12 @@ import java.util.List;
 import ch.alpine.bridge.awt.RenderQuality;
 import ch.alpine.bridge.io.HtmlUtf8;
 import sys.DesktopHelper;
-import sys.col.Colors;
 import sys.gui.GlyphLayout2;
 import sys.gui.ImageExport;
 import sys.mat.IntRange;
 import sys.svg.SvgFont;
 import tpf.cfg.LocalStatic;
+import tpf.gui.Colors;
 import tpf.gui.ttf.NotationFont;
 import tpf.gui.ttf.NotationFonts;
 

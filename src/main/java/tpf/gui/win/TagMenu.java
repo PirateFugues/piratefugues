@@ -17,8 +17,8 @@ import eng.Voice;
 import eng.enc.Encoding;
 import eng.scr.Score;
 import eng.utl.Duplicates;
-import sys.col.Colors;
 import sys.gui.CommonFileChooser;
+import sys.gui.EnumMenu;
 import sys.gui.ImageExport;
 import sys.gui.StandardMenu;
 import sys.io.FileUtils;
@@ -221,7 +221,7 @@ public class TagMenu extends StandardMenu {
         final int global_staff_size = zoom;
         JMenuItem jMenuItem = new JMenuItem("Lilypond screen pages (zoom=" + global_staff_size + ")", EncodingIcon.MAP.get(Encoding.LILYPOND));
         if (manager.getInteger("LilypondScreenPagesZoom", 0) == zoom)
-          jMenuItem.setBackground(Colors.activeItem);
+          jMenuItem.setBackground(EnumMenu.ACTIVE_ITEM);
         jMenuItem.setToolTipText("produces 1280x720 png's, process runs in background");
         jMenuItem.addActionListener(actionEvent -> {
           new Thread(() -> Exports.lilypond1280x720(tagModel, global_staff_size)).start();

@@ -9,8 +9,8 @@ import java.awt.Graphics2D;
 import java.util.NavigableSet;
 import java.util.TreeSet;
 
-import sys.col.Colors;
 import tpf.eng.mod.ScoreModel;
+import tpf.gui.Colors;
 import tpf.gui.row.BuilderRow;
 import tpf.syn.bld.InlayBuilderSubscriber;
 

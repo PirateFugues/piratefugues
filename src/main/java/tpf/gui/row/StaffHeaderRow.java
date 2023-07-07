@@ -11,17 +11,14 @@ import java.util.Map.Entry;
 import java.util.NavigableMap;
 
 import eng.ScoreEntry;
-import sys.col.Colors;
 import sys.mat.IntRange;
 import sys.mat.OrderedTuple;
 import tpf.eng.mod.VoiceModel;
+import tpf.gui.Colors;
 import tpf.syn.InlayBuffer;
 
 /** row displays information associated to single voice */
 public abstract class StaffHeaderRow extends TickedRow {
-  protected static final Color nada_insertionColor = new Color(220, 240, 200);
-  static final Color emptyColor = new Color(192, 192, 0, 192);
-  // ---
   protected final VoiceModel voiceModel;
 
   public StaffHeaderRow(VoiceModel voiceModel) {
@@ -44,7 +41,7 @@ public abstract class StaffHeaderRow extends TickedRow {
     final int height = jComponent_getSize().height;
     // ---
     if (scoreModel.towerModel.myTowerMap.isEmpty()) {
-      graphics.setColor(emptyColor);
+      graphics.setColor(Colors.GLOBAL.emptyColor);
       int pix = ticks_unit * voiceModel.cursor_ticks + ticks_unit / 2;
       graphics.drawRect(pix - 1, 0, 2, height - 1);
     }

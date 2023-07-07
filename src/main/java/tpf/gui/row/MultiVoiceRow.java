@@ -45,7 +45,6 @@ import eng.Stem;
 import eng.Torrent;
 import eng.Voice;
 import eng.scr.Score;
-import sys.col.Colors;
 import sys.dat.BivariateMap;
 import sys.mat.IntRange;
 import tpf.eng.mod.AudioConfiguration;
@@ -53,6 +52,7 @@ import tpf.eng.mod.AudioModel;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.BridgesRender;
 import tpf.gui.ClefMenu;
+import tpf.gui.Colors;
 import tpf.gui.ComponentFactory;
 import tpf.gui.StemIcon;
 import tpf.gui.eng.AbstractBeam;
@@ -65,7 +65,7 @@ import tpf.prj.bas.Conditioner;
 
 // FIXME TPF when clicking ornament over free space -> note might be inserted!
 public abstract class MultiVoiceRow extends StaffRow {
-  static final Color tangentsColor = Colors.gold;
+  static final Color tangentsColor = Colors.GLOBAL.GOLD;
   // ---
   protected List<VoiceModel> voiceModelList = new ArrayList<>();
 

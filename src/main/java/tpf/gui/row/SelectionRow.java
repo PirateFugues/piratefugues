@@ -24,16 +24,15 @@ import javax.swing.JPopupMenu;
 import eng.ScoreEntry;
 import eng.utl.ScoreOps;
 import mid.put.rmi.RuntimeMidiPut;
-import sys.col.Colors;
 import tpf.eng.mod.AudioConfiguration;
 import tpf.eng.mod.AudioModel;
 import tpf.eng.sub.AudioSubscriber;
+import tpf.gui.Colors;
 import tpf.gui.ComponentFactory;
 import tpf.gui.MeasureCounter;
 
 // ??? facilitate selection of entire measures in public plugin, and improve display
 public class SelectionRow extends TickedRow {
-  private static final Color measureHelperColor = new Color(140, 140, 140);
   static final ImageIcon icon_play = ComponentFactory.getIcon("icon.ply.png");
   static final ImageIcon icon_quit = ComponentFactory.getIcon("icon.pls.png");
   static final ImageIcon icon_stop = ComponentFactory.getIcon("icon.stp.png");
@@ -169,8 +168,8 @@ public class SelectionRow extends TickedRow {
     int ticks_unit = abstractPlugin.getTicks_unit();
     // ---
     final int start = audioModel.audio_ticks;
-    renderMeasureHelper(graphics, measureHelperColor);
-    graphics.setColor(Colors.alpha064(Colors.selection));
+    renderMeasureHelper(graphics, Colors.GLOBAL.measureHelperColor);
+    graphics.setColor(Colors.alpha064(Colors.GLOBAL.SELECTION));
     graphics.fill3DRect(start * ticks_unit, 0, (audioModel.audio_stops - start) * ticks_unit, height, true);
     graphics.drawImage(icon_stop.getImage(), audioModel.audio_stops * ticks_unit, icony, jComponent);
     Shape shape = new Rectangle(start * ticks_unit, 0, ticks_unit, height);

@@ -18,8 +18,8 @@ import ch.alpine.tensor.red.Tally;
 import eng.DodecatonicScale;
 import eng.KeySignature;
 import eng.Tone;
-import sys.col.Colors;
 import sys.mat.MapComparator;
+import tpf.gui.Colors;
 
 class TrackingReportLength {
   final File directory;
@@ -99,7 +99,7 @@ class TrackingReportLength {
           List<Tone> myList = myCurve.toTones(chromaticScale);
           htmlUtf8.append("<td>");
           if (myList.size() < maxlength)
-            htmlUtf8.append(String.format("<span style='background-color: %s'>", HtmlUtf8.color(Colors.panel)));
+            htmlUtf8.append(String.format("<span style='background-color: %s'>", HtmlUtf8.color(Colors.GLOBAL.PANEL)));
           htmlUtf8.append((myBoolean ? "<b>" : "") + myList + (myBoolean ? "</b>" : "") + "<br/>");
           if (myList.size() < maxlength)
             htmlUtf8.append("</span>");

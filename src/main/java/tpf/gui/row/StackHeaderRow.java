@@ -13,12 +13,12 @@ import java.util.Stack;
 
 import eng.Relation;
 import eng.ScoreEntry;
-import sys.col.Colors;
 import sys.col.HuePalette;
 import sys.mat.IntRange;
 import tpf.cfg.GlobalSwitch;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.sub.StackSubscriber;
+import tpf.gui.Colors;
 import tpf.gui.ComponentFactory;
 import tpf.syn.PitchOptions;
 import tpf.syn.Tower;
@@ -136,7 +136,7 @@ public class StackHeaderRow extends StaffHeaderRow implements StackSubscriber {
         renderInstruction(graphics, new ScoreEntry(entry.getKey(), voice), entry.getValue());
     }
     // ---
-    graphics.setColor(Colors.alpha064(nada_insertionColor));
+    graphics.setColor(Colors.alpha064(Colors.GLOBAL.nada_insertionColor));
     TowerEvent towerEvent = this.towerEvent;
     if (towerEvent == null) {
       for (Tower tower : scoreModel.towerModel.myTowerMap.values())

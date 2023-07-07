@@ -32,11 +32,11 @@ import javax.swing.JViewport;
 import eng.Attributes;
 import eng.ScoreEntry;
 import eng.scr.Score;
-import sys.col.Colors;
 import sys.gui.MouseUtil;
 import sys.mat.IntRange;
 import tpf.cfg.GlobalSwitch;
 import tpf.eng.mod.VoiceModel;
+import tpf.gui.Colors;
 import tpf.gui.ttf.LyricsFont;
 import tpf.plg.ScorePlugin;
 import tpf.syn.Tower;
@@ -306,7 +306,7 @@ public abstract class TickedRow extends AbstractRow {
     if (shapeHint != null) {
       Rectangle rectangle = shapeHint.shape.getBounds();
       Shape shape = new RoundRectangle2D.Double(rectangle.x, rectangle.y, rectangle.width, rectangle.height - 1, 6, 6);
-      graphics.setColor(Colors.alpha128(Colors.selection));
+      graphics.setColor(Colors.alpha128(Colors.GLOBAL.SELECTION));
       graphics.draw(shape); // myShapeHint.myShape
     }
     // ---

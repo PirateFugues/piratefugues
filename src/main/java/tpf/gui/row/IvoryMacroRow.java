@@ -19,9 +19,9 @@ import eng.scr.Score;
 import eng.seq.MidiCompiler;
 import eng.utl.Normalization;
 import mid.put.rmi.RuntimeMidiPut;
-import sys.col.Colors;
 import sys.mat.IntRange;
 import tpf.eng.mod.VoiceModel;
+import tpf.gui.Colors;
 
 public class IvoryMacroRow extends TickedRow {
   // TODO TPF ivoryMacroRow is pretty wrong, since not chromatic but ivory!

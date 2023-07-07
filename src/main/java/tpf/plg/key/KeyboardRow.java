@@ -15,7 +15,7 @@ import java.util.Map.Entry;
 import eng.Ivory;
 import eng.Link;
 import eng.Relation;
-import sys.col.Colors;
+import tpf.gui.Colors;
 import tpf.gui.key.Taste;
 import tpf.mid.gui.PcPitcher;
 

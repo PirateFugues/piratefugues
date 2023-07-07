@@ -8,11 +8,9 @@ import java.awt.FontMetrics;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
 
-import sys.col.Colors;
+import tpf.gui.Colors;
 
 public abstract class BuilderRow extends TickedRow {
-  public static final Color insertedHint = new Color(170, 212, 150);
-
   @Override
   public final int getPreferredRowHeight(int zoom) {
     return 20 + zoom;

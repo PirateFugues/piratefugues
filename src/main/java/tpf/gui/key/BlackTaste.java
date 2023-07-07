@@ -7,12 +7,11 @@ import java.awt.Rectangle;
 
 import eng.Ivory;
 import eng.Tone;
+import tpf.gui.Colors;
 
 public class BlackTaste extends Taste {
   private static final double bw_width = 2.0 / 3;
   static final double bw_height = 0.6;
-  private static final Color quietColor = new Color(160, 160, 160); // either blackish or whiteish
-  private static final Color nogoColor = new Color(192 + 16, 96, 96);
   // ---
   final int delta;
 
@@ -29,7 +28,7 @@ public class BlackTaste extends Taste {
 
   @Override
   public Color getColor(boolean myBoolean) {
-    return myBoolean ? quietColor : nogoColor;
+    return myBoolean ? Colors.GLOBAL.quietColor : Colors.GLOBAL.nogoColor;
   }
 
   @Override

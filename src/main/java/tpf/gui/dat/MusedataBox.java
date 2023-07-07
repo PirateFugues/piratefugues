@@ -16,11 +16,11 @@ import javax.swing.JPanel;
 import javax.swing.ListCellRenderer;
 import javax.swing.SwingConstants;
 
-import sys.col.Colors;
 import tpf.cfg.TpfLocal;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
+import tpf.gui.Colors;
 import tpf.gui.ComponentFactory;
 
 public class MusedataBox {
@@ -50,7 +50,7 @@ public class MusedataBox {
         jPanel.add(jLabel);
         jPanel.setToolTipText(jLabel.getToolTipText());
         if (isSelected)
-          jPanel.setBackground(Colors.selection);
+          jPanel.setBackground(Colors.GLOBAL.SELECTION);
         jPanel.setPreferredSize(new Dimension(width, 16 + space * 2));
         return jPanel;
       }

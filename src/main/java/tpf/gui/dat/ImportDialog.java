@@ -13,9 +13,9 @@ import javax.swing.JTextArea;
 import eng.enc.ImportFileFilter;
 import eng.enc.ScoreIO;
 import eng.scr.Score;
-import sys.col.Colors;
 import tmp.Manager;
 import tpf.cfg.LocalStatic;
+import tpf.gui.Colors;
 
 class DialogFileFilter extends ImportFileFilter {
   @Override
@@ -36,7 +36,7 @@ abstract class ImportDialog implements PropertyChangeListener {
       jTextArea.setLineWrap(true);
       jTextArea.setWrapStyleWord(true);
       jTextArea.setEditable(false);
-      jTextArea.setBackground(Colors.panel);
+      jTextArea.setBackground(Colors.GLOBAL.PANEL);
       jTextArea.setPreferredSize(new Dimension(150, 100));
       jFileChooser.setAccessory(jTextArea);
     }

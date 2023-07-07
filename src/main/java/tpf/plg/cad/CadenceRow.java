@@ -24,11 +24,11 @@ import eng.tri.HarmonicType;
 import eng.tri.Triad;
 import eng.tri.TriadFormat;
 import mid.put.rmi.RuntimeMidiPut;
-import sys.col.Colors;
 import tpf.HcSvntDracones;
 import tpf.dat.cad.CadenceMatcher;
 import tpf.dat.cad.CadenceSheaf;
 import tpf.eng.mod.ScoreModel;
+import tpf.gui.Colors;
 import tpf.gui.row.AbstractRow;
 import tpf.mid.cho.ChordScoreEmit;
 
@@ -51,7 +51,7 @@ public final class CadenceRow extends AbstractRow {
   protected void render(Graphics2D graphics) {
     Dimension dimension = jComponent_getSize();
     if (isSelected()) {
-      graphics.setColor(Colors.alpha128(Colors.selection));
+      graphics.setColor(Colors.alpha128(Colors.GLOBAL.SELECTION));
       graphics.fill3DRect(0, 0, dimension.width, dimension.height, true);
     }
     final int spacing = 10; // + myAbstractPlugin.zoom();

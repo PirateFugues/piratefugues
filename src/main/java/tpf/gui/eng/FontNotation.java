@@ -18,14 +18,13 @@ import eng.KeySignature;
 import eng.Note;
 import eng.Ornament;
 import eng.Stem;
-import sys.col.Colors;
 import sys.gui.GlyphLayout2;
 import tpf.ThePirateFugues;
+import tpf.gui.Colors;
 import tpf.gui.ttf.NotationFont;
 
 /** class that limits the notation fonts to the specific needs of {@link ThePirateFugues} */
 final class FontRender extends AbstractRender {
-  private static final Color styleColor = new Color(16, 16, 16);
   private static final float accidScale = 0.8f;
   // ---
   final NotationFont notationFont;
@@ -139,7 +138,7 @@ final class FontRender extends AbstractRender {
       Font myPrev = graphics.getFont();
       graphics.setFont(font);
       graphics.setColor(Colors.withAlpha( //
-          renderAttributes.ornament_canConvert ? styleColor : new Color(128, 32, 32), 178));
+          renderAttributes.ornament_canConvert ? Colors.GLOBAL.styleColor : new Color(128, 32, 32), 178));
       String string = notationFont.getGlyph(ornament, stem.equals(Stem.UP));
       Rectangle2D rectangle2D = GlyphLayout2.getBounds(font, string);
       // ---
@@ -183,7 +182,7 @@ final class FontRender extends AbstractRender {
         alignTop ? height : height - dynamicsBound.getHeight());
     Font prev = graphics.getFont();
     graphics.setFont(font);
-    graphics.setColor(Colors.withAlpha(styleColor, renderAttributes.dynamics_noHint ? 178 : 64));
+    graphics.setColor(Colors.withAlpha(Colors.GLOBAL.styleColor, renderAttributes.dynamics_noHint ? 178 : 64));
     String string = notationFont.getDynamicsString(dynamics);
     graphics.drawString(string, //
         (float) (point2D.getX() - dynamicsBound.getX()), //

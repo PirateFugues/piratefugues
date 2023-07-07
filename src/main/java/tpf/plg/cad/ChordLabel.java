@@ -24,10 +24,10 @@ import eng.Voice;
 import eng.mid.MidiLive;
 import eng.scr.Score;
 import eng.tri.Triad;
-import sys.col.Colors;
 import sys.mat.IntRange;
 import tpf.HcSvntDracones;
 import tpf.eng.mod.ScoreModel;
+import tpf.gui.Colors;
 import tpf.gui.ComponentFactory;
 import tpf.mid.cho.ChordScore;
 import tpf.mid.cho.ChordScoreEmit;
@@ -46,7 +46,7 @@ class ChordLabel implements LazyMouseListener {
       Dimension dimension = jComponent.getSize();
       // ---
       if (isSelected()) {
-        graphics.setColor(Colors.alpha128(Colors.selection));
+        graphics.setColor(Colors.alpha128(Colors.GLOBAL.SELECTION));
         graphics.fill3DRect(0, 0, dimension.width - 2, dimension.height, true);
       } else //
       if (inSelection()) {

@@ -14,10 +14,10 @@ import javax.swing.JComponent;
 import eng.KeyMode;
 import eng.hrm.Theory;
 import eng.tri.Triad;
-import sys.col.Colors;
 import tpf.dat.cad.CadenceSheaf;
 import tpf.dat.cad.CadenceStatic;
 import tpf.eng.mod.ScoreModel;
+import tpf.gui.Colors;
 
 class CadenceStats {
   public static final int step = 2;

@@ -12,9 +12,9 @@ import java.util.Map.Entry;
 
 import eng.Ivory;
 import eng.PitchRange;
-import sys.col.Colors;
 import sys.mat.IntRange;
 import tpf.eng.mod.VoiceModel;
+import tpf.gui.Colors;
 import tpf.gui.key.Taste;
 
 /** Ambitus = Tonumfang von Thema, Stimme, Instrument */

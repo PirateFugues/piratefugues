@@ -23,11 +23,11 @@ import javax.swing.JToggleButton;
 import javax.swing.SwingConstants;
 
 import eng.ScoreArray;
-import sys.col.Colors;
 import sys.mat.IntRange;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.sub.SelectorSubscriber;
 import tpf.eng.sub.TowerSubscriber;
+import tpf.gui.Colors;
 import tpf.gui.ComponentFactory;
 import tpf.gui.row.AbstractRow;
 import tpf.prj.cmp.Rating;
@@ -35,10 +35,6 @@ import tpf.prj.cmp.RatingResult;
 import tpf.syn.Tower;
 
 public class RatingRow extends AbstractRow {
-  private static final Color evalcurve = new Color(141, 28, 16, 192);
-  public static final Color ratingShading = new Color(134, 196, 63);
-  public static final Color positiveWeightColor = new Color(163, 184, 204);
-  public static final Color negativeWeightColor = new Color(204, 163, 182);
   private static final String empty = " ";
   // ---
   private final Rating rating;
@@ -92,7 +88,7 @@ public class RatingRow extends AbstractRow {
   void updateWeightGui() {
     jToggleButtonInv.setSelected(inverted);
     scalarPanel.setValueFromExtern(weightPositive);
-    scalarPanel.jProgressBar.setForeground(inverted ? negativeWeightColor : positiveWeightColor);
+    scalarPanel.jProgressBar.setForeground(inverted ? Colors.GLOBAL.negativeWeightColor : Colors.GLOBAL.positiveWeightColor);
     scalarPanel.jProgressBar.setEnabled(scoreModel.selectorModel.getActiveSelector().canEditWeights());
     scalarPanel.jProgressBar.setToolTipText(rating.string);
   }
@@ -206,7 +202,7 @@ public class RatingRow extends AbstractRow {
             int alpha = 0;
             if (0 < bucket_count[count])
               alpha = Math.max(32, bucket_count[count] * 196 / bucket_total[count]);
-            graphics.setColor(Colors.withAlpha(ratingShading, alpha));
+            graphics.setColor(Colors.withAlpha(Colors.GLOBAL.ratingShading, alpha));
           }
           graphics.drawLine(count, 0, count, dimension.height); // drawLine has to be outside if clause
         }
@@ -227,7 +223,7 @@ public class RatingRow extends AbstractRow {
         graphics.drawLine(0, dimension.height - 1, dimension.width, dimension.height - 1);
         // END: thin separator line
         // BEGIN: draw line of evaluation function
-        graphics.setColor(evalcurve); // 192
+        graphics.setColor(Colors.GLOBAL.evalcurve); // 192
         Point pointPrev = null;
         for (Entry<Integer, Integer> entry : ratingResult.distribution.entrySet()) {
           int min = entry.getKey();

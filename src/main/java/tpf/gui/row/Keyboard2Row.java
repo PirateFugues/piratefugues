@@ -12,8 +12,8 @@ import eng.Joint;
 import eng.Link;
 import eng.Relation;
 import eng.jnt.ScoreJoint0;
-import sys.col.Colors;
 import tpf.eng.mod.ScoreModel;
+import tpf.gui.Colors;
 import tpf.gui.ComponentFactory;
 
 // make this part of libraryFrame

@@ -18,11 +18,11 @@ import java.util.stream.Collectors;
 
 import ch.alpine.bridge.awt.RenderQuality;
 import sys.DesktopHelper;
-import sys.col.Colors;
 import sys.dat.BivariateMap;
 import sys.gui.GlyphLayout2;
 import sys.gui.ImageExport;
 import tpf.cfg.LocalStatic;
+import tpf.gui.Colors;
 import tpf.gui.ttf.LilypondFont;
 import tpf.gui.ttf.NotationFont;
 import tpf.gui.ttf.NotationFonts;
@@ -40,7 +40,7 @@ class LilypondFontPane<T extends NotationFont> {
   // ---
   final int xmin = 20;
   final int margin_x = 0;
-  final Color lineColor = Colors.progressBar; // alpha192(Color.green);
+  final Color lineColor = Colors.GLOBAL.PROGRESS_BAR; // alpha192(Color.green);
 
   LilypondFontPane(List<T> myList) {
     this.myNotationFonts = myList;

@@ -12,9 +12,10 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
-import sys.col.Colors;
+import sys.gui.EnumMenu;
 import sys.gui.StandardMenu;
 import sys.mat.IntRange;
+import tpf.gui.Colors;
 import tpf.gui.ComponentFactory;
 
 public abstract class VirtualStudioMenu extends StandardMenu {
@@ -39,7 +40,7 @@ public abstract class VirtualStudioMenu extends StandardMenu {
         final int channels = hauptwerkOrgan.effectiveChannels();
         JMenuItem jMenuItem = append(list.get(channels), virtualStudio);
         if (virtualStudio.isApproved())
-          jMenuItem.setForeground(VirtualStudioChooser.approvedColor);
+          jMenuItem.setForeground(Colors.GLOBAL.approvedColor);
       } else //
       if (virtualStudio instanceof AbstractStudio) {
         append(jMenuSymph, virtualStudio);
@@ -68,7 +69,7 @@ public abstract class VirtualStudioMenu extends StandardMenu {
   public void south(JComponent jComponent, VirtualStudio virtualStudio) {
     JPopupMenu jPopupMenu = designShow();
     if (virtualStudio != null)
-      map.get(virtualStudio).setBackground(Colors.activeItem);
+      map.get(virtualStudio).setBackground(EnumMenu.ACTIVE_ITEM);
     // south(myJComponent);
     jPopupMenu.show(jComponent, 0, jComponent.getSize().height);
   }

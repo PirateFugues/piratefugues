@@ -12,10 +12,10 @@ import eng.Voice;
 import eng.enc.api.AbstractFormat;
 import eng.enc.api.ExportOptions;
 import eng.scr.Score;
-import sys.col.Colors;
 import sys.gui.ImageExport;
 import sys.mat.IntRange;
 import tpf.cfg.LocalStatic;
+import tpf.gui.Colors;
 import tpf.gui.Offscreen;
 import tpf.plg.Plugin;
 

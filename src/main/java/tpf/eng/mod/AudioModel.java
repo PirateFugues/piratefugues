@@ -1,6 +1,7 @@
 // code by jph
 package tpf.eng.mod;
 
+import java.awt.Color;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
@@ -9,7 +10,6 @@ import java.util.NavigableMap;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Random;
-import java.util.TreeMap;
 import java.util.function.BiFunction;
 
 import ch.alpine.bridge.lang.EnumValue;
@@ -465,37 +465,38 @@ public class AudioModel {
         timeSeries.insert(RealScalar.of(lasth), bpm.multiply(RealScalar.of(1 - ritardandoReduction * 0.09)));
         // linearInterpolation.hiAlt = linearInterpolation.get(lasth);
       }
-      final NavigableMap<Integer, Scalar> tempoMap = new TreeMap<>();
-      // System.out.println(myPlayScore.myDivision);
-      {
-        int ticks = newAudioFirst;
-        Scalar prev = playScore.bpm;
-        while (ticks < newAudioStops) {
-          Scalar value = (Scalar) timeSeries.evaluate(RealScalar.of(ticks));
-          if (prev != value) {
-            tempoMap.put(ticks - newAudioFirst, value);
-            prev = value;
-          }
-          int delta = modus - (ticks % modus);
-          ticks += delta;
-        }
-      }
-      // if (ritardandoMeasures != 0 || ritardandoReduction != 0 || limp != 0)
-      if (!fermataFraction.equals(RationalScalar.ONE)) {
-        // System.out.println("---");
-        // IntRanges<IntRange> fermatas = new IntRanges<>(); // TODO TPF take from getPlayScore function
-        fermatas.intersect(newAudioFirst, newAudioStops);
-        // fermatas.print();
-        for (IntRange intRange : fermatas) {
-          intRange = intRange.translate(-newAudioFirst);
-          for (int ticks : intRange)
-            tempoMap.remove(ticks);
-          tempoMap.put(intRange.min(), bpm.multiply(fermataFraction));
-          tempoMap.put(intRange.max(), bpm);
-        }
-        // myTempoMap.entrySet().stream().forEach(System.out::println);
-      }
-      midiSequence.setExtraTempo(tempoMap);
+      // FIXME TPF disabled because problems at end of score
+      // final NavigableMap<Integer, Scalar> tempoMap = new TreeMap<>();
+      // // System.out.println(myPlayScore.myDivision);
+      // {
+      // int ticks = newAudioFirst;
+      // Scalar prev = playScore.bpm;
+      // while (ticks < newAudioStops) {
+      // Scalar value = (Scalar) timeSeries.evaluate(RealScalar.of(ticks));
+      // if (prev != value) {
+      // tempoMap.put(ticks - newAudioFirst, value);
+      // prev = value;
+      // }
+      // int delta = modus - (ticks % modus);
+      // ticks += delta;
+      // }
+      // }
+      // // if (ritardandoMeasures != 0 || ritardandoReduction != 0 || limp != 0)
+      // if (!fermataFraction.equals(RationalScalar.ONE)) {
+      // // System.out.println("---");
+      // // IntRanges<IntRange> fermatas = new IntRanges<>(); // TODO TPF take from getPlayScore function
+      // fermatas.intersect(newAudioFirst, newAudioStops);
+      // // fermatas.print();
+      // for (IntRange intRange : fermatas) {
+      // intRange = intRange.translate(-newAudioFirst);
+      // for (int ticks : intRange)
+      // tempoMap.remove(ticks);
+      // tempoMap.put(intRange.min(), bpm.multiply(fermataFraction));
+      // tempoMap.put(intRange.max(), bpm);
+      // }
+      // // myTempoMap.entrySet().stream().forEach(System.out::println);
+      // }
+      // midiSequence.setExtraTempo(tempoMap);
       // System.out.println("---");
       // myNavigableMap.entrySet().forEach(System.out::println);
       // System.out.println("MAPSIZE " + myNavigableMap.size());

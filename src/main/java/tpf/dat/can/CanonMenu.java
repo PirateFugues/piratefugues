@@ -15,7 +15,7 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
-import sys.col.Colors;
+import sys.gui.EnumMenu;
 import sys.gui.StandardMenu;
 
 public abstract class CanonMenu extends StandardMenu {
@@ -52,7 +52,7 @@ public abstract class CanonMenu extends StandardMenu {
   public void south(JComponent jComponent, Canon canon) {
     JPopupMenu jPopupMenu = designShow();
     if (Objects.nonNull(canon))
-      map.get(canon).setBackground(Colors.activeItem);
+      map.get(canon).setBackground(EnumMenu.ACTIVE_ITEM);
     // south(myJComponent);
     jPopupMenu.show(jComponent, 0, jComponent.getSize().height);
   }

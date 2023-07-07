@@ -21,8 +21,8 @@ import eng.Dynamic;
 import eng.Note;
 import eng.Ornament;
 import eng.Stem;
-import sys.col.Colors;
 import sys.gui.GlyphLayout2;
+import tpf.gui.Colors;
 import tpf.gui.DynamicIcon;
 import tpf.gui.OrnamentIcon;
 

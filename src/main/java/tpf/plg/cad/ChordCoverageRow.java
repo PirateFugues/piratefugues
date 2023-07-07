@@ -18,7 +18,7 @@ import javax.swing.JPanel;
 import eng.enc.utl.ChordCoverage;
 import eng.enc.utl.CoverageBundle;
 import eng.tri.Chord;
-import sys.col.Colors;
+import tpf.gui.Colors;
 import tpf.gui.ComponentFactory;
 import tpf.gui.eng.TriadTextMenu;
 import tpf.gui.row.ShapeObject;

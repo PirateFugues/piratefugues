@@ -6,10 +6,9 @@ import java.awt.Graphics2D;
 import java.awt.event.MouseEvent;
 
 import eng.Torrent;
-import sys.col.Colors;
 import sys.gui.MouseUtil;
 import tpf.eng.mod.VoiceModel;
-import tpf.gui.row.BuilderRow;
+import tpf.gui.Colors;
 import tpf.gui.row.ShapeObject;
 import tpf.gui.row.ShapeType;
 import tpf.gui.row.StaffHeaderRow;
@@ -79,7 +78,7 @@ public class InlayHeaderRow extends StaffHeaderRow {
     for (Inlay inlay : voiceModel.inlayMap.values()) {
       Torrent torrent = inlay.getSelected();
       int pix = inlay.getOffset() * ticks_unit;
-      graphics.setColor(Colors.alpha064(BuilderRow.insertedHint));
+      graphics.setColor(Colors.alpha064(Colors.GLOBAL.insertedHint));
       graphics.fill3DRect(pix, 0, torrent.ticks() * ticks_unit, height, true);
       // ---
       graphics.setColor(Color.gray);

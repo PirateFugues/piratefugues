@@ -10,17 +10,14 @@ import java.awt.event.MouseEvent;
 
 import javax.swing.ImageIcon;
 
-import sys.col.Colors;
 import sys.gui.MouseUtil;
 import tpf.eng.sub.SelectorSubscriber;
+import tpf.gui.Colors;
 import tpf.gui.ComponentFactory;
 import tpf.gui.row.AbstractRow;
 import tpf.prj.cmp.Rating;
 
 public class EmotionRow extends AbstractRow {
-  public static final Color statusColor = new Color(64, 192, 64);
-  public static final Color emotionColor = new Color(192, 192, 128);
-  public static final Color singleColor = new Color(192, 64, 64);
   public static final ImageIcon image = ComponentFactory.getIcon("cover/russell300.png");
   // ---
   public SelectorSubscriber selectorSubscriber = new SelectorSubscriber() {
@@ -60,7 +57,7 @@ public class EmotionRow extends AbstractRow {
       renderBackground(graphics);
       StatusSelector statusSelector = (StatusSelector) weightedSelector;
       for (Emoticon emoticon : statusSelector.list)
-        drawEmoticon(graphics, emoticon.toPoint(size), statusColor);
+        drawEmoticon(graphics, emoticon.toPoint(size), Colors.GLOBAL.statusColor);
       if (statusSelector.active != null) {
         Point point = statusSelector.active.toPoint(size);
         graphics.setColor(Colors.alpha128(Color.gray));
@@ -72,9 +69,9 @@ public class EmotionRow extends AbstractRow {
       renderBackground(graphics);
       EmotionSelector emoticonSelector = (EmotionSelector) weightedSelector;
       for (Emoticon emoticon : emoticonSelector.statusSelector.list)
-        drawEmoticon(graphics, emoticon.toPoint(size), emotionColor);
+        drawEmoticon(graphics, emoticon.toPoint(size), Colors.GLOBAL.emotionColor);
       Point point = emoticonSelector.emoticon.toPoint(size);
-      drawEmoticon(graphics, point, singleColor);
+      drawEmoticon(graphics, point, Colors.GLOBAL.singleColor);
       // Point myPoint = myStatusSelector.myActive.toPoint(size);
       graphics.setColor(Colors.alpha128(Color.gray));
       graphics.drawOval(point.x - 8, point.y - 8, 16, 16);

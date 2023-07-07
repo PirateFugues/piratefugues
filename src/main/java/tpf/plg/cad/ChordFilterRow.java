@@ -31,10 +31,10 @@ import eng.scr.Score;
 import eng.tri.Chord;
 import eng.tri.Triad;
 import eng.utl.FiguredTones;
-import sys.col.Colors;
 import sys.gui.MouseUtil;
 import tpf.HcSvntDracones;
 import tpf.eng.mod.AudioConfiguration;
+import tpf.gui.Colors;
 import tpf.gui.ComponentFactory;
 import tpf.mid.cho.ChordScoreEmit;
 import tpf.plg.ConditionPlugin;
@@ -67,7 +67,7 @@ public class ChordFilterRow extends ChordRow {
     if (abstractPlugin instanceof ConditionPlugin) {
       boolean myBoolean = ((ConditionPlugin) abstractPlugin).getConditionBuilder().conditionSet.contains(Condition.Instance);
       if (myBoolean) {
-        graphics.setColor(Colors.withAlpha(Colors.gold, 64)); // temporary, concept only
+        graphics.setColor(Colors.withAlpha(Colors.GLOBAL.GOLD, 64)); // temporary, concept only
         graphics.fill(abstractPlugin.jViewport.getViewRect());
       }
     }

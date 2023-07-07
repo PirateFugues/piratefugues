@@ -12,7 +12,7 @@ import eng.Note;
 import eng.Ornament;
 import eng.Stem;
 import eng.Tone;
-import sys.col.Colors;
+import tpf.gui.Colors;
 
 public final class RenderAttributes {
   public int zoom;
