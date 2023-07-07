@@ -15,7 +15,7 @@ class HarmonyGrid extends PanelGrid {
     // ---
     {
       JPanel jPanel = addPanel();
-      jPanel.add(ComponentFactory.getJLabel("Method", "icon.men.png", null, firstLabelWidth));
+      jPanel.add(ComponentFactory.createJLabel("Method", "icon.men.png", null, firstLabelWidth));
       {
         SpinnerLabel<TheoryType> spinnerLabel = SpinnerLabel.of(TheoryType.values());
         spinnerLabel.addSpinnerListener(theoryType -> {

@@ -14,7 +14,6 @@ import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.TagModel;
 import tpf.gui.ComponentFactory;
 import tpf.mid.gui.ControlBPM;
-import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
 
 class TempoGrid extends PanelGrid {
@@ -42,7 +41,7 @@ class TempoGrid extends PanelGrid {
     }
     {
       JPanel jPanel = addPanel();
-      jPanel.add(ComponentFactory.getJLabel("Trill", "icon.mor.png", "tempo of ornaments", firstLabelWidth));
+      jPanel.add(ComponentFactory.createJLabel("Trill", "icon.mor.png", "tempo of ornaments", firstLabelWidth));
       {
         SpinnerLabel<Scalar> spinnerLabel = SpinnerLabel.of(Score.atoms);
         spinnerLabel.addSpinnerListener(type -> {
@@ -57,16 +56,16 @@ class TempoGrid extends PanelGrid {
     }
     {
       JPanel jPanel = addPanel();
-      jPanel.add(ComponentFactory.getJLabel("Fermata", "icon.frm.png", "effect of fermatas on tempo", firstLabelWidth));
+      jPanel.add(ComponentFactory.createJLabel("Fermata", "icon.frm.png", "effect of fermatas on tempo", firstLabelWidth));
       {
         SpinnerLabel<Scalar> spinnerLabel = SpinnerLabel.of(AudioModel.fermataFractions);
         spinnerLabel.addSpinnerListener(myFraction -> audioModel.fermataFraction = myFraction);
         spinnerLabel.setValue(audioModel.fermataFraction);
         spinnerLabel.addToComponent(jPanel, "effect of fermatas on tempo");
       }
-      jPanel.add(LayoutUtils.getSeparator());
+      jPanel.add(ComponentFactory.createSeparator());
       // ---
-      jPanel.add(ComponentFactory.getJLabel("Ritard.", "icon.pc2.png", "ritardando", firstLabelWidth));
+      jPanel.add(ComponentFactory.createJLabel("Ritard.", "icon.pc2.png", "ritardando", firstLabelWidth));
       {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(0, 10).boxed().toList());
         spinnerLabel.addSpinnerListener(myInteger -> audioModel.ritardandoMeasures = myInteger);

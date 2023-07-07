@@ -9,7 +9,7 @@ import tpf.dat.MusedataIterator;
 import tpf.dat.cad.CadenceStatic;
 import tpf.dat.sum.CadenceDatabaseHtml;
 import tpf.eng.mod.ScoreModel;
-import tpf.plg.LayoutUtils;
+import tpf.gui.ComponentFactory;
 import tpf.plg.PanelGrid;
 import tpf.plg.Plugin;
 
@@ -22,7 +22,7 @@ class CadenceGrid extends PanelGrid {
     {
       JPanel jPanel = addPanel();
       {
-        jButtonCadence = LayoutUtils.getJButton("icon.cmy.png");
+        jButtonCadence = ComponentFactory.createJButton("icon.cmy.png");
         jButtonCadence.setToolTipText("compile cadence database");
         jButtonCadence.addActionListener(myActionEvent -> //
         MusedataIterator.inThread(scoreModel.musedataSet, scoreModel.prependMusedataVisitors( //
@@ -41,7 +41,7 @@ class CadenceGrid extends PanelGrid {
         jPanel.add(jButtonCadence);
       }
       {
-        JButton jButton = LayoutUtils.getJButton("format/icon.html.png");
+        JButton jButton = ComponentFactory.createJButton("format/icon.html.png");
         jButton.setToolTipText("export statistics to html");
         jButton.addActionListener(myActionEvent -> new CadenceDatabaseHtml(CadenceStatic.getDatabase()).openAction());
         jPanel.add(jButton);

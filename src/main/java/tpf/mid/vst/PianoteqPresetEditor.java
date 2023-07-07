@@ -22,7 +22,7 @@ public class PianoteqPresetEditor extends DefaultPianoEditor {
     {
       JToolBar jToolBar = ComponentFactory.createJToolBar();
       jToolBar.setOpaque(false);
-      jToolBar.add(ComponentFactory.getJLabel("Batch", "icon.ptq.png", "preset for batch command", 70));
+      jToolBar.add(ComponentFactory.createJLabel("Batch", "icon.ptq.png", "preset for batch command", 70));
       {
         JComboBox<String> jComboBox = new JComboBox<>(new Vector<>(Pianoteq.getPresets()));
         jComboBox.setMaximumRowCount(20);
@@ -37,7 +37,7 @@ public class PianoteqPresetEditor extends DefaultPianoEditor {
       }
       jToolBar.addSeparator();
       {
-        jToolBar.add(ComponentFactory.getJLabel("", "icon.fqs.png", "sampling rate", 16));
+        jToolBar.add(ComponentFactory.createJLabel("", "icon.fqs.png", "sampling rate", 16));
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(41000, 48000);
         spinnerLabel.addSpinnerListener(myType -> getPianoteqPreset().rate = myType);
         spinnerLabel.setValue(getPianoteqPreset().rate);

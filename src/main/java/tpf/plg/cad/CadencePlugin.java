@@ -35,7 +35,7 @@ public final class CadencePlugin extends PlainPlugin {
     // }
     // myJToolBar.addSeparator();
     {
-      JToggleButton jToggleButton = ComponentFactory.getJToggleButton("icon.mgn.png", "extended chord suggestions"); // icon.tre.gif
+      JToggleButton jToggleButton = ComponentFactory.createJToggleButton("icon.mgn.png", "extended chord suggestions"); // icon.tre.gif
       jToggleButton.setSelected(scoreModel.cadenceModel.extendedSuggestions);
       jToggleButton.addActionListener(myActionEvent -> scoreModel.cadenceModel.extendedSuggestions = jToggleButton.isSelected());
       jToolBar.add(jToggleButton);

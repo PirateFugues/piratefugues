@@ -22,7 +22,7 @@ import tpf.utl.fac.TorrentMatchers;
 
 public class InlayPlugin extends ConditionPlugin {
   final JToggleButton jToggleButtonSearching = new JToggleButton(ComponentFactory.getIcon("icon.isc.png"));
-  JLabel jLabel = ComponentFactory.getJLabel("0", "", "number to compute", 45);
+  JLabel jLabel = ComponentFactory.createJLabel("0", "", "number to compute", 45);
   InlaySubscriber inlaySubscriber = new InlaySubscriber() {
     @Override
     public void inlayInstalled(Inlay inlay) {
@@ -66,7 +66,7 @@ public class InlayPlugin extends ConditionPlugin {
     final InlayBuilder inlayBuilder = scoreModel.inlayBuilder;
     // ---
     {
-      JToggleButton jToggleButton = ComponentFactory.getJToggleButton("icon.evh.png", "event horizon restricted to past");
+      JToggleButton jToggleButton = ComponentFactory.createJToggleButton("icon.evh.png", "event horizon restricted to past");
       jToggleButton.setSelected(inlayBuilder.anteOnly);
       jToggleButton.addActionListener(myActionEvent -> {
         inlayBuilder.anteOnly = jToggleButton.isSelected();
@@ -75,7 +75,7 @@ public class InlayPlugin extends ConditionPlugin {
       jToolBar.add(jToggleButton);
     }
     {
-      JToggleButton jToggleButton = ComponentFactory.getJToggleButton("icon.cub.gif", "tonal when selected, otherwise chromatic");
+      JToggleButton jToggleButton = ComponentFactory.createJToggleButton("icon.cub.gif", "tonal when selected, otherwise chromatic");
       jToggleButton.setSelected(inlayBuilder.tonal);
       jToggleButton.addActionListener(myActionEvent -> {
         inlayBuilder.tonal = jToggleButton.isSelected();

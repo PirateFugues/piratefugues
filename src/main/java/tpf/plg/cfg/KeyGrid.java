@@ -30,7 +30,6 @@ import tpf.dat.Tag;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.TagModel;
 import tpf.gui.ComponentFactory;
-import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
 import tpf.prj.bas.Conditioner;
 
@@ -47,7 +46,7 @@ class KeyGrid extends PanelGrid {
     { // BEGIN: key signature
       JPanel jPanel = addPanel();
       {
-        jPanel.add(ComponentFactory.getJLabel("Key", "icon.key.png", null, firstLabelWidth));
+        jPanel.add(ComponentFactory.createJLabel("Key", "icon.key.png", null, firstLabelWidth));
         spinnerKeySignature.addSpinnerListener(keySignature -> {
           scoreModel.myScore.keySignature = keySignature;
           scoreModel.cadenceModel.buildMap();
@@ -78,7 +77,7 @@ class KeyGrid extends PanelGrid {
         jLabelAccidentals.setPreferredSize(new Dimension(30, 28)); // 16
         jPanel.add(jLabelAccidentals);
       }
-      jPanel.add(LayoutUtils.getSeparator());
+      jPanel.add(ComponentFactory.createSeparator());
       {
         spinnerKeyMode.setMenuHover(true);
         spinnerKeyMode.addSpinnerListener(scoreModel.myScore::setKeyMode);
@@ -92,18 +91,18 @@ class KeyGrid extends PanelGrid {
         });
         spinnerKeyMode.addToComponent(jPanel, "key modus");
       }
-      jPanel.add(LayoutUtils.getSeparator());
+      jPanel.add(ComponentFactory.createSeparator());
       {
-        JButton myJButton = ComponentFactory.getJButton("icon.efb.png", "go to highlight notes outside default scale of keysignature");
+        JButton myJButton = ComponentFactory.createJButton("icon.efb.png", "go to highlight notes outside default scale of keysignature");
         myJButton.addActionListener(myActionEvent -> goToException());
         jPanel.add(myJButton);
       }
-      jPanel.add(LayoutUtils.getSeparator());
+      jPanel.add(ComponentFactory.createSeparator());
       if (scoreModel instanceof TagModel tagModel) {
         DiatonicDatabase myDiatonicDatabase = DiatonicDatabase.getInstance();
         Tag tag = tagModel.sourceTag;
         if (myDiatonicDatabase.hasRequest(tag)) {
-          JToggleButton myJToggleButton = ComponentFactory.getJToggleButton("icon.ok-.png", "select if notes in score are diatonically correct");
+          JToggleButton myJToggleButton = ComponentFactory.createJToggleButton("icon.ok-.png", "select if notes in score are diatonically correct");
           myJToggleButton.setPreferredSize(new Dimension(28, 28));
           myJToggleButton.setFocusable(false);
           myJToggleButton.setSelected(myDiatonicDatabase.getDiatonicPrecision(tag));

@@ -25,7 +25,6 @@ import eng.utl.Timescale;
 import eng.utl.TimescalePacker;
 import tpf.eng.mod.ScoreModel;
 import tpf.gui.ComponentFactory;
-import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
 
 class MeasureGrid extends PanelGrid {
@@ -43,7 +42,7 @@ class MeasureGrid extends PanelGrid {
     this.scoreModel = scoreModel;
     {
       JPanel jPanel = addPanel();
-      jPanel.add(ComponentFactory.getJLabel("Metrics", "icon.unc.gif", "quarter, measure, and division", firstLabelWidth));
+      jPanel.add(ComponentFactory.createJLabel("Metrics", "icon.unc.gif", "quarter, measure, and division", firstLabelWidth));
       // ---
       spinnerQuarter.addSpinnerListener(type -> {
         scoreModel.myScore.quarter = type;
@@ -99,7 +98,7 @@ class MeasureGrid extends PanelGrid {
     }
     {
       JPanel jPanel = addPanel();
-      jPanel.add(ComponentFactory.getJLabel("Append", "icon.bon.png", "number of measures to append", firstLabelWidth));
+      jPanel.add(ComponentFactory.createJLabel("Append", "icon.bon.png", "number of measures to append", firstLabelWidth));
       {
         // calls setZoom probably because of scroll bar
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(0, 10).boxed().toList());
@@ -114,9 +113,9 @@ class MeasureGrid extends PanelGrid {
         // mySpinnerLabel.myJLabel.setHorizontalAlignment(SwingConstants.CENTER);
         spinnerLabel.addToComponent(jPanel, "append measures");
       }
-      jPanel.add(LayoutUtils.getSeparator());
+      jPanel.add(ComponentFactory.createSeparator());
       for (int factor : new Integer[] { 2, 3 }) {
-        JButton jButton = LayoutUtils.getJButton("icon.x" + factor + ".png");
+        JButton jButton = ComponentFactory.createJButton("icon.x" + factor + ".png");
         int final_factor = factor;
         jButton.addActionListener(actionEvent -> {
           if (Timescale.canStretch(scoreModel.myScore, final_factor)) {
@@ -128,9 +127,9 @@ class MeasureGrid extends PanelGrid {
         });
         jPanel.add(jButton);
       }
-      jPanel.add(LayoutUtils.getSeparator());
+      jPanel.add(ComponentFactory.createSeparator());
       {
-        JButton jButton = LayoutUtils.getJButton("icon.zip.gif");
+        JButton jButton = ComponentFactory.createJButton("icon.zip.gif");
         jButton.addActionListener(myActionEvent -> packAction());
         jPanel.add(jButton);
       }

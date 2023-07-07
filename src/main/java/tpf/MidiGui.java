@@ -27,9 +27,9 @@ import tpf.mid.gui.MidiMenu;
 // TODO TPF when server is restarted, then client is not notified but becomes invalid...
 public class MidiGui extends ToolbarFrame {
   final Manager manager = LocalStatic.getUserManager(getClass());
-  final JToggleButton jToggleButtonMidiOut = ComponentFactory.getJToggleButton( //
+  final JToggleButton jToggleButtonMidiOut = ComponentFactory.createJToggleButton( //
       "icon.co0.png", "icon.co1.png", "start/stop midi out server");
-  final JToggleButton jToggleButtonPianoteq = ComponentFactory.getJToggleButton( //
+  final JToggleButton jToggleButtonPianoteq = ComponentFactory.createJToggleButton( //
       "icon.pt1.png", "icon.pt1.png", "start/stop pianoteq in --headless mode");
   // JToggleButton myJToggleButtonIn = ComponentFactory.getJToggleButton("icon.mi3.png", "in");
   RemoteMidiPutServer remoteMidiOutputServer = null;

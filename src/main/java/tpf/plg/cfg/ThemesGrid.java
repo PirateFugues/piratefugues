@@ -18,7 +18,6 @@ import tpf.gui.ComponentFactory;
 import tpf.gui.DesignTheme;
 import tpf.gui.DesignThemeMenu;
 import tpf.gui.DesignThemes;
-import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
 
 public class ThemesGrid extends PanelGrid {
@@ -49,7 +48,7 @@ public class ThemesGrid extends PanelGrid {
         jPanel.add(jButton);
       }
       {
-        JButton jButton = LayoutUtils.getJButton("icon.fsv.png");
+        JButton jButton = ComponentFactory.createJButton("icon.fsv.png");
         jButton.addActionListener(actionEvent -> {
           DesignTheme designTheme = new DesignTheme(); // name not yet assigned
           designTheme.abstractNotation = displayGrid.spinnerAbstractNotation.getValue();
@@ -69,7 +68,7 @@ public class ThemesGrid extends PanelGrid {
         jButton.setToolTipText("override or create new design theme");
         jPanel.add(jButton);
       }
-      jPanel.add(LayoutUtils.getSeparator());
+      jPanel.add(ComponentFactory.createSeparator());
       {
         String toolTip = "staff terminator";
         displayGrid.spinnerStaffTerminator.addSpinnerListener(myStaffTerminator -> {

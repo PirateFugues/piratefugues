@@ -20,7 +20,7 @@ import tpf.gui.ComponentFactory;
 abstract class ToolbarFrame {
   final JFrame jFrame = new JFrame(getClass().getSimpleName());
   final JToolBar jToolBar = ComponentFactory.createJToolBar();
-  final JButton jButtonExit = ComponentFactory.getJButton("icon.red.png", "terminate " + getClass().getSimpleName());
+  final JButton jButtonExit = ComponentFactory.createJButton("icon.red.png", "terminate " + getClass().getSimpleName());
 
   ToolbarFrame() {
     jFrame.setUndecorated(true);

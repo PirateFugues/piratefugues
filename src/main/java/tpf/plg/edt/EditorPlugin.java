@@ -77,7 +77,7 @@ public class EditorPlugin extends ScorePlugin {
     jToolBar.addSeparator();
     // ---
     {
-      JToggleButton jToggleButton = ComponentFactory.getJToggleButton("icon.bra.png", "show tangens extensions"); // icon.tre.gif
+      JToggleButton jToggleButton = ComponentFactory.createJToggleButton("icon.bra.png", "show tangens extensions"); // icon.tre.gif
       jToggleButton.setSelected(scoreModel.displayConfiguration.extension);
       jToggleButton.addActionListener(myActionEvent -> {
         scoreModel.displayConfiguration.extension = jToggleButton.isSelected();
@@ -110,7 +110,7 @@ public class EditorPlugin extends ScorePlugin {
     {
       if (scoreModel instanceof TagModel tagModel) {
         {
-          JButton jButton = ComponentFactory.getJButton("icon.sty.png", "configure export parameters");
+          JButton jButton = ComponentFactory.createJButton("icon.sty.png", "configure export parameters");
           jButton.addActionListener(myActionEvent -> {
             // Set<ExportParam> set = ExportParam.getRelevant(tagModel.myScore, EnumSet.allOf(ExportParam.class));
             Exports.showExportOptionsDialog(tagModel);

@@ -38,7 +38,7 @@ import tpf.gui.ComponentFactory;
 
 public class TagSelectorMenu extends StandardMenu {
   public static JButton createJButton(TagSelector tagSelector, Collection<Composer> composers, Collection<Musedata> list) {
-    JButton jButton = ComponentFactory.getJButton("icon.cls.gif", "view directory");
+    JButton jButton = ComponentFactory.createJButton("icon.cls.gif", "view directory");
     jButton.addActionListener(myActionEvent -> new TagSelectorMenu(tagSelector, composers, list).south(jButton));
     return jButton;
   }

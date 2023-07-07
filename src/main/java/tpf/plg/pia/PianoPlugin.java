@@ -25,7 +25,7 @@ import tpf.syn.bld.TowerEvent;
 
 public class PianoPlugin extends StackPlugin {
   SpinnerLabel<Integer> spinnerDebth;
-  JToggleButton jToggleButtonAuto = ComponentFactory.getJToggleButton("icon.car.png", "auto advance");
+  JToggleButton jToggleButtonAuto = ComponentFactory.createJToggleButton("icon.car.png", "auto advance");
   JLabel jLabel = new JLabel();
   private StackSubscriber stackSubscriber = new StackSubscriber() {
     @Override

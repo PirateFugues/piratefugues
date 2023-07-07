@@ -26,7 +26,7 @@ import tpf.prj.mat.MatchList;
 
 public class PirateMenu extends StandardMenu {
   public static JButton createJButton(TagSelector tagSelector, List<String> recent) {
-    JButton jButton = ComponentFactory.getJButton("icon.pl1.png", "create new, open, import, ...");
+    JButton jButton = ComponentFactory.createJButton("icon.pl1.png", "create new, open, import, ...");
     jButton.addActionListener(actionEvent -> new PirateMenu(tagSelector, recent).south(jButton));
     return jButton;
   }

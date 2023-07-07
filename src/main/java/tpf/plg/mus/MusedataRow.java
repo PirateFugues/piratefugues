@@ -60,7 +60,7 @@ class MusedataRow extends AbstractRow {
     count = (int) musedata.getTagStream().count();
     // ---
     if (isHeader && 1 < composer.getList().size()) {
-      jToggleButton = ComponentFactory.getJToggleButton("icon.view0.png", "icon.view1.png", "expand view");
+      jToggleButton = ComponentFactory.createJToggleButton("icon.view0.png", "icon.view1.png", "expand view");
       jToggleButton.setSelected(isListed);
       ActionListener actionListener = new ActionListener() {
         @Override

@@ -84,7 +84,7 @@ public class KeyboardPlugin extends PlainPlugin {
     jToolBar.addSeparator();
     // ---
     {
-      final JToggleButton jToggleButton = ComponentFactory.getJToggleButton("icon.pla.png", "connect to midi in");
+      final JToggleButton jToggleButton = ComponentFactory.createJToggleButton("icon.pla.png", "connect to midi in");
       jToggleButton.setEnabled(false); // TODO TPF
       jToggleButton.addActionListener(actionEvent -> {
         boolean myBoolean = jToggleButton.isSelected();

@@ -14,7 +14,6 @@ import eng.Dynamic;
 import tpf.eng.mod.AudioModel;
 import tpf.eng.mod.ScoreModel;
 import tpf.gui.ComponentFactory;
-import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
 
 class PlaybackGrid extends PanelGrid {
@@ -26,9 +25,9 @@ class PlaybackGrid extends PanelGrid {
     AudioModel audioModel = scoreModel.audioModel;
     {
       JPanel jPanel = addPanel();
-      jPanel.add(ComponentFactory.getJLabel("Extra", "icon.mis.png", null, firstLabelWidth));
+      jPanel.add(ComponentFactory.createJLabel("Extra", "icon.mis.png", null, firstLabelWidth));
       {
-        JToggleButton jToggleButton = LayoutUtils.getJToggleButtonSmall( //
+        JToggleButton jToggleButton = ComponentFactory.createJToggleButtonSmall( //
             ComponentFactory.getIcon("icon.mor.png"), "playback with trills");
         // LayoutUtils.getJToggleButton();
         // myJToggleButton.setText("Trill");
@@ -40,7 +39,7 @@ class PlaybackGrid extends PanelGrid {
         jPanel.add(jToggleButton);
       }
       {
-        JToggleButton jToggleButton = LayoutUtils.getJToggleButtonSmall( //
+        JToggleButton jToggleButton = ComponentFactory.createJToggleButtonSmall( //
             ComponentFactory.getIcon("icon.hrp.png"), "playback with chords");
         // LayoutUtils.getJToggleButton();
         // myJToggleButton.setIcon(ComponentFactory.getIcon("icon.hrp.png"));
@@ -52,7 +51,7 @@ class PlaybackGrid extends PanelGrid {
         jPanel.add(jToggleButton);
       }
       {
-        JToggleButton jToggleButton = LayoutUtils.getJToggleButtonSmall( //
+        JToggleButton jToggleButton = ComponentFactory.createJToggleButtonSmall( //
             ComponentFactory.getIcon("icon.6st.png"), "playback with figured bass");
         // LayoutUtils.getJToggleButton();
         // myJToggleButton.setIcon(ComponentFactory.getIcon("icon.6st.png"));
@@ -63,7 +62,7 @@ class PlaybackGrid extends PanelGrid {
         jToggleButton.addActionListener(myActionEvent -> audioModel.figuredbass = jToggleButton.isSelected());
         jPanel.add(jToggleButton);
       }
-      jPanel.add(LayoutUtils.getSeparator());
+      jPanel.add(ComponentFactory.createSeparator());
       {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.rangeClosed(-50, 50).boxed().toList());
         spinnerLabel.addSpinnerListener(myType -> audioModel.chordVelocity = myType);
@@ -83,7 +82,7 @@ class PlaybackGrid extends PanelGrid {
       JPanel jPanel = addPanel();
       {
         String toolTip = "dynamics symbols take effect";
-        JToggleButton jToggleButton = LayoutUtils.getJToggleButton();
+        JToggleButton jToggleButton = ComponentFactory.createJToggleButton();
         jToggleButton.setIcon(ComponentFactory.getIcon("icon.pia.png"));
         jToggleButton.setText("Dynam.");
         jToggleButton.setToolTipText(toolTip);
@@ -99,12 +98,12 @@ class PlaybackGrid extends PanelGrid {
         spinnerLabel.setValue(audioModel.master);
         spinnerLabel.addToComponent(jPanel, toolTip);
       }
-      jPanel.add(LayoutUtils.getSeparator());
+      jPanel.add(ComponentFactory.createSeparator());
     }
     {
       JPanel jPanel = addPanel();
       {
-        JLabel jLabel = ComponentFactory.getJLabel("Metron.", null, null, firstLabelWidth);
+        JLabel jLabel = ComponentFactory.createJLabel("Metron.", null, null, firstLabelWidth);
         jPanel.add(jLabel);
         {
           SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(0, 1, 2, 3, 4);

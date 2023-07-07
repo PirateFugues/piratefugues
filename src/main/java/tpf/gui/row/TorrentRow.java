@@ -388,7 +388,6 @@ public abstract class TorrentRow extends MultiVoiceRow {
   }
 
   private Note super_getNoteHint(int mouse_ticks, int mouse_ivory, int ticks) {
-    System.out.println("mouse_ivory=" + mouse_ivory);
     Ivory ivory = Ivory.from(mouse_ivory);
     return new Note(scoreModel.myScore.keySignature.diatonicScale().getToneFromIvory(ivory), lastTicks);
   }

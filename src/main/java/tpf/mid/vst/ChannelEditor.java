@@ -24,7 +24,7 @@ import ch.alpine.bridge.swing.SpinnerLabel;
 import eng.Dynamic;
 import eng.mid.MidiLive;
 import sys.mat.IntRange;
-import tpf.plg.LayoutUtils;
+import tpf.gui.ComponentFactory;
 
 class ChannelEditor {
   /** Roquemaure 1690 has 22 stops in channel 1 */
@@ -47,7 +47,7 @@ class ChannelEditor {
       column.setBackground(Color.lightGray);
       final int nrpn = nrpnbase + stop;
       {
-        JToggleButton jToggleButton = LayoutUtils.getJToggleButton();
+        JToggleButton jToggleButton = ComponentFactory.createJToggleButton();
         jToggleButton.setHorizontalAlignment(SwingConstants.RIGHT);
         jToggleButton.setPreferredSize(new Dimension(20, rowheight - 2));
         jToggleButton.setText("" + (stop + 1));

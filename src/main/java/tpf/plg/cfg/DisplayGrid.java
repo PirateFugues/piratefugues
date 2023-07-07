@@ -19,7 +19,6 @@ import tpf.gui.img.StaffTerminator;
 import tpf.gui.img.StaffTerminators;
 import tpf.gui.ttf.LyricsFont;
 import tpf.gui.ttf.LyricsFonts;
-import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
 import tpf.utl.lin.IvoryProgression;
 import tpf.utl.lin.ParallelMatcher;
@@ -33,7 +32,7 @@ class DisplayGrid extends PanelGrid {
   SpinnerLabel<Integer> spinnerDamping = SpinnerLabel.of(IntStream.range(0, 11).boxed().toList());
   SpinnerLabel<LyricsFont> spinnerLyricsFont = SpinnerLabel.of(LyricsFonts.allValues());
   // ---
-  JButton jButtonSequence = LayoutUtils.getJButton("icon.lgn.gif"); // ... sequence search
+  JButton jButtonSequence = ComponentFactory.createJButton("icon.lgn.gif"); // ... sequence search
 
   void implementDesignTheme(DesignTheme designTheme) {
     scoreModel.displayConfiguration.fromDesignTheme(designTheme);
@@ -55,7 +54,7 @@ class DisplayGrid extends PanelGrid {
       JPanel jPanel = addPanel();
       {
         String toolTip = "notation engine";
-        jPanel.add(ComponentFactory.getJLabel("Engine", "icon.flt.png", toolTip, firstLabelWidth));
+        jPanel.add(ComponentFactory.createJLabel("Engine", "icon.flt.png", toolTip, firstLabelWidth));
         {
           spinnerAbstractNotation.addSpinnerListener(abstractNotation -> {
             scoreModel.displayConfiguration.abstractNotation = abstractNotation;
@@ -76,10 +75,10 @@ class DisplayGrid extends PanelGrid {
       // mySpinnerLabel.addToComponentReduced(myJPanel, new Dimension(20, 28), "notation font
       // size");
       // }
-      jPanel.add(LayoutUtils.getSeparator());
+      jPanel.add(ComponentFactory.createSeparator());
       {
         String toolTip = "note apparel";
-        jPanel.add(ComponentFactory.getJLabel("Era", "icon.cak.png", toolTip, 55));
+        jPanel.add(ComponentFactory.createJLabel("Era", "icon.cak.png", toolTip, 55));
         {
           spinnerNoteFlavor.addSpinnerListener(myRenderType -> {
             displayConfiguration.noteFlavor = myRenderType;
@@ -94,7 +93,7 @@ class DisplayGrid extends PanelGrid {
     // ---
     {
       JPanel jPanel = addPanel();
-      jPanel.add(ComponentFactory.getJLabel("Beams", "icon.bea.png", null, firstLabelWidth));
+      jPanel.add(ComponentFactory.createJLabel("Beams", "icon.bea.png", null, firstLabelWidth));
       {
         spinnerBeamType.addSpinnerListener(myBeamType -> {
           displayConfiguration.beamType = myBeamType;
@@ -114,7 +113,7 @@ class DisplayGrid extends PanelGrid {
         spinnerDamping.setMenuHover(true);
         spinnerDamping.addToComponent(jPanel, "slope damping");
       }
-      jPanel.add(LayoutUtils.getSeparator());
+      jPanel.add(ComponentFactory.createSeparator());
       {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(List.of(0, 1, 2));
         spinnerLabel.addSpinnerListener(myInteger -> {
@@ -139,7 +138,7 @@ class DisplayGrid extends PanelGrid {
     }
     {
       JPanel jPanel = addPanel();
-      jPanel.add(ComponentFactory.getJLabel("Palette", "icon.pal.png", null, firstLabelWidth));
+      jPanel.add(ComponentFactory.createJLabel("Palette", "icon.pal.png", null, firstLabelWidth));
       {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.range(0, displayConfiguration.palette.length()).boxed().toList());
         spinnerLabel.addSpinnerListener(value -> {
@@ -151,8 +150,8 @@ class DisplayGrid extends PanelGrid {
         spinnerLabel.setCyclic(true);
         spinnerLabel.addToComponent(jPanel, "palette roll");
       }
-      jPanel.add(LayoutUtils.getSeparator());
-      jPanel.add(ComponentFactory.getJLabel("Contrast", "icon.cwh.png", "adjust hsv", firstLabelWidth));
+      jPanel.add(ComponentFactory.createSeparator());
+      jPanel.add(ComponentFactory.createJLabel("Contrast", "icon.cwh.png", "adjust hsv", firstLabelWidth));
       {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.range(0, DisplayConfiguration.COLOR_MAX).boxed().toList());
         spinnerLabel.addSpinnerListener(myInteger -> {
@@ -190,7 +189,7 @@ class DisplayGrid extends PanelGrid {
     {
       JPanel jPanel = addPanel();
       final String toolTip = "font type for lyrics";
-      jPanel.add(ComponentFactory.getJLabel("Lyrics", "icon.ttf.png", toolTip, firstLabelWidth));
+      jPanel.add(ComponentFactory.createJLabel("Lyrics", "icon.ttf.png", toolTip, firstLabelWidth));
       {
         spinnerLyricsFont.addSpinnerListener(lyricsFont -> {
           scoreModel.displayConfiguration.lyricsFont = lyricsFont;
@@ -215,7 +214,7 @@ class DisplayGrid extends PanelGrid {
     }
     {
       JPanel jPanel = addPanel();
-      jPanel.add(ComponentFactory.getJLabel("Slopes", "icon.lad.png", null, firstLabelWidth));
+      jPanel.add(ComponentFactory.createJLabel("Slopes", "icon.lad.png", null, firstLabelWidth));
       {
         SpinnerLabel<List<Integer>> spinnerLabel = SpinnerLabel.of(IvoryProgression.default_list);
         spinnerLabel.addSpinnerListener(list -> {
@@ -226,7 +225,7 @@ class DisplayGrid extends PanelGrid {
         spinnerLabel.setValue(scoreModel.ivoryProgression.getDeltaIvoryList());
         spinnerLabel.addToComponent(jPanel, "ivory progression");
       }
-      jPanel.add(LayoutUtils.getSeparator());
+      jPanel.add(ComponentFactory.createSeparator());
       {
         jButtonSequence.setToolTipText("search for sequences in database");
         jButtonSequence.addActionListener(myActionEvent -> {
@@ -236,7 +235,7 @@ class DisplayGrid extends PanelGrid {
         jPanel.add(jButtonSequence);
       }
       {
-        JButton jButtonParallel = LayoutUtils.getJButton("icon.prl.png"); // ... sequence search
+        JButton jButtonParallel = ComponentFactory.createJButton("icon.prl.png"); // ... sequence search
         jButtonParallel.setToolTipText("search for parallel perfect intervals in database");
         jButtonParallel.addActionListener(myActionEvent -> {
           // int deltaIvory = myScoreModel.myIvoryProgression.getDeltaIvoryList().get(0);

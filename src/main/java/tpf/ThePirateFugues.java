@@ -52,7 +52,7 @@ public class ThePirateFugues extends ToolbarFrame {
       openAction();
     }
   };
-  final JButton jButtonOpen = ComponentFactory.getJButton("icon.ppd.gif", "open score");
+  final JButton jButtonOpen = ComponentFactory.createJButton("icon.ppd.gif", "open score");
 
   private ThePirateFugues() {
     jFrame.setIconImage(ComponentFactory.getIcon("icon32/tpf" + (SpecialDate.isChristmas() ? "c" : "") + ".png").getImage());
@@ -101,7 +101,7 @@ public class ThePirateFugues extends ToolbarFrame {
       jButtonOpen.setToolTipText("open score");
       // jButtonOpen.setBackground(Color.gray);
       jButtonOpen.addActionListener(actionEvent -> openAction());
-      JButton jButton = ComponentFactory.getJButton("icon.sh1.png", "support menu");
+      JButton jButton = ComponentFactory.createJButton("icon.sh1.png", "support menu");
       StandardMenu.bind(jButton, () -> new GlobalInfoMenu());
       // ---
       createColumn(jButton, jButtonOpen);

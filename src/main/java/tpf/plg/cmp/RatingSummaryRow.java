@@ -17,7 +17,7 @@ import eng.hrm.Theory;
 import eng.tri.Triad;
 import tpf.dat.cad.CadenceResultSet;
 import tpf.eng.sub.TowerSubscriber;
-import tpf.plg.LayoutUtils;
+import tpf.gui.ComponentFactory;
 import tpf.plg.PanelGrid;
 import tpf.plg.Plugin;
 import tpf.prj.cmp.RatingResult;
@@ -68,7 +68,7 @@ public class RatingSummaryRow extends PanelGrid {
     {
       JPanel jPanel = addPanel();
       // ---
-      jButtonFull = LayoutUtils.getJButton("icon.cka.png"); // new JButton(ComponentFactory.getIcon("icon.cka.png"))
+      jButtonFull = ComponentFactory.createJButton("icon.cka.png"); // new JButton(ComponentFactory.getIcon("icon.cka.png"))
       jButtonFull.setToolTipText("select all");
       jButtonFull.addActionListener(myActionEvent -> {
         for (RatingResult ratingResult : tower.ratingMap.values()) {
@@ -80,12 +80,12 @@ public class RatingSummaryRow extends PanelGrid {
       });
       jPanel.add(jButtonFull);
       // ---
-      jButtonNext = LayoutUtils.getJButton("icon.drl.png"); // new JButton(ComponentFactory.getIcon("icon.drl.png"))
+      jButtonNext = ComponentFactory.createJButton("icon.drl.png"); // new JButton(ComponentFactory.getIcon("icon.drl.png"))
       jButtonNext.setToolTipText("narrow down to selection");
       jButtonNext.addActionListener(actionEvent -> tower.stackBuilder.stack_push(tower.createFromFilter()));
       jPanel.add(jButtonNext);
       // ---
-      jButtonBest = LayoutUtils.getJButton("icon.trp.png"); // new JButton(ComponentFactory.getIcon("icon.trp.png"))
+      jButtonBest = ComponentFactory.createJButton("icon.trp.png"); // new JButton(ComponentFactory.getIcon("icon.trp.png"))
       jButtonBest.setToolTipText("jump to weighted preference");
       jButtonBest.addActionListener(myActionEvent -> {
         tower.selected_index = scoreModel.selectorModel.getActiveSelector().getFavorite(tower);
@@ -93,10 +93,10 @@ public class RatingSummaryRow extends PanelGrid {
       });
       jPanel.add(jButtonBest);
       // ---
-      jPanel.add(LayoutUtils.getSeparator());
+      jPanel.add(ComponentFactory.createSeparator());
       // ---
       {
-        jButtonTriad = LayoutUtils.getJButton("icon.tri.png");
+        jButtonTriad = ComponentFactory.createJButton("icon.tri.png");
         jButtonTriad.setToolTipText("filter by cadence");
         jButtonTriad.addActionListener(new ActionListener() {
           @Override

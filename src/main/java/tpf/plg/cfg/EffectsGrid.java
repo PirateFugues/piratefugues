@@ -7,7 +7,6 @@ import javax.swing.JToggleButton;
 import tpf.eng.mod.AudioModel;
 import tpf.eng.mod.ScoreModel;
 import tpf.gui.ComponentFactory;
-import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
 
 public class EffectsGrid extends PanelGrid {
@@ -17,16 +16,16 @@ public class EffectsGrid extends PanelGrid {
     // ---
     {
       JPanel jPanel = addPanel();
-      jPanel.add(ComponentFactory.getJLabel("Chords", "icon.hrp.png", null, firstLabelWidth));
+      jPanel.add(ComponentFactory.createJLabel("Chords", "icon.hrp.png", null, firstLabelWidth));
       {
-        JToggleButton jToggleButton = LayoutUtils.getJToggleButtonSmall( //
+        JToggleButton jToggleButton = ComponentFactory.createJToggleButtonSmall( //
             ComponentFactory.getIcon("icon.cgz.png"), "filter out chords that are dissonant with the respective notes");
         jToggleButton.setSelected(audioModel.chordFilter);
         jToggleButton.addActionListener(myActionEvent -> audioModel.chordFilter = jToggleButton.isSelected());
         jPanel.add(jToggleButton);
       }
       {
-        JToggleButton jToggleButton = LayoutUtils.getJToggleButtonSmall( //
+        JToggleButton jToggleButton = ComponentFactory.createJToggleButtonSmall( //
             ComponentFactory.getIcon("icon.spn.gif"), "play all notes pitch neutralized");
         jToggleButton.setSelected(audioModel.pitchNeutralized);
         jToggleButton.addActionListener(myActionEvent -> audioModel.pitchNeutralized = jToggleButton.isSelected());

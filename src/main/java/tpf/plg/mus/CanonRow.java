@@ -15,7 +15,7 @@ import ch.alpine.bridge.swing.SpinnerLabel;
 import tpf.dat.can.Canon;
 import tpf.dat.can.CanonMenu;
 import tpf.eng.mod.TagModel;
-import tpf.plg.LayoutUtils;
+import tpf.gui.ComponentFactory;
 import tpf.plg.PanelGrid;
 
 class CanonRow extends PanelGrid {
@@ -26,7 +26,7 @@ class CanonRow extends PanelGrid {
     {
       JPanel jPanel = addPanel();
       {
-        JButton jButton = LayoutUtils.getJButton("icon.bil8.png");
+        JButton jButton = ComponentFactory.createJButton("icon.bil8.png");
         jButton.setToolTipText("toggle empty/single selection");
         jButton.addActionListener(myActionEvent -> {
           if (scoreModel.musedataSet.isEmpty()) {
@@ -40,7 +40,7 @@ class CanonRow extends PanelGrid {
         });
         jPanel.add(jButton);
       }
-      jPanel.add(LayoutUtils.getSeparator());
+      jPanel.add(ComponentFactory.createSeparator());
       {
         updateGui();
         // ---
@@ -76,7 +76,7 @@ class CanonRow extends PanelGrid {
         spinnerLabel.addToComponent(jPanel, "");
       }
       {
-        JButton jButton = LayoutUtils.getJButton("icon.fsv.png");
+        JButton jButton = ComponentFactory.createJButton("icon.fsv.png");
         jButton.setToolTipText("save or create new canon");
         jButton.addActionListener(actionEvent -> {
           if (!scoreModel.musedataSet.isEmpty()) {
@@ -104,7 +104,7 @@ class CanonRow extends PanelGrid {
         jPanel.add(jButton);
       }
       {
-        JButton jButton = LayoutUtils.getJButton("icon.trs.png");
+        JButton jButton = ComponentFactory.createJButton("icon.trs.png");
         jButton.setToolTipText("delete canon [?]");
         jButton.addActionListener(myActionEvent -> {
           boolean isYes = 0 == JOptionPane.showConfirmDialog(null, //

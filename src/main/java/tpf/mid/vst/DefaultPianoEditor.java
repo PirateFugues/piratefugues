@@ -25,7 +25,6 @@ import sys.gui.WindowAncestor;
 import tpf.gui.ComponentFactory;
 import tpf.gui.DecorativePanel;
 import tpf.mid.cho.ChordScore;
-import tpf.plg.LayoutUtils;
 
 public class DefaultPianoEditor extends VirtualStudioEditor {
   final int rows;
@@ -39,20 +38,20 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
       JToolBar jToolBar = ComponentFactory.createJToolBar();
       WindowAncestor.movesBy(jToolBar);
       jToolBar.setOpaque(false);
-      jToolBar.add(ComponentFactory.getJLabel("Chords", "icon.hrp.png", "polyphony for chord playback", 70));
+      jToolBar.add(ComponentFactory.createJLabel("Chords", "icon.hrp.png", "polyphony for chord playback", 70));
       SpinnerLabel<Integer> spinnerLabelOrder = SpinnerLabel.of(0, 1, 2, 3, 4);
       spinnerLabelOrder.addSpinnerListener(myType -> defaultPiano.order = myType);
       spinnerLabelOrder.setValue(defaultPiano.order);
       spinnerLabelOrder.addToComponent(jToolBar, "order/polyphony (default is 1)");
       jToolBar.addSeparator();
       // ---
-      jToolBar.add(ComponentFactory.getJLabel("Testing", null, "listening settings for test", 45));
-      jToolBar.add(ComponentFactory.getJLabel("", "icon.arg.gif", "pitch mean of chords", 16));
+      jToolBar.add(ComponentFactory.createJLabel("Testing", null, "listening settings for test", 45));
+      jToolBar.add(ComponentFactory.createJLabel("", "icon.arg.gif", "pitch mean of chords", 16));
       SpinnerLabel<Integer> spinnerLabelLevel = SpinnerLabel.of(IntStream.rangeClosed(-12, 12).boxed().toList());
       spinnerLabelLevel.setValue(0);
       spinnerLabelLevel.addToComponent(jToolBar, "pitch mean of chords");
       // ---
-      jToolBar.add(ComponentFactory.getJLabel("", "icon.spk.gif", "velocity", 16));
+      jToolBar.add(ComponentFactory.createJLabel("", "icon.spk.gif", "velocity", 16));
       List<Integer> list = new ArrayList<>();
       for (int vel = 10; vel <= 125; vel += 5)
         list.add(vel);
@@ -60,7 +59,7 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
       spinnerLabelVeloc.setValue(65); // System.out.println(Dynamics.mp.velocity);
       spinnerLabelVeloc.addToComponent(jToolBar, "velocity");
       {
-        JButton jButton = LayoutUtils.getJButton("icon.pls.png");
+        JButton jButton = ComponentFactory.createJButton("icon.pls.png");
         jButton.setToolTipText("play scale");
         jButton.addActionListener(actionEvent -> {
           if (RuntimeMidiPut.INSTANCE.getMidiPut().isRunning())
@@ -78,7 +77,7 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
         jToolBar.add(jButton);
       }
       {
-        JButton jButton = LayoutUtils.getJButton("icon.pls.png");
+        JButton jButton = ComponentFactory.createJButton("icon.pls.png");
         jButton.setToolTipText("play chords");
         jButton.addActionListener(actionEvent -> {
           if (RuntimeMidiPut.INSTANCE.getMidiPut().isRunning())
@@ -104,7 +103,7 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
       JToolBar jToolBar = ComponentFactory.createJToolBar();
       jToolBar.setOpaque(false);
       {
-        jToolBar.add(ComponentFactory.getJLabel("CC", "icon.hmr.gif", "send control change", 70));
+        jToolBar.add(ComponentFactory.createJLabel("CC", "icon.hmr.gif", "send control change", 70));
         // ---
         SpinnerLabel<Integer> midiChannelSpinner = SpinnerLabel.of(IntStream.range(0, 16).boxed().toList());
         midiChannelSpinner.setValue(0);
@@ -113,7 +112,7 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
         jToolBar.add(jTextFieldCommand);
         JTextField jTextFieldValue = new JTextField();
         jToolBar.add(jTextFieldValue);
-        JButton jButton = LayoutUtils.getJButton("icon.nul.png");
+        JButton jButton = ComponentFactory.createJButton("icon.nul.png");
         jToolBar.add(jButton);
         ActionListener actionListener = actionEvent -> {
           try {
@@ -155,25 +154,25 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
       JToolBar jToolBar = ComponentFactory.createJToolBar();
       jToolBar.setOpaque(false);
       {
-        jToolBar.add(ComponentFactory.getJLabel("Pedals", "icon.nul.png", "send control change", 70));
+        jToolBar.add(ComponentFactory.createJLabel("Pedals", "icon.nul.png", "send control change", 70));
       }
       {
-        JButton jButton = ComponentFactory.getJButton("pedal/pedal_l.small.png", "soft");
+        JButton jButton = ComponentFactory.createJButton("pedal/pedal_l.small.png", "soft");
         jButton.addActionListener(myActionEvent -> jTextFieldCommand.setText("" + Midi.SOFT_PEDAL));
         jToolBar.add(jButton);
       }
       {
-        JButton jButton = ComponentFactory.getJButton("pedal/pedal_m.small.png", "harmonic");
+        JButton jButton = ComponentFactory.createJButton("pedal/pedal_m.small.png", "harmonic");
         jButton.addActionListener(myActionEvent -> jTextFieldCommand.setText("" + Midi.HARMONIC_PEDAL));
         jToolBar.add(jButton);
       }
       {
-        JButton jButton = ComponentFactory.getJButton("pedal/pedal_m.small.png", "sostenuto");
+        JButton jButton = ComponentFactory.createJButton("pedal/pedal_m.small.png", "sostenuto");
         jButton.addActionListener(myActionEvent -> jTextFieldCommand.setText("" + Midi.SOSTENUTO_PEDAL));
         jToolBar.add(jButton);
       }
       {
-        JButton jButton = ComponentFactory.getJButton("pedal/pedal_r.small.png", "sustain");
+        JButton jButton = ComponentFactory.createJButton("pedal/pedal_r.small.png", "sustain");
         jButton.addActionListener(myActionEvent -> jTextFieldCommand.setText("" + Midi.SUSTAIN_PEDAL));
         jToolBar.add(jButton);
       }
@@ -183,12 +182,12 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
       JToolBar jToolBar = ComponentFactory.createJToolBar();
       jToolBar.setOpaque(false);
       {
-        jToolBar.add(ComponentFactory.getJLabel("Bend", "icon.bea.png", "send pitch bend", 70));
+        jToolBar.add(ComponentFactory.createJLabel("Bend", "icon.bea.png", "send pitch bend", 70));
         SpinnerLabel<Integer> midiChannelSpinner = SpinnerLabel.of(IntStream.range(0, 16).boxed().toList());
         midiChannelSpinner.setValue(0);
         midiChannelSpinner.addToComponent(jToolBar, "channel");
         JTextField jTextFieldValue = new JTextField();
-        JButton jButton = LayoutUtils.getJButton("icon.nul.png");
+        JButton jButton = ComponentFactory.createJButton("icon.nul.png");
         ActionListener actionListener = myActionEvent -> {
           try {
             int value = Integer.parseInt(jTextFieldValue.getText().trim());
@@ -226,7 +225,7 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
       JToolBar jToolBar = ComponentFactory.createJToolBar();
       jToolBar.setOpaque(false);
       {
-        jToolBar.add(ComponentFactory.getJLabel("Tune", "icon.tfr.png", "Tune key", 70)); // icon.cho.png
+        jToolBar.add(ComponentFactory.createJLabel("Tune", "icon.tfr.png", "Tune key", 70)); // icon.cho.png
         JSlider jSlider = new JSlider(-Midi.MAX_DETUNE_VALUE, Midi.MAX_DETUNE_VALUE, 0);
         JTextField jTextField = new JTextField();
         JLabel jLabel = new JLabel();

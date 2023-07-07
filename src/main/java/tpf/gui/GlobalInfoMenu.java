@@ -36,7 +36,7 @@ public class GlobalInfoMenu extends StandardMenu {
   final Manager user = LocalStatic.getUserManager(getClass());
 
   public static JButton createJButton() {
-    JButton jButton = ComponentFactory.getJButton("icon.sh1.png", "support menu");
+    JButton jButton = ComponentFactory.createJButton("icon.sh1.png", "support menu");
     // jButton.setBackground(Color.gray); // only relevant when opaque (?)
     jButton.addActionListener(new ActionListener() {
       @Override

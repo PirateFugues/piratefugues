@@ -97,7 +97,7 @@ public abstract class AbstractFrame {
     ZoomSpinner.install(jToolBarEast, zoom, this::setZoom);
     // ---
     {
-      final JButton jButton = ComponentFactory.getJButton("icon.exp.png", "options menu");
+      final JButton jButton = ComponentFactory.createJButton("icon.exp.png", "options menu");
       jButton.addMouseListener(new MouseAdapter() {
         @Override
         public void mousePressed(MouseEvent mouseEvent) {

@@ -21,7 +21,6 @@ import tpf.eng.mod.ScoreModel;
 import tpf.eng.sub.ConditionerSubscriber;
 import tpf.gui.ComponentFactory;
 import tpf.gui.win.PirateBar;
-import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
 import tpf.plg.Plugin;
 import tpf.prj.bas.Condition;
@@ -50,21 +49,21 @@ class ConditionerGrid extends PanelGrid {
       JPanel jPanel = addPanel();
       {
         String toolTip = "order0raw";
-        jPanel.add(ComponentFactory.getJLabel("Order0Raw", "condition/icon.Order0Raw.png", toolTip, extendedLabelWidth));
+        jPanel.add(ComponentFactory.createJLabel("Order0Raw", "condition/icon.Order0Raw.png", toolTip, extendedLabelWidth));
       }
     }
     {
       JPanel jPanel = addPanel();
       {
         String toolTip = "order1div";
-        jPanel.add(ComponentFactory.getJLabel("Order1Div", "condition/icon.Order1Div.png", toolTip, extendedLabelWidth));
+        jPanel.add(ComponentFactory.createJLabel("Order1Div", "condition/icon.Order1Div.png", toolTip, extendedLabelWidth));
       }
     }
     {
       JPanel jPanel = addPanel();
       {
         String toolTip = "number of subsequent notes in a voice to be checked for consistency";
-        jPanel.add(ComponentFactory.getJLabel("Tracking", "condition/icon.Tracking.png", toolTip, extendedLabelWidth));
+        jPanel.add(ComponentFactory.createJLabel("Tracking", "condition/icon.Tracking.png", toolTip, extendedLabelWidth));
         // ---
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(TrackingBase.valid_rangeL);
         spinnerLabel.addSpinnerListener(myType -> {
@@ -75,8 +74,8 @@ class ConditionerGrid extends PanelGrid {
         spinnerLabel.setMenuHover(true);
         spinnerLabel.addToComponent(jPanel, toolTip);
         // ---
-        jPanel.add(LayoutUtils.getSeparator());
-        JButton jButton = LayoutUtils.getJButton(ComponentFactory.getIcon("format/icon.html.png"));
+        jPanel.add(ComponentFactory.createSeparator());
+        JButton jButton = ComponentFactory.getJButton(ComponentFactory.getIcon("format/icon.html.png"));
         jButton.setToolTipText("export tracking statistics to html");
         jButton.addActionListener(myActionEvent -> GlobalSwitch.open( //
             new TrackingReport(Conditioner.getInstance().getTrackingBase()).asHtml()));
@@ -99,15 +98,15 @@ class ConditionerGrid extends PanelGrid {
       JPanel jPanel = addPanel();
       {
         String toolTip = "number of subsequent chords to be checked for consistency";
-        jPanel.add(ComponentFactory.getJLabel("Momentum", "condition/icon.Momentum.png", toolTip, extendedLabelWidth));
+        jPanel.add(ComponentFactory.createJLabel("Momentum", "condition/icon.Momentum.png", toolTip, extendedLabelWidth));
         // ---
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(3, 4);
         spinnerLabel.addSpinnerListener(myType -> MomentumBase.max_sequence_length = myType);
         spinnerLabel.setValue(MomentumBase.max_sequence_length);
         spinnerLabel.addToComponent(jPanel, toolTip);
         // ---
-        jPanel.add(LayoutUtils.getSeparator());
-        JButton jButton = LayoutUtils.getJButton(ComponentFactory.getIcon("format/icon.html.png"));
+        jPanel.add(ComponentFactory.createSeparator());
+        JButton jButton = ComponentFactory.getJButton(ComponentFactory.getIcon("format/icon.html.png"));
         jButton.setToolTipText("export momentum statistics to html");
         jButton.addActionListener(myActionEvent -> GlobalSwitch.open(new MomentumReport(Conditioner.getInstance().getMomentumBase().myBaseMap).asHtml()));
         jPanel.add(jButton);
@@ -138,7 +137,7 @@ class ConditionerGrid extends PanelGrid {
       JPanel jPanel = addPanel();
       {
         String toolTip = "voice crossing threshold";
-        jPanel.add(ComponentFactory.getJLabel("Crossing", "condition/icon.Crossing.png", toolTip, extendedLabelWidth));
+        jPanel.add(ComponentFactory.createJLabel("Crossing", "condition/icon.Crossing.png", toolTip, extendedLabelWidth));
         // ---
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(0, 1, 2, 3, 4);
         spinnerLabel.addSpinnerListener(myType -> {
@@ -149,7 +148,7 @@ class ConditionerGrid extends PanelGrid {
         spinnerLabel.setValue(projectionAttributes.crossing_threshold);
         spinnerLabel.addToComponent(jPanel, toolTip);
       }
-      jPanel.add(LayoutUtils.getSeparator());
+      jPanel.add(ComponentFactory.createSeparator());
       final JLabel jLabelPartition = new JLabel();
       jLabelPartition.setForeground(Color.gray);
       // ---
@@ -157,7 +156,7 @@ class ConditionerGrid extends PanelGrid {
       for (int voice : IntRange.positive(voices)) {
         if (0 < voice) {
           final int index = voice;
-          JToggleButton jToggleButton = LayoutUtils.getJToggleButton();
+          JToggleButton jToggleButton = ComponentFactory.createJToggleButton();
           jToggleButton.setSelected(projectionAttributes.bitSet.get(index));
           jToggleButton.setHorizontalAlignment(SwingConstants.CENTER);
           jToggleButton.setBorderPainted(false);
@@ -182,14 +181,14 @@ class ConditionerGrid extends PanelGrid {
         jPanel.add(jLabel);
         jLabelPartition.setText("" + projectionAttributes.getVoicePartition(voices)); // redundant
       }
-      jPanel.add(LayoutUtils.getSeparator());
+      jPanel.add(ComponentFactory.createSeparator());
       jPanel.add(jLabelPartition);
     }
     {
       JPanel jPanel = addPanel();
       {
         String toolTip = "voice hovering threshold";
-        jPanel.add(ComponentFactory.getJLabel("Hovering", "condition/icon.Hovering.png", toolTip, extendedLabelWidth));
+        jPanel.add(ComponentFactory.createJLabel("Hovering", "condition/icon.Hovering.png", toolTip, extendedLabelWidth));
         // ---
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(0, 1, 2, 3, 4, 5, 6, 7);
         spinnerLabel.addSpinnerListener(myType -> {
@@ -204,7 +203,7 @@ class ConditionerGrid extends PanelGrid {
       JPanel jPanel = addPanel();
       {
         String toolTip = "assumed span of hand of piano player";
-        jPanel.add(ComponentFactory.getJLabel("Handling", "condition/icon.Handling.png", toolTip, extendedLabelWidth));
+        jPanel.add(ComponentFactory.createJLabel("Handling", "condition/icon.Handling.png", toolTip, extendedLabelWidth));
         // ---
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(9, 10, 11, 12, 13, 14, 15, 16);
         spinnerLabel.addSpinnerListener(type -> {
@@ -219,7 +218,7 @@ class ConditionerGrid extends PanelGrid {
       JPanel jPanel = addPanel();
       {
         final String toolTip = "compile conditioner database";
-        JToggleButton jToggleButton = LayoutUtils.getJToggleButton();
+        JToggleButton jToggleButton = ComponentFactory.createJToggleButton();
         jToggleButton.setIcon(ComponentFactory.getIcon("icon.plc.png"));
         jToggleButton.setText("Compile");
         jToggleButton.setToolTipText(toolTip);
@@ -243,13 +242,13 @@ class ConditionerGrid extends PanelGrid {
           }
         });
         jPanel.add(jToggleButton);
-        jPanel.add(LayoutUtils.getSeparator());
+        jPanel.add(ComponentFactory.createSeparator());
         // ---
-        JButton jButton = LayoutUtils.getJButton("format/icon.html.png");
+        JButton jButton = ComponentFactory.createJButton("format/icon.html.png");
         jButton.setToolTipText("export conditioner statistics to html");
         jButton.addActionListener(myActionEvent -> GlobalSwitch.open(new ConditionerReport(Conditioner.getInstance()).asHtml()));
         jPanel.add(jButton);
-        jPanel.add(LayoutUtils.getSeparator());
+        jPanel.add(ComponentFactory.createSeparator());
         // ---
         PirateBar pirateBar = new PirateBar();
         scoreModel.musedataVisitors.add(pirateBar.createMusedataVisitor());

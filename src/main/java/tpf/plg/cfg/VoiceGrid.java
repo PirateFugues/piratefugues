@@ -1,10 +1,12 @@
 // code by jph
 package tpf.plg.cfg;
 
+import javax.swing.JButton;
 import javax.swing.JPanel;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
 import mid.MidiInstrument;
+import mid.gui.InstrumentMenu;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.ComponentFactory;
 import tpf.plg.PanelGrid;
@@ -14,19 +16,23 @@ class VoiceGrid extends PanelGrid {
     super(1);
     {
       JPanel jPanel = addPanel();
-      jPanel.add(ComponentFactory.getJLabel("" + voiceModel.getIndex(), null, null, firstLabelWidth));
-      // {
-      // SpinnerLabel<MidiCh> spinnerLabel = SpinnerLabel.of(MidiCh.class);
-      // spinnerLabel.setValue(MidiCh.fromOrdinalSafe(voiceModel.voice.channel));
-      // spinnerLabel.addSpinnerListener(mc -> voiceModel.voice.channel = mc.ordinal());
-      // spinnerLabel.addToComponent(jPanel, "midi channel");
-      // }
+      jPanel.add(ComponentFactory.createJLabel("" + voiceModel.getIndex(), null, null, firstLabelWidth));
+      SpinnerLabel<MidiInstrument> spinnerLabel = SpinnerLabel.of(MidiInstrument.class);
       {
-        SpinnerLabel<MidiInstrument> spinnerLabel = SpinnerLabel.of(MidiInstrument.class);
         spinnerLabel.setValue(voiceModel.voice.midiInstrument);
         spinnerLabel.addSpinnerListener(mi -> voiceModel.voice.midiInstrument = mi);
         spinnerLabel.addToComponent(jPanel, "midi instrument");
       }
+      JButton jButton = ComponentFactory.createJButton("icon.bea.png");
+      jButton.addActionListener(actionEvent -> {
+        new InstrumentMenu() {
+          @Override
+          public void spun(MidiInstrument midiInstrument) {
+            spinnerLabel.setValue(voiceModel.voice.midiInstrument = midiInstrument);
+          }
+        }.south(jButton);
+      });
+      jPanel.add(jButton);
     }
   }
 }

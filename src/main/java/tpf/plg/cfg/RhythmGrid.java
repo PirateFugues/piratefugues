@@ -8,7 +8,6 @@ import javax.swing.JPanel;
 import ch.alpine.bridge.swing.SpinnerLabel;
 import tpf.eng.mod.AudioModel;
 import tpf.gui.ComponentFactory;
-import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
 
 class RhythmGrid extends PanelGrid {
@@ -17,7 +16,7 @@ class RhythmGrid extends PanelGrid {
     // ---
     {
       JPanel jPanel = addPanel();
-      jPanel.add(ComponentFactory.getJLabel("Staccato", "icon.app.gif", "shortens notes by a factor", firstLabelWidth));
+      jPanel.add(ComponentFactory.createJLabel("Staccato", "icon.app.gif", "shortens notes by a factor", firstLabelWidth));
       {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(0, 1, 2, 3, 4);
         spinnerLabel.addSpinnerListener(myType -> audioModel.staccatoDepth = myType);
@@ -34,7 +33,7 @@ class RhythmGrid extends PanelGrid {
     }
     {
       JPanel jPanel = addPanel();
-      jPanel.add(ComponentFactory.getJLabel("Swing", "icon.swb.png", "prologation and shortening of notes", firstLabelWidth));
+      jPanel.add(ComponentFactory.createJLabel("Swing", "icon.swb.png", "prologation and shortening of notes", firstLabelWidth));
       {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(0, 1, 2, 3, 4);
         spinnerLabel.addSpinnerListener(myType -> audioModel.swingDepth = myType);
@@ -47,8 +46,8 @@ class RhythmGrid extends PanelGrid {
         spinnerLabel.setValue(audioModel.swingLevel);
         spinnerLabel.addToComponent(jPanel, "swing level");
       }
-      jPanel.add(LayoutUtils.getSeparator());
-      jPanel.add(ComponentFactory.getJLabel("Limp", "icon.cru.png", "random tempo variation", firstLabelWidth));
+      jPanel.add(ComponentFactory.createSeparator());
+      jPanel.add(ComponentFactory.createJLabel("Limp", "icon.cru.png", "random tempo variation", firstLabelWidth));
       {
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.range(0, 10).boxed().toList());
         spinnerLabel.addSpinnerListener(myType -> audioModel.limp = myType);

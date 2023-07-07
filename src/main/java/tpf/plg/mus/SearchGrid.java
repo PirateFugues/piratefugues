@@ -9,7 +9,6 @@ import javax.swing.JToggleButton;
 import ch.alpine.bridge.swing.SpinnerLabel;
 import tpf.eng.mod.ScoreModel;
 import tpf.gui.ComponentFactory;
-import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
 
 public class SearchGrid extends PanelGrid {
@@ -20,7 +19,7 @@ public class SearchGrid extends PanelGrid {
     {
       {
         final String toolTip = "enable search features for user (typically by middle-click)";
-        JToggleButton jToggleButton = LayoutUtils.getJToggleButton();
+        JToggleButton jToggleButton = ComponentFactory.createJToggleButton();
         jToggleButton.setIcon(ComponentFactory.getIcon("icon.snc.png"));
         jToggleButton.setText("Searches");
         jToggleButton.setToolTipText(toolTip);
@@ -30,7 +29,7 @@ public class SearchGrid extends PanelGrid {
         myJPanel.add(jToggleButton);
       }
       {
-        JToggleButton jToggleButton = ComponentFactory.getJToggleButton("icon.ros.png", "max. one result per score");
+        JToggleButton jToggleButton = ComponentFactory.createJToggleButton("icon.ros.png", "max. one result per score");
         jToggleButton.setPreferredSize(new Dimension(28, 28));
         jToggleButton.setFocusable(false);
         jToggleButton.setSelected(scoreModel.matcherUnique);

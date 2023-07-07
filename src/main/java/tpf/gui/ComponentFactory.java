@@ -1,11 +1,14 @@
 // code by jph
 package tpf.gui;
 
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
+import java.awt.Insets;
 import java.util.Objects;
 
+import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -49,13 +52,14 @@ public enum ComponentFactory {
     return jToolBar;
   }
 
-  public static JToggleButton getJToggleButton(String imageIcon, String toolTipText) {
+  // ---
+  public static JToggleButton createJToggleButton(String imageIcon, String toolTipText) {
     JToggleButton jToggleButton = new JToggleButton(getIcon(imageIcon));
     jToggleButton.setToolTipText(toolTipText);
     return jToggleButton;
   }
 
-  public static JToggleButton getJToggleButton(String imageIcon, String selectedImageIcon, String toolTipText) {
+  public static JToggleButton createJToggleButton(String imageIcon, String selectedImageIcon, String toolTipText) {
     JToggleButton jToggleButton = new JToggleButton(getIcon(imageIcon));
     FieldsEditorParam.GLOBAL.minHeight(jToggleButton);
     jToggleButton.setSelectedIcon(getIcon(selectedImageIcon));
@@ -65,7 +69,25 @@ public enum ComponentFactory {
     return jToggleButton;
   }
 
-  public static JButton getJButton(String string, String toolTipText) {
+  public static JToggleButton createJToggleButtonSmall(Icon icon, String toolTip) {
+    final JToggleButton jToggleButton = new JToggleButton(icon);
+    jToggleButton.setFocusable(false);
+    jToggleButton.setPreferredSize(new Dimension(28, 28));
+    jToggleButton.setToolTipText(toolTip);
+    return jToggleButton;
+  }
+
+  public static JToggleButton createJToggleButton() {
+    JToggleButton jToggleButton = new JToggleButton();
+    jToggleButton.setFocusable(false);
+    jToggleButton.setHorizontalAlignment(SwingConstants.LEFT);
+    jToggleButton.setMargin(new Insets(0, 0, 0, 0));
+    jToggleButton.setFont(new Font(Font.DIALOG, Font.PLAIN, 12));
+    return jToggleButton;
+  }
+
+  // ---
+  public static JButton createJButton(String string, String toolTipText) {
     JButton jButton = new JButton(getIcon(string));
     jButton.setPreferredSize(new Dimension(28, 28));
     jButton.setBorderPainted(false);
@@ -74,7 +96,21 @@ public enum ComponentFactory {
     return jButton;
   }
 
-  public static JLabel getJLabel(String text, String icon, String toolTipText, int width) {
+  public static JButton createJButton(String string) {
+    return ComponentFactory.getJButton(getIcon(string));
+  }
+
+  public static JButton getJButton(ImageIcon imageIcon) {
+    JButton jButton = new JButton(imageIcon);
+    jButton.setFocusable(false);
+    jButton.setMargin(new Insets(0, 0, 0, 0));
+    jButton.setFont(new Font(Font.DIALOG, Font.PLAIN, 12));
+    jButton.setPreferredSize(new Dimension(28, 28));
+    return jButton;
+  }
+
+  // ---
+  public static JLabel createJLabel(String text, String icon, String toolTipText, int width) {
     JLabel jLabel = new JLabel(text, SwingConstants.LEFT);
     if (Objects.nonNull(icon) && !icon.isEmpty())
       jLabel.setIcon(getIcon(icon));
@@ -82,5 +118,9 @@ public enum ComponentFactory {
     jLabel.setToolTipText(toolTipText);
     jLabel.setPreferredSize(new Dimension(width, 28));
     return jLabel;
+  }
+
+  public static Component createSeparator() {
+    return new JLabel("   ");
   }
 }

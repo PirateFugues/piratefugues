@@ -9,7 +9,6 @@ import ch.alpine.bridge.swing.SpinnerLabel;
 import sys.gui.ConfirmDialog;
 import tpf.eng.mod.ScoreModel;
 import tpf.gui.ComponentFactory;
-import tpf.plg.LayoutUtils;
 import tpf.plg.PanelGrid;
 import tpf.syn.var.Variation;
 
@@ -19,7 +18,7 @@ class RepertoireGrid extends PanelGrid {
     this.scoreModel = scoreModel;
     {
       JPanel jPanel = addPanel();
-      jPanel.add(ComponentFactory.getJLabel("Material", "plugin/icon.material.png", null, firstLabelWidth));
+      jPanel.add(ComponentFactory.createJLabel("Material", "plugin/icon.material.png", null, firstLabelWidth));
       {
         String toolTip = "material period depth";
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(0, 1, 2);
@@ -44,9 +43,9 @@ class RepertoireGrid extends PanelGrid {
         spinnerLabel.setValue(4);
         spinnerLabel.addToComponent(jPanel, toolTip);
       }
-      jPanel.add(LayoutUtils.getSeparator());
+      jPanel.add(ComponentFactory.createSeparator());
       for (Variation variation : Variation.values()) {
-        final JToggleButton jToggleButton = LayoutUtils.getJToggleButtonSmall( //
+        final JToggleButton jToggleButton = ComponentFactory.createJToggleButtonSmall( //
             variation.imageIcon, variation.toString().toLowerCase() + " variation");
         jToggleButton.setSelected(scoreModel.inlayBuilder.variationSet.contains(variation));
         jToggleButton.addActionListener(actionEvent -> {
@@ -59,9 +58,9 @@ class RepertoireGrid extends PanelGrid {
         });
         jPanel.add(jToggleButton);
       }
-      jPanel.add(LayoutUtils.getSeparator());
+      jPanel.add(ComponentFactory.createSeparator());
       {
-        JButton jButton = LayoutUtils.getJButton("icon.brn.png");
+        JButton jButton = ComponentFactory.createJButton("icon.brn.png");
         jButton.setToolTipText("auto extract motifs");
         jButton.addActionListener(myActionEvent -> {
           // MotifExtraction.repertoire(myTagModel.myScore);
@@ -73,7 +72,7 @@ class RepertoireGrid extends PanelGrid {
       }
       // ---
       {
-        JButton jButton = LayoutUtils.getJButton("icon.trs.png");
+        JButton jButton = ComponentFactory.createJButton("icon.trs.png");
         jButton.setToolTipText("empty repertoire [?]");
         jButton.addActionListener(myActionEvent -> {
           if (ConfirmDialog.typeYes("clear repertoire")) {

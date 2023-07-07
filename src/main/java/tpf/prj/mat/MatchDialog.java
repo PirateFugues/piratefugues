@@ -114,7 +114,7 @@ public class MatchDialog {
         spinnerLabel.addToComponent(jToolBar, "plugin");
         spinnerLabel.setValue(plugin);
         ZoomSpinner.install(jToolBar, zoom, this::setZoom);
-        JButton jButton = ComponentFactory.getJButton("icon.lyb.png", "export matches to " + LilypondWriter.class.getSimpleName());
+        JButton jButton = ComponentFactory.createJButton("icon.lyb.png", "export matches to " + LilypondWriter.class.getSimpleName());
         jButton.addActionListener(actionEvent -> MatchExport.of(matchList));
         jToolBar.add(jButton);
         jPanel.add("North", jToolBar);

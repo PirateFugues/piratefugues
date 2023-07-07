@@ -38,7 +38,7 @@ public class MidiMenu extends StandardMenu {
   public static final int DEVICES_LIMIT = 5; // magic const
 
   public static JButton createJButton() {
-    JButton jButton = ComponentFactory.getJButton("icon.mdq.png", "midi configuration");
+    JButton jButton = ComponentFactory.createJButton("icon.mdq.png", "midi configuration");
     jButton.addActionListener(myActionEvent -> new MidiMenu().southEast(jButton));
     return jButton;
   }
