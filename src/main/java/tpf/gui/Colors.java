@@ -7,7 +7,6 @@ import javax.swing.JButton;
 import javax.swing.JProgressBar;
 
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
-import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 
 /** static functionality */
