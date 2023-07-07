@@ -176,28 +176,28 @@ public class VoiceModel {
     }
   }
 
-  public void increment(int ticks, Note myNote, int delta, boolean isShift) {
-    if (canTranspose(myNote, delta)) {
+  public void increment(int ticks, Note note, int delta, boolean isShift) {
+    if (canTranspose(note, delta)) {
       boolean myBoolean = true;
       if (isShift)
-        myBoolean = incrementAccidental(myNote, delta);
+        myBoolean = incrementAccidental(note, delta);
       else {
         DodecatonicScale myChromaticScale = scoreModel.myScore.keySignature.dodecatonicScale();
-        increment(myChromaticScale, myNote, delta);
+        increment(myChromaticScale, note, delta);
       }
       // ---
       if (myBoolean) {
         scoreModel.playbackModel.restoreSilence();
         // ---
         final int playLive_final = scoreModel.playbackModel.playLive( //
-            myNote.tone().pitch(), scoreModel.audioModel.getNormalVelocity(), //
+            note.tone().pitch(), scoreModel.audioModel.getNormalVelocity(), //
             0 // voice.channel // FIXME TPF
         );
         new Thread(new Runnable() {
           @Override
           public void run() {
             try {
-              long myLong = SI.MILLISECONDS.longValue(scoreModel.myScore.seconds(myNote.ticks()));
+              long myLong = SI.MILLISECONDS.longValue(scoreModel.myScore.seconds(note.ticks()));
               Thread.sleep(Math.min(myLong, 800));
             } catch (Exception exception) {
               exception.printStackTrace();
