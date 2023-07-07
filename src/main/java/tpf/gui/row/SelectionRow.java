@@ -38,7 +38,6 @@ public class SelectionRow extends TickedRow {
   static final ImageIcon icon_quit = ComponentFactory.getIcon("icon.pls.png");
   static final ImageIcon icon_stop = ComponentFactory.getIcon("icon.stp.png");
   static final ImageIcon icon_star = ComponentFactory.getIcon("icon.trm.gif");
-  public static final ImageIcon icon_cancel = ComponentFactory.getIcon("icon.nop.gif");
   // ---
   public boolean isRunning = false;
   public int ticksRunning;
@@ -219,7 +218,7 @@ public class SelectionRow extends TickedRow {
       int count = ScoreOps.getNoteEntries(scoreModel.myScore).subMap(ScoreEntry.ticksMark(beg), ScoreEntry.ticksMark(end)).size();
       jPopupMenu.add(getJLabel(String.format("note count: %d", count)));
       jPopupMenu.addSeparator();
-      jPopupMenu.add(new JMenuItem("cancel", icon_cancel));
+      jPopupMenu.add(new JMenuItem("cancel", ComponentFactory.icon_cancel));
       Point point = abstractPlugin.getDialog().getMousePosition();
       jPopupMenu.show(abstractPlugin.getDialog(), point.x, point.y);
     } else

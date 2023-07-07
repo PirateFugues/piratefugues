@@ -20,7 +20,7 @@ public abstract class SplitTagSelector implements TagSelector {
 
   public SplitTagSelector(boolean myBoolean) {
     jPanel.setOpaque(false);
-    jPanel.setPreferredSize(new Dimension(MusedataBox.width + 20, 28 * 2));
+    jPanel.setPreferredSize(new Dimension(MusedataBox.width + 20 + 100, 28 * 2));
     musedataBox.jComboBox.addActionListener(actionEvent -> rebuildSpinner());
     jPanel.add(musedataBox.jComboBox);
     new LazyMouse(myMouseEvent -> {

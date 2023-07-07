@@ -182,7 +182,7 @@ public class ThePirateFugues extends ToolbarFrame {
 
   @Override
   public int getWidth() {
-    return 842;
+    return 842 + 100;
   }
 
   @Override

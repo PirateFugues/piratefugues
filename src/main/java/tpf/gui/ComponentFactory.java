@@ -123,4 +123,6 @@ public enum ComponentFactory {
   public static Component createSeparator() {
     return new JLabel("   ");
   }
+
+  public static final ImageIcon icon_cancel = getIcon("icon.nop.gif");
 }
