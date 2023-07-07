@@ -3,7 +3,6 @@ package tpf.mid.vst;
 
 import javax.swing.ImageIcon;
 
-import mid.MidiCh;
 import tpf.mid.cho.BalancedChordScore;
 import tpf.mid.cho.ChordScore;
 
@@ -19,7 +18,7 @@ abstract class AbstractStudio extends VirtualStudio {
 
   @Override
   public String getRemark() {
-    return "chords on channel " + MidiCh.fromOrdinalSafe(getDefaultChannel()).toString();
+    return "chords on channel " + getDefaultChannel();
   }
 
   @Override

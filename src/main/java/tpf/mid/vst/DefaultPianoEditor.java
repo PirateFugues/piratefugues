@@ -20,7 +20,6 @@ import eng.mid.MidiLive;
 import eng.scr.Score;
 import eng.seq.MidiCompiler;
 import mid.Midi;
-import mid.MidiCh;
 import mid.put.rmi.RuntimeMidiPut;
 import sys.gui.WindowAncestor;
 import tpf.gui.ComponentFactory;
@@ -107,8 +106,8 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
       {
         jToolBar.add(ComponentFactory.getJLabel("CC", "icon.hmr.gif", "send control change", 70));
         // ---
-        SpinnerLabel<MidiCh> midiChannelSpinner = SpinnerLabel.of(MidiCh.values());
-        midiChannelSpinner.setValue(MidiCh._0);
+        SpinnerLabel<Integer> midiChannelSpinner = SpinnerLabel.of(IntStream.range(0, 16).boxed().toList());
+        midiChannelSpinner.setValue(0);
         midiChannelSpinner.addToComponent(jToolBar, "channel");
         // ---
         jToolBar.add(jTextFieldCommand);
@@ -120,7 +119,7 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
           try {
             int command = Integer.parseInt(jTextFieldCommand.getText().trim());
             int value = Integer.parseInt(jTextFieldValue.getText().trim());
-            MidiLive.sendControlChange(midiChannelSpinner.getValue().ordinal(), command, value); // 0x7f // channel
+            MidiLive.sendControlChange(midiChannelSpinner.getValue(), command, value); // 0x7f // channel
           } catch (Exception exception) {
             System.out.println(exception.getMessage());
           }
@@ -185,15 +184,15 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
       jToolBar.setOpaque(false);
       {
         jToolBar.add(ComponentFactory.getJLabel("Bend", "icon.bea.png", "send pitch bend", 70));
-        SpinnerLabel<MidiCh> midiChannelSpinner = SpinnerLabel.of(MidiCh.values());
-        midiChannelSpinner.setValue(MidiCh._0);
+        SpinnerLabel<Integer> midiChannelSpinner = SpinnerLabel.of(IntStream.range(0, 16).boxed().toList());
+        midiChannelSpinner.setValue(0);
         midiChannelSpinner.addToComponent(jToolBar, "channel");
         JTextField jTextFieldValue = new JTextField();
         JButton jButton = LayoutUtils.getJButton("icon.nul.png");
         ActionListener actionListener = myActionEvent -> {
           try {
             int value = Integer.parseInt(jTextFieldValue.getText().trim());
-            MidiLive.sendPitchBend(midiChannelSpinner.getValue().ordinal(), (short) value); // 0x7f // channel
+            MidiLive.sendPitchBend(midiChannelSpinner.getValue(), (short) value); // 0x7f // channel
           } catch (Exception exception) {
             System.out.println(exception.getMessage());
           }
