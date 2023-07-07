@@ -229,7 +229,6 @@ public abstract class TorrentRow extends MultiVoiceRow {
             voiceModel.installNote(mouse_ticks, notePressed);
             MidiLive.play( //
                 Relation.live(notePressed.tone().pitch()), //
-                scoreModel.transpose, //
                 scoreModel.audioModel.getNormalVelocity(), //
                 0 // voiceModel.voice.channel // FIXME TPF CHANNEL
             );
@@ -460,7 +459,6 @@ public abstract class TorrentRow extends MultiVoiceRow {
     case MouseEvent.BUTTON1:
       if (notePressed != null) {
         MidiLive.play(Relation.kill(notePressed.tone().pitch()), //
-            scoreModel.transpose, //
             scoreModel.audioModel.getNormalVelocity(), //
             0 // voiceModelPressed.voice.channel FIXME TPF CHANNEL
         ); // previously getFirstVoiceModel()

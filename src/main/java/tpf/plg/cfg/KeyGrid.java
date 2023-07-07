@@ -4,8 +4,6 @@ package tpf.plg.cfg;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Insets;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.util.Map.Entry;
 import java.util.stream.IntStream;
 
@@ -123,34 +121,25 @@ class KeyGrid extends PanelGrid {
         jButton.setMargin(new Insets(0, 0, 0, 0));
         jButton.setFont(new Font(Font.DIALOG, Font.PLAIN, 12));
         jButton.setPreferredSize(new Dimension(firstLabelWidth, 28));
-        jButton.addActionListener(a);
+        jButton.addActionListener(actionEvent -> {
+          int pitch_delta = spinnerTranspose.getValue();
+          Score score = scoreModel.myScore;
+          KeySignature keySignature = KeySignature.fromTonic(score.keySignature.tonic() + pitch_delta);
+          ScoreTranspose transpose = new ScoreTranspose(keySignature, pitch_delta);
+          transpose.scoreInstance(score);
+          spinnerTranspose.setValue(0);
+          scoreModel.cadenceModel.buildMap();
+          scoreModel.cadenceModel.repaintRows();
+          updateLabels();
+          scoreModel.fireChange(0, score.ticks());
+        });
         jPanel.add(jButton); // ComponentFactory.getIcon("icon.arg.gif")
       }
-      spinnerTranspose.addSpinnerListener(myType -> {
-        scoreModel.transpose = myType;
-        updateLabels();
-        scoreModel.requestTickedRepaint();
-      });
-      spinnerTranspose.setValue(scoreModel.transpose);
+      spinnerTranspose.setValue(0);
       spinnerTranspose.addToComponent(jPanel, "transpose by semitones");
     }
     scoreModel.metaSubscribers.add(myScore -> updateLabels());
   }
-
-  ActionListener a = new ActionListener() {
-    @Override
-    public void actionPerformed(ActionEvent e) {
-      Score score = scoreModel.myScore;
-      KeySignature keySignature = KeySignature.fromTonic(score.keySignature.tonic() + scoreModel.transpose);
-      ScoreTranspose transpose = new ScoreTranspose(keySignature, scoreModel.transpose);
-      transpose.scoreInstance(score);
-      scoreModel.transpose = 0;
-      scoreModel.cadenceModel.buildMap();
-      scoreModel.cadenceModel.repaintRows();
-      updateLabels();
-      scoreModel.fireChange(0, score.ticks());
-    }
-  };
 
   private void goToException() {
     for (Entry<ScoreEntry, Note> entry : ScoreOps.getNoteEntries(scoreModel.myScore).entrySet()) {
@@ -169,6 +158,5 @@ class KeyGrid extends PanelGrid {
     // System.out.println("scoreModel.myScore.keyMode=" + scoreModel.myScore.keyMode());
     spinnerKeyMode.setValue(scoreModel.myScore.keyMode());
     jLabelAccidentals.setText(scoreModel.myScore.keySignature.getAccidentalsUnicode());
-    spinnerTranspose.setValue(scoreModel.transpose);
   }
 }

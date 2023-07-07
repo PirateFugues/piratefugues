@@ -98,7 +98,7 @@ public class ScoreModel {
   public Repertoire repertoire;
   public final Manager manager;
   /** chromatic transpose for playback, bounds, ... */
-  public int transpose = 0;
+  // public int transpose = 0;
   public int ivoryMargin = 0;
   public final DisplayConfiguration displayConfiguration;
   public transient int selectedVoiceIndex = 0;
@@ -122,18 +122,8 @@ public class ScoreModel {
   public KeyboardModel keyboardModel = new KeyboardModel();
   public final CadenceModel cadenceModel;
   // public final HeptaModel heptaModel;
-  public PlaybackModel playbackModel = new PlaybackModel() {
-    @Override
-    public int getTranspose() {
-      return transpose;
-    }
-  };
+  public PlaybackModel playbackModel = new PlaybackModel();
   public ClefBoundsModel clefBoundsModel = new ClefBoundsModel() {
-    @Override
-    public int getTranspose() {
-      return transpose;
-    }
-
     @Override
     public KeySignature getKeySignature() {
       return myScore.keySignature;
@@ -192,7 +182,6 @@ public class ScoreModel {
   public ScoreModel(final Manager manager, Score score, Set<Condition> set) {
     this.myScore = score;
     this.manager = manager;
-    transpose = manager.getInteger("Transpose", transpose);
     musedataSet.addAll(Musedatas.valuesOf(manager.getListString("Musedata.Set", "", ",")));
     // ---
     clefBoundsModel.init(manager);
@@ -518,7 +507,6 @@ public class ScoreModel {
   public final void manifest() {
     manager.clear();
     frameGroup.manifest();
-    manager.setProperty("Transpose", "" + transpose);
     towerBuilder.manifest();
     fugalBuilder.manifest();
     pianoBuilder.manifest();

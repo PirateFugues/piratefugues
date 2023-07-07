@@ -14,12 +14,11 @@ import sys.mat.IntRange;
 import tpf.eng.mod.ScoreModel;
 
 class PitchSystem {
-  int transpose = 0;
   int ivory_zero;
   double ivory_unit = 2;
 
   double ivory2piy(double ivory) {
-    return ivory_zero - (ivory + transpose) * ivory_unit;
+    return ivory_zero - (ivory) * ivory_unit;
   }
 }
 
@@ -100,7 +99,6 @@ public final class ScoreMacroRow extends TickedRow {
     // ---
     graphics.setColor(getMeasureColor());
     PitchSystem pitchSystem = new PitchSystem();
-    pitchSystem.transpose = scoreModel.transpose;
     pitchSystem.ivory_zero = dimension.height / 2;
     pitchSystem.ivory_unit = getIvory_unit(zoom);
     for (int c0 = -interval; c0 <= interval; c0 += octave)

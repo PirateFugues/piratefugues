@@ -16,8 +16,6 @@ public abstract class ClefBoundsModel {
   public static final List<Integer> default_margins = new IntRange(6, 16).toList();
   private int margin_ivory = 8;
 
-  public abstract int getTranspose();
-
   public abstract KeySignature getKeySignature();
 
   public int getMargin_ivory() {
@@ -35,7 +33,7 @@ public abstract class ClefBoundsModel {
     return new PitchRange( //
         diatonicScale.getToneFromIvory(clef.center_ivory.add(-margin_ivory)).pitch(), //
         diatonicScale.getToneFromIvory(clef.center_ivory.add(+margin_ivory)).pitch() + 1 //
-    ).translate(-getTranspose());
+    );
   }
 
   private static final int octave = 12;

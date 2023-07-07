@@ -8,42 +8,28 @@ import eng.Relation;
 import eng.mid.MidiLive;
 import mid.Midi;
 
-class PitchPlayback { // in order to remember which channel the pitch was played
-  final int pitch;
-  final int transpose;
-  final int channel;
-
-  public PitchPlayback(int pitch, int transpose, int channel) {
-    this.pitch = pitch;
-    this.transpose = transpose;
-    this.channel = channel;
-  }
+record PitchPlayback(int pitch, int channel) { // in order to remember which channel the pitch was played
 }
 
-public abstract class PlaybackModel {
+public class PlaybackModel {
   public int playLive_index = -1;
   private final Set<PitchPlayback> copyOnWriteArraySet = new CopyOnWriteArraySet<>();
 
   public int playLive(int pitch, int velocity, int channel) {
-    int transpose = getTranspose();
     MidiLive.play( //
         Relation.live(pitch), //
-        transpose, //
         velocity, //
         channel);
-    copyOnWriteArraySet.add(new PitchPlayback(pitch, transpose, channel));
+    copyOnWriteArraySet.add(new PitchPlayback(pitch, channel));
     return ++playLive_index;
   }
 
   public void restoreSilence() {
     for (PitchPlayback pitchPlayback : copyOnWriteArraySet)
       MidiLive.play( //
-          Relation.kill(pitchPlayback.pitch), //
-          pitchPlayback.transpose, //
+          Relation.kill(pitchPlayback.pitch()), //
           Midi.NOTEOFF_VELOCITY_DEFAULT, //
-          pitchPlayback.channel);
+          pitchPlayback.channel());
     copyOnWriteArraySet.clear();
   }
-
-  public abstract int getTranspose();
 }

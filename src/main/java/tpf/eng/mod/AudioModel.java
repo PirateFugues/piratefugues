@@ -401,7 +401,7 @@ public class AudioModel {
     playScore.voices.stream() //
         .flatMap(myVoice -> myVoice.navigableMap.values().stream()) //
         .flatMap(myTorrent -> myTorrent.list.stream()) //
-        .forEach(myNote -> myNote.setTone(KeySignature.C.dodecatonicScale().getTone(myNote.tone().pitch() + scoreModel.transpose)));
+        .forEach(myNote -> myNote.setTone(KeySignature.C.dodecatonicScale().getTone(myNote.tone().pitch())));
     // for (Voice myVoice : myPlayScore.myVoices)
     // for (Torrent myTorrent : myVoice.myNavigableMap.values())
     // for (Note myNote : myTorrent.myList)

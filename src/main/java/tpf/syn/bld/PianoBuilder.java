@@ -120,7 +120,6 @@ public class PianoBuilder extends StackBuilder {
         System.out.println("undo " + undoInfo.joint.getList());
         MidiLive.play( //
             undoInfo.joint.backwards(), //
-            scoreModel.transpose, //
             scoreModel.audioModel.getNormalVelocity(), //
             HcSvntDracones.getVirtualStudio().getDefaultChannel());
         // fireChange calls are not yet minimal
@@ -140,7 +139,6 @@ public class PianoBuilder extends StackBuilder {
         if (myInteger != null)
           MidiLive.play( //
               Relation.kill(myInteger), //
-              scoreModel.transpose, //
               Midi.NOTEOFF_VELOCITY_DEFAULT, //
               HcSvntDracones.getVirtualStudio().getDefaultChannel());
       }
@@ -216,7 +214,6 @@ public class PianoBuilder extends StackBuilder {
       // System.out.println("inse " + myJoint.myList);
       MidiLive.play( //
           joint, //
-          scoreModel.transpose, //
           scoreModel.audioModel.getNormalVelocity(), //
           HcSvntDracones.getVirtualStudio().getDefaultChannel());
     }
