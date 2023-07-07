@@ -50,7 +50,7 @@ public class Conditioner {
   public static void quickStaticEmpty() {
     ConditionerBuild conditionerBuild = new ConditionerBuild(EnumSet.noneOf(KeyMode.class), EnumSet.noneOf(Natur.class));
     conditionerBuild.append(overrideStatic());
-    MusedataIterator.over(new HashSet<>(), List.of(conditionerBuild));
+    MusedataIterator.over(Set.of(), List.of(conditionerBuild));
   }
 
   // ---

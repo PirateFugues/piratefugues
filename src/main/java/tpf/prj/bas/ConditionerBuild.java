@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Set;
 
 import eng.KeyMode;
+import eng.KeySignature;
 import eng.Natur;
 import eng.prj.bol.ScoreImages;
 import eng.scr.Score;
@@ -51,18 +52,14 @@ public class ConditionerBuild extends BaseMusedataVisitor {
 
   @Override
   public final void visit(Tag tag) {
-    Score score = TagIO.read(tag);
-    /** invalid key modes are deliberately taken into account */
-    if (score.isKeyModeValid && !keyModeSet.contains(score.keyMode())) {
-      // skip score
-    } else {
-      // TODO TPF not easy on memory
-      /** no need to normalize because Tangents is about ivory_delta */
-      conditioner.tangentsBundle.feed(score);
+    try {
+      Score score = TagIO.read(tag);
       {
         boolean isKeyModeUsable = score.isKeyModeValid && keyModeSet.contains(score.keyMode());
         if (isKeyModeUsable)
-          /** no need to normalize because sheaf format is used */
+          /** no need to normalize because sheaf format is used
+           * invalid key modes are deliberately taken into account
+           * no need to normalize because Tangents is about ivory_delta */
           conditioner.tensionBundle.feed(score);
         else
           ++ambivalent_count;
@@ -73,26 +70,18 @@ public class ConditionerBuild extends BaseMusedataVisitor {
         final int natur = myNatur.ordinal();
         final int pitch_delta = IntegerMath.findMin(natur - score.keySignature.tonic(), 12, -6 - delta_sum);
         // ---
-        ScoreTranspose transposeFinal = null;
-        // FIXME
-        for (ScoreTranspose myTranspose : ScoreTranspose.getValid(pitch_delta, score.keySignature.type())) {
-          // KeySignature keySignature = myTranspose.keySignature(score.keySignature);
-          // // System.out.print(String.format("%2s -> %2s %3d", myScore.myKeySignature.toString(), myKeySignature, delta_sum + pitch_delta));
-          // if (keySignature.type() == TpfStatics.invert(natur))
-          // transposeFinal = myTranspose;
-        }
-        if (transposeFinal != null) {
-          transposeFinal.scoreInstance(score);
-          delta_sum += pitch_delta;
-          if (!(-6 <= delta_sum && delta_sum < 6))
-            throw new RuntimeException(); // otherwise not optimal
-          ScoreImages myScoreImages = new ScoreImages(score, ScoreOps.create(score), null);
-          conditioner.getProjectionBaseStream() //
-              .forEach(myProjectionBase -> myProjectionBase.add(myScoreImages));
-        } else {
-          System.out.println(tag + " transpose fail");
-        }
+        // FIXME TPF THIS IS IMPORTANT
+        ScoreTranspose transposeFinal = new ScoreTranspose(KeySignature.fromTonic(pitch_delta), pitch_delta);
+        transposeFinal.scoreInstance(score);
+        delta_sum += pitch_delta;
+        if (!(-6 <= delta_sum && delta_sum < 6))
+          throw new RuntimeException(); // otherwise not optimal
+        ScoreImages myScoreImages = new ScoreImages(score, ScoreOps.create(score), null);
+        conditioner.getProjectionBaseStream() //
+            .forEach(myProjectionBase -> myProjectionBase.add(myScoreImages));
       }
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
   }
 

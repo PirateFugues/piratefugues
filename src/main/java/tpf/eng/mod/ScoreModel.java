@@ -587,7 +587,7 @@ public class ScoreModel {
 
   public Set<Natur> getNaturSet() {
     return harmonySet.stream() //
-        .map(myHarmony -> Natur.fromPitch(myScore.keySignature.tonic() + myHarmony.tonic())) //
+        .map(harmony -> Natur.fromPitch(myScore.keySignature.tonic() + harmony.tonic())) //
         .collect(Collectors.toCollection(() -> EnumSet.noneOf(Natur.class)));
   }
 

@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.function.Function;
 
 import ch.alpine.tensor.ext.Cache;
+import ch.alpine.tensor.ext.Serialization;
 import eng.enc.Encoding;
 import eng.enc.ImportFileFilter;
 import eng.enc.ScoreIO;
@@ -14,14 +15,17 @@ import tpf.cfg.GlobalSwitch;
 
 public enum TagIO {
   ;
-  // TODO TPF this version of score should be immutable
   private static final Function<Tag, Score> CACHE = Cache.of(TagIO::_read, GlobalSwitch.GLOBAL.cacheMaxSize);
 
   public static Score read(Tag tag) {
     Encoding encoding = tag.getEncoding();
-    return encoding.equals(Encoding.NATIVE) //
-        ? _read(encoding, tag.file)
-        : CACHE.apply(tag);
+    try {
+      return encoding.equals(Encoding.NATIVE) //
+          ? _read(encoding, tag.file)
+          : Serialization.copy(CACHE.apply(tag));
+    } catch (Exception exception) {
+      throw new RuntimeException(exception);
+    }
   }
 
   /** @param tag
