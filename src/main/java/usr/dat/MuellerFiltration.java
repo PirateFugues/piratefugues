@@ -16,6 +16,7 @@ import eng.ScoreArray;
 import eng.Torrent;
 import eng.Voice;
 import eng.enc.Encoding;
+import eng.enc.ScoreIO;
 import eng.scr.Score;
 import eng.utl.ScoreMerge;
 import sys.mat.IntRange;
@@ -65,9 +66,9 @@ public class MuellerFiltration {
     Scalar bpm = myScore.bpm;
     myScore.bpm = SI.PER_MINUTE.quantity(120);
     if (exportOriginal)
-      Encoding.MIDI.putScore(myDirectory, name + "_orig_q120", myScore, null);
+      ScoreIO.write(Encoding.MIDI, myDirectory, name + "_orig_q120", myScore, null);
     for (int voice : IntRange.positive(myScore.voices()))
-      Encoding.MIDI.putScore(myDirectory, name + "_voice" + voice, MuellerFiltration.from(myScore, voice, false), null);
+      ScoreIO.write(Encoding.MIDI, myDirectory, name + "_voice" + voice, MuellerFiltration.from(myScore, voice, false), null);
     myScore.bpm = bpm;
   }
 }

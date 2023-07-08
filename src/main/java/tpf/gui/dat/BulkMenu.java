@@ -15,6 +15,7 @@ import javax.swing.JPopupMenu;
 import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.lang.FriendlyFormat;
 import eng.enc.Encoding;
+import eng.enc.ScoreIO;
 import eng.enc.api.ExportOptions;
 import eng.enc.ly.LilypondWriter;
 import eng.scr.Score;
@@ -200,8 +201,7 @@ public class BulkMenu {
             ExportOptions exportSpec = new ExportOptions(score);
             // exportSpec.load(tag); // TODO
             exportOptions.partition = exportSpec.partition;
-            encoding.putScore(root, //
-                tag.title, score, exportOptions);
+            ScoreIO.write(encoding, root, tag.title, score, exportOptions);
           } catch (Exception exception) {
             System.out.println("problem with " + tag);
             exception.printStackTrace();

@@ -64,6 +64,6 @@ class TagIOTest {
     ScoreIO.write(new File(tempDir, "asd.nvm"), score);
     ScoreIO.write(new File(tempDir, "asd.mxl"), score);
     ScoreIO.write(new File(tempDir, "asd.mid"), score);
-    ScoreIO.write(Encoding.LILYPOND, tempDir, "title", score, new ExportOptions(score));
+    ScoreIO.write(Encoding.LILYPOND_PDF, tempDir, "title", score, new ExportOptions(score));
   }
 }

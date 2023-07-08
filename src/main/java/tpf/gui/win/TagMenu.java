@@ -220,7 +220,7 @@ public class TagMenu extends StandardMenu {
       // ---
       for (int zoom = 14; 9 <= zoom; --zoom) {
         final int global_staff_size = zoom;
-        JMenuItem jMenuItem = new JMenuItem("Lilypond screen pages (zoom=" + global_staff_size + ")", EncodingIcon.MAP.get(Encoding.LILYPOND));
+        JMenuItem jMenuItem = new JMenuItem("Lilypond screen pages (zoom=" + global_staff_size + ")", EncodingIcon.MAP.get(Encoding.LILYPOND_PDF));
         if (manager.getInteger("LilypondScreenPagesZoom", 0) == zoom)
           jMenuItem.setBackground(EnumMenu.ACTIVE_ITEM);
         jMenuItem.setToolTipText("produces 1280x720 png's, process runs in background");

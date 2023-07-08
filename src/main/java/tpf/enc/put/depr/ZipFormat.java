@@ -7,6 +7,7 @@ import javax.sound.midi.Sequence;
 
 import ch.alpine.bridge.io.ZipDirectory;
 import eng.enc.Encoding;
+import eng.enc.ScoreIO;
 import eng.enc.api.DiatonicPrecision;
 import eng.enc.api.ExportOptions;
 import eng.enc.api.ExportScoreFormat;
@@ -45,8 +46,8 @@ public class ZipFormat implements ExportScoreFormat, //
     System.out.println("delete files in " + directory);
     DeleteDirectoryWrap.of(directory, 1, max_count);
     directory.mkdirs();
-    Encoding.NATIVE.putScore(directory, filename.title(), score, exportOptions);
-    Encoding.MIDI.putScore(directory, filename.title(), score, exportOptions);
+    ScoreIO.write(Encoding.NATIVE, directory, filename.title(), score, exportOptions);
+    ScoreIO.write(Encoding.MIDI, directory, filename.title(), score, exportOptions);
     {
       MidiSequence midiSequence = new PostponedSequence(score, score.voices);
       midiSequence.setText(exportOptions.lyric);
@@ -71,11 +72,11 @@ public class ZipFormat implements ExportScoreFormat, //
       ExportOptions myExportDefaults = new ExportOptions(score);
       String partition = exportOptions.partition;
       exportOptions.partition = ExportOptions.getStaffPartition(score);
-      Encoding.LILYPOND.putScore(directory, filename.title(), score, exportOptions);
+      ScoreIO.write(Encoding.LILYPOND_PDF, directory, filename.title(), score, exportOptions);
       String myString = ExportOptions.getVoicePartition(score);
       if (!exportOptions.partition.equals(myString)) {
         exportOptions.partition = myString;
-        Encoding.LILYPOND.putScore(directory, filename.title() + "_voices", score, exportOptions);
+        ScoreIO.write(Encoding.LILYPOND_PDF, directory, filename.title() + "_voices", score, exportOptions);
       }
       exportOptions.partition = partition;
     }
@@ -86,7 +87,7 @@ public class ZipFormat implements ExportScoreFormat, //
         entry.delete();
       }
     }
-    Encoding.MUSIC_MXL.putScore(directory, filename.title(), score, exportOptions);
+    ScoreIO.write(Encoding.MUSIC_MXL, directory, filename.title(), score, exportOptions);
     if (compress)
       try {
         ZipDirectory.of(directory, filename.withExtension("zip"));

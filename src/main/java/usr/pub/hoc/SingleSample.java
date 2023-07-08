@@ -17,7 +17,7 @@ class SingleSample {
     Tag tag = Tag.from(myMusedata, "sch0450");
     Score score = TagIO.read(tag);
     // Score myClone = Acciaccaturas.replaceAll(myScore);
-    File myFile = Exports.withoutUi(Encoding.LILYPOND, score, tag);
+    File myFile = Exports.withoutUi(Encoding.LILYPOND_PDF, score, tag);
     System.out.println(myFile);
   }
 }

@@ -14,6 +14,7 @@ import ch.alpine.bridge.ref.util.ReflectionMarkers;
 import ch.alpine.bridge.swing.LookAndFeels;
 import ch.alpine.tensor.ext.HomeDirectory;
 import ch.alpine.tensor.ext.ResourceData;
+import eng.enc.ly.LilypondFormat;
 import sys.SpecialDate;
 import sys.gui.SplashScreen;
 import sys.gui.StandardMenu;
@@ -207,7 +208,7 @@ public class ThePirateFugues extends ToolbarFrame {
     LookAndFeels.LIGHT.updateComponentTreeUI();
     // ---
     if (GlobalSwitch.check()) {
-      System.out.println("CHECKS OK");
+      LilypondFormat.COMMAND = GlobalSwitch.GLOBAL.lilypond;
       SplashScreen splashScreen = GlobalSwitch.GLOBAL.showSplashScreen //
           ? SplashScreen.create(ResourceData.bufferedImage("/tpf/img/cover/splash_blue.jpg"))
           : null;

@@ -12,6 +12,7 @@ import java.util.Set;
 import eng.Torrent;
 import eng.Voice;
 import eng.enc.Encoding;
+import eng.enc.ScoreIO;
 import eng.scr.Score;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Tag;
@@ -73,7 +74,7 @@ class MotifFiltration {
   public void exportMidi(String myString) {
     int count = 0;
     for (Score myScore : list)
-      Encoding.MIDI.putScore(LocalStatic.getExportBranch("midi"), myString + ++count, myScore, null);
+      ScoreIO.write(Encoding.MIDI, LocalStatic.getExportBranch("midi"), myString + ++count, myScore, null);
   }
 
   public static void preprogram(String myString, Integer[][] myInteger) {

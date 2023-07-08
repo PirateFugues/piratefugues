@@ -8,6 +8,7 @@ import java.util.Locale;
 
 import ch.alpine.bridge.lang.FriendlyFormat;
 import eng.enc.Encoding;
+import eng.enc.ScoreIO;
 import eng.scr.Score;
 import tpf.dat.Musedata;
 import tpf.dat.Tag;
@@ -59,7 +60,7 @@ class CreateInfo {
   }
 
   private Tag createNew(Score score) {
-    File file = Encoding.NATIVE.putScore(musedata.directory, title, score, null);
+    File file = ScoreIO.write(Encoding.NATIVE, musedata.directory, title, score, null);
     return new Tag(musedata, file);
   }
 }

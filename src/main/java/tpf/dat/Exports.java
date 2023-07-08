@@ -20,6 +20,7 @@ import javax.sound.midi.Sequence;
 
 import eng.Voice;
 import eng.enc.Encoding;
+import eng.enc.ScoreIO;
 import eng.enc.api.ExportOptions;
 import eng.enc.ly.LilypondConstants;
 import eng.enc.ly.LilypondHeader;
@@ -76,8 +77,9 @@ public enum Exports {
     ExportOptions exportOptions = ExportOptions.natural(score);
     // if (encoding.usesExportOptions())
     // exportOptions.load(sourceTag);
+    // ScoreIO.write(encoding, null, null, score, exportOptions)
     try {
-      return encoding.putScore(getFormatFile(encoding, ""), sourceTag.title, score, exportOptions);
+      return ScoreIO.write(encoding, getFormatFile(encoding, ""), sourceTag.title, score, exportOptions);
     } catch (Exception exception) {
       exception.printStackTrace();
     }
@@ -86,7 +88,7 @@ public enum Exports {
 
   // TODO TPF extract to specialized class
   public static void lilypond1280x720(TagModel tagModel, int global_staff_size) {
-    final Encoding encoding = Encoding.LILYPOND;
+    final Encoding encoding = Encoding.LILYPOND_PDF;
     ExportOptions exportOptions = ExportOptions.natural(tagModel.myScore);
     boolean accepted = true;
     // if (encoding.usesExportOptions()) {

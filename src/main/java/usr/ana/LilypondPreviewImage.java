@@ -19,13 +19,13 @@ import tpf.utl.ext.Lilypond;
 class LilypondPreviewImage {
   final File previewPng;
 
-  public LilypondPreviewImage(String myTitle, Score myScore, ExportOptions myExportOptions) throws Exception {
+  public LilypondPreviewImage(String myTitle, Score myScore, ExportOptions exportOptions) throws Exception {
     File myDirectory = LocalStatic.dumpOf(getClass());
     final File myFile;
     {
       Scalar bpm = myScore.bpm;
       myScore.bpm = null;
-      myFile = LilypondFormat.putFile(new File(myDirectory, myTitle), myScore, myExportOptions);
+      myFile = LilypondFormat.putFile(new File(myDirectory, myTitle), myScore, exportOptions);
       myScore.bpm = bpm;
     }
     Lilypond myLilypond = new Lilypond(myFile);

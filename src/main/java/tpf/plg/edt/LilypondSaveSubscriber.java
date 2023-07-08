@@ -1,16 +1,9 @@
 // code by jph
 package tpf.plg.edt;
 
-import java.io.File;
-
 import javax.swing.JComponent;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
-import eng.enc.Encoding;
-import eng.enc.ly.LilypondFormat;
-import sys.DesktopHelper;
-import sys.Filename;
-import tpf.dat.Exports;
 import tpf.dat.Tag;
 import tpf.eng.mod.TagModel;
 import tpf.eng.sub.SaveSubscriber;
@@ -39,32 +32,32 @@ class LilypondSaveSubscriber implements SaveSubscriber {
     PreviewType previewType = spinnerLabel.getValue();
     if (!previewType.equals(PreviewType.none))
       new Thread(() -> {
-        boolean delete_old = LilypondFormat.delete_old;
-        boolean pdf = LilypondFormat.pdf; // buffer
-        boolean png = LilypondFormat.png;
-        LilypondFormat.delete_old = false;
-        switch (previewType) {
-        case pdf:
-          LilypondFormat.pdf = true;
-          LilypondFormat.png = false;
-          break;
-        case png:
-          LilypondFormat.pdf = false;
-          LilypondFormat.png = true;
-          break;
-        default:
-          break;
-        }
-        File dir = Exports.withoutUi(Encoding.LILYPOND, tagModel.myScore, tagModel.sourceTag);
-        LilypondFormat.delete_old = delete_old;
-        LilypondFormat.pdf = pdf; // restore
-        LilypondFormat.png = png;
-        if (dir != null && open_fused) {
-          open_fused = false;
-          System.out.println("open");
-          Filename filename = new Filename(new File(dir, dir.getName()));
-          DesktopHelper.open(filename.withExtension(previewType.toString()));
-        }
+        // boolean delete_old = LilypondPdfFormat.delete_old;
+        // boolean pdf = LilypondPdfFormat.pdf; // buffer
+        // boolean png = LilypondPdfFormat.png;
+        // LilypondPdfFormat.delete_old = false;
+        // switch (previewType) {
+        // case pdf:
+        // LilypondPdfFormat.pdf = true;
+        // LilypondPdfFormat.png = false;
+        // break;
+        // case png:
+        // LilypondPdfFormat.pdf = false;
+        // LilypondPdfFormat.png = true;
+        // break;
+        // default:
+        // break;
+        // }
+        // File dir = Exports.withoutUi(Encoding.LILYPOND_PDF, tagModel.myScore, tagModel.sourceTag);
+        // LilypondPdfFormat.delete_old = delete_old;
+        // LilypondPdfFormat.pdf = pdf; // restore
+        // LilypondPdfFormat.png = png;
+        // if (dir != null && open_fused) {
+        // open_fused = false;
+        // System.out.println("open");
+        // Filename filename = new Filename(new File(dir, dir.getName()));
+        // DesktopHelper.open(filename.withExtension(previewType.toString()));
+        // }
       }).start();
   }
 

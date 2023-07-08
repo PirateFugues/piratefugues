@@ -18,7 +18,7 @@ public class WtcReadable {
     for (Tag tag : myMusedata.getTagList()) {
       System.out.println(tag);
       Score myScore = TagIO.read(tag);
-      File myDir = Exports.withoutUi(Encoding.LILYPOND, myScore, tag);
+      File myDir = Exports.withoutUi(Encoding.LILYPOND_PDF, myScore, tag);
       System.out.println(myDir);
     }
   }

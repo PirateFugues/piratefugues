@@ -7,6 +7,7 @@ import java.util.Set;
 import javax.swing.JOptionPane;
 
 import eng.enc.Encoding;
+import eng.enc.ScoreIO;
 import eng.scr.Score;
 import tpf.dat.Tag;
 import tpf.prj.bas.Condition;
@@ -34,7 +35,7 @@ class SaveableTagModel extends TagModel {
       displayConfiguration.flashString("no save");
     else {
       // need to create file before creating tag
-      File file = Encoding.NATIVE.putScore(sourceTag.musedata.directory, sourceTag.title, myScore, null);
+      File file = ScoreIO.write(Encoding.NATIVE, sourceTag.musedata.directory, sourceTag.title, myScore, null);
       displayConfiguration.flashString("saved " + file);
       saveSubscribers.forEach(mySaveSubscriber -> mySaveSubscriber.save(sourceTag));
     }
