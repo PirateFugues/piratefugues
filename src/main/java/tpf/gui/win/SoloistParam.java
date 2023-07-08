@@ -22,12 +22,6 @@ public class SoloistParam {
   public String book = "ViolinKeyboardSonatas";
   @FieldSelectionCallback("piece")
   public String piece = "bwv1014_2";
-  @FieldFuse
-  public Boolean page_prev = false;
-  @FieldFuse
-  public Boolean page_next = false;
-  @FieldFuse
-  public Boolean close = false;
 
   public List<String> piece() {
     Musedata musedata = Musedatas.of(composer + "_" + book);
