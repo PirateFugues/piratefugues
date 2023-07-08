@@ -1,7 +1,6 @@
 // code by jph
 package usr.pub.hoc;
 
-import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -10,14 +9,7 @@ import java.util.List;
 import java.util.Set;
 
 import eng.Voice;
-import eng.enc.api.StaffPartition;
-import eng.enc.ly.LilypondConstants;
-import eng.enc.ly.LilypondHeader;
-import eng.enc.ly.LilypondParam;
-import eng.enc.ly.LilypondScore;
-import eng.enc.ly.LilypondWriter;
 import eng.scr.Score;
-import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
 import tpf.dat.Tag;
@@ -61,36 +53,36 @@ class HocBook {
     });
     // myList.stream().map(s -> s.comment + " " + s.myKeySignature.type).forEach(System.out::println);
     // ---
-    LilypondHeader myLilypondHeader = new LilypondHeader();
-    myLilypondHeader.title = "Schemellis Gesangbuch";
-    myLilypondHeader.global_staff_size = 20;
-    myLilypondHeader.paper_size = "a4";
-    myLilypondHeader.landscape = true;
-    myLilypondHeader.toc = true;
-    myLilypondHeader.paper.addAll(LilypondConstants.twoSidedBook(20, 6));
-    myLilypondHeader.paper.addAll(LilypondConstants.topBottomMargins(5, 0));
-    myLilypondHeader.paper.add(LilypondConstants.tocItemWithDotsMarkup);
-    myLilypondHeader.paper.add(LilypondConstants.indentZero);
-    myLilypondHeader.paper.add(LilypondConstants.ragged_bottom);
-    myLilypondHeader.paper.add(LilypondConstants.system_system_spacing_padding(4));
-    // myLilypondHeader.paper.addAll(LilypondConstants.annotate_spacing);
-    // myLilypondHeader.paper.add("system-system-spacing.padding = #3");
-    LilypondWriter myLilypondWriter = new LilypondWriter(myLilypondHeader);
-    for (Score score : myList.subList(0, Math.min(100, myList.size()))) {
-      LilypondParam myExportOptions = new LilypondParam(score);
-      myExportOptions.partition = StaffPartition.getClefPartition(score);
-      myLilypondWriter.pageBreak();
-      LilypondScore myLilypondScore = new LilypondScore(score, myExportOptions);
-      myLilypondScore.lyricsAboveStaff = true;
-      myLilypondScore.lyricsSwitchStaff = true;
-      // myLilypondScore.layout.add(LilypondConstants.layoutStaff(24));
-      myLilypondWriter.append(myLilypondScore);
-    }
-    try {
-      final File myFile = new File(LocalStatic.getExportBranch("books"), "schemelli.ly");
-      myLilypondWriter.toFile(myFile);
-    } catch (Exception exception) {
-      exception.printStackTrace();
-    }
+    // LilypondHeader myLilypondHeader = new LilypondHeader();
+    // myLilypondHeader.title = "Schemellis Gesangbuch";
+    // myLilypondHeader.global_staff_size = 20;
+    // myLilypondHeader.paper_size = "a4";
+    // myLilypondHeader.landscape = true;
+    // myLilypondHeader.toc = true;
+    // myLilypondHeader.paper.addAll(LilypondConstants.twoSidedBook(20, 6));
+    // myLilypondHeader.paper.addAll(LilypondConstants.topBottomMargins(5, 0));
+    // myLilypondHeader.paper.add(LilypondConstants.tocItemWithDotsMarkup);
+    // myLilypondHeader.paper.add(LilypondConstants.indentZero);
+    // myLilypondHeader.paper.add(LilypondConstants.ragged_bottom);
+    // myLilypondHeader.paper.add(LilypondConstants.system_system_spacing_padding(4));
+    // // myLilypondHeader.paper.addAll(LilypondConstants.annotate_spacing);
+    // // myLilypondHeader.paper.add("system-system-spacing.padding = #3");
+    // LilypondWriter myLilypondWriter = new LilypondWriter(myLilypondHeader);
+    // for (Score score : myList.subList(0, Math.min(100, myList.size()))) {
+    // LilypondParam myExportOptions = new LilypondParam(score);
+    // myExportOptions.partition = StaffPartition.getClefPartition(score);
+    // myLilypondWriter.pageBreak();
+    // LilypondScore myLilypondScore = new LilypondScore(score, myExportOptions);
+    // myLilypondScore.lyricsAboveStaff = true;
+    // myLilypondScore.lyricsSwitchStaff = true;
+    // // myLilypondScore.layout.add(LilypondConstants.layoutStaff(24));
+    // myLilypondWriter.append(myLilypondScore);
+    // }
+    // try {
+    // final File myFile = new File(LocalStatic.getExportBranch("books"), "schemelli.ly");
+    // myLilypondWriter.toFile(myFile);
+    // } catch (Exception exception) {
+    // exception.printStackTrace();
+    // }
   }
 }

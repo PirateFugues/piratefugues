@@ -20,7 +20,7 @@ public class MusedataBook extends Overview {
 
   public MusedataBook(File file, String string, LilypondParam exportOptions) throws Exception {
     this.file = file;
-    LilypondHeader lilypondHeader = new LilypondHeader();
+    LilypondHeader lilypondHeader = new LilypondHeader(null); // FIXME TPF
     lilypondHeader.title = string;
     lilypondWriter = new LilypondWriter(lilypondHeader);
     this.myExportOptions = exportOptions;

@@ -18,7 +18,6 @@ import eng.enc.Encoding;
 import eng.scr.Score;
 import eng.utl.Duplicates;
 import sys.gui.CommonFileChooser;
-import sys.gui.EnumMenu;
 import sys.gui.ImageExport;
 import sys.gui.StandardMenu;
 import sys.io.FileUtils;
@@ -218,19 +217,19 @@ public class TagMenu extends StandardMenu {
       }
       jMenu.addSeparator();
       // ---
-      for (int zoom = 14; 9 <= zoom; --zoom) {
-        final int global_staff_size = zoom;
-        JMenuItem jMenuItem = new JMenuItem("Lilypond screen pages (zoom=" + global_staff_size + ")", EncodingIcon.MAP.get(Encoding.LILYPOND_PDF));
-        if (manager.getInteger("LilypondScreenPagesZoom", 0) == zoom)
-          jMenuItem.setBackground(EnumMenu.ACTIVE_ITEM);
-        jMenuItem.setToolTipText("produces 1280x720 png's, process runs in background");
-        jMenuItem.addActionListener(actionEvent -> {
-          new Thread(() -> Exports.lilypond1280x720(tagModel, global_staff_size)).start();
-          manager.setProperty("LilypondScreenPagesZoom", global_staff_size);
-          manager.manifest();
-        });
-        jMenu.add(jMenuItem);
-      }
+      // for (int zoom = 14; 9 <= zoom; --zoom) {
+      // final int global_staff_size = zoom;
+      // JMenuItem jMenuItem = new JMenuItem("Lilypond screen pages (zoom=" + global_staff_size + ")", EncodingIcon.MAP.get(Encoding.LILYPOND_PDF));
+      // if (manager.getInteger("LilypondScreenPagesZoom", 0) == zoom)
+      // jMenuItem.setBackground(EnumMenu.ACTIVE_ITEM);
+      // jMenuItem.setToolTipText("produces 1280x720 png's, process runs in background");
+      // jMenuItem.addActionListener(actionEvent -> {
+      // new Thread(() -> Exports.lilypond1280x720(tagModel, global_staff_size)).start();
+      // manager.setProperty("LilypondScreenPagesZoom", global_staff_size);
+      // manager.manifest();
+      // });
+      // jMenu.add(jMenuItem);
+      // }
       // myJMenu.addSeparator();
       // ---
       jPopupMenu.add(jMenu);

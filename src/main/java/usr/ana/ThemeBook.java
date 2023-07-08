@@ -38,7 +38,7 @@ class ThemeBook extends Overview {
 
   public ThemeBook(File myFile, String title, KeyMode myKeyMode, boolean normalize) {
     this.myFile = myFile;
-    LilypondHeader myLilypondHeader = new LilypondHeader();
+    LilypondHeader myLilypondHeader = new LilypondHeader(null); // FIXME TPF
     myLilypondHeader.title = title;
     myLilypondWriter = new LilypondWriter(myLilypondHeader);
     this.keyMode = myKeyMode;

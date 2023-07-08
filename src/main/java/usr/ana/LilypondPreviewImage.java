@@ -3,8 +3,6 @@ package usr.ana;
 
 import java.io.File;
 
-import ch.alpine.tensor.Scalar;
-import eng.enc.ly.LilypondFormat;
 import eng.enc.ly.LilypondParam;
 import eng.scr.Score;
 import tpf.cfg.GlobalSwitch;
@@ -21,13 +19,7 @@ class LilypondPreviewImage {
 
   public LilypondPreviewImage(String myTitle, Score myScore, LilypondParam exportOptions) throws Exception {
     File myDirectory = LocalStatic.dumpOf(getClass());
-    final File myFile;
-    {
-      Scalar bpm = myScore.bpm;
-      myScore.bpm = null;
-      myFile = LilypondFormat.putFile(new File(myDirectory, myTitle), myScore, exportOptions);
-      myScore.bpm = bpm;
-    }
+    File myFile = null; // LilypondFormat.putFile(new File(myDirectory, myTitle), myScore, exportOptions);
     Lilypond myLilypond = new Lilypond(myFile);
     myLilypond.png = true;
     myLilypond.preview = true;
