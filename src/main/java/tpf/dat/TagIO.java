@@ -8,7 +8,7 @@ import java.util.function.Function;
 import ch.alpine.tensor.ext.Cache;
 import ch.alpine.tensor.ext.Serialization;
 import eng.enc.Encoding;
-import eng.enc.ImportFileFilter;
+import eng.enc.Encodings;
 import eng.enc.ScoreIO;
 import eng.scr.Score;
 import tpf.cfg.GlobalSwitch;
@@ -35,7 +35,7 @@ public enum TagIO {
   }
 
   public static List<Score> reads(File file) {
-    Encoding encoding = ImportFileFilter.getEncoding(file);
+    Encoding encoding = Encodings.INSTANCE.getEncoding(file).filter(Encoding::isImportable).orElseThrow();
     if (encoding.equals(Encoding.MUSIC_XML) || encoding.equals(Encoding.MUSIC_XML))
       return null;
     return List.of(_read(encoding, file));

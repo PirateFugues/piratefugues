@@ -21,7 +21,6 @@ import eng.scr.Score;
 import eng.seq.MidiCompiler;
 import mid.Midi;
 import mid.put.rmi.RuntimeMidiPut;
-import sys.gui.WindowAncestor;
 import tpf.gui.ComponentFactory;
 import tpf.gui.DecorativePanel;
 import tpf.mid.cho.ChordScore;
@@ -36,7 +35,6 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
     JPanel jPanel = DecorativePanel.create(new GridLayout(rows, 1));
     {
       JToolBar jToolBar = ComponentFactory.createJToolBar();
-      WindowAncestor.movesBy(jToolBar);
       jToolBar.setOpaque(false);
       jToolBar.add(ComponentFactory.createJLabel("Chords", "icon.hrp.png", "polyphony for chord playback", 70));
       SpinnerLabel<Integer> spinnerLabelOrder = SpinnerLabel.of(0, 1, 2, 3, 4);

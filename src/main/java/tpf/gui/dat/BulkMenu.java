@@ -98,11 +98,12 @@ public class BulkMenu {
     {
       JMenu jMenu = new JMenu("export all");
       jMenu.setIcon(ComponentFactory.getIcon("icon.dcu.gif")); // icon.rgo.png
-      for (Encoding encoding : Encoding.EXPORTABLE) {
-        JMenuItem jMenuItem = new JMenuItem("to " + encoding, EncodingIcon.MAP.get(encoding));
-        jMenuItem.addActionListener(myActionEvent -> bulkExportAction(encoding));
-        jMenu.add(jMenuItem);
-      }
+      for (Encoding encoding : Encoding.values())
+        if (encoding.isExportable()) {
+          JMenuItem jMenuItem = new JMenuItem("to " + encoding, EncodingIcon.MAP.get(encoding));
+          jMenuItem.addActionListener(myActionEvent -> bulkExportAction(encoding));
+          jMenu.add(jMenuItem);
+        }
       jPopupMenu.add(jMenu);
     }
     {

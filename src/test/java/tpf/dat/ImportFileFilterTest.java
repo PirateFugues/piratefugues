@@ -8,14 +8,15 @@ import org.junit.jupiter.api.Test;
 
 import ch.alpine.tensor.ext.HomeDirectory;
 import eng.enc.Encoding;
+import eng.enc.Encodings;
 import eng.enc.ImportFileFilter;
 
 class ImportFileFilterTest {
   private static final EnumMap<Encoding, Integer> MAP = new EnumMap<>(Encoding.class);
 
   private static void visit(File file) {
-    if (ImportFileFilter.static_accept(file)) {
-      Encoding encoding = ImportFileFilter.getEncoding(file);
+    if (new ImportFileFilter().accept(file)) {
+      Encoding encoding = Encodings.INSTANCE.getEncoding(file).orElseThrow();
       MAP.put(encoding, MAP.containsKey(encoding) ? MAP.get(encoding) + 1 : 1);
     } else //
     if (file.isDirectory())

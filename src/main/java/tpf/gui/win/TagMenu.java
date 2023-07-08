@@ -97,17 +97,18 @@ public class TagMenu extends StandardMenu {
     {
       JMenu jMenu = new JMenu("export score");
       jMenu.setIcon(ComponentFactory.getIcon("icon.dcu.gif")); // icon.rgo.png
-      for (Encoding encoding : Encoding.EXPORTABLE) {
-        JMenuItem jMenuItem = new JMenuItem("to " + encoding, EncodingIcon.MAP.get(encoding));
-        jMenuItem.setToolTipText("directory " + Exports.getFormatFile(encoding, ""));
-        jMenuItem.addActionListener(myActionEvent -> new Thread(() -> {
-          if (GlobalSwitch.GLOBAL.hideExportGui)
-            Exports.withoutUi(encoding, tagModel.myScore, tagModel.sourceTag);
-          else
-            Exports.withUi(encoding, tagModel);
-        }).start());
-        jMenu.add(jMenuItem);
-      }
+      for (Encoding encoding : Encoding.values())
+        if (encoding.isExportable()) {
+          JMenuItem jMenuItem = new JMenuItem("to " + encoding, EncodingIcon.MAP.get(encoding));
+          jMenuItem.setToolTipText("directory " + Exports.getFormatFile(encoding, ""));
+          jMenuItem.addActionListener(myActionEvent -> new Thread(() -> {
+            if (GlobalSwitch.GLOBAL.hideExportGui)
+              Exports.withoutUi(encoding, tagModel.myScore, tagModel.sourceTag);
+            else
+              Exports.withUi(encoding, tagModel);
+          }).start());
+          jMenu.add(jMenuItem);
+        }
       jPopupMenu.add(jMenu);
     }
     {

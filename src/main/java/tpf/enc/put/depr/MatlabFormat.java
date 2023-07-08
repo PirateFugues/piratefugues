@@ -9,15 +9,16 @@ import eng.Note;
 import eng.Pitch;
 import eng.ScoreArray;
 import eng.ScoreEntry;
-import eng.enc.api.AbstractFormat;
 import eng.enc.api.DiatonicPrecision;
 import eng.enc.api.ExportOptions;
+import eng.enc.api.ExportScoreFormat;
 import eng.scr.Score;
 import eng.utl.ScoreOps;
 import sys.Filename;
 import sys.mat.IntRange;
 
-class MatlabFormat extends AbstractFormat implements DiatonicPrecision {
+class MatlabFormat implements ExportScoreFormat, //
+    DiatonicPrecision {
   @Override
   public void put(File file, Score score, ExportOptions exportOptions) throws Exception {
     file.getParentFile().mkdir();

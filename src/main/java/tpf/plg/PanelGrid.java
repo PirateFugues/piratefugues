@@ -7,7 +7,6 @@ import java.awt.GridLayout;
 
 import javax.swing.JPanel;
 
-import sys.gui.WindowAncestor;
 import tpf.gui.row.AbstractRow;
 
 public abstract class PanelGrid extends AbstractRow {
@@ -30,8 +29,6 @@ public abstract class PanelGrid extends AbstractRow {
     jPanelGrid.setOpaque(false);
     jComponent.setLayout(new BorderLayout());
     jComponent.add("Center", jPanelGrid);
-    // ---
-    WindowAncestor.movesBy(jComponent);
   }
 
   protected JPanel addPanel() {

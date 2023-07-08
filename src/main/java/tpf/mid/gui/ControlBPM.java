@@ -25,10 +25,8 @@ import javax.swing.SwingConstants;
 import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.awt.LazyMouseListener;
 import ch.alpine.bridge.lang.SI;
-import ch.alpine.tensor.RationalScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
-import ch.alpine.tensor.sca.Round;
 import eng.scr.Score;
 import eng.utl.TpfStatics;
 import mid.put.rmi.RuntimeMidiPut;
@@ -37,9 +35,10 @@ import tpf.dat.TempoDatabase;
 import tpf.gui.ComponentFactory;
 
 public abstract class ControlBPM {
-  private static final int RES = 10;
+  private static final int MIN = 20;
+  private static final int MAX = 240;
   public final JPanel jPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 3, 0));
-  private final JSlider jSlider = new JSlider(SwingConstants.HORIZONTAL, 20 * RES, 240 * RES, 100 * RES);
+  private final JSlider jSlider = new JSlider(SwingConstants.HORIZONTAL, MIN, MAX, 100);
   /** only visible when slider is dragged */
   private final JLabel jLabel = new JLabel("", ComponentFactory.getIcon("icon.wth.png"), SwingConstants.LEFT); // icon.met.png
   boolean alwaysVisible = false;
@@ -50,15 +49,15 @@ public abstract class ControlBPM {
     List<Integer> list = new LinkedList<>();
     list.add(20);
     list.add(60);
-    for (int myInt = 40; myInt <= 240; myInt += 40)
+    for (int myInt = 40; myInt <= MAX; myInt += 40)
       list.add(myInt);
     for (int myInt : list) {
       JLabel jLabel = new JLabel("" + myInt);
       jLabel.setFont(new Font("Courier", Font.PLAIN, 10));
-      hashtable.put(myInt * RES, jLabel);
+      hashtable.put(myInt, jLabel);
     }
     jSlider.setLabelTable(hashtable);
-    jSlider.setPreferredSize(new Dimension(220, 27));
+    jSlider.setPreferredSize(new Dimension(280, 27));
     jSlider.setPaintLabels(true);
     jSlider.setToolTipText("quarters per minute");
     jSlider.setOpaque(false);
@@ -115,14 +114,14 @@ public abstract class ControlBPM {
     }
     jPanel.add(jSlider);
     jLabel.setFont(new Font(Font.DIALOG, Font.PLAIN, 11));
-    jLabel.setPreferredSize(new Dimension(110, 27));
+    jLabel.setPreferredSize(new Dimension(200, 27));
     jLabel.setVisible(alwaysVisible || false);
     jPanel.add(jLabel);
   }
 
   private void updateString() {
     final Scalar bpm = getBPM();
-    String string = "\u2669=" + bpm.map(Round._1);
+    String string = "\u2669=" + bpm;
     Score score = getScore();
     if (score != null)
       string += " " + TpfStatics.friendlyTime(score.seconds());
@@ -140,13 +139,13 @@ public abstract class ControlBPM {
     updateString();
   }
 
-  public void setBPM(Scalar myFloat) {
-    jSlider.setValue(Math.round(SI.PER_MINUTE.floatValue(myFloat) * RES));
+  public void setBPM(Scalar bpm) {
+    jSlider.setValue(SI.PER_MINUTE.intValue(bpm));
     updateString();
   }
 
   public Scalar getBPM() {
-    return SI.PER_MINUTE.quantity(RationalScalar.of(jSlider.getValue(), RES));
+    return SI.PER_MINUTE.quantity(jSlider.getValue());
   }
 
   /** @return Score to update bpm and display duration */

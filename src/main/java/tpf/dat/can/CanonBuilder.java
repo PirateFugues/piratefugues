@@ -1,6 +1,8 @@
 // code by jph
 package tpf.dat.can;
 
+import java.util.stream.Stream;
+
 import eng.enc.Encoding;
 import tpf.cfg.TpfLocal;
 import tpf.dat.Composer;
@@ -33,7 +35,7 @@ public enum CanonBuilder {
   }
 
   public static void manifestAll() {
-    Encoding.IMPORTABLE.forEach(CanonBuilder::anyWith);
+    Stream.of(Encoding.values()).filter(Encoding::isImportable).forEach(CanonBuilder::anyWith);
     // ---
     for (Composer composer : TpfLocal.INSTANCE.composers.allValues())
       if (canon_threshold <= composer.getList().size())

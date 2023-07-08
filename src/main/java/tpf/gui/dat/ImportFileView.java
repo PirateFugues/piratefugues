@@ -2,31 +2,32 @@
 package tpf.gui.dat;
 
 import java.io.File;
+import java.util.Optional;
 
 import javax.swing.Icon;
 import javax.swing.filechooser.FileView;
 
-import eng.enc.ImportFileFilter;
+import eng.enc.Encoding;
+import eng.enc.Encodings;
 
 public class ImportFileView extends FileView {
   @Override
   public Icon getIcon(File file) {
-    if (ImportFileFilter.static_accept(file))
-      return EncodingIcon.MAP.get(ImportFileFilter.getEncoding(file));
+    Optional<Encoding> optional = Encodings.INSTANCE.getEncoding(file);
+    if (optional.isPresent())
+      return EncodingIcon.MAP.get(optional.orElseThrow());
     return super.getIcon(file);
   }
 
-  // @Override
-  // public String getDescription(File myFile) {
-  // return super.getDescription(myFile);
-  // }
   @Override
   public String getTypeDescription(File file) {
-    return ImportFileFilter.static_accept(file) ? ImportFileFilter.getEncoding(file) + " format" : super.getTypeDescription(file);
+    Optional<Encoding> optional = Encodings.INSTANCE.getEncoding(file);
+    return optional.isPresent() ? optional.orElseThrow() + " format" : super.getTypeDescription(file);
   }
 
   @Override
   public Boolean isTraversable(File file) {
-    return !ImportFileFilter.static_accept(file);
+    Optional<Encoding> optional = Encodings.INSTANCE.getEncoding(file);
+    return optional.isEmpty();
   }
 }

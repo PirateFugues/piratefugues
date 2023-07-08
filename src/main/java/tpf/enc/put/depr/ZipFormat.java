@@ -7,9 +7,9 @@ import javax.sound.midi.Sequence;
 
 import ch.alpine.bridge.io.ZipDirectory;
 import eng.enc.Encoding;
-import eng.enc.api.AbstractFormat;
 import eng.enc.api.DiatonicPrecision;
 import eng.enc.api.ExportOptions;
+import eng.enc.api.ExportScoreFormat;
 import eng.scr.Score;
 import eng.seq.MidiSequence;
 import eng.seq.PostponedSequence;
@@ -21,7 +21,8 @@ import tpf.mid.cho.ChordScoreEmit;
 import tpf.mid.vst.VirtualStudios;
 import usr.dat.MuellerFiltration;
 
-public class ZipFormat extends AbstractFormat implements DiatonicPrecision {
+public class ZipFormat implements ExportScoreFormat, //
+    DiatonicPrecision {
   private static final boolean compress = true;
   private static final int max_count = 50;
   private static final int velocity = 64;

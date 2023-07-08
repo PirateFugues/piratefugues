@@ -7,6 +7,7 @@ import java.awt.Dimension;
 import java.awt.Rectangle;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.io.File;
 
 import javax.swing.DefaultListModel;
 import javax.swing.JDialog;
@@ -20,7 +21,7 @@ import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingConstants;
 import javax.swing.WindowConstants;
 
-import sys.gui.WindowAncestor;
+import ch.alpine.bridge.awt.WindowBounds;
 import tmp.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
@@ -48,7 +49,6 @@ abstract class AbstractTagFilterDialog {
     jDialog = new JDialog(null, Dialog.ModalityType.APPLICATION_MODAL);
     jDialog.setTitle(default_title);
     jDialog.setIconImage(ComponentFactory.getIcon("icon32/tagfinder.png").getImage());
-    jDialog.setResizable(false);
     jDialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     jDialog.setContentPane(container);
     // ---
@@ -60,7 +60,6 @@ abstract class AbstractTagFilterDialog {
     {
       jDialog.setContentPane(container);
       JLabel jLabel = new JLabel(ComponentFactory.getIcon("cover/library.jpg"));
-      WindowAncestor.movesBy(jLabel);
       container.add("East", jLabel);
     }
     jList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
@@ -91,13 +90,10 @@ abstract class AbstractTagFilterDialog {
       jLabel.setPreferredSize(new Dimension(400, 28));
       // myJLabel.setBackground(Color.white);
       // myJLabel.setOpaque(false);
-      WindowAncestor.movesBy(jLabel);
       container.add("South", jLabel);
     }
-    jDialog.setBounds( //
-        manager.getInteger("Bounds.x", 300), //
-        manager.getInteger("Bounds.y", 300), //
-        600, 404);
+    File file = LocalStatic.resourceLocator().properties(getClass());
+    WindowBounds.persistent(jDialog, file);
   }
 
   public final String getFilterText() {

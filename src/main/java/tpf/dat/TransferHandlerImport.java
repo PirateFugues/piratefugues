@@ -12,7 +12,8 @@ import java.util.Optional;
 import javax.swing.JOptionPane;
 import javax.swing.TransferHandler;
 
-import eng.enc.ImportFileFilter;
+import eng.enc.Encoding;
+import eng.enc.Encodings;
 import eng.scr.Score;
 import tpf.HcSvntDracones;
 import tpf.eng.mod.TagModel;
@@ -22,7 +23,8 @@ import tpf.prj.bas.Condition;
 /** for drag and drop operation */
 public class TransferHandlerImport extends TransferHandler {
   static boolean isValid(List<File> list) {
-    return list.size() == 1 && ImportFileFilter.static_accept(list.get(0));
+    return list.size() == 1 //
+        && Encodings.INSTANCE.getEncoding(list.get(0)).filter(Encoding::isImportable).isPresent();
   }
 
   private static void errorMessage() {

@@ -6,7 +6,6 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics2D;
 
-import sys.gui.WindowAncestor;
 import tpf.gui.row.AbstractRow;
 
 public class TitleRow extends AbstractRow {
@@ -22,7 +21,6 @@ public class TitleRow extends AbstractRow {
   public TitleRow(String string, String toolTipText) {
     this.string = string;
     jComponent.setToolTipText(toolTipText);
-    WindowAncestor.movesBy(jComponent);
   }
 
   @Override

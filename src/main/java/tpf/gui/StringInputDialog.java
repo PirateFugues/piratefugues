@@ -25,11 +25,12 @@ import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.awt.ScreenRectangles;
+import ch.alpine.bridge.awt.WindowBounds;
 import sys.dat.CharsetGerman;
-import sys.gui.WindowAncestor;
 import tmp.Manager;
 import tpf.cfg.LocalStatic;
 
+// FIXME TPF location on screen does not work
 public abstract class StringInputDialog {
   // ObjProp: window bounds
   private final Manager manager = LocalStatic.getUserManager(getClass());
@@ -50,6 +51,7 @@ public abstract class StringInputDialog {
 
   private StringInputDialog(final JDialog jDialog, boolean transparent) {
     this.jDialog = jDialog;
+    WindowBounds.persistent(jDialog, LocalStatic.resourceLocator().properties(getClass()));
     jDialog.setLocationByPlatform(false);
     this.transparent = transparent;
     Container container = jDialog.getContentPane();
@@ -60,7 +62,6 @@ public abstract class StringInputDialog {
       jPanel.add(jLabel);
     {
       JToolBar jToolBar = ComponentFactory.createJToolBar();
-      WindowAncestor.movesBy(jToolBar);
       jToolBar.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 0));
       for (char chr : new char[] { //
           // small German
@@ -131,10 +132,10 @@ public abstract class StringInputDialog {
         textPerformed(jTextField.getText());
       }
     });
-    jDialog.setBounds( //
-        manager.getInteger("Bounds.x", 400), //
-        manager.getInteger("Bounds.y", 400), //
-        300, 1 * 28 + 18 + 32);
+    // jDialog.setBounds( //
+    // manager.getInteger("Bounds.x", 400), //
+    // manager.getInteger("Bounds.y", 400), //
+    // 300, 1 * 28 + 18 + 32);
     if (transparent)
       try {
         // AWTUtilities.setWindowOpaque(jDialog, false);

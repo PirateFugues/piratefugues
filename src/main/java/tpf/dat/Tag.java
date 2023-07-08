@@ -7,7 +7,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import eng.enc.Encoding;
-import eng.enc.ImportFileFilter;
+import eng.enc.Encodings;
 import sys.Filename;
 
 /** Tag stores musedata type and file name. Tag uniquely identifies a score in the database. */
@@ -74,7 +74,7 @@ public class Tag implements Comparable<Tag> {
   }
 
   public Encoding getEncoding() {
-    return ImportFileFilter.getEncoding(file);
+    return Encodings.INSTANCE.getEncoding(file).orElseThrow();
   }
 
   @Override

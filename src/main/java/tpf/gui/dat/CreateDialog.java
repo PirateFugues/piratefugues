@@ -25,7 +25,6 @@ import ch.alpine.bridge.awt.WindowBounds;
 import ch.alpine.bridge.swing.SpinnerLabel;
 import eng.scr.Score;
 import sys.DesktopHelper;
-import sys.gui.WindowAncestor;
 import tmp.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
@@ -136,7 +135,6 @@ public class CreateDialog {
       jPanel.setOpaque(false);
       {
         JToolBar jToolBar = ComponentFactory.createJToolBar();
-        WindowAncestor.movesBy(jToolBar);
         jToolBar.setOpaque(false);
         jLabel.setEnabled(false);
         jLabel.setHorizontalAlignment(SwingConstants.LEFT);
@@ -146,7 +144,6 @@ public class CreateDialog {
       }
       {
         JToolBar jToolBar = ComponentFactory.createJToolBar();
-        WindowAncestor.movesBy(jToolBar);
         jToolBar.setOpaque(false);
         jToolBar.setLayout(new FlowLayout(FlowLayout.RIGHT, 3, 0));
         jButton = new JButton("create", ComponentFactory.getIcon("icon.ok-.png"));

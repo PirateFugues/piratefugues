@@ -7,7 +7,7 @@ import javax.swing.JOptionPane;
 
 import ch.alpine.bridge.lang.FriendlyFormat;
 import eng.enc.Encoding;
-import eng.enc.ImportFileFilter;
+import eng.enc.Encodings;
 import eng.enc.ScoreIO;
 import eng.scr.Score;
 import eng.seq.MidiListings;
@@ -18,7 +18,7 @@ public abstract class TagImportDialog extends ImportDialog {
   @Override
   public final void openFileAction(File file) {
     try {
-      Encoding encoding = ImportFileFilter.getEncoding(file);
+      Encoding encoding = Encodings.INSTANCE.getEncoding(file).filter(Encoding::isImportable).orElseThrow();
       if (encoding.equals(Encoding.MIDI))
         MidiListings.defaultExportHtml(file);
       // ---

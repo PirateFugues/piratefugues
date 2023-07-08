@@ -35,7 +35,6 @@ import ch.alpine.bridge.swing.SpinnerLabel;
 import eng.enc.ly.LilypondWriter;
 import eng.scr.Score;
 import mid.put.rmi.RuntimeMidiPut;
-import sys.gui.WindowAncestor;
 import tmp.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.dat.TagIO;
@@ -209,7 +208,6 @@ public class MatchDialog {
       jLabel.setPreferredSize(new Dimension(400, 28));
       // jLabel.setBackground(Color.WHITE);
       jLabel.setOpaque(true);
-      WindowAncestor.movesBy(jLabel);
       jPanel.add("North", jLabel);
     }
     jPanel.add("Center", abstractFrame.getAbstractPlugin().jScrollPane); // required for correct scroll bar behavior

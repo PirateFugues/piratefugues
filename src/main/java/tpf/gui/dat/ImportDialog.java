@@ -5,11 +5,14 @@ import java.awt.Dimension;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.io.File;
+import java.util.Optional;
 
 import javax.swing.JComponent;
 import javax.swing.JFileChooser;
 import javax.swing.JTextArea;
 
+import eng.enc.Encoding;
+import eng.enc.Encodings;
 import eng.enc.ImportFileFilter;
 import eng.enc.ScoreIO;
 import eng.scr.Score;
@@ -65,7 +68,8 @@ abstract class ImportDialog implements PropertyChangeListener {
     // System.out.println(myString);
     if (string.equals(JFileChooser.SELECTED_FILE_CHANGED_PROPERTY)) {
       File file = (File) myPropertyChangeEvent.getNewValue();
-      if (ImportFileFilter.static_accept(file))
+      Optional<Encoding> optional = Encodings.INSTANCE.getEncoding(file).filter(Encoding::isImportable);
+      if (optional.isPresent())
         new Thread(new Runnable() {
           @Override
           public void run() {
