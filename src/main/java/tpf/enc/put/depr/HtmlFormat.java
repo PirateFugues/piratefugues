@@ -9,7 +9,6 @@ import java.io.File;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import eng.Voice;
-import eng.enc.api.ExportOptions;
 import eng.enc.api.ExportScoreFormat;
 import eng.scr.Score;
 import sys.gui.ImageExport;
@@ -21,7 +20,7 @@ import tpf.plg.Plugin;
 
 public class HtmlFormat implements ExportScoreFormat {
   @Override
-  public void put(File file, Score score, ExportOptions exportOptions) throws Exception {
+  public void put(File file, Score score, Object object) throws Exception {
     file.mkdirs();
     int height = 100;
     {

@@ -10,7 +10,6 @@ import eng.Pitch;
 import eng.ScoreArray;
 import eng.ScoreEntry;
 import eng.enc.api.DiatonicPrecision;
-import eng.enc.api.ExportOptions;
 import eng.enc.api.ExportScoreFormat;
 import eng.scr.Score;
 import eng.utl.ScoreOps;
@@ -20,7 +19,7 @@ import sys.mat.IntRange;
 class MatlabFormat implements ExportScoreFormat, //
     DiatonicPrecision {
   @Override
-  public void put(File file, Score score, ExportOptions exportOptions) throws Exception {
+  public void put(File file, Score score, Object object) throws Exception {
     file.getParentFile().mkdir();
     Filename myFilename = new Filename(file);
     PrintStream printStream = new PrintStream(file);

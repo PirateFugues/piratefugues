@@ -6,8 +6,8 @@ import java.io.File;
 import javax.swing.JOptionPane;
 
 import ch.alpine.bridge.lang.FriendlyFormat;
-import eng.enc.api.ExportOptions;
 import eng.enc.ly.LilypondHeader;
+import eng.enc.ly.LilypondParam;
 import eng.enc.ly.LilypondScore;
 import eng.enc.ly.LilypondWriter;
 import eng.scr.Score;
@@ -37,7 +37,7 @@ import tpf.dat.TagIO;
           int min = Math.floorDiv(matchItem.ticksRange().min(), myInput.measure()) * myInput.measure();
           int max = Math.ceilDiv(matchItem.ticksRange().max(), myInput.measure()) * myInput.measure();
           Score score = ScoreOps.clonePart(myInput, min, max);
-          ExportOptions exportOptions = ExportOptions.natural(score);
+          LilypondParam exportOptions = new LilypondParam(score);
           lilypondWriter.append(new LilypondScore(score, exportOptions));
         }
         try {

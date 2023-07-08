@@ -14,8 +14,8 @@ import eng.KeyMode;
 import eng.Note;
 import eng.Torrent;
 import eng.Voice;
-import eng.enc.api.ExportOptions;
 import eng.enc.ly.LilypondHeader;
+import eng.enc.ly.LilypondParam;
 import eng.enc.ly.LilypondScore;
 import eng.enc.ly.LilypondWriter;
 import eng.scr.Score;
@@ -95,7 +95,7 @@ class ThemeBook extends Overview {
         // myScore.mySourceTag = null;
         Composer myComposer = TpfLocal.INSTANCE.composers.of(tag.musedata);
         score.title = score.title; // TODO TPF "myComposer.myInitials" + " "
-        ExportOptions myExportOptions = new ExportOptions(score);
+        LilypondParam myExportOptions = new LilypondParam(score);
         myExportOptions.lyric = true;
         myLilypondWriter.append(new LilypondScore(score, myExportOptions));
       }

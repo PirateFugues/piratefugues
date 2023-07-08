@@ -10,9 +10,10 @@ import java.util.List;
 import java.util.Set;
 
 import eng.Voice;
-import eng.enc.api.ExportOptions;
+import eng.enc.api.StaffPartition;
 import eng.enc.ly.LilypondConstants;
 import eng.enc.ly.LilypondHeader;
+import eng.enc.ly.LilypondParam;
 import eng.enc.ly.LilypondScore;
 import eng.enc.ly.LilypondWriter;
 import eng.scr.Score;
@@ -76,8 +77,8 @@ class HocBook {
     // myLilypondHeader.paper.add("system-system-spacing.padding = #3");
     LilypondWriter myLilypondWriter = new LilypondWriter(myLilypondHeader);
     for (Score score : myList.subList(0, Math.min(100, myList.size()))) {
-      ExportOptions myExportOptions = ExportOptions.natural(score);
-      myExportOptions.partition = ExportOptions.getClefPartition(score);
+      LilypondParam myExportOptions = new LilypondParam(score);
+      myExportOptions.partition = StaffPartition.getClefPartition(score);
       myLilypondWriter.pageBreak();
       LilypondScore myLilypondScore = new LilypondScore(score, myExportOptions);
       myLilypondScore.lyricsAboveStaff = true;

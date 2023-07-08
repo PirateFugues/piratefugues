@@ -4,8 +4,8 @@ package usr.ana;
 import java.io.File;
 
 import ch.alpine.tensor.Scalar;
-import eng.enc.api.ExportOptions;
 import eng.enc.ly.LilypondFormat;
+import eng.enc.ly.LilypondParam;
 import eng.scr.Score;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
@@ -19,7 +19,7 @@ import tpf.utl.ext.Lilypond;
 class LilypondPreviewImage {
   final File previewPng;
 
-  public LilypondPreviewImage(String myTitle, Score myScore, ExportOptions exportOptions) throws Exception {
+  public LilypondPreviewImage(String myTitle, Score myScore, LilypondParam exportOptions) throws Exception {
     File myDirectory = LocalStatic.dumpOf(getClass());
     final File myFile;
     {

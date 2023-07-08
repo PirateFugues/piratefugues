@@ -12,8 +12,8 @@ import javax.swing.ImageIcon;
 import ch.alpine.bridge.lang.FriendlyFormat;
 import eng.Voice;
 import eng.enc.Encoding;
-import eng.enc.api.ExportOptions;
-import eng.enc.mid.MidiFormat;
+import eng.enc.ScoreIO;
+import eng.enc.ly.LilypondParam;
 import eng.lyr.LyricsFormatter;
 import eng.scr.Score;
 import sys.mat.IntRange;
@@ -53,7 +53,7 @@ public class ResourceOverview extends OverviewHtml {
     appendln("<td>");
     try {
       File myFile = new File(myDataDirectory, tag.title + "." + Encoding.MIDI.extension());
-      MidiFormat.putFile(myFile, score, ExportOptions.natural(score));
+      ScoreIO.write(myFile, score);
       appendln("<a href='" + tag.musedata + "/" + myFile.getName() + "'>midi</a>");
     } catch (Exception exception) {
       exception.printStackTrace();
@@ -63,7 +63,7 @@ public class ResourceOverview extends OverviewHtml {
     if (count < 2)
       try {
         ++count;
-        LilypondPreviewImage myLilypondPreview = new LilypondPreviewImage(tag.title, score, ExportOptions.natural(score));
+        LilypondPreviewImage myLilypondPreview = new LilypondPreviewImage(tag.title, score, new LilypondParam(score));
         File myFile = myLilypondPreview.moveTo(myDataDirectory);
         // appendln(myDataDirectory.toString());
         appendln("<img src='" + tag.musedata + "/" + myFile.getName() + "'>");

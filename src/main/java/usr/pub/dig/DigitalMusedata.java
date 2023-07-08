@@ -17,7 +17,7 @@ import java.util.stream.Stream;
 import ch.alpine.bridge.io.HtmlUtf8;
 import eng.enc.Encoding;
 import eng.enc.ScoreIO;
-import eng.enc.api.ExportOptions;
+import eng.enc.ly.LilypondParam;
 import eng.scr.Score;
 import sys.dat.CharsetGerman;
 import tpf.dat.Musedata;
@@ -180,7 +180,7 @@ class DigitalMusedata {
     File myDir = new File(ROOT, "mxl");
     File myFile = new File(myDir, tag.title + ".mxl");
     if (!myFile.exists()) {
-      ScoreIO.write(Encoding.MUSIC_MXL, myDir, tag.title, score, ExportOptions.natural(score));
+      ScoreIO.write(Encoding.MUSIC_MXL, myDir, tag.title, score, new LilypondParam(score));
       System.out.println("mxl -> " + tag);
     }
   }

@@ -9,8 +9,9 @@ import ch.alpine.bridge.io.ZipDirectory;
 import eng.enc.Encoding;
 import eng.enc.ScoreIO;
 import eng.enc.api.DiatonicPrecision;
-import eng.enc.api.ExportOptions;
 import eng.enc.api.ExportScoreFormat;
+import eng.enc.api.StaffPartition;
+import eng.enc.ly.LilypondParam;
 import eng.scr.Score;
 import eng.seq.MidiSequence;
 import eng.seq.PostponedSequence;
@@ -40,24 +41,23 @@ public class ZipFormat implements ExportScoreFormat, //
   }
 
   @Override
-  public void put(final File file, Score score, final ExportOptions exportOptions) throws Exception {
+  public void put(final File file, Score score, Object object) throws Exception {
     final Filename filename = new Filename(file);
     File directory = filename.asDirectory();
     System.out.println("delete files in " + directory);
     DeleteDirectoryWrap.of(directory, 1, max_count);
     directory.mkdirs();
-    ScoreIO.write(Encoding.NATIVE, directory, filename.title(), score, exportOptions);
-    ScoreIO.write(Encoding.MIDI, directory, filename.title(), score, exportOptions);
+    ScoreIO.write(Encoding.NATIVE, directory, filename.title(), score, object);
+    ScoreIO.write(Encoding.MIDI, directory, filename.title(), score, object);
     {
       MidiSequence midiSequence = new PostponedSequence(score, score.voices);
-      midiSequence.setText(exportOptions.lyric);
+      // midiSequence.setText(exportOptions.lyric);
       Sequence sequence = MidiSequence.createFrom(midiSequence);
       Midi.write(sequence, new File(file.getParentFile(), filename.title() + "_recording.mid"));
     }
     { // export EnsembleSequence even if chords is empty
       Score myClone = ensembleCopy(score, score.voices(), velocity);
       MidiSequence midiSequence = new PostponedSequence(myClone, myClone.voices);
-      midiSequence.setText(exportOptions.lyric);
       Sequence sequence = MidiSequence.createFrom(midiSequence);
       Midi.write(sequence, new File(directory, filename.title() + "_playback.mid"));
     }
@@ -68,12 +68,11 @@ public class ZipFormat implements ExportScoreFormat, //
       MuellerFiltration.exportToMidi(myDirectorySub, filename.title(), score, false);
     }
     {
-      // TODO TPF something seems off here
-      ExportOptions myExportDefaults = new ExportOptions(score);
+      LilypondParam exportOptions = new LilypondParam(score);
       String partition = exportOptions.partition;
-      exportOptions.partition = ExportOptions.getStaffPartition(score);
+      exportOptions.partition = StaffPartition.getStaffPartition(score);
       ScoreIO.write(Encoding.LILYPOND_PDF, directory, filename.title(), score, exportOptions);
-      String myString = ExportOptions.getVoicePartition(score);
+      String myString = StaffPartition.getVoicePartition(score);
       if (!exportOptions.partition.equals(myString)) {
         exportOptions.partition = myString;
         ScoreIO.write(Encoding.LILYPOND_PDF, directory, filename.title() + "_voices", score, exportOptions);
@@ -87,7 +86,7 @@ public class ZipFormat implements ExportScoreFormat, //
         entry.delete();
       }
     }
-    ScoreIO.write(Encoding.MUSIC_MXL, directory, filename.title(), score, exportOptions);
+    ScoreIO.write(Encoding.MUSIC_MXL, directory, filename.title(), score, null);
     if (compress)
       try {
         ZipDirectory.of(directory, filename.withExtension("zip"));

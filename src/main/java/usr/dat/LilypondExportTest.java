@@ -3,9 +3,10 @@ package usr.dat;
 
 import java.io.File;
 
-import eng.enc.api.ExportOptions;
+import eng.enc.api.StaffPartition;
 import eng.enc.ly.LilypondConstants;
 import eng.enc.ly.LilypondHeader;
+import eng.enc.ly.LilypondParam;
 import eng.enc.ly.LilypondScore;
 import eng.enc.ly.LilypondWriter;
 import eng.scr.Score;
@@ -21,7 +22,7 @@ public class LilypondExportTest {
     Tag tag = Tag.from(Musedatas.of("Schemelli_PianoEdition"), "sch0499");
     Score score = TagIO.read(tag);
     {
-      ExportOptions myExportOptions = ExportOptions.natural(score);
+      LilypondParam myExportOptions = new LilypondParam(score);
       File myLyFile = new File( //
           "/media/datahaki/data/TPF_transient/export/Lilypond/review/review.ly");
       try {
@@ -32,7 +33,7 @@ public class LilypondExportTest {
         myLilypondHeader.paper.add(LilypondConstants.indentZero);
         myLilypondHeader.paper.add(LilypondConstants.system_system_spacing_padding(5));
         // myLilypondHeader.paper.add(LilypondConstants.annotate_spacing);
-        myExportOptions.partition = ExportOptions.getClefPartition(score);
+        myExportOptions.partition = StaffPartition.getClefPartition(score);
         // LilypondStatics.singleScore(myLyFile, myScore, myExportOptions, myLilypondHeader);
         LilypondWriter myLilypondWriter = new LilypondWriter(myLilypondHeader);
         {

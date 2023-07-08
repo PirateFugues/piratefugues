@@ -9,7 +9,7 @@ import org.junit.jupiter.api.io.TempDir;
 
 import eng.enc.Encoding;
 import eng.enc.ScoreIO;
-import eng.enc.api.ExportOptions;
+import eng.enc.ly.LilypondParam;
 import eng.scr.Score;
 
 class TagIOTest {
@@ -64,6 +64,6 @@ class TagIOTest {
     ScoreIO.write(new File(tempDir, "asd.nvm"), score);
     ScoreIO.write(new File(tempDir, "asd.mxl"), score);
     ScoreIO.write(new File(tempDir, "asd.mid"), score);
-    ScoreIO.write(Encoding.LILYPOND_PDF, tempDir, "title", score, new ExportOptions(score));
+    ScoreIO.write(Encoding.LILYPOND_PDF, tempDir, "title", score, new LilypondParam(score));
   }
 }

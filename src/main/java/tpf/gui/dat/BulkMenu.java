@@ -16,7 +16,7 @@ import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.lang.FriendlyFormat;
 import eng.enc.Encoding;
 import eng.enc.ScoreIO;
-import eng.enc.api.ExportOptions;
+import eng.enc.ly.LilypondParam;
 import eng.enc.ly.LilypondWriter;
 import eng.scr.Score;
 import tmp.Manager;
@@ -132,7 +132,7 @@ public class BulkMenu {
         "Title of book (" + total + " scores)", //
         manager.getString("LilypondBook.Title", ""));
     if (string != null) {
-      ExportOptions exportOptions = new ExportOptions(null);
+      LilypondParam exportOptions = new LilypondParam(null);
       // ExportOptionsDialog exportOptionsDialog = new ExportOptionsDialog( //
       // exportOptions, Encoding.LILYPOND.getExportParams(), "layout of scores in book");
       // if (exportOptionsDialog.accepted)
@@ -171,7 +171,7 @@ public class BulkMenu {
   }
 
   private void bulkExportAction(Encoding encoding) {
-    ExportOptions exportOptions = new ExportOptions(null);
+    LilypondParam exportOptions = new LilypondParam(null);
     boolean accepted = true;
     // if (encoding.usesExportOptions()) {
     // ExportOptionsDialog exportOptionsDialog = new ExportOptionsDialog(exportOptions, encoding.getExportParams(), "selected scores");
@@ -198,7 +198,7 @@ public class BulkMenu {
                 score.comment += ", " + string;
               }
             }
-            ExportOptions exportSpec = new ExportOptions(score);
+            LilypondParam exportSpec = new LilypondParam(score);
             // exportSpec.load(tag); // TODO
             exportOptions.partition = exportSpec.partition;
             ScoreIO.write(encoding, root, tag.title, score, exportOptions);

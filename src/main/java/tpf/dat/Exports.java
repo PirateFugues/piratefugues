@@ -21,9 +21,9 @@ import javax.sound.midi.Sequence;
 import eng.Voice;
 import eng.enc.Encoding;
 import eng.enc.ScoreIO;
-import eng.enc.api.ExportOptions;
 import eng.enc.ly.LilypondConstants;
 import eng.enc.ly.LilypondHeader;
+import eng.enc.ly.LilypondParam;
 import eng.enc.ly.LilypondScore;
 import eng.enc.ly.LilypondWriter;
 import eng.scr.Score;
@@ -63,7 +63,7 @@ public enum Exports {
   }
 
   public static boolean showExportOptionsDialog(TagModel tagModel) {
-    ExportOptions exportOptions = ExportOptions.natural(tagModel.myScore);
+    // ExportOptions exportOptions = ExportOptions.natural(tagModel.myScore);
     // exportOptions.load(tagModel.sourceTag);
     // ExportOptionsDialog exportOptionsDialog = new ExportOptionsDialog(exportOptions, set, tagModel.sourceTag.toString());
     boolean accepted = true;
@@ -74,7 +74,7 @@ public enum Exports {
   }
 
   public static File withoutUi(Encoding encoding, Score score, Tag sourceTag) {
-    ExportOptions exportOptions = ExportOptions.natural(score);
+    LilypondParam exportOptions = new LilypondParam(score);
     // if (encoding.usesExportOptions())
     // exportOptions.load(sourceTag);
     // ScoreIO.write(encoding, null, null, score, exportOptions)
@@ -88,8 +88,8 @@ public enum Exports {
 
   // TODO TPF extract to specialized class
   public static void lilypond1280x720(TagModel tagModel, int global_staff_size) {
-    final Encoding encoding = Encoding.LILYPOND_PDF;
-    ExportOptions exportOptions = ExportOptions.natural(tagModel.myScore);
+    // final Encoding encoding = Encoding.LILYPOND_PDF;
+    LilypondParam exportOptions = new LilypondParam(tagModel.myScore);
     boolean accepted = true;
     // if (encoding.usesExportOptions()) {
     // // exportOptions.load(tagModel.sourceTag);

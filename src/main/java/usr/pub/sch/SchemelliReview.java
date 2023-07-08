@@ -2,8 +2,8 @@ package usr.pub.sch;
 
 import java.io.File;
 
-import eng.enc.api.ExportOptions;
 import eng.enc.ly.LilypondHeader;
+import eng.enc.ly.LilypondParam;
 import eng.enc.ly.LilypondScore;
 import eng.enc.ly.LilypondWriter;
 import eng.scr.Score;
@@ -22,7 +22,7 @@ public class SchemelliReview {
     for (Tag tag : musedata.getTagList()) {
       System.out.println(tag);
       Score score = TagIO.read(tag);
-      ExportOptions myExportOptions = new ExportOptions(score);
+      LilypondParam myExportOptions = new LilypondParam(score);
       // myExportOptions.load(tag);
       myLilypondWriter.pageBreak();
       myLilypondWriter.append(new LilypondScore(score, myExportOptions));
