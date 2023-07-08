@@ -77,6 +77,10 @@ public class Tag implements Comparable<Tag> {
     return Encodings.INSTANCE.getEncoding(file).orElseThrow();
   }
 
+  public String title() {
+    return title;
+  }
+
   @Override
   public int compareTo(Tag tag) {
     final int cmp = musedata.compareTo(tag.musedata);
