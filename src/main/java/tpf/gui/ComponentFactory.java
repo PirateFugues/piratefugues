@@ -61,7 +61,7 @@ public enum ComponentFactory {
 
   public static JToggleButton createJToggleButton(String imageIcon, String selectedImageIcon, String toolTipText) {
     JToggleButton jToggleButton = new JToggleButton(getIcon(imageIcon));
-    FieldsEditorParam.GLOBAL.minHeight(jToggleButton);
+    FieldsEditorParam.GLOBAL.minExtension(jToggleButton);
     jToggleButton.setSelectedIcon(getIcon(selectedImageIcon));
     jToggleButton.setBorderPainted(false);
     jToggleButton.setToolTipText(toolTipText);

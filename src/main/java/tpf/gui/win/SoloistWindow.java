@@ -33,7 +33,6 @@ import tpf.dat.Tag;
 public class SoloistWindow implements LazyMouseListener {
   private static final int MARGIN_TOP = 32;
   private static final int MARGIN_TURN = 350;
-  
   // ---
   private final JFrame jFrame = new JFrame();
   private final SoloistParam soloistParam = new SoloistParam();
@@ -87,19 +86,10 @@ public class SoloistWindow implements LazyMouseListener {
     {
       editorPane = panelFieldsEditor.createJScrollPane();
       JPanel jPanel = new JPanel(new BorderLayout());
-      // {
-      // JButton jButton = new JButton("hide");
-      // jButton.setPreferredSize(new Dimension(80, 80));
-      // jPanel.add(BorderLayout.NORTH, jButton);
-      // jButton.addActionListener(a -> {
-      // showMenu = false;
-      // });
-      // }
       jPanel.add(BorderLayout.CENTER, editorPane);
-      // editorPane.setVisible(false);
       {
         JButton jButton = new JButton("exit");
-        jButton.setPreferredSize(new Dimension(80, 80));
+        FieldsEditorParam.GLOBAL.minExtension(jButton);
         jButton.addActionListener(l -> jFrame.dispose());
         jPanel.add(BorderLayout.SOUTH, jButton);
       }
@@ -114,16 +104,9 @@ public class SoloistWindow implements LazyMouseListener {
     jFrame.setUndecorated(true);
     WindowBounds.persistent(jFrame, LocalStatic.resourceLocator().properties(getClass()));
     jFrame.setSize(new Dimension(1920, 1080 - MARGIN_TOP));
+    jFrame.setUndecorated(true);
     jFrame.setVisible(true);
-  }
-
-  public static void main(String[] args) {
-    LookAndFeels.DARK.updateComponentTreeUI();
-    FieldsEditorParam.GLOBAL.textFieldFont = new Font(Font.DIALOG, Font.PLAIN, 28);
-    FieldsEditorParam.GLOBAL.textFieldFont_override = true;
-    FieldsEditorParam.GLOBAL.componentMinHeight_override = true;
-    FieldsEditorParam.GLOBAL.componentMinHeight = 50;
-    new SoloistWindow();
+    jFrame.setVisible(true);
   }
 
   @Override
@@ -147,5 +130,14 @@ public class SoloistWindow implements LazyMouseListener {
         // System.out.println(point.x);
         showMenu = true;
     }
+  }
+
+  public static void main(String[] args) {
+    LookAndFeels.DARK.updateComponentTreeUI();
+    FieldsEditorParam.GLOBAL.textFieldFont = new Font(Font.DIALOG, Font.PLAIN, 28);
+    FieldsEditorParam.GLOBAL.textFieldFont_override = true;
+    FieldsEditorParam.GLOBAL.componentMinExtension_override = true;
+    FieldsEditorParam.GLOBAL.componentMinExtension = 50;
+    new SoloistWindow();
   }
 }

@@ -15,7 +15,7 @@ public class VersionPlugin extends PlainPlugin {
   public void design(JToolBar jToolBar) {
     if (scoreModel instanceof GitTagModel gitTagModel) {
       JToggleButton jToggleButton = ComponentFactory.createJToggleButton("icon.ste.png", "auto-save tower insertions"); // icon.tre.gif
-      FieldsEditorParam.GLOBAL.minHeight(jToggleButton);
+      FieldsEditorParam.GLOBAL.minExtension(jToggleButton);
       jToggleButton.setSelected(gitTagModel.saveTowerActions);
       jToggleButton.addActionListener(myActionEvent -> gitTagModel.saveTowerActions = jToggleButton.isSelected());
       jToolBar.add(jToggleButton);
