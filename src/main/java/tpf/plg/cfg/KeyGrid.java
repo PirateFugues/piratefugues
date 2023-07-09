@@ -18,6 +18,8 @@ import ch.alpine.bridge.swing.SpinnerLabel;
 import ch.alpine.bridge.swing.SpinnerListener;
 import eng.KeyMode;
 import eng.KeySignature;
+import eng.Natur;
+import eng.Naturs;
 import eng.Note;
 import eng.ScoreEntry;
 import eng.Tone;
@@ -123,7 +125,7 @@ class KeyGrid extends PanelGrid {
         jButton.addActionListener(actionEvent -> {
           int pitch_delta = spinnerTranspose.getValue();
           Score score = scoreModel.myScore;
-          KeySignature keySignature = KeySignature.fromTonic(score.keySignature.tonic() + pitch_delta);
+          KeySignature keySignature = Naturs.keySignature(Natur.fromPitch(score.keySignature.tonic() + pitch_delta));
           ScoreTranspose transpose = new ScoreTranspose(keySignature, pitch_delta);
           transpose.scoreInstance(score);
           spinnerTranspose.setValue(0);

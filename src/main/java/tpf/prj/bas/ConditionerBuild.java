@@ -7,8 +7,8 @@ import java.util.List;
 import java.util.Set;
 
 import eng.KeyMode;
-import eng.KeySignature;
 import eng.Natur;
+import eng.Naturs;
 import eng.prj.bol.ScoreImages;
 import eng.scr.Score;
 import eng.utl.ScoreOps;
@@ -71,7 +71,7 @@ public class ConditionerBuild extends BaseMusedataVisitor {
         final int pitch_delta = IntegerMath.findMin(natur - score.keySignature.tonic(), 12, -6 - delta_sum);
         // ---
         // FIXME TPF THIS IS IMPORTANT
-        ScoreTranspose transposeFinal = new ScoreTranspose(KeySignature.fromTonic(pitch_delta), pitch_delta);
+        ScoreTranspose transposeFinal = new ScoreTranspose(Naturs.keySignature(Natur.fromPitch(pitch_delta)), pitch_delta);
         transposeFinal.scoreInstance(score);
         delta_sum += pitch_delta;
         if (!(-6 <= delta_sum && delta_sum < 6))

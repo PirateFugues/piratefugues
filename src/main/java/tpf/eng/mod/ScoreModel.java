@@ -173,7 +173,7 @@ public class ScoreModel {
   // ---
   /** determines if view is updated during playback */
   public volatile boolean auto_scroll;
-  public TheoryType theoryType = TheoryType.uniform;
+  public TheoryType theoryType = TheoryType.UNIFORM;
   // ---
   /** total time for editing */
   public DurationTracker durationTracker = new DurationTracker(5000);

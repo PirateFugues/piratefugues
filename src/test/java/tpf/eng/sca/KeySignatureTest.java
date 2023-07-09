@@ -2,10 +2,14 @@
 package tpf.eng.sca;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
+import eng.HeptatonicScale;
 import eng.KeySignature;
+import eng.Natur;
+import eng.Naturs;
 
 class KeySignatureTest {
   @Test
@@ -23,17 +27,38 @@ class KeySignatureTest {
 
   @Test
   void testTonic() {
-    assertEquals(KeySignature.fromTonic(-1), KeySignature.B);
-    assertEquals(KeySignature.fromTonic(0), KeySignature.C);
-    assertEquals(KeySignature.fromTonic(1), KeySignature.Db);
-    assertEquals(KeySignature.fromTonic(2), KeySignature.D);
+    assertEquals(Naturs.keySignature(Natur.B), KeySignature.B);
+    assertEquals(Naturs.keySignature(Natur.C), KeySignature.C);
+    assertEquals(Naturs.keySignature(Natur.CD), KeySignature.Db);
+    assertEquals(Naturs.keySignature(Natur.D), KeySignature.D);
   }
 
   @Test
-  void testTonics() {
-    for (int tonic = -6; tonic < 6; ++tonic) {
-      KeySignature keySignature = KeySignature.fromTonic(tonic);
-      assertEquals(keySignature.tonic(), tonic);
-    }
+  void testAll() {
+    for (int type = -7; type <= 7; ++type)
+      KeySignature.fromType(type);
+    assertThrows(Exception.class, () -> KeySignature.fromType(-8));
+    assertThrows(Exception.class, () -> KeySignature.fromType(+8));
+  }
+
+  @Test
+  void testExtreme1() {
+    HeptatonicScale dS1 = KeySignature.Cb.diatonicScale();
+    HeptatonicScale dS2 = KeySignature.B.diatonicScale();
+    assertEquals(dS1.map().keySet(), dS2.map().keySet());
+  }
+
+  @Test
+  void testExtreme2() {
+    HeptatonicScale dS1 = KeySignature.Gb.diatonicScale();
+    HeptatonicScale dS2 = KeySignature.Fs.diatonicScale();
+    assertEquals(dS1.map().keySet(), dS2.map().keySet());
+  }
+
+  @Test
+  void testExtreme3() {
+    HeptatonicScale dS1 = KeySignature.Db.diatonicScale();
+    HeptatonicScale dS2 = KeySignature.Cs.diatonicScale();
+    assertEquals(dS1.map().keySet(), dS2.map().keySet());
   }
 }

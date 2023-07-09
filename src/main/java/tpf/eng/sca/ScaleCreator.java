@@ -5,8 +5,8 @@ import java.util.EnumMap;
 import java.util.Map;
 
 import eng.DiatoneAlter;
-import eng.KeySignature;
 import eng.Natur;
+import eng.Naturs;
 import eng.Scale;
 import eng.Tone;
 
@@ -25,7 +25,7 @@ class ScaleCreator {
    * @param tonic for transposition into scale in tonic
    * @return */
   public static Scale fromPitchList(int[] myInt, int tonic) {
-    Scale scale = KeySignature.fromTonic(tonic).dodecatonicScale(); // not tested
+    Scale scale = Naturs.keySignature(Natur.fromPitch(tonic)).dodecatonicScale(); // not tested
     ScaleCreator scaleCreator = new ScaleCreator();
     for (int pitch : myInt) {
       Tone tone = scale.getTone(pitch + tonic);

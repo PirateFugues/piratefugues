@@ -8,7 +8,6 @@ import java.util.Objects;
 
 import javax.imageio.ImageIO;
 
-import ch.alpine.bridge.ref.ann.FieldFuse;
 import ch.alpine.bridge.ref.ann.FieldSelectionCallback;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import tpf.dat.Musedata;
