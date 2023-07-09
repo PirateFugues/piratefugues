@@ -24,7 +24,7 @@ import ch.alpine.bridge.awt.LazyMouseListener;
 import ch.alpine.bridge.awt.WindowBounds;
 import ch.alpine.bridge.awt.WindowClosed;
 import ch.alpine.bridge.ref.FieldsEditorParam;
-import ch.alpine.bridge.ref.util.SlimFieldsEditor;
+import ch.alpine.bridge.ref.util.PanelFieldsEditor;
 import ch.alpine.bridge.swing.LookAndFeels;
 import sys.mat.IntRange;
 import tpf.cfg.LocalStatic;
@@ -56,7 +56,7 @@ public class SoloistWindow implements LazyMouseListener {
   private final TimerTask timerTask = new TimerTask() {
     @Override
     public void run() {
-      int delta = showMenu ? 25 : -50;
+      int delta = showMenu ? 35 : -50;
       int prev = jSplitPane.getDividerLocation();
       int next = IntRange.closed(0, 400).clip(prev + delta);
       if (prev != next)
@@ -75,7 +75,7 @@ public class SoloistWindow implements LazyMouseListener {
     jComponent.setPreferredSize(new Dimension(1800, 1080 - MARGIN_TOP));
     updateImage();
     new LazyMouse(this).addListenersTo(jComponent);
-    SlimFieldsEditor panelFieldsEditor = new SlimFieldsEditor(soloistParam);
+    PanelFieldsEditor panelFieldsEditor = PanelFieldsEditor.single(soloistParam);
     panelFieldsEditor.addUniversalListener(() -> {
       if (!soloistParam.tag().equals(tag)) {
         tag = soloistParam.tag();
@@ -89,7 +89,7 @@ public class SoloistWindow implements LazyMouseListener {
       jPanel.add(BorderLayout.CENTER, editorPane);
       {
         JButton jButton = new JButton("exit");
-        FieldsEditorParam.GLOBAL.minExtension(jButton);
+        FieldsEditorParam.GLOBAL.minSize(jButton);
         jButton.addActionListener(l -> jFrame.dispose());
         jPanel.add(BorderLayout.SOUTH, jButton);
       }
@@ -133,11 +133,11 @@ public class SoloistWindow implements LazyMouseListener {
   }
 
   public static void main(String[] args) {
-    LookAndFeels.DARK.updateComponentTreeUI();
+    LookAndFeels.INTELLI_J.updateComponentTreeUI();
     FieldsEditorParam.GLOBAL.textFieldFont = new Font(Font.DIALOG, Font.PLAIN, 28);
     FieldsEditorParam.GLOBAL.textFieldFont_override = true;
-    FieldsEditorParam.GLOBAL.componentMinExtension_override = true;
-    FieldsEditorParam.GLOBAL.componentMinExtension = 50;
+    FieldsEditorParam.GLOBAL.componentMinSize_override = true;
+    FieldsEditorParam.GLOBAL.componentMinSize = 50;
     new SoloistWindow();
   }
 }

@@ -54,7 +54,7 @@ public class KeyboardPlugin extends PlainPlugin {
   public void design(JToolBar jToolBar) {
     {
       JButton jButton = new JButton(ComponentFactory.getIcon("icon.bnd.png"));
-      FieldsEditorParam.GLOBAL.minExtension(jButton);
+      FieldsEditorParam.GLOBAL.minSize(jButton);
       jButton.setToolTipText("pitchrange from clef of voice");
       jButton.addActionListener(myActionEvent -> {
         for (VoiceModel voiceModel : scoreModel.voiceModelList)
