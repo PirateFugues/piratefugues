@@ -118,7 +118,7 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
             int value = Integer.parseInt(jTextFieldValue.getText().trim());
             MidiLive.sendControlChange(midiChannelSpinner.getValue(), command, value); // 0x7f // channel
           } catch (Exception exception) {
-            System.out.println(exception.getMessage());
+            throw new RuntimeException(exception);
           }
         };
         jButton.addActionListener(actionListener);
@@ -191,7 +191,7 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
             int value = Integer.parseInt(jTextFieldValue.getText().trim());
             MidiLive.sendPitchBend(midiChannelSpinner.getValue(), (short) value); // 0x7f // channel
           } catch (Exception exception) {
-            System.out.println(exception.getMessage());
+            throw new RuntimeException(exception);
           }
         };
         jButton.addActionListener(actionListener);

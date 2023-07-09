@@ -225,7 +225,7 @@ public class HooksHeaderRow extends StaffHeaderRow {
           // int ticks = shapeObject.getTicks();
           // scoreModel.fireChange(ticks, ticks + torrent.ticks());
         } catch (Exception exception) {
-          System.out.println(exception.getMessage());
+          throw new RuntimeException(exception);
         }
       }
     }

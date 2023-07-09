@@ -44,7 +44,7 @@ public class HauptwerkEditor extends VirtualStudioEditor {
             MidiLive.sendNrpnAndData(nrpn_channel_default, nrpn, value);
             System.out.println(String.format("send %d %d", nrpn, value));
           } catch (Exception exception) {
-            System.out.println(exception.getMessage());
+            throw new RuntimeException(exception);
           }
         }
       };

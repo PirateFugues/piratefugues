@@ -357,7 +357,7 @@ public class AudioModel {
                   HeptatonicScale heptatonicScale = scoreModel.myScore.keySignature.diatonicScale();
                   torrent.list.addAll(ornament.convert(noteEntry.next_note, unit, heptatonicScale).list);
                 } catch (Exception exception) {
-                  System.out.println(exception.getMessage());
+                  throw new RuntimeException(exception);
                 }
             }
             if (torrent.list.isEmpty())
