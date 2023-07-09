@@ -11,27 +11,19 @@ import eng.Scale;
 import eng.Tone;
 
 /** blues and pentatonic scales taken from Alyanaki 2011 */
-class ScaleCreator {
-  private final Map<Natur, DiatoneAlter> map = new EnumMap<>(Natur.class);
-
-  private ScaleCreator() {
-  }
-
-  public Scale compile() {
-    return new Scale(map);
-  }
-
+enum ScaleCreator {
+  ;
   /** @param myInt holds list of pitches of scale in C
    * @param tonic for transposition into scale in tonic
    * @return */
   public static Scale fromPitchList(int[] myInt, int tonic) {
-    Scale scale = Naturs.keySignature(Natur.fromPitch(tonic)).dodecatonicScale(); // not tested
-    ScaleCreator scaleCreator = new ScaleCreator();
+    Scale scale = Naturs.keySignature(Natur.fromPitch(tonic)).dodecatonicScale();
+    Map<Natur, DiatoneAlter> map = new EnumMap<>(Natur.class);
     for (int pitch : myInt) {
       Tone tone = scale.getTone(pitch + tonic);
-      scaleCreator.map.put(tone.diatoneAlter().natur(), tone.diatoneAlter());
+      map.put(tone.diatoneAlter().natur(), tone.diatoneAlter());
     }
-    return scaleCreator.compile();
+    return new Scale(map);
   }
 
   /** Characteristic of Blues, close relative to Minor Pentatonic.

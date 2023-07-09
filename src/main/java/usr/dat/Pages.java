@@ -23,7 +23,9 @@ public enum Pages {
     for (Tag tag : musedata.getTagList()) {
       File folder = folder(tag);
       folder.mkdirs();
-      if (!new File(folder, "score-page1.png").isFile()) {
+      if (new File(folder, "score-page1.png").isFile()) {
+        System.out.println("skip " + tag);
+      } else {
         System.out.println(folder.isDirectory());
         Score score = TagIO.read(tag);
         ScoreIO.write(new File(folder, "score.png"), score);

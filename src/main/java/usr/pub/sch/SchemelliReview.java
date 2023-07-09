@@ -4,6 +4,7 @@ import java.io.File;
 
 import eng.enc.ly.LilypondHeader;
 import eng.enc.ly.LilypondParam;
+import eng.enc.ly.LilypondPdfFormat;
 import eng.enc.ly.LilypondScore;
 import eng.enc.ly.LilypondWriter;
 import eng.scr.Score;
@@ -25,7 +26,7 @@ public class SchemelliReview {
       LilypondParam myExportOptions = new LilypondParam(score);
       // myExportOptions.load(tag);
       myLilypondWriter.pageBreak();
-      myLilypondWriter.append(new LilypondScore(score, myExportOptions));
+      myLilypondWriter.append(new LilypondScore(score, LilypondPdfFormat.LAYOUT, myExportOptions));
     }
     try {
       final File myFile = new File(LocalStatic.getExportBranch("books"), musedata.get2ndPart() + ".ly");

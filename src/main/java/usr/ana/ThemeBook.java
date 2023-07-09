@@ -16,6 +16,7 @@ import eng.Torrent;
 import eng.Voice;
 import eng.enc.ly.LilypondHeader;
 import eng.enc.ly.LilypondParam;
+import eng.enc.ly.LilypondPdfFormat;
 import eng.enc.ly.LilypondScore;
 import eng.enc.ly.LilypondWriter;
 import eng.scr.Score;
@@ -97,7 +98,7 @@ class ThemeBook extends Overview {
         score.title = score.title; // TODO TPF "myComposer.myInitials" + " "
         LilypondParam myExportOptions = new LilypondParam(score);
         myExportOptions.lyric = true;
-        myLilypondWriter.append(new LilypondScore(score, myExportOptions));
+        myLilypondWriter.append(new LilypondScore(score, LilypondPdfFormat.LAYOUT, myExportOptions));
       }
     }
   }

@@ -4,12 +4,18 @@ package tpf.eng.sca;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
 import org.junit.jupiter.api.Test;
 
+import eng.DiatoneAlter;
 import eng.HeptatonicScale;
 import eng.KeySignature;
 import eng.Natur;
 import eng.Naturs;
+import eng.QuintenZirkel;
 
 class KeySignatureTest {
   @Test
@@ -60,5 +66,11 @@ class KeySignatureTest {
     HeptatonicScale dS1 = KeySignature.Db.diatonicScale();
     HeptatonicScale dS2 = KeySignature.Cs.diatonicScale();
     assertEquals(dS1.map().keySet(), dS2.map().keySet());
+  }
+
+  @Test
+  void testDiatones() {
+    Set<DiatoneAlter> set = Stream.of(KeySignature.values()).map(k -> QuintenZirkel.typeToDiatoneAlter(k.type())).collect(Collectors.toSet());
+    assertEquals(set.size(), KeySignature.values().length);
   }
 }

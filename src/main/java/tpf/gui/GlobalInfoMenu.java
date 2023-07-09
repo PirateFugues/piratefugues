@@ -17,6 +17,8 @@ import javax.swing.SwingConstants;
 import ch.alpine.bridge.ref.FieldsEditorParam;
 import ch.alpine.bridge.ref.util.DialogFieldsEditor;
 import ch.alpine.tensor.ext.FileNameJoin;
+import eng.enc.ly.LilypondPdfFormat;
+import eng.enc.ly.LilypondPngFormat;
 import sys.DesktopHelper;
 import sys.gui.StandardMenu;
 import tmp.Manager;
@@ -66,6 +68,18 @@ public class GlobalInfoMenu extends StandardMenu {
       JMenuItem jMenuItem = new JMenuItem("layout params", ComponentFactory.getIcon("icon.cogs.png"));
       jMenuItem.addActionListener(actionEvent -> //
       DialogFieldsEditor.show(jPopupMenu, FieldsEditorParam.GLOBAL, null, false, LocalStatic.resourceLocator()::trySave));
+      jPopupMenu.add(jMenuItem);
+    }
+    {
+      JMenuItem jMenuItem = new JMenuItem("lilypond pdf", ComponentFactory.getIcon("icon.cogs.png"));
+      jMenuItem.addActionListener(actionEvent -> //
+      DialogFieldsEditor.show(jPopupMenu, LilypondPdfFormat.LAYOUT, null, false, LocalStatic.resourceLocator()::trySave));
+      jPopupMenu.add(jMenuItem);
+    }
+    {
+      JMenuItem jMenuItem = new JMenuItem("lilypond png", ComponentFactory.getIcon("icon.cogs.png"));
+      jMenuItem.addActionListener(actionEvent -> //
+      DialogFieldsEditor.show(jPopupMenu, LilypondPngFormat.LAYOUT, null, false, LocalStatic.resourceLocator()::trySave));
       jPopupMenu.add(jMenuItem);
     }
     jPopupMenu.addSeparator();

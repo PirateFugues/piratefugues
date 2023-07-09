@@ -5,6 +5,7 @@ import java.io.File;
 
 import eng.enc.ly.LilypondHeader;
 import eng.enc.ly.LilypondParam;
+import eng.enc.ly.LilypondPdfFormat;
 import eng.enc.ly.LilypondScore;
 import eng.enc.ly.LilypondWriter;
 import eng.scr.Score;
@@ -37,7 +38,7 @@ public class MusedataBook extends Overview {
     LilypondParam myExportSpec = new LilypondParam(score); // create default
     // myExportSpec.load(tag); //
     myExportOptions.partition = myExportSpec.partition; // only partition is used
-    lilypondWriter.append(new LilypondScore(score, myExportOptions));
+    lilypondWriter.append(new LilypondScore(score, LilypondPdfFormat.LAYOUT, myExportOptions));
   }
 
   @Override
