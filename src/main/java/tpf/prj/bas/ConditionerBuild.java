@@ -6,7 +6,9 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 
+import ch.alpine.tensor.ext.Serialization;
 import eng.KeyMode;
+import eng.KeySignature;
 import eng.Natur;
 import eng.Naturs;
 import eng.prj.bol.ScoreImages;
@@ -27,6 +29,8 @@ public class ConditionerBuild extends BaseMusedataVisitor {
   final Set<Natur> naturSet;
   int ambivalent_count;
 
+  /** @param keyModeSet
+   * @param naturSet target tonics */
   public ConditionerBuild(Set<KeyMode> keyModeSet, Set<Natur> naturSet) {
     conditioner = new Conditioner();
     this.keyModeSet = EnumSet.copyOf(keyModeSet);
@@ -53,32 +57,29 @@ public class ConditionerBuild extends BaseMusedataVisitor {
   @Override
   public final void visit(Tag tag) {
     try {
-      Score score = TagIO.read(tag);
+      Score _score = TagIO.read(tag);
       {
-        boolean isKeyModeUsable = score.isKeyModeValid && keyModeSet.contains(score.keyMode());
+        boolean isKeyModeUsable = _score.isKeyModeValid && keyModeSet.contains(_score.keyMode());
         if (isKeyModeUsable)
           /** no need to normalize because sheaf format is used
            * invalid key modes are deliberately taken into account
            * no need to normalize because Tangents is about ivory_delta */
-          conditioner.tensionBundle.feed(score);
+          conditioner.tensionBundle.feed(_score);
         else
           ++ambivalent_count;
       }
       // ---
-      int delta_sum = 0; // overall offset from origin, pitch_mean == 0
-      for (Natur myNatur : naturSet) {
-        final int natur = myNatur.ordinal();
-        final int pitch_delta = IntegerMath.findMin(natur - score.keySignature.tonic(), 12, -6 - delta_sum);
+      for (Natur natur : naturSet) {
+        Score score = Serialization.copy(_score);
+        KeySignature keySignature = Naturs.keySignature(natur); // target
+        final int pitch_delta = IntegerMath.findMin(natur.ordinal() - score.keySignature.tonic(), 12, -6);
+        System.out.println("target=" + keySignature + " from=" + score.keySignature + " -> delta=" + pitch_delta);
         // ---
-        // FIXME TPF THIS IS IMPORTANT
-        ScoreTranspose transposeFinal = new ScoreTranspose(Naturs.keySignature(Natur.fromPitch(pitch_delta)), pitch_delta);
+        ScoreTranspose transposeFinal = new ScoreTranspose(keySignature, pitch_delta);
         transposeFinal.scoreInstance(score);
-        delta_sum += pitch_delta;
-        if (!(-6 <= delta_sum && delta_sum < 6))
-          throw new RuntimeException(); // otherwise not optimal
-        ScoreImages myScoreImages = new ScoreImages(score, ScoreOps.create(score), null);
+        ScoreImages scoreImages = new ScoreImages(score, ScoreOps.create(score), null);
         conditioner.getProjectionBaseStream() //
-            .forEach(myProjectionBase -> myProjectionBase.add(myScoreImages));
+            .forEach(myProjectionBase -> myProjectionBase.add(scoreImages));
       }
     } catch (Exception exception) {
       exception.printStackTrace();

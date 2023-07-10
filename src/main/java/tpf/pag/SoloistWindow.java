@@ -1,4 +1,4 @@
-package tpf.gui.win;
+package tpf.pag;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -37,7 +37,7 @@ public class SoloistWindow implements LazyMouseListener {
   private final JFrame jFrame = new JFrame();
   private final SoloistParam soloistParam = new SoloistParam();
   private int page = 0;
-  private Tag tag = null;
+  private Tag previous_tag = null;
   private final JSplitPane jSplitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT);
   boolean showMenu = false;
   private final JComponent editorPane;
@@ -77,8 +77,12 @@ public class SoloistWindow implements LazyMouseListener {
     new LazyMouse(this).addListenersTo(jComponent);
     PanelFieldsEditor panelFieldsEditor = PanelFieldsEditor.single(soloistParam);
     panelFieldsEditor.addUniversalListener(() -> {
-      if (!soloistParam.tag().equals(tag)) {
-        tag = soloistParam.tag();
+      if (soloistParam.configuration) {
+        soloistParam.configuration = false;
+        new PagesConfigure(jComponent, soloistParam.tag()).show();
+      }
+      if (!soloistParam.tag().equals(previous_tag)) {
+        previous_tag = soloistParam.tag();
         page = 0;
         updateImage();
       }

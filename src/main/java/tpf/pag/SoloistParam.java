@@ -1,4 +1,4 @@
-package tpf.gui.win;
+package tpf.pag;
 
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -8,12 +8,12 @@ import java.util.Objects;
 
 import javax.imageio.ImageIO;
 
+import ch.alpine.bridge.ref.ann.FieldFuse;
 import ch.alpine.bridge.ref.ann.FieldSelectionCallback;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
 import tpf.dat.Tag;
-import usr.dat.Pages;
 
 @ReflectionMarker
 public class SoloistParam {
@@ -21,6 +21,8 @@ public class SoloistParam {
   public String book = "ViolinKeyboardSonatas";
   @FieldSelectionCallback("piece")
   public String piece = "bwv1014_2";
+  @FieldFuse
+  public Boolean configuration = false;
 
   public List<String> piece() {
     Musedata musedata = Musedatas.of(composer + "_" + book);

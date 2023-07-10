@@ -1,4 +1,4 @@
-package usr.dat;
+package tpf.pag;
 
 import java.io.File;
 
@@ -11,7 +11,7 @@ import tpf.dat.Musedatas;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;
 
-public enum Pages {
+/* package */ enum Pages {
   ;
   public static File folder(Tag tag) {
     File root = LocalStatic.getBranch("pages");
@@ -28,6 +28,7 @@ public enum Pages {
       } else {
         System.out.println(folder.isDirectory());
         Score score = TagIO.read(tag);
+        score.text.clear();
         ScoreIO.write(new File(folder, "score.png"), score);
       }
     }
