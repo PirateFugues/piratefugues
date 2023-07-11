@@ -56,6 +56,7 @@ import tpf.syn.Inlay;
 
 // TODO TPF midi playback in hauptwerk is flawed at the beginning if multi voices use same channel but only one voice defines dynamics at the beginning
 // TODO TPF note down is silent when organ is selected
+// TODO TPF should be independent of score model! see Playalong
 public class AudioModel {
   /** private scaling factor to insert ornaments */
   public static final int FACTOR = 12;
