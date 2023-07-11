@@ -8,7 +8,6 @@ import java.awt.Graphics;
 import java.awt.Point;
 import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
-import java.util.Iterator;
 import java.util.Objects;
 import java.util.Timer;
 import java.util.TimerTask;
@@ -27,21 +26,17 @@ import ch.alpine.bridge.awt.WindowClosed;
 import ch.alpine.bridge.ref.FieldsEditorParam;
 import ch.alpine.bridge.ref.util.PanelFieldsEditor;
 import ch.alpine.bridge.swing.LookAndFeels;
-import eng.Voice;
-import eng.scr.Score;
-import eng.seq.MidiCompiler;
-import eng.seq.PostponedSequence;
-import mid.VoiceGroup;
+import mid.put.MidiPut;
 import mid.put.rmi.RuntimeMidiPut;
 import sys.mat.IntRange;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Tag;
-import tpf.dat.TagIO;
 
 public class SoloistWindow implements LazyMouseListener {
   private static final int MARGIN_TOP = 32;
   private static final int MARGIN_TURN = 350;
   // ---
+  private final MidiPut midiPut;
   private final JFrame jFrame = new JFrame();
   private final SoloistParam soloistParam = new SoloistParam();
   private int page = 0;
@@ -51,6 +46,8 @@ public class SoloistWindow implements LazyMouseListener {
   private final JComponent editorPane;
   private BufferedImage bufferedImage = null;
   private final JComponent jComponent = new JComponent() {
+    int repaint_count = 0;
+
     @Override
     protected void paintComponent(Graphics graphics) {
       Dimension dimension = jComponent.getSize();
@@ -58,6 +55,9 @@ public class SoloistWindow implements LazyMouseListener {
       graphics.fillRect(0, 0, dimension.width / 2, dimension.height / 2);
       if (Objects.nonNull(bufferedImage))
         graphics.drawImage(bufferedImage, 0, 0, jComponent);
+      ++repaint_count;
+      graphics.setColor(Color.GRAY);
+      graphics.drawString("" + repaint_count, 0, 12);
     }
   };
   private final Timer timer = new Timer();
@@ -73,12 +73,14 @@ public class SoloistWindow implements LazyMouseListener {
   };
 
   private void updateImage() {
-    bufferedImage = soloistParam.image(page);
+    bufferedImage = Pages.image(soloistParam.tag(), page);
     jComponent.repaint();
   }
 
-  public SoloistWindow() {
+  public SoloistWindow(MidiPut midiPut) {
+    this.midiPut = midiPut;
     WindowClosed.runs(jFrame, timer::cancel);
+    WindowClosed.runs(jFrame, midiPut::stopSequencers);
     jFrame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     jComponent.setPreferredSize(new Dimension(1800, 1080 - MARGIN_TOP));
     updateImage();
@@ -124,30 +126,27 @@ public class SoloistWindow implements LazyMouseListener {
     jFrame.setVisible(true);
   }
 
-  public Score load() {
-    Tag tag = soloistParam.tag();
-    Score score = TagIO.read(tag);
-    PagesParam pagesParam = PagesConfigure.pagesParam(tag);
-    score.bpm = pagesParam.bpm();
-    Iterator<Voice> iterator = score.voices.iterator();
-    while (iterator.hasNext()) {
-      Voice voice = iterator.next();
-      if (VoiceGroup.PIANO.isMember(voice.midiInstrument))
-        iterator.remove();
-    }
-    System.out.println("voices = " + score.voices());
-    return score;
-  }
+  private Playalong playalong = null;
 
   public void toggle() {
-    if (RuntimeMidiPut.INSTANCE.getMidiPut().isRunning()) {
-      System.out.println("stop");
-      RuntimeMidiPut.INSTANCE.getMidiPut().stopSequencers();
-    } else {
-      System.out.println("play");
-      Score score = load();
-      PostponedSequence postponedSequence = new PostponedSequence(score, score.voices);
-      MidiCompiler.playMidiSequence(postponedSequence);
+    if (Objects.isNull(playalong) || !midiPut.isRunning())
+      try {
+        playalong = new Playalong(soloistParam.tag(), midiPut) {
+          @Override
+          public void setPage(int _page) {
+            if (page != _page) {
+              page = _page;
+              updateImage();
+            }
+          }
+        };
+        timer.schedule(playalong.timerTask, 50, 50);
+      } catch (Exception exception) {
+        exception.printStackTrace();
+      }
+    else {
+      playalong.stop();
+      playalong = null;
     }
   }
 
@@ -158,13 +157,13 @@ public class SoloistWindow implements LazyMouseListener {
     } else {
       Point point = mouseEvent.getPoint();
       if (point.x < MARGIN_TURN) {
-        if (soloistParam.imageFile(page - 1).isFile()) {
+        if (Pages.imageFile(soloistParam.tag(), page - 1).isFile()) {
           --page;
           updateImage();
         }
       } else //
       if (1980 - MARGIN_TURN < point.x) {
-        if (soloistParam.imageFile(page + 1).isFile()) {
+        if (Pages.imageFile(soloistParam.tag(), page + 1).isFile()) {
           ++page;
           updateImage();
         }
@@ -180,6 +179,7 @@ public class SoloistWindow implements LazyMouseListener {
     FieldsEditorParam.GLOBAL.textFieldFont_override = true;
     FieldsEditorParam.GLOBAL.componentMinSize_override = true;
     FieldsEditorParam.GLOBAL.componentMinSize = 50;
-    new SoloistWindow();
+    MidiPut midiPut = RuntimeMidiPut.INSTANCE.getMidiPut();
+    new SoloistWindow(midiPut);
   }
 }

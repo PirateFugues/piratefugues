@@ -4,17 +4,17 @@ package tpf.eng.mod;
 import eng.Note;
 import mid.Midi;
 
-class NoteEntry {
-  final int prev_ticks;
-  final Note prev_note;
+public class NoteEntry {
+  public final int prev_ticks;
+  public final Note prev_note;
   /** modifiable */
-  int next_ticks;
-  final Note next_note;
+  public int next_ticks;
+  public final Note next_note;
   // ---
   /** scaled between 0 ... 1 */
   double velocity;
 
-  NoteEntry(int prev_ticks, Note prev_note, int next_ticks, Note next_note) {
+  public NoteEntry(int prev_ticks, Note prev_note, int next_ticks, Note next_note) {
     this.prev_ticks = prev_ticks;
     this.prev_note = prev_note;
     // System.out.println(this.prev_myNote);

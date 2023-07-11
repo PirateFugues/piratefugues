@@ -24,7 +24,6 @@ import eng.DiatoneAlter;
 import eng.Dynamic;
 import eng.HeptatonicScale;
 import eng.Joint;
-import eng.KeySignature;
 import eng.Link;
 import eng.Note;
 import eng.Ornament;
@@ -59,7 +58,7 @@ import tpf.syn.Inlay;
 // TODO TPF note down is silent when organ is selected
 public class AudioModel {
   /** private scaling factor to insert ornaments */
-  private static final int FACTOR = 12;
+  public static final int FACTOR = 12;
   private static final Random RANDOM = new Random();
   // ---
   public static final List<Scalar> fermataFractions = List.of( //
@@ -402,10 +401,10 @@ public class AudioModel {
     // ---
     // BEGIN: transpose all notes
     // code equivalent to loop below:
-    playScore.voices.stream() //
-        .flatMap(myVoice -> myVoice.navigableMap.values().stream()) //
-        .flatMap(myTorrent -> myTorrent.list.stream()) //
-        .forEach(myNote -> myNote.setTone(KeySignature.C.dodecatonicScale().getTone(myNote.tone().pitch())));
+    // playScore.voices.stream() //
+    // .flatMap(myVoice -> myVoice.navigableMap.values().stream()) //
+    // .flatMap(myTorrent -> myTorrent.list.stream()) //
+    // .forEach(myNote -> myNote.setTone(KeySignature.C.dodecatonicScale().getTone(myNote.tone().pitch())));
     // for (Voice myVoice : myPlayScore.myVoices)
     // for (Torrent myTorrent : myVoice.myNavigableMap.values())
     // for (Note myNote : myTorrent.myList)

@@ -10,7 +10,7 @@ import java.util.TreeSet;
 import ch.alpine.tensor.ext.Integers;
 import eng.Note;
 
-class NoteList implements Iterable<NoteEntry> {
+public class NoteList implements Iterable<NoteEntry> {
   private List<NoteEntry> list = new LinkedList<>();
   public NavigableSet<Integer> navigableSet = new TreeSet<>();
 

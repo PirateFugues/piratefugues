@@ -1,12 +1,7 @@
 package tpf.pag;
 
-import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.IOException;
 import java.util.List;
 import java.util.Objects;
-
-import javax.imageio.ImageIO;
 
 import ch.alpine.bridge.ref.ann.FieldFuse;
 import ch.alpine.bridge.ref.ann.FieldSelectionCallback;
@@ -20,17 +15,42 @@ public class SoloistParam {
   public String composer = "Bach";
   public String book = "ViolinKeyboardSonatas";
   @FieldSelectionCallback("piece")
-  public String piece = "bwv1014_2";
+  public String piece = "bwv1014";
+  @FieldSelectionCallback("mvt")
+  public String mvt = "2";
   @FieldFuse
   public Boolean configuration = false;
   @FieldFuse
   public Boolean play = false;
 
+  @ReflectionMarker
   public List<String> piece() {
     Musedata musedata = Musedatas.of(composer + "_" + book);
     return Objects.isNull(musedata) //
         ? List.of()
-        : musedata.getTagList().stream().map(Tag::title).toList();
+        : musedata.getTagList().stream() //
+            .map(Tag::title) //
+            .map(SoloistParam::title_piece) //
+            .distinct() //
+            .toList();
+  }
+
+  @ReflectionMarker
+  public List<String> mvt() {
+    Musedata musedata = Musedatas.of(composer + "_" + book);
+    return Objects.isNull(musedata) //
+        ? List.of()
+        : musedata.getTagList().stream() //
+            .map(Tag::title) //
+            .filter(s -> s.startsWith(piece + "_")) //
+            .map(s -> s.substring(piece.length() + 1)).toList();
+  }
+
+  public static String title_piece(String string) {
+    int index = string.indexOf('_');
+    return 0 < index//
+        ? string.substring(0, index)
+        : string;
   }
 
   public Musedata musedata() {
@@ -38,20 +58,6 @@ public class SoloistParam {
   }
 
   public Tag tag() {
-    return Tag.from(musedata(), piece);
-  }
-
-  public File imageFile(int page) {
-    File folder = Pages.folder(tag());
-    return new File(folder, "score-page" + (page + 1) + ".png");
-  }
-
-  public BufferedImage image(int page) {
-    try {
-      return ImageIO.read(imageFile(page));
-    } catch (IOException e) {
-      e.printStackTrace();
-    }
-    return null;
+    return Tag.from(musedata(), piece + (mvt.isBlank() ? "" : "_" + mvt));
   }
 }

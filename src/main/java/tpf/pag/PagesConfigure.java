@@ -1,20 +1,24 @@
 package tpf.pag;
 
 import java.io.File;
-import java.util.Optional;
 
 import javax.swing.JComponent;
 
 import ch.alpine.bridge.awt.WindowClosed;
 import ch.alpine.bridge.ref.util.DialogFieldsEditor;
 import ch.alpine.bridge.ref.util.ObjectProperties;
+import tpf.cfg.LocalStatic;
 import tpf.dat.Tag;
 
 public class PagesConfigure implements Runnable {
-  public static final String FILE_NAME = "pages.properties";
+  private static final String FILE_EXTENSION = ".properties";
 
-  public static File file(Tag tag) {
-    return new File(Pages.folder(tag), FILE_NAME);
+  private static File folder() {
+    return LocalStatic.getBranch("pages_properties");
+  }
+
+  private static File file(Tag tag) {
+    return new File(folder(), tag + FILE_EXTENSION);
   }
 
   public static PagesParam pagesParam(Tag tag) {
@@ -35,10 +39,6 @@ public class PagesConfigure implements Runnable {
 
   @Override
   public void run() {
-    Optional<Object> optional = dialogFieldsEditor.getSelection();
-    if (optional.isPresent()) {
-      Object object = optional.orElseThrow();
-      ObjectProperties.trySave(object, file(tag));
-    }
+    dialogFieldsEditor.getSelection().ifPresent(object -> ObjectProperties.trySave(object, file(tag)));
   }
 }
