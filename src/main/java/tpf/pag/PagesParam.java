@@ -18,12 +18,15 @@ import mid.MidiInstrument;
 @ReflectionMarker
 public class PagesParam {
   public Tensor measures = Tensors.vector(0);
-  public Scalar readAhead = RealScalar.of(0.3);
+  public Scalar readAhead = RealScalar.of(0.2);
   public Boolean instrument_override = false;
   public final InstrumentSelection instrumentSelection = new InstrumentSelection(MidiInstrument.OBOE);
   @FieldSlider(showValue = true)
   @FieldClip(min = "20", max = "240")
   public Integer bpm = 80;
+  // @FieldSlider(showValue = true)
+  // @FieldClip(min = "20", max = "127")
+  // public Integer vel = 100;
 
   public Scalar bpm() {
     return SI.PER_MINUTE.quantity(bpm);

@@ -34,6 +34,8 @@ import tpf.dat.Tag;
 
 public class SoloistWindow implements LazyMouseListener {
   private static final int MARGIN_TOP = 32;
+  private static final int WIDTH = 1920;
+  private static final int HEIGHT = 1080 - MARGIN_TOP;
   private static final int MARGIN_TURN = 350;
   // ---
   private final MidiPut midiPut;
@@ -80,9 +82,11 @@ public class SoloistWindow implements LazyMouseListener {
   public SoloistWindow(MidiPut midiPut) {
     this.midiPut = midiPut;
     WindowClosed.runs(jFrame, timer::cancel);
-    WindowClosed.runs(jFrame, midiPut::stopSequencers);
+    WindowClosed.runs(jFrame, () -> {
+      if (Objects.nonNull(playalong))
+        playalong.stop();
+    });
     jFrame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-    jComponent.setPreferredSize(new Dimension(1800, 1080 - MARGIN_TOP));
     updateImage();
     new LazyMouse(this).addListenersTo(jComponent);
     PanelFieldsEditor panelFieldsEditor = PanelFieldsEditor.single(soloistParam);
@@ -121,7 +125,7 @@ public class SoloistWindow implements LazyMouseListener {
     timer.schedule(timerTask, 50, 50);
     jFrame.setUndecorated(true);
     WindowBounds.persistent(jFrame, LocalStatic.resourceLocator().properties(getClass()));
-    jFrame.setSize(new Dimension(1920, 1080 - MARGIN_TOP));
+    jFrame.setSize(new Dimension(WIDTH, HEIGHT));
     jFrame.setUndecorated(true);
     jFrame.setVisible(true);
   }
@@ -131,6 +135,9 @@ public class SoloistWindow implements LazyMouseListener {
   public void toggle() {
     if (Objects.isNull(playalong) || !midiPut.isRunning())
       try {
+        if (Objects.nonNull(playalong))
+          playalong.stop();
+        // ---
         playalong = new Playalong(soloistParam.tag(), midiPut) {
           @Override
           public void setPage(int _page) {
@@ -162,14 +169,17 @@ public class SoloistWindow implements LazyMouseListener {
           updateImage();
         }
       } else //
-      if (1980 - MARGIN_TURN < point.x) {
+      if (WIDTH - MARGIN_TURN < point.x) {
         if (Pages.imageFile(soloistParam.tag(), page + 1).isFile()) {
           ++page;
           updateImage();
         }
       } else //
-        // System.out.println(point.x);
+      if (point.y < HEIGHT / 2) {
         showMenu = true;
+      } else {
+        toggle();
+      }
     }
   }
 

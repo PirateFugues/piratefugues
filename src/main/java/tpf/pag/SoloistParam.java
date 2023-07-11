@@ -15,9 +15,9 @@ public class SoloistParam {
   public String composer = "Bach";
   public String book = "ViolinKeyboardSonatas";
   @FieldSelectionCallback("piece")
-  public String piece = "bwv1014";
+  public String piece = "bwv1018";
   @FieldSelectionCallback("mvt")
-  public String mvt = "2";
+  public String mvt = "3";
   @FieldFuse
   public Boolean configuration = false;
   @FieldFuse
