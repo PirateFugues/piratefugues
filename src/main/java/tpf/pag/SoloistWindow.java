@@ -8,6 +8,7 @@ import java.awt.Graphics;
 import java.awt.Point;
 import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
+import java.util.Iterator;
 import java.util.Objects;
 import java.util.Timer;
 import java.util.TimerTask;
@@ -26,9 +27,16 @@ import ch.alpine.bridge.awt.WindowClosed;
 import ch.alpine.bridge.ref.FieldsEditorParam;
 import ch.alpine.bridge.ref.util.PanelFieldsEditor;
 import ch.alpine.bridge.swing.LookAndFeels;
+import eng.Voice;
+import eng.scr.Score;
+import eng.seq.MidiCompiler;
+import eng.seq.PostponedSequence;
+import mid.VoiceGroup;
+import mid.put.rmi.RuntimeMidiPut;
 import sys.mat.IntRange;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 
 public class SoloistWindow implements LazyMouseListener {
   private static final int MARGIN_TOP = 32;
@@ -81,6 +89,10 @@ public class SoloistWindow implements LazyMouseListener {
         soloistParam.configuration = false;
         new PagesConfigure(jComponent, soloistParam.tag()).show();
       }
+      if (soloistParam.play) {
+        soloistParam.play = false;
+        toggle();
+      }
       if (!soloistParam.tag().equals(previous_tag)) {
         previous_tag = soloistParam.tag();
         page = 0;
@@ -110,7 +122,33 @@ public class SoloistWindow implements LazyMouseListener {
     jFrame.setSize(new Dimension(1920, 1080 - MARGIN_TOP));
     jFrame.setUndecorated(true);
     jFrame.setVisible(true);
-    jFrame.setVisible(true);
+  }
+
+  public Score load() {
+    Tag tag = soloistParam.tag();
+    Score score = TagIO.read(tag);
+    PagesParam pagesParam = PagesConfigure.pagesParam(tag);
+    score.bpm = pagesParam.bpm();
+    Iterator<Voice> iterator = score.voices.iterator();
+    while (iterator.hasNext()) {
+      Voice voice = iterator.next();
+      if (VoiceGroup.PIANO.isMember(voice.midiInstrument))
+        iterator.remove();
+    }
+    System.out.println("voices = " + score.voices());
+    return score;
+  }
+
+  public void toggle() {
+    if (RuntimeMidiPut.INSTANCE.getMidiPut().isRunning()) {
+      System.out.println("stop");
+      RuntimeMidiPut.INSTANCE.getMidiPut().stopSequencers();
+    } else {
+      System.out.println("play");
+      Score score = load();
+      PostponedSequence postponedSequence = new PostponedSequence(score, score.voices);
+      MidiCompiler.playMidiSequence(postponedSequence);
+    }
   }
 
   @Override

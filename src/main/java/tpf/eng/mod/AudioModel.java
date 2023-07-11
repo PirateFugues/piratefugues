@@ -1,6 +1,7 @@
 // code by jph
 package tpf.eng.mod;
 
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
@@ -18,6 +19,8 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.tmp.ResamplingMethod;
 import ch.alpine.tensor.tmp.TimeSeries;
+import eng.Diatone;
+import eng.DiatoneAlter;
 import eng.Dynamic;
 import eng.HeptatonicScale;
 import eng.Joint;
@@ -56,7 +59,7 @@ import tpf.syn.Inlay;
 // TODO TPF note down is silent when organ is selected
 public class AudioModel {
   /** private scaling factor to insert ornaments */
-  private static final int factor = 12;
+  private static final int FACTOR = 12;
   private static final Random RANDOM = new Random();
   // ---
   public static final List<Scalar> fermataFractions = List.of( //
@@ -199,7 +202,7 @@ public class AudioModel {
         final int ticks = entry.getKey();
         final Note note = entry.getValue().copy();
         noteList.addEntry(ticks, note, //
-            ticks * factor, new Note(note.tone(), note.ticks() * factor));
+            ticks * FACTOR, new Note(note.tone(), note.ticks() * FACTOR));
       }
       noteLists.add(noteList);
     }
@@ -317,8 +320,8 @@ public class AudioModel {
         if (Objects.nonNull(myPrev) && //
             myPrev.getKey() + 1 == entry.getKey() && //
             myPrev.getValue().equals(entry.getValue())) {
-          int offset = myPrev.getKey() * factor;
-          for (int ticks : new IntRange(1, factor)) // = 1; ticks < factor; ++ticks)
+          int offset = myPrev.getKey() * FACTOR;
+          for (int ticks : new IntRange(1, FACTOR)) // = 1; ticks < factor; ++ticks)
             playScore.triad.put(offset + ticks, myPrev.getValue());
         }
         myPrev = entry;
@@ -351,11 +354,15 @@ public class AudioModel {
             if (playshake && ornament != null) {
               if (ornament.equals(Ornament.FERMATA))
                 fermatas.union(new IntRange(noteEntry.next_ticks, noteEntry.next_ticks + noteEntry.next_note.ticks()));
-              final int unit = ornament.getUnit(factor, scoreModel.myScore.quarter, scoreModel.myScore.atom);
+              final int unit = ornament.getUnit(FACTOR, scoreModel.myScore.quarter, scoreModel.myScore.atom);
               if (canConvert(scoreModel.myScore, noteEntry.next_note.ticks(), ornament))
                 try {
                   HeptatonicScale heptatonicScale = scoreModel.myScore.keySignature.diatonicScale();
-                  torrent.list.addAll(ornament.convert(noteEntry.next_note, unit, heptatonicScale).list);
+                  Map<Diatone, DiatoneAlter> diatoneMap = new HashMap<>(heptatonicScale.diatoneMap());
+                  Note note = noteEntry.next_note;
+                  DiatoneAlter diatoneAlter = note.tone().diatoneAlter();
+                  diatoneMap.put(diatoneAlter.diatone(), diatoneAlter);
+                  torrent.list.addAll(ornament.convert(noteEntry.next_note, unit, HeptatonicScale.of(diatoneMap)).list);
                 } catch (Exception exception) {
                   throw new RuntimeException(exception);
                 }
@@ -414,8 +421,8 @@ public class AudioModel {
     IntRanges<IntRange> fermatas = new IntRanges<>();
     Score playScore = getPlayScore(audioConfiguration, fermatas);
     final int audio_first = audio_ticks; // identical with audio_ticks when playback starts, but interval is allowed to change during play
-    final int newAudioFirst = audio_first * factor;
-    final int newAudioStops = audio_stops * factor;
+    final int newAudioFirst = audio_first * FACTOR;
+    final int newAudioStops = audio_stops * FACTOR;
     // ---
     // for (Voice voice : playScore.voices)
     // voice.channel = HcSvntDracones.getVirtualStudio().channel(voice.channel);
@@ -540,15 +547,15 @@ public class AudioModel {
   }
 
   public static long getTicks(long tickPosition) {
-    return tickPosition / factor;
+    return tickPosition / FACTOR;
   }
 
   public static boolean canConvertOriginal(Score score, int ticks, Ornament ornament) {
-    return canConvert(score, ticks * factor, ornament);
+    return canConvert(score, ticks * FACTOR, ornament);
   }
 
   private static boolean canConvert(Score score, int ticks, Ornament ornament) {
-    final int unit = ornament.getUnit(factor, score.quarter, score.atom);
+    final int unit = ornament.getUnit(FACTOR, score.quarter, score.atom);
     return ornament.canConvert(ticks, unit);
   }
 

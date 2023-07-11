@@ -207,11 +207,7 @@ public class ScoreModel {
     // ---
     if (manager.containsKey("Harmony.Set"))
       for (String myString : manager.getListString("Harmony.Set", "", ","))
-        try {
-          harmonySet.add(Harmony.valueOf(myString));
-        } catch (Exception exception) {
-          exception.printStackTrace();
-        }
+        harmonySet.add(EnumValue.match(Harmony.class, myString));
     else {
       harmonySet.add(Harmony.SUB1);
       harmonySet.add(Harmony.DOM0); // minimum
@@ -228,17 +224,9 @@ public class ScoreModel {
     }
     // ---
     for (String myString : manager.getListString("Rating.Block", "", ","))
-      try {
-        ratingBlock.add(Rating.valueOf(myString));
-      } catch (Exception exception) {
-        exception.printStackTrace();
-      }
+      ratingBlock.add(EnumValue.match(Rating.class, myString));
     // ---
-    try {
-      torrentMatchers = TorrentMatchers.valueOf(manager.getString("TorrentMatchers", torrentMatchers.toString()));
-    } catch (Exception exception) {
-      exception.printStackTrace();
-    }
+    torrentMatchers = EnumValue.match(TorrentMatchers.class, manager.getString("TorrentMatchers", torrentMatchers.toString()));
     {
       matcherEnabled = manager.getBoolean("matcherEnabled", matcherEnabled);
       matcherUnique = manager.getBoolean("matcherUnique", matcherUnique);
@@ -281,13 +269,8 @@ public class ScoreModel {
     // ---
     // heptaCoverage = new HeptaCoverage(score);
     // ---
-    try {
-      if (manager.containsKey("TheoryType"))
-        theoryType = TheoryType.valueOf(manager.getString("TheoryType", theoryType.toString()));
-    } catch (Exception exception) {
-      exception.printStackTrace();
-      System.out.println(theoryType);
-    }
+    if (manager.containsKey("TheoryType"))
+      theoryType = EnumValue.match(TheoryType.class, manager.getString("TheoryType", theoryType.toString()));
     durationTracker.millis = manager.getLong("millisEditing", durationTracker.millis);
   }
 

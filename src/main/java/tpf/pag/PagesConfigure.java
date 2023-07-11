@@ -17,13 +17,16 @@ public class PagesConfigure implements Runnable {
     return new File(Pages.folder(tag), FILE_NAME);
   }
 
+  public static PagesParam pagesParam(Tag tag) {
+    return ObjectProperties.tryLoad(new PagesParam(), file(tag));
+  }
+
   private final Tag tag;
   private final DialogFieldsEditor dialogFieldsEditor;
 
   public PagesConfigure(JComponent jComponent, Tag tag) {
     this.tag = tag;
-    PagesParam pagesParam = ObjectProperties.tryLoad(new PagesParam(), file(tag));
-    dialogFieldsEditor = DialogFieldsEditor.show(jComponent, pagesParam, tag.toString());
+    dialogFieldsEditor = DialogFieldsEditor.show(jComponent, pagesParam(tag), tag.toString());
   }
 
   public void show() {

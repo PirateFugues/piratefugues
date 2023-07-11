@@ -23,6 +23,8 @@ public class SoloistParam {
   public String piece = "bwv1014_2";
   @FieldFuse
   public Boolean configuration = false;
+  @FieldFuse
+  public Boolean play = false;
 
   public List<String> piece() {
     Musedata musedata = Musedatas.of(composer + "_" + book);
