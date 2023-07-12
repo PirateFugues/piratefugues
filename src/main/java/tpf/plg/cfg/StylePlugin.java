@@ -21,8 +21,6 @@ public class StylePlugin extends PlainPlugin {
     addAbstractRow(displayGrid);
     addSeparator("Harmony");
     addAbstractRow(new HarmonyGrid(scoreModel));
-    addSeparator("Espressivo");
-    addAbstractRow(new EspressivoGrid(scoreModel.audioModel));
     addSeparator("Rhythmic feel");
     addAbstractRow(new RhythmGrid(scoreModel.audioModel));
     addSeparator("Effects");

@@ -23,14 +23,10 @@ import eng.Diatone;
 import eng.DiatoneAlter;
 import eng.Dynamic;
 import eng.HeptatonicScale;
-import eng.Joint;
-import eng.Link;
 import eng.Note;
 import eng.Ornament;
 import eng.Torrent;
 import eng.Voice;
-import eng.jnt.ScoreJoint;
-import eng.jnt.ScoreJoint1;
 import eng.scr.Score;
 import eng.seq.MidiSequence;
 import eng.seq.PostponedSequence;
@@ -40,7 +36,6 @@ import eng.tri.cho.ChordScoreEmit;
 import eng.utl.Timescale;
 import mid.Midi;
 import mid.put.rmi.RuntimeMidiPut;
-import sys.dat.TwoLists;
 import sys.mat.IntRange;
 import sys.mat.IntRanges;
 import tmp.Manager;
@@ -66,12 +61,20 @@ public class AudioModel {
       RationalScalar.of(1, 4));
   // ---
   public final ScoreModel scoreModel;
+  /** begin of selection */
   public int audio_ticks = 0;
+  /** end of selection */
   public int audio_stops = 0;
   // ---
+  /** play ornaments */
   public boolean playshake = true;
+  /** AudioConfig chords */
   public boolean accompany = true; // TODO TPF rename accompany_triads?
+  /** AudioConfig */
   public boolean figuredbass = true;
+  /**
+   * 
+   */
   public int metronome = 0;
   // ---
   /** use getNormalVelocity() for normal velocity */
@@ -84,17 +87,6 @@ public class AudioModel {
   public boolean chordFilter = false;
   /** play notes pitch neutralized */
   public boolean pitchNeutralized = false;
-  public int duration = 0;
-  public int division = 0;
-  public int dynamicsCoverage = 0;
-  public int dynamicsLibrary = 0;
-  public int together = 0;
-  public int dynamicsInterlock = 0;
-  public int heptaDisrupt = 0;
-  public int sequenceTracking = 0;
-  public int random = 0;
-  public static final int randomMax = 10;
-  public int dynamicsOrder1Div = 0;
   // ---
   public int staccatoDepth = 0;
   public int staccatoLevel = 0;
@@ -133,12 +125,6 @@ public class AudioModel {
     chordMean = myManager.getInteger(head + "chordMean", chordMean);
     chordFilter = myManager.getBoolean(head + "chordFilter", chordFilter);
     pitchNeutralized = myManager.getBoolean(head + "pitchNeutralized", pitchNeutralized);
-    duration = myManager.getInteger(head + "duration", duration);
-    division = myManager.getInteger(head + "division", division);
-    together = myManager.getInteger(head + "together", together);
-    heptaDisrupt = myManager.getInteger(head + "heptaDisrupt", heptaDisrupt);
-    sequenceTracking = myManager.getInteger(head + "sequenceTracking", sequenceTracking);
-    random = myManager.getInteger(head + "random", random);
     // ---
     staccatoDepth = myManager.getInteger(head + "staccatoDepth", staccatoDepth);
     staccatoLevel = myManager.getInteger(head + "staccatoLevel", staccatoLevel);
@@ -205,11 +191,9 @@ public class AudioModel {
     // ---
     // BEGIN: modify velocity
     {
-      final ScoreJoint scoreJoint1 = ScoreJoint1.create(playScore.voices, 0, 0); // here voice content is required
-      final int maxDepth = playScore.division.maxDepth;
+      // final ScoreJoint scoreJoint1 = ScoreJoint1.create(playScore.voices, 0, 0); // here voice content is required
+      // final int maxDepth = playScore.division.maxDepth;
       /** can be null */
-      // final TrackingProjection trackingProjection = (TrackingProjection) scoreModel.conditionMap.get(Condition.Tracking);
-      // final TrackingBase myTrackingBase = Conditioner.getInstance().getTrackingBase();
       for (int voice : IntRange.positive(voices))
         for (NoteEntry noteEntry : noteLists.get(voice)) {
           double vel = master.volume();
@@ -225,49 +209,6 @@ public class AudioModel {
               vel += ornament.velocity_delta;
           }
           // ---
-          final int log = playScore.division.log(noteEntry.prev_note.ticks()); // 0 1 2 3 ...
-          vel += (log - maxDepth * 0.5) * duration * 0.015; //
-          // ---
-          vel += (maxDepth * 0.5 - playScore.division.depthAt(noteEntry.prev_ticks)) * division * 0.015; //
-          // ---
-          {
-            Torrent torrent = scoreModel.myScore.voices.get(voice).navigableMap.lowerEntry(noteEntry.prev_ticks + 1).getValue();
-            if (torrent.attributes.isAppended())
-              vel += dynamicsLibrary * 0.03;
-          }
-          {
-            Joint joint = scoreJoint1.navigableMap.get(noteEntry.prev_ticks);
-            List<Integer> ante = joint.pitchAnteSorted();
-            List<Integer> post = joint.pitchPostUnsortedList();
-            List<Integer> postNote = List.of(noteEntry.prev_note.tone().pitch());
-            {
-              vel += (post.size() - voices * 0.5) * dynamicsCoverage * 0.01;
-              // ---
-              vel += (joint.getLinkCount(Link.HOLD) - 1) * dynamicsInterlock * 0.02;
-            }
-            // ---
-            {
-              boolean isFree = playScore.voices.get(voice).freeAt(noteEntry.prev_ticks - 1) != 0;
-              int dist = TwoLists.directionalDistance(postNote, ante);
-              vel += Math.min(dist - 3, 12 - 3) * together * 0.006 * (isFree ? 0.75 : 1.0);
-            }
-          }
-          // ---
-          {
-            // disruptors
-            // if (scoreModel.heptaCoverage.disrupt.containsKey(new ScoreEntry(noteEntry.prev_ticks, voice)))
-            // vel += heptaDisrupt * 0.02;
-          }
-          // ---
-          // if (Objects.nonNull(trackingProjection)) {
-          // TrackingBaseSummary trackingBaseSummary = Conditioner.getInstance().getSummary().myTrackingBaseSummary;
-          // Integer myInteger = trackingProjection.navigableMap.get(new ScoreEntry(noteEntry.prev_ticks, voice));
-          // if (Objects.nonNull(myInteger)) {
-          // double value = trackingBaseSummary.getOrdinal(myInteger) - TrackingBaseSummary.buckets * 0.5;
-          // vel += sequenceTracking / (5.0 * TrackingBaseSummary.buckets) * value * 0.2;
-          // }
-          // }
-          vel += random * RANDOM.nextGaussian() * 0.08 / randomMax; //
           noteEntry.velocity = vel;
         }
     }
@@ -394,19 +335,6 @@ public class AudioModel {
     }
     // ---
     playScore.voices.addAll(chordVoice);
-    // ---
-    // BEGIN: transpose all notes
-    // code equivalent to loop below:
-    // playScore.voices.stream() //
-    // .flatMap(myVoice -> myVoice.navigableMap.values().stream()) //
-    // .flatMap(myTorrent -> myTorrent.list.stream()) //
-    // .forEach(myNote -> myNote.setTone(KeySignature.C.dodecatonicScale().getTone(myNote.tone().pitch())));
-    // for (Voice myVoice : myPlayScore.myVoices)
-    // for (Torrent myTorrent : myVoice.myNavigableMap.values())
-    // for (Note myNote : myTorrent.myList)
-    // myNote.myTone = KeySignature.C.myChromaticScale.getTone(myNote.myTone.pitch +
-    // myScoreModel.transpose);
-    // END: transpose all notes
     // ---
     return playScore;
   }
@@ -578,13 +506,6 @@ public class AudioModel {
     manager.setProperty(head + "chordMean", chordMean);
     manager.setProperty(head + "chordFilter", "" + chordFilter);
     manager.setProperty(head + "pitchNeutralized", "" + pitchNeutralized);
-    // ---
-    manager.setProperty(head + "duration", duration);
-    manager.setProperty(head + "division", division);
-    manager.setProperty(head + "together", together);
-    manager.setProperty(head + "heptaDisrupt", heptaDisrupt);
-    manager.setProperty(head + "sequenceTracking", sequenceTracking);
-    manager.setProperty(head + "random", random);
     // ---
     manager.setProperty(head + "staccatoDepth", "" + staccatoDepth);
     manager.setProperty(head + "staccatoLevel", "" + staccatoLevel);

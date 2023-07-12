@@ -55,7 +55,7 @@ public abstract class TorrentMatcher extends ItemMatcher {
     // System.out.println(myMatchItem.myScoreEntry);
     Voice myVoice = scoreModel.myScore.voices.get(matchItem.scoreEntry().voice());
     myVoice.motif.put(matchItem.scoreEntry().ticks(), getLength());
-    scoreModel.audioModel.dynamicsLibrary = 5;
+    // scoreModel.audioModel.dynamicsLibrary = 5;
     return Plugin.Tower;
   }
 
