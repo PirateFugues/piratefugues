@@ -7,6 +7,7 @@ import javax.swing.JComponent;
 import ch.alpine.bridge.awt.WindowClosed;
 import ch.alpine.bridge.ref.util.DialogFieldsEditor;
 import ch.alpine.bridge.ref.util.ObjectProperties;
+import eng.scr.Score;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Tag;
 
@@ -21,16 +22,16 @@ public class PagesConfigure implements Runnable {
     return new File(folder(), tag + FILE_EXTENSION);
   }
 
-  public static PagesParam pagesParam(Tag tag) {
-    return ObjectProperties.tryLoad(new PagesParam(), file(tag));
+  public static PagesParam pagesParam(Tag tag, Score score) {
+    return ObjectProperties.tryLoad(new PagesParam(score), file(tag));
   }
 
   private final Tag tag;
   private final DialogFieldsEditor dialogFieldsEditor;
 
-  public PagesConfigure(JComponent jComponent, Tag tag) {
+  public PagesConfigure(JComponent jComponent, Tag tag, Score score) {
     this.tag = tag;
-    dialogFieldsEditor = DialogFieldsEditor.show(jComponent, pagesParam(tag), tag.toString());
+    dialogFieldsEditor = DialogFieldsEditor.show(jComponent, pagesParam(tag, score), tag.toString());
   }
 
   public void show() {

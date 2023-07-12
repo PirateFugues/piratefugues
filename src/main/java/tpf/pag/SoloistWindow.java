@@ -31,6 +31,7 @@ import mid.put.rmi.RuntimeMidiPut;
 import sys.mat.IntRange;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Tag;
+import tpf.dat.TagIO;
 
 public class SoloistWindow implements LazyMouseListener {
   private static final int MARGIN_TOP = 32;
@@ -93,7 +94,8 @@ public class SoloistWindow implements LazyMouseListener {
     panelFieldsEditor.addUniversalListener(() -> {
       if (soloistParam.configuration) {
         soloistParam.configuration = false;
-        new PagesConfigure(jComponent, soloistParam.tag()).show();
+        Tag tag = soloistParam.tag();
+        new PagesConfigure(jComponent, tag, TagIO.read(tag)).show();
       }
       if (soloistParam.play) {
         soloistParam.play = false;

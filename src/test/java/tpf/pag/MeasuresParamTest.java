@@ -7,10 +7,10 @@ import org.junit.jupiter.api.Test;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensors;
 
-class PagesParamTest {
+class MeasuresParamTest {
   @Test
   void test() {
-    PagesParam pagesParam = new PagesParam();
+    MeasuresParam pagesParam = new MeasuresParam();
     pagesParam.measures = Tensors.vector(0, 10, 30);
     assertEquals(pagesParam.pageOf(RealScalar.of(-1)), 0);
     assertEquals(pagesParam.pageOf(RealScalar.of(0)), 0);

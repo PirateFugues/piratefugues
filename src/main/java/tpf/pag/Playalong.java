@@ -10,7 +10,6 @@ import eng.Voice;
 import eng.scr.Score;
 import eng.seq.MidiSequence;
 import eng.seq.PostponedSequence;
-import mid.VoiceGroup;
 import mid.put.MidiPut;
 import tmp.Manager;
 import tpf.dat.Tag;
@@ -31,17 +30,18 @@ public abstract class Playalong {
     this.midiPut = midiPut;
     score = TagIO.read(tag);
     // Timescale.stretch(score, 2, 2, 2);
-    pagesParam = PagesConfigure.pagesParam(tag);
+    pagesParam = PagesConfigure.pagesParam(tag, score);
     score.bpm = pagesParam.bpm();
     Iterator<Voice> iterator = score.voices.iterator();
+    int index = 0;
     while (iterator.hasNext()) {
       Voice voice = iterator.next();
-      if (VoiceGroup.PIANO.isMember(voice.midiInstrument))
+      VoicePlayalongParam voicePlayalongParam = pagesParam.voicePlayalong.get(index);
+      if (voicePlayalongParam.play)
         iterator.remove();
-      else {
-        if (pagesParam.instrument_override)
-          voice.midiInstrument = pagesParam.instrumentSelection.midiInstrument;
-      }
+      else
+        voice.midiInstrument = voicePlayalongParam.instrumentSelection.midiInstrument;
+      ++index;
     }
     scoreModel = new ScoreModel(new Manager(), score, Set.of());
     AudioConfiguration audioConfiguration = new AudioConfiguration(score.voices, true, true, 0);
@@ -52,7 +52,7 @@ public abstract class Playalong {
     timerTask = new TimerTask() {
       @Override
       public void run() {
-        int page = pagesParam.pageOf(midiPut.getTickPosition(), score.measure() * AudioModel.FACTOR);
+        int page = pagesParam.measuresParam.pageOf(midiPut.getTickPosition(), score.measure() * AudioModel.FACTOR);
         setPage(page);
         if (!midiPut.isRunning())
           stop();
