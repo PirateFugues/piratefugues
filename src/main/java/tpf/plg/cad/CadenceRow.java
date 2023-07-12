@@ -23,6 +23,7 @@ import eng.tri.Chord;
 import eng.tri.HarmonicType;
 import eng.tri.Triad;
 import eng.tri.TriadFormat;
+import eng.tri.cho.ChordScoreEmit;
 import mid.put.rmi.RuntimeMidiPut;
 import tpf.HcSvntDracones;
 import tpf.dat.cad.CadenceMatcher;
@@ -30,7 +31,6 @@ import tpf.dat.cad.CadenceSheaf;
 import tpf.eng.mod.ScoreModel;
 import tpf.gui.Colors;
 import tpf.gui.row.AbstractRow;
-import tpf.mid.cho.ChordScoreEmit;
 
 public final class CadenceRow extends AbstractRow {
   private ChordLabel chordLabel;

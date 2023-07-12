@@ -27,7 +27,6 @@ import eng.Joint;
 import eng.Link;
 import eng.Note;
 import eng.Ornament;
-import eng.ScoreEntry;
 import eng.Torrent;
 import eng.Voice;
 import eng.jnt.ScoreJoint;
@@ -36,6 +35,8 @@ import eng.scr.Score;
 import eng.seq.MidiSequence;
 import eng.seq.PostponedSequence;
 import eng.tri.Triad;
+import eng.tri.cho.ChordScore;
+import eng.tri.cho.ChordScoreEmit;
 import eng.utl.Timescale;
 import mid.Midi;
 import mid.put.rmi.RuntimeMidiPut;
@@ -46,12 +47,6 @@ import tmp.Manager;
 import tpf.HcSvntDracones;
 import tpf.eng.sub.AudioSubscriber;
 import tpf.eng.sub.InlaySubscriber;
-import tpf.mid.cho.ChordScore;
-import tpf.mid.cho.ChordScoreEmit;
-import tpf.prj.TrackingProjection;
-import tpf.prj.bas.Condition;
-import tpf.prj.bas.Conditioner;
-import tpf.prj.bas.TrackingBaseSummary;
 import tpf.syn.Inlay;
 
 // TODO TPF midi playback in hauptwerk is flawed at the beginning if multi voices use same channel but only one voice defines dynamics at the beginning
@@ -176,8 +171,8 @@ public class AudioModel {
       if (dynamics)
         HcSvntDracones.getVirtualStudio().sendAllNrpnOff();
     } else {
-      MidiSequence myMidiSequence = getSequence(audioConfiguration, PostponedSequence::create);
-      scoreModel.playbackScheduler.playSequence(myMidiSequence, audioConfiguration, audio_ticks);
+      MidiSequence midiSequence = getSequence(audioConfiguration, PostponedSequence::create);
+      scoreModel.playbackScheduler.playSequence(midiSequence, audioConfiguration, audio_ticks);
     }
   }
 
@@ -213,7 +208,7 @@ public class AudioModel {
       final ScoreJoint scoreJoint1 = ScoreJoint1.create(playScore.voices, 0, 0); // here voice content is required
       final int maxDepth = playScore.division.maxDepth;
       /** can be null */
-      final TrackingProjection trackingProjection = (TrackingProjection) scoreModel.conditionMap.get(Condition.Tracking);
+      // final TrackingProjection trackingProjection = (TrackingProjection) scoreModel.conditionMap.get(Condition.Tracking);
       // final TrackingBase myTrackingBase = Conditioner.getInstance().getTrackingBase();
       for (int voice : IntRange.positive(voices))
         for (NoteEntry noteEntry : noteLists.get(voice)) {
@@ -264,14 +259,14 @@ public class AudioModel {
             // vel += heptaDisrupt * 0.02;
           }
           // ---
-          if (Objects.nonNull(trackingProjection)) {
-            TrackingBaseSummary trackingBaseSummary = Conditioner.getInstance().getSummary().myTrackingBaseSummary;
-            Integer myInteger = trackingProjection.navigableMap.get(new ScoreEntry(noteEntry.prev_ticks, voice));
-            if (Objects.nonNull(myInteger)) {
-              double value = trackingBaseSummary.getOrdinal(myInteger) - TrackingBaseSummary.buckets * 0.5;
-              vel += sequenceTracking / (5.0 * TrackingBaseSummary.buckets) * value * 0.2;
-            }
-          }
+          // if (Objects.nonNull(trackingProjection)) {
+          // TrackingBaseSummary trackingBaseSummary = Conditioner.getInstance().getSummary().myTrackingBaseSummary;
+          // Integer myInteger = trackingProjection.navigableMap.get(new ScoreEntry(noteEntry.prev_ticks, voice));
+          // if (Objects.nonNull(myInteger)) {
+          // double value = trackingBaseSummary.getOrdinal(myInteger) - TrackingBaseSummary.buckets * 0.5;
+          // vel += sequenceTracking / (5.0 * TrackingBaseSummary.buckets) * value * 0.2;
+          // }
+          // }
           vel += random * RANDOM.nextGaussian() * 0.08 / randomMax; //
           noteEntry.velocity = vel;
         }

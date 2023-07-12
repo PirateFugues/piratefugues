@@ -19,11 +19,11 @@ import ch.alpine.bridge.swing.SpinnerLabel;
 import eng.mid.MidiLive;
 import eng.scr.Score;
 import eng.seq.MidiCompiler;
+import eng.tri.cho.ChordScore;
 import mid.Midi;
 import mid.put.rmi.RuntimeMidiPut;
 import tpf.gui.ComponentFactory;
 import tpf.gui.DecorativePanel;
-import tpf.mid.cho.ChordScore;
 
 public class DefaultPianoEditor extends VirtualStudioEditor {
   final int rows;

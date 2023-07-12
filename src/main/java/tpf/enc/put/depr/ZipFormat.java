@@ -16,10 +16,10 @@ import eng.scr.Score;
 import eng.seq.MidiSequence;
 import eng.seq.PostponedSequence;
 import eng.seq.VoicedSequence;
+import eng.tri.cho.ChordScoreEmit;
 import mid.Midi;
 import sys.Filename;
 import sys.io.DeleteDirectoryWrap;
-import tpf.mid.cho.ChordScoreEmit;
 import tpf.mid.vst.VirtualStudios;
 import usr.dat.MuellerFiltration;
 

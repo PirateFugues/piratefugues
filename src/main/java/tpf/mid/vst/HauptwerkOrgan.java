@@ -13,10 +13,10 @@ import javax.swing.ImageIcon;
 
 import eng.Dynamic;
 import eng.mid.MidiLive;
+import eng.tri.cho.BalancedChordScore;
+import eng.tri.cho.ChordScore;
 import sys.Filename;
 import tmp.Manager;
-import tpf.mid.cho.BalancedChordScore;
-import tpf.mid.cho.ChordScore;
 
 /** The Pedal division is used to play the bass parts and has the deepest sounds.
  * The Great (bottom manual or second manual from the bottom) division has the main and loudest organ sounds

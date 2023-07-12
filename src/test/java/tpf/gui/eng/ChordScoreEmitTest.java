@@ -3,9 +3,9 @@ package tpf.gui.eng;
 
 import eng.scr.Score;
 import eng.seq.MidiCompiler;
+import eng.tri.cho.ChordScoreEmit;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;
-import tpf.mid.cho.ChordScoreEmit;
 import tpf.mid.vst.PianoteqPreset;
 
 enum ChordScoreEmitTest {

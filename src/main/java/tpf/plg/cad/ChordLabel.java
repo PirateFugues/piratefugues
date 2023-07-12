@@ -24,13 +24,13 @@ import eng.Voice;
 import eng.mid.MidiLive;
 import eng.scr.Score;
 import eng.tri.Triad;
+import eng.tri.cho.ChordScore;
+import eng.tri.cho.ChordScoreEmit;
 import sys.mat.IntRange;
 import tpf.HcSvntDracones;
 import tpf.eng.mod.ScoreModel;
 import tpf.gui.Colors;
 import tpf.gui.ComponentFactory;
-import tpf.mid.cho.ChordScore;
-import tpf.mid.cho.ChordScoreEmit;
 import tpf.mid.vst.VirtualStudio;
 
 class ChordLabel implements LazyMouseListener {

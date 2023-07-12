@@ -8,8 +8,8 @@ import java.util.Set;
 import javax.swing.ImageIcon;
 
 import eng.Dynamic;
+import eng.tri.cho.ChordScore;
 import sys.col.ImageConvert;
-import tpf.mid.cho.ChordScore;
 
 public abstract class VirtualStudio {
   public static final Dimension iconDimension = new Dimension(52, 28);

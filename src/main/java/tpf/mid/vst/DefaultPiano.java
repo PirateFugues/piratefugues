@@ -1,11 +1,11 @@
 // code by jph
 package tpf.mid.vst;
 
+import eng.tri.cho.BalancedChordScore;
+import eng.tri.cho.ChordScore;
 import tmp.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.gui.ComponentFactory;
-import tpf.mid.cho.BalancedChordScore;
-import tpf.mid.cho.ChordScore;
 
 class DefaultPiano extends VirtualStudio {
   protected final Manager manager;

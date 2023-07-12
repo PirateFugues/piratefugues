@@ -3,8 +3,8 @@ package tpf.mid.vst;
 
 import javax.swing.ImageIcon;
 
-import tpf.mid.cho.BalancedChordScore;
-import tpf.mid.cho.ChordScore;
+import eng.tri.cho.BalancedChordScore;
+import eng.tri.cho.ChordScore;
 
 abstract class AbstractStudio extends VirtualStudio {
   AbstractStudio(String string, ImageIcon imageIcon) {
