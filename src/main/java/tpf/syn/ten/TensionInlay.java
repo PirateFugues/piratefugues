@@ -16,7 +16,7 @@ import java.util.TreeMap;
 
 import eng.scr.Score;
 import sys.dat.BivariateMap;
-import sys.mat.MapComparator;
+import sys.dat.MapComparator;
 
 public class TensionInlay {
   public final int beg;

@@ -23,8 +23,8 @@ import eng.jnt.ScoreJoint1;
 import eng.prj.bol.Projection;
 import eng.prj.bol.ProjectionAttributes;
 import eng.prj.bol.ScoreImages;
+import eng.utl.Shuffler;
 import eng.utl.TpfStatics;
-import sys.mat.IntPermutations;
 import sys.mat.IntRange;
 import sys.mat.IntegerMath;
 import tpf.cfg.GlobalSwitch;
@@ -230,7 +230,7 @@ class CoreEmitter {
       // myJoint.myList.add(Relation.nada); // pad joint with nada
       // ---
       Integers.requireEquals(joint.size(), voices_variable);
-      for (List<Integer> order : IntPermutations.get(voices_variable)) { // all permutations
+      for (List<Integer> order : Shuffler.get(voices_variable)) { // all permutations
         // Joint myPermute = new Joint(); // could uniquify here first before recurring on duplicate instances
         List<Relation> permute = new ArrayList<>();
         boolean myBoolean = true;

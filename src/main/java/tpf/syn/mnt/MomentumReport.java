@@ -17,7 +17,7 @@ import eng.tri.ChromaticFormat;
 import eng.tri.ChromaticUnicode;
 import eng.tri.Triad;
 import eng.tri.TriadFormat;
-import sys.mat.MapComparator;
+import sys.dat.MapComparator;
 import tpf.cfg.LocalStatic;
 
 public class MomentumReport {

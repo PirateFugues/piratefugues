@@ -18,7 +18,7 @@ import ch.alpine.tensor.red.Tally;
 import eng.DodecatonicScale;
 import eng.KeySignature;
 import eng.Tone;
-import sys.mat.MapComparator;
+import sys.dat.MapComparator;
 import tpf.gui.Colors;
 
 class TrackingReportLength {

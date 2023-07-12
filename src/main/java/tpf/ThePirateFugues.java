@@ -7,16 +7,16 @@ import java.util.Objects;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JDialog;
 import javax.swing.JLabel;
 
+import ch.alpine.bridge.awt.SplashScreen;
 import ch.alpine.bridge.io.FileBlock;
 import ch.alpine.bridge.ref.util.ReflectionMarkers;
 import ch.alpine.bridge.swing.LookAndFeels;
 import ch.alpine.tensor.ext.HomeDirectory;
-import ch.alpine.tensor.ext.ResourceData;
 import eng.enc.ly.LilypondFormat;
 import sys.SpecialDate;
-import sys.gui.SplashScreen;
 import sys.gui.StandardMenu;
 import tmp.Manager;
 import tpf.cfg.GlobalSwitch;
@@ -209,8 +209,8 @@ public class ThePirateFugues extends ToolbarFrame {
     // ---
     if (GlobalSwitch.check()) {
       LilypondFormat.COMMAND = GlobalSwitch.GLOBAL.lilypond;
-      SplashScreen splashScreen = GlobalSwitch.GLOBAL.showSplashScreen //
-          ? SplashScreen.create(ResourceData.bufferedImage("/tpf/img/cover/splash_blue.jpg"))
+      JDialog splashScreen = GlobalSwitch.GLOBAL.showSplashScreen //
+          ? SplashScreen.create("/tpf/img/cover/splash_blue.jpg")
           : null;
       // ---
       TagModel.deleteInvalidProperties(true);

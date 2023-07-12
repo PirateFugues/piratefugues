@@ -22,7 +22,7 @@ import eng.tri.SheafFormat;
 import eng.tri.Triad;
 import eng.tri.TriadTransition;
 import sys.dat.BivariateMap;
-import sys.mat.MapComparator;
+import sys.dat.MapComparator;
 import tpf.eng.mod.HarmonicProjection;
 import tpf.eng.mod.ScoreChordsExt;
 

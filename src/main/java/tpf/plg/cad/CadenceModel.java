@@ -13,7 +13,7 @@ import java.util.stream.Collectors;
 import eng.tri.Triad;
 import eng.tri.TriadFormat;
 import eng.tri.TriadText;
-import sys.mat.MapComparator;
+import sys.dat.MapComparator;
 import tmp.Manager;
 import tpf.dat.cad.CadenceResultSet;
 import tpf.dat.cad.CadenceSheaf;

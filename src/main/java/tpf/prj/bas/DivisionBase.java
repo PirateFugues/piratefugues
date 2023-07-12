@@ -10,8 +10,8 @@ import java.util.stream.Stream;
 
 import eng.Joint;
 import eng.jnt.JointDecomposition;
+import sys.dat.TwoLists;
 import sys.mat.IntRange;
-import sys.mat.TwoLists;
 
 /** only super class is {@link Order1DivBase} */
 abstract class DivisionBase implements ProjectionBase {

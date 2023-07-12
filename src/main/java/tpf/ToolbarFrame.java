@@ -29,10 +29,7 @@ abstract class ToolbarFrame {
     WindowAncestor.movesBy(jToolBar);
     WindowBounds.persistent(jFrame, LocalStatic.resourceLocator().properties("bounds." + getClass().getSimpleName()));
     jFrame.setSize(new Dimension(getWidth(), 56 + 2));
-    jButtonExit.addActionListener(actionEvent -> {
-      System.out.println("jFrame.dispose");
-      jFrame.dispose();
-    });
+    jButtonExit.addActionListener(actionEvent -> jFrame.dispose());
     WindowClosed.runs(jFrame, this::shutdown);
   }
 

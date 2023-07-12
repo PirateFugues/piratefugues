@@ -15,7 +15,7 @@ import eng.tri.Triad;
 import eng.tri.TriadFormat;
 import eng.tri.TriadTransition;
 import eng.tri.VerbatimFormat;
-import sys.mat.MapComparator;
+import sys.dat.MapComparator;
 import tpf.dat.cad.CadenceResultSet;
 import tpf.dat.cad.CadenceSheaf;
 

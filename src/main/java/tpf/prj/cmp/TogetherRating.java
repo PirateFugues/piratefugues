@@ -8,7 +8,7 @@ import eng.Joint;
 import eng.Link;
 import eng.Relation;
 import eng.jnt.ScoreJoint;
-import sys.mat.TwoLists;
+import sys.dat.TwoLists;
 import tpf.syn.Tower;
 
 /** rewards small symmetric difference between pitch before list and pitch after list
