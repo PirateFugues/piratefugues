@@ -8,8 +8,6 @@ import eng.enc.Encoding;
 import eng.enc.ScoreIO;
 import eng.enc.api.DiatonicPrecision;
 import eng.enc.api.ExportScoreFormat;
-import eng.enc.api.StaffPartition;
-import eng.enc.ly.LilypondParam;
 import eng.scr.Score;
 import eng.seq.MidiSequence;
 import eng.seq.PostponedSequence;
@@ -62,18 +60,7 @@ public class ZipFormat implements ExportScoreFormat, //
       myDirectorySub.mkdir();
       MuellerFiltration.exportToMidi(myDirectorySub, filename.title(), score, false);
     }
-    {
-      LilypondParam exportOptions = new LilypondParam(score);
-      String partition = exportOptions.partition;
-      exportOptions.partition = StaffPartition.getStaffPartition(score);
-      ScoreIO.write(Encoding.LILYPOND_PDF, directory, filename.title(), score, exportOptions);
-      String myString = StaffPartition.getVoicePartition(score);
-      if (!exportOptions.partition.equals(myString)) {
-        exportOptions.partition = myString;
-        ScoreIO.write(Encoding.LILYPOND_PDF, directory, filename.title() + "_voices", score, exportOptions);
-      }
-      exportOptions.partition = partition;
-    }
+    ScoreIO.write(Encoding.LILYPOND_PDF, directory, filename.title(), score, null);
     for (File entry : directory.listFiles()) {
       String ext = new Filename(entry).extension();
       if (ext.equals("bat") || ext.equals("log") || ext.equals("svg") || ext.equals("png")) {

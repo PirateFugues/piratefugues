@@ -132,7 +132,7 @@ public class BulkMenu {
         "Title of book (" + total + " scores)", //
         manager.getString("LilypondBook.Title", ""));
     if (string != null) {
-      LilypondParam exportOptions = new LilypondParam(null);
+      LilypondParam exportOptions = new LilypondParam();
       // ExportOptionsDialog exportOptionsDialog = new ExportOptionsDialog( //
       // exportOptions, Encoding.LILYPOND.getExportParams(), "layout of scores in book");
       // if (exportOptionsDialog.accepted)
@@ -171,7 +171,7 @@ public class BulkMenu {
   }
 
   private void bulkExportAction(Encoding encoding) {
-    LilypondParam exportOptions = new LilypondParam(null);
+    LilypondParam exportOptions = new LilypondParam();
     boolean accepted = true;
     // if (encoding.usesExportOptions()) {
     // ExportOptionsDialog exportOptionsDialog = new ExportOptionsDialog(exportOptions, encoding.getExportParams(), "selected scores");
@@ -198,9 +198,9 @@ public class BulkMenu {
                 score.comment += ", " + string;
               }
             }
-            LilypondParam exportSpec = new LilypondParam(score);
+            LilypondParam exportSpec = new LilypondParam();
             // exportSpec.load(tag); // TODO
-            exportOptions.partition = exportSpec.partition;
+            // exportOptions.partition = exportSpec.partition;
             ScoreIO.write(encoding, root, tag.title, score, exportOptions);
           } catch (Exception exception) {
             System.out.println("problem with " + tag);

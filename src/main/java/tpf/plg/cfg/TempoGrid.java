@@ -43,7 +43,7 @@ class TempoGrid extends PanelGrid {
       JPanel jPanel = addPanel();
       jPanel.add(ComponentFactory.createJLabel("Trill", "icon.mor.png", "tempo of ornaments", firstLabelWidth));
       {
-        SpinnerLabel<Scalar> spinnerLabel = SpinnerLabel.of(Score.atoms);
+        SpinnerLabel<Scalar> spinnerLabel = SpinnerLabel.of(Score.ATOMS);
         spinnerLabel.addSpinnerListener(type -> {
           scoreModel.myScore.atom = type;
           /** notes might be convertible/non-convertible */

@@ -35,9 +35,9 @@ public class MusedataBook extends Overview {
   @Override
   public void visit(Tag tag) {
     Score score = TagIO.read(tag);
-    LilypondParam myExportSpec = new LilypondParam(score); // create default
+    LilypondParam myExportSpec = new LilypondParam(); // create default
     // myExportSpec.load(tag); //
-    myExportOptions.partition = myExportSpec.partition; // only partition is used
+    // myExportOptions.partition = myExportSpec.partition; // only partition is used
     lilypondWriter.append(new LilypondScore(score, LilypondPdfFormat.LAYOUT, myExportOptions));
   }
 

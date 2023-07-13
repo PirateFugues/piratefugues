@@ -23,7 +23,7 @@ public class SchemelliReview {
     for (Tag tag : musedata.getTagList()) {
       System.out.println(tag);
       Score score = TagIO.read(tag);
-      LilypondParam myExportOptions = new LilypondParam(score);
+      LilypondParam myExportOptions = new LilypondParam();
       // myExportOptions.load(tag);
       myLilypondWriter.pageBreak();
       myLilypondWriter.append(new LilypondScore(score, LilypondPdfFormat.LAYOUT, myExportOptions));

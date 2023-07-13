@@ -180,7 +180,7 @@ class DigitalMusedata {
     File myDir = new File(ROOT, "mxl");
     File myFile = new File(myDir, tag.title + ".mxl");
     if (!myFile.exists()) {
-      ScoreIO.write(Encoding.MUSIC_MXL, myDir, tag.title, score, new LilypondParam(score));
+      ScoreIO.write(Encoding.MUSIC_MXL, myDir, tag.title, score, new LilypondParam());
       System.out.println("mxl -> " + tag);
     }
   }

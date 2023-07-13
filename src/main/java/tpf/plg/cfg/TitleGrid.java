@@ -63,7 +63,7 @@ abstract class AdvancedTextField {
 
 class TitleGrid extends PanelGrid {
   TitleGrid(ScoreModel scoreModel) {
-    super(2);
+    super(3);
     // ---
     {
       JPanel jPanel = addPanel();
@@ -74,12 +74,6 @@ class TitleGrid extends PanelGrid {
           scoreModel.myScore.title = string;
         }
       };
-      // myJTextField.addFocusListener(new FocusAdapter() {
-      // @Override
-      // public void focusLost(FocusEvent myFocusEvent) {
-      // myScoreModel.myScore.title = myJTextField.getText();
-      // }
-      // });
       scoreModel.metaSubscribers.add(score -> advancedTextField.jTextField.setText(score.title));
       jPanel.add("Center", advancedTextField.jTextField);
     }
@@ -92,14 +86,19 @@ class TitleGrid extends PanelGrid {
           scoreModel.myScore.comment = string;
         }
       };
-      // JTextField myJTextField = createJTextField("score comment");
-      // myJTextField.addFocusListener(new FocusAdapter() {
-      // @Override
-      // public void focusLost(FocusEvent myFocusEvent) {
-      // myScoreModel.myScore.comment = myJTextField.getText();
-      // }
-      // });
       scoreModel.metaSubscribers.add(myScore -> advancedTextField.jTextField.setText(myScore.comment));
+      jPanel.add("Center", advancedTextField.jTextField);
+    }
+    {
+      JPanel jPanel = addPanel();
+      jPanel.setLayout(new BorderLayout());
+      AdvancedTextField advancedTextField = new AdvancedTextField(scoreModel.myScore.getStaffPartition().toString(), "staff partition") {
+        @Override
+        void consume(String string) {
+          scoreModel.myScore.staffPartition = string;
+        }
+      };
+      scoreModel.metaSubscribers.add(myScore -> advancedTextField.jTextField.setText(myScore.getStaffPartition().toString()));
       jPanel.add("Center", advancedTextField.jTextField);
     }
   }

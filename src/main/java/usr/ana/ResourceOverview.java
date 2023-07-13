@@ -63,7 +63,7 @@ public class ResourceOverview extends OverviewHtml {
     if (count < 2)
       try {
         ++count;
-        LilypondPreviewImage myLilypondPreview = new LilypondPreviewImage(tag.title, score, new LilypondParam(score));
+        LilypondPreviewImage myLilypondPreview = new LilypondPreviewImage(tag.title, score, new LilypondParam());
         File myFile = myLilypondPreview.moveTo(myDataDirectory);
         // appendln(myDataDirectory.toString());
         appendln("<img src='" + tag.musedata + "/" + myFile.getName() + "'>");

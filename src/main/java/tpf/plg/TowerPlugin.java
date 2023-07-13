@@ -12,11 +12,9 @@ import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 import javax.swing.JToolBar;
 
-import eng.Clef;
-import eng.Voice;
+import ch.alpine.tensor.io.Primitives;
 import eng.enc.utl.ChordCoverage;
 import eng.enc.utl.CoverageBundle;
-import mid.MidiInstrument;
 import sys.mat.IntRange;
 import tpf.eng.mod.ScoreClipboard;
 import tpf.eng.mod.VoiceModel;
@@ -41,24 +39,17 @@ public final class TowerPlugin extends StackPlugin {
 
   @Override
   public void designDetails(JToolBar jToolBar) {
-    MidiInstrument prev_channel = null;
-    Clef prev_clef = null;
-    Collection<VoiceModel> collection = new LinkedList<>();
-    for (VoiceModel voiceModel : scoreModel.voiceModelList) {
-      Voice voice = voiceModel.voice;
-      if (!voice.midiInstrument.equals(prev_channel) || !voice.clef.equals(prev_clef)) {
-        if (!collection.isEmpty()) {
-          add(collection);
-          collection = new LinkedList<>();
-        }
-        prev_channel = voice.midiInstrument;
-        prev_clef = voice.clef;
+    int index = -1;
+    List<Integer> list = Primitives.toListInteger(scoreModel.myScore.getStaffPartition());
+    for (int staff_size : list) {
+      Collection<VoiceModel> collection = new LinkedList<>();
+      for (int count = 0; count < staff_size; ++count) {
+        VoiceModel voiceModel = scoreModel.voiceModelList.get(++index);
+        addAbstractRow(new StackHeaderRow(voiceModel, getStackBuilder()));
+        collection.add(voiceModel);
       }
-      addAbstractRow(new StackHeaderRow(voiceModel, getStackBuilder()));
-      collection.add(voiceModel);
-    }
-    if (!collection.isEmpty())
       add(collection);
+    }
     // ---
     addAbstractRow(new TowerBuilderRow(scoreModel.towerBuilder));
   }

@@ -28,9 +28,9 @@ public enum Plugin {
   Keyboard(() -> new KeyboardPlugin()), //
   Public(() -> new PublicPlugin()), //
   Macro(() -> new MacroPlugin()), //
-  Measure(() -> new MeasurePlugin()), //
-  Selector(() -> new SelectorPlugin()), //
-  Config(() -> new ConfigPlugin()), //
+  Measure(MeasurePlugin::new), //
+  Selector(SelectorPlugin::new), //
+  Config(ConfigPlugin::new), //
   Style(() -> new StylePlugin()), //
   Musedata(() -> new MusedataPlugin()), //
   Criteria(() -> new CriteriaPlugin()), //

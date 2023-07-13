@@ -59,7 +59,7 @@ public enum Exports {
   }
 
   public static File withoutUi(Encoding encoding, Score score, Tag sourceTag) {
-    LilypondParam exportOptions = new LilypondParam(score);
+    LilypondParam exportOptions = new LilypondParam();
     // if (encoding.usesExportOptions())
     // exportOptions.load(sourceTag);
     // ScoreIO.write(encoding, null, null, score, exportOptions)
