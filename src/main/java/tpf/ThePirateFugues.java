@@ -1,17 +1,26 @@
 // code by jph
 package tpf;
 
+import java.awt.Dimension;
+import java.awt.GridLayout;
 import java.io.IOException;
 import java.util.List;
 import java.util.Objects;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JComponent;
 import javax.swing.JDialog;
+import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JToolBar;
+import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.awt.SplashScreen;
+import ch.alpine.bridge.awt.WindowBounds;
+import ch.alpine.bridge.awt.WindowClosed;
 import ch.alpine.bridge.io.FileBlock;
 import ch.alpine.bridge.ref.util.ReflectionMarkers;
 import ch.alpine.bridge.swing.LookAndFeels;
@@ -19,6 +28,7 @@ import ch.alpine.tensor.ext.HomeDirectory;
 import eng.enc.ly.LilypondFormat;
 import sys.SpecialDate;
 import sys.gui.StandardMenu;
+import sys.gui.WindowAncestor;
 import tmp.Manager;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
@@ -43,7 +53,10 @@ import tpf.mid.vst.VirtualStudioChooser;
 
 // FIXME TPF rendering of pitchRange in tower plugin is wrong/dubious: to see use pitchrange of width == 1
 /** main entry point for ThePirateFugues */
-public class ThePirateFugues extends ToolbarFrame {
+public class ThePirateFugues {
+  final JFrame jFrame = new JFrame(getClass().getSimpleName());
+  final JToolBar jToolBar = ComponentFactory.createJToolBar();
+  final JButton jButtonExit = ComponentFactory.createJButton("icon.red.png", "terminate " + getClass().getSimpleName());
   final Manager manager = LocalStatic.getUserManager(getClass());
   final List<String> recent = manager.getListString("RecentTags", "", ",");
   final PirateLogo pirateLogo = new PirateLogo();
@@ -56,6 +69,14 @@ public class ThePirateFugues extends ToolbarFrame {
   final JButton jButtonOpen = ComponentFactory.createJButton("icon.ppd.gif", "open score");
 
   private ThePirateFugues() {
+    jFrame.setUndecorated(true);
+    jFrame.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
+    jFrame.setContentPane(jToolBar);
+    WindowAncestor.movesBy(jToolBar);
+    WindowBounds.persistent(jFrame, LocalStatic.resourceLocator().properties("bounds." + getClass().getSimpleName()));
+    jFrame.setSize(new Dimension(getWidth(), 56 + 2));
+    jButtonExit.addActionListener(actionEvent -> jFrame.dispose());
+    WindowClosed.runs(jFrame, this::shutdown);
     jFrame.setIconImage(ComponentFactory.getIcon("icon32/tpf" + (SpecialDate.isChristmas() ? "c" : "") + ".png").getImage());
     // ---
     pirateLogo.addTo(jToolBar);
@@ -127,6 +148,14 @@ public class ThePirateFugues extends ToolbarFrame {
     jFrame.setVisible(true);
   }
 
+  void createColumn(JComponent top, JComponent bottom) {
+    JPanel jPanel = new JPanel(new GridLayout(2, 1));
+    jPanel.setOpaque(false);
+    jPanel.add(top);
+    jPanel.add(bottom);
+    jToolBar.add(jPanel);
+  }
+
   /** @param tag does not have to be in the previous collection as index will be rebuilt */
   protected void openActionWithRebuild(Tag tag) {
     splitTagSelector.setSelectedTag(tag);
@@ -181,12 +210,10 @@ public class ThePirateFugues extends ToolbarFrame {
     }).start();
   }
 
-  @Override
   public int getWidth() {
     return 842 + 100;
   }
 
-  @Override
   public void shutdown() {
     {
       Tag tag = splitTagSelector.getSelectedTag();

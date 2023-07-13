@@ -1,11 +1,8 @@
 // code by jph
 package tpf.plg.cfg;
 
-import javax.swing.JPanel;
 import javax.swing.JToolBar;
 
-import ch.alpine.bridge.ref.util.PanelFieldsEditor;
-import tpf.cfg.GlobalSwitch;
 import tpf.plg.PlainPlugin;
 import tpf.plg.TitleRow;
 
@@ -28,10 +25,10 @@ public class StylePlugin extends PlainPlugin {
     addAbstractRow(new RhythmGrid(scoreModel.audioModel));
     addSeparator("Effects");
     addAbstractRow(new EffectsGrid(scoreModel));
-    {
-      PanelFieldsEditor panelFieldsEditor = PanelFieldsEditor.nested(GlobalSwitch.GLOBAL);
-      addHeaderCenter(new JPanel(), panelFieldsEditor.getJPanel());
-    }
+    // {
+    // PanelFieldsEditor panelFieldsEditor = PanelFieldsEditor.nested(GlobalSwitch.GLOBAL);
+    // addHeaderCenter(new JPanel(), panelFieldsEditor.getJPanel());
+    // }
   }
 
   public void addSeparator(String string) {
