@@ -34,9 +34,9 @@ import ch.alpine.bridge.awt.WindowBounds;
 import ch.alpine.bridge.swing.SpinnerLabel;
 import eng.enc.ly.LilypondWriter;
 import eng.scr.Score;
-import mid.put.rmi.RuntimeMidiPut;
 import tmp.Manager;
 import tpf.cfg.LocalStatic;
+import tpf.cfg.TpfLocal;
 import tpf.dat.TagIO;
 import tpf.eng.mod.AudioConfiguration;
 import tpf.eng.mod.ScoreModel;
@@ -132,7 +132,7 @@ public class MatchDialog {
     jDialog.addWindowListener(new WindowAdapter() {
       @Override
       public void windowClosing(WindowEvent windowEvent) { // when the window close "x" is pressed
-        RuntimeMidiPut.INSTANCE.getMidiPut().stopSequencers();
+        TpfLocal.INSTANCE.getMidiPut().stopSequencers();
         Rectangle rectangle = jDialog.getBounds();
         manager.setProperty("Bounds", rectangle.x + " " + rectangle.y + " " + rectangle.width + " " + rectangle.height);
         manager.manifest();

@@ -25,6 +25,7 @@ import eng.jnt.ScoreArrays;
 import eng.mid.MidiLive;
 import eng.seq.SimpleChannelMap;
 import mid.Midi;
+import tpf.cfg.TpfLocal;
 import tpf.eng.sub.ClefSubscriber;
 import tpf.eng.sub.InlaySubscriber;
 import tpf.eng.sub.SubscriberList;
@@ -74,7 +75,7 @@ public class VoiceModel {
         // }).start();
         // Playback myPlayback = myScoreModel.myVoiceFlavor.getPlayback(0, getIndex());
         SimpleChannelMap simpleChannelMap = new SimpleChannelMap(scoreModel.myScore.voices);
-        MidiLive.play(Relation.live(pitch), scoreModel.audioModel.getNormalVelocity(), //
+        new MidiLive(TpfLocal.INSTANCE.getMidiPut()).play(Relation.live(pitch), scoreModel.audioModel.getNormalVelocity(), //
             simpleChannelMap.channel(voice.midiInstrument));
       }
     }
@@ -86,7 +87,7 @@ public class VoiceModel {
         myPitch = null;
         SimpleChannelMap simpleChannelMap = new SimpleChannelMap(scoreModel.myScore.voices);
         // Playback myPlayback = myScoreModel.myVoiceFlavor.getPlayback(0, getIndex());
-        MidiLive.play(Relation.kill(pitch), Midi.NOTEOFF_VELOCITY_DEFAULT, //
+        new MidiLive(TpfLocal.INSTANCE.getMidiPut()).play(Relation.kill(pitch), Midi.NOTEOFF_VELOCITY_DEFAULT, //
             simpleChannelMap.channel(voice.midiInstrument));
         int ticks = (int) Math.ceil(Math.max(1, duration_ms) / SI.MILLISECONDS.doubleValue(scoreModel.myScore.seconds(1)));
         Note note = new Note(scoreModel.myScore.keySignature.dodecatonicScale().getTone(pitch), ticks);

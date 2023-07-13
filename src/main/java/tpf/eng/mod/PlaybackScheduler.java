@@ -8,8 +8,8 @@ import eng.jnt.ScoreJoint;
 import eng.jnt.ScoreJoint1;
 import eng.seq.MidiCompiler;
 import eng.seq.MidiSequence;
-import mid.put.rmi.RuntimeMidiPut;
 import tmp.Manager;
+import tpf.cfg.TpfLocal;
 import tpf.eng.sub.AudioSubscriber;
 import tpf.eng.sub.SubscriberList;
 
@@ -55,9 +55,9 @@ public class PlaybackScheduler {
   }
 
   void playSequence(MidiSequence midiSequence, AudioConfiguration audioConfiguration, int audio_first) {
-    MidiCompiler.playMidiSequence(midiSequence);
+    MidiCompiler.playMidiSequence(TpfLocal.INSTANCE.getMidiPut(), midiSequence);
     // ---
-    if (RuntimeMidiPut.INSTANCE.getMidiPut().isRunning()) {
+    if (TpfLocal.INSTANCE.getMidiPut().isRunning()) {
       subscriberList.forEach(audioSubscriber -> audioSubscriber.playbackStarted(audio_first));
       final Timer timer = new Timer();
       timer.schedule(new TimerTask() {
@@ -65,9 +65,9 @@ public class PlaybackScheduler {
 
         @Override
         public void run() {
-          if (RuntimeMidiPut.INSTANCE.getMidiPut().isRunning()) {
+          if (TpfLocal.INSTANCE.getMidiPut().isRunning()) {
             // MidiLocal.getInstance().getMidiOutput().getTickPosition() / AudioModel.factor;
-            long pos = AudioModel.getTicks(RuntimeMidiPut.INSTANCE.getMidiPut().getTickPosition());
+            long pos = AudioModel.getTicks(TpfLocal.INSTANCE.getMidiPut().getTickPosition());
             if (ticks != pos) {
               ticks = (int) pos;
               int true_ticks = audio_first + ticks;

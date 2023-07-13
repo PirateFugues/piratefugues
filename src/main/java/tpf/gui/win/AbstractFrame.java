@@ -293,9 +293,9 @@ public abstract class AbstractFrame {
     return new Point(myViewportX, 0);
   }
 
-  public void push(Plugin myPluginNew) {
+  public void push(Plugin pluginNext) {
     final Plugin myCopy = plugin;
-    setPlugin(myPluginNew);
+    setPlugin(pluginNext);
     pluginPrev = myCopy;
   }
 

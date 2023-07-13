@@ -17,6 +17,7 @@ import eng.tri.cho.BalancedChordScore;
 import eng.tri.cho.ChordScore;
 import sys.Filename;
 import tmp.Manager;
+import tpf.cfg.TpfLocal;
 
 /** The Pedal division is used to play the bass parts and has the deepest sounds.
  * The Great (bottom manual or second manual from the bottom) division has the main and loudest organ sounds
@@ -108,7 +109,7 @@ public class HauptwerkOrgan extends VirtualStudio {
   @Override
   public void sendAllNrpnOff() {
     allNrpn().forEach(nrpn -> {
-      MidiLive.sendNrpnAndData(nrpn_channel, nrpn, 0);
+      new MidiLive(TpfLocal.INSTANCE.getMidiPut()).sendNrpnAndData(nrpn_channel, nrpn, 0);
       try {
         Thread.sleep(3);
       } catch (Exception exception) {

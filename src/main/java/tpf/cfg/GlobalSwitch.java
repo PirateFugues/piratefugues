@@ -19,8 +19,12 @@ public class GlobalSwitch {
   public final ScoreDirectory database = new ScoreDirectory();
   public final ScoreDirectory scores = new ScoreDirectory();
   // ---
-  public File git;
+  public final MidiDevSelection midiPutSelection = new MidiDevSelection(true);
+  public final MidiDevSelection midiGetSelection = new MidiDevSelection(false);
+  // ---
   public File lilypond;
+  // ---
+  public File git;
   public File pianoteq;
   public File lame;
   // ---

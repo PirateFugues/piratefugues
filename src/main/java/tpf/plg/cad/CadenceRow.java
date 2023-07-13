@@ -24,8 +24,8 @@ import eng.tri.HarmonicType;
 import eng.tri.Triad;
 import eng.tri.TriadFormat;
 import eng.tri.cho.ChordScoreEmit;
-import mid.put.rmi.RuntimeMidiPut;
 import tpf.HcSvntDracones;
+import tpf.cfg.TpfLocal;
 import tpf.dat.cad.CadenceMatcher;
 import tpf.dat.cad.CadenceSheaf;
 import tpf.eng.mod.ScoreModel;
@@ -168,14 +168,14 @@ public final class CadenceRow extends AbstractRow {
             score.triad.put(ticks, triad);
             ++ticks;
           }
-          RuntimeMidiPut.INSTANCE.getMidiPut().stopSequencers();
+          TpfLocal.INSTANCE.getMidiPut().stopSequencers();
           Score myEmit = ChordScoreEmit.accompaniment( //
               score, HcSvntDracones.getVirtualStudio().createChordScore(), //
               false, scoreModel.audioModel.getNormalVelocity());
           for (Voice voice : myEmit.voices)
             voice.press.put(0, Dynamic.MF);
           // TODO TPF for hauptwerk still does not work, has to go through MidiCompiler/VirtualStudio/AudioModel
-          MidiCompiler.play(myEmit);
+          MidiCompiler.play(TpfLocal.INSTANCE.getMidiPut(), myEmit);
         }
         break;
       case MouseEvent.BUTTON2: // search

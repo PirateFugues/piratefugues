@@ -8,9 +8,8 @@ import javax.swing.JComponent;
 import javax.swing.JPanel;
 
 public final class RowPanel {
-  private GridBagLayout gridBagLayout = new GridBagLayout();
-  public JPanel jPanel = new JPanel(gridBagLayout);
-  private GridBagConstraints gridBagConstraints = new GridBagConstraints();
+  public final JPanel jPanel = new JPanel(new GridBagLayout());
+  private final GridBagConstraints gridBagConstraints = new GridBagConstraints();
 
   public RowPanel() {
     gridBagConstraints.fill = GridBagConstraints.HORIZONTAL;
@@ -18,10 +17,9 @@ public final class RowPanel {
     jPanel.setOpaque(false);
   }
 
-  public void add(JComponent jComponent) {
+  public void append(JComponent jComponent) {
     ++gridBagConstraints.gridy; // initially -1
-    gridBagLayout.setConstraints(jComponent, gridBagConstraints);
-    jPanel.add(jComponent);
+    jPanel.add(jComponent, gridBagConstraints);
     jPanel.repaint();
   }
 }

@@ -10,6 +10,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.NavigableSet;
 
+import javax.swing.JComponent;
 import javax.swing.JDialog;
 import javax.swing.JPopupMenu;
 import javax.swing.JScrollPane;
@@ -82,9 +83,13 @@ public abstract class AbstractPlugin {
     abstractRow.jComponent.addKeyListener(scoreModel.keyListener);
     // myAbstractRow.myJComponent.addKeyListener(myAbstractFrame);
     // ---
-    rowPanelHeader.add(abstractRow.jPanel);
-    rowPanelCenter.add(abstractRow.jComponent);
+    addHeaderCenter(abstractRow.jPanel, abstractRow.jComponent);
     abstractRowList.add(abstractRow);
+  }
+
+  protected void addHeaderCenter(JComponent jPanel1, JComponent jPanel2) {
+    rowPanelHeader.append(jPanel1);
+    rowPanelCenter.append(jPanel2);
   }
 
   /** @param bufferedImage as texture */

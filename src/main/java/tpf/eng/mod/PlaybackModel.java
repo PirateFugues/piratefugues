@@ -7,6 +7,7 @@ import java.util.concurrent.CopyOnWriteArraySet;
 import eng.Relation;
 import eng.mid.MidiLive;
 import mid.Midi;
+import tpf.cfg.TpfLocal;
 
 public class PlaybackModel {
   // not record, since no identification/equality is desired
@@ -24,7 +25,7 @@ public class PlaybackModel {
   private final Set<PitchPlayback> copyOnWriteArraySet = new CopyOnWriteArraySet<>();
 
   public int playLive(int pitch, int velocity, int channel) {
-    MidiLive.play( //
+    new MidiLive(TpfLocal.INSTANCE.getMidiPut()).play( //
         Relation.live(pitch), //
         velocity, //
         channel);
@@ -35,7 +36,7 @@ public class PlaybackModel {
   // TODO TPF API and implementation not good, should be exact
   public void restoreSilence() {
     for (PitchPlayback pitchPlayback : copyOnWriteArraySet)
-      MidiLive.play( //
+      new MidiLive(TpfLocal.INSTANCE.getMidiPut()).play( //
           Relation.kill(pitchPlayback.pitch), //
           Midi.NOTEOFF_VELOCITY_DEFAULT, //
           pitchPlayback.channel);

@@ -28,6 +28,7 @@ import eng.tri.cho.ChordScore;
 import eng.tri.cho.ChordScoreEmit;
 import sys.mat.IntRange;
 import tpf.HcSvntDracones;
+import tpf.cfg.TpfLocal;
 import tpf.eng.mod.ScoreModel;
 import tpf.gui.Colors;
 import tpf.gui.ComponentFactory;
@@ -173,7 +174,7 @@ class ChordLabel implements LazyMouseListener {
         VirtualStudio virtualStudio = HcSvntDracones.getVirtualStudio();
         ChordScore chordScore = virtualStudio.createChordScore();
         virtualStudio.getNrpnFor(chordScore.channel, Dynamic.MF).forEach( // ??? dynamics value is debatable
-            nrpn -> MidiLive.sendNrpnAndData(virtualStudio.nrpn_channel, nrpn, 0x7f));
+            nrpn -> new MidiLive(TpfLocal.INSTANCE.getMidiPut()).sendNrpnAndData(virtualStudio.nrpn_channel, nrpn, 0x7f));
         Score score = ChordScoreEmit.singleChord( //
             scoreModel.myScore, //
             triad.set(), //
@@ -200,7 +201,7 @@ class ChordLabel implements LazyMouseListener {
             if (playLive_final == scoreModel.playbackModel.playLive_index) {
               scoreModel.playbackModel.restoreSilence();
               virtualStudio.getNrpnFor(chordScore.channel, Dynamic.MF).forEach( //
-                  nrpn -> MidiLive.sendNrpnAndData(virtualStudio.nrpn_channel, nrpn, 0));
+                  nrpn -> new MidiLive(TpfLocal.INSTANCE.getMidiPut()).sendNrpnAndData(virtualStudio.nrpn_channel, nrpn, 0));
             }
           }).start();
         }

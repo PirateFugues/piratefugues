@@ -24,6 +24,7 @@ import ch.alpine.bridge.swing.SpinnerLabel;
 import eng.Dynamic;
 import eng.mid.MidiLive;
 import sys.mat.IntRange;
+import tpf.cfg.TpfLocal;
 import tpf.gui.ComponentFactory;
 
 class ChannelEditor {
@@ -54,7 +55,7 @@ class ChannelEditor {
         jToggleButton.addActionListener(m -> {
           try {
             int value = jToggleButton.isSelected() ? 0x7f : 0;
-            MidiLive.sendNrpnAndData(1, nrpn, value); // TODO TPF nrpn channel should come from elsewhere
+            new MidiLive(TpfLocal.INSTANCE.getMidiPut()).sendNrpnAndData(1, nrpn, value); // TODO TPF nrpn channel should come from elsewhere
           } catch (Exception exception) {
             throw new RuntimeException(exception);
           }

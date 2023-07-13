@@ -7,8 +7,8 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 import eng.scr.Score;
-import mid.put.rmi.RuntimeMidiPut;
 import tpf.cfg.LocalStatic;
+import tpf.cfg.TpfLocal;
 import tpf.dat.MusedataIterator;
 import tpf.dat.MusedataVisitor;
 import tpf.dat.Tag;
@@ -111,7 +111,7 @@ public enum HcSvntDracones {
   }
 
   static void shutdownPeripherals() {
-    RuntimeMidiPut.INSTANCE.shutdownMidiPut();
+    TpfLocal.INSTANCE.shutdownMidiPut();
     // MidiOut.instance.shutdown();
     // in case conditioner is loading: abort
     MusedataIterator.noMoreVisits();

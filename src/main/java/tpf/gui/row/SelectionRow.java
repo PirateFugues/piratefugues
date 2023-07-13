@@ -23,7 +23,7 @@ import javax.swing.JPopupMenu;
 
 import eng.ScoreEntry;
 import eng.utl.ScoreOps;
-import mid.put.rmi.RuntimeMidiPut;
+import tpf.cfg.TpfLocal;
 import tpf.eng.mod.AudioConfiguration;
 import tpf.eng.mod.AudioModel;
 import tpf.eng.sub.AudioSubscriber;
@@ -119,9 +119,9 @@ public class SelectionRow extends TickedRow {
         showPopupMenu();
         break;
       case MouseEvent.BUTTON3:
-        if (RuntimeMidiPut.INSTANCE.getMidiPut().isRunning())
+        if (TpfLocal.INSTANCE.getMidiPut().isRunning())
           // if (mouse_ticks != myAudioModel.audio_ticks)
-          RuntimeMidiPut.INSTANCE.getMidiPut().stopSequencers();
+          TpfLocal.INSTANCE.getMidiPut().stopSequencers();
         else
           audioModel.setSelectionEnd(mouse_ticks + 1);
         break;

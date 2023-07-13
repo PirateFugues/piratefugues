@@ -23,13 +23,13 @@ import eng.seq.MidiSafemode;
 import mid.MidiDevices;
 import mid.get.MidiGetPredicate;
 import mid.put.MidiPutPredicate;
-import mid.put.rmi.RuntimeMidiPut;
 import sys.gui.CommonFileChooser;
 import sys.gui.CommonFileChooser.FileSelection;
 import sys.gui.StandardMenu;
 import tpf.ThePirateFugues;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
+import tpf.cfg.TpfLocal;
 import tpf.gui.ComponentFactory;
 
 public class MidiMenu extends StandardMenu {
@@ -135,9 +135,9 @@ public class MidiMenu extends StandardMenu {
             File file = midiFileSelection.file;
             if (file.isFile()) {
               ObjectProperties.trySave(midiFileSelection, propFile);
-              RuntimeMidiPut.INSTANCE.getMidiPut().stopSequencers();
+              TpfLocal.INSTANCE.getMidiPut().stopSequencers();
               try {
-                RuntimeMidiPut.INSTANCE.getMidiPut().startSequence(MidiSystem.getSequence(file));
+                TpfLocal.INSTANCE.getMidiPut().startSequence(MidiSystem.getSequence(file));
               } catch (Exception exception) {
                 exception.printStackTrace();
               }
@@ -153,8 +153,8 @@ public class MidiMenu extends StandardMenu {
       CommonFileChooser commonFileChooser = CommonFileChooser.forMidi(file -> {
         try {
           MidiSafemode.defaultExport(file);
-          RuntimeMidiPut.INSTANCE.getMidiPut().stopSequencers();
-          RuntimeMidiPut.INSTANCE.getMidiPut().startSequence(MidiSafemode.getSequence(file));
+          TpfLocal.INSTANCE.getMidiPut().stopSequencers();
+          TpfLocal.INSTANCE.getMidiPut().startSequence(MidiSafemode.getSequence(file));
         } catch (Exception exception) {
           exception.printStackTrace();
         }

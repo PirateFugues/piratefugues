@@ -18,8 +18,8 @@ import eng.Torrent;
 import eng.scr.Score;
 import eng.seq.MidiCompiler;
 import eng.utl.Normalization;
-import mid.put.rmi.RuntimeMidiPut;
 import sys.mat.IntRange;
+import tpf.cfg.TpfLocal;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.Colors;
 
@@ -133,8 +133,8 @@ public class IvoryMacroRow extends TickedRow {
       break;
     }
     case MouseEvent.BUTTON2:
-      if (RuntimeMidiPut.INSTANCE.getMidiPut().isRunning())
-        RuntimeMidiPut.INSTANCE.getMidiPut().stopSequencers();
+      if (TpfLocal.INSTANCE.getMidiPut().isRunning())
+        TpfLocal.INSTANCE.getMidiPut().stopSequencers();
       else {
         Entry<Integer, Torrent> entry = voiceModel.voice.getEntryOver(mouse_ticks);
         if (entry != null) {
@@ -142,7 +142,7 @@ public class IvoryMacroRow extends TickedRow {
           score.voices.get(0).navigableMap.put(0, entry.getValue());
           score.bpm = scoreModel.myScore.bpm == null ? Score.bpm_fallback : scoreModel.myScore.bpm; // probably not necessary to check for null
           score.quarter = scoreModel.myScore.quarter;
-          MidiCompiler.play(score);
+          MidiCompiler.play(TpfLocal.INSTANCE.getMidiPut(), score);
         }
       }
       break;

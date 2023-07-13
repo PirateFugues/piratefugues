@@ -10,8 +10,8 @@ import eng.Voice;
 import eng.scr.Score;
 import eng.seq.MidiSequence;
 import eng.seq.PostponedSequence;
-import mid.put.MidiPut;
 import tmp.Manager;
+import tpf.cfg.TpfLocal;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;
 import tpf.eng.mod.AudioConfiguration;
@@ -22,12 +22,12 @@ public abstract class Playalong {
   private final Score score;
   private final PagesParam pagesParam;
   private final Sequence sequence;
-  private final MidiPut midiPut;
+  // private final MidiPut midiPut;
   private final ScoreModel scoreModel;
   public final TimerTask timerTask;
 
-  public Playalong(Tag tag, MidiPut midiPut) throws Exception {
-    this.midiPut = midiPut;
+  public Playalong(Tag tag) throws Exception {
+    // this.midiPut = midiPut;
     score = TagIO.read(tag);
     // Timescale.stretch(score, 2, 2, 2);
     pagesParam = PagesConfigure.pagesParam(tag, score);
@@ -48,13 +48,13 @@ public abstract class Playalong {
     MidiSequence midiSequence = scoreModel.audioModel.getSequence(audioConfiguration, PostponedSequence::create);
     // new PostponedSequence(score, score.voices);
     sequence = MidiSequence.createFrom(midiSequence);
-    midiPut.startSequence(sequence);
+    TpfLocal.INSTANCE.getMidiPut().startSequence(sequence);
     timerTask = new TimerTask() {
       @Override
       public void run() {
-        int page = pagesParam.measuresParam.pageOf(midiPut.getTickPosition(), score.measure() * AudioModel.FACTOR);
+        int page = pagesParam.measuresParam.pageOf(TpfLocal.INSTANCE.getMidiPut().getTickPosition(), score.measure() * AudioModel.FACTOR);
         setPage(page);
-        if (!midiPut.isRunning())
+        if (!TpfLocal.INSTANCE.getMidiPut().isRunning())
           stop();
       }
     };
@@ -64,7 +64,7 @@ public abstract class Playalong {
 
   public void stop() {
     timerTask.cancel();
-    midiPut.stopSequencers();
+    TpfLocal.INSTANCE.getMidiPut().stopSequencers();
     scoreModel.destroy();
   }
 }

@@ -21,7 +21,7 @@ import eng.scr.Score;
 import eng.seq.MidiCompiler;
 import eng.tri.cho.ChordScore;
 import mid.Midi;
-import mid.put.rmi.RuntimeMidiPut;
+import tpf.cfg.TpfLocal;
 import tpf.gui.ComponentFactory;
 import tpf.gui.DecorativePanel;
 
@@ -60,14 +60,14 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
         JButton jButton = ComponentFactory.createJButton("icon.pls.png");
         jButton.setToolTipText("play scale");
         jButton.addActionListener(actionEvent -> {
-          if (RuntimeMidiPut.INSTANCE.getMidiPut().isRunning())
-            RuntimeMidiPut.INSTANCE.getMidiPut().stopSequencers();
+          if (TpfLocal.INSTANCE.getMidiPut().isRunning())
+            TpfLocal.INSTANCE.getMidiPut().stopSequencers();
           else
             try {
               ChordScore chordScore = defaultPiano.createChordScore();
               chordScore.setPitchMean(spinnerLabelLevel.getValue());
               Score score = ChordScore.testScale(chordScore, spinnerLabelVeloc.getValue());
-              MidiCompiler.play(score);
+              MidiCompiler.play(TpfLocal.INSTANCE.getMidiPut(), score);
             } catch (Exception exception) {
               exception.printStackTrace();
             }
@@ -78,14 +78,14 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
         JButton jButton = ComponentFactory.createJButton("icon.pls.png");
         jButton.setToolTipText("play chords");
         jButton.addActionListener(actionEvent -> {
-          if (RuntimeMidiPut.INSTANCE.getMidiPut().isRunning())
-            RuntimeMidiPut.INSTANCE.getMidiPut().stopSequencers();
+          if (TpfLocal.INSTANCE.getMidiPut().isRunning())
+            TpfLocal.INSTANCE.getMidiPut().stopSequencers();
           else
             try {
               ChordScore chordScore = defaultPiano.createChordScore();
               chordScore.setPitchMean(spinnerLabelLevel.getValue());
               Score score = ChordScore.testChord(chordScore, spinnerLabelVeloc.getValue());
-              MidiCompiler.play(score);
+              MidiCompiler.play(TpfLocal.INSTANCE.getMidiPut(), score);
             } catch (Exception exception) {
               exception.printStackTrace();
             }
@@ -116,7 +116,7 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
           try {
             int command = Integer.parseInt(jTextFieldCommand.getText().trim());
             int value = Integer.parseInt(jTextFieldValue.getText().trim());
-            MidiLive.sendControlChange(midiChannelSpinner.getValue(), command, value); // 0x7f // channel
+            new MidiLive(TpfLocal.INSTANCE.getMidiPut()).sendControlChange(midiChannelSpinner.getValue(), command, value); // 0x7f // channel
           } catch (Exception exception) {
             throw new RuntimeException(exception);
           }
@@ -189,7 +189,7 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
         ActionListener actionListener = myActionEvent -> {
           try {
             int value = Integer.parseInt(jTextFieldValue.getText().trim());
-            MidiLive.sendPitchBend(midiChannelSpinner.getValue(), (short) value); // 0x7f // channel
+            new MidiLive(TpfLocal.INSTANCE.getMidiPut()).sendPitchBend(midiChannelSpinner.getValue(), (short) value); // 0x7f // channel
           } catch (Exception exception) {
             throw new RuntimeException(exception);
           }
@@ -233,7 +233,7 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
             int pitch = Integer.parseInt(jTextField.getText().trim());
             short value = (short) jSlider.getValue();
             jLabel.setText("" + value);
-            MidiLive.sendTuneKey(pitch, value); // 0x7f // channel
+            new MidiLive(TpfLocal.INSTANCE.getMidiPut()).sendTuneKey(pitch, value); // 0x7f // channel
           } catch (Exception exception) {
             exception.printStackTrace();
           }

@@ -27,10 +27,9 @@ import ch.alpine.bridge.ref.FieldsEditorParam;
 import ch.alpine.bridge.ref.util.PanelFieldsEditor;
 import ch.alpine.bridge.swing.CheckBoxIcon;
 import ch.alpine.bridge.swing.LookAndFeels;
-import mid.put.MidiPut;
-import mid.put.rmi.RuntimeMidiPut;
 import sys.mat.IntRange;
 import tpf.cfg.LocalStatic;
+import tpf.cfg.TpfLocal;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;
 
@@ -40,7 +39,7 @@ public class SoloistWindow implements LazyMouseListener {
   private static final int HEIGHT = 1080 - MARGIN_TOP;
   private static final int MARGIN_TURN = 350;
   // ---
-  private final MidiPut midiPut;
+  // private final MidiPut midiPut;
   private final JFrame jFrame = new JFrame();
   private final SoloistParam soloistParam = new SoloistParam();
   private int page = 0;
@@ -81,8 +80,7 @@ public class SoloistWindow implements LazyMouseListener {
     jComponent.repaint();
   }
 
-  public SoloistWindow(MidiPut midiPut) {
-    this.midiPut = midiPut;
+  public SoloistWindow() {
     WindowClosed.runs(jFrame, timer::cancel);
     WindowClosed.runs(jFrame, () -> {
       if (Objects.nonNull(playalong))
@@ -136,12 +134,12 @@ public class SoloistWindow implements LazyMouseListener {
   private Playalong playalong = null;
 
   public void toggle() {
-    if (Objects.isNull(playalong) || !midiPut.isRunning())
+    if (Objects.isNull(playalong) || !TpfLocal.INSTANCE.getMidiPut().isRunning())
       try {
         if (Objects.nonNull(playalong))
           playalong.stop();
         // ---
-        playalong = new Playalong(soloistParam.tag(), midiPut) {
+        playalong = new Playalong(soloistParam.tag()) {
           @Override
           public void setPage(int _page) {
             if (page != _page) {
@@ -195,7 +193,7 @@ public class SoloistWindow implements LazyMouseListener {
     FieldsEditorParam.GLOBAL.checkBoxParam.override = true;
     FieldsEditorParam.GLOBAL.checkBoxParam.icon = CheckBoxIcon.BALLIT;
     FieldsEditorParam.GLOBAL.checkBoxParam.size = 36;
-    MidiPut midiPut = RuntimeMidiPut.INSTANCE.getMidiPut();
-    new SoloistWindow(midiPut);
+    // MidiPut midiPut = TpfLocal.INSTANCE.getMidiPut();
+    new SoloistWindow();
   }
 }

@@ -29,7 +29,7 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import eng.scr.Score;
 import eng.utl.TpfStatics;
-import mid.put.rmi.RuntimeMidiPut;
+import tpf.cfg.TpfLocal;
 import tpf.dat.Tag;
 import tpf.dat.TempoDatabase;
 import tpf.gui.ComponentFactory;
@@ -135,7 +135,7 @@ public abstract class ControlBPM {
       score.bpm = bpm;
       TempoDatabase.getInstance().setTempo(getTag(), bpm);
     }
-    RuntimeMidiPut.INSTANCE.getMidiPut().setTempoInBPM(bpm); // a bit slow when audio is not yet active
+    TpfLocal.INSTANCE.getMidiPut().setTempoInBPM(bpm); // a bit slow when audio is not yet active
     updateString();
   }
 

@@ -15,6 +15,7 @@ import javax.swing.JToggleButton;
 import javax.swing.JToolBar;
 
 import eng.mid.MidiLive;
+import tpf.cfg.TpfLocal;
 import tpf.gui.ComponentFactory;
 
 public class HauptwerkEditor extends VirtualStudioEditor {
@@ -41,7 +42,7 @@ public class HauptwerkEditor extends VirtualStudioEditor {
           try {
             int nrpn = Integer.parseInt(jTextField.getText());
             int value = toggle ? 0x7f : 0;
-            MidiLive.sendNrpnAndData(nrpn_channel_default, nrpn, value);
+            new MidiLive(TpfLocal.INSTANCE.getMidiPut()).sendNrpnAndData(nrpn_channel_default, nrpn, value);
             System.out.println(String.format("send %d %d", nrpn, value));
           } catch (Exception exception) {
             throw new RuntimeException(exception);

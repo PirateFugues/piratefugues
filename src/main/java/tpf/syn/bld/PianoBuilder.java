@@ -20,6 +20,7 @@ import mid.Midi;
 import sys.mat.IntRange;
 import tmp.Manager;
 import tpf.HcSvntDracones;
+import tpf.cfg.TpfLocal;
 import tpf.eng.mod.ScoreModel;
 import tpf.plg.key.KeyboardSubscriber;
 import tpf.prj.bas.Condition;
@@ -117,7 +118,7 @@ public class PianoBuilder extends StackBuilder {
         int ticks_offset = sortedMap.lastKey();
         UndoInfo undoInfo = sortedMap.remove(ticks_offset);
         System.out.println("undo " + undoInfo.joint.getList());
-        MidiLive.play( //
+        new MidiLive(TpfLocal.INSTANCE.getMidiPut()).play( //
             undoInfo.joint.backwards(), //
             scoreModel.audioModel.getNormalVelocity(), //
             HcSvntDracones.getVirtualStudio().getDefaultChannel());
@@ -136,7 +137,7 @@ public class PianoBuilder extends StackBuilder {
       for (Relation relation : undoInfo.joint) {
         Integer myInteger = relation.pitchPost();
         if (myInteger != null)
-          MidiLive.play( //
+          new MidiLive(TpfLocal.INSTANCE.getMidiPut()).play( //
               Relation.kill(myInteger), //
               Midi.NOTEOFF_VELOCITY_DEFAULT, //
               HcSvntDracones.getVirtualStudio().getDefaultChannel());
@@ -210,7 +211,7 @@ public class PianoBuilder extends StackBuilder {
       Joint joint = scoreJoint.navigableMap.get(1);
       undoInfo.joint = joint;
       // System.out.println("inse " + myJoint.myList);
-      MidiLive.play( //
+      new MidiLive(TpfLocal.INSTANCE.getMidiPut()).play( //
           joint, //
           scoreModel.audioModel.getNormalVelocity(), //
           HcSvntDracones.getVirtualStudio().getDefaultChannel());

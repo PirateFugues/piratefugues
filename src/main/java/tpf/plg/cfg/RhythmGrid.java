@@ -11,7 +11,7 @@ import tpf.gui.ComponentFactory;
 import tpf.plg.PanelGrid;
 
 class RhythmGrid extends PanelGrid {
-  RhythmGrid(AudioModel audioModel) {
+  public RhythmGrid(AudioModel audioModel) {
     super(2);
     // ---
     {

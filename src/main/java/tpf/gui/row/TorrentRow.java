@@ -26,6 +26,7 @@ import eng.scr.Score;
 import eng.seq.SimpleChannelMap;
 import eng.tri.Triad;
 import sys.mat.IntRange;
+import tpf.cfg.TpfLocal;
 import tpf.eng.mod.ScoreClipboard;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.Colors;
@@ -230,7 +231,7 @@ public abstract class TorrentRow extends MultiVoiceRow {
             notePressed = getNoteHint(mouse_ticks, mouse_ivory, lastTicks);
             voiceModel.installNote(mouse_ticks, notePressed);
             SimpleChannelMap simpleChannelMap = new SimpleChannelMap(scoreModel.myScore.voices);
-            MidiLive.play( //
+            new MidiLive(TpfLocal.INSTANCE.getMidiPut()).play( //
                 Relation.live(notePressed.tone().pitch()), //
                 scoreModel.audioModel.getNormalVelocity(), //
                 simpleChannelMap.channel(voiceModel.voice.midiInstrument));
@@ -461,7 +462,7 @@ public abstract class TorrentRow extends MultiVoiceRow {
     case MouseEvent.BUTTON1:
       if (notePressed != null) {
         SimpleChannelMap simpleChannelMap = new SimpleChannelMap(scoreModel.myScore.voices);
-        MidiLive.play(Relation.kill(notePressed.tone().pitch()), //
+        new MidiLive(TpfLocal.INSTANCE.getMidiPut()).play(Relation.kill(notePressed.tone().pitch()), //
             scoreModel.audioModel.getNormalVelocity(), //
             simpleChannelMap.channel(voiceModelPressed.voice.midiInstrument));
         // ---

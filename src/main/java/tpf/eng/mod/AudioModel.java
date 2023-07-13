@@ -34,11 +34,11 @@ import eng.tri.cho.ChordScore;
 import eng.tri.cho.ChordScoreEmit;
 import eng.utl.Timescale;
 import mid.Midi;
-import mid.put.rmi.RuntimeMidiPut;
 import sys.mat.IntRange;
 import sys.mat.IntRanges;
 import tmp.Manager;
 import tpf.HcSvntDracones;
+import tpf.cfg.TpfLocal;
 import tpf.eng.sub.AudioSubscriber;
 import tpf.eng.sub.InlaySubscriber;
 import tpf.syn.Inlay;
@@ -149,8 +149,8 @@ public class AudioModel {
 
   // TODO TPF limp and ritardando don't go together
   public void togglePlay(final AudioConfiguration audioConfiguration) {
-    if (RuntimeMidiPut.INSTANCE.getMidiPut().isRunning()) {
-      RuntimeMidiPut.INSTANCE.getMidiPut().stopSequencers();
+    if (TpfLocal.INSTANCE.getMidiPut().isRunning()) {
+      TpfLocal.INSTANCE.getMidiPut().stopSequencers();
       if (dynamics)
         HcSvntDracones.getVirtualStudio().sendAllNrpnOff();
     } else {

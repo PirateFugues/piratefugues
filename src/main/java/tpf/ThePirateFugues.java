@@ -9,6 +9,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 
 import ch.alpine.bridge.awt.SplashScreen;
 import ch.alpine.bridge.io.FileBlock;
@@ -225,6 +226,8 @@ public class ThePirateFugues extends ToolbarFrame {
         thePirateFugues.openAction();
       if (Objects.nonNull(splashScreen))
         splashScreen.dispose();
+    } else {
+      JOptionPane.showConfirmDialog(null, "here");
     }
   }
 }
