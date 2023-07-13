@@ -10,7 +10,6 @@ import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import mid.MidiDevices;
 import mid.get.MidiGetPredicate;
 import mid.put.MidiPutPredicate;
-import tpf.mid.gui.MidiMenu;
 
 @ReflectionMarker
 public class MidiDevSelection {
@@ -18,6 +17,9 @@ public class MidiDevSelection {
   @FieldSelectionCallback("names")
   public String name = "";
   public Boolean regex = false;
+  /** purpose of maxMidi is to limit matches of type
+   * VirMIDI [hw:0,0,0], VirMIDI [hw:0,0,1], ... */
+  public static final int DEVICES_LIMIT = 5; // magic const
 
   public MidiDevSelection(boolean isMidiInput) {
     this.isPut = isMidiInput;
@@ -32,6 +34,6 @@ public class MidiDevSelection {
   public List<String> names() {
     return MidiDevices.getList(isPut //
         ? MidiPutPredicate.INSTANCE
-        : MidiGetPredicate.INSTANCE, MidiMenu.DEVICES_LIMIT).stream().map(Info::getName).toList();
+        : MidiGetPredicate.INSTANCE, MidiDevSelection.DEVICES_LIMIT).stream().map(Info::getName).toList();
   }
 }

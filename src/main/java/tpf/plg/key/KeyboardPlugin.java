@@ -17,10 +17,10 @@ import eng.mid.RelationReceiver;
 import mid.MidiDevices;
 import mid.get.MidiGetPredicate;
 import sys.mat.IntRange;
+import tpf.cfg.MidiDevSelection;
 import tpf.eng.mod.ClefBoundsModel;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.ComponentFactory;
-import tpf.mid.gui.MidiMenu;
 import tpf.plg.PlainPlugin;
 
 public class KeyboardPlugin extends PlainPlugin {
@@ -101,7 +101,7 @@ public class KeyboardPlugin extends PlainPlugin {
       jToggleButton.addMouseListener(new MouseAdapter() {
         @Override
         public void mouseEntered(MouseEvent mouseEvent) {
-          jToggleButton.setEnabled(!MidiDevices.getList(MidiGetPredicate.INSTANCE, MidiMenu.DEVICES_LIMIT).isEmpty());
+          jToggleButton.setEnabled(!MidiDevices.getList(MidiGetPredicate.INSTANCE, MidiDevSelection.DEVICES_LIMIT).isEmpty());
         }
 
         @Override
