@@ -16,12 +16,12 @@ import eng.PitchRange;
 import eng.ScaleTranspose;
 import eng.Torrent;
 import eng.scr.Score;
-import eng.seq.MidiCompiler;
 import eng.utl.Normalization;
 import sys.mat.IntRange;
 import tpf.cfg.TpfLocal;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.Colors;
+import tpf.mid.vst.MidiCompiler;
 
 public class IvoryMacroRow extends TickedRow {
   // TODO TPF ivoryMacroRow is pretty wrong, since not chromatic but ivory!
@@ -142,7 +142,7 @@ public class IvoryMacroRow extends TickedRow {
           score.voices.get(0).navigableMap.put(0, entry.getValue());
           score.bpm = scoreModel.myScore.bpm == null ? Score.bpm_fallback : scoreModel.myScore.bpm; // probably not necessary to check for null
           score.quarter = scoreModel.myScore.quarter;
-          MidiCompiler.play(TpfLocal.INSTANCE.getMidiPut(), score);
+          TpfLocal.INSTANCE.getMidiPut().startSequence(MidiCompiler.play(score));
         }
       }
       break;

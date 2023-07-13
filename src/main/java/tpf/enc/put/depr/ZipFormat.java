@@ -3,8 +3,6 @@ package tpf.enc.put.depr;
 
 import java.io.File;
 
-import javax.sound.midi.Sequence;
-
 import ch.alpine.bridge.io.ZipDirectory;
 import eng.enc.Encoding;
 import eng.enc.ScoreIO;
@@ -51,15 +49,12 @@ public class ZipFormat implements ExportScoreFormat, //
     ScoreIO.write(Encoding.MIDI, directory, filename.title(), score, object);
     {
       MidiSequence midiSequence = new PostponedSequence(score, score.voices);
-      // midiSequence.setText(exportOptions.lyric);
-      Sequence sequence = MidiSequence.createFrom(midiSequence);
-      Midi.write(sequence, new File(file.getParentFile(), filename.title() + "_recording.mid"));
+      Midi.write(midiSequence.getSequence(), new File(file.getParentFile(), filename.title() + "_recording.mid"));
     }
     { // export EnsembleSequence even if chords is empty
       Score myClone = ensembleCopy(score, score.voices(), velocity);
       MidiSequence midiSequence = new PostponedSequence(myClone, myClone.voices);
-      Sequence sequence = MidiSequence.createFrom(midiSequence);
-      Midi.write(sequence, new File(directory, filename.title() + "_playback.mid"));
+      Midi.write(midiSequence.getSequence(), new File(directory, filename.title() + "_playback.mid"));
     }
     VoicedSequence.bulk(directory, filename.title(), score);
     {

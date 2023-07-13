@@ -142,7 +142,7 @@ public enum Exports {
     MidiSequence midiSequence = scoreModel.audioModel.getSequence(audioConfiguration, PostponedSequence::create);
     File file = new File(dir, title + ".mid");
     try {
-      Sequence sequence = MidiSequence.createFrom(midiSequence);
+      Sequence sequence = midiSequence.getSequence();
       Midi.write(sequence, file);
       MidiListings.defaultExportHtml(file);
       List<ProcessBuilder> list = new LinkedList<>();
@@ -168,7 +168,7 @@ public enum Exports {
       MidiSequence midiSequence = scoreModel.audioModel.getSequence(audioConfiguration, entry.getValue());
       try {
         File file = new File(dir, title + "_" + entry.getKey() + ".mid");
-        Sequence sequence = MidiSequence.createFrom(midiSequence);
+        Sequence sequence = midiSequence.getSequence();
         Midi.write(sequence, file);
         MidiListings.defaultExportHtml(file);
         {

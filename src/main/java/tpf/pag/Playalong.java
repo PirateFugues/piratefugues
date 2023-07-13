@@ -4,8 +4,6 @@ import java.util.Iterator;
 import java.util.Set;
 import java.util.TimerTask;
 
-import javax.sound.midi.Sequence;
-
 import eng.Voice;
 import eng.scr.Score;
 import eng.seq.MidiSequence;
@@ -21,8 +19,6 @@ import tpf.eng.mod.ScoreModel;
 public abstract class Playalong {
   private final Score score;
   private final PagesParam pagesParam;
-  private final Sequence sequence;
-  // private final MidiPut midiPut;
   private final ScoreModel scoreModel;
   public final TimerTask timerTask;
 
@@ -47,8 +43,7 @@ public abstract class Playalong {
     AudioConfiguration audioConfiguration = new AudioConfiguration(score.voices, true, true, 0);
     MidiSequence midiSequence = scoreModel.audioModel.getSequence(audioConfiguration, PostponedSequence::create);
     // new PostponedSequence(score, score.voices);
-    sequence = MidiSequence.createFrom(midiSequence);
-    TpfLocal.INSTANCE.getMidiPut().startSequence(sequence);
+    TpfLocal.INSTANCE.getMidiPut().startSequence(midiSequence.getSequence());
     timerTask = new TimerTask() {
       @Override
       public void run() {

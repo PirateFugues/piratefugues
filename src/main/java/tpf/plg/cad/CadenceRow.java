@@ -18,7 +18,6 @@ import eng.Division;
 import eng.Dynamic;
 import eng.Voice;
 import eng.scr.Score;
-import eng.seq.MidiCompiler;
 import eng.tri.Chord;
 import eng.tri.HarmonicType;
 import eng.tri.Triad;
@@ -31,6 +30,7 @@ import tpf.dat.cad.CadenceSheaf;
 import tpf.eng.mod.ScoreModel;
 import tpf.gui.Colors;
 import tpf.gui.row.AbstractRow;
+import tpf.mid.vst.MidiCompiler;
 
 public final class CadenceRow extends AbstractRow {
   private ChordLabel chordLabel;
@@ -175,7 +175,7 @@ public final class CadenceRow extends AbstractRow {
           for (Voice voice : myEmit.voices)
             voice.press.put(0, Dynamic.MF);
           // TODO TPF for hauptwerk still does not work, has to go through MidiCompiler/VirtualStudio/AudioModel
-          MidiCompiler.play(TpfLocal.INSTANCE.getMidiPut(), myEmit);
+          TpfLocal.INSTANCE.getMidiPut().startSequence(MidiCompiler.play(myEmit));
         }
         break;
       case MouseEvent.BUTTON2: // search

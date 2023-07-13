@@ -18,7 +18,6 @@ import javax.swing.JToolBar;
 import ch.alpine.bridge.swing.SpinnerLabel;
 import eng.mid.MidiLive;
 import eng.scr.Score;
-import eng.seq.MidiCompiler;
 import eng.tri.cho.ChordScore;
 import mid.Midi;
 import tpf.cfg.TpfLocal;
@@ -67,7 +66,7 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
               ChordScore chordScore = defaultPiano.createChordScore();
               chordScore.setPitchMean(spinnerLabelLevel.getValue());
               Score score = ChordScore.testScale(chordScore, spinnerLabelVeloc.getValue());
-              MidiCompiler.play(TpfLocal.INSTANCE.getMidiPut(), score);
+              TpfLocal.INSTANCE.getMidiPut().startSequence(MidiCompiler.play(score));
             } catch (Exception exception) {
               exception.printStackTrace();
             }
@@ -85,7 +84,7 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
               ChordScore chordScore = defaultPiano.createChordScore();
               chordScore.setPitchMean(spinnerLabelLevel.getValue());
               Score score = ChordScore.testChord(chordScore, spinnerLabelVeloc.getValue());
-              MidiCompiler.play(TpfLocal.INSTANCE.getMidiPut(), score);
+              TpfLocal.INSTANCE.getMidiPut().startSequence(MidiCompiler.play(score));
             } catch (Exception exception) {
               exception.printStackTrace();
             }

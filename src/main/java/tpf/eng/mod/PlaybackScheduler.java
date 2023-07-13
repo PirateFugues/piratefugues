@@ -6,7 +6,6 @@ import java.util.TimerTask;
 
 import eng.jnt.ScoreJoint;
 import eng.jnt.ScoreJoint1;
-import eng.seq.MidiCompiler;
 import eng.seq.MidiSequence;
 import tmp.Manager;
 import tpf.cfg.TpfLocal;
@@ -55,7 +54,11 @@ public class PlaybackScheduler {
   }
 
   void playSequence(MidiSequence midiSequence, AudioConfiguration audioConfiguration, int audio_first) {
-    MidiCompiler.playMidiSequence(TpfLocal.INSTANCE.getMidiPut(), midiSequence);
+    try {
+      TpfLocal.INSTANCE.getMidiPut().startSequence(midiSequence.getSequence());
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
     // ---
     if (TpfLocal.INSTANCE.getMidiPut().isRunning()) {
       subscriberList.forEach(audioSubscriber -> audioSubscriber.playbackStarted(audio_first));
