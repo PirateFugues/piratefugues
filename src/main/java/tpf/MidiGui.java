@@ -25,6 +25,7 @@ import tpf.mid.gui.MidiIO;
 import tpf.mid.gui.MidiMenu;
 
 // TODO TPF when server is restarted, then client is not notified but becomes invalid...
+// FIXME TPF termination does not work
 public class MidiGui extends ToolbarFrame {
   final Manager manager = LocalStatic.getUserManager(getClass());
   final JToggleButton jToggleButtonMidiOut = ComponentFactory.createJToggleButton( //

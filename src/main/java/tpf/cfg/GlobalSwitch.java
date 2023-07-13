@@ -28,6 +28,8 @@ public class GlobalSwitch {
   public Boolean showSplashScreen = true;
   @FieldLabel("main window always on top of desktop")
   public Boolean rootAlwaysOnTop = false;
+  @FieldLabel("open score from last session")
+  public Boolean openPreviousScore = false;
   @FieldLabel("single score browse mode")
   public Boolean singleScoreMode = false;
   @FieldLabel("use jpg as image file format instead of png")

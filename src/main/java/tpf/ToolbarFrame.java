@@ -17,6 +17,7 @@ import sys.gui.WindowAncestor;
 import tpf.cfg.LocalStatic;
 import tpf.gui.ComponentFactory;
 
+// TODO TPF refactor more with MidiGui and TPF
 abstract class ToolbarFrame {
   final JFrame jFrame = new JFrame(getClass().getSimpleName());
   final JToolBar jToolBar = ComponentFactory.createJToolBar();

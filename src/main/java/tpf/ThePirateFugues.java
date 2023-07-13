@@ -41,7 +41,6 @@ import tpf.gui.win.PirateLogo;
 import tpf.mid.vst.VirtualStudioChooser;
 
 // FIXME TPF rendering of pitchRange in tower plugin is wrong/dubious: to see use pitchrange of width == 1
-// FIXME TPF check all serializable implementations and motivations
 /** main entry point for ThePirateFugues */
 public class ThePirateFugues extends ToolbarFrame {
   final Manager manager = LocalStatic.getUserManager(getClass());
@@ -220,7 +219,10 @@ public class ThePirateFugues extends ToolbarFrame {
       if (DesignThemes.values().isEmpty())
         DesignThemeBuilder.manifestAll();
       // ---
-      HcSvntDracones.thePirateFugues = new ThePirateFugues();
+      ThePirateFugues thePirateFugues = new ThePirateFugues();
+      HcSvntDracones.thePirateFugues = thePirateFugues;
+      if (GlobalSwitch.GLOBAL.openPreviousScore)
+        thePirateFugues.openAction();
       if (Objects.nonNull(splashScreen))
         splashScreen.dispose();
     }

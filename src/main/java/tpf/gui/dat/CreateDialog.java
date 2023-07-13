@@ -43,6 +43,7 @@ public class CreateDialog {
   final Manager manager = LocalStatic.getUserManager(getClass());
   final JDialog jDialog;
   MusedataBox musedataBox = new MusedataBox();
+  // TODO TPF use PanelFieldEditor for fields that qualify
   public final JTextField jTextField = new JTextField();
   public final SpinnerLabel<Integer> spinnerVoices = SpinnerLabel.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
   private boolean openOption = true;
