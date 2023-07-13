@@ -32,7 +32,6 @@ import tpf.dat.Musedata;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;
 import tpf.dat.TempoDatabase;
-import tpf.eng.mod.GitTagModels;
 import tpf.eng.mod.TagModel;
 import tpf.gui.ComponentFactory;
 
@@ -158,8 +157,8 @@ public class TagSelectorMenu extends StandardMenu {
               stringBuilder.append("v=" + score.voices());
               stringBuilder.append('\u3000');
               stringBuilder.append(score.getMeter().toString());
-              stringBuilder.append('\u3000');
-              stringBuilder.append("git=" + GitTagModels.gitDirectoryExists(tag));
+//              stringBuilder.append('\u3000');
+//              stringBuilder.append("git=" + GitTagModels.gitDirectoryExists(tag));
               jMenuItem.setToolTipText(stringBuilder.toString());
             }
           } catch (Exception exception) {

@@ -12,7 +12,6 @@ import tpf.plg.cfg.StylePlugin;
 import tpf.plg.cmp.RatingPlugin;
 import tpf.plg.edt.EditorPlugin;
 import tpf.plg.fug.FugalPlugin;
-import tpf.plg.git.VersionPlugin;
 import tpf.plg.inl.InlayPlugin;
 import tpf.plg.key.KeyboardPlugin;
 import tpf.plg.mus.CriteriaPlugin;
@@ -37,7 +36,7 @@ public enum Plugin {
   Criteria(() -> new CriteriaPlugin()), //
   Cadence(() -> new CadencePlugin()), //
   Rating(() -> new RatingPlugin()), //
-  Version(() -> new VersionPlugin()), //
+//  Version(() -> new VersionPlugin()), //
   ; //
   // ---
 

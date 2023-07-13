@@ -5,14 +5,13 @@ import java.util.Collections;
 import java.util.EnumSet;
 import java.util.Set;
 
-import tpf.eng.mod.GitTagModel;
 import tpf.eng.mod.ScoreModel;
 import tpf.plg.Plugin;
 
 public enum WindowType {
   composer(EnumSet.of(Plugin.Editor, Plugin.Inlay, Plugin.Tower, Plugin.Fugal, Plugin.Piano)),
   macro(EnumSet.of(Plugin.Keyboard, Plugin.Public, Plugin.Macro)),
-  library(EnumSet.of(Plugin.Config, Plugin.Style, Plugin.Musedata, Plugin.Criteria, Plugin.Cadence, Plugin.Rating, Plugin.Version));
+  library(EnumSet.of(Plugin.Config, Plugin.Style, Plugin.Musedata, Plugin.Criteria, Plugin.Cadence, Plugin.Rating));
 
   /** unmodifiable */
   final Set<Plugin> set;
@@ -22,9 +21,6 @@ public enum WindowType {
   }
 
   public AbstractFrame createAbstractFrame(ScoreModel scoreModel) {
-    Set<Plugin> myCopy = EnumSet.copyOf(set);
-    if (!(scoreModel instanceof GitTagModel))
-      myCopy.remove(Plugin.Version);
     return customizedFrame(toString(), scoreModel, set);
   }
   // static AbstractFrame createSquare(ScoreModel myScoreModel) {

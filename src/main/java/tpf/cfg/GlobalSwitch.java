@@ -24,7 +24,6 @@ public class GlobalSwitch {
   // ---
   public File lilypond;
   // ---
-  public File git;
   public File pianoteq;
   public File lame;
   // ---
@@ -49,8 +48,8 @@ public class GlobalSwitch {
   public Boolean bypassShowFiles = false;
   @FieldLabel("accept notation fonts with incomplete charset")
   public Boolean incompleteFonts = false;
-  @FieldLabel("don't use git repository; don't keep undo history")
-  public Boolean disableGitUsage = false;
+//  @FieldLabel("don't use git repository; don't keep undo history")
+//  public Boolean disableGitUsage = false;
   @FieldLabel("debug features")
   public Boolean debugFeaturesOn = false; // visualize more data structures, and route through extra checks for validation
 
