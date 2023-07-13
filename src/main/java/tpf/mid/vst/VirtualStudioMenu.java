@@ -12,7 +12,7 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
-import sys.gui.EnumMenu;
+import ch.alpine.bridge.swing.SpinnerMenu;
 import sys.gui.StandardMenu;
 import sys.mat.IntRange;
 import tpf.gui.Colors;
@@ -69,7 +69,7 @@ public abstract class VirtualStudioMenu extends StandardMenu {
   public void south(JComponent jComponent, VirtualStudio virtualStudio) {
     JPopupMenu jPopupMenu = designShow();
     if (virtualStudio != null)
-      map.get(virtualStudio).setBackground(EnumMenu.ACTIVE_ITEM);
+      SpinnerMenu.setBackgroundHighlight(map.get(virtualStudio));
     // south(myJComponent);
     jPopupMenu.show(jComponent, 0, jComponent.getSize().height);
   }

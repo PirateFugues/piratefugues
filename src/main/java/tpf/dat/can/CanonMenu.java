@@ -15,7 +15,7 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
-import sys.gui.EnumMenu;
+import ch.alpine.bridge.swing.SpinnerMenu;
 import sys.gui.StandardMenu;
 
 public abstract class CanonMenu extends StandardMenu {
@@ -52,7 +52,7 @@ public abstract class CanonMenu extends StandardMenu {
   public void south(JComponent jComponent, Canon canon) {
     JPopupMenu jPopupMenu = designShow();
     if (Objects.nonNull(canon))
-      map.get(canon).setBackground(EnumMenu.ACTIVE_ITEM);
+      SpinnerMenu.setBackgroundHighlight(map.get(canon));
     // south(myJComponent);
     jPopupMenu.show(jComponent, 0, jComponent.getSize().height);
   }

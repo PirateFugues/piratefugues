@@ -25,6 +25,7 @@ import ch.alpine.bridge.awt.WindowBounds;
 import ch.alpine.bridge.awt.WindowClosed;
 import ch.alpine.bridge.ref.FieldsEditorParam;
 import ch.alpine.bridge.ref.util.PanelFieldsEditor;
+import ch.alpine.bridge.swing.CheckBoxIcon;
 import ch.alpine.bridge.swing.LookAndFeels;
 import mid.put.MidiPut;
 import mid.put.rmi.RuntimeMidiPut;
@@ -191,6 +192,9 @@ public class SoloistWindow implements LazyMouseListener {
     FieldsEditorParam.GLOBAL.textFieldFont_override = true;
     FieldsEditorParam.GLOBAL.componentMinSize_override = true;
     FieldsEditorParam.GLOBAL.componentMinSize = 50;
+    FieldsEditorParam.GLOBAL.checkBoxIcon_override = true;
+    FieldsEditorParam.GLOBAL.checkBoxIcon = CheckBoxIcon.BALLIT;
+    FieldsEditorParam.GLOBAL.checkBoxIconSize = 36;
     MidiPut midiPut = RuntimeMidiPut.INSTANCE.getMidiPut();
     new SoloistWindow(midiPut);
   }
