@@ -37,7 +37,7 @@ public class VoiceModel {
   public Stem stem = Stem.UP; // stem up =1, down =-1
   public int cursor_ticks;
   public final SubscriberList<ClefSubscriber> clefSubscribers = new SubscriberList<>();
-  KeyboardSubscriber keyboardSubscriber = new KeyboardSubscriber() {
+  final KeyboardSubscriber keyboardSubscriber = new KeyboardSubscriber() {
     Integer myPitch = null;
     long playLive_index = 0;
 
@@ -46,32 +46,32 @@ public class VoiceModel {
       int pitch = list.get(0).integer0;
       if (myPitch == null && scoreModel.canEditTorrents() && isSelectedVoice()) {
         myPitch = pitch;
-        playLive_index = System.nanoTime();
-        final long playLive_final = playLive_index;
-        new Thread(new Runnable() {
-          int ticks = cursor_ticks;
-
-          @Override
-          public void run() {
-            while (playLive_final == playLive_index) {
-              int division = scoreModel.myScore.division.depthAt(ticks);
-              // System.out.println("called in thread");
-              scoreModel.metronome.playDivision(division);
-              ++ticks;
-              // compensates for lag
-              // () * 60000 / (myScoreModel.myScore.bpm * myScoreModel.myScore.quarter)
-              // TODO TPF use units
-              long delay_total = SI.MILLISECONDS.longValue(scoreModel.myScore.seconds(ticks - cursor_ticks));
-              long sleep = delay_total - (System.nanoTime() - playLive_final) / 1000000; // nano seconds to ms
-              if (0 < sleep) // might be negative if there is lag
-                try {
-                  Thread.sleep(sleep);
-                } catch (Exception exception) {
-                  exception.printStackTrace();
-                }
-            }
-          }
-        }).start();
+        // playLive_index = System.nanoTime();
+        // final long playLive_final = playLive_index;
+        // new Thread(new Runnable() {
+        // int ticks = cursor_ticks;
+        //
+        // @Override
+        // public void run() {
+        // while (playLive_final == playLive_index) {
+        //// int division = scoreModel.myScore.division.depthAt(ticks);
+        // // System.out.println("called in thread");
+        //// scoreModel.metronome.playDivision(division);
+        // ++ticks;
+        // // compensates for lag
+        // // () * 60000 / (myScoreModel.myScore.bpm * myScoreModel.myScore.quarter)
+        // // TODO TPF use units
+        // long delay_total = SI.MILLISECONDS.longValue(scoreModel.myScore.seconds(ticks - cursor_ticks));
+        // long sleep = delay_total - (System.nanoTime() - playLive_final) / 1000000; // nano seconds to ms
+        // if (0 < sleep) // might be negative if there is lag
+        // try {
+        // Thread.sleep(sleep);
+        // } catch (Exception exception) {
+        // exception.printStackTrace();
+        // }
+        // }
+        // }
+        // }).start();
         // Playback myPlayback = myScoreModel.myVoiceFlavor.getPlayback(0, getIndex());
         SimpleChannelMap simpleChannelMap = new SimpleChannelMap(scoreModel.myScore.voices);
         MidiLive.play(Relation.live(pitch), scoreModel.audioModel.getNormalVelocity(), //

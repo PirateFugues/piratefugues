@@ -192,9 +192,9 @@ public class SoloistWindow implements LazyMouseListener {
     FieldsEditorParam.GLOBAL.textFieldFont_override = true;
     FieldsEditorParam.GLOBAL.componentMinSize_override = true;
     FieldsEditorParam.GLOBAL.componentMinSize = 50;
-    FieldsEditorParam.GLOBAL.checkBoxIcon_override = true;
-    FieldsEditorParam.GLOBAL.checkBoxIcon = CheckBoxIcon.BALLIT;
-    FieldsEditorParam.GLOBAL.checkBoxIconSize = 36;
+    FieldsEditorParam.GLOBAL.checkBoxParam.override = true;
+    FieldsEditorParam.GLOBAL.checkBoxParam.icon = CheckBoxIcon.BALLIT;
+    FieldsEditorParam.GLOBAL.checkBoxParam.size = 36;
     MidiPut midiPut = RuntimeMidiPut.INSTANCE.getMidiPut();
     new SoloistWindow(midiPut);
   }

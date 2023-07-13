@@ -87,26 +87,6 @@ public class PlaybackScheduler {
           }
         }
       }, 0, 100); // lower bound for redraw
-      if (0 < audioConfiguration.metronome)
-        timer.schedule(new TimerTask() {
-          int ticks = -1;
-
-          @Override
-          public void run() {
-            if (RuntimeMidiPut.INSTANCE.getMidiPut().isRunning()) {
-              // MidiLocal.getInstance().getMidiOutput().getTickPosition() / AudioModel.factor
-              long pos = AudioModel.getTicks(RuntimeMidiPut.INSTANCE.getMidiPut().getTickPosition());
-              if (ticks != pos) {
-                ticks = (int) pos;
-                int true_ticks = audio_first + ticks;
-                int division = scoreModel.myScore.division.depthAt(true_ticks);
-                if (division < audioConfiguration.metronome) {
-                  scoreModel.metronome.playDivision(Math.max(0, 5 - audioConfiguration.metronome) / 2 + division);
-                }
-              }
-            }
-          }
-        }, 0, 15);
     }
   }
 

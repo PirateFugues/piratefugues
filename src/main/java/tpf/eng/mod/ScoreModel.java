@@ -48,7 +48,6 @@ import eng.scr.Score;
 import eng.tri.Triad;
 import eng.utl.ScoreMerge;
 import eng.utl.Timeshift;
-import snd.smp.Metronome;
 import sys.mat.IntRange;
 import tmp.Manager;
 import tpf.cfg.GlobalSwitch;
@@ -140,7 +139,6 @@ public class ScoreModel {
   public final InlayBuilder inlayBuilder;
   /** for inlay thread and condition set QUESTION: is this for any recurring task !? */
   public Timer timer = new Timer();
-  public Metronome metronome = new Metronome();
   // ---
   public final SortedSet<Musedata> musedataSet = new TreeSet<>(); // sorted for canon gui, ...
   public final Set<Harmony> harmonySet = EnumSet.noneOf(Harmony.class);

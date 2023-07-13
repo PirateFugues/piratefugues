@@ -10,7 +10,6 @@ import java.util.Set;
 import java.util.SortedMap;
 import java.util.TreeMap;
 
-import eng.Division;
 import eng.Joint;
 import eng.Relation;
 import eng.ScoreArray;
@@ -171,15 +170,14 @@ public class PianoBuilder extends StackBuilder {
   private void insert(Collection<Relation> collection) {
     Tower tower = stack_peek();
     // ---
-    // if (with_metronome)
-    {
-      // int a = myScoreModel.myAudioModel.metronome;
-      Division division = scoreModel.myScore.division;
-      int div = division.depthAt(tower.ticks_offset + 1);
-      // if (div < myDivision.maxDepth) // omit ticks at lowest level
-      if (div < scoreModel.audioModel.metronome) // div < 0
-        scoreModel.metronome.playDivision(div);
-    }
+    // {
+    // // int a = myScoreModel.myAudioModel.metronome;
+    // Division division = scoreModel.myScore.division;
+    // int div = division.depthAt(tower.ticks_offset + 1);
+    // // if (div < myDivision.maxDepth) // omit ticks at lowest level
+    // if (div < scoreModel.audioModel.metronome) // div < 0
+    // scoreModel.metronome.playDivision(div);
+    // }
     // ---
     // TODO TPF in order for previous pitch filters to have effect -> this is not easy as scoreSnapshot is basis for continuation...
     // possibly have to
