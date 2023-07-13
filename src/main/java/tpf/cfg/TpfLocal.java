@@ -17,11 +17,11 @@ import tpf.dat.Composers;
 public enum TpfLocal {
   INSTANCE;
 
-  public final Composers composers = new Composers(GlobalSwitch.GLOBAL.getDataRoots());
+  public final Composers composers = new Composers(GlobalPtr.GLOBAL.getDataRoots());
   private MidiPut midiPut;
 
   private TpfLocal() {
-    Predicate<Info> predicate = GlobalSwitch.GLOBAL.midiPutSelection.getPredicate();
+    Predicate<Info> predicate = GlobalPtr.GLOBAL.midiPutSelection.getPredicate();
     Optional<Info> optional = MidiDevices.getList(MidiPutPredicate.INSTANCE, 100).stream().filter(predicate).findFirst();
     if (optional.isPresent())
       try {

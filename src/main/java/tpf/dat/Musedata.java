@@ -10,7 +10,7 @@ import java.util.stream.Stream;
 
 import ch.alpine.bridge.io.ParentFileQ;
 import eng.enc.ImportFileFilter;
-import tpf.cfg.GlobalSwitch;
+import tpf.cfg.GlobalPtr;
 
 public final class Musedata implements Comparable<Musedata> {
   /** accessed via toString() */
@@ -89,6 +89,6 @@ public final class Musedata implements Comparable<Musedata> {
   }
 
   public boolean isOfficial() {
-    return ParentFileQ.test(GlobalSwitch.GLOBAL.database.directory, directory);
+    return ParentFileQ.test(GlobalPtr.GLOBAL.database.directory, directory);
   }
 }

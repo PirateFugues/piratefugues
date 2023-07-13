@@ -24,6 +24,7 @@ import sys.gui.StandardMenu;
 import tmp.Manager;
 import tmp.ManagerOp;
 import tpf.ThePirateFugues;
+import tpf.cfg.GlobalPtr;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.dat.can.Canon;
@@ -54,6 +55,12 @@ public class GlobalInfoMenu extends StandardMenu {
   protected void design(JPopupMenu jPopupMenu) {
     {
       JMenuItem jMenuItem = new JMenuItem("resource locator", ComponentFactory.getIcon("icon.cogs.png"));
+      jMenuItem.addActionListener(actionEvent -> //
+      DialogFieldsEditor.show(jPopupMenu, GlobalPtr.GLOBAL, null, false, LocalStatic.resourceLocator()::trySave));
+      jPopupMenu.add(jMenuItem);
+    }
+    {
+      JMenuItem jMenuItem = new JMenuItem("global switches", ComponentFactory.getIcon("icon.cogs.png"));
       jMenuItem.addActionListener(actionEvent -> //
       DialogFieldsEditor.show(jPopupMenu, GlobalSwitch.GLOBAL, null, false, LocalStatic.resourceLocator()::trySave));
       jPopupMenu.add(jMenuItem);

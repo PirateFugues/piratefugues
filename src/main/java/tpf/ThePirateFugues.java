@@ -30,6 +30,7 @@ import sys.SpecialDate;
 import sys.gui.StandardMenu;
 import sys.gui.WindowAncestor;
 import tmp.Manager;
+import tpf.cfg.GlobalPtr;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.cfg.TpfLocal;
@@ -234,8 +235,8 @@ public class ThePirateFugues {
     ReflectionMarkers.INSTANCE.enableDebugPrint();
     LookAndFeels.LIGHT.updateComponentTreeUI();
     // ---
-    if (GlobalSwitch.check()) {
-      LilypondFormat.COMMAND = GlobalSwitch.GLOBAL.lilypond;
+    if (GlobalPtr.check()) {
+      LilypondFormat.COMMAND = GlobalPtr.GLOBAL.lilypond;
       JDialog splashScreen = GlobalSwitch.GLOBAL.showSplashScreen //
           ? SplashScreen.create("/tpf/img/cover/splash_blue.jpg")
           : null;
@@ -254,7 +255,7 @@ public class ThePirateFugues {
       if (Objects.nonNull(splashScreen))
         splashScreen.dispose();
     } else {
-      JOptionPane.showConfirmDialog(null, "here");
+      JOptionPane.showMessageDialog(null, "configuration deficient", "launch error", JOptionPane.ERROR_MESSAGE);
     }
   }
 }

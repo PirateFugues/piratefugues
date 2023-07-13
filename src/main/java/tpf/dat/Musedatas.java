@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import tpf.cfg.GlobalSwitch;
+import tpf.cfg.GlobalPtr;
 
 public enum Musedatas {
   ;
@@ -22,7 +22,7 @@ public enum Musedatas {
   }
 
   static {
-    new DatabaseIndex(GlobalSwitch.GLOBAL.getDataRoots()) {
+    new DatabaseIndex(GlobalPtr.GLOBAL.getDataRoots()) {
       @Override
       public void invokeMusedata(String string, File directory, String description) {
         if (!MAP.containsKey(mapKey(string))) {

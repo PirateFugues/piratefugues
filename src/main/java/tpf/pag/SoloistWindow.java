@@ -39,7 +39,6 @@ public class SoloistWindow implements LazyMouseListener {
   private static final int HEIGHT = 1080 - MARGIN_TOP;
   private static final int MARGIN_TURN = 350;
   // ---
-  // private final MidiPut midiPut;
   private final JFrame jFrame = new JFrame();
   private final SoloistParam soloistParam = new SoloistParam();
   private int page = 0;

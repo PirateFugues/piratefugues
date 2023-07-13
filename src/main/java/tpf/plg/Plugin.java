@@ -36,7 +36,7 @@ public enum Plugin {
   Criteria(() -> new CriteriaPlugin()), //
   Cadence(() -> new CadencePlugin()), //
   Rating(() -> new RatingPlugin()), //
-//  Version(() -> new VersionPlugin()), //
+  // Version(() -> new VersionPlugin()), //
   ; //
   // ---
 
