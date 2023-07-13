@@ -56,37 +56,37 @@ public class GlobalInfoMenu extends StandardMenu {
     {
       JMenuItem jMenuItem = new JMenuItem("resource locator", ComponentFactory.getIcon("icon.cogs.png"));
       jMenuItem.addActionListener(actionEvent -> //
-      DialogFieldsEditor.show(jPopupMenu, GlobalPtr.GLOBAL, null, false, LocalStatic.resourceLocator()::trySave));
+      DialogFieldsEditor.show(jPopupMenu, GlobalPtr.GLOBAL, null, LocalStatic.resourceLocator()::trySave));
       jPopupMenu.add(jMenuItem);
     }
     {
       JMenuItem jMenuItem = new JMenuItem("global switches", ComponentFactory.getIcon("icon.cogs.png"));
       jMenuItem.addActionListener(actionEvent -> //
-      DialogFieldsEditor.show(jPopupMenu, GlobalSwitch.GLOBAL, null, false, LocalStatic.resourceLocator()::trySave));
+      DialogFieldsEditor.show(jPopupMenu, GlobalSwitch.GLOBAL, null, LocalStatic.resourceLocator()::trySave));
       jPopupMenu.add(jMenuItem);
     }
     {
       JMenuItem jMenuItem = new JMenuItem("colors", ComponentFactory.getIcon("icon.cogs.png"));
       jMenuItem.addActionListener(actionEvent -> //
-      DialogFieldsEditor.show(jPopupMenu, Colors.GLOBAL, null, false, LocalStatic.resourceLocator()::trySave));
+      DialogFieldsEditor.show(jPopupMenu, Colors.GLOBAL, null, LocalStatic.resourceLocator()::trySave));
       jPopupMenu.add(jMenuItem);
     }
     {
       JMenuItem jMenuItem = new JMenuItem("layout params", ComponentFactory.getIcon("icon.cogs.png"));
       jMenuItem.addActionListener(actionEvent -> //
-      DialogFieldsEditor.show(jPopupMenu, FieldsEditorParam.GLOBAL, null, false, LocalStatic.resourceLocator()::trySave));
+      DialogFieldsEditor.show(jPopupMenu, FieldsEditorParam.GLOBAL, null, LocalStatic.resourceLocator()::trySave));
       jPopupMenu.add(jMenuItem);
     }
     {
       JMenuItem jMenuItem = new JMenuItem("lilypond pdf", ComponentFactory.getIcon("icon.cogs.png"));
       jMenuItem.addActionListener(actionEvent -> //
-      DialogFieldsEditor.show(jPopupMenu, LilypondPdfFormat.LAYOUT, null, false, LocalStatic.resourceLocator()::trySave));
+      DialogFieldsEditor.show(jPopupMenu, LilypondPdfFormat.LAYOUT, null, LocalStatic.resourceLocator()::trySave));
       jPopupMenu.add(jMenuItem);
     }
     {
       JMenuItem jMenuItem = new JMenuItem("lilypond png", ComponentFactory.getIcon("icon.cogs.png"));
       jMenuItem.addActionListener(actionEvent -> //
-      DialogFieldsEditor.show(jPopupMenu, LilypondPngFormat.LAYOUT, null, false, LocalStatic.resourceLocator()::trySave));
+      DialogFieldsEditor.show(jPopupMenu, LilypondPngFormat.LAYOUT, null, LocalStatic.resourceLocator()::trySave));
       jPopupMenu.add(jMenuItem);
     }
     jPopupMenu.addSeparator();

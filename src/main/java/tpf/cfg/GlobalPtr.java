@@ -31,7 +31,7 @@ public class GlobalPtr {
 
   public static boolean check() {
     if (!GLOBAL.isValid())
-      DialogFieldsEditor.show(null, GLOBAL, null, true, LocalStatic.resourceLocator()::trySave);
+      DialogFieldsEditor.block(null, GLOBAL, "Configuration").ifPresent(LocalStatic.resourceLocator()::trySave);
     return GLOBAL.isValid();
   }
 }
