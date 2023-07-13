@@ -9,7 +9,6 @@ import java.util.Map.Entry;
 import java.util.NavigableMap;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.Random;
 import java.util.function.BiFunction;
 
 import ch.alpine.bridge.lang.EnumValue;
@@ -50,7 +49,6 @@ import tpf.syn.Inlay;
 public class AudioModel {
   /** private scaling factor to insert ornaments */
   public static final int FACTOR = 12;
-  private static final Random RANDOM = new Random();
   // ---
   public static final List<Scalar> fermataFractions = List.of( //
       RealScalar.ONE, //
@@ -92,7 +90,6 @@ public class AudioModel {
   public int staccatoLevel = 0;
   public int swingDepth = 0;
   public int swingLevel = 0;
-  public int limp = 0;
   // ---
   /** misnomer now */
   public Scalar fermataFraction = RealScalar.ONE;
@@ -376,13 +373,6 @@ public class AudioModel {
       Scalar bpm = playScore.bpm;
       TimeSeries timeSeries = TimeSeries.empty(ResamplingMethod.LINEAR_INTERPOLATION);
       // LinearInterpolation linearInterpolation = new LinearInterpolation();
-      final int modus = playScore.division.valueAtSafe(3);
-      if (limp != 0) // || !fermatas.isEmpty()
-        for (int ticks = 0; ticks < playScore.ticks(); ticks += modus) {
-          int fermata = 0; // fermatas.containsKey(ticks) ? fermatas.get(ticks) : 0;
-          timeSeries.insert(RealScalar.of(ticks), //
-              bpm.multiply(RealScalar.of(1 - fermata * 0.3 + limp * 0.005 * RANDOM.nextGaussian())));
-        }
       {
         int lasth = playScore.lastHit(); // ... instead of last release
         // ---

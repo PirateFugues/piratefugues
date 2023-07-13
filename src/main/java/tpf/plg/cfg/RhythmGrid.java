@@ -46,14 +46,6 @@ class RhythmGrid extends PanelGrid {
         spinnerLabel.setValue(audioModel.swingLevel);
         spinnerLabel.addToComponent(jPanel, "swing level");
       }
-      jPanel.add(ComponentFactory.createSeparator());
-      jPanel.add(ComponentFactory.createJLabel("Limp", "icon.cru.png", "random tempo variation", firstLabelWidth));
-      {
-        SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(IntStream.range(0, 10).boxed().toList());
-        spinnerLabel.addSpinnerListener(myType -> audioModel.limp = myType);
-        spinnerLabel.setValue(audioModel.limp);
-        spinnerLabel.addToComponent(jPanel, "variation");
-      }
     }
   }
 }
