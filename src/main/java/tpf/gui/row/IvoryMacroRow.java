@@ -16,6 +16,7 @@ import eng.PitchRange;
 import eng.ScaleTranspose;
 import eng.Torrent;
 import eng.scr.Score;
+import eng.scr.Scores;
 import eng.utl.Normalization;
 import sys.mat.IntRange;
 import tpf.cfg.TpfLocal;
@@ -138,7 +139,7 @@ public class IvoryMacroRow extends TickedRow {
       else {
         Entry<Integer, Torrent> entry = voiceModel.voice.getEntryOver(mouse_ticks);
         if (entry != null) {
-          Score score = Score.create(1);
+          Score score = Scores.create(1);
           score.voices.get(0).navigableMap.put(0, entry.getValue());
           score.bpm = scoreModel.myScore.bpm == null ? Score.bpm_fallback : scoreModel.myScore.bpm; // probably not necessary to check for null
           score.quarter = scoreModel.myScore.quarter;

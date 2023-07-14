@@ -5,6 +5,7 @@ import java.util.List;
 
 import eng.ScoreArray;
 import eng.scr.Score;
+import eng.scr.Scores;
 import eng.utl.ScoreMerge;
 import tpf.syn.Tower;
 import tpf.utl.lin.Bridge;
@@ -31,7 +32,7 @@ class SecondsRating extends AbstractRating {
     myAppendix = mySnapshot.extract(end, Math.min(mySnapshot.ticks(), end + measure));
     // ---
     Score myScore = tower.stackBuilder.scoreModel.myScore;
-    mySubst = Score.create(myScore.voices());
+    mySubst = Scores.create(myScore.voices());
     mySubst.keySignature = myScore.keySignature;
     mySubst.division = myScore.division;
   }

@@ -10,6 +10,7 @@ import ch.alpine.bridge.lang.FriendlyFormat;
 import eng.enc.Encoding;
 import eng.enc.ScoreIO;
 import eng.scr.Score;
+import eng.scr.Scores;
 import tpf.dat.Musedata;
 import tpf.dat.Tag;
 
@@ -48,7 +49,7 @@ class CreateInfo {
   Tag createIfNotExists() {
     if (exists())
       return getTag();
-    Score score = Score.create(voices);
+    Score score = Scores.create(voices);
     score.comment = "created " + DateFormat.getDateInstance(DateFormat.MEDIUM, Locale.US).format(new Date());
     return createNew(score);
   }
