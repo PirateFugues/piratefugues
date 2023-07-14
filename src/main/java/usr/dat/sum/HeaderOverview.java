@@ -204,7 +204,7 @@ public class HeaderOverview extends OverviewHtml {
   private static List<String> means(Score myScore) {
     return myScore.voices.stream() //
         .map(Voice::pitchNotesRatio) //
-        .map(myRatio -> 0 == myRatio.den ? "empty" : String.format("%.1f", myRatio.toDouble())) //
+        .map(myRatio -> 0 == myRatio.den() ? "empty" : String.format("%.1f", myRatio.toDouble())) //
         .collect(Collectors.toList());
   }
 

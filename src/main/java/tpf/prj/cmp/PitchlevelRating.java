@@ -15,15 +15,16 @@ class PitchlevelRating extends SimpleArrayRating {
 
   @Override
   protected int evaluate(ScoreArray scoreArray) {
-    Ratio ratio = new Ratio();
+    int num = 0;
+    int den = 0;
     for (int voice : IntRange.positive(scoreArray.voices()))
       for (int ticks : IntRange.positive(scoreArray.ticks())) {
         Integer myInteger = scoreArray.getInteger(voice, ticks);
         if (myInteger != null) {
-          ratio.num += myInteger;
-          ++ratio.den;
+          num += myInteger;
+          ++den;
         }
       }
-    return ratio.den == 0 ? 0 : (int) Math.round(3 * ratio.toDouble()); // magic constant 3 increases resolution
+    return den == 0 ? 0 : (int) Math.round(3 * new Ratio(num, den).toDouble()); // magic constant 3 increases resolution
   }
 }
