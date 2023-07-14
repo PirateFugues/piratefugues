@@ -42,6 +42,7 @@ import eng.enc.utl.ScoreChords;
 import eng.hrm.Theory;
 import eng.hrm.TheoryType;
 import eng.jnt.ScoreArrays;
+import eng.mid.cmp.AudioConfiguration;
 import eng.prj.bol.Projection;
 import eng.prj.bol.ProjectionAttributes;
 import eng.prj.bol.ScoreImages;

@@ -6,6 +6,7 @@ import java.util.TimerTask;
 
 import eng.jnt.ScoreJoint;
 import eng.jnt.ScoreJoint1;
+import eng.mid.cmp.AudioConfiguration;
 import eng.seq.MidiSequence;
 import tmp.Manager;
 import tpf.cfg.TpfLocal;

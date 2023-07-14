@@ -22,10 +22,10 @@ import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
 import eng.ScoreEntry;
+import eng.mid.cmp.AudioConfiguration;
 import eng.utl.ScoreOps;
 import tpf.cfg.TpfLocal;
 import tpf.eng.mod.AdvAudioModel;
-import tpf.eng.mod.AudioConfiguration;
 import tpf.eng.sub.AudioSubscriber;
 import tpf.gui.Colors;
 import tpf.gui.ComponentFactory;

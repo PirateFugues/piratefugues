@@ -15,6 +15,7 @@ import eng.Voice;
 import eng.enc.Encoding;
 import eng.enc.ScoreIO;
 import eng.enc.ly.LilypondParam;
+import eng.mid.cmp.AudioConfiguration;
 import eng.scr.Score;
 import eng.seq.MidiListings;
 import eng.seq.MidiSequence;
@@ -25,7 +26,6 @@ import mid.Midi;
 import sys.ProcessManager;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
-import tpf.eng.mod.AudioConfiguration;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.TagModel;
 import tpf.mid.vst.PianoteqPreset;
@@ -139,7 +139,7 @@ public enum Exports {
     File dir = getFormatFile(Encoding.MIDI, folder);
     dir.mkdir();
     AudioConfiguration audioConfiguration = scoreModel.audioModel.getAudioConfiguration(scoreModel.myScore.voices);
-    MidiSequence midiSequence = scoreModel.audioModel.getSequence(audioConfiguration, PostponedSequence::new);
+    MidiSequence midiSequence = scoreModel.audioModel.getSequence(scoreModel.myScore, audioConfiguration, PostponedSequence::new);
     File file = new File(dir, title + ".mid");
     try {
       Sequence sequence = midiSequence.getSequence();
@@ -165,7 +165,7 @@ public enum Exports {
     biFunctions.put("voiced", VoicedSequence::new);
     for (Entry<String, BiFunction<Score, List<Voice>, MidiSequence>> entry : biFunctions.entrySet()) {
       AudioConfiguration audioConfiguration = scoreModel.audioModel.getAudioConfiguration(scoreModel.myScore.voices);
-      MidiSequence midiSequence = scoreModel.audioModel.getSequence(audioConfiguration, entry.getValue());
+      MidiSequence midiSequence = scoreModel.audioModel.getSequence(scoreModel.myScore, audioConfiguration, entry.getValue());
       try {
         File file = new File(dir, title + "_" + entry.getKey() + ".mid");
         Sequence sequence = midiSequence.getSequence();
