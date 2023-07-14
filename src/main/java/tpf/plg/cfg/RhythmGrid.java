@@ -6,12 +6,12 @@ import java.util.stream.IntStream;
 import javax.swing.JPanel;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
-import tpf.eng.mod.AudioModel;
+import tpf.eng.mod.AdvAudioModel;
 import tpf.gui.ComponentFactory;
 import tpf.plg.PanelGrid;
 
 class RhythmGrid extends PanelGrid {
-  public RhythmGrid(AudioModel audioModel) {
+  public RhythmGrid(AdvAudioModel audioModel) {
     super(2);
     // ---
     {

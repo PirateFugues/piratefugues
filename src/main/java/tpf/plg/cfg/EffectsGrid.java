@@ -4,7 +4,7 @@ package tpf.plg.cfg;
 import javax.swing.JPanel;
 import javax.swing.JToggleButton;
 
-import tpf.eng.mod.AudioModel;
+import tpf.eng.mod.AdvAudioModel;
 import tpf.eng.mod.ScoreModel;
 import tpf.gui.ComponentFactory;
 import tpf.plg.PanelGrid;
@@ -12,7 +12,7 @@ import tpf.plg.PanelGrid;
 public class EffectsGrid extends PanelGrid {
   public EffectsGrid(ScoreModel scoreModel) {
     super(1);
-    AudioModel audioModel = scoreModel.audioModel;
+    AdvAudioModel audioModel = scoreModel.audioModel;
     // ---
     {
       JPanel jPanel = addPanel();

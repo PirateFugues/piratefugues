@@ -55,19 +55,19 @@ import tpf.mid.vst.VirtualStudioChooser;
 // FIXME TPF rendering of pitchRange in tower plugin is wrong/dubious: to see use pitchrange of width == 1
 /** main entry point for ThePirateFugues */
 public class ThePirateFugues {
-  final JFrame jFrame = new JFrame(getClass().getSimpleName());
-  final JToolBar jToolBar = ComponentFactory.createJToolBar();
-  final JButton jButtonExit = ComponentFactory.createJButton("icon.red.png", "terminate " + getClass().getSimpleName());
-  final Manager manager = LocalStatic.getUserManager(getClass());
-  final List<String> recent = manager.getListString("RecentTags", "", ",");
+  private final JFrame jFrame = new JFrame(getClass().getSimpleName());
+  private final JToolBar jToolBar = ComponentFactory.createJToolBar();
+  private final JButton jButtonExit = ComponentFactory.createJButton("icon.red.png", "terminate " + getClass().getSimpleName());
+  private final Manager manager = LocalStatic.getUserManager(getClass());
+  private final List<String> recent = manager.getListString("RecentTags", "", ",");
   final PirateLogo pirateLogo = new PirateLogo();
-  final SplitTagSelector splitTagSelector = new SplitTagSelector(true) { // TODO TPF receive imported/created notification
+  private final SplitTagSelector splitTagSelector = new SplitTagSelector(true) { // TODO TPF receive imported/created notification
     @Override
     public void selectionPerformed(Tag tag) {
       openAction();
     }
   };
-  final JButton jButtonOpen = ComponentFactory.createJButton("icon.ppd.gif", "open score");
+  private final JButton jButtonOpen = ComponentFactory.createJButton("icon.ppd.gif", "open score");
 
   private ThePirateFugues() {
     jFrame.setUndecorated(true);

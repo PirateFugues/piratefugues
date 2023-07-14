@@ -9,7 +9,7 @@ import ch.alpine.bridge.swing.SpinnerLabel;
 import ch.alpine.tensor.Scalar;
 import eng.scr.Score;
 import tpf.dat.Tag;
-import tpf.eng.mod.AudioModel;
+import tpf.eng.mod.AdvAudioModel;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.TagModel;
 import tpf.gui.ComponentFactory;
@@ -17,7 +17,7 @@ import tpf.mid.gui.ControlBPM;
 import tpf.plg.PanelGrid;
 
 class TempoGrid extends PanelGrid {
-  final AudioModel audioModel;
+  final AdvAudioModel audioModel;
 
   TempoGrid(ScoreModel scoreModel) {
     super(3);
@@ -58,7 +58,7 @@ class TempoGrid extends PanelGrid {
       JPanel jPanel = addPanel();
       jPanel.add(ComponentFactory.createJLabel("Fermata", "icon.frm.png", "effect of fermatas on tempo", firstLabelWidth));
       {
-        SpinnerLabel<Scalar> spinnerLabel = SpinnerLabel.of(AudioModel.fermataFractions);
+        SpinnerLabel<Scalar> spinnerLabel = SpinnerLabel.of(AdvAudioModel.fermataFractions);
         spinnerLabel.addSpinnerListener(myFraction -> audioModel.fermataFraction = myFraction);
         spinnerLabel.setValue(audioModel.fermataFraction);
         spinnerLabel.addToComponent(jPanel, "effect of fermatas on tempo");

@@ -139,7 +139,7 @@ public enum Exports {
     File dir = getFormatFile(Encoding.MIDI, folder);
     dir.mkdir();
     AudioConfiguration audioConfiguration = scoreModel.audioModel.getAudioConfiguration(scoreModel.myScore.voices);
-    MidiSequence midiSequence = scoreModel.audioModel.getSequence(audioConfiguration, PostponedSequence::create);
+    MidiSequence midiSequence = scoreModel.audioModel.getSequence(audioConfiguration, PostponedSequence::new);
     File file = new File(dir, title + ".mid");
     try {
       Sequence sequence = midiSequence.getSequence();
@@ -160,9 +160,9 @@ public enum Exports {
     File dir = getFormatFile(Encoding.MIDI, folder);
     dir.mkdir();
     Map<String, BiFunction<Score, List<Voice>, MidiSequence>> biFunctions = new TreeMap<>();
-    biFunctions.put("postponed", PostponedSequence::create);
-    biFunctions.put("realtime", RealtimeSequence::create);
-    biFunctions.put("voiced", VoicedSequence::create);
+    biFunctions.put("postponed", PostponedSequence::new);
+    biFunctions.put("realtime", RealtimeSequence::new);
+    biFunctions.put("voiced", VoicedSequence::new);
     for (Entry<String, BiFunction<Score, List<Voice>, MidiSequence>> entry : biFunctions.entrySet()) {
       AudioConfiguration audioConfiguration = scoreModel.audioModel.getAudioConfiguration(scoreModel.myScore.voices);
       MidiSequence midiSequence = scoreModel.audioModel.getSequence(audioConfiguration, entry.getValue());

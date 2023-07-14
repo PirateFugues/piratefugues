@@ -70,7 +70,7 @@ public class PlaybackScheduler {
         public void run() {
           if (TpfLocal.INSTANCE.getMidiPut().isRunning()) {
             // MidiLocal.getInstance().getMidiOutput().getTickPosition() / AudioModel.factor;
-            long pos = AudioModel.getTicks(TpfLocal.INSTANCE.getMidiPut().getTickPosition());
+            long pos = AdvAudioModel.getTicks(TpfLocal.INSTANCE.getMidiPut().getTickPosition());
             if (ticks != pos) {
               ticks = (int) pos;
               int true_ticks = audio_first + ticks;

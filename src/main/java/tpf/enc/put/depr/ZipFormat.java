@@ -9,9 +9,9 @@ import eng.enc.ScoreIO;
 import eng.enc.api.DiatonicPrecision;
 import eng.enc.api.ExportScoreFormat;
 import eng.scr.Score;
+import eng.seq.MidiMiscellaneous;
 import eng.seq.MidiSequence;
 import eng.seq.PostponedSequence;
-import eng.seq.VoicedSequence;
 import eng.tri.cho.ChordScoreEmit;
 import mid.Midi;
 import sys.Filename;
@@ -54,7 +54,7 @@ public class ZipFormat implements ExportScoreFormat, //
       MidiSequence midiSequence = new PostponedSequence(myClone, myClone.voices);
       Midi.write(midiSequence.getSequence(), new File(directory, filename.title() + "_playback.mid"));
     }
-    VoicedSequence.bulk(directory, filename.title(), score);
+    MidiMiscellaneous.bulk(directory, filename.title(), score);
     {
       File myDirectorySub = new File(directory, "filtration");
       myDirectorySub.mkdir();

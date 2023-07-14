@@ -24,8 +24,8 @@ import javax.swing.JPopupMenu;
 import eng.ScoreEntry;
 import eng.utl.ScoreOps;
 import tpf.cfg.TpfLocal;
+import tpf.eng.mod.AdvAudioModel;
 import tpf.eng.mod.AudioConfiguration;
-import tpf.eng.mod.AudioModel;
 import tpf.eng.sub.AudioSubscriber;
 import tpf.gui.Colors;
 import tpf.gui.ComponentFactory;
@@ -40,7 +40,7 @@ public class SelectionRow extends TickedRow {
   // ---
   public boolean isRunning = false;
   public int ticksRunning;
-  public final AudioModel audioModel;
+  public final AdvAudioModel audioModel;
   private AudioSubscriber audioSubscriber = new AudioSubscriber() {
     @Override
     public void playbackStarted(int ticks) {
@@ -67,7 +67,7 @@ public class SelectionRow extends TickedRow {
     }
   };
 
-  public SelectionRow(AudioModel audioModel) {
+  public SelectionRow(AdvAudioModel audioModel) {
     this.audioModel = audioModel;
     audioModel.scoreModel.playbackScheduler.subscriberList.add(audioSubscriber);
     // ---

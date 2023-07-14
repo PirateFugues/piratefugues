@@ -47,8 +47,8 @@ import eng.Voice;
 import eng.scr.Score;
 import sys.dat.BivariateMap;
 import sys.mat.IntRange;
+import tpf.eng.mod.AdvAudioModel;
 import tpf.eng.mod.AudioConfiguration;
-import tpf.eng.mod.AudioModel;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.BridgesRender;
 import tpf.gui.ClefMenu;
@@ -362,7 +362,7 @@ public abstract class MultiVoiceRow extends StaffRow {
             Ornament ornament = voice.shake.get(ticks);
             if (ornament != null) {
               renderAttributes.ornament = ornament;
-              renderAttributes.ornament_canConvert = AudioModel.canConvertOriginal(score, note.ticks(), ornament);
+              renderAttributes.ornament_canConvert = AdvAudioModel.canConvertOriginal(score, note.ticks(), ornament);
               // final int unit = myOrnament.getUnit(AudioModel.factor, myScore);
               // myRenderAttributes.myOrnament_canConvert = myOrnament.canConvert(myNote.ticks * AudioModel.factor, unit);
               Shape shape = abstractRender.paintOrnament(graphics, renderAttributes);

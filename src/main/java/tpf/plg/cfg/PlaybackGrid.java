@@ -11,7 +11,7 @@ import javax.swing.JToggleButton;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
 import eng.Dynamic;
-import tpf.eng.mod.AudioModel;
+import tpf.eng.mod.AdvAudioModel;
 import tpf.eng.mod.ScoreModel;
 import tpf.gui.ComponentFactory;
 import tpf.plg.PanelGrid;
@@ -22,7 +22,7 @@ class PlaybackGrid extends PanelGrid {
 
   PlaybackGrid(ScoreModel scoreModel) {
     super(3);
-    AudioModel audioModel = scoreModel.audioModel;
+    AdvAudioModel audioModel = scoreModel.audioModel;
     {
       JPanel jPanel = addPanel();
       jPanel.add(ComponentFactory.createJLabel("Extra", "icon.mis.png", null, firstLabelWidth));

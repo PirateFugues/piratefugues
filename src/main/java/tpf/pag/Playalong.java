@@ -12,8 +12,8 @@ import tmp.Manager;
 import tpf.cfg.TpfLocal;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;
+import tpf.eng.mod.AdvAudioModel;
 import tpf.eng.mod.AudioConfiguration;
-import tpf.eng.mod.AudioModel;
 import tpf.eng.mod.ScoreModel;
 
 public abstract class Playalong {
@@ -41,13 +41,13 @@ public abstract class Playalong {
     }
     scoreModel = new ScoreModel(new Manager(), score, Set.of());
     AudioConfiguration audioConfiguration = new AudioConfiguration(score.voices, true, true, 0);
-    MidiSequence midiSequence = scoreModel.audioModel.getSequence(audioConfiguration, PostponedSequence::create);
+    MidiSequence midiSequence = scoreModel.audioModel.getSequence(audioConfiguration, PostponedSequence::new);
     // new PostponedSequence(score, score.voices);
     TpfLocal.INSTANCE.getMidiPut().startSequence(midiSequence.getSequence());
     timerTask = new TimerTask() {
       @Override
       public void run() {
-        int page = pagesParam.measuresParam.pageOf(TpfLocal.INSTANCE.getMidiPut().getTickPosition(), score.measure() * AudioModel.FACTOR);
+        int page = pagesParam.measuresParam.pageOf(TpfLocal.INSTANCE.getMidiPut().getTickPosition(), score.measure() * AdvAudioModel.FACTOR);
         setPage(page);
         if (!TpfLocal.INSTANCE.getMidiPut().isRunning())
           stop();

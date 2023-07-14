@@ -34,7 +34,9 @@ import eng.Ornament;
 import eng.Scale;
 import eng.ScaleTranspose;
 import eng.ScoreArray;
+import eng.Stem;
 import eng.Voice;
+import eng.enc.api.StaffPartition;
 import eng.enc.utl.CoverageBundle;
 import eng.enc.utl.ScoreChords;
 import eng.hrm.Theory;
@@ -165,7 +167,7 @@ public class ScoreModel {
   public final TensionModel tensionModel;
   // ---
   public final PlaybackScheduler playbackScheduler;
-  public final AudioModel audioModel;
+  public final AdvAudioModel audioModel;
   public final SelectorModel selectorModel = new SelectorModel();
   // public final MeasureSpice myMeasureSpice;
   // ---
@@ -234,8 +236,15 @@ public class ScoreModel {
       conditionerTangentsBundle = manager.getBoolean("conditionerTangentsBundle", conditionerTangentsBundle);
     }
     // ---
-    for (Voice voice : score.voices)
-      voiceModelList.add(new VoiceModel(this, voice));
+    for (List<Voice> staffList : StaffPartition.getStaffList(score)) {
+      Stem stem = Stem.UP;
+      for (Voice voice : staffList) {
+        VoiceModel voiceModel = new VoiceModel(this, voice);
+        voiceModel.stem = stem;
+        voiceModelList.add(voiceModel);
+        stem = stem.toggle();
+      }
+    }
     // ---
     for (Condition condition : set)
       conditionMap.put(condition, condition.getProjection(projectionAttributes));
@@ -249,7 +258,7 @@ public class ScoreModel {
     tensionModel = new TensionModel(this);
     // ---
     playbackScheduler = new PlaybackScheduler(this);
-    audioModel = new AudioModel(this);
+    audioModel = new AdvAudioModel(this);
     // ---
     // myMeasureSpice = new MeasureSpice(this);
     // myTowerBuilder.mySpiceList.add(myMeasureSpice);
