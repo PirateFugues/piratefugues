@@ -7,7 +7,7 @@ import mid.MidiInstrument;
 
 @ReflectionMarker
 public class VoicePlayalongParam {
-  public Boolean play = true;
+  public Boolean humanPlay = true;
   public final InstrumentSelection instrumentSelection;
   public Dynamic dynamic = Dynamic.MF;
 

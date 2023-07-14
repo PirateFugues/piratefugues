@@ -119,9 +119,9 @@ public class AdvAudioModel extends AudioModel {
       updateSelection(Math.min(audio_ticks, beg), Math.max(audio_stops, end));
   }
 
+  @Override
   public void updateSelection(int beg, int end) {
-    audio_ticks = beg;
-    audio_stops = end;
+    super.updateSelection(beg, end);
     scoreModel.playbackScheduler.subscriberList.forEach(AudioSubscriber::selectionChanged);
   }
 

@@ -85,6 +85,7 @@ public class SoloistWindow implements LazyMouseListener {
       if (Objects.nonNull(playalong))
         playalong.stop();
     });
+    WindowClosed.runs(jFrame, TpfLocal.INSTANCE::shutdownMidiPut);
     jFrame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     updateImage();
     new LazyMouse(this).addListenersTo(jComponent);

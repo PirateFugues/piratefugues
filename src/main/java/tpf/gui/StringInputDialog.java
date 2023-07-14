@@ -223,11 +223,10 @@ public abstract class StringInputDialog {
   }
 
   public void setPoint(Point point) {
-    Rectangle rectangle = jDialog.getBounds();
     // System.out.println("get2 " + myJDialog.getBounds());
-    rectangle.setLocation(point);
-    rectangle = ScreenRectangles.create().allVisible(rectangle);
-    jDialog.setBounds(rectangle);
+    // jan changed the order of commands without testing
+    jDialog.setLocation(point);
+    ScreenRectangles.create().placement(jDialog);
     // System.out.println("set2 " + myJDialog.getBounds());
   }
 

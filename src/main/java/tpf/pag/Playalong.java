@@ -1,25 +1,28 @@
 package tpf.pag;
 
 import java.util.Iterator;
-import java.util.Set;
+import java.util.NavigableMap;
+import java.util.NavigableSet;
 import java.util.TimerTask;
+import java.util.TreeMap;
 
+import eng.ScoreArray;
 import eng.Voice;
+import eng.jnt.ScoreArrays;
 import eng.mid.cmp.AudioConfiguration;
+import eng.mid.cmp.AudioModel;
 import eng.scr.Score;
 import eng.seq.MidiSequence;
 import eng.seq.PostponedSequence;
-import tmp.Manager;
+import mid.DrumKit;
 import tpf.cfg.TpfLocal;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;
 import tpf.eng.mod.AdvAudioModel;
-import tpf.eng.mod.ScoreModel;
 
 public abstract class Playalong {
   private final Score score;
   private final PagesParam pagesParam;
-  private final ScoreModel scoreModel;
   public final TimerTask timerTask;
 
   public Playalong(Tag tag) throws Exception {
@@ -33,15 +36,30 @@ public abstract class Playalong {
     while (iterator.hasNext()) {
       Voice voice = iterator.next();
       VoicePlayalongParam voicePlayalongParam = pagesParam.voicePlayalong.get(index);
-      if (voicePlayalongParam.play)
+      if (voicePlayalongParam.humanPlay)
         iterator.remove();
       else
         voice.midiInstrument = voicePlayalongParam.instrumentSelection.midiInstrument;
       ++index;
     }
-    scoreModel = new ScoreModel(new Manager(), score, Set.of());
-    AudioConfiguration audioConfiguration = new AudioConfiguration(score.voices, true, true, 0);
-    MidiSequence midiSequence = scoreModel.audioModel.getSequence(scoreModel.myScore, audioConfiguration, PostponedSequence::new);
+    System.out.println("score_voices=" + score.voices());
+    // scoreModel = new ScoreModel(new Manager(), score, Set.of());
+    AudioConfiguration audioConfiguration = new AudioConfiguration(score.voices, false, false, 0);
+    AudioModel audioModel = new AudioModel();
+    audioModel.updateSelection(0, score.ticks());
+    audioModel.figuredbass = false;
+    MidiSequence midiSequence = audioModel.getSequence(score, audioConfiguration, PostponedSequence::new);
+    ScoreArray scoreArray = ScoreArrays.create(score.voices, score.ticks());
+    NavigableSet<Integer> hits = scoreArray.getHits();
+    NavigableMap<Integer, DrumKit> navigableMap = new TreeMap<>();
+    int delta = score.division.valueAtSafe(1);
+    for (int ticks = 0; ticks < score.ticks(); ticks += delta)
+      if (!hits.contains(ticks))
+        navigableMap.put(ticks * AudioModel.FACTOR, DrumKit.METRONOME_CLICK);
+    for (int ticks = 0; ticks < score.ticks(); ticks += score.measure())
+      if (!hits.contains(ticks))
+        navigableMap.put(ticks * AudioModel.FACTOR, DrumKit.METRONOME_BELL);
+     midiSequence.setMetronome(navigableMap);
     // new PostponedSequence(score, score.voices);
     TpfLocal.INSTANCE.getMidiPut().startSequence(midiSequence.getSequence());
     timerTask = new TimerTask() {
@@ -60,6 +78,5 @@ public abstract class Playalong {
   public void stop() {
     timerTask.cancel();
     TpfLocal.INSTANCE.getMidiPut().stopSequencers();
-    scoreModel.destroy();
   }
 }
