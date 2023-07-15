@@ -11,6 +11,7 @@ import tpf.cfg.LocalStatic;
 
 @ReflectionMarker
 public class SoloistParam {
+  // ---
   @FieldSelectionCallback("piece")
   public String piece = "Bach_ViolinKeyboardSonatas.bwv1018_3";
   @FieldFuse
@@ -29,6 +30,6 @@ public class SoloistParam {
   }
 
   public PagesContainer createPagesContainer() {
-    return new PagesContainer(pieceFolder());
+    return PagesContainer.get(pieceFolder());
   }
 }
