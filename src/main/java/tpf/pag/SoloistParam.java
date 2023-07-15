@@ -1,23 +1,18 @@
 package tpf.pag;
 
+import java.io.File;
 import java.util.List;
-import java.util.Objects;
+import java.util.stream.Stream;
 
 import ch.alpine.bridge.ref.ann.FieldFuse;
 import ch.alpine.bridge.ref.ann.FieldSelectionCallback;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
-import tpf.dat.Musedata;
-import tpf.dat.Musedatas;
-import tpf.dat.Tag;
+import tpf.cfg.LocalStatic;
 
 @ReflectionMarker
 public class SoloistParam {
-  public String composer = "Bach";
-  public String book = "ViolinKeyboardSonatas";
   @FieldSelectionCallback("piece")
-  public String piece = "bwv1018";
-  @FieldSelectionCallback("mvt")
-  public String mvt = "3";
+  public String piece = "Bach_ViolinKeyboardSonatas.bwv1018_3";
   @FieldFuse
   public Boolean configuration = false;
   @FieldFuse
@@ -25,39 +20,15 @@ public class SoloistParam {
 
   @ReflectionMarker
   public List<String> piece() {
-    Musedata musedata = Musedatas.of(composer + "_" + book);
-    return Objects.isNull(musedata) //
-        ? List.of()
-        : musedata.getTagList().stream() //
-            .map(Tag::title) //
-            .map(SoloistParam::title_piece) //
-            .distinct() //
-            .toList();
+    File root = LocalStatic.getBranch("pages");
+    return Stream.of(root.listFiles()).map(File::getName).toList();
   }
 
-  @ReflectionMarker
-  public List<String> mvt() {
-    Musedata musedata = Musedatas.of(composer + "_" + book);
-    return Objects.isNull(musedata) //
-        ? List.of()
-        : musedata.getTagList().stream() //
-            .map(Tag::title) //
-            .filter(s -> s.startsWith(piece + "_")) //
-            .map(s -> s.substring(piece.length() + 1)).toList();
+  public File pieceFolder() {
+    return new File(LocalStatic.getBranch("pages"), piece);
   }
 
-  public static String title_piece(String string) {
-    int index = string.indexOf('_');
-    return 0 < index//
-        ? string.substring(0, index)
-        : string;
-  }
-
-  public Musedata musedata() {
-    return Musedatas.of(composer + "_" + book);
-  }
-
-  public Tag tag() {
-    return Tag.from(musedata(), piece + (mvt.isBlank() ? "" : "_" + mvt));
+  public PagesContainer createPagesContainer() {
+    return new PagesContainer(pieceFolder());
   }
 }

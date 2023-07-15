@@ -19,7 +19,7 @@ import tpf.dat.TagIO;
   ;
   private static File folder(Tag tag) {
     File root = LocalStatic.getBranch("pages");
-    return FileNameJoin.of(root, tag.musedata.get1stPart(), tag.musedata.get2ndPart(), tag.title);
+    return FileNameJoin.of(root, tag.toString());
   }
 
   public static File imageFile(Tag tag, int page) {
@@ -36,19 +36,46 @@ import tpf.dat.TagIO;
     return null;
   }
 
-  public static void main(String[] args) {
-    Musedata musedata = Musedatas.of("Bach_ViolinKeyboardSonatas");
-    for (Tag tag : musedata.getTagList()) {
-      File folder = folder(tag);
-      folder.mkdirs();
-      if (new File(folder, "score-page1.png").isFile()) {
-        System.out.println("skip " + tag);
-      } else {
-        System.out.println(folder.isDirectory());
-        Score score = TagIO.read(tag);
-        score.text.clear();
-        ScoreIO.write(new File(folder, "score.png"), score);
-      }
+  public static void export(Tag tag) {
+    Score score = TagIO.read(tag);
+    score.text.clear();
+    File folder = folder(tag);
+    folder.mkdir();
+    if (new File(folder, "score-page1.png").isFile()) {
+      System.out.println("skip");
+    } else {
+      ScoreIO.write(new File(folder, "score.png"), score);
+      ScoreIO.write(new File(folder, "score.nvm"), score);
     }
+  }
+
+  public static void main(String[] args) {
+    {
+      Musedata musedata = Musedatas.of("Bach_ViolinKeyboardSonatas");
+      export(Tag.from(musedata, "bwv1017_3"));
+      export(Tag.from(musedata, "bwv1018_3"));
+    }
+    // break;
+    // }
+    {
+      Musedata musedata = Musedatas.of("Bach_LittleOrganBook");
+      export(Tag.from(musedata, "bwv0600"));
+    }
+    // for (Tag tag : musedata.getTagList().subList(0, 10)) {
+    // File folder = folder(tag);
+    // folder.mkdirs();
+    // if (new File(folder, "score-page1.png").isFile()) {
+    // System.out.println("skip " + tag);
+    // } else {
+    // System.out.println(folder.isDirectory());
+    // Score score = TagIO.read(tag);
+    // score.text.clear();
+    // ScoreIO.write(new File(folder, "score.png"), score);
+    // }
+    // }
+    // break;
+    // }
+    //
+    // }
   }
 }

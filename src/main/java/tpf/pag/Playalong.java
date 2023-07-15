@@ -16,19 +16,12 @@ import eng.seq.MidiSequence;
 import eng.seq.PostponedSequence;
 import mid.DrumKit;
 import tpf.cfg.TpfLocal;
-import tpf.dat.Tag;
-import tpf.dat.TagIO;
-import tpf.eng.mod.AdvAudioModel;
 
 public abstract class Playalong {
-  private final Score score;
   private final PagesParam pagesParam;
   public final TimerTask timerTask;
 
-  public Playalong(Tag tag) throws Exception {
-    // this.midiPut = midiPut;
-    score = TagIO.read(tag);
-    // Timescale.stretch(score, 2, 2, 2);
+  public Playalong(String tag, Score score) throws Exception {
     pagesParam = PagesConfigure.pagesParam(tag, score);
     score.bpm = pagesParam.bpm();
     Iterator<Voice> iterator = score.voices.iterator();
@@ -59,13 +52,13 @@ public abstract class Playalong {
     for (int ticks = 0; ticks < score.ticks(); ticks += score.measure())
       if (!hits.contains(ticks))
         navigableMap.put(ticks * AudioModel.FACTOR, DrumKit.METRONOME_BELL);
-     midiSequence.setMetronome(navigableMap);
+    midiSequence.setMetronome(navigableMap);
     // new PostponedSequence(score, score.voices);
     TpfLocal.INSTANCE.getMidiPut().startSequence(midiSequence.getSequence());
     timerTask = new TimerTask() {
       @Override
       public void run() {
-        int page = pagesParam.measuresParam.pageOf(TpfLocal.INSTANCE.getMidiPut().getTickPosition(), score.measure() * AdvAudioModel.FACTOR);
+        int page = pagesParam.measuresParam.pageOf(TpfLocal.INSTANCE.getMidiPut().getTickPosition(), score.measure() * AudioModel.FACTOR);
         setPage(page);
         if (!TpfLocal.INSTANCE.getMidiPut().isRunning())
           stop();

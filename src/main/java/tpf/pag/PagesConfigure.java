@@ -9,7 +9,6 @@ import ch.alpine.bridge.ref.util.DialogFieldsEditor;
 import ch.alpine.bridge.ref.util.ObjectProperties;
 import eng.scr.Score;
 import tpf.cfg.LocalStatic;
-import tpf.dat.Tag;
 
 public class PagesConfigure implements Runnable {
   private static final String FILE_EXTENSION = ".properties";
@@ -18,18 +17,18 @@ public class PagesConfigure implements Runnable {
     return LocalStatic.getBranch("pages_properties");
   }
 
-  private static File file(Tag tag) {
+  private static File file(String tag) {
     return new File(folder(), tag + FILE_EXTENSION);
   }
 
-  public static PagesParam pagesParam(Tag tag, Score score) {
+  public static PagesParam pagesParam(String tag, Score score) {
     return ObjectProperties.tryLoad(new PagesParam(score), file(tag));
   }
 
-  private final Tag tag;
+  private final String tag;
   private final DialogFieldsEditor dialogFieldsEditor;
 
-  public PagesConfigure(JComponent jComponent, Tag tag, Score score) {
+  public PagesConfigure(JComponent jComponent, String tag, Score score) {
     this.tag = tag;
     dialogFieldsEditor = DialogFieldsEditor.show(jComponent, pagesParam(tag, score), tag.toString());
   }

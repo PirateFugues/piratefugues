@@ -14,7 +14,7 @@ import ch.alpine.tensor.Tensors;
 public class MeasuresParam {
   public Tensor measures = Tensors.vector(0);
   // TODO TPF soon obsolete, if page turning animation is done
-  @FieldSelectionArray({ "1/5", "1/4", "1/3" })
+  @FieldSelectionArray({ "1/5", "1/4", "1/3", "1/2" })
   public Scalar readAhead = RationalScalar.of(1, 4);
 
   public int pageOf(Scalar measure) {
