@@ -6,6 +6,7 @@ import java.util.NavigableSet;
 import java.util.TimerTask;
 import java.util.TreeMap;
 
+import ch.alpine.tensor.RationalScalar;
 import eng.ScoreArray;
 import eng.Voice;
 import eng.jnt.ScoreArrays;
@@ -45,10 +46,17 @@ public abstract class Playalong {
     ScoreArray scoreArray = ScoreArrays.create(score.voices, score.ticks());
     NavigableSet<Integer> hits = scoreArray.getHits();
     NavigableMap<Integer, DrumKit> navigableMap = new TreeMap<>();
-    int delta = score.division.valueAtSafe(1);
-    for (int ticks = 0; ticks < score.ticks(); ticks += delta)
-      if (!hits.contains(ticks))
+    {
+      int delta = score.division.valueAtSafe(2);
+      for (int ticks = 0; ticks < score.measure(); ticks += delta)
         navigableMap.put(ticks * AudioModel.FACTOR, DrumKit.METRONOME_CLICK);
+    }
+    {
+      int delta = score.division.valueAtSafe(1);
+      for (int ticks = 0; ticks < score.ticks(); ticks += delta)
+        if (!hits.contains(ticks))
+          navigableMap.put(ticks * AudioModel.FACTOR, DrumKit.METRONOME_CLICK);
+    }
     for (int ticks = 0; ticks < score.ticks(); ticks += score.measure())
       if (!hits.contains(ticks))
         navigableMap.put(ticks * AudioModel.FACTOR, DrumKit.METRONOME_BELL);
@@ -58,7 +66,9 @@ public abstract class Playalong {
     timerTask = new TimerTask() {
       @Override
       public void run() {
-        int page = pagesParam.measuresParam.pageOf(TpfLocal.INSTANCE.getMidiPut().getTickPosition(), score.measure() * AudioModel.FACTOR);
+        int page = pagesParam.measuresParam.pageOf(RationalScalar.of( //
+            TpfLocal.INSTANCE.getMidiPut().getTickPosition(), //
+            score.measure() * AudioModel.FACTOR));
         setPage(page);
         if (!TpfLocal.INSTANCE.getMidiPut().isRunning())
           stop();

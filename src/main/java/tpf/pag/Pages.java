@@ -7,6 +7,8 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 
 import ch.alpine.tensor.ext.FileNameJoin;
+import eng.Clef;
+import eng.Voice;
 import eng.enc.ScoreIO;
 import eng.scr.Score;
 import tpf.cfg.LocalStatic;
@@ -38,6 +40,26 @@ import tpf.dat.TagIO;
 
   public static void export(Tag tag) {
     Score score = TagIO.read(tag);
+    for (Voice voice : score.voices) {
+      switch (voice.clef) {
+      case SOPRANINO:
+      case FRENCH:
+      case TREBLE:
+      case SOPRANO:
+      case MEZZOSOPRANO:
+      case ALTO:
+        voice.clef = Clef.TREBLE;
+        break;
+      case TENOR:
+      case BARITONE:
+      case BASS:
+      case SUBBASS:
+      case WOOFER:
+        voice.clef = Clef.BASS;
+        break;
+      // default:
+      }
+    }
     score.text.clear();
     File folder = folder(tag);
     folder.mkdir();
@@ -52,6 +74,8 @@ import tpf.dat.TagIO;
   public static void main(String[] args) {
     {
       Musedata musedata = Musedatas.of("Bach_ViolinKeyboardSonatas");
+      export(Tag.from(musedata, "bwv1014_2"));
+      export(Tag.from(musedata, "bwv1014_3"));
       export(Tag.from(musedata, "bwv1017_3"));
       export(Tag.from(musedata, "bwv1018_3"));
     }
@@ -60,6 +84,14 @@ import tpf.dat.TagIO;
     {
       Musedata musedata = Musedatas.of("Bach_LittleOrganBook");
       export(Tag.from(musedata, "bwv0600"));
+    }
+    {
+      Musedata musedata = Musedatas.of("Bach_WellTemperedClavier1");
+      export(Tag.from(musedata, "bwv0846_1"));
+    }
+    {
+      Musedata musedata = Musedatas.of("Bach_Cantatas");
+      export(Tag.from(musedata, "bwv0208_09"));
     }
     // for (Tag tag : musedata.getTagList().subList(0, 10)) {
     // File folder = folder(tag);

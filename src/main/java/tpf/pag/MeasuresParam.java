@@ -18,13 +18,14 @@ public class MeasuresParam {
   public Scalar readAhead = RationalScalar.of(1, 4);
 
   public int pageOf(Scalar measure) {
-    int[] array = IntStream.range(0, measures.length()).filter(i -> Scalars.lessEquals(measures.Get(i), measure)).toArray();
+    int[] array = IntStream.range(0, measures.length()) //
+        .filter(i -> Scalars.lessEquals(measures.Get(i), measure.add(readAhead))) //
+        .toArray();
     return array.length == 0 //
         ? 0
         : array[array.length - 1];
   }
-
-  public int pageOf(long tickPosition, int measure) {
-    return pageOf(RationalScalar.of(tickPosition, measure).add(readAhead));
-  }
+  // public int pageOf(long tickPosition, int measure) {
+  // return pageOf(tickPosition, measure));
+  // }
 }

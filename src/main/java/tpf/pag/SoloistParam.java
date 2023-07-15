@@ -21,7 +21,7 @@ public class SoloistParam {
   @ReflectionMarker
   public List<String> piece() {
     File root = LocalStatic.getBranch("pages");
-    return Stream.of(root.listFiles()).map(File::getName).toList();
+    return Stream.of(root.listFiles()).map(File::getName).sorted().toList();
   }
 
   public File pieceFolder() {

@@ -14,11 +14,11 @@ import eng.scr.Score;
 public class PagesContainer {
   public final File folder;
   public final List<BufferedImage> images = new ArrayList<>();
-//  public final Score score;
+  // public final Score score;
   public int page = 0;
 
   public PagesContainer(File folder) {
-    this.folder=folder;
+    this.folder = folder;
     int count = 1;
     while (true) {
       File file = new File(folder, "score-page" + count + ".png");
@@ -32,13 +32,12 @@ public class PagesContainer {
       } else
         break;
     }
-    
   }
 
   public BufferedImage getImage() {
     return images.get(page);
   }
-  
+
   public Score getScore() {
     return ScoreIO.read(new File(folder, "score.nvm"));
   }
