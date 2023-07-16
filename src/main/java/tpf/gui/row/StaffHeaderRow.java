@@ -15,6 +15,7 @@ import sys.mat.IntRange;
 import sys.mat.OrderedTuple;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.Colors;
+import tpf.gui.col.ShapeType;
 import tpf.syn.InlayBuffer;
 
 /** row displays information associated to single voice */

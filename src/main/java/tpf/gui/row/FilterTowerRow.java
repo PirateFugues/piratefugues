@@ -20,6 +20,8 @@ import eng.ScoreEntry;
 import sys.mat.IntRange;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.Colors;
+import tpf.gui.col.ShapeObject;
+import tpf.gui.col.ShapeType;
 import tpf.syn.Tower;
 import tpf.syn.bld.StackBuilder;
 

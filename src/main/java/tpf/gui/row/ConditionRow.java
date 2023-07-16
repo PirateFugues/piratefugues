@@ -29,6 +29,8 @@ import eng.prj.bol.Projection;
 import eng.prj.bol.ScoreImages;
 import sys.mat.IntRange;
 import tpf.gui.Colors;
+import tpf.gui.col.ShapeObject;
+import tpf.gui.col.ShapeType;
 import tpf.prj.Order1DivProjection;
 import tpf.prj.bas.Condition;
 import tpf.prj.bas.Conditioner;

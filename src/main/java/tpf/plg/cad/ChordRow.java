@@ -32,8 +32,8 @@ import tpf.dat.BaseMusedataVisitor;
 import tpf.dat.MusedataVisitor;
 import tpf.dat.Tag;
 import tpf.gui.Colors;
-import tpf.gui.row.ShapeObject;
-import tpf.gui.row.ShapeType;
+import tpf.gui.col.ShapeObject;
+import tpf.gui.col.ShapeType;
 import tpf.gui.row.TickedRow;
 import tpf.syn.ten.TensionInlay;
 

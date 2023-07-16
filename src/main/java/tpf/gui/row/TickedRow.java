@@ -38,6 +38,9 @@ import sys.mat.IntRange;
 import tpf.cfg.GlobalSwitch;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.Colors;
+import tpf.gui.col.ShapeCollection;
+import tpf.gui.col.ShapeObject;
+import tpf.gui.col.ShapeType;
 import tpf.gui.ttf.LyricsFont;
 import tpf.plg.ScorePlugin;
 import tpf.syn.Tower;
@@ -347,7 +350,6 @@ public abstract class TickedRow extends AbstractRow {
   private ShapeObject shapeHint = null;
   private static final ShapeObject DUMMY = new ShapeObject(ShapeType.PLAY_START, null, new ScoreEntry(0, 0), new Rectangle());
 
-  // private Point myPointMouse = null;
   void setShapeHint(ShapeObject shapeObject) {
     if (shapeHint == null)
       shapeHint = DUMMY;

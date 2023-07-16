@@ -21,9 +21,9 @@ import eng.enc.utl.CoverageBundle;
 import eng.tri.Chord;
 import tpf.gui.Colors;
 import tpf.gui.ComponentFactory;
+import tpf.gui.col.ShapeObject;
+import tpf.gui.col.ShapeType;
 import tpf.gui.eng.TriadTextMenu;
-import tpf.gui.row.ShapeObject;
-import tpf.gui.row.ShapeType;
 import tpf.prj.bas.Conditioner;
 import tpf.syn.ten.TensionInlay;
 

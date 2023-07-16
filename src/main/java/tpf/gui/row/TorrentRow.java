@@ -34,6 +34,8 @@ import tpf.gui.Colors;
 import tpf.gui.DynamicMenu;
 import tpf.gui.OrnamentMenu;
 import tpf.gui.StringInput;
+import tpf.gui.col.ShapeObject;
+import tpf.gui.col.ShapeType;
 import tpf.gui.eng.ModernRender;
 import tpf.plg.edt.NoteEditor;
 import tpf.plg.edt.OrnamentMatcher;

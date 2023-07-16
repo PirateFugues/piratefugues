@@ -1,5 +1,5 @@
 // code by jph
-package tpf.gui.row;
+package tpf.gui.col;
 
 import java.awt.Color;
 import java.util.EnumSet;

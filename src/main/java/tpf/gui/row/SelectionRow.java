@@ -31,6 +31,8 @@ import tpf.eng.sub.AudioSubscriber;
 import tpf.gui.Colors;
 import tpf.gui.ComponentFactory;
 import tpf.gui.MeasureCounter;
+import tpf.gui.col.ShapeObject;
+import tpf.gui.col.ShapeType;
 
 // ??? facilitate selection of entire measures in public plugin, and improve display
 public class SelectionRow extends TickedRow {

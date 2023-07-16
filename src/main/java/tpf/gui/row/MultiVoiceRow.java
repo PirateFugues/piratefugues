@@ -55,6 +55,7 @@ import tpf.gui.ClefMenu;
 import tpf.gui.Colors;
 import tpf.gui.ComponentFactory;
 import tpf.gui.StemIcon;
+import tpf.gui.col.ShapeType;
 import tpf.gui.eng.AbstractBeam;
 import tpf.gui.eng.AbstractRender;
 import tpf.gui.eng.ModernRender;

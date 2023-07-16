@@ -21,6 +21,8 @@ import eng.prj.bol.ScoreImages;
 import eng.prj.bol.TicksProjection;
 import sys.mat.IntRange;
 import tpf.gui.Colors;
+import tpf.gui.col.ShapeObject;
+import tpf.gui.col.ShapeType;
 import tpf.prj.JointProjection;
 import tpf.prj.Super1SetProjection;
 import tpf.prj.bas.Condition;
