@@ -1,15 +1,12 @@
 // code by jph
 package tpf.gui.row;
 
-import java.awt.Rectangle;
 import java.awt.Shape;
 
 import eng.ScoreEntry;
 
 /** immutable */
 public class ShapeObject implements Comparable<ShapeObject> {
-  public static final ShapeObject dummy = new ShapeObject(ShapeType.PLAY_START, null, new ScoreEntry(0, 0), new Rectangle());
-  // ---
   public final ShapeType shapeType;
   public final Object object;
   public final ScoreEntry scoreEntry;

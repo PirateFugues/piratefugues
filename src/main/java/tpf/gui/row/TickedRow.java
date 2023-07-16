@@ -301,7 +301,7 @@ public abstract class TickedRow extends AbstractRow {
       graphics.fill(shapeHint.shape);
     }
     // ---
-    shapeCollection.collection.clear();
+    shapeCollection.clear();
     renderShapes(graphics);
     // ---
     if (shapeHint != null) {
@@ -318,7 +318,7 @@ public abstract class TickedRow extends AbstractRow {
     }
     // ---
     if (GlobalSwitch.GLOBAL.debugFeaturesOn)
-      for (ShapeObject shapeObject : shapeCollection.collection) {
+      for (ShapeObject shapeObject : shapeCollection) {
         graphics.setColor(shapeObject.shapeType.getColor(1, .75, .25));
         graphics.draw(shapeObject.shape);
       }
@@ -332,7 +332,7 @@ public abstract class TickedRow extends AbstractRow {
 
   // ---
   protected void addShape(ShapeType shapeType, Object object, ScoreEntry scoreEntry, Shape shape) {
-    shapeCollection.collection.add(new ShapeObject(shapeType, object, scoreEntry, shape));
+    shapeCollection.add(new ShapeObject(shapeType, object, scoreEntry, shape));
   }
 
   protected Optional<ShapeObject> getShapeAt(Point2D point2D, Set<ShapeType> set) {
@@ -345,13 +345,13 @@ public abstract class TickedRow extends AbstractRow {
 
   // ---
   private ShapeObject shapeHint = null;
+  private static final ShapeObject DUMMY = new ShapeObject(ShapeType.PLAY_START, null, new ScoreEntry(0, 0), new Rectangle());
 
   // private Point myPointMouse = null;
   void setShapeHint(ShapeObject shapeObject) {
     if (shapeHint == null)
-      shapeHint = ShapeObject.dummy;
+      shapeHint = DUMMY;
     if (shapeHint.compareTo(shapeObject) != 0 || !shapeHint.shape.getBounds().equals(shapeObject.shape.getBounds())) {
-      // myPointMouse=
       shapeHint = shapeObject;
       jComponent.repaint();
     }
