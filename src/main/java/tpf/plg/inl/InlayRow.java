@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Map.Entry;
 import java.util.NavigableMap;
 import java.util.NavigableSet;
+import java.util.Optional;
 
 import ch.alpine.bridge.gfx.GeometricLayer;
 import ch.alpine.sophus.hs.r2.ConvexHull2D;
@@ -176,8 +177,9 @@ public final class InlayRow extends MultiVoiceRow {
       switch (mouseEvent.getButton()) {
       case MouseEvent.BUTTON1: {
         {
-          ShapeObject shapeObject = getShapeAt(mouseEvent.getPoint(), EnumSet.of(ShapeType.INLAY_ATTRIBUTES, ShapeType.NOTE));
-          if (shapeObject != null) {
+          Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), EnumSet.of(ShapeType.INLAY_ATTRIBUTES, ShapeType.NOTE));
+          if (optional.isPresent()) {
+            ShapeObject shapeObject = optional.orElseThrow();
             switch (shapeObject.shapeType) {
             case INLAY_ATTRIBUTES:
               // TODO TPF check if ticks == mouse_ticks
@@ -204,8 +206,9 @@ public final class InlayRow extends MultiVoiceRow {
         break;
       }
       case MouseEvent.BUTTON2: {
-        ShapeObject shapeObject = getShapeAt(mouseEvent.getPoint(), ShapeType.MOTIF_TORRENT);
-        if (shapeObject != null) {
+        Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ShapeType.MOTIF_TORRENT);
+        if (optional.isPresent()) {
+          ShapeObject shapeObject = optional.orElseThrow();
           switch (shapeObject.shapeType) {
           case MOTIF_TORRENT:
             scoreModel.searchThread(scoreModel.torrentMatchers.getMatcher(scoreModel.myScore, (Torrent) shapeObject.object));
@@ -217,8 +220,9 @@ public final class InlayRow extends MultiVoiceRow {
         break;
       }
       case MouseEvent.BUTTON3: {
-        ShapeObject shapeObject = getShapeAt(mouseEvent.getPoint(), ShapeType.MOTIF_TORRENT);
-        if (shapeObject != null) {
+        Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ShapeType.MOTIF_TORRENT);
+        if (optional.isPresent()) {
+          ShapeObject shapeObject = optional.orElseThrow();
           ScoreEntry scoreEntry = shapeObject.scoreEntry;
           scoreModel.myScore.voices.get(scoreEntry.voice()).motif.remove(scoreEntry.ticks());
           scoreModel.inlayBuilder.resetAll();
@@ -238,11 +242,12 @@ public final class InlayRow extends MultiVoiceRow {
 
   @Override
   public void mouseMoved(MouseEvent mouseEvent) {
-    ShapeObject shapeObject = getShapeAt(mouseEvent.getPoint(), ShapeType.INLAY_ATTRIBUTES);
-    if (shapeObject == null) {
+    Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ShapeType.INLAY_ATTRIBUTES);
+    if (optional.isPresent()) {
       if (deinstallPreview())
         jComponent.repaint();
     } else {
+      ShapeObject shapeObject = optional.orElseThrow();
       ScoreEntry scoreEntry = shapeObject.scoreEntry;
       Attributes attributes = (Attributes) shapeObject.object;
       if (inlayPreview == null || !inlayPreview.scoreEntry.equals(scoreEntry) || inlayPreview.attributes.compareTo(attributes) != 0) {
@@ -272,8 +277,9 @@ public final class InlayRow extends MultiVoiceRow {
       if (inlay.incrementSelection(mouse_ticks, wheelRotation))
         voiceModel.updateInlay(inlay);
     } else {
-      ShapeObject shapeObject = getShapeAt(mouseWheelEvent.getPoint(), ShapeType.MOTIF_TORRENT);
-      if (shapeObject != null) {
+      Optional<ShapeObject> optional = getShapeAt(mouseWheelEvent.getPoint(), ShapeType.MOTIF_TORRENT);
+      if (optional.isPresent()) {
+        ShapeObject shapeObject = optional.orElseThrow();
         int ticks = shapeObject.getTicks();
         int numel = voiceModel.voice.motif.get(ticks);
         int prev = numel;

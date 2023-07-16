@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.Map.Entry;
 import java.util.NavigableMap;
 import java.util.NavigableSet;
+import java.util.Optional;
 import java.util.TreeMap;
 import java.util.stream.Stream;
 
@@ -103,9 +104,10 @@ public class ConditionRow extends TickedRow {
         System.out.println("joint is null");
       }
       break;
-    case MouseEvent.BUTTON2:
-      ShapeObject shapeObject = getShapeAt(mouseEvent.getPoint(), ShapeType.CONDITION);
-      if (shapeObject != null) {
+    case MouseEvent.BUTTON2: {
+      Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ShapeType.CONDITION);
+      if (optional.isPresent()) {
+        ShapeObject shapeObject = optional.orElseThrow();
         switch (shapeObject.shapeType) {
         case CONDITION:
           scoreModel.searchThread(new ProjectionMatcher((Condition) shapeObject.object));
@@ -115,6 +117,7 @@ public class ConditionRow extends TickedRow {
         }
       }
       break;
+    }
     }
   }
 

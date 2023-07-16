@@ -10,6 +10,7 @@ import java.awt.event.MouseEvent;
 import java.util.Collection;
 import java.util.LinkedList;
 import java.util.NavigableSet;
+import java.util.Optional;
 
 import ch.alpine.tensor.img.Hue;
 import eng.Joint;
@@ -100,8 +101,9 @@ public class NumberRow extends TickedRow {
 
   @Override
   public void lazyClicked(MouseEvent mouseEvent) {
-    ShapeObject shapeObject = getShapeAt(mouseEvent.getPoint(), ShapeType.NUMBER);
-    if (shapeObject != null) {
+    Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ShapeType.NUMBER);
+    if (optional.isPresent()) {
+      ShapeObject shapeObject = optional.orElseThrow();
       final int ticks = shapeObject.getTicks();
       // Order0Mod Order0Raw Order1Div
       if (ticksProjection instanceof JointProjection jointProjection) {
@@ -131,8 +133,9 @@ public class NumberRow extends TickedRow {
   public void mouseMoved(MouseEvent mouseEvent) {
     super.mouseMoved(mouseEvent);
     // ---
-    ShapeObject shapeObject = getShapeAt(mouseEvent.getPoint(), ShapeType.NUMBER);
-    jComponent.setToolTipText(shapeObject == null ? null : shapeObject.object.toString());
+    Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ShapeType.NUMBER);
+    String string = optional.isPresent() ? optional.orElseThrow().object.toString() : null;
+    jComponent.setToolTipText(string);
   }
 
   boolean isShaded() {

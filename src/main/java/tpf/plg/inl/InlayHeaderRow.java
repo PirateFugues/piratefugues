@@ -4,6 +4,7 @@ package tpf.plg.inl;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.event.MouseEvent;
+import java.util.Optional;
 
 import eng.Torrent;
 import sys.gui.MouseUtil;
@@ -55,9 +56,11 @@ public class InlayHeaderRow extends StaffHeaderRow {
       // no inlay in this area, so install inlay
       switch (mouseEvent.getButton()) {
       case MouseEvent.BUTTON1:
-        ShapeObject shapeObject = getShapeAt(mouseEvent.getPoint(), ShapeType.INLAY_SIZE);
-        if (shapeObject != null)
+        Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ShapeType.INLAY_SIZE);
+        if (optional.isPresent()) {
+          ShapeObject shapeObject = optional.orElseThrow();
           voiceModel.install(((InlayBuffer) shapeObject.object).toInlay(shapeObject.getTicks()));
+        }
         break;
       }
     }
@@ -65,8 +68,9 @@ public class InlayHeaderRow extends StaffHeaderRow {
 
   @Override
   public final void mouseMoved(MouseEvent mouseEvent) {
-    ShapeObject shapeObject = getShapeAt(mouseEvent.getPoint(), ShapeType.INLAY_SIZE);
-    if (shapeObject != null) {
+    Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ShapeType.INLAY_SIZE);
+    if (optional.isPresent()) {
+      // ShapeObject shapeObject =
       // InlayBuffer myInlayBuffer = (InlayBuffer) myShapeObject.myObject;
       // System.out.println("here " + myInlayBuffer.myAttributesMap.size());
       // TODO TPF preview

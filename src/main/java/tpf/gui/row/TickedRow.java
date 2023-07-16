@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.Map.Entry;
 import java.util.NavigableMap;
 import java.util.NavigableSet;
+import java.util.Optional;
 import java.util.Set;
 
 import javax.swing.JViewport;
@@ -334,11 +335,11 @@ public abstract class TickedRow extends AbstractRow {
     shapeCollection.collection.add(new ShapeObject(shapeType, object, scoreEntry, shape));
   }
 
-  protected ShapeObject getShapeAt(Point2D point2D, Set<ShapeType> set) {
-    return shapeCollection.getAt(point2D, set);
+  protected Optional<ShapeObject> getShapeAt(Point2D point2D, Set<ShapeType> set) {
+    return shapeCollection.findFirst(point2D, set);
   }
 
-  protected ShapeObject getShapeAt(Point2D point2D, ShapeType shapeType) {
+  protected Optional<ShapeObject> getShapeAt(Point2D point2D, ShapeType shapeType) {
     return getShapeAt(point2D, EnumSet.of(shapeType));
   }
 
@@ -370,8 +371,9 @@ public abstract class TickedRow extends AbstractRow {
 
   @Override
   public void mouseMoved(MouseEvent mouseEvent) { // TODO TPF make this final and use abstract nested
-    ShapeObject shapeObject = shapeCollection.getAt(mouseEvent.getPoint(), ShapeType.hover);
-    if (shapeObject != null) {
+    Optional<ShapeObject> optional = shapeCollection.findFirst(mouseEvent.getPoint(), ShapeType.hover);
+    if (optional.isPresent()) {
+      ShapeObject shapeObject = optional.orElseThrow();
       setShapeHint(shapeObject);
       return;
     }

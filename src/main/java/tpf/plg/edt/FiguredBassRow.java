@@ -13,6 +13,7 @@ import java.awt.event.KeyListener;
 import java.awt.event.MouseEvent;
 import java.util.Map.Entry;
 import java.util.NavigableSet;
+import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -133,10 +134,11 @@ public class FiguredBassRow extends TickedRow {
   @Override
   public final void mouseMoved(MouseEvent mouseEvent) {
     super.mouseMoved(mouseEvent);
-    ShapeObject shapeObject = getShapeAt(mouseEvent.getPoint(), ShapeType.FIGUREDBASS);
-    if (shapeObject == null) {
+    Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ShapeType.FIGUREDBASS);
+    if (optional.isEmpty()) {
       jComponent.setToolTipText(null);
     } else {
+      ShapeObject shapeObject = optional.orElseThrow();
       FiguredBass figuredBass = (FiguredBass) shapeObject.object;
       int ticks = shapeObject.scoreEntry.ticks();
       Note note = voiceModel.voice.getNote(ticks, false);

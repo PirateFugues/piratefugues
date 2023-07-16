@@ -44,23 +44,25 @@ public abstract class Playalong {
     audioModel.figuredbass = false;
     MidiSequence midiSequence = audioModel.getSequence(score, audioConfiguration, PostponedSequence::new);
     ScoreArray scoreArray = ScoreArrays.create(score.voices, score.ticks());
-    NavigableSet<Integer> hits = scoreArray.getHits();
-    NavigableMap<Integer, DrumKit> navigableMap = new TreeMap<>();
     {
-      int delta = score.division.valueAtSafe(2);
-      for (int ticks = 0; ticks < score.measure(); ticks += delta)
-        navigableMap.put(ticks * AudioModel.FACTOR, DrumKit.METRONOME_CLICK);
-    }
-    {
-      int delta = score.division.valueAtSafe(1);
-      for (int ticks = 0; ticks < score.ticks(); ticks += delta)
-        if (!hits.contains(ticks))
+      NavigableMap<Integer, DrumKit> navigableMap = new TreeMap<>();
+      {
+        int delta = score.division.valueAtSafe(1);
+        for (int ticks = 0; ticks < score.measure(); ticks += delta)
           navigableMap.put(ticks * AudioModel.FACTOR, DrumKit.METRONOME_CLICK);
+      }
+      NavigableSet<Integer> hits = scoreArray.getHits();
+      {
+        int delta = score.division.valueAtSafe(1);
+        for (int ticks = 0; ticks < score.ticks(); ticks += delta)
+          if (!hits.contains(ticks))
+            navigableMap.put(ticks * AudioModel.FACTOR, DrumKit.METRONOME_CLICK);
+      }
+      for (int ticks = 0; ticks < score.ticks(); ticks += score.measure())
+        if (!hits.contains(ticks))
+          navigableMap.put(ticks * AudioModel.FACTOR, DrumKit.METRONOME_BELL);
+      midiSequence.setMetronome(navigableMap);
     }
-    for (int ticks = 0; ticks < score.ticks(); ticks += score.measure())
-      if (!hits.contains(ticks))
-        navigableMap.put(ticks * AudioModel.FACTOR, DrumKit.METRONOME_BELL);
-    midiSequence.setMetronome(navigableMap);
     // new PostponedSequence(score, score.voices);
     TpfLocal.INSTANCE.getMidiPut().startSequence(midiSequence.getSequence());
     timerTask = new TimerTask() {

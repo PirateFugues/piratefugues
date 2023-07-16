@@ -7,10 +7,11 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 public class ShapeCollection {
-  Collection<ShapeObject> collection = new LinkedList<>();
+  final Collection<ShapeObject> collection = new LinkedList<>();
 
   private List<ShapeObject> contains(Point2D point2D, Set<ShapeType> set) {
     List<ShapeObject> list = new ArrayList<>();
@@ -23,8 +24,8 @@ public class ShapeCollection {
     return list;
   }
 
-  public ShapeObject getAt(Point2D point2D, Set<ShapeType> set) {
-    List<ShapeObject> list = contains(point2D, set);
-    return list.isEmpty() ? null : list.get(0);
+  public Optional<ShapeObject> findFirst(Point2D point2D, Set<ShapeType> set) {
+    return contains(point2D, set).stream() //
+        .findFirst();
   }
 }

@@ -16,7 +16,6 @@ import tpf.gui.row.SelectionRow;
 import tpf.plg.cad.ChordCoverageRow;
 import tpf.plg.cad.ChordFilterRow;
 import tpf.plg.cad.ChordRow;
-import tpf.plg.cad.HeptaFilterRow;
 import tpf.plg.edt.NoteEditor;
 import tpf.prj.bas.Condition;
 import tpf.syn.bld.ConditionBuilder;
@@ -27,7 +26,7 @@ public abstract class ScorePlugin extends SheetPlugin {
       if (scoreModel.conditionMap.containsKey(condition))
         addAbstractRow(new NumberRow(conditionBuilder, (TicksProjection<?>) scoreModel.conditionMap.get(condition)));
     // ---
-    addAbstractRow(new HeptaFilterRow());
+    // addAbstractRow(new HeptaFilterRow());
     List<ChordRow> list = List.of(new ChordCoverageRow(), new ChordFilterRow());
     list.forEach(chordRow -> addAbstractRow(chordRow));
     if (!HcSvntDracones.hasRoot())

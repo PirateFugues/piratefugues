@@ -10,6 +10,7 @@ import java.awt.event.MouseWheelEvent;
 import java.util.EnumSet;
 import java.util.Map.Entry;
 import java.util.NavigableSet;
+import java.util.Optional;
 
 import eng.KeySignature;
 import eng.Note;
@@ -76,9 +77,10 @@ public class HooksHeaderRow extends StaffHeaderRow {
 
   @Override
   public final void lazyClicked(MouseEvent mouseEvent) {
-    ShapeObject shapeObject = getShapeAt(mouseEvent.getPoint(), //
+    Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), //
         EnumSet.of(ShapeType.TORRENT_HOOK, ShapeType.TANGENTS_ARROW, ShapeType.TANGENTS_POINT, ShapeType.TRACKING_POINT));
-    if (shapeObject != null) {
+    if (optional.isPresent()) {
+      ShapeObject shapeObject = optional.orElseThrow();
       switch (shapeObject.shapeType) {
       case TORRENT_HOOK:
         switch (mouseEvent.getButton()) {
@@ -213,8 +215,9 @@ public class HooksHeaderRow extends StaffHeaderRow {
   }
 
   private void transposeAction(MouseWheelEvent mouseWheelEvent, int delta, boolean isChromatic) {
-    ShapeObject shapeObject = getShapeAt(mouseWheelEvent.getPoint(), ShapeType.TORRENT_HOOK);
-    if (shapeObject != null) {
+    Optional<ShapeObject> optional = getShapeAt(mouseWheelEvent.getPoint(), ShapeType.TORRENT_HOOK);
+    if (optional.isPresent()) {
+      ShapeObject shapeObject = optional.orElseThrow();
       Torrent torrent = (Torrent) shapeObject.object;
       if (voiceModel.canTranspose(torrent.list, delta)) {
         KeySignature keySignature = scoreModel.myScore.keySignature;

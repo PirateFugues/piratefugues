@@ -10,6 +10,7 @@ import java.awt.event.MouseEvent;
 import java.util.Collection;
 import java.util.EnumSet;
 import java.util.Map.Entry;
+import java.util.Optional;
 
 import eng.DodecatonicScale;
 import eng.Ivory;
@@ -36,8 +37,9 @@ public class FilterTowerRow extends TowerRow { // for manual click to fix pitch
     int mouse_ticks = getTicksFromPoint(mouseEvent.getPoint());
     Tower tower = scoreModel.towerModel.getTowerOver(mouse_ticks);
     if (tower != null) {
-      ShapeObject shapeObject = getShapeAt(mouseEvent.getPoint(), EnumSet.of(ShapeType.NOTE));
-      if (shapeObject != null)
+      Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), EnumSet.of(ShapeType.NOTE));
+      if (optional.isPresent()) {
+        ShapeObject shapeObject = optional.orElseThrow();
         switch (mouseEvent.getButton()) {
         case MouseEvent.BUTTON1:
         case MouseEvent.BUTTON3:
@@ -46,6 +48,7 @@ public class FilterTowerRow extends TowerRow { // for manual click to fix pitch
             scoreModel.towerModel.install(tower);
           break;
         }
+      }
     }
   }
 

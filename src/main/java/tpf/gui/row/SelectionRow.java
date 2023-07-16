@@ -13,6 +13,7 @@ import java.awt.event.MouseEvent;
 import java.awt.event.MouseWheelEvent;
 import java.util.List;
 import java.util.NavigableSet;
+import java.util.Optional;
 import java.util.TreeSet;
 
 import javax.swing.ImageIcon;
@@ -94,8 +95,9 @@ public class SelectionRow extends TickedRow {
 
   @Override
   public void lazyClicked(MouseEvent mouseEvent) {
-    ShapeObject shapeObject = getShapeAt(mouseEvent.getPoint(), ShapeType.PLAY_START);
-    if (shapeObject != null) {
+    Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ShapeType.PLAY_START);
+    if (optional.isPresent()) {
+      ShapeObject shapeObject = optional.orElseThrow();
       switch (shapeObject.shapeType) {
       case PLAY_START:
         if (mouseEvent.getButton() == MouseEvent.BUTTON1) {

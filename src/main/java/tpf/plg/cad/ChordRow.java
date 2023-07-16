@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Map.Entry;
 import java.util.NavigableMap;
 import java.util.NavigableSet;
+import java.util.Optional;
 
 import javax.swing.JViewport;
 
@@ -181,8 +182,10 @@ public abstract class ChordRow extends TickedRow {
   protected abstract CoverageBundle getCoverageBundle();
 
   protected final ChordCoverage getChordCoverageAt(Point point) {
-    ShapeObject shapeObject = getShapeAt(point, ShapeType.CHORD);
-    return shapeObject == null ? null : (ChordCoverage) shapeObject.object;
+    Optional<ShapeObject> optional = getShapeAt(point, ShapeType.CHORD);
+    if (optional.isPresent())
+      return (ChordCoverage) optional.orElseThrow().object;
+    return null;
   }
 
   @Override

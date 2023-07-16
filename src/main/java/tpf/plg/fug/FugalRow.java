@@ -8,6 +8,7 @@ import java.awt.Rectangle;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseWheelEvent;
 import java.util.List;
+import java.util.Optional;
 
 import eng.Ivory;
 import eng.PitchRange;
@@ -80,8 +81,9 @@ class FugalRow extends FilterTowerRow {
     Scale scale = scoreModel.myScore.keySignature.dodecatonicScale();
     if (scoreModel.fugalBuilder.configuration_mode()) {
       seedPressed = null;
-      ShapeObject shapeObject = getShapeAt(mouseEvent.getPoint(), ShapeType.FUGALSEED);
-      if (shapeObject != null) {
+      Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ShapeType.FUGALSEED);
+      if (optional.isPresent()) {
+        ShapeObject shapeObject = optional.orElseThrow();
         Seed seed = (Seed) shapeObject.object;
         seedPressed = seed;
         ivoryPressed = scale.getIvory(seed.pitch);
@@ -114,8 +116,9 @@ class FugalRow extends FilterTowerRow {
     super.mouseWheelMoved_Plain(mouseWheelEvent, mouse_ticks, wheelRotation);
     // ---
     if (scoreModel.fugalBuilder.configuration_mode()) {
-      ShapeObject shapeObject = getShapeAt(mouseWheelEvent.getPoint(), ShapeType.FUGALSEED);
-      if (shapeObject != null) {
+      Optional<ShapeObject> optional = getShapeAt(mouseWheelEvent.getPoint(), ShapeType.FUGALSEED);
+      if (optional.isPresent()) {
+        ShapeObject shapeObject = optional.orElseThrow();
         Seed seed = (Seed) shapeObject.object;
         seed.pitch_width = Math.min(Math.max(0, seed.pitch_width - wheelRotation), 7);
         scoreModel.fugalBuilder.ivory_width_default = seed.pitch_width;

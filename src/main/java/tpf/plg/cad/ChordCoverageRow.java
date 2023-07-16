@@ -11,6 +11,7 @@ import java.awt.event.MouseWheelEvent;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map.Entry;
+import java.util.Optional;
 
 import javax.swing.JButton;
 import javax.swing.JPanel;
@@ -136,8 +137,9 @@ public class ChordCoverageRow extends ChordRow {
 
   @Override
   public void lazyClicked(MouseEvent mouseEvent) {
-    ShapeObject shapeObject = getShapeAt(mouseEvent.getPoint(), ShapeType.DIATONE_STRING);
-    if (shapeObject != null) {
+    Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ShapeType.DIATONE_STRING);
+    if (optional.isPresent()) {
+      ShapeObject shapeObject = optional.orElseThrow();
       final int ticks = shapeObject.getTicks();
       switch (shapeObject.shapeType) {
       case DIATONE_STRING:

@@ -63,7 +63,7 @@ import tpf.dat.TagIO;
     score.text.clear();
     File folder = folder(tag);
     folder.mkdir();
-    if (new File(folder, "score-page1.png").isFile() ) {
+    if (new File(folder, "score-page1.png").isFile()) {
       System.out.println("skip");
     } else {
       ScoreIO.write(new File(folder, "score.png"), score);
