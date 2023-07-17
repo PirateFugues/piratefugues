@@ -23,17 +23,16 @@ class SoloistComponent extends JComponent {
     RenderQuality.setQuality((Graphics2D) graphics);
     graphics.setColor(Color.GRAY);
     graphics.drawString("" + count_repaint, 0, 12);
-//    drawLabel(graphics);
-    
+    // drawLabel(graphics);
   }
-  
+
   public void drawLabel(Graphics _g) {
     Graphics2D graphics = (Graphics2D) _g;
-    graphics.setColor(new Color(128,128,128,128));
+    graphics.setColor(new Color(128, 128, 128, 128));
     graphics.fillRect(0, 0, 100, 100);
     graphics.setColor(Color.BLACK);
-//    graphics.setFont(new Font(Font.DIALOG,));
-//    graphics.drawString(">", count_repaint, count_repaint);
+    // graphics.setFont(new Font(Font.DIALOG,));
+    // graphics.drawString(">", count_repaint, count_repaint);
     int char_offset = 0x2100;
     RenderQuality.setQuality(graphics);
     graphics.setFont(new Font(Font.DIALOG, Font.PLAIN, GRID / 2));
@@ -47,7 +46,6 @@ class SoloistComponent extends JComponent {
         String string = new String(new int[] { char_offset + y * 16 + x }, 0, 1);
         graphics.drawString(string, GRID + x * GRID, 2 * GRID + y * GRID);
       }
-
   }
 
   public void set(PagesContainer pagesContainer) {

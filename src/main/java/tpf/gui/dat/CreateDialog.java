@@ -58,7 +58,7 @@ public class CreateDialog {
   /** @param string is title of window */
   public CreateDialog(String string) {
     jDialog = new JDialog(null, Dialog.ModalityType.APPLICATION_MODAL);
-    WindowBounds.persistent(jDialog, LocalStatic.resourceLocator().properties("bounds." + getClass().getSimpleName()));
+    WindowBounds.persistent(jDialog, LocalStatic.resource_windowBounds().properties(getClass()));
     jDialog.setIconImage(myImageIcon.getImage());
     jDialog.setResizable(false);
     jDialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);

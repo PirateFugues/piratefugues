@@ -74,7 +74,7 @@ public class ThePirateFugues {
     jFrame.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
     jFrame.setContentPane(jToolBar);
     WindowAncestor.movesBy(jToolBar);
-    WindowBounds.persistent(jFrame, LocalStatic.resourceLocator().properties("bounds." + getClass().getSimpleName()));
+    WindowBounds.persistent(jFrame, LocalStatic.resource_windowBounds().properties(getClass()));
     jFrame.setSize(new Dimension(getWidth(), 56 + 2));
     jButtonExit.addActionListener(actionEvent -> jFrame.dispose());
     WindowClosed.runs(jFrame, this::shutdown);

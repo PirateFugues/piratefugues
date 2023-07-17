@@ -92,7 +92,7 @@ abstract class VirtualStudioEditor {
   abstract Dimension getSize();
 
   void setVisible() {
-    WindowBounds.persistent(jDialog, LocalStatic.resourceLocator().properties("bounds.vse"));
+    WindowBounds.persistent(jDialog, LocalStatic.resource_windowBounds().properties(getClass()));
     jDialog.setSize(getSize());
     jDialog.setVisible(true);
   }

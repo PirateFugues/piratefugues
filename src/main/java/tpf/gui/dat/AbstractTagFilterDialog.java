@@ -7,7 +7,6 @@ import java.awt.Dimension;
 import java.awt.Rectangle;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
-import java.io.File;
 
 import javax.swing.DefaultListModel;
 import javax.swing.JDialog;
@@ -92,8 +91,7 @@ abstract class AbstractTagFilterDialog {
       // myJLabel.setOpaque(false);
       container.add("South", jLabel);
     }
-    File file = LocalStatic.resourceLocator().properties(getClass());
-    WindowBounds.persistent(jDialog, file);
+    WindowBounds.persistent(jDialog, LocalStatic.resource_windowBounds().properties(getClass()));
   }
 
   public final String getFilterText() {

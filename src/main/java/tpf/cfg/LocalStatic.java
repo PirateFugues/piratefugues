@@ -3,6 +3,7 @@ package tpf.cfg;
 
 import java.io.File;
 
+import ch.alpine.bridge.awt.WindowBounds;
 import ch.alpine.bridge.io.ResourceLocator;
 import ch.alpine.tensor.ext.DeleteDirectory;
 import ch.alpine.tensor.ext.HomeDirectory;
@@ -16,6 +17,8 @@ public enum LocalStatic {
 
     public final File userdocs = HomeDirectory.Documents(ThePirateFugues.class.getSimpleName());
     public final ResourceLocator resourceLocator = new ResourceLocator(new File(userdocs, "properties"));
+    public final ResourceLocator resource_windowBounds = resourceLocator.sub(WindowBounds.class.getSimpleName());
+    public final ResourceLocator resource_properties = resourceLocator.sub("properties");
 
     private LazyHolder() {
       userdocs.mkdir();
@@ -32,13 +35,16 @@ public enum LocalStatic {
     return LazyHolder.INSTANCE.resourceLocator;
   }
 
+  public static ResourceLocator resource_windowBounds() {
+    return LazyHolder.INSTANCE.resource_windowBounds;
+  }
+
   public static Manager getUserManager(String string) {
-    return new Manager(new File(getBranch("properties"), string + ".properties"));
+    return new Manager(LazyHolder.INSTANCE.resource_properties.properties(string));
   }
 
   public static Manager getUserManager(Class<?> cls) {
-    File file = new File(getBranch("properties"), cls.getSimpleName() + ".properties");
-    return new Manager(file);
+    return new Manager(LazyHolder.INSTANCE.resource_properties.properties(cls));
   }
 
   public static File getExportBranch(String string) {
