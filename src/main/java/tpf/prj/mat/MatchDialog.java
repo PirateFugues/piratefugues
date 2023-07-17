@@ -12,7 +12,6 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.io.File;
 import java.util.EnumSet;
 import java.util.LinkedList;
 import java.util.Set;
@@ -126,8 +125,7 @@ public class MatchDialog {
     Point point = MousePosition.get().orElseThrow();
     point.x = Math.min(point.x, screen.width - dimension.width); // oh well: all effort in vain
     point.y = Math.min(point.y, screen.height - dimension.height);
-    File file = new File(LocalStatic.getBranch("properties"), "bounds_" + getClass().getSimpleName() + ".properties");
-    WindowBounds.persistent(jDialog, file);
+    WindowBounds.persistent(jDialog, LocalStatic.resource_windowBounds().properties(getClass()));
     jDialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     jDialog.addWindowListener(new WindowAdapter() {
       @Override

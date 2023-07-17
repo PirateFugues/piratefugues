@@ -39,6 +39,10 @@ public enum LocalStatic {
     return LazyHolder.INSTANCE.resource_windowBounds;
   }
 
+  public static ResourceLocator resource_properties() {
+    return LazyHolder.INSTANCE.resource_properties;
+  }
+
   public static Manager getUserManager(String string) {
     return new Manager(LazyHolder.INSTANCE.resource_properties.properties(string));
   }

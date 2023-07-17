@@ -4,32 +4,86 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.GridLayout;
+import java.util.List;
 import java.util.Objects;
 
+import javax.swing.JButton;
 import javax.swing.JComponent;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
 
 import ch.alpine.bridge.awt.RenderQuality;
 
-class SoloistComponent extends JComponent {
+class SoloistComponent extends JPanel {
   private static final int GRID = 48;
+  private static final int ROWS = 7 + 6;
+  private static final int COLS = 9 + 10;
+  private static final int TOTAL = ROWS * COLS;
+  private static final int PLAY = TOTAL - COLS + (COLS - 1) / 2;
+  private static final int PREV = (ROWS - 1) / 2 * COLS;
+  private static final int NEXT = PREV + COLS - 1;
+  private static final Font FONT = new Font(Font.DIALOG, Font.PLAIN, 40);
+  private static final Color COLOR = new Color(0, 96, 255);
+  // ---
+  public final JButton jButtonMenu = new JButton("\u2261");
+  public final JButton jButtonPlay = new JButton("\u23f5");
+  private final JButton jButtonPrev = new JButton("\u2397");
+  private final JButton jButtonNext = new JButton("\u2398");
   private PagesContainer pagesContainer = null;
   private int count_repaint = 0;
 
+  public List<JComponent> allButtons() {
+    return List.of(jButtonMenu, jButtonPlay, jButtonPrev, jButtonNext);
+  }
+
+  public SoloistComponent() {
+    setLayout(new GridLayout(ROWS, COLS));
+    allButtons().forEach(c -> c.setForeground(COLOR));
+    allButtons().forEach(c -> c.setBackground(new Color(128, 192, 255, 96)));
+    allButtons().forEach(c -> c.setFont(FONT));
+    {
+      // jButtonPlay.addActionListener(e -> {
+      // jButtonMenu.setVisible(!jButtonMenu.isVisible());
+      // });
+      jButtonPrev.addActionListener(e -> {
+        if (pagesContainer.decr())
+          repaint();
+      });
+      jButtonNext.addActionListener(e -> {
+        if (pagesContainer.incr())
+          repaint();
+      });
+    }
+    for (int count = 0; count < TOTAL; ++count) {
+      JComponent jComponent = switch (count) {
+      case 0 -> jButtonMenu;
+      case PREV -> jButtonPrev;
+      case NEXT -> jButtonNext;
+      case PLAY -> jButtonPlay;
+      default -> new JLabel();
+      };
+      jComponent.setVisible(false);
+      add(jComponent);
+    }
+    allButtons().forEach(c -> c.setVisible(true));
+  }
+
   @Override
-  protected void paintComponent(Graphics graphics) {
+  protected void paintComponent(Graphics _g) {
     if (Objects.nonNull(pagesContainer))
-      graphics.drawImage(pagesContainer.getImage(), 0, 0, null);
+      _g.drawImage(pagesContainer.getImage(), 0, 0, null);
     ++count_repaint;
-    RenderQuality.setQuality((Graphics2D) graphics);
+    Graphics2D graphics = (Graphics2D) _g;
+    RenderQuality.setQuality(graphics);
     graphics.setColor(Color.GRAY);
     graphics.drawString("" + count_repaint, 0, 12);
-    // drawLabel(graphics);
   }
 
   public void drawLabel(Graphics _g) {
     Graphics2D graphics = (Graphics2D) _g;
-    graphics.setColor(new Color(128, 128, 128, 128));
-    graphics.fillRect(0, 0, 100, 100);
+    graphics.setColor(Color.WHITE);
+    graphics.fillRect(0, 0, 1000, 1000);
     graphics.setColor(Color.BLACK);
     // graphics.setFont(new Font(Font.DIALOG,));
     // graphics.drawString(">", count_repaint, count_repaint);

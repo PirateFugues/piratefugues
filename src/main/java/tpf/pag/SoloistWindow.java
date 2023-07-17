@@ -3,7 +3,6 @@ package tpf.pag;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Font;
-import java.awt.Point;
 import java.awt.event.MouseEvent;
 import java.util.Objects;
 import java.util.Timer;
@@ -49,8 +48,12 @@ public class SoloistWindow implements LazyMouseListener {
       int delta = showMenu ? 35 : -50;
       int prev = jSplitPane.getDividerLocation();
       int next = IntRange.closed(0, 700).clip(prev + delta);
-      if (prev != next)
+      if (prev != next) {
         jSplitPane.setDividerLocation(next);
+        if (next == 0) {
+          soloistComponent.allButtons().forEach(c -> c.setVisible(true));
+        }
+      }
     }
   };
 
@@ -96,6 +99,15 @@ public class SoloistWindow implements LazyMouseListener {
     jSplitPane.setContinuousLayout(false);
     jSplitPane.setDividerSize(0);
     jSplitPane.setDividerLocation(0);
+    {
+      soloistComponent.jButtonMenu.addActionListener(e -> {
+        soloistComponent.allButtons().forEach(c -> c.setVisible(false));
+        showMenu = true;
+      });
+      soloistComponent.jButtonPlay.addActionListener(e -> {
+        toggle();
+      });
+    }
     jFrame.setContentPane(jSplitPane);
     timer.schedule(timerTask, 50, 50);
     jFrame.setUndecorated(true);
@@ -133,22 +145,8 @@ public class SoloistWindow implements LazyMouseListener {
   @Override
   public void lazyClicked(MouseEvent mouseEvent) {
     if (showMenu) {
+      
       showMenu = false;
-    } else {
-      Point point = mouseEvent.getPoint();
-      if (point.x < MARGIN_TURN) {
-        if (pagesContainer.decr())
-          soloistComponent.repaint();
-      } else //
-      if (WIDTH - MARGIN_TURN < point.x) {
-        if (pagesContainer.incr())
-          soloistComponent.repaint();
-      } else //
-      if (point.y < HEIGHT / 2) {
-        showMenu = true;
-      } else {
-        toggle();
-      }
     }
   }
 
