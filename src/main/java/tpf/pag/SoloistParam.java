@@ -17,7 +17,7 @@ public class SoloistParam {
   @FieldFuse
   public Boolean configuration = false;
   @FieldFuse
-  public Boolean play = false;
+  public Boolean show = false;
 
   @ReflectionMarker
   public List<String> piece() {

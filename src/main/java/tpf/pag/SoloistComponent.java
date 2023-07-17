@@ -17,12 +17,13 @@ import ch.alpine.bridge.awt.RenderQuality;
 
 class SoloistComponent extends JPanel {
   private static final int GRID = 48;
-  private static final int ROWS = 7 + 6;
-  private static final int COLS = 9 + 10;
+  private static final int ROWS = 13;
+  private static final int COLS = 19;
   private static final int TOTAL = ROWS * COLS;
-  private static final int PLAY = TOTAL - COLS + (COLS - 1) / 2;
+  private static final int EXIT = COLS - 1;
   private static final int PREV = (ROWS - 1) / 2 * COLS;
   private static final int NEXT = PREV + COLS - 1;
+  private static final int PLAY = TOTAL - COLS + (COLS - 1) / 2;
   private static final Font FONT = new Font(Font.DIALOG, Font.PLAIN, 40);
   private static final Color COLOR = new Color(0, 96, 255);
   // ---
@@ -30,11 +31,17 @@ class SoloistComponent extends JPanel {
   public final JButton jButtonPlay = new JButton("\u23f5");
   private final JButton jButtonPrev = new JButton("\u2397");
   private final JButton jButtonNext = new JButton("\u2398");
+  public final JButton jButtonExit = new JButton("\u2716");
   private PagesContainer pagesContainer = null;
   private int count_repaint = 0;
 
   public List<JComponent> allButtons() {
-    return List.of(jButtonMenu, jButtonPlay, jButtonPrev, jButtonNext);
+    return List.of( //
+        jButtonMenu, //
+        jButtonExit, //
+        jButtonPlay, //
+        jButtonPrev, //
+        jButtonNext);
   }
 
   public SoloistComponent() {
@@ -58,6 +65,7 @@ class SoloistComponent extends JPanel {
     for (int count = 0; count < TOTAL; ++count) {
       JComponent jComponent = switch (count) {
       case 0 -> jButtonMenu;
+      case EXIT -> jButtonExit;
       case PREV -> jButtonPrev;
       case NEXT -> jButtonNext;
       case PLAY -> jButtonPlay;

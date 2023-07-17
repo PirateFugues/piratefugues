@@ -31,7 +31,6 @@ public class SoloistWindow implements LazyMouseListener {
   private static final int MARGIN_TOP = 32;
   private static final int WIDTH = 1920;
   private static final int HEIGHT = 1080 - MARGIN_TOP;
-  private static final int MARGIN_TURN = 350;
   // ---
   private final JFrame jFrame = new JFrame();
   private final SoloistParam soloistParam = new SoloistParam();
@@ -73,9 +72,9 @@ public class SoloistWindow implements LazyMouseListener {
         soloistParam.configuration = false;
         new PagesConfigure(soloistComponent, soloistParam.piece, pagesContainer.loadScore()).show();
       }
-      if (soloistParam.play) {
-        soloistParam.play = false;
-        toggle();
+      if (soloistParam.show) {
+        soloistParam.show = false;
+        showMenu = false;
       }
       if (!soloistParam.piece.equals(previous_piece)) {
         previous_piece = soloistParam.piece;
@@ -107,6 +106,7 @@ public class SoloistWindow implements LazyMouseListener {
       soloistComponent.jButtonPlay.addActionListener(e -> {
         toggle();
       });
+      soloistComponent.jButtonExit.addActionListener(e -> jFrame.dispose());
     }
     jFrame.setContentPane(jSplitPane);
     timer.schedule(timerTask, 50, 50);
@@ -144,10 +144,8 @@ public class SoloistWindow implements LazyMouseListener {
 
   @Override
   public void lazyClicked(MouseEvent mouseEvent) {
-    if (showMenu) {
-      
+    if (showMenu)
       showMenu = false;
-    }
   }
 
   public static void main(String[] args) {
