@@ -18,7 +18,7 @@ public enum LocalStatic {
     public final File userdocs = HomeDirectory.Documents(ThePirateFugues.class.getSimpleName());
     public final ResourceLocator resourceLocator = new ResourceLocator(new File(userdocs, "properties"));
     public final ResourceLocator resource_windowBounds = resourceLocator.sub(WindowBounds.class.getSimpleName());
-    public final ResourceLocator resource_properties = resourceLocator.sub("properties");
+    public final ResourceLocator resource_properties = resourceLocator.sub("properties"); // TODO !? prop/prop !?
 
     private LazyHolder() {
       userdocs.mkdir();

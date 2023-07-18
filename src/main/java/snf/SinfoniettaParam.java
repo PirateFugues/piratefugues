@@ -1,4 +1,4 @@
-package tpf.pag;
+package snf;
 
 import java.io.File;
 import java.util.List;
@@ -10,7 +10,7 @@ import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import tpf.cfg.LocalStatic;
 
 @ReflectionMarker
-public class SoloistParam {
+public class SinfoniettaParam {
   // ---
   @FieldSelectionCallback("piece")
   public String piece = "Bach_ViolinKeyboardSonatas.bwv1018_3";

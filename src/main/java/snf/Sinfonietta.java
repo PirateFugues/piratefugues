@@ -1,8 +1,9 @@
-package tpf.pag;
+package snf;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.GridLayout;
 import java.awt.event.MouseEvent;
 import java.util.Objects;
 import java.util.Timer;
@@ -27,19 +28,19 @@ import sys.mat.IntRange;
 import tpf.cfg.LocalStatic;
 import tpf.cfg.TpfLocal;
 
-public class SoloistWindow implements LazyMouseListener {
+public class Sinfonietta implements LazyMouseListener {
   private static final int MARGIN_TOP = 32;
   private static final int WIDTH = 1920;
   private static final int HEIGHT = 1080 - MARGIN_TOP;
   // ---
   private final JFrame jFrame = new JFrame();
-  private final SoloistParam soloistParam = new SoloistParam();
+  private final SinfoniettaParam soloistParam = new SinfoniettaParam();
   private PagesContainer pagesContainer = soloistParam.createPagesContainer();
   private String previous_piece = "";
   private final JSplitPane jSplitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT);
   boolean showMenu = false;
   private final JComponent editorPane;
-  private final SoloistComponent soloistComponent = new SoloistComponent();
+  private final SinfoniettaComponent soloistComponent = new SinfoniettaComponent();
   private final Timer timer = new Timer();
   private final TimerTask timerTask = new TimerTask() {
     @Override
@@ -56,7 +57,7 @@ public class SoloistWindow implements LazyMouseListener {
     }
   };
 
-  public SoloistWindow() {
+  public Sinfonietta() {
     WindowClosed.runs(jFrame, timer::cancel);
     WindowClosed.runs(jFrame, () -> {
       if (Objects.nonNull(playalong))
@@ -70,7 +71,7 @@ public class SoloistWindow implements LazyMouseListener {
     panelFieldsEditor.addUniversalListener(() -> {
       if (soloistParam.configuration) {
         soloistParam.configuration = false;
-        new PagesConfigure(soloistComponent, soloistParam.piece, pagesContainer.loadScore()).show();
+        PagesConfigure.show(soloistComponent, soloistParam.piece, pagesContainer.loadScore());
       }
       if (soloistParam.show) {
         soloistParam.show = false;
@@ -87,10 +88,20 @@ public class SoloistWindow implements LazyMouseListener {
       JPanel jPanel = new JPanel(new BorderLayout());
       jPanel.add(BorderLayout.CENTER, editorPane);
       {
-        JButton jButton = new JButton("exit");
-        FieldsEditorParam.GLOBAL.minSize(jButton);
-        jButton.addActionListener(l -> jFrame.dispose());
-        jPanel.add(BorderLayout.SOUTH, jButton);
+        JPanel jPanel2 = new JPanel(new GridLayout(2, 1));
+        {
+          JButton jButton = new JButton("settings");
+          FieldsEditorParam.GLOBAL.minSize(jButton);
+//          jButton.addActionListener(l -> jFrame.dispose());
+          jPanel2.add(jButton);
+        }
+        {
+          JButton jButton = new JButton("exit");
+          FieldsEditorParam.GLOBAL.minSize(jButton);
+          jButton.addActionListener(l -> jFrame.dispose());
+          jPanel2.add(jButton);
+        }
+        jPanel.add(BorderLayout.SOUTH, jPanel2);
       }
       jSplitPane.add(jPanel);
     }
@@ -103,9 +114,7 @@ public class SoloistWindow implements LazyMouseListener {
         soloistComponent.allButtons().forEach(c -> c.setVisible(false));
         showMenu = true;
       });
-      soloistComponent.jButtonPlay.addActionListener(e -> {
-        toggle();
-      });
+      soloistComponent.jButtonPlay.addActionListener(e -> togglePlay());
       soloistComponent.jButtonExit.addActionListener(e -> jFrame.dispose());
     }
     jFrame.setContentPane(jSplitPane);
@@ -119,7 +128,7 @@ public class SoloistWindow implements LazyMouseListener {
 
   private Playalong playalong = null;
 
-  public void toggle() {
+  public void togglePlay() {
     if (Objects.isNull(playalong) || !TpfLocal.INSTANCE.getMidiPut().isRunning())
       try {
         if (Objects.nonNull(playalong))
@@ -158,6 +167,6 @@ public class SoloistWindow implements LazyMouseListener {
     FieldsEditorParam.GLOBAL.checkBoxParam.icon = CheckBoxIcon.BALLIT;
     FieldsEditorParam.GLOBAL.checkBoxParam.size = 36;
     // MidiPut midiPut = TpfLocal.INSTANCE.getMidiPut();
-    new SoloistWindow();
+    new Sinfonietta();
   }
 }

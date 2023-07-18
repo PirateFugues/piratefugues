@@ -1,4 +1,4 @@
-package tpf.pag;
+package snf;
 
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;

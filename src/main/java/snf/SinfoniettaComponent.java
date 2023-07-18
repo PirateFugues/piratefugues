@@ -1,4 +1,4 @@
-package tpf.pag;
+package snf;
 
 import java.awt.Color;
 import java.awt.Font;
@@ -15,7 +15,7 @@ import javax.swing.JPanel;
 
 import ch.alpine.bridge.awt.RenderQuality;
 
-class SoloistComponent extends JPanel {
+class SinfoniettaComponent extends JPanel {
   private static final int GRID = 48;
   private static final int ROWS = 13;
   private static final int COLS = 19;
@@ -25,7 +25,6 @@ class SoloistComponent extends JPanel {
   private static final int NEXT = PREV + COLS - 1;
   private static final int PLAY = TOTAL - COLS + (COLS - 1) / 2;
   private static final Font FONT = new Font(Font.DIALOG, Font.PLAIN, 40);
-  private static final Color COLOR = new Color(0, 96, 255);
   // ---
   public final JButton jButtonMenu = new JButton("\u2261");
   public final JButton jButtonPlay = new JButton("\u23f5");
@@ -44,10 +43,10 @@ class SoloistComponent extends JPanel {
         jButtonNext);
   }
 
-  public SoloistComponent() {
+  public SinfoniettaComponent() {
     setLayout(new GridLayout(ROWS, COLS));
-    allButtons().forEach(c -> c.setForeground(COLOR));
-    allButtons().forEach(c -> c.setBackground(new Color(128, 192, 255, 96)));
+    allButtons().forEach(c -> c.setForeground(SinfoniettaPtr.GLOBAL.colorForeground));
+    allButtons().forEach(c -> c.setBackground(SinfoniettaPtr.GLOBAL.colorBackground));
     allButtons().forEach(c -> c.setFont(FONT));
     {
       // jButtonPlay.addActionListener(e -> {

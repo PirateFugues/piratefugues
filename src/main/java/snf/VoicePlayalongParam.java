@@ -1,4 +1,4 @@
-package tpf.pag;
+package snf;
 
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import eng.Dynamic;
@@ -13,5 +13,9 @@ public class VoicePlayalongParam {
 
   public VoicePlayalongParam(MidiInstrument midiInstrument) {
     instrumentSelection = new InstrumentSelection(midiInstrument);
+  }
+  
+  public static void main(String[] args) {
+    
   }
 }
