@@ -17,11 +17,11 @@ public class PagesParam {
   @FieldClip(min = "20", max = "240")
   public Integer bpm = 80;
   public final MeasuresParam measuresParam = new MeasuresParam();
-  public final List<VoicePlayalongParam> voicePlayalong = new ArrayList<>();
+  public final List<PlayerTitle> voicePlayalong = new ArrayList<>();
 
   public PagesParam(Score score) {
     for (Voice voice : score.voices) {
-      voicePlayalong.add(new VoicePlayalongParam(voice.midiInstrument));
+      voicePlayalong.add(PlayerTitle.silence());
     }
   }
 

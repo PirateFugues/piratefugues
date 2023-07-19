@@ -4,20 +4,14 @@ import java.io.File;
 import java.util.List;
 import java.util.stream.Stream;
 
-import ch.alpine.bridge.ref.ann.FieldFuse;
 import ch.alpine.bridge.ref.ann.FieldSelectionCallback;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import tpf.cfg.LocalStatic;
 
 @ReflectionMarker
 public class SinfoniettaParam {
-  // ---
   @FieldSelectionCallback("piece")
   public String piece = "Bach_ViolinKeyboardSonatas.bwv1018_3";
-  @FieldFuse
-  public Boolean configuration = false;
-  @FieldFuse
-  public Boolean show = false;
 
   @ReflectionMarker
   public List<String> piece() {

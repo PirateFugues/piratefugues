@@ -29,7 +29,7 @@ public abstract class Playalong {
     int index = 0;
     while (iterator.hasNext()) {
       Voice voice = iterator.next();
-      VoicePlayalongParam voicePlayalongParam = pagesParam.voicePlayalong.get(index);
+      VoicePlayalongParam voicePlayalongParam = pagesParam.voicePlayalong.get(index).getPlayer();
       if (voicePlayalongParam.humanPlay)
         iterator.remove();
       else

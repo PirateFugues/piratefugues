@@ -10,6 +10,5 @@ public class SinfoniettaPtr {
   public final MidiDevSelection midiPutSelection = new MidiDevSelection(true);
   public final MidiDevSelection midiGetSelection = new MidiDevSelection(false);
   public Color colorForeground = new Color(0, 96, 255);
-  public Color colorBackground = new Color(128, 192, 255, 96);
-
+  public Color colorBackground = new Color(128 + 64, 192 + 32, 255, 128 + 64);
 }

@@ -12,5 +12,4 @@ public enum SinfoniettaRoot {
   public final File userdocs = HomeDirectory.Documents(Sinfonietta.class.getSimpleName());
   public final ResourceLocator resourceLocator = new ResourceLocator(new File(userdocs, "properties"));
   public final ResourceLocator resource_windowBounds = resourceLocator.sub(WindowBounds.class.getSimpleName());
-
 }

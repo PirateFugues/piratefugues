@@ -20,13 +20,16 @@ class SinfoniettaComponent extends JPanel {
   private static final int ROWS = 13;
   private static final int COLS = 19;
   private static final int TOTAL = ROWS * COLS;
-  private static final int EXIT = COLS - 1;
+  private static final int MENU = COLS - 1;
+  private static final int EXIT = TOTAL - 1;
+  private static final int CONF = 0; // * COLS;
   private static final int PREV = (ROWS - 1) / 2 * COLS;
   private static final int NEXT = PREV + COLS - 1;
   private static final int PLAY = TOTAL - COLS + (COLS - 1) / 2;
   private static final Font FONT = new Font(Font.DIALOG, Font.PLAIN, 40);
   // ---
-  public final JButton jButtonMenu = new JButton("\u2261");
+  public final JButton jButtonMenu = new JButton("\u21c5");
+  public final JButton jButtonConf = new JButton("\u2261");
   public final JButton jButtonPlay = new JButton("\u23f5");
   private final JButton jButtonPrev = new JButton("\u2397");
   private final JButton jButtonNext = new JButton("\u2398");
@@ -37,6 +40,7 @@ class SinfoniettaComponent extends JPanel {
   public List<JComponent> allButtons() {
     return List.of( //
         jButtonMenu, //
+        jButtonConf, //
         jButtonExit, //
         jButtonPlay, //
         jButtonPrev, //
@@ -63,8 +67,9 @@ class SinfoniettaComponent extends JPanel {
     }
     for (int count = 0; count < TOTAL; ++count) {
       JComponent jComponent = switch (count) {
-      case 0 -> jButtonMenu;
+      case MENU -> jButtonMenu;
       case EXIT -> jButtonExit;
+      case CONF -> jButtonConf;
       case PREV -> jButtonPrev;
       case NEXT -> jButtonNext;
       case PLAY -> jButtonPlay;
