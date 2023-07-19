@@ -32,18 +32,22 @@ public abstract class Playalong {
       VoicePlayalongParam voicePlayalongParam = pagesParam.voicePlayalong.get(index).getPlayer();
       if (voicePlayalongParam.humanPlay)
         iterator.remove();
-      else
-        voice.midiInstrument = voicePlayalongParam.instrumentSelection.midiInstrument;
+      else {
+        voice.midiInstrument = voicePlayalongParam.midiInstrument;
+        voice.navigableMap.values().forEach(t -> t.attributes.velocity = voicePlayalongParam.velocity);
+        voice.navigableMap.values().forEach(t -> {
+          System.out.println("t_vel=" + t.attributes.velocity);
+        });
+      }
       ++index;
     }
     System.out.println("score_voices=" + score.voices());
     // scoreModel = new ScoreModel(new Manager(), score, Set.of());
-    AudioConfiguration audioConfiguration = new AudioConfiguration(score.voices, false, false, 0);
+    AudioConfiguration audioConfiguration = new AudioConfiguration(score.voices, false, false);
     AudioModel audioModel = new AudioModel();
     audioModel.updateSelection(0, score.ticks());
     audioModel.figuredbass = false;
     MidiSequence midiSequence = audioModel.getSequence(score, audioConfiguration, PostponedSequence::new);
-    ScoreArray scoreArray = ScoreArrays.create(score.voices, score.ticks());
     {
       NavigableMap<Integer, DrumKit> navigableMap = new TreeMap<>();
       {
@@ -51,6 +55,7 @@ public abstract class Playalong {
         for (int ticks = 0; ticks < score.measure(); ticks += delta)
           navigableMap.put(ticks * AudioModel.FACTOR, DrumKit.METRONOME_CLICK);
       }
+      ScoreArray scoreArray = ScoreArrays.create(score.voices, score.ticks());
       NavigableSet<Integer> hits = scoreArray.getHits();
       {
         int delta = score.division.valueAtSafe(1);
