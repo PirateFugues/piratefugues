@@ -34,10 +34,7 @@ public abstract class Playalong {
         iterator.remove();
       else {
         voice.midiInstrument = voicePlayalongParam.midiInstrument;
-        voice.navigableMap.values().forEach(t -> t.attributes.velocity = voicePlayalongParam.velocity);
-        voice.navigableMap.values().forEach(t -> {
-          System.out.println("t_vel=" + t.attributes.velocity);
-        });
+        voice.press.put(0, voicePlayalongParam.dynamic);
       }
       ++index;
     }

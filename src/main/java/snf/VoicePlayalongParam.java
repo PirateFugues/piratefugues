@@ -4,6 +4,7 @@ import java.util.LinkedList;
 import java.util.List;
 
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
+import eng.Dynamic;
 import mid.MidiInstrument;
 
 @ReflectionMarker
@@ -12,10 +13,10 @@ public class VoicePlayalongParam {
   static {
     {
       LIST.add(silence());
-      LIST.add(new VoicePlayalongParam(MidiInstrument.VIOLIN, 20));
-      LIST.add(new VoicePlayalongParam(MidiInstrument.OBOE, 21));
-      LIST.add(new VoicePlayalongParam(MidiInstrument.FRENCH_HORN, 22));
-      LIST.add(new VoicePlayalongParam(MidiInstrument.FLUTE, 23));
+      LIST.add(new VoicePlayalongParam(MidiInstrument.VIOLIN, Dynamic.P));
+      LIST.add(new VoicePlayalongParam(MidiInstrument.OBOE, Dynamic.MF));
+      LIST.add(new VoicePlayalongParam(MidiInstrument.FRENCH_HORN, Dynamic.MF));
+      LIST.add(new VoicePlayalongParam(MidiInstrument.FLUTE, Dynamic.MF));
     }
   }
 
@@ -27,19 +28,18 @@ public class VoicePlayalongParam {
   public String name;
   public Boolean humanPlay = false;
   public MidiInstrument midiInstrument;
-  public Integer velocity;
+  public Dynamic dynamic;
 
-  public VoicePlayalongParam( //
-      MidiInstrument midiInstrument, int velocity) {
+  public VoicePlayalongParam(MidiInstrument midiInstrument, Dynamic dynamic) {
     this.name = StaticHelper.toCamelCase(midiInstrument.name());
     this.midiInstrument = midiInstrument;
-    this.velocity = velocity;
+    this.dynamic = dynamic;
   }
 
   private VoicePlayalongParam(String name) {
     this.name = name;
     humanPlay = true;
     midiInstrument = null;
-    velocity = 99;
+    dynamic = Dynamic.PPP;
   }
 }
