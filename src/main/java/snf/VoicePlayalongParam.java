@@ -4,7 +4,6 @@ import java.util.LinkedList;
 import java.util.List;
 
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
-import eng.Dynamic;
 import mid.MidiInstrument;
 
 @ReflectionMarker
@@ -13,10 +12,20 @@ public class VoicePlayalongParam {
   static {
     {
       LIST.add(silence());
-      LIST.add(new VoicePlayalongParam(MidiInstrument.VIOLIN, Dynamic.P));
-      LIST.add(new VoicePlayalongParam(MidiInstrument.OBOE, Dynamic.MF));
-      LIST.add(new VoicePlayalongParam(MidiInstrument.FRENCH_HORN, Dynamic.MF));
-      LIST.add(new VoicePlayalongParam(MidiInstrument.FLUTE, Dynamic.MF));
+      LIST.add(new VoicePlayalongParam(MidiInstrument.GRAND_PIANO));
+      LIST.add(new VoicePlayalongParam(MidiInstrument.HAPSICHORD));
+      LIST.add(new VoicePlayalongParam(MidiInstrument.VIBRAPHONE));
+      LIST.add(new VoicePlayalongParam(MidiInstrument.MARIMBA));
+      LIST.add(new VoicePlayalongParam(MidiInstrument.CHURCH_ORGAN));
+      // LIST.add(new VoicePlayalongParam(MidiInstrument.GRAND_PIANO, Dynamic.PPP));
+      LIST.add(new VoicePlayalongParam(MidiInstrument.NYLON_GUITAR));
+      LIST.add(new VoicePlayalongParam(MidiInstrument.JAZZ_GUITAR));
+      LIST.add(new VoicePlayalongParam(MidiInstrument.FINGER_BASS));
+      // LIST.add(new VoicePlayalongParam(MidiInstrument.JAZZ_GUITAR, Dynamic.PP));
+      LIST.add(new VoicePlayalongParam(MidiInstrument.VIOLIN));
+      LIST.add(new VoicePlayalongParam(MidiInstrument.OBOE));
+      LIST.add(new VoicePlayalongParam(MidiInstrument.FRENCH_HORN));
+      LIST.add(new VoicePlayalongParam(MidiInstrument.FLUTE));
     }
   }
 
@@ -28,18 +37,18 @@ public class VoicePlayalongParam {
   public String name;
   public Boolean humanPlay = false;
   public MidiInstrument midiInstrument;
-  public Dynamic dynamic;
+  // public Dynamic dynamic;
 
-  public VoicePlayalongParam(MidiInstrument midiInstrument, Dynamic dynamic) {
+  public VoicePlayalongParam(MidiInstrument midiInstrument) {
     this.name = StaticHelper.toCamelCase(midiInstrument.name());
     this.midiInstrument = midiInstrument;
-    this.dynamic = dynamic;
+    // this.dynamic = dynamic;
   }
 
   private VoicePlayalongParam(String name) {
     this.name = name;
     humanPlay = true;
     midiInstrument = null;
-    dynamic = Dynamic.PPP;
+    // dynamic = Dynamic.PPP;
   }
 }

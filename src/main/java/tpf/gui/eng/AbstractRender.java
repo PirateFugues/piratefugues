@@ -159,7 +159,7 @@ public abstract class AbstractRender {
     int height = renderAttributes.height;
     Dynamic dynamics = renderAttributes.dynamics;
     boolean alignTop = renderAttributes.dynamics_alignTop;
-    Dimension dimension = Dynamic.getDimension(renderAttributes.zoom);
+    Dimension dimension = dynamics_getDimension(renderAttributes.zoom);
     // ---
     Point2D point = new Point2D.Double( //
         renderAttributes.point2D.getX(), //
@@ -173,4 +173,14 @@ public abstract class AbstractRender {
   }
 
   protected abstract void drawFlagStem(Graphics2D graphics, RenderAttributes renderAttributes);
+  
+  /** image icons are 50x28 unscaled
+   * 
+   * @param zoom
+   * @return */
+  public static Dimension dynamics_getDimension(int zoom) {
+    int height = (28 - 12) + zoom * 3;
+    return new Dimension((int) Math.round(height * 50 / 28.), height);
+  }
+
 }

@@ -14,7 +14,7 @@ public class SinfoniettaParam {
   public String piece = "Bach_ViolinKeyboardSonatas.bwv1018_3";
 
   @ReflectionMarker
-  public List<String> piece() {
+  public static List<String> piece() {
     File root = LocalStatic.getBranch("pages");
     return Stream.of(root.listFiles()).map(File::getName).sorted().toList();
   }

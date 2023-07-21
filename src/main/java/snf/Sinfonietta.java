@@ -8,8 +8,13 @@ import java.util.Timer;
 import java.util.TimerTask;
 
 import javax.swing.JFrame;
+import javax.swing.JList;
+import javax.swing.JScrollPane;
 import javax.swing.JSplitPane;
+import javax.swing.ListSelectionModel;
 import javax.swing.WindowConstants;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
 
 import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.awt.LazyMouseListener;
@@ -41,7 +46,7 @@ public class Sinfonietta implements LazyMouseListener {
     public void run() {
       int delta = showMenu ? 35 : -50;
       int prev = jSplitPane.getDividerLocation();
-      int next = IntRange.closed(0, 100).clip(prev + delta);
+      int next = IntRange.closed(0, 200).clip(prev + delta);
       if (prev != next) {
         jSplitPane.setDividerLocation(next);
         if (next == 0) {
@@ -70,7 +75,25 @@ public class Sinfonietta implements LazyMouseListener {
       }
     });
     {
-      jSplitPane.add(panelFieldsEditor.getJPanel());
+      String[] strings = SinfoniettaParam.piece().toArray(String[]::new);
+      JList<String> jList = new JList<>(strings);
+      jList.setFont(FieldsEditorParam.GLOBAL.textFieldFont);
+      jList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+      ListSelectionListener l = new ListSelectionListener() {
+        @Override
+        public void valueChanged(ListSelectionEvent e) {
+          // System.out.println(e.getFirstIndex());
+          soloistParam.piece = strings[e.getFirstIndex()];
+          if (!soloistParam.piece.equals(previous_piece)) {
+            previous_piece = soloistParam.piece;
+            pagesContainer = soloistParam.createPagesContainer();
+            sinfoniettaComponent.set(pagesContainer);
+          }
+        }
+      };
+      jList.addListSelectionListener(l);
+      jSplitPane.add(new JScrollPane(jList));
+      // jSplitPane.add(panelFieldsEditor.getJPanel());
     }
     jSplitPane.add(sinfoniettaComponent);
     jSplitPane.setContinuousLayout(false);
@@ -100,6 +123,7 @@ public class Sinfonietta implements LazyMouseListener {
     if (Objects.isNull(playalong) || //
         !TpfLocal.INSTANCE.getMidiPut().isRunning())
       try {
+        showMenu = false;
         stopPlay();
         // ---
         playalong = new Playalong(soloistParam.piece, pagesContainer.loadScore()) {

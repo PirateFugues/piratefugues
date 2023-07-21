@@ -4,7 +4,6 @@ import java.io.File;
 
 import javax.swing.JComponent;
 
-import ch.alpine.bridge.awt.WindowClosed;
 import ch.alpine.bridge.ref.util.DialogFieldsEditor;
 import ch.alpine.bridge.ref.util.ObjectProperties;
 import eng.scr.Score;
@@ -28,7 +27,9 @@ public enum PagesConfigure {
   }
 
   public static void show(JComponent jComponent, String tag, Score score) {
-    DialogFieldsEditor dialogFieldsEditor = DialogFieldsEditor.show(jComponent, pagesParam(tag, score), tag.toString());
-    WindowClosed.runs(dialogFieldsEditor, () -> dialogFieldsEditor.getSelection().ifPresent(object -> ObjectProperties.trySave(object, file(tag))));
+    // DialogFieldsEditor dialogFieldsEditor = DialogFieldsEditor.show(jComponent, pagesParam(tag, score), tag.toString());
+    // WindowClosed.runs(dialogFieldsEditor, () -> dialogFieldsEditor.getSelection().ifPresent(object -> ObjectProperties.trySave(object, file(tag))));
+    DialogFieldsEditor.block(jComponent, pagesParam(tag, score), tag.toString()) //
+        .ifPresent(object -> ObjectProperties.trySave(object, file(tag)));
   }
 }

@@ -29,12 +29,13 @@ public abstract class Playalong {
     int index = 0;
     while (iterator.hasNext()) {
       Voice voice = iterator.next();
-      VoicePlayalongParam voicePlayalongParam = pagesParam.voicePlayalong.get(index).getPlayer();
+      PlayerTitle playerTitle = pagesParam.voicePlayalong.get(index);
+      VoicePlayalongParam voicePlayalongParam = playerTitle.getPlayer();
       if (voicePlayalongParam.humanPlay)
         iterator.remove();
       else {
         voice.midiInstrument = voicePlayalongParam.midiInstrument;
-        voice.press.put(0, voicePlayalongParam.dynamic);
+        voice.press.put(0, playerTitle.dynamic);
       }
       ++index;
     }

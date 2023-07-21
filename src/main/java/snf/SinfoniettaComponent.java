@@ -1,10 +1,12 @@
 package snf;
 
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.GridLayout;
+import java.awt.image.BufferedImage;
 import java.util.List;
 import java.util.Objects;
 
@@ -83,8 +85,18 @@ class SinfoniettaComponent extends JPanel {
 
   @Override
   protected void paintComponent(Graphics _g) {
-    if (Objects.nonNull(pagesContainer))
-      _g.drawImage(pagesContainer.getImage(), 0, 0, null);
+    if (Objects.nonNull(pagesContainer)) {
+      BufferedImage bufferedImage = pagesContainer.getImage();
+      _g.drawImage(bufferedImage, 0, 0, null);
+      _g.setColor(Color.WHITE);
+      Dimension dimension = getSize();
+      int w = bufferedImage.getWidth();
+      int h = bufferedImage.getHeight();
+      if (0<dimension.width-w) 
+        _g.fillRect(w, 0, dimension.width-w, h);
+      if (0 < dimension.height - h)
+        _g.fillRect(0, h, dimension.width, dimension.height - h);
+    }
     ++count_repaint;
     Graphics2D graphics = (Graphics2D) _g;
     RenderQuality.setQuality(graphics);
