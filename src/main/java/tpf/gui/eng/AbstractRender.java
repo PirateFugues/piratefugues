@@ -173,7 +173,7 @@ public abstract class AbstractRender {
   }
 
   protected abstract void drawFlagStem(Graphics2D graphics, RenderAttributes renderAttributes);
-  
+
   /** image icons are 50x28 unscaled
    * 
    * @param zoom
@@ -182,5 +182,4 @@ public abstract class AbstractRender {
     int height = (28 - 12) + zoom * 3;
     return new Dimension((int) Math.round(height * 50 / 28.), height);
   }
-
 }

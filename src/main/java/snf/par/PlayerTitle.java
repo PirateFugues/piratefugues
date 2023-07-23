@@ -1,11 +1,9 @@
-package snf;
+package snf.par;
 
 import java.util.List;
 
 import ch.alpine.bridge.ref.ann.FieldSelectionCallback;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
-import ch.alpine.tensor.ext.ArgMin;
-import ch.alpine.tensor.ext.EditDistance;
 import eng.Dynamic;
 
 @ReflectionMarker
@@ -22,14 +20,12 @@ public class PlayerTitle {
   public Dynamic dynamic = Dynamic.MF;
 
   public List<String> titles() {
-    return VoicePlayalongParam.LIST.stream().map(v -> v.name).toList();
+    return VoicePlayalongParam.LIST.stream() //
+        .map(v -> v.name) //
+        .toList();
   }
 
   public VoicePlayalongParam getPlayer() {
-    int index = ArgMin.of(VoicePlayalongParam.LIST.stream() //
-        .map(v -> v.name) //
-        .map(EditDistance.function(name)) //
-        .toList());
-    return VoicePlayalongParam.LIST.get(index);
+    return VoicePlayalongParam.getPlayer(name);
   }
 }

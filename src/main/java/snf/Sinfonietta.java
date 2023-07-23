@@ -12,6 +12,7 @@ import javax.swing.JList;
 import javax.swing.JScrollPane;
 import javax.swing.JSplitPane;
 import javax.swing.ListSelectionModel;
+import javax.swing.UIManager;
 import javax.swing.WindowConstants;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
@@ -21,9 +22,9 @@ import ch.alpine.bridge.awt.LazyMouseListener;
 import ch.alpine.bridge.awt.WindowBounds;
 import ch.alpine.bridge.awt.WindowClosed;
 import ch.alpine.bridge.ref.FieldsEditorParam;
-import ch.alpine.bridge.ref.util.PanelFieldsEditor;
 import ch.alpine.bridge.swing.CheckBoxIcon;
 import ch.alpine.bridge.swing.LookAndFeels;
+import ch.alpine.bridge.swing.UIManagerInt;
 import sys.mat.IntRange;
 import tpf.cfg.LocalStatic;
 import tpf.cfg.TpfLocal;
@@ -34,8 +35,8 @@ public class Sinfonietta implements LazyMouseListener {
   private static final int HEIGHT = 1080 - MARGIN_TOP;
   // ---
   private final JFrame jFrame = new JFrame();
-  private final SinfoniettaParam soloistParam = new SinfoniettaParam();
-  private PagesContainer pagesContainer = soloistParam.createPagesContainer();
+  private final SinfoniettaParam sinfoniettaParam = new SinfoniettaParam();
+  private PagesContainer pagesContainer = sinfoniettaParam.createPagesContainer();
   private String previous_piece = "";
   private final JSplitPane jSplitPane = new JSplitPane(JSplitPane.VERTICAL_SPLIT);
   boolean showMenu = false;
@@ -46,7 +47,7 @@ public class Sinfonietta implements LazyMouseListener {
     public void run() {
       int delta = showMenu ? 35 : -50;
       int prev = jSplitPane.getDividerLocation();
-      int next = IntRange.closed(0, 200).clip(prev + delta);
+      int next = IntRange.closed(0, 300).clip(prev + delta);
       if (prev != next) {
         jSplitPane.setDividerLocation(next);
         if (next == 0) {
@@ -66,14 +67,6 @@ public class Sinfonietta implements LazyMouseListener {
     jFrame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     sinfoniettaComponent.set(pagesContainer);
     new LazyMouse(this).addListenersTo(sinfoniettaComponent);
-    PanelFieldsEditor panelFieldsEditor = PanelFieldsEditor.single(soloistParam);
-    panelFieldsEditor.addUniversalListener(() -> {
-      if (!soloistParam.piece.equals(previous_piece)) {
-        previous_piece = soloistParam.piece;
-        pagesContainer = soloistParam.createPagesContainer();
-        sinfoniettaComponent.set(pagesContainer);
-      }
-    });
     {
       String[] strings = SinfoniettaParam.piece().toArray(String[]::new);
       JList<String> jList = new JList<>(strings);
@@ -82,16 +75,19 @@ public class Sinfonietta implements LazyMouseListener {
       ListSelectionListener l = new ListSelectionListener() {
         @Override
         public void valueChanged(ListSelectionEvent e) {
-          // System.out.println(e.getFirstIndex());
-          soloistParam.piece = strings[e.getFirstIndex()];
-          if (!soloistParam.piece.equals(previous_piece)) {
-            previous_piece = soloistParam.piece;
-            pagesContainer = soloistParam.createPagesContainer();
-            sinfoniettaComponent.set(pagesContainer);
+          int index = jList.getSelectedIndex();
+          if (0 <= index) {
+            sinfoniettaParam.piece = strings[index];
+            if (!sinfoniettaParam.piece.equals(previous_piece)) {
+              previous_piece = sinfoniettaParam.piece;
+              pagesContainer = sinfoniettaParam.createPagesContainer();
+              sinfoniettaComponent.set(pagesContainer);
+            }
           }
         }
       };
       jList.addListSelectionListener(l);
+      // jList.addListSelectionListener(l);
       jSplitPane.add(new JScrollPane(jList));
       // jSplitPane.add(panelFieldsEditor.getJPanel());
     }
@@ -104,7 +100,7 @@ public class Sinfonietta implements LazyMouseListener {
         // soloistComponent.allButtons().forEach(c -> c.setVisible(false));
         showMenu = !showMenu;
       });
-      sinfoniettaComponent.jButtonConf.addActionListener(e -> PagesConfigure.show(sinfoniettaComponent, soloistParam.piece, pagesContainer.loadScore()));
+      sinfoniettaComponent.jButtonConf.addActionListener(e -> PagesConfigure.show(sinfoniettaComponent, sinfoniettaParam.piece, pagesContainer.loadScore()));
       sinfoniettaComponent.jButtonPlay.addActionListener(e -> togglePlay());
       sinfoniettaComponent.jButtonExit.addActionListener(e -> jFrame.dispose());
     }
@@ -126,7 +122,7 @@ public class Sinfonietta implements LazyMouseListener {
         showMenu = false;
         stopPlay();
         // ---
-        playalong = new Playalong(soloistParam.piece, pagesContainer.loadScore()) {
+        playalong = new Playalong(sinfoniettaParam.piece, pagesContainer.loadScore()) {
           @Override
           public void setPage(int _page) {
             if (pagesContainer.setPage(_page))
@@ -157,6 +153,7 @@ public class Sinfonietta implements LazyMouseListener {
   }
 
   public static void main(String[] args) {
+    UIManager.put(UIManagerInt.ScrollBar_width.key(), FieldsEditorParam.GLOBAL.componentMinSize);
     LookAndFeels.INTELLI_J.updateComponentTreeUI();
     FieldsEditorParam.GLOBAL.textFieldFont = new Font(Font.DIALOG, Font.PLAIN, 28);
     FieldsEditorParam.GLOBAL.textFieldFont_override = true;

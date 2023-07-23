@@ -10,6 +10,7 @@ import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.Scalar;
 import eng.Voice;
 import eng.scr.Score;
+import snf.par.PlayerTitle;
 
 @ReflectionMarker
 public class PagesParam {
@@ -17,6 +18,7 @@ public class PagesParam {
   @FieldClip(min = "20", max = "240")
   public Integer bpm = 80;
   public final MeasuresParam measuresParam = new MeasuresParam();
+  public MetroType metroType = MetroType.SELECTED;
   public final List<PlayerTitle> voicePlayalong = new ArrayList<>();
 
   public PagesParam(Score score) {

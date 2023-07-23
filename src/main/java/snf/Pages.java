@@ -98,6 +98,12 @@ import tpf.dat.TagIO;
       Musedata musedata = Musedatas.of("Bach_Cantatas");
       export(Tag.from(musedata, "bwv0208_09"));
     }
+    {
+      Musedata musedata = Musedatas.of("Bach_FluteKeyboardSonatas");
+      export(Tag.from(musedata, "bwv1031_1"));
+      export(Tag.from(musedata, "bwv1031_2"));
+      export(Tag.from(musedata, "bwv1031_3"));
+    }
     // for (Tag tag : musedata.getTagList().subList(0, 10)) {
     // File folder = folder(tag);
     // folder.mkdirs();

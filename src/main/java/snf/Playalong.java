@@ -16,6 +16,8 @@ import eng.scr.Score;
 import eng.seq.MidiSequence;
 import eng.seq.PostponedSequence;
 import mid.DrumKit;
+import snf.par.PlayerTitle;
+import snf.par.VoicePlayalongParam;
 import tpf.cfg.TpfLocal;
 
 public abstract class Playalong {
@@ -48,22 +50,31 @@ public abstract class Playalong {
     MidiSequence midiSequence = audioModel.getSequence(score, audioConfiguration, PostponedSequence::new);
     {
       NavigableMap<Integer, DrumKit> navigableMap = new TreeMap<>();
-      {
-        int delta = score.division.valueAtSafe(1);
-        for (int ticks = 0; ticks < score.measure(); ticks += delta)
-          navigableMap.put(ticks * AudioModel.FACTOR, DrumKit.METRONOME_CLICK);
-      }
-      ScoreArray scoreArray = ScoreArrays.create(score.voices, score.ticks());
-      NavigableSet<Integer> hits = scoreArray.getHits();
-      {
-        int delta = score.division.valueAtSafe(1);
-        for (int ticks = 0; ticks < score.ticks(); ticks += delta)
-          if (!hits.contains(ticks))
+      if (pagesParam.metroType.equals(MetroType.SELECTED)) {
+        {
+          int delta = score.division.valueAtSafe(1);
+          for (int ticks = 0; ticks < score.measure(); ticks += delta)
             navigableMap.put(ticks * AudioModel.FACTOR, DrumKit.METRONOME_CLICK);
-      }
-      for (int ticks = 0; ticks < score.ticks(); ticks += score.measure())
-        if (!hits.contains(ticks))
+        }
+        ScoreArray scoreArray = ScoreArrays.create(score.voices, score.ticks());
+        NavigableSet<Integer> hits = scoreArray.getHits();
+        {
+          int delta = score.division.valueAtSafe(1);
+          for (int ticks = 0; ticks < score.ticks(); ticks += delta)
+            if (!hits.contains(ticks))
+              navigableMap.put(ticks * AudioModel.FACTOR, DrumKit.METRONOME_CLICK);
+        }
+        for (int ticks = 0; ticks < score.ticks(); ticks += score.measure())
+          if (!hits.contains(ticks))
+            navigableMap.put(ticks * AudioModel.FACTOR, DrumKit.METRONOME_BELL);
+      } else //
+      if (pagesParam.metroType.equals(MetroType.FULLTIME)) {
+        int delta = score.division.valueAtSafe(2);
+        for (int ticks = 0; ticks < score.ticks(); ticks += delta)
+          navigableMap.put(ticks * AudioModel.FACTOR, DrumKit.METRONOME_CLICK);
+        for (int ticks = 0; ticks < score.ticks(); ticks += score.measure())
           navigableMap.put(ticks * AudioModel.FACTOR, DrumKit.METRONOME_BELL);
+      }
       midiSequence.setMetronome(navigableMap);
     }
     // new PostponedSequence(score, score.voices);

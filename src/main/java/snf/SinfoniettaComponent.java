@@ -92,8 +92,8 @@ class SinfoniettaComponent extends JPanel {
       Dimension dimension = getSize();
       int w = bufferedImage.getWidth();
       int h = bufferedImage.getHeight();
-      if (0<dimension.width-w) 
-        _g.fillRect(w, 0, dimension.width-w, h);
+      if (0 < dimension.width - w)
+        _g.fillRect(w, 0, dimension.width - w, h);
       if (0 < dimension.height - h)
         _g.fillRect(0, h, dimension.width, dimension.height - h);
     }
