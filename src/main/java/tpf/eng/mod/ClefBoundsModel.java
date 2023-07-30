@@ -9,6 +9,7 @@ import eng.KeySignature;
 import eng.Melody;
 import eng.PitchRange;
 import sys.mat.IntRange;
+import sys.mat.IntegerMath;
 import tmp.Manager;
 
 public abstract class ClefBoundsModel {
@@ -42,7 +43,7 @@ public abstract class ClefBoundsModel {
     assert clefRange.nonEmpty();
     assert torrentRange.nonEmpty();
     return new IntRange( //
-        Math.ceilDiv(clefRange.min() - torrentRange.min(), octave), //
+        IntegerMath.ceilDiv(clefRange.min() - torrentRange.min(), octave), //
         Math.floorDiv(clefRange.max() - torrentRange.max(), octave) + 1);
   }
 

@@ -6,6 +6,7 @@ import java.util.List;
 import ch.alpine.bridge.ref.ann.FieldExistingFile;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.ref.util.DialogFieldsEditor;
+import eng.utl.MidiDevSelection;
 
 @ReflectionMarker
 public class GlobalPtr {

@@ -1,4 +1,4 @@
-package snf;
+package tpf;
 
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -103,6 +103,10 @@ import tpf.dat.TagIO;
       export(Tag.from(musedata, "bwv1031_1"));
       export(Tag.from(musedata, "bwv1031_2"));
       export(Tag.from(musedata, "bwv1031_3"));
+    }
+    {
+      Musedata musedata = Musedatas.of("Hakenberg_Released");
+      export(Tag.from(musedata, "bwv1051_01_clone"));
     }
     // for (Tag tag : musedata.getTagList().subList(0, 10)) {
     // File folder = folder(tag);
