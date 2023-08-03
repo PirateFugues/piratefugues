@@ -243,7 +243,7 @@ public final class InlayRow extends MultiVoiceRow {
   @Override
   public void mouseMoved(MouseEvent mouseEvent) {
     Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ShapeType.INLAY_ATTRIBUTES);
-    if (optional.isPresent()) {
+    if (optional.isEmpty()) {
       if (deinstallPreview())
         jComponent.repaint();
     } else {

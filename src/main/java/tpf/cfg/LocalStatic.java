@@ -4,8 +4,8 @@ package tpf.cfg;
 import java.io.File;
 
 import ch.alpine.bridge.awt.WindowBounds;
+import ch.alpine.bridge.io.DeleteDirectory;
 import ch.alpine.bridge.io.ResourceLocator;
-import ch.alpine.tensor.ext.DeleteDirectory;
 import ch.alpine.tensor.ext.HomeDirectory;
 import tmp.Manager;
 import tpf.ThePirateFugues;

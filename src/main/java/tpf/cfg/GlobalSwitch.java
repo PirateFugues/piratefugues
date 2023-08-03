@@ -30,7 +30,7 @@ public class GlobalSwitch {
   @FieldLabel("start counting measures from 1 instead of 0")
   public Boolean firstMeasureOne = false;
   @FieldClip(min = "0", max = "100000")
-  @FieldSelectionArray({ "300", "1000", "2000", "3000", "5000" })
+  @FieldSelectionArray({ "0", "300", "1000", "2000", "3000", "5000" })
   public Integer cacheMaxSize = 3000;
   @FieldLabel("don't show export options dialog")
   public Boolean hideExportGui = false;

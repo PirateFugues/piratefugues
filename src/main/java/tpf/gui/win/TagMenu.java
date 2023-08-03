@@ -5,7 +5,9 @@ import java.io.File;
 import java.io.IOException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import java.util.Optional;
 import java.util.TimeZone;
 
@@ -13,6 +15,11 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
+import ch.alpine.bridge.ref.util.DialogFieldsEditor;
+import ch.alpine.bridge.ref.util.ObjectProperties;
+import ch.alpine.tensor.Scalars;
+import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.alg.Range;
 import eng.Voice;
 import eng.enc.Encoding;
 import eng.scr.Score;
@@ -67,6 +74,30 @@ public class TagMenu extends StandardMenu {
         jMenu.add(jMenuItem);
       }
       jPopupMenu.add(jMenu);
+    }
+    {
+      JMenuItem jMenuItem = new JMenuItem("permute voices");
+      jMenuItem.addActionListener(myActionEvent -> {
+        VoicePermutation voicePermutation = new VoicePermutation();
+        Tensor id = Range.of(0, tagModel.myScore.voices());
+        voicePermutation.permutation = id;
+        Optional<VoicePermutation> optional = DialogFieldsEditor.block(null, voicePermutation, "Target");
+        optional.ifPresent(object -> ObjectProperties.list(object).forEach(System.out::println));
+        if (optional.isPresent()) {
+          if (voicePermutation.permutation.equals(id)) {
+            System.out.println("nothing to do here");
+          } else {
+            List<Voice> list = new ArrayList<>(tagModel.myScore.voices);
+            tagModel.myScore.voices.clear();
+            for (int index = 0; index < voicePermutation.permutation.length(); ++index) {
+              int exact = Scalars.intValueExact(voicePermutation.permutation.Get(index));
+              tagModel.myScore.voices.add(list.get(exact));
+            }
+            reopen();
+          }
+        }
+      });
+      jPopupMenu.add(jMenuItem);
     }
     {
       JMenuItem jMenuItem = new JMenuItem("drop empty voices", ComponentFactory.ICON_TRASH);

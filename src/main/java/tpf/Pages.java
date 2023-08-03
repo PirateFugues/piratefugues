@@ -6,12 +6,14 @@ import java.io.IOException;
 
 import javax.imageio.ImageIO;
 
+import ch.alpine.bridge.io.ResourceLocator;
 import ch.alpine.tensor.ext.FileNameJoin;
+import ch.alpine.tensor.ext.HomeDirectory;
 import eng.Clef;
 import eng.Voice;
 import eng.enc.ScoreIO;
+import eng.enc.ly.PagesParam;
 import eng.scr.Score;
-import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
 import tpf.dat.Tag;
@@ -20,7 +22,7 @@ import tpf.dat.TagIO;
 /* package */ enum Pages {
   ;
   private static File folder(Tag tag) {
-    File root = LocalStatic.getBranch("pages");
+    File root = HomeDirectory.Documents("Sinfonietta", "pages");
     return FileNameJoin.of(root, tag.toString());
   }
 
@@ -40,6 +42,15 @@ import tpf.dat.TagIO;
 
   public static void export(Tag tag) {
     Score score = TagIO.read(tag);
+    export(tag, score, score.staffPartition);
+  }
+
+  public static void export(Tag tag, String staffPartition) {
+    Score score = TagIO.read(tag);
+    export(tag, score, staffPartition);
+  }
+
+  public static void export(Tag tag, Score score, String staffPartition) {
     for (Voice voice : score.voices) {
       switch (voice.clef) {
       case SOPRANINO:
@@ -60,7 +71,9 @@ import tpf.dat.TagIO;
       // default:
       }
     }
+    score.staffPartition = staffPartition;
     score.text.clear();
+    score.triad.clear();
     File folder = folder(tag);
     folder.mkdir();
     if (new File(folder, "score-page1.png").isFile()) {
@@ -69,9 +82,15 @@ import tpf.dat.TagIO;
       ScoreIO.write(new File(folder, "score.png"), score);
       ScoreIO.write(new File(folder, "score.nvm"), score);
     }
+    if (!new File(folder, "PagesParam.properties").isFile())
+      new ResourceLocator(folder).trySave(new PagesParam());
   }
 
   public static void main(String[] args) {
+    {
+      Musedata musedata = Musedatas.of("Bach_Cantatas");
+      export(Tag.from(musedata, "bwv0140_04"));
+    }
     {
       Musedata musedata = Musedatas.of("Bach_ViolinKeyboardSonatas");
       export(Tag.from(musedata, "bwv1014_2"));
@@ -92,7 +111,7 @@ import tpf.dat.TagIO;
     }
     {
       Musedata musedata = Musedatas.of("Bach_WellTemperedClavier1");
-      export(Tag.from(musedata, "bwv0846_1"));
+      // export(Tag.from(musedata, "bwv0846_1"));
     }
     {
       Musedata musedata = Musedatas.of("Bach_Cantatas");
@@ -103,6 +122,10 @@ import tpf.dat.TagIO;
       export(Tag.from(musedata, "bwv1031_1"));
       export(Tag.from(musedata, "bwv1031_2"));
       export(Tag.from(musedata, "bwv1031_3"));
+    }
+    {
+      Musedata musedata = Musedatas.of("Bach_HarpsichordConcertos");
+      export(Tag.from(musedata, "bwv1056_2"), "{3, 1, 1, 1}");
     }
     {
       Musedata musedata = Musedatas.of("Hakenberg_Released");
