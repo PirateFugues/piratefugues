@@ -27,7 +27,7 @@ import eng.utl.Normalization;
 import sys.mat.IntRange;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.Colors;
-import tpf.gui.col.ShapeType;
+import tpf.gui.col.ScShapeType;
 import tpf.gui.row.ConditionRow;
 import tpf.gui.row.NumberRow;
 import tpf.plg.Plugin;
@@ -105,7 +105,7 @@ public class EditorHeaderRow extends HooksHeaderRow {
     for (int ticks : navigableSet.subSet(ticksRange.min(), ticksRange.max())) {
       Tangents tangents = tangentsVoice.getLowerTransit(ticks); // TODO TPF THIS IS BEST DECIDED/precomputed elsewhere
       Shape shape = new Rectangle(ticks * ticks_unit, 0, ticks_unit, height);
-      addShape(ShapeType.TANGENTS_ARROW, tangents, new ScoreEntry(ticks, voiceModel.getIndex()), shape); // the null is probably not final
+      addShape(ScShapeType.TANGENTS_ARROW, tangents, new ScoreEntry(ticks, voiceModel.getIndex()), shape); // the null is probably not final
       graphics.setColor(Colors.alpha128(Color.WHITE));
       graphics.fill(shape);
       graphics.setColor(Color.lightGray);
@@ -127,7 +127,7 @@ public class EditorHeaderRow extends HooksHeaderRow {
         final Tangents myTangents = entry.getValue();
         final int ticks_offset = ticks * ticks_unit;
         Shape myShape = new Rectangle(ticks_offset, 0, ticks_unit, height);
-        addShape(ShapeType.TANGENTS_POINT, myTangents, new ScoreEntry(ticks, voice), myShape); // the null is probably not final
+        addShape(ScShapeType.TANGENTS_POINT, myTangents, new ScoreEntry(ticks, voice), myShape); // the null is probably not final
         int value = Conditioner.getInstance().tangentsBundle.count(myTangents);
         String myString = "" + value;
         graphics.setColor(NumberRow.getDefaultShading(value));
@@ -163,7 +163,7 @@ public class EditorHeaderRow extends HooksHeaderRow {
           final int width = Math.min(Math.max(ticks_unit, fontMetrics.stringWidth(string) + 1), ticks * ticks_unit);
           final int ticks_offset = scoreEntry.ticks() * ticks_unit;
           Shape shape = new Rectangle(ticks_offset, 0, width, height);
-          addShape(ShapeType.TRACKING_POINT, scoreEntryProjection, scoreEntry, shape);
+          addShape(ScShapeType.TRACKING_POINT, scoreEntryProjection, scoreEntry, shape);
           // ---
           graphics.setColor(NumberRow.getDefaultShading(value));
           graphics.fill(shape);

@@ -32,8 +32,8 @@ import tpf.dat.BaseMusedataVisitor;
 import tpf.dat.MusedataVisitor;
 import tpf.dat.Tag;
 import tpf.gui.Colors;
-import tpf.gui.col.ShapeObject;
-import tpf.gui.col.ShapeType;
+import tpf.gui.col.ScShapeObject;
+import tpf.gui.col.ScShapeType;
 import tpf.gui.row.TickedRow;
 import tpf.syn.ten.TensionInlay;
 
@@ -121,7 +121,7 @@ public abstract class ChordRow extends TickedRow {
               rectangle.x, rectangle.y, Colors.withAlpha(color, 100), //
               rectangle.x, rectangle.y + rectangle.height, Colors.alpha064(color)));
           drawChordShading(graphics, rectangle);
-          addShape(ShapeType.CHORD, chordCoverage, new ScoreEntry(ticks, -1), rectangle);
+          addShape(ScShapeType.CHORD, chordCoverage, new ScoreEntry(ticks, -1), rectangle);
           // ---
           if (end < ticks)
             throw new RuntimeException("ticks=" + ticks + " end=" + end);
@@ -182,7 +182,7 @@ public abstract class ChordRow extends TickedRow {
   protected abstract CoverageBundle getCoverageBundle();
 
   protected final ChordCoverage getChordCoverageAt(Point point) {
-    Optional<ShapeObject> optional = getShapeAt(point, ShapeType.CHORD);
+    Optional<ScShapeObject> optional = getShapeAt(point, ScShapeType.CHORD);
     if (optional.isPresent())
       return (ChordCoverage) optional.orElseThrow().object;
     return null;

@@ -8,7 +8,7 @@ import java.util.Set;
 import sys.col.HuePalette;
 
 /** first elements are delivered with priority */
-public enum ShapeType {
+public enum ScShapeType {
   INLAY_SIZE, // InlayBuffer; in headerRow
   TANGENTS_ARROW, // Transit; in headerRow
   TANGENTS_POINT, // Transit; in headerRow
@@ -36,7 +36,7 @@ public enum ShapeType {
   // ---
   PLAY_START; // SelectionRow
 
-  public static final Set<ShapeType> hover = EnumSet.of( //
+  public static final Set<ScShapeType> hover = EnumSet.of( //
       INLAY_SIZE, TANGENTS_ARROW, TANGENTS_POINT, TRACKING_POINT, TORRENT_HOOK, CONDITION, INSTRUCTION, //
       ORNAMENT, DYNAMICS, LYRIC, //
       FUGALSEED, //

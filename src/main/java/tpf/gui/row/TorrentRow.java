@@ -34,8 +34,8 @@ import tpf.gui.Colors;
 import tpf.gui.DynamicMenu;
 import tpf.gui.OrnamentMenu;
 import tpf.gui.StringInput;
-import tpf.gui.col.ShapeObject;
-import tpf.gui.col.ShapeType;
+import tpf.gui.col.ScShapeObject;
+import tpf.gui.col.ScShapeType;
 import tpf.gui.eng.ModernRender;
 import tpf.plg.edt.NoteEditor;
 import tpf.plg.edt.OrnamentMatcher;
@@ -213,8 +213,8 @@ public abstract class TorrentRow extends MultiVoiceRow {
     if (scoreModel.canEditTorrents()) {
       final int mouse_ticks = getTicksFromPoint(mouseEvent.getPoint());
       VoiceModel voiceModel;
-      Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), //
-          EnumSet.of(ShapeType.NOTE, ShapeType.NOTE_SINGLE));
+      Optional<ScShapeObject> optional = getShapeAt(mouseEvent.getPoint(), //
+          EnumSet.of(ScShapeType.NOTE, ScShapeType.NOTE_SINGLE));
       voiceModel = optional.isEmpty() //
           ? getVoiceModelFree(mouse_ticks, getIvory(mouseEvent.getPoint()).ivory())
           : getVoiceModelForIndex(optional.orElseThrow().scoreEntry.voice());
@@ -268,11 +268,11 @@ public abstract class TorrentRow extends MultiVoiceRow {
     // System.out.println("lazyClicked");
     if (scoreModel.canEditTorrents() && notePressed == null) {
       // System.out.println("myNotePressed " + myNotePressed);
-      Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), EnumSet.of( //
-          ShapeType.ORNAMENT, ShapeType.DYNAMICS, ShapeType.LYRIC, //
-          ShapeType.TONE_NOT_IMPLIED, ShapeType.NOTE));
+      Optional<ScShapeObject> optional = getShapeAt(mouseEvent.getPoint(), EnumSet.of( //
+          ScShapeType.ORNAMENT, ScShapeType.DYNAMICS, ScShapeType.LYRIC, //
+          ScShapeType.TONE_NOT_IMPLIED, ScShapeType.NOTE));
       if (optional.isPresent()) {
-        ShapeObject shapeObject = optional.orElseThrow();
+        ScShapeObject shapeObject = optional.orElseThrow();
         final int ticks = shapeObject.scoreEntry.ticks();
         final int voice = shapeObject.scoreEntry.voice();
         VoiceModel voiceModel = getVoiceModelForIndex(voice);
@@ -496,10 +496,10 @@ public abstract class TorrentRow extends MultiVoiceRow {
   @Override
   public void mouseWheelMoved_Ctrl(MouseWheelEvent mouseWheelEvent, int wheelRotation) {
     if (scoreModel.canEditTorrents()) {
-      Optional<ShapeObject> optional = getShapeAt(mouseWheelEvent.getPoint(), //
-          EnumSet.of(ShapeType.NOTE, ShapeType.NOTE_SINGLE));
+      Optional<ScShapeObject> optional = getShapeAt(mouseWheelEvent.getPoint(), //
+          EnumSet.of(ScShapeType.NOTE, ScShapeType.NOTE_SINGLE));
       if (optional.isPresent()) {
-        ShapeObject shapeObject = optional.orElseThrow();
+        ScShapeObject shapeObject = optional.orElseThrow();
         int ticks = shapeObject.scoreEntry.ticks();
         int voice = shapeObject.scoreEntry.voice();
         VoiceModel voiceModel = getVoiceModelForIndex(voice);
@@ -523,10 +523,10 @@ public abstract class TorrentRow extends MultiVoiceRow {
   @Override
   public void mouseWheelMoved_Plain(MouseWheelEvent mouseWheelEvent, int mouse_ticks, int wheelRotation) {
     if (scoreModel.canEditTorrents()) {
-      Optional<ShapeObject> optional = getShapeAt(mouseWheelEvent.getPoint(), //
-          EnumSet.of(ShapeType.ORNAMENT, ShapeType.DYNAMICS, ShapeType.NOTE, ShapeType.NOTE_SINGLE));
+      Optional<ScShapeObject> optional = getShapeAt(mouseWheelEvent.getPoint(), //
+          EnumSet.of(ScShapeType.ORNAMENT, ScShapeType.DYNAMICS, ScShapeType.NOTE, ScShapeType.NOTE_SINGLE));
       if (optional.isPresent()) {
-        ShapeObject shapeObject = optional.orElseThrow();
+        ScShapeObject shapeObject = optional.orElseThrow();
         int ticks = shapeObject.scoreEntry.ticks();
         int voice = shapeObject.scoreEntry.voice();
         VoiceModel voiceModel = getVoiceModelForIndex(voice);
@@ -554,10 +554,10 @@ public abstract class TorrentRow extends MultiVoiceRow {
   public void mouseWheelMovedShift(MouseWheelEvent mouseWheelEvent, int wheelRotation) {
     // code is redundant to mouseWheelMovedPlain: true and false are only difference
     if (scoreModel.canEditTorrents()) {
-      Optional<ShapeObject> optional = getShapeAt(mouseWheelEvent.getPoint(), //
-          EnumSet.of(ShapeType.NOTE, ShapeType.NOTE_SINGLE));
+      Optional<ScShapeObject> optional = getShapeAt(mouseWheelEvent.getPoint(), //
+          EnumSet.of(ScShapeType.NOTE, ScShapeType.NOTE_SINGLE));
       if (optional.isPresent()) {
-        ShapeObject shapeObject = optional.orElseThrow();
+        ScShapeObject shapeObject = optional.orElseThrow();
         int ticks = shapeObject.scoreEntry.ticks();
         int voice = shapeObject.scoreEntry.voice();
         VoiceModel voiceModel = getVoiceModelForIndex(voice);

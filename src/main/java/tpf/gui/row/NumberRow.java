@@ -21,8 +21,8 @@ import eng.prj.bol.ScoreImages;
 import eng.prj.bol.TicksProjection;
 import sys.mat.IntRange;
 import tpf.gui.Colors;
-import tpf.gui.col.ShapeObject;
-import tpf.gui.col.ShapeType;
+import tpf.gui.col.ScShapeObject;
+import tpf.gui.col.ScShapeType;
 import tpf.prj.JointProjection;
 import tpf.prj.Super1SetProjection;
 import tpf.prj.bas.Condition;
@@ -76,7 +76,7 @@ public class NumberRow extends TickedRow {
         length -= ticks;
         Shape shape = new Rectangle(ticks * ticks_unit, 0, length * ticks_unit, height);
         int value = ticksProjection.getInteger(ticks);
-        addShape(ShapeType.NUMBER, value, ScoreEntry.ticksMark(ticks), shape);
+        addShape(ScShapeType.NUMBER, value, ScoreEntry.ticksMark(ticks), shape);
         if (isShaded) {
           // TODO TPF make colors subject to
           // int value = myTicksProjection.getInteger(ticks);
@@ -103,9 +103,9 @@ public class NumberRow extends TickedRow {
 
   @Override
   public void lazyClicked(MouseEvent mouseEvent) {
-    Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ShapeType.NUMBER);
+    Optional<ScShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ScShapeType.NUMBER);
     if (optional.isPresent()) {
-      ShapeObject shapeObject = optional.orElseThrow();
+      ScShapeObject shapeObject = optional.orElseThrow();
       final int ticks = shapeObject.getTicks();
       // Order0Mod Order0Raw Order1Div
       if (ticksProjection instanceof JointProjection jointProjection) {
@@ -135,7 +135,7 @@ public class NumberRow extends TickedRow {
   public void mouseMoved(MouseEvent mouseEvent) {
     super.mouseMoved(mouseEvent);
     // ---
-    Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ShapeType.NUMBER);
+    Optional<ScShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ScShapeType.NUMBER);
     String string = optional.isPresent() ? optional.orElseThrow().object.toString() : null;
     jComponent.setToolTipText(string);
   }

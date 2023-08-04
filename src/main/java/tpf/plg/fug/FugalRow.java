@@ -14,8 +14,8 @@ import eng.Ivory;
 import eng.PitchRange;
 import eng.Scale;
 import tpf.eng.mod.VoiceModel;
-import tpf.gui.col.ShapeObject;
-import tpf.gui.col.ShapeType;
+import tpf.gui.col.ScShapeObject;
+import tpf.gui.col.ScShapeType;
 import tpf.gui.row.FilterTowerRow;
 import tpf.syn.bld.FugalBuilder;
 import tpf.syn.bld.Seed;
@@ -43,7 +43,7 @@ class FugalRow extends FilterTowerRow {
           int lup = pitch2pixel(seed.getPitchRange().max()) - ivory_unit; // / 2
           int ldn = pitch2pixel(seed.getPitchRange().min()) + ivory_unit; // / 2
           Rectangle myRectangle = new Rectangle(seed.scoreEntry.ticks() * ticks_unit, lup, ticks_unit, ldn - lup + 1);
-          addShape(ShapeType.FUGALSEED, seed, seed.scoreEntry, myRectangle);
+          addShape(ScShapeType.FUGALSEED, seed, seed.scoreEntry, myRectangle);
           // ---
           graphics.setColor(seedShading);
           graphics.fill3DRect(myRectangle.x, myRectangle.y, myRectangle.width, myRectangle.height, true);
@@ -81,9 +81,9 @@ class FugalRow extends FilterTowerRow {
     Scale scale = scoreModel.myScore.keySignature.dodecatonicScale();
     if (scoreModel.fugalBuilder.configuration_mode()) {
       seedPressed = null;
-      Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ShapeType.FUGALSEED);
+      Optional<ScShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ScShapeType.FUGALSEED);
       if (optional.isPresent()) {
-        ShapeObject shapeObject = optional.orElseThrow();
+        ScShapeObject shapeObject = optional.orElseThrow();
         Seed seed = (Seed) shapeObject.object;
         seedPressed = seed;
         ivoryPressed = scale.getIvory(seed.pitch);
@@ -116,9 +116,9 @@ class FugalRow extends FilterTowerRow {
     super.mouseWheelMoved_Plain(mouseWheelEvent, mouse_ticks, wheelRotation);
     // ---
     if (scoreModel.fugalBuilder.configuration_mode()) {
-      Optional<ShapeObject> optional = getShapeAt(mouseWheelEvent.getPoint(), ShapeType.FUGALSEED);
+      Optional<ScShapeObject> optional = getShapeAt(mouseWheelEvent.getPoint(), ScShapeType.FUGALSEED);
       if (optional.isPresent()) {
-        ShapeObject shapeObject = optional.orElseThrow();
+        ScShapeObject shapeObject = optional.orElseThrow();
         Seed seed = (Seed) shapeObject.object;
         seed.pitch_width = Math.min(Math.max(0, seed.pitch_width - wheelRotation), 7);
         scoreModel.fugalBuilder.ivory_width_default = seed.pitch_width;

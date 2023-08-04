@@ -29,8 +29,8 @@ import eng.prj.bol.Projection;
 import eng.prj.bol.ScoreImages;
 import sys.mat.IntRange;
 import tpf.gui.Colors;
-import tpf.gui.col.ShapeObject;
-import tpf.gui.col.ShapeType;
+import tpf.gui.col.ScShapeObject;
+import tpf.gui.col.ScShapeType;
 import tpf.prj.Order1DivProjection;
 import tpf.prj.bas.Condition;
 import tpf.prj.bas.Conditioner;
@@ -65,7 +65,7 @@ public class ConditionRow extends TickedRow {
             String myString = "" + booleanProjection.getChar();
             int width = fontMetrics.stringWidth(myString) - 1;
             Shape shape = new Rectangle(pix, 0, width, height);
-            addShape(ShapeType.CONDITION, entry.getKey(), new ScoreEntry(ticks, -1), shape);
+            addShape(ScShapeType.CONDITION, entry.getKey(), new ScoreEntry(ticks, -1), shape);
             graphics.setPaint(paint);
             graphics.fill(shape);
             graphics.setColor(Color.GRAY);
@@ -107,9 +107,9 @@ public class ConditionRow extends TickedRow {
       }
       break;
     case MouseEvent.BUTTON2: {
-      Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ShapeType.CONDITION);
+      Optional<ScShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ScShapeType.CONDITION);
       if (optional.isPresent()) {
-        ShapeObject shapeObject = optional.orElseThrow();
+        ScShapeObject shapeObject = optional.orElseThrow();
         switch (shapeObject.shapeType) {
         case CONDITION:
           scoreModel.searchThread(new ProjectionMatcher((Condition) shapeObject.object));

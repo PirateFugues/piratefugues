@@ -32,8 +32,8 @@ import eng.Voice;
 import sys.mat.IntRange;
 import sys.mat.OrderedTuple;
 import tpf.eng.mod.VoiceModel;
-import tpf.gui.col.ShapeObject;
-import tpf.gui.col.ShapeType;
+import tpf.gui.col.ScShapeObject;
+import tpf.gui.col.ScShapeType;
 import tpf.gui.row.MultiVoiceRow;
 import tpf.plg.ScorePlugin;
 import tpf.syn.Inlay;
@@ -105,7 +105,7 @@ public final class InlayRow extends MultiVoiceRow {
           // ---
           graphics.setColor(scoreModel.displayConfiguration.getColor(torrent.attributes, 1, .6, .15));
           graphics.fill(path2d);
-          addShape(ShapeType.MOTIF_TORRENT, torrent, scoreEntry, path2d);
+          addShape(ScShapeType.MOTIF_TORRENT, torrent, scoreEntry, path2d);
         }
       }
     }
@@ -133,7 +133,7 @@ public final class InlayRow extends MultiVoiceRow {
         graphics.setColor(scoreModel.displayConfiguration.getColor(attributes, .6, 1, .25));
         Shape shape = new Rectangle2D.Double(pix, piy, ticks_unit, boxInterval - 1);
         graphics.fill(shape);
-        addShape(ShapeType.INLAY_ATTRIBUTES, attributes, new ScoreEntry(ticks, voiceModel.getIndex()), shape);
+        addShape(ScShapeType.INLAY_ATTRIBUTES, attributes, new ScoreEntry(ticks, voiceModel.getIndex()), shape);
         // myGraphics.setColor(Colors.alpha128(myColor.darker()));
         graphics.setColor(scoreModel.displayConfiguration.getColor(attributes, .9, .55, .5));
         String string = "" + attributesEntry.getValue();
@@ -177,9 +177,9 @@ public final class InlayRow extends MultiVoiceRow {
       switch (mouseEvent.getButton()) {
       case MouseEvent.BUTTON1: {
         {
-          Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), EnumSet.of(ShapeType.INLAY_ATTRIBUTES, ShapeType.NOTE));
+          Optional<ScShapeObject> optional = getShapeAt(mouseEvent.getPoint(), EnumSet.of(ScShapeType.INLAY_ATTRIBUTES, ScShapeType.NOTE));
           if (optional.isPresent()) {
-            ShapeObject shapeObject = optional.orElseThrow();
+            ScShapeObject shapeObject = optional.orElseThrow();
             switch (shapeObject.shapeType) {
             case INLAY_ATTRIBUTES:
               // TODO TPF check if ticks == mouse_ticks
@@ -206,9 +206,9 @@ public final class InlayRow extends MultiVoiceRow {
         break;
       }
       case MouseEvent.BUTTON2: {
-        Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ShapeType.MOTIF_TORRENT);
+        Optional<ScShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ScShapeType.MOTIF_TORRENT);
         if (optional.isPresent()) {
-          ShapeObject shapeObject = optional.orElseThrow();
+          ScShapeObject shapeObject = optional.orElseThrow();
           switch (shapeObject.shapeType) {
           case MOTIF_TORRENT:
             scoreModel.searchThread(scoreModel.torrentMatchers.getMatcher(scoreModel.myScore, (Torrent) shapeObject.object));
@@ -220,9 +220,9 @@ public final class InlayRow extends MultiVoiceRow {
         break;
       }
       case MouseEvent.BUTTON3: {
-        Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ShapeType.MOTIF_TORRENT);
+        Optional<ScShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ScShapeType.MOTIF_TORRENT);
         if (optional.isPresent()) {
-          ShapeObject shapeObject = optional.orElseThrow();
+          ScShapeObject shapeObject = optional.orElseThrow();
           ScoreEntry scoreEntry = shapeObject.scoreEntry;
           scoreModel.myScore.voices.get(scoreEntry.voice()).motif.remove(scoreEntry.ticks());
           scoreModel.inlayBuilder.resetAll();
@@ -242,12 +242,12 @@ public final class InlayRow extends MultiVoiceRow {
 
   @Override
   public void mouseMoved(MouseEvent mouseEvent) {
-    Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ShapeType.INLAY_ATTRIBUTES);
+    Optional<ScShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ScShapeType.INLAY_ATTRIBUTES);
     if (optional.isEmpty()) {
       if (deinstallPreview())
         jComponent.repaint();
     } else {
-      ShapeObject shapeObject = optional.orElseThrow();
+      ScShapeObject shapeObject = optional.orElseThrow();
       ScoreEntry scoreEntry = shapeObject.scoreEntry;
       Attributes attributes = (Attributes) shapeObject.object;
       if (inlayPreview == null || !inlayPreview.scoreEntry.equals(scoreEntry) || inlayPreview.attributes.compareTo(attributes) != 0) {
@@ -277,9 +277,9 @@ public final class InlayRow extends MultiVoiceRow {
       if (inlay.incrementSelection(mouse_ticks, wheelRotation))
         voiceModel.updateInlay(inlay);
     } else {
-      Optional<ShapeObject> optional = getShapeAt(mouseWheelEvent.getPoint(), ShapeType.MOTIF_TORRENT);
+      Optional<ScShapeObject> optional = getShapeAt(mouseWheelEvent.getPoint(), ScShapeType.MOTIF_TORRENT);
       if (optional.isPresent()) {
-        ShapeObject shapeObject = optional.orElseThrow();
+        ScShapeObject shapeObject = optional.orElseThrow();
         int ticks = shapeObject.getTicks();
         int numel = voiceModel.voice.motif.get(ticks);
         int prev = numel;

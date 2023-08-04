@@ -12,6 +12,7 @@ import ch.alpine.tensor.ext.HomeDirectory;
 import eng.Clef;
 import eng.Voice;
 import eng.enc.ScoreIO;
+import eng.enc.ly.LilypondPngFormat;
 import eng.enc.ly.PagesParam;
 import eng.scr.Score;
 import tpf.dat.Musedata;
@@ -76,7 +77,7 @@ import tpf.dat.TagIO;
     score.triad.clear();
     File folder = folder(tag);
     folder.mkdir();
-    if (new File(folder, "score-page1.png").isFile()) {
+    if (new File(folder, "score-page1.png").isFile() && false) {
       System.out.println("skip");
     } else {
       ScoreIO.write(new File(folder, "score.png"), score);
@@ -87,6 +88,7 @@ import tpf.dat.TagIO;
   }
 
   public static void main(String[] args) {
+    LilypondPngFormat.LAYOUT.indent = "8\\cm";
     {
       Musedata musedata = Musedatas.of("Bach_Cantatas");
       export(Tag.from(musedata, "bwv0140_04"));

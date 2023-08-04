@@ -21,8 +21,8 @@ import eng.enc.utl.CoverageBundle;
 import eng.tri.Chord;
 import tpf.gui.Colors;
 import tpf.gui.ComponentFactory;
-import tpf.gui.col.ShapeObject;
-import tpf.gui.col.ShapeType;
+import tpf.gui.col.ScShapeObject;
+import tpf.gui.col.ScShapeType;
 import tpf.gui.eng.TriadTextMenu;
 import tpf.prj.bas.Conditioner;
 import tpf.syn.ten.TensionInlay;
@@ -137,9 +137,9 @@ public class ChordCoverageRow extends ChordRow {
 
   @Override
   public void lazyClicked(MouseEvent mouseEvent) {
-    Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ShapeType.DIATONE_STRING);
+    Optional<ScShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ScShapeType.DIATONE_STRING);
     if (optional.isPresent()) {
-      ShapeObject shapeObject = optional.orElseThrow();
+      ScShapeObject shapeObject = optional.orElseThrow();
       final int ticks = shapeObject.getTicks();
       switch (shapeObject.shapeType) {
       case DIATONE_STRING:
