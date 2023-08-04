@@ -15,7 +15,7 @@ import sys.mat.IntRange;
 import sys.mat.OrderedTuple;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.Colors;
-import tpf.gui.col.ScShapeType;
+import tpf.gui.col.ShapeType;
 import tpf.syn.InlayBuffer;
 
 /** row displays information associated to single voice */
@@ -70,7 +70,7 @@ public abstract class StaffHeaderRow extends TickedRow {
     int pix = ticks * ticks_unit;
     int value = inlayBuffer.upperBoundSize();
     Shape shape = new Rectangle(pix, 0, ticks_unit, height);
-    addShape(ScShapeType.INLAY_SIZE, inlayBuffer, new ScoreEntry(ticks, voiceModel.getIndex()), shape);
+    addShape(ShapeType.INLAY_SIZE, inlayBuffer, new ScoreEntry(ticks, voiceModel.getIndex()), shape);
     graphics.setPaint(new GradientPaint(pix, 0, Colors.alpha064(Color.gray), pix + ticks_unit, height, Colors.alpha064(Color.WHITE)));
     graphics.fill(shape);
     graphics.setColor(color);

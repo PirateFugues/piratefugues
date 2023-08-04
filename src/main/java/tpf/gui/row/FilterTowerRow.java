@@ -20,8 +20,8 @@ import eng.ScoreEntry;
 import sys.mat.IntRange;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.Colors;
-import tpf.gui.col.ScShapeObject;
-import tpf.gui.col.ScShapeType;
+import tpf.gui.col.ShapeObject;
+import tpf.gui.col.ShapeType;
 import tpf.syn.Tower;
 import tpf.syn.bld.StackBuilder;
 
@@ -39,9 +39,9 @@ public class FilterTowerRow extends TowerRow { // for manual click to fix pitch
     int mouse_ticks = getTicksFromPoint(mouseEvent.getPoint());
     Tower tower = scoreModel.towerModel.getTowerOver(mouse_ticks);
     if (tower != null) {
-      Optional<ScShapeObject> optional = getShapeAt(mouseEvent.getPoint(), EnumSet.of(ScShapeType.NOTE));
+      Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), EnumSet.of(ShapeType.NOTE));
       if (optional.isPresent()) {
-        ScShapeObject shapeObject = optional.orElseThrow();
+        ShapeObject shapeObject = optional.orElseThrow();
         switch (mouseEvent.getButton()) {
         case MouseEvent.BUTTON1:
         case MouseEvent.BUTTON3:

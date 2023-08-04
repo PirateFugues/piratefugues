@@ -38,9 +38,9 @@ import sys.mat.IntRange;
 import tpf.cfg.GlobalSwitch;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.Colors;
-import tpf.gui.col.ScShapeCollection;
-import tpf.gui.col.ScShapeObject;
-import tpf.gui.col.ScShapeType;
+import tpf.gui.col.ShapeCollection;
+import tpf.gui.col.ShapeObject;
+import tpf.gui.col.ShapeType;
 import tpf.gui.ttf.LyricsFont;
 import tpf.plg.ScorePlugin;
 import tpf.syn.Tower;
@@ -254,7 +254,7 @@ public abstract class TickedRow extends AbstractRow {
       // }
       // TODO TPF check for visibility
       Rectangle rectangle = new Rectangle(pix, alignTop ? 0 : height - texth, width + 2, texth);
-      addShape(ScShapeType.LYRIC, entry.getValue(), new ScoreEntry(ticks, voice), rectangle);
+      addShape(ShapeType.LYRIC, entry.getValue(), new ScoreEntry(ticks, voice), rectangle);
       graphics.setColor(Colors.alpha064(Color.WHITE)); // white
       graphics.fill(rectangle);
       graphics.setColor(Color.lightGray);
@@ -273,7 +273,7 @@ public abstract class TickedRow extends AbstractRow {
     int pix = scoreEntry.ticks() * ticks_unit;
     int height = jComponent_getSize().height;
     Shape shape = new Rectangle(pix, 0, ticks_unit, height);
-    addShape(ScShapeType.INSTRUCTION, instruction, scoreEntry, shape);
+    addShape(ShapeType.INSTRUCTION, instruction, scoreEntry, shape);
     graphics.setPaint(new GradientPaint(pix, 0, Colors.alpha064(Color.WHITE), pix, height, Colors.alpha064(instruction.color)));
     // myGraphics.fillRect(pix, 0, ticks_unit, height);
     graphics.fill(shape);
@@ -283,7 +283,7 @@ public abstract class TickedRow extends AbstractRow {
   }
 
   /** opjects that have mouse interaction capability are added to the collection during the draw pass */
-  private final ScShapeCollection shapeCollection = new ScShapeCollection();
+  private final ShapeCollection shapeCollection = new ShapeCollection();
 
   @Override
   protected final void render(Graphics2D graphics) {
@@ -321,7 +321,7 @@ public abstract class TickedRow extends AbstractRow {
     }
     // ---
     if (GlobalSwitch.GLOBAL.debugFeaturesOn)
-      for (ScShapeObject shapeObject : shapeCollection) {
+      for (ShapeObject shapeObject : shapeCollection) {
         graphics.setColor(shapeObject.shapeType.getColor(1, .75, .25));
         graphics.draw(shapeObject.shape);
       }
@@ -334,23 +334,23 @@ public abstract class TickedRow extends AbstractRow {
   }
 
   // ---
-  protected void addShape(ScShapeType shapeType, Object object, ScoreEntry scoreEntry, Shape shape) {
-    shapeCollection.add(new ScShapeObject(shapeType, object, scoreEntry, shape));
+  protected void addShape(ShapeType shapeType, Object object, ScoreEntry scoreEntry, Shape shape) {
+    shapeCollection.add(new ShapeObject(shapeType, object, scoreEntry, shape));
   }
 
-  protected Optional<ScShapeObject> getShapeAt(Point2D point2D, Set<ScShapeType> set) {
+  protected Optional<ShapeObject> getShapeAt(Point2D point2D, Set<ShapeType> set) {
     return shapeCollection.findFirst(point2D, set);
   }
 
-  protected Optional<ScShapeObject> getShapeAt(Point2D point2D, ScShapeType shapeType) {
+  protected Optional<ShapeObject> getShapeAt(Point2D point2D, ShapeType shapeType) {
     return getShapeAt(point2D, EnumSet.of(shapeType));
   }
 
   // ---
-  private ScShapeObject shapeHint = null;
-  private static final ScShapeObject DUMMY = new ScShapeObject(ScShapeType.PLAY_START, null, new ScoreEntry(0, 0), new Rectangle());
+  private ShapeObject shapeHint = null;
+  private static final ShapeObject DUMMY = new ShapeObject(ShapeType.PLAY_START, null, new ScoreEntry(0, 0), new Rectangle());
 
-  void setShapeHint(ScShapeObject shapeObject) {
+  void setShapeHint(ShapeObject shapeObject) {
     if (shapeHint == null)
       shapeHint = DUMMY;
     if (shapeHint.compareTo(shapeObject) != 0 || !shapeHint.shape.getBounds().equals(shapeObject.shape.getBounds())) {
@@ -373,9 +373,9 @@ public abstract class TickedRow extends AbstractRow {
 
   @Override
   public void mouseMoved(MouseEvent mouseEvent) { // TODO TPF make this final and use abstract nested
-    Optional<ScShapeObject> optional = shapeCollection.findFirst(mouseEvent.getPoint(), ScShapeType.hover);
+    Optional<ShapeObject> optional = shapeCollection.findFirst(mouseEvent.getPoint(), ShapeType.hover);
     if (optional.isPresent()) {
-      ScShapeObject shapeObject = optional.orElseThrow();
+      ShapeObject shapeObject = optional.orElseThrow();
       setShapeHint(shapeObject);
       return;
     }

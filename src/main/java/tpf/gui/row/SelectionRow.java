@@ -31,8 +31,8 @@ import tpf.eng.sub.AudioSubscriber;
 import tpf.gui.Colors;
 import tpf.gui.ComponentFactory;
 import tpf.gui.MeasureCounter;
-import tpf.gui.col.ScShapeObject;
-import tpf.gui.col.ScShapeType;
+import tpf.gui.col.ShapeObject;
+import tpf.gui.col.ShapeType;
 
 // ??? facilitate selection of entire measures in public plugin, and improve display
 public class SelectionRow extends TickedRow {
@@ -97,9 +97,9 @@ public class SelectionRow extends TickedRow {
 
   @Override
   public void lazyClicked(MouseEvent mouseEvent) {
-    Optional<ScShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ScShapeType.PLAY_START);
+    Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ShapeType.PLAY_START);
     if (optional.isPresent()) {
-      ScShapeObject shapeObject = optional.orElseThrow();
+      ShapeObject shapeObject = optional.orElseThrow();
       switch (shapeObject.shapeType) {
       case PLAY_START:
         if (mouseEvent.getButton() == MouseEvent.BUTTON1) {
@@ -177,7 +177,7 @@ public class SelectionRow extends TickedRow {
     graphics.fill3DRect(start * ticks_unit, 0, (audioModel.audio_stops - start) * ticks_unit, height, true);
     graphics.drawImage(icon_stop.getImage(), audioModel.audio_stops * ticks_unit, icony, jComponent);
     Shape shape = new Rectangle(start * ticks_unit, 0, ticks_unit, height);
-    addShape(ScShapeType.PLAY_START, null, new ScoreEntry(start, -1), shape);
+    addShape(ShapeType.PLAY_START, null, new ScoreEntry(start, -1), shape);
     Image image = isRunning ? icon_quit.getImage() : icon_play.getImage();
     graphics.drawImage(image, start * ticks_unit, icony, jComponent);
     if (isRunning)

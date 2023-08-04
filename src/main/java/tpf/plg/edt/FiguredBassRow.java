@@ -30,8 +30,8 @@ import eng.utl.FiguredTones;
 import sys.mat.IntRange;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.Colors;
-import tpf.gui.col.ScShapeObject;
-import tpf.gui.col.ScShapeType;
+import tpf.gui.col.ShapeObject;
+import tpf.gui.col.ShapeType;
 import tpf.gui.row.TickedRow;
 import tpf.plg.cad.ChordRow;
 
@@ -116,7 +116,7 @@ public class FiguredBassRow extends TickedRow {
       }
       {
         Rectangle rectangle = new Rectangle(pix, 0, width, piy);
-        addShape(ScShapeType.FIGUREDBASS, figuredBass, new ScoreEntry(ticks, voiceModel.getIndex()), rectangle);
+        addShape(ShapeType.FIGUREDBASS, figuredBass, new ScoreEntry(ticks, voiceModel.getIndex()), rectangle);
       }
     }
   }
@@ -134,11 +134,11 @@ public class FiguredBassRow extends TickedRow {
   @Override
   public final void mouseMoved(MouseEvent mouseEvent) {
     super.mouseMoved(mouseEvent);
-    Optional<ScShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ScShapeType.FIGUREDBASS);
+    Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ShapeType.FIGUREDBASS);
     if (optional.isEmpty()) {
       jComponent.setToolTipText(null);
     } else {
-      ScShapeObject shapeObject = optional.orElseThrow();
+      ShapeObject shapeObject = optional.orElseThrow();
       FiguredBass figuredBass = (FiguredBass) shapeObject.object;
       int ticks = shapeObject.scoreEntry.ticks();
       Note note = voiceModel.voice.getNote(ticks, false);

@@ -55,7 +55,7 @@ import tpf.gui.ClefMenu;
 import tpf.gui.Colors;
 import tpf.gui.ComponentFactory;
 import tpf.gui.StemIcon;
-import tpf.gui.col.ScShapeType;
+import tpf.gui.col.ShapeType;
 import tpf.gui.eng.AbstractBeam;
 import tpf.gui.eng.AbstractRender;
 import tpf.gui.eng.ModernRender;
@@ -284,7 +284,7 @@ public abstract class MultiVoiceRow extends StaffRow {
       renderAttributes.dynamics = entry.getValue();
       renderAttributes.dynamics_noHint = true;
       Shape shape = abstractRender.paintDynamics(graphics, renderAttributes);
-      addShape(ScShapeType.DYNAMICS, renderAttributes.dynamics, //
+      addShape(ShapeType.DYNAMICS, renderAttributes.dynamics, //
           new ScoreEntry(ticks, _voice), shape);
     }
   }
@@ -351,11 +351,11 @@ public abstract class MultiVoiceRow extends StaffRow {
           {
             int ovr = 1;
             int upr = Math.min(-stem.signature() * stemHeight, -ovr);
-            addShape(ScShapeType.NOTE, note, new ScoreEntry(ticks, _voice), //
+            addShape(ShapeType.NOTE, note, new ScoreEntry(ticks, _voice), //
                 new Rectangle2D.Double(ticks * ticks_unit, point.getY() + upr * ivory_unit, //
                     note.ticks() * ticks_unit, ivory_unit * (stemHeight + ovr)));
             if (1 == voiceModelList.size()) // does not yield
-              addShape(ScShapeType.NOTE_SINGLE, note, new ScoreEntry(ticks, _voice), //
+              addShape(ShapeType.NOTE_SINGLE, note, new ScoreEntry(ticks, _voice), //
                   new Rectangle2D.Double(ticks * ticks_unit, 0, //
                       note.ticks() * ticks_unit, height));
           }
@@ -367,7 +367,7 @@ public abstract class MultiVoiceRow extends StaffRow {
               // final int unit = myOrnament.getUnit(AudioModel.factor, myScore);
               // myRenderAttributes.myOrnament_canConvert = myOrnament.canConvert(myNote.ticks * AudioModel.factor, unit);
               Shape shape = abstractRender.paintOrnament(graphics, renderAttributes);
-              addShape(ScShapeType.ORNAMENT, ornament, new ScoreEntry(ticks, _voice), shape);
+              addShape(ShapeType.ORNAMENT, ornament, new ScoreEntry(ticks, _voice), shape);
             }
           }
           // ---

@@ -22,8 +22,8 @@ import sys.mat.IntRange;
 import tpf.eng.mod.ScoreClipboard;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.Colors;
-import tpf.gui.col.ScShapeObject;
-import tpf.gui.col.ScShapeType;
+import tpf.gui.col.ShapeObject;
+import tpf.gui.col.ShapeType;
 import tpf.gui.row.StaffHeaderRow;
 import tpf.plg.Plugin;
 import tpf.prj.TrackingProjection;
@@ -70,17 +70,17 @@ public class HooksHeaderRow extends StaffHeaderRow {
       graphics.setColor(drawground);
       graphics.fillRect(pix + dense, dense, ticks_unit - dense, height - dense);
       // ---
-      addShape(ScShapeType.TORRENT_HOOK, torrent, new ScoreEntry(ticks, voiceModel.getIndex()), //
+      addShape(ShapeType.TORRENT_HOOK, torrent, new ScoreEntry(ticks, voiceModel.getIndex()), //
           new Rectangle(pix, 0, ticks_unit, height));
     }
   }
 
   @Override
   public final void lazyClicked(MouseEvent mouseEvent) {
-    Optional<ScShapeObject> optional = getShapeAt(mouseEvent.getPoint(), //
-        EnumSet.of(ScShapeType.TORRENT_HOOK, ScShapeType.TANGENTS_ARROW, ScShapeType.TANGENTS_POINT, ScShapeType.TRACKING_POINT));
+    Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), //
+        EnumSet.of(ShapeType.TORRENT_HOOK, ShapeType.TANGENTS_ARROW, ShapeType.TANGENTS_POINT, ShapeType.TRACKING_POINT));
     if (optional.isPresent()) {
-      ScShapeObject shapeObject = optional.orElseThrow();
+      ShapeObject shapeObject = optional.orElseThrow();
       switch (shapeObject.shapeType) {
       case TORRENT_HOOK:
         switch (mouseEvent.getButton()) {
@@ -215,9 +215,9 @@ public class HooksHeaderRow extends StaffHeaderRow {
   }
 
   private void transposeAction(MouseWheelEvent mouseWheelEvent, int delta, boolean isChromatic) {
-    Optional<ScShapeObject> optional = getShapeAt(mouseWheelEvent.getPoint(), ScShapeType.TORRENT_HOOK);
+    Optional<ShapeObject> optional = getShapeAt(mouseWheelEvent.getPoint(), ShapeType.TORRENT_HOOK);
     if (optional.isPresent()) {
-      ScShapeObject shapeObject = optional.orElseThrow();
+      ShapeObject shapeObject = optional.orElseThrow();
       Torrent torrent = (Torrent) shapeObject.object;
       if (voiceModel.canTranspose(torrent.list, delta)) {
         KeySignature keySignature = scoreModel.myScore.keySignature;

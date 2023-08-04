@@ -11,12 +11,12 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
-public class ScShapeCollection implements Iterable<ScShapeObject> {
-  private final Collection<ScShapeObject> collection = new LinkedList<>();
+public class ShapeCollection implements Iterable<ShapeObject> {
+  private final Collection<ShapeObject> collection = new LinkedList<>();
 
-  private List<ScShapeObject> contains(Point2D point2D, Set<ScShapeType> set) {
-    List<ScShapeObject> list = new ArrayList<>();
-    for (ScShapeObject shapeObject : collection) {
+  private List<ShapeObject> contains(Point2D point2D, Set<ShapeType> set) {
+    List<ShapeObject> list = new ArrayList<>();
+    for (ShapeObject shapeObject : collection) {
       if (set.contains(shapeObject.shapeType) && shapeObject.shape.contains(point2D)) {
         list.add(shapeObject);
       }
@@ -25,12 +25,12 @@ public class ScShapeCollection implements Iterable<ScShapeObject> {
     return list;
   }
 
-  public Optional<ScShapeObject> findFirst(Point2D point2D, Set<ScShapeType> set) {
+  public Optional<ShapeObject> findFirst(Point2D point2D, Set<ShapeType> set) {
     return contains(point2D, set).stream() //
         .findFirst();
   }
 
-  public void add(ScShapeObject shapeObject) {
+  public void add(ShapeObject shapeObject) {
     collection.add(shapeObject);
   }
 
@@ -39,7 +39,7 @@ public class ScShapeCollection implements Iterable<ScShapeObject> {
   }
 
   @Override
-  public Iterator<ScShapeObject> iterator() {
+  public Iterator<ShapeObject> iterator() {
     return collection.iterator();
   }
 }

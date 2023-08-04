@@ -10,8 +10,8 @@ import eng.Torrent;
 import sys.gui.MouseUtil;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.Colors;
-import tpf.gui.col.ScShapeObject;
-import tpf.gui.col.ScShapeType;
+import tpf.gui.col.ShapeObject;
+import tpf.gui.col.ShapeType;
 import tpf.gui.row.StaffHeaderRow;
 import tpf.plg.ScorePlugin;
 import tpf.syn.Inlay;
@@ -56,9 +56,9 @@ public class InlayHeaderRow extends StaffHeaderRow {
       // no inlay in this area, so install inlay
       switch (mouseEvent.getButton()) {
       case MouseEvent.BUTTON1:
-        Optional<ScShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ScShapeType.INLAY_SIZE);
+        Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ShapeType.INLAY_SIZE);
         if (optional.isPresent()) {
-          ScShapeObject shapeObject = optional.orElseThrow();
+          ShapeObject shapeObject = optional.orElseThrow();
           voiceModel.install(((InlayBuffer) shapeObject.object).toInlay(shapeObject.getTicks()));
         }
         break;
@@ -68,7 +68,7 @@ public class InlayHeaderRow extends StaffHeaderRow {
 
   @Override
   public final void mouseMoved(MouseEvent mouseEvent) {
-    Optional<ScShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ScShapeType.INLAY_SIZE);
+    Optional<ShapeObject> optional = getShapeAt(mouseEvent.getPoint(), ShapeType.INLAY_SIZE);
     if (optional.isPresent()) {
       // ShapeObject shapeObject =
       // InlayBuffer myInlayBuffer = (InlayBuffer) myShapeObject.myObject;

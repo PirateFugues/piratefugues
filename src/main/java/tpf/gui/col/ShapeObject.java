@@ -6,13 +6,13 @@ import java.awt.Shape;
 import eng.ScoreEntry;
 
 /** immutable */
-public class ScShapeObject implements Comparable<ScShapeObject> {
-  public final ScShapeType shapeType;
+public class ShapeObject implements Comparable<ShapeObject> {
+  public final ShapeType shapeType;
   public final Object object;
   public final ScoreEntry scoreEntry;
   public final Shape shape;
 
-  public ScShapeObject(ScShapeType shapeType, Object object, ScoreEntry scoreEntry, Shape shape) {
+  public ShapeObject(ShapeType shapeType, Object object, ScoreEntry scoreEntry, Shape shape) {
     this.shapeType = shapeType;
     this.object = object;
     this.scoreEntry = scoreEntry;
@@ -27,7 +27,7 @@ public class ScShapeObject implements Comparable<ScShapeObject> {
   }
 
   @Override
-  public int compareTo(ScShapeObject shapeObject) {
+  public int compareTo(ShapeObject shapeObject) {
     int cmp = Integer.compare(shapeType.ordinal(), shapeObject.shapeType.ordinal());
     return cmp != 0 ? cmp : shapeObject.scoreEntry.compareTo(scoreEntry);
   }
