@@ -77,7 +77,7 @@ import tpf.dat.TagIO;
     score.triad.clear();
     File folder = folder(tag);
     folder.mkdir();
-    if (new File(folder, "score-page1.png").isFile() && false) {
+    if (new File(folder, "score-page1.png").isFile() ) {
       System.out.println("skip");
     } else {
       ScoreIO.write(new File(folder, "score.png"), score);
@@ -92,6 +92,7 @@ import tpf.dat.TagIO;
     {
       Musedata musedata = Musedatas.of("Bach_Cantatas");
       export(Tag.from(musedata, "bwv0140_04"));
+      export(Tag.from(musedata, "bwv0147_06"));
     }
     {
       Musedata musedata = Musedatas.of("Bach_ViolinKeyboardSonatas");

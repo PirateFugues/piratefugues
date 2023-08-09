@@ -23,13 +23,14 @@ public class DecorativePanel {
       protected void paintComponent(Graphics _g) {
         Dimension myDimension = getSize();
         if (BUFFERED_IMAGE != null) {
-          Graphics2D graphics = (Graphics2D) _g;
+          Graphics2D graphics = (Graphics2D) _g.create();
           int width = BUFFERED_IMAGE.getWidth();
           int height = BUFFERED_IMAGE.getHeight();
           TexturePaint texturePaint = new TexturePaint(BUFFERED_IMAGE, //
               new Rectangle2D.Float(0, 0, width, height));
           graphics.setPaint(texturePaint);
           graphics.fillRect(0, 0, myDimension.width, myDimension.height);
+          graphics.dispose();
         }
       }
     };

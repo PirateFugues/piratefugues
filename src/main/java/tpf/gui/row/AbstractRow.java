@@ -47,8 +47,8 @@ public abstract class AbstractRow implements MouseListener, MouseMotionListener,
     private int repaintCount = 0;
 
     @Override
-    protected void paintComponent(Graphics _graphics) {
-      Graphics2D graphics = (Graphics2D) _graphics;
+    protected void paintComponent(Graphics _g) {
+      Graphics2D graphics = (Graphics2D) _g.create();
       try {
         paintGraphics2D(graphics);
       } catch (Exception exception) {
@@ -62,6 +62,7 @@ public abstract class AbstractRow implements MouseListener, MouseMotionListener,
         graphics.setColor(debugColor);
         graphics.drawString("" + repaintCount, myRectangle.x, sze - 3);
       }
+      graphics.dispose();
     }
   };
 
