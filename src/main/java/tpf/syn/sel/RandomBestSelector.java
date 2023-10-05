@@ -1,8 +1,9 @@
 // code by jph
 package tpf.syn.sel;
 
+import java.security.SecureRandom;
 import java.util.Map.Entry;
-import java.util.Random;
+import java.util.random.RandomGenerator;
 
 import tmp.PartitionMap;
 import tpf.prj.cmp.Rating;
@@ -10,7 +11,7 @@ import tpf.prj.cmp.RatingResult;
 import tpf.syn.Tower;
 
 public class RandomBestSelector extends WeightedSelector {
-  private final Random random = new Random();
+  private final RandomGenerator random = new SecureRandom();
 
   public RandomBestSelector() {
     for (Rating rating : Rating.values())

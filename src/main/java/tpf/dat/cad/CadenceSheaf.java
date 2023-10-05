@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.function.BiConsumer;
 
+import ch.alpine.tensor.ext.Lists;
 import eng.KeyMode;
 import eng.KeySignature;
 import eng.enc.utl.CoverageBundle;
@@ -117,7 +118,7 @@ public class CadenceSheaf implements Serializable {
   public static <T> void fold(BiConsumer<T, T> biConsumer, List<T> list) {
     if (!list.isEmpty()) {
       T prev = list.get(0);
-      for (T next : list.subList(1, list.size()))
+      for (T next : Lists.rest(list))
         biConsumer.accept(prev, prev = next); // bad style
     }
   }

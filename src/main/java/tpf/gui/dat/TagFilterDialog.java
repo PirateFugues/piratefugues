@@ -169,21 +169,18 @@ public class TagFilterDialog extends AbstractTagFilterDialog implements TagSelec
   }
 
   private void updateToolTip() {
-    new Thread(new Runnable() {
-      @Override
-      public void run() {
-        Tag tag = getSelectedTag();
-        if (tag != null)
-          try {
-            Score score = TagIO.read(tag);
-            if (tag.equals(getSelectedTag())) {
-              jLabel.setIcon(EncodingIcon.MAP.get(tag.getEncoding()));
-              jLabel.setText(getString(tag, score));
-            }
-          } catch (Exception exception) {
-            exception.printStackTrace();
+    new Thread(() -> {
+      Tag tag = getSelectedTag();
+      if (tag != null)
+        try {
+          Score score = TagIO.read(tag);
+          if (tag.equals(getSelectedTag())) {
+            jLabel.setIcon(EncodingIcon.MAP.get(tag.getEncoding()));
+            jLabel.setText(getString(tag, score));
           }
-      }
+        } catch (Exception exception) {
+          exception.printStackTrace();
+        }
     }).start();
   }
 }

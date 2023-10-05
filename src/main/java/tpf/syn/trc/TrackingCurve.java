@@ -6,6 +6,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.RandomAccess;
 
+import ch.alpine.tensor.ext.Lists;
 import eng.DodecatonicScale;
 import eng.KeySignature;
 import eng.Tone;
@@ -31,7 +32,7 @@ public class TrackingCurve implements Comparable<TrackingCurve> {
     /** MSB of code, the 4 MST bits are always 0 */
     int prev = list.get(0);
     byteBuffer.put((byte) Math.floorMod(prev, 12));
-    for (int next : list.subList(1, list.size())) {
+    for (int next : Lists.rest(list)) {
       byte value = (byte) (next - prev + offset);
       byteBuffer.put(value);
       prev = next;

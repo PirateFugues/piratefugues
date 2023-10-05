@@ -70,26 +70,23 @@ abstract class ImportDialog implements PropertyChangeListener {
       File file = (File) myPropertyChangeEvent.getNewValue();
       Optional<Encoding> optional = Encodings.INSTANCE.getEncoding(file).filter(Encoding::isImportable);
       if (optional.isPresent())
-        new Thread(new Runnable() {
-          @Override
-          public void run() {
-            StringBuilder stringBuffer = new StringBuilder();
-            try {
-              Score score = ScoreIO.read(file);
-              stringBuffer.append(score.title + '\n');
-              if (!score.comment.isEmpty())
-                stringBuffer.append(score.comment + '\n');
-              stringBuffer.append("voices: " + score.voices() + "\n");
-              stringBuffer.append("key: " + score.keySignature + '\n');
-              if (score.isKeyModeValid)
-                stringBuffer.append("mode: " + score.keyMode() + '\n');
-              stringBuffer.append("meter: " + score.getMeter() + "\n");
-              stringBuffer.append(score.division + "\n");
-            } catch (Exception exception) {
-              stringBuffer.append(exception.getMessage());
-            }
-            jTextArea.setText(stringBuffer.toString());
+        new Thread(() -> {
+          StringBuilder stringBuffer = new StringBuilder();
+          try {
+            Score score = ScoreIO.read(file);
+            stringBuffer.append(score.title + '\n');
+            if (!score.comment.isEmpty())
+              stringBuffer.append(score.comment + '\n');
+            stringBuffer.append("voices: " + score.voices() + "\n");
+            stringBuffer.append("key: " + score.keySignature + '\n');
+            if (score.isKeyModeValid)
+              stringBuffer.append("mode: " + score.keyMode() + '\n');
+            stringBuffer.append("meter: " + score.getMeter() + "\n");
+            stringBuffer.append(score.division + "\n");
+          } catch (Exception exception) {
+            stringBuffer.append(exception.getMessage());
           }
+          jTextArea.setText(stringBuffer.toString());
         }).start();
       else
         jTextArea.setText("");

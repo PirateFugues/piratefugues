@@ -143,18 +143,15 @@ public class DisplayConfiguration {
     deque.add(string);
     String title = getDequeString();
     stringSubscribers.forEach(stringSubscriber -> stringSubscriber.putString(title));
-    new Thread(new Runnable() {
-      @Override
-      public void run() {
-        try {
-          Thread.sleep(1600);
-        } catch (Exception exception) {
-          exception.printStackTrace();
-        }
-        deque.poll();
-        String myTitle = getDequeString();
-        stringSubscribers.forEach(stringSubscriber -> stringSubscriber.putString(myTitle));
+    new Thread(() -> {
+      try {
+        Thread.sleep(1600);
+      } catch (Exception exception) {
+        exception.printStackTrace();
       }
+      deque.poll();
+      String myTitle = getDequeString();
+      stringSubscribers.forEach(stringSubscriber -> stringSubscriber.putString(myTitle));
     }).start();
   }
 }

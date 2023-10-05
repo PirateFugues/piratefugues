@@ -196,18 +196,15 @@ public class VoiceModel {
             note.tone().pitch(), scoreModel.audioModel.getNormalVelocity(), //
             0 // voice.channel // FIXME TPF
         );
-        new Thread(new Runnable() {
-          @Override
-          public void run() {
-            try {
-              long myLong = SI.MILLISECONDS.longValue(scoreModel.myScore.seconds(note.ticks()));
-              Thread.sleep(Math.min(myLong, 800));
-            } catch (Exception exception) {
-              exception.printStackTrace();
-            }
-            if (playLive_final == scoreModel.playbackModel.playLive_index)
-              scoreModel.playbackModel.restoreSilence();
+        new Thread(() -> {
+          try {
+            long myLong = SI.MILLISECONDS.longValue(scoreModel.myScore.seconds(note.ticks()));
+            Thread.sleep(Math.min(myLong, 800));
+          } catch (Exception exception) {
+            exception.printStackTrace();
           }
+          if (playLive_final == scoreModel.playbackModel.playLive_index)
+            scoreModel.playbackModel.restoreSilence();
         }).start();
         fireChangeAround(ticks);
       }

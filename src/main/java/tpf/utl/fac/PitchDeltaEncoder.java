@@ -4,6 +4,7 @@ package tpf.utl.fac;
 import java.util.ArrayList;
 import java.util.List;
 
+import ch.alpine.tensor.ext.Lists;
 import eng.DodecatonicScale;
 import eng.Note;
 import eng.PitchFlow;
@@ -26,7 +27,7 @@ public enum PitchDeltaEncoder {
   public static List<Relation> relative(int pitch, List<Note> list) {
     List<Relation> myReturn = new ArrayList<>();
     Note myPrev = list.get(0);
-    for (Note myNext : list.subList(1, list.size())) {
+    for (Note myNext : Lists.rest(list)) {
       final int myInt1 = myNext.tone().pitch() - myPrev.tone().pitch();
       myReturn.add(Relation.jump( //
           TpfStatics.mod12(pitch), myInt1));

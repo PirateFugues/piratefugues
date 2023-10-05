@@ -11,6 +11,7 @@ import java.util.TreeMap;
 
 import ch.alpine.bridge.lang.SI;
 import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.ext.Lists;
 import eng.Note;
 import eng.ScoreArray;
 import eng.Torrent;
@@ -35,7 +36,7 @@ public class MuellerFiltration {
     myClone.title = myScore.title + ", voice " + voice;
     NavigableMap<Integer, Integer> myNavigableMap = new TreeMap<>();
     List<Integer> myList = myScore.division.getList();
-    myList = myList.subList(1, myList.size()); // remove measure
+    myList = Lists.rest(myList); // remove measure
     Collections.reverse(myList);
     ScoreArray myScoreArray = new ScoreArray(myList.size(), myScore.ticks());
     final Voice myVoice = myScore.voices.get(voice);

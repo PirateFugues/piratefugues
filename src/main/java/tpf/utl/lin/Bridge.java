@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
+import ch.alpine.tensor.ext.Lists;
+
 public class Bridge {
   final int ticks; // not essential, as Bridge is stored in a naviMap
   /** contains indices to voices
@@ -30,7 +32,7 @@ public class Bridge {
       map.put(voice, map.containsKey(voice) ? map.get(voice) + 1 : 1);
     best_voice = list.get(0);
     int cmp = map.get(best_voice);
-    for (int voice : list.subList(1, list.size()))
+    for (int voice : Lists.rest(list))
       if (cmp < map.get(voice)) {
         best_voice = voice;
         cmp = map.get(best_voice);
