@@ -1,7 +1,7 @@
 // code by jph
 package tpf.gui.row;
 
-import eng.Note;
+import ch.alpine.sonata.Note;
 
 public class MouseNote {
   public int mouse_ticks = -1;

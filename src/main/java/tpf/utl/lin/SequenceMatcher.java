@@ -10,10 +10,10 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
 
-import eng.ScoreArray;
-import eng.ScoreEntry;
-import eng.scr.Score;
-import eng.utl.ScoreOps;
+import ch.alpine.sonata.ScoreArray;
+import ch.alpine.sonata.ScoreEntry;
+import ch.alpine.sonata.scr.Score;
+import ch.alpine.sonata.utl.ScoreOps;
 import sys.mat.IntRange;
 import tpf.dat.Tag;
 import tpf.eng.mod.ScoreModel;

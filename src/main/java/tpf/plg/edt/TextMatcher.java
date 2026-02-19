@@ -4,11 +4,11 @@ package tpf.plg.edt;
 import java.awt.Point;
 import java.util.NavigableMap;
 
-import eng.ScoreEntry;
-import eng.Voice;
-import eng.lyr.LyricString;
-import eng.lyr.LyricsFormatter;
-import eng.scr.Score;
+import ch.alpine.sonata.ScoreEntry;
+import ch.alpine.sonata.Voice;
+import ch.alpine.sonata.lyr.LyricString;
+import ch.alpine.sonata.lyr.LyricsFormatter;
+import ch.alpine.sonata.scr.Score;
 import sys.mat.IntRange;
 import tpf.dat.Tag;
 import tpf.eng.mod.ScoreModel;

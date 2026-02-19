@@ -12,7 +12,7 @@ import java.nio.charset.StandardCharsets;
 
 import javax.swing.ImageIcon;
 
-import eng.scr.Score;
+import ch.alpine.sonata.scr.Score;
 import tpf.cfg.GlobalSwitch;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;

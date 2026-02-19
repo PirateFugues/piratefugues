@@ -7,7 +7,7 @@ import ch.alpine.bridge.awt.WindowBounds;
 import ch.alpine.bridge.io.DeleteDirectory;
 import ch.alpine.bridge.io.ResourceLocator;
 import ch.alpine.tensor.ext.HomeDirectory;
-import tmp.Manager;
+import sys.dat.Manager;
 import tpf.ThePirateFugues;
 
 public enum LocalStatic {

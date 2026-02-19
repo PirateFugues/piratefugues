@@ -6,8 +6,8 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import eng.HeptatonicScale;
-import eng.Torrent;
+import ch.alpine.sonata.HeptatonicScale;
+import ch.alpine.sonata.Torrent;
 
 public class DiatonicVariations {
   final HeptatonicScale diatonicScale;

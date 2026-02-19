@@ -1,9 +1,9 @@
 // code by jph
 package tpf.prj;
 
-import eng.jnt.ScoreJoint;
-import eng.prj.bol.ScoreImages;
-import eng.prj.bol.TicksProjection;
+import ch.alpine.sonata.jnt.ScoreJoint;
+import ch.alpine.sonata.prj.bol.ScoreImages;
+import ch.alpine.sonata.prj.bol.TicksProjection;
 
 public abstract class JointProjection extends TicksProjection<Integer> {
   public abstract ScoreJoint project(ScoreImages scoreImages, int beg, int end);

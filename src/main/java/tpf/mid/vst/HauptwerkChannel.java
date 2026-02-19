@@ -16,9 +16,9 @@ import java.util.Map.Entry;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import eng.Dynamic;
+import ch.alpine.sonata.Dynamic;
 import sys.Filename;
-import tmp.Manager;
+import sys.dat.Manager;
 
 public class HauptwerkChannel {
   final int channel;

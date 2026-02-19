@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
-import eng.Clef;
+import ch.alpine.sonata.Clef;
 
 class ClefMenuTest {
   @Test

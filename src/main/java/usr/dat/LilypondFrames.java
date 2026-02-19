@@ -10,11 +10,11 @@ import java.util.Collections;
 import java.util.List;
 
 import ch.alpine.bridge.lang.SI;
+import ch.alpine.sonata.scr.Score;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.red.Min;
-import eng.scr.Score;
 import sys.io.DeleteDirectoryWrap;
 import sys.mat.IntRange;
 import tpf.cfg.LocalStatic;

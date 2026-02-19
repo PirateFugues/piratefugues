@@ -8,9 +8,9 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 
 import ch.alpine.bridge.io.HtmlUtf8;
-import eng.Voice;
-import eng.enc.api.ExportScoreFormat;
-import eng.scr.Score;
+import ch.alpine.sonata.Voice;
+import ch.alpine.sonata.enc.api.ExportScoreFormat;
+import ch.alpine.sonata.scr.Score;
 import sys.gui.ImageExport;
 import sys.mat.IntRange;
 import tpf.cfg.LocalStatic;

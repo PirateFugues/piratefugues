@@ -9,12 +9,12 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
-import eng.enc.Encoding;
-import eng.scr.Score;
+import ch.alpine.sonata.enc.Encoding;
+import ch.alpine.sonata.scr.Score;
 import sys.Filename;
+import sys.dat.Manager;
 import sys.gui.ConfirmDialog;
 import sys.io.DeleteDirectoryWrap;
-import tmp.Manager;
 import tpf.HcSvntDracones;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;

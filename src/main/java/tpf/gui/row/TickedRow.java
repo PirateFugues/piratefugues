@@ -30,9 +30,9 @@ import java.util.Set;
 
 import javax.swing.JViewport;
 
-import eng.Attributes;
-import eng.ScoreEntry;
-import eng.scr.Score;
+import ch.alpine.sonata.Attributes;
+import ch.alpine.sonata.ScoreEntry;
+import ch.alpine.sonata.scr.Score;
 import sys.gui.MouseUtil;
 import sys.mat.IntRange;
 import tpf.cfg.GlobalSwitch;

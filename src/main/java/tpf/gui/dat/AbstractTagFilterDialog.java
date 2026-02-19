@@ -21,7 +21,7 @@ import javax.swing.SwingConstants;
 import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.awt.WindowBounds;
-import tmp.Manager;
+import sys.dat.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;

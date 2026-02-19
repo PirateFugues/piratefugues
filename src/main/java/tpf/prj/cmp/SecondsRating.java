@@ -3,10 +3,10 @@ package tpf.prj.cmp;
 
 import java.util.List;
 
-import eng.ScoreArray;
-import eng.scr.Score;
-import eng.scr.Scores;
-import eng.utl.ScoreMerge;
+import ch.alpine.sonata.ScoreArray;
+import ch.alpine.sonata.scr.Score;
+import ch.alpine.sonata.scr.Scores;
+import ch.alpine.sonata.utl.ScoreMerge;
 import tpf.syn.Tower;
 import tpf.utl.lin.Bridge;
 import tpf.utl.lin.Bridges;

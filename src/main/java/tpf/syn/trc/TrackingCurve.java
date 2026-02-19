@@ -6,10 +6,10 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.RandomAccess;
 
+import ch.alpine.sonata.DodecatonicScale;
+import ch.alpine.sonata.KeySignature;
+import ch.alpine.sonata.Tone;
 import ch.alpine.tensor.ext.Lists;
-import eng.DodecatonicScale;
-import eng.KeySignature;
-import eng.Tone;
 
 /** absolute pitch mod12
  * 

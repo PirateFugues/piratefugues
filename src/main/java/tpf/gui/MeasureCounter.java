@@ -4,8 +4,8 @@ package tpf.gui;
 import java.util.Optional;
 
 import ch.alpine.bridge.lang.FriendlyFormat;
-import ch.alpine.tensor.RationalScalar;
-import eng.scr.Score;
+import ch.alpine.sonata.scr.Score;
+import ch.alpine.tensor.Rational;
 import sys.mat.IntRange;
 
 public class MeasureCounter {
@@ -51,12 +51,12 @@ public class MeasureCounter {
     StringBuilder stringBuilder = new StringBuilder();
     stringBuilder.append("measure " + mea);
     if (0 < sub)
-      stringBuilder.append(" at " + RationalScalar.of(sub, measure));
+      stringBuilder.append(" at " + Rational.of(sub, measure));
     return stringBuilder.toString();
   }
 
   public String textLocation(int ticks) {
-    return "m. " + FriendlyFormat.toHighSchoolString(RationalScalar.of(ticks, measure));
+    return "m. " + FriendlyFormat.toHighSchoolString(Rational.of(ticks, measure));
   }
 
   public String textInterval(IntRange ticksRange) {

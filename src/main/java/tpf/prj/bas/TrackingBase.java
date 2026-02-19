@@ -9,11 +9,11 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.TreeMap;
 
-import eng.ScoreArray;
-import eng.ScoreEntry;
-import eng.jnt.ScoreJoint;
-import eng.jnt.ScoreJoint1;
-import eng.prj.bol.ScoreImages;
+import ch.alpine.sonata.ScoreArray;
+import ch.alpine.sonata.ScoreEntry;
+import ch.alpine.sonata.jnt.ScoreJoint;
+import ch.alpine.sonata.jnt.ScoreJoint1;
+import ch.alpine.sonata.prj.bol.ScoreImages;
 import sys.mat.IntRange;
 import tpf.syn.trc.TrackingCurve;
 import tpf.syn.trc.TrackingUtils;

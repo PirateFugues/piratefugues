@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import eng.ScoreEntry;
+import ch.alpine.sonata.ScoreEntry;
 
 class IntrospectionTest {
   double asdf = 2.3;

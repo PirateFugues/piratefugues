@@ -3,8 +3,8 @@ package usr.pub.hoc;
 
 import java.io.File;
 
-import eng.enc.Encoding;
-import eng.scr.Score;
+import ch.alpine.sonata.enc.Encoding;
+import ch.alpine.sonata.scr.Score;
 import tpf.dat.Exports;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;

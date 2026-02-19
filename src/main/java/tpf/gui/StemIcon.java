@@ -8,8 +8,8 @@ import java.util.stream.Stream;
 
 import javax.swing.ImageIcon;
 
+import ch.alpine.sonata.Stem;
 import ch.alpine.tensor.ext.MergeIllegal;
-import eng.Stem;
 
 public enum StemIcon {
   ;

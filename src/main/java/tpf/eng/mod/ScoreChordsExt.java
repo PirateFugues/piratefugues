@@ -1,9 +1,9 @@
 package tpf.eng.mod;
 
-import eng.enc.utl.ScoreChords;
-import eng.jnt.ScoreJoint1;
-import eng.scr.Score;
-import eng.utl.ScoreNatur;
+import ch.alpine.sonata.enc.utl.ScoreChords;
+import ch.alpine.sonata.jnt.ScoreJoint1;
+import ch.alpine.sonata.scr.Score;
+import ch.alpine.sonata.utl.ScoreNatur;
 
 public enum ScoreChordsExt {
   ;

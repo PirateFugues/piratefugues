@@ -6,10 +6,10 @@ import java.util.List;
 import java.util.NavigableMap;
 import java.util.stream.Collectors;
 
-import eng.ScoreArray;
-import eng.hrm.ChordLookup;
-import eng.hrm.Theory;
-import eng.tri.Triad;
+import ch.alpine.sonata.ScoreArray;
+import ch.alpine.sonata.hrm.ChordLookup;
+import ch.alpine.sonata.hrm.Theory;
+import ch.alpine.sonata.tri.Triad;
 import tpf.prj.bas.Conditioner;
 import tpf.prj.bas.MomentumBase;
 import tpf.syn.Tower;

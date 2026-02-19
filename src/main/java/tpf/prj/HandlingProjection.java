@@ -4,12 +4,12 @@ package tpf.prj;
 import java.util.List;
 import java.util.Map.Entry;
 
-import eng.Joint;
-import eng.ScoreArray;
-import eng.jnt.ScoreJoint;
-import eng.jnt.ScoreJoint0;
-import eng.prj.bol.BooleanProjection;
-import eng.prj.bol.ScoreImages;
+import ch.alpine.sonata.Joint;
+import ch.alpine.sonata.ScoreArray;
+import ch.alpine.sonata.jnt.ScoreJoint;
+import ch.alpine.sonata.jnt.ScoreJoint0;
+import ch.alpine.sonata.prj.bol.BooleanProjection;
+import ch.alpine.sonata.prj.bol.ScoreImages;
 import sys.mat.IntRange;
 
 /** ensures that score can be played with two hands, each covering an interval of Joint.interval (usually 12)

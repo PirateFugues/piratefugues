@@ -6,11 +6,11 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 
-import eng.ScoreArray;
-import eng.Torrent;
-import eng.prj.bol.Projection;
-import eng.prj.bol.ProjectionAttributes;
-import eng.prj.bol.ScoreImages;
+import ch.alpine.sonata.ScoreArray;
+import ch.alpine.sonata.Torrent;
+import ch.alpine.sonata.prj.bol.Projection;
+import ch.alpine.sonata.prj.bol.ProjectionAttributes;
+import ch.alpine.sonata.prj.bol.ScoreImages;
 import sys.mat.IntRange;
 import tpf.eng.mod.ScoreModel;
 import tpf.prj.ContainsProjection;

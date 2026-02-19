@@ -1,7 +1,7 @@
 // code by jph
 package tpf.syn.sel;
 
-import eng.ScoreArray;
+import ch.alpine.sonata.ScoreArray;
 import tpf.syn.Tower;
 
 interface TowerSelector {

@@ -12,11 +12,11 @@ import java.util.Map.Entry;
 import java.util.NavigableSet;
 import java.util.Optional;
 
-import eng.KeySignature;
-import eng.Note;
-import eng.ScoreEntry;
-import eng.Torrent;
-import eng.scr.Score;
+import ch.alpine.sonata.KeySignature;
+import ch.alpine.sonata.Note;
+import ch.alpine.sonata.ScoreEntry;
+import ch.alpine.sonata.Torrent;
+import ch.alpine.sonata.scr.Score;
 import sys.gui.MouseUtil;
 import sys.mat.IntRange;
 import tpf.eng.mod.ScoreClipboard;

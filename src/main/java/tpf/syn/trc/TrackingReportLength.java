@@ -14,10 +14,10 @@ import java.util.TreeSet;
 import java.util.stream.Collectors;
 
 import ch.alpine.bridge.io.HtmlUtf8;
+import ch.alpine.sonata.DodecatonicScale;
+import ch.alpine.sonata.KeySignature;
+import ch.alpine.sonata.Tone;
 import ch.alpine.tensor.red.Tally;
-import eng.DodecatonicScale;
-import eng.KeySignature;
-import eng.Tone;
 import sys.dat.MapComparator;
 import tpf.gui.Colors;
 

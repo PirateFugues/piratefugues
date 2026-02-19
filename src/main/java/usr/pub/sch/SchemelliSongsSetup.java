@@ -7,11 +7,11 @@ import java.util.Map.Entry;
 import java.util.TreeMap;
 
 import ch.alpine.bridge.io.HtmlUtf8;
-import eng.Voice;
-import eng.enc.ScoreIO;
-import eng.lyr.LyricsFormatter;
-import eng.scr.Score;
-import mid.MidiInstrument;
+import ch.alpine.midkit.MidiInstrument;
+import ch.alpine.sonata.Voice;
+import ch.alpine.sonata.enc.ScoreIO;
+import ch.alpine.sonata.lyr.LyricsFormatter;
+import ch.alpine.sonata.scr.Score;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;

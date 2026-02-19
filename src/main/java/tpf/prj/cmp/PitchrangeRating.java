@@ -3,9 +3,9 @@ package tpf.prj.cmp;
 
 import java.util.List;
 
-import eng.Pitch;
-import eng.PitchRange;
-import eng.ScoreArray;
+import ch.alpine.sonata.Pitch;
+import ch.alpine.sonata.PitchRange;
+import ch.alpine.sonata.ScoreArray;
 import tpf.eng.mod.VoiceModel;
 import tpf.syn.Tower;
 

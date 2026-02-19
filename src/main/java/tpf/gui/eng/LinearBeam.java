@@ -6,8 +6,8 @@ import java.awt.geom.Path2D;
 import java.awt.geom.Point2D;
 import java.util.List;
 
-import eng.Note;
-import eng.Stem;
+import ch.alpine.sonata.Note;
+import ch.alpine.sonata.Stem;
 
 final class LinearBeam extends PrintedBeam {
   LinearBeam(AbstractRender abstractRender, RenderAttributes renderAttributes) {

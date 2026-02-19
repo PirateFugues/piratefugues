@@ -5,7 +5,7 @@ import java.util.function.Function;
 
 import javax.swing.ImageIcon;
 
-import eng.Scale;
+import ch.alpine.sonata.Scale;
 import tpf.gui.ComponentFactory;
 
 public enum Variation {

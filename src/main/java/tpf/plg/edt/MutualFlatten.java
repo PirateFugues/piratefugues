@@ -6,11 +6,11 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.function.Consumer;
 
-import eng.Attributes;
-import eng.Note;
-import eng.Torrent;
-import eng.Voice;
-import eng.scr.VoiceBuffer;
+import ch.alpine.sonata.Attributes;
+import ch.alpine.sonata.Note;
+import ch.alpine.sonata.Torrent;
+import ch.alpine.sonata.Voice;
+import ch.alpine.sonata.scr.VoiceBuffer;
 
 /** joins adjacent notes if they have the same {@link Attributes} */
 class MutualFlatten implements Consumer<Voice> {

@@ -7,8 +7,8 @@ import java.util.Map.Entry;
 import java.util.NavigableMap;
 import java.util.NavigableSet;
 
-import eng.Torrent;
-import eng.scr.Score;
+import ch.alpine.sonata.Torrent;
+import ch.alpine.sonata.scr.Score;
 import sys.mat.IntRange;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.row.TorrentRow;

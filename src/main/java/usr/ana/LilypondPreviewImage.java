@@ -3,8 +3,8 @@ package usr.ana;
 
 import java.io.File;
 
-import eng.enc.ly.LilypondParam;
-import eng.scr.Score;
+import ch.alpine.sonata.enc.ly.LilypondParam;
+import ch.alpine.sonata.scr.Score;
 import tpf.cfg.GlobalPtr;
 import tpf.cfg.LocalStatic;
 import tpf.utl.ext.Lilypond;

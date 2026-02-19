@@ -7,12 +7,12 @@ import java.util.EnumSet;
 import java.util.LinkedList;
 import java.util.List;
 
-import ch.alpine.tensor.RationalScalar;
+import ch.alpine.sonata.scr.Score;
+import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.sca.Ceiling;
 import ch.alpine.tensor.sca.Floor;
-import eng.scr.Score;
-import tmp.Manager;
+import sys.dat.Manager;
 import tpf.eng.mod.ScoreModel;
 import tpf.gui.win.AbstractFrame;
 import tpf.gui.win.WindowType;
@@ -56,7 +56,7 @@ public enum Offscreen {
     ScoreModel scoreModel = new ScoreModel(new Manager(), score, Condition.scoremodelDefault);
     int measure = score.measure();
     int measures = score.measures();
-    Scalar fraction = RationalScalar.of(measures, measuresPerLine);
+    Scalar fraction = Rational.of(measures, measuresPerLine);
     int f_total = Floor.intValueExact(fraction) * measuresPerLine;
     int c_total = Ceiling.intValueExact(fraction) * measuresPerLine;
     scoreModel.setBlank(c_total - f_total);

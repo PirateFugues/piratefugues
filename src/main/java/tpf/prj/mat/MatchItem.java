@@ -1,7 +1,7 @@
 // code by jph
 package tpf.prj.mat;
 
-import eng.ScoreEntry;
+import ch.alpine.sonata.ScoreEntry;
 import sys.mat.IntRange;
 import tpf.dat.Tag;
 

@@ -14,7 +14,7 @@ import javax.swing.JToggleButton;
 import javax.swing.SwingConstants;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
-import eng.prj.bol.ProjectionAttributes;
+import ch.alpine.sonata.prj.bol.ProjectionAttributes;
 import sys.mat.IntRange;
 import tpf.cfg.GlobalSwitch;
 import tpf.eng.mod.ScoreModel;

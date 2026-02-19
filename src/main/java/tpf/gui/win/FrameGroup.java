@@ -7,8 +7,8 @@ import java.util.List;
 import java.util.Map.Entry;
 import java.util.Optional;
 
-import eng.Note;
-import eng.Voice;
+import ch.alpine.sonata.Note;
+import ch.alpine.sonata.Voice;
 import sys.mat.IntRange;
 import tpf.eng.mod.TagModel;
 import tpf.eng.mod.VoiceModel;

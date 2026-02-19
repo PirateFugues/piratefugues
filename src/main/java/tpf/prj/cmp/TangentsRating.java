@@ -1,9 +1,9 @@
 // code by jph
 package tpf.prj.cmp;
 
-import eng.ScoreArray;
-import eng.Voice;
-import eng.scr.Score;
+import ch.alpine.sonata.ScoreArray;
+import ch.alpine.sonata.Voice;
+import ch.alpine.sonata.scr.Score;
 import tpf.eng.mod.ScoreModel;
 import tpf.syn.Tower;
 import tpf.syn.tan.TangentsBundle;

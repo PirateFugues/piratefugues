@@ -7,14 +7,14 @@ import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
 
-import eng.Alter;
-import eng.Dynamic;
-import eng.Ornament;
+import ch.alpine.sonata.Alter;
+import ch.alpine.sonata.Dynamic;
+import ch.alpine.sonata.Ornament;
 import sys.Filename;
+import sys.dat.Manager;
 import sys.gui.GlyphLayout2;
 import sys.mat.IntRange;
 import sys.svg.SvgFont;
-import tmp.Manager;
 import tpf.gui.eng.HeadType;
 
 public abstract class NotationFont extends SvgFont {

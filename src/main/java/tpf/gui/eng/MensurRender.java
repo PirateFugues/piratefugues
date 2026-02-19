@@ -7,9 +7,9 @@ import java.awt.geom.Path2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 
-import eng.KeySignature;
-import eng.Note;
-import eng.Stem;
+import ch.alpine.sonata.KeySignature;
+import ch.alpine.sonata.Note;
+import ch.alpine.sonata.Stem;
 
 class MensurRender extends CoreRender {
   static AffineTransform rotation = new AffineTransform();

@@ -1,7 +1,7 @@
 // code by jph
 package usr.dat.sum;
 
-import eng.scr.Score;
+import ch.alpine.sonata.scr.Score;
 import tpf.dat.Tag;
 import tpf.dat.sum.OverviewHtml;
 

@@ -4,7 +4,7 @@ package tpf.dat.sum;
 import java.io.File;
 
 import ch.alpine.bridge.io.HtmlUtf8;
-import eng.KeyMode;
+import ch.alpine.sonata.KeyMode;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.dat.cad.CadenceDatabase;

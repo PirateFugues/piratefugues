@@ -5,11 +5,11 @@ import java.util.Collection;
 import java.util.LinkedList;
 import java.util.stream.Stream;
 
+import ch.alpine.sonata.Note;
+import ch.alpine.sonata.Torrent;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
-import eng.Note;
-import eng.Torrent;
 
 /** Augmentation exists in Bach fugues, but occurs relative infrequently.
  * Since an augmented melody has a different number of ticks from the original,

@@ -4,7 +4,7 @@ package tpf.eng.mod;
 import java.util.Objects;
 import java.util.Set;
 
-import eng.scr.Score;
+import ch.alpine.sonata.scr.Score;
 import tpf.dat.Tag;
 import tpf.prj.bas.Condition;
 

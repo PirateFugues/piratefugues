@@ -3,15 +3,15 @@ package tpf.prj.bas;
 
 import java.util.Map.Entry;
 
-import ch.alpine.tensor.RationalScalar;
+import ch.alpine.sonata.Joint;
+import ch.alpine.sonata.ScoreEntry;
+import ch.alpine.sonata.jnt.ScoreJoint;
+import ch.alpine.sonata.prj.bol.ScoreImages;
+import ch.alpine.sonata.scr.Score;
+import ch.alpine.sonata.utl.Normalization;
+import ch.alpine.sonata.utl.ScoreOps;
+import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Scalar;
-import eng.Joint;
-import eng.ScoreEntry;
-import eng.jnt.ScoreJoint;
-import eng.prj.bol.ScoreImages;
-import eng.scr.Score;
-import eng.utl.Normalization;
-import eng.utl.ScoreOps;
 import sys.mat.IntRange;
 import tpf.dat.Tag;
 import tpf.prj.JointProjection;
@@ -48,7 +48,7 @@ public class JointMatcher extends ItemMatcher {
         // ---
         IntRange ticksRange = new IntRange(ante, post);
         int division = score.division.depthAt(ticks);
-        Scalar fraction = RationalScalar.of(score.division.modMeasure(entry.getKey()), score.measure());
+        Scalar fraction = Rational.of(score.division.modMeasure(entry.getKey()), score.measure());
         String string = "@" + division + " " + fraction + " " + ticks;
         reportMatch(ScoreEntry.ticksMark(ticks), string, ticksRange);
       }

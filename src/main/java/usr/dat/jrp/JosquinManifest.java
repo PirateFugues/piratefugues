@@ -4,8 +4,8 @@ package usr.dat.jrp;
 import java.io.File;
 import java.util.List;
 
-import eng.enc.ScoreIO;
-import eng.scr.Score;
+import ch.alpine.sonata.enc.ScoreIO;
+import ch.alpine.sonata.scr.Score;
 import sys.Filename;
 import tpf.dat.Musedata;
 

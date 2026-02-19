@@ -1,8 +1,8 @@
 // code by jph
 package tpf.gui.eng;
 
-import eng.scr.Score;
-import eng.tri.cho.ChordScoreEmit;
+import ch.alpine.sonata.scr.Score;
+import ch.alpine.sonata.tri.cho.ChordScoreEmit;
 import tpf.cfg.TpfLocal;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;

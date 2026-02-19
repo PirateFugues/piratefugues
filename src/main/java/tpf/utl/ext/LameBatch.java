@@ -8,7 +8,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
-import eng.scr.Score;
+import ch.alpine.sonata.scr.Score;
 import sys.OperatingSystem;
 import sys.ProcessManager;
 import sys.dat.CharsetGerman;

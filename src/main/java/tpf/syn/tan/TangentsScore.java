@@ -12,19 +12,19 @@ import java.util.Set;
 import java.util.SortedSet;
 import java.util.TreeSet;
 
-import ch.alpine.tensor.RationalScalar;
+import ch.alpine.sonata.Division;
+import ch.alpine.sonata.KeySignature;
+import ch.alpine.sonata.Note;
+import ch.alpine.sonata.ScaleTranspose;
+import ch.alpine.sonata.ScoreEntry;
+import ch.alpine.sonata.Torrent;
+import ch.alpine.sonata.Voice;
+import ch.alpine.sonata.scr.Score;
+import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.chq.IntegerQ;
-import eng.Division;
-import eng.KeySignature;
-import eng.Note;
-import eng.ScaleTranspose;
-import eng.ScoreEntry;
-import eng.Torrent;
-import eng.Voice;
-import eng.scr.Score;
 
 public class TangentsScore {
   /** reference */
@@ -78,10 +78,10 @@ public class TangentsScore {
             for (Entry<Integer, Note> next : navigableMap.entrySet()) {
               int ticks = next.getKey();
               int modus = score.division.modMeasure(ticks);
-              Scalar myModus = RationalScalar.of(modus * division.measure, score.measure());
+              Scalar myModus = Rational.of(modus * division.measure, score.measure());
               if (IntegerQ.of(myModus) && score.division.depthAt(ticks) == division.depthAt(Scalars.intValueExact(myModus))) {
                 Note note = next.getValue();
-                Scalar myDurat = RationalScalar.of(note.ticks() * division.measure, score.measure());
+                Scalar myDurat = Rational.of(note.ticks() * division.measure, score.measure());
                 if (IntegerQ.of(myDurat)) {
                   note = keySignature.diatonicScale().projectNote(note); // used to be myScore.myKeyS...
                   note.setTicks(Scalars.intValueExact(myDurat));

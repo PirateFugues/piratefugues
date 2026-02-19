@@ -4,11 +4,11 @@ package tpf.eng.mod;
 import java.util.Timer;
 import java.util.TimerTask;
 
-import eng.jnt.ScoreJoint;
-import eng.jnt.ScoreJoint1;
-import eng.mid.cmp.AudioConfiguration;
-import eng.seq.MidiSequence;
-import tmp.Manager;
+import ch.alpine.sonata.jnt.ScoreJoint;
+import ch.alpine.sonata.jnt.ScoreJoint1;
+import ch.alpine.sonata.mid.cmp.AudioConfiguration;
+import ch.alpine.sonata.seq.MidiSequence;
+import sys.dat.Manager;
 import tpf.cfg.TpfLocal;
 import tpf.eng.sub.AudioSubscriber;
 import tpf.eng.sub.SubscriberList;

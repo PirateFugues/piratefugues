@@ -5,8 +5,8 @@ import java.util.Collection;
 import java.util.LinkedList;
 import java.util.stream.Stream;
 
-import eng.KeyMode;
-import eng.scr.Score;
+import ch.alpine.sonata.KeyMode;
+import ch.alpine.sonata.scr.Score;
 
 public class TensionBundle {
   final Collection<TensionScore> collection = new LinkedList<>();

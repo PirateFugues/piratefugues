@@ -1,13 +1,13 @@
 // code by jph
 package tpf.syn.tan;
 
-import ch.alpine.tensor.RationalScalar;
+import ch.alpine.sonata.ScoreEntry;
+import ch.alpine.sonata.scr.Score;
+import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.chq.IntegerQ;
-import eng.ScoreEntry;
-import eng.scr.Score;
 import sys.mat.IntRange;
 import tpf.dat.Tag;
 import tpf.prj.mat.ItemMatcher;
@@ -22,7 +22,7 @@ public class TangentsMatcher extends ItemMatcher {
   @Override
   public void protected_visit(Tag tag, Score score) {
     Scalar fante = tangents.ticks_ante == null //
-        ? RationalScalar.ZERO
+        ? Rational.ZERO
         : tangents.ticks_ante.multiply(RealScalar.of(score.measure()));
     Scalar fpost = tangents.ticks_post.multiply(RealScalar.of(score.measure()));
     TangentsScore tangentsScore = new TangentsScore(score);

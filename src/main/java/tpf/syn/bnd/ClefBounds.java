@@ -1,7 +1,7 @@
 // code by jph
 package tpf.syn.bnd;
 
-import eng.PitchRange;
+import ch.alpine.sonata.PitchRange;
 import tpf.eng.mod.ScoreModel;
 
 public class ClefBounds extends PitchBounds {

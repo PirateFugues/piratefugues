@@ -1,7 +1,7 @@
 // code by jph
 package tpf.prj.cmp;
 
-import eng.ScoreArray;
+import ch.alpine.sonata.ScoreArray;
 import sys.mat.IntRange;
 import tpf.syn.Tower;
 

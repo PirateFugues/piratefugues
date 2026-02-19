@@ -5,11 +5,11 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.stream.Stream;
 
-import eng.Joint;
-import eng.Relation;
-import eng.jnt.ScoreJoint;
-import eng.jnt.ScoreJoint1;
-import eng.prj.bol.ScoreImages;
+import ch.alpine.sonata.Joint;
+import ch.alpine.sonata.Relation;
+import ch.alpine.sonata.jnt.ScoreJoint;
+import ch.alpine.sonata.jnt.ScoreJoint1;
+import ch.alpine.sonata.prj.bol.ScoreImages;
 import tpf.prj.JointProjection;
 
 public final class Order1DivBase extends DivisionBase {

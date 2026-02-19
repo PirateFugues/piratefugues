@@ -2,8 +2,8 @@ package tpf.gui;
 
 import org.junit.jupiter.api.Test;
 
-import eng.Ornament;
-import eng.Stem;
+import ch.alpine.sonata.Ornament;
+import ch.alpine.sonata.Stem;
 
 class OrnamentIconTest {
   @Test

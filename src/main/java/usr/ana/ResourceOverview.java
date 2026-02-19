@@ -10,12 +10,12 @@ import java.util.Set;
 import javax.swing.ImageIcon;
 
 import ch.alpine.bridge.lang.FriendlyFormat;
-import eng.Voice;
-import eng.enc.Encoding;
-import eng.enc.ScoreIO;
-import eng.enc.ly.LilypondParam;
-import eng.lyr.LyricsFormatter;
-import eng.scr.Score;
+import ch.alpine.sonata.Voice;
+import ch.alpine.sonata.enc.Encoding;
+import ch.alpine.sonata.enc.ScoreIO;
+import ch.alpine.sonata.enc.ly.LilypondParam;
+import ch.alpine.sonata.lyr.LyricsFormatter;
+import ch.alpine.sonata.scr.Score;
 import sys.mat.IntRange;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;

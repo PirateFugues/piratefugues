@@ -5,7 +5,7 @@ import javax.swing.ImageIcon;
 
 import org.junit.jupiter.api.Test;
 
-import eng.enc.Encoding;
+import ch.alpine.sonata.enc.Encoding;
 import tpf.gui.ComponentFactory;
 
 class EncodingTest {

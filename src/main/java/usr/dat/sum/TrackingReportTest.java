@@ -4,8 +4,8 @@ package usr.dat.sum;
 import java.util.Collection;
 import java.util.EnumSet;
 
-import eng.KeyMode;
-import eng.Natur;
+import ch.alpine.sonata.KeyMode;
+import ch.alpine.sonata.Natur;
 import tpf.cfg.GlobalSwitch;
 import tpf.dat.Musedata;
 import tpf.dat.can.Canon;

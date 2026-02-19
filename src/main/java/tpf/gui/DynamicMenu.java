@@ -5,7 +5,7 @@ import java.util.List;
 
 import javax.swing.ImageIcon;
 
-import eng.Dynamic;
+import ch.alpine.sonata.Dynamic;
 import sys.gui.EnumMenu;
 
 public abstract class DynamicMenu extends EnumMenu<Dynamic> {

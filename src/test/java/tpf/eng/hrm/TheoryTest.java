@@ -2,12 +2,12 @@ package tpf.eng.hrm;
 
 import org.junit.jupiter.api.Test;
 
-import eng.KeySignature;
-import eng.hrm.Theory;
-import eng.tri.Chord;
-import eng.tri.ChromaticAscii;
-import eng.tri.ChromaticFormat;
-import eng.tri.TriadFormat;
+import ch.alpine.sonata.KeySignature;
+import ch.alpine.sonata.hrm.Theory;
+import ch.alpine.sonata.tri.Chord;
+import ch.alpine.sonata.tri.ChromaticAscii;
+import ch.alpine.sonata.tri.ChromaticFormat;
+import ch.alpine.sonata.tri.TriadFormat;
 
 class TheoryTest {
   @Test

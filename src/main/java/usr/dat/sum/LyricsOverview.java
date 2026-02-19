@@ -8,9 +8,9 @@ import java.util.NavigableMap;
 import javax.swing.ImageIcon;
 
 import ch.alpine.bridge.lang.FriendlyFormat;
-import eng.Voice;
-import eng.lyr.LyricsFormatter;
-import eng.scr.Score;
+import ch.alpine.sonata.Voice;
+import ch.alpine.sonata.lyr.LyricsFormatter;
+import ch.alpine.sonata.scr.Score;
 import sys.mat.IntRange;
 import tpf.dat.MusedataIterator;
 import tpf.dat.Musedatas;

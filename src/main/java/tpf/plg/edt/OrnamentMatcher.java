@@ -4,11 +4,11 @@ package tpf.plg.edt;
 import java.util.Map.Entry;
 import java.util.Set;
 
-import eng.Note;
-import eng.Ornament;
-import eng.ScoreEntry;
-import eng.Voice;
-import eng.scr.Score;
+import ch.alpine.sonata.Note;
+import ch.alpine.sonata.Ornament;
+import ch.alpine.sonata.ScoreEntry;
+import ch.alpine.sonata.Voice;
+import ch.alpine.sonata.scr.Score;
 import sys.mat.IntRange;
 import tpf.dat.Tag;
 import tpf.prj.mat.ItemMatcher;

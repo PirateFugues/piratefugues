@@ -7,10 +7,10 @@ import java.util.TreeSet;
 
 import org.junit.jupiter.api.Test;
 
-import eng.KeySignature;
-import eng.Torrent;
-import eng.io.NativeNoteFormat;
-import eng.scr.Score;
+import ch.alpine.sonata.KeySignature;
+import ch.alpine.sonata.Torrent;
+import ch.alpine.sonata.io.NativeNoteFormat;
+import ch.alpine.sonata.scr.Score;
 
 class VariationsTest {
   @Test

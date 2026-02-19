@@ -10,8 +10,8 @@ import java.util.stream.Stream;
 
 import javax.swing.ImageIcon;
 
+import ch.alpine.sonata.Clef;
 import ch.alpine.tensor.ext.MergeIllegal;
-import eng.Clef;
 import sys.gui.EnumMenu;
 import tpf.eng.mod.ClefBoundsModel;
 

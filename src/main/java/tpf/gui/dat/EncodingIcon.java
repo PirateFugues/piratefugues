@@ -8,8 +8,8 @@ import java.util.stream.Stream;
 
 import javax.swing.ImageIcon;
 
+import ch.alpine.sonata.enc.Encoding;
 import ch.alpine.tensor.ext.MergeIllegal;
-import eng.enc.Encoding;
 import tpf.gui.ComponentFactory;
 
 public enum EncodingIcon {

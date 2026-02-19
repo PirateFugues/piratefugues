@@ -13,14 +13,14 @@ import java.awt.geom.Rectangle2D;
 import java.util.LinkedList;
 import java.util.List;
 
-import ch.alpine.tensor.RationalScalar;
+import ch.alpine.sonata.Clef;
+import ch.alpine.sonata.Dynamic;
+import ch.alpine.sonata.Note;
+import ch.alpine.sonata.Ornament;
+import ch.alpine.sonata.Stem;
+import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.num.Numerator;
-import eng.Clef;
-import eng.Dynamic;
-import eng.Note;
-import eng.Ornament;
-import eng.Stem;
 import sys.gui.GlyphLayout2;
 import tpf.gui.Colors;
 import tpf.gui.DynamicIcon;
@@ -54,7 +54,7 @@ public abstract class AbstractRender {
     Shape shape = protected_paintHead(graphics, renderAttributes);
     {
       int whole = quarter * 4;
-      Scalar fraction = RationalScalar.of(note.ticks(), whole);
+      Scalar fraction = Rational.of(note.ticks(), whole);
       double pfy = point.getY() + (1 - stem.signature() * 3) * ivory_unit;
       graphics.setColor(renderAttributes.colorDarker);
       int num = Numerator.intValueExact(fraction);

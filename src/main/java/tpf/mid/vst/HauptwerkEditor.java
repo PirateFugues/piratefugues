@@ -14,7 +14,7 @@ import javax.swing.JTextField;
 import javax.swing.JToggleButton;
 import javax.swing.JToolBar;
 
-import eng.mid.MidiLive;
+import ch.alpine.sonata.mid.MidiLive;
 import tpf.cfg.TpfLocal;
 import tpf.gui.ComponentFactory;
 

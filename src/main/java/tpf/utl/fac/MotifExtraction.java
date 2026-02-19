@@ -9,11 +9,11 @@ import java.util.Set;
 import java.util.SortedSet;
 import java.util.TreeSet;
 
-import eng.Torrent;
-import eng.Voice;
-import eng.enc.Analysis;
-import eng.scr.Repertoire;
-import eng.scr.Score;
+import ch.alpine.sonata.Torrent;
+import ch.alpine.sonata.Voice;
+import ch.alpine.sonata.enc.Analysis;
+import ch.alpine.sonata.scr.Repertoire;
+import ch.alpine.sonata.scr.Score;
 import sys.mat.IntRange;
 
 public class MotifExtraction {

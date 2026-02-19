@@ -12,9 +12,9 @@ import java.util.List;
 import java.util.NavigableMap;
 import java.util.TreeMap;
 
-import eng.Divisions;
-import eng.Note;
-import eng.Stem;
+import ch.alpine.sonata.Divisions;
+import ch.alpine.sonata.Note;
+import ch.alpine.sonata.Stem;
 import sys.mat.IntRange;
 
 public abstract class AbstractBeam {

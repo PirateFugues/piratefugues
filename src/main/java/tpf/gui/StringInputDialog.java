@@ -27,7 +27,7 @@ import javax.swing.WindowConstants;
 import ch.alpine.bridge.awt.ScreenRectangles;
 import ch.alpine.bridge.awt.WindowBounds;
 import sys.dat.CharsetGerman;
-import tmp.Manager;
+import sys.dat.Manager;
 import tpf.cfg.LocalStatic;
 
 // FIXME TPF location on screen does not work

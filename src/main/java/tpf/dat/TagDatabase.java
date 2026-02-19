@@ -6,9 +6,9 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
-import eng.enc.Encoding;
-import eng.scr.Score;
-import tmp.Manager;
+import ch.alpine.sonata.enc.Encoding;
+import ch.alpine.sonata.scr.Score;
+import sys.dat.Manager;
 import tpf.cfg.LocalStatic;
 
 public abstract class TagDatabase {

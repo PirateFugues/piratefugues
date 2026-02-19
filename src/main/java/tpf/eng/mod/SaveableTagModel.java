@@ -6,9 +6,9 @@ import java.util.Set;
 
 import javax.swing.JOptionPane;
 
-import eng.enc.Encoding;
-import eng.enc.ScoreIO;
-import eng.scr.Score;
+import ch.alpine.sonata.enc.Encoding;
+import ch.alpine.sonata.enc.ScoreIO;
+import ch.alpine.sonata.scr.Score;
 import tpf.dat.Tag;
 import tpf.prj.bas.Condition;
 

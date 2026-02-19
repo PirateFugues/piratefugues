@@ -10,8 +10,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import sys.Filename;
+import sys.dat.Manager;
 import sys.io.FileUtils;
-import tmp.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;

@@ -6,8 +6,8 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import ch.alpine.bridge.io.HtmlUtf8;
-import eng.Division;
-import eng.scr.Score;
+import ch.alpine.sonata.Division;
+import ch.alpine.sonata.scr.Score;
 import sys.DesktopHelper;
 import sys.Filename;
 import tpf.cfg.LocalStatic;

@@ -13,9 +13,9 @@ import java.util.TreeSet;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import eng.Note;
-import eng.Relation;
-import eng.Torrent;
+import ch.alpine.sonata.Note;
+import ch.alpine.sonata.Relation;
+import ch.alpine.sonata.Torrent;
 import sys.mat.IntRange;
 import tpf.plg.Plugin;
 

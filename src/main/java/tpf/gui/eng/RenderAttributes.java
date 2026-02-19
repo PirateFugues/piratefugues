@@ -5,13 +5,13 @@ import java.awt.Color;
 import java.awt.geom.Point2D;
 import java.awt.image.ImageObserver;
 
-import eng.Clef;
-import eng.Dynamic;
-import eng.KeySignature;
-import eng.Note;
-import eng.Ornament;
-import eng.Stem;
-import eng.Tone;
+import ch.alpine.sonata.Clef;
+import ch.alpine.sonata.Dynamic;
+import ch.alpine.sonata.KeySignature;
+import ch.alpine.sonata.Note;
+import ch.alpine.sonata.Ornament;
+import ch.alpine.sonata.Stem;
+import ch.alpine.sonata.Tone;
 import tpf.gui.Colors;
 
 public final class RenderAttributes {

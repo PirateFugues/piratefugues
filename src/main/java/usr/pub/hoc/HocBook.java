@@ -8,8 +8,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import eng.Voice;
-import eng.scr.Score;
+import ch.alpine.sonata.Voice;
+import ch.alpine.sonata.scr.Score;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
 import tpf.dat.Tag;

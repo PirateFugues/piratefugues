@@ -10,8 +10,8 @@ import java.util.TreeSet;
 import javax.swing.ImageIcon;
 
 import ch.alpine.bridge.io.HtmlUtf8;
-import ch.alpine.tensor.img.Hue;
-import eng.scr.Score;
+import ch.alpine.sonata.scr.Score;
+import ch.alpine.tensor.ext.Hue;
 import sys.mat.IntRange;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;

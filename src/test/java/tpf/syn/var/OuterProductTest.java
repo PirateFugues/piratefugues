@@ -5,7 +5,7 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
-import tmp.OuterProduct;
+import sys.dat.OuterProduct;
 
 class OuterProductTest {
   @Test

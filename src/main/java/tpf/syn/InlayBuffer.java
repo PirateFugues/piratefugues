@@ -10,8 +10,8 @@ import java.util.SortedSet;
 import java.util.TreeMap;
 import java.util.TreeSet;
 
-import eng.Attributes;
-import eng.Torrent;
+import ch.alpine.sonata.Attributes;
+import ch.alpine.sonata.Torrent;
 import sys.mat.IntRange;
 
 public class InlayBuffer implements Iterable<Torrent> {

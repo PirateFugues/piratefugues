@@ -10,12 +10,12 @@ import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Test;
 
-import eng.DiatoneAlter;
-import eng.HeptatonicScale;
-import eng.KeySignature;
-import eng.Natur;
-import eng.Naturs;
-import eng.QuintenZirkel;
+import ch.alpine.sonata.DiatoneAlter;
+import ch.alpine.sonata.HeptatonicScale;
+import ch.alpine.sonata.KeySignature;
+import ch.alpine.sonata.Natur;
+import ch.alpine.sonata.Naturs;
+import ch.alpine.sonata.QuintenZirkel;
 
 class KeySignatureTest {
   @Test

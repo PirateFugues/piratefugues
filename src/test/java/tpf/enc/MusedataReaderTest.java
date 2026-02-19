@@ -7,9 +7,9 @@ import java.io.File;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.sonata.enc.md.MusedataReader;
+import ch.alpine.sonata.scr.Score;
 import ch.alpine.tensor.ext.HomeDirectory;
-import eng.enc.md.MusedataReader;
-import eng.scr.Score;
 
 class MusedataReaderTest {
   @Test

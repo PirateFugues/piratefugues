@@ -3,11 +3,11 @@ package tpf.plg.key;
 
 import java.util.Map;
 
+import ch.alpine.sonata.Note;
+import ch.alpine.sonata.Tone;
+import ch.alpine.sonata.Torrent;
+import ch.alpine.sonata.Voice;
 import ch.alpine.tensor.red.Tally;
-import eng.Note;
-import eng.Tone;
-import eng.Torrent;
-import eng.Voice;
 
 class VoiceStatistics {
   final Map<Integer, Long> map;

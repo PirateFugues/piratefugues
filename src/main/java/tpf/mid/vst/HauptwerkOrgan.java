@@ -11,12 +11,12 @@ import java.util.stream.Stream;
 
 import javax.swing.ImageIcon;
 
-import eng.Dynamic;
-import eng.mid.MidiLive;
-import eng.tri.cho.BalancedChordScore;
-import eng.tri.cho.ChordScore;
+import ch.alpine.sonata.Dynamic;
+import ch.alpine.sonata.mid.MidiLive;
+import ch.alpine.sonata.tri.cho.BalancedChordScore;
+import ch.alpine.sonata.tri.cho.ChordScore;
 import sys.Filename;
-import tmp.Manager;
+import sys.dat.Manager;
 import tpf.cfg.TpfLocal;
 
 /** The Pedal division is used to play the bass parts and has the deepest sounds.

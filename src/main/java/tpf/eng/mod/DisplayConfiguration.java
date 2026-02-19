@@ -5,11 +5,11 @@ import java.awt.Color;
 import java.util.Deque;
 import java.util.concurrent.ConcurrentLinkedDeque;
 
-import ch.alpine.tensor.img.Hue;
-import eng.Attributes;
+import ch.alpine.sonata.Attributes;
+import ch.alpine.tensor.ext.Hue;
 import sys.col.HuePalette;
+import sys.dat.Manager;
 import sys.mat.IntRange;
-import tmp.Manager;
 import tpf.eng.sub.StringSubscriber;
 import tpf.eng.sub.SubscriberList;
 import tpf.gui.DesignTheme;

@@ -3,8 +3,8 @@ package tpf.gui.row;
 
 import java.util.Map.Entry;
 
-import eng.Torrent;
-import eng.Voice;
+import ch.alpine.sonata.Torrent;
+import ch.alpine.sonata.Voice;
 import sys.mat.IntRange;
 
 class TorrentDrag {

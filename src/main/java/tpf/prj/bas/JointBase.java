@@ -4,9 +4,9 @@ package tpf.prj.bas;
 import java.util.HashMap;
 import java.util.Map;
 
-import eng.Joint;
-import eng.jnt.ScoreJoint;
-import eng.prj.bol.ScoreImages;
+import ch.alpine.sonata.Joint;
+import ch.alpine.sonata.jnt.ScoreJoint;
+import ch.alpine.sonata.prj.bol.ScoreImages;
 import tpf.prj.JointProjection;
 
 public abstract class JointBase implements ProjectionBase {

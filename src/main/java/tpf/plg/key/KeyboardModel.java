@@ -9,11 +9,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import eng.Joint;
-import eng.Link;
-import eng.Relation;
-import eng.Tone;
-import eng.io.NativeNoteFormat;
+import ch.alpine.sonata.Joint;
+import ch.alpine.sonata.Link;
+import ch.alpine.sonata.Relation;
+import ch.alpine.sonata.Tone;
+import ch.alpine.sonata.io.NativeNoteFormat;
 import tpf.eng.sub.SubscriberList;
 
 /** shall not have an a priori pitch limitation */

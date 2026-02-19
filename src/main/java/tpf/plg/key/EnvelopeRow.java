@@ -10,8 +10,8 @@ import java.awt.event.MouseEvent;
 import java.awt.event.MouseWheelEvent;
 import java.util.Map.Entry;
 
-import eng.Ivory;
-import eng.PitchRange;
+import ch.alpine.sonata.Ivory;
+import ch.alpine.sonata.PitchRange;
 import sys.mat.IntRange;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.Colors;

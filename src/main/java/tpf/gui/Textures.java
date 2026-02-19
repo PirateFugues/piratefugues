@@ -18,8 +18,8 @@ import javax.swing.JPopupMenu;
 
 import ch.alpine.tensor.ext.ResourceData;
 import sys.Filename;
+import sys.dat.Manager;
 import sys.gui.ImageExport;
-import tmp.Manager;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.plg.AbstractPlugin;

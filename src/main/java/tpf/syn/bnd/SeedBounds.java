@@ -1,7 +1,7 @@
 // code by jph
 package tpf.syn.bnd;
 
-import eng.PitchRange;
+import ch.alpine.sonata.PitchRange;
 import tpf.syn.bld.Seed;
 import tpf.syn.bld.SeedSet;
 

@@ -24,12 +24,12 @@ import ch.alpine.bridge.awt.WindowClosed;
 import ch.alpine.bridge.io.FileBlock;
 import ch.alpine.bridge.ref.util.ReflectionMarkers;
 import ch.alpine.bridge.swing.LookAndFeels;
+import ch.alpine.sonata.enc.ly.LilypondFormat;
 import ch.alpine.tensor.ext.HomeDirectory;
-import eng.enc.ly.LilypondFormat;
 import sys.SpecialDate;
+import sys.dat.Manager;
 import sys.gui.StandardMenu;
 import sys.gui.WindowAncestor;
-import tmp.Manager;
 import tpf.cfg.GlobalPtr;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
@@ -78,7 +78,7 @@ public class ThePirateFugues {
     jFrame.setSize(new Dimension(getWidth(), 56 + 2));
     jButtonExit.addActionListener(actionEvent -> jFrame.dispose());
     WindowClosed.runs(jFrame, this::shutdown);
-    jFrame.setIconImage(ComponentFactory.getIcon("icon32/tpf" + (SpecialDate.isChristmas() ? "c" : "") + ".png").getImage());
+    jFrame.setIconImage(ComponentFactory.getIcon("icon32/tpf.png").getImage());
     // ---
     pirateLogo.addTo(jToolBar);
     jToolBar.addSeparator();

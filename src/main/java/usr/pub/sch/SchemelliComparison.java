@@ -3,7 +3,7 @@ package usr.pub.sch;
 import java.io.File;
 
 import ch.alpine.bridge.io.HtmlUtf8;
-import eng.scr.Score;
+import ch.alpine.sonata.scr.Score;
 import sys.DesktopHelper;
 import sys.mat.IntRange;
 import tpf.cfg.LocalStatic;

@@ -12,9 +12,9 @@ import java.util.Optional;
 import javax.swing.JOptionPane;
 import javax.swing.TransferHandler;
 
-import eng.enc.Encoding;
-import eng.enc.Encodings;
-import eng.scr.Score;
+import ch.alpine.sonata.enc.Encoding;
+import ch.alpine.sonata.enc.Encodings;
+import ch.alpine.sonata.scr.Score;
 import tpf.HcSvntDracones;
 import tpf.eng.mod.TagModel;
 import tpf.gui.dat.TagImportDialog;

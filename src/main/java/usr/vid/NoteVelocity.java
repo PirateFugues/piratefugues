@@ -3,7 +3,7 @@ package usr.vid;
 
 import java.awt.Color;
 
-import eng.Note;
+import ch.alpine.sonata.Note;
 
 class NoteVelocity {
   Note note;

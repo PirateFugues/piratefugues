@@ -8,7 +8,7 @@ import java.util.Map;
 
 import javax.swing.JToggleButton;
 
-import eng.KeyMode;
+import ch.alpine.sonata.KeyMode;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.sub.ConditionerSubscriber;
 import tpf.gui.row.AbstractRow;

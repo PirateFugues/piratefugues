@@ -13,8 +13,8 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-import eng.ScoreArray;
-import eng.ScoreEntry;
+import ch.alpine.sonata.ScoreArray;
+import ch.alpine.sonata.ScoreEntry;
 import sys.mat.IntRange;
 import tpf.prj.bas.Condition;
 import tpf.prj.bas.Conditioner;

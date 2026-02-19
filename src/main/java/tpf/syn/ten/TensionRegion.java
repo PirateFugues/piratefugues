@@ -9,18 +9,18 @@ import java.util.Map.Entry;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import eng.AlgebraicTick;
-import eng.Joint;
-import eng.Natur;
-import eng.hrm.Theory;
-import eng.jnt.ScoreJoint;
-import eng.jnt.ScoreJoint1;
-import eng.scr.Score;
-import eng.tri.Chord;
-import eng.tri.ChordTranslator;
-import eng.tri.IntrinsicFormat;
-import eng.tri.Triad;
-import eng.tri.TriadFormat;
+import ch.alpine.sonata.AlgebraicTick;
+import ch.alpine.sonata.Joint;
+import ch.alpine.sonata.Natur;
+import ch.alpine.sonata.hrm.Theory;
+import ch.alpine.sonata.jnt.ScoreJoint;
+import ch.alpine.sonata.jnt.ScoreJoint1;
+import ch.alpine.sonata.scr.Score;
+import ch.alpine.sonata.tri.Chord;
+import ch.alpine.sonata.tri.ChordTranslator;
+import ch.alpine.sonata.tri.IntrinsicFormat;
+import ch.alpine.sonata.tri.Triad;
+import ch.alpine.sonata.tri.TriadFormat;
 import tpf.dat.cad.CadenceStatic;
 
 public class TensionRegion {

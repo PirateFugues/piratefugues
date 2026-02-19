@@ -8,15 +8,15 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 
-import ch.alpine.sophus.crv.BezierMean;
-import ch.alpine.sophus.lie.rn.RnBiinvariantMean;
+import ch.alpine.sonata.Note;
+import ch.alpine.sonata.Stem;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Subdivide;
 import ch.alpine.tensor.api.ScalarTensorFunction;
 import ch.alpine.tensor.io.Primitives;
-import eng.Note;
-import eng.Stem;
+import ch.alpine.tensor.itp.BezierFunction;
+import ch.alpine.tensor.itp.LinearBinaryAverage;
 
 final class BezierBeam extends PrintedBeam {
   /** 3 levels of subdivision mean original domain points are spaced by 8 */
@@ -97,8 +97,8 @@ final class BezierBeam extends PrintedBeam {
    * @param samples
    * @return */
   public static List<Double> curve(List<Double> list, int samples) {
-    ScalarTensorFunction scalarTensorFunction = BezierMean.of(RnBiinvariantMean.INSTANCE, Tensors.vector(list));
-    Tensor tensor = Subdivide.of(0.0, 1.0, samples).map(scalarTensorFunction);
+    ScalarTensorFunction scalarTensorFunction = new BezierFunction(LinearBinaryAverage.INSTANCE, Tensors.vector(list));
+    Tensor tensor = Subdivide.of(0.0, 1.0, samples).maps(scalarTensorFunction);
     return Primitives.toListDouble(tensor);
   }
 

@@ -11,9 +11,9 @@ import java.util.Set;
 
 import javax.swing.JComponent;
 
-import eng.KeyMode;
-import eng.hrm.Theory;
-import eng.tri.Triad;
+import ch.alpine.sonata.KeyMode;
+import ch.alpine.sonata.hrm.Theory;
+import ch.alpine.sonata.tri.Triad;
 import tpf.dat.cad.CadenceSheaf;
 import tpf.dat.cad.CadenceStatic;
 import tpf.eng.mod.ScoreModel;

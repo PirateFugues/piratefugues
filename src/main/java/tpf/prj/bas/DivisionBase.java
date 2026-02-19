@@ -8,8 +8,8 @@ import java.util.NavigableMap;
 import java.util.TreeMap;
 import java.util.stream.Stream;
 
-import eng.Joint;
-import eng.jnt.JointDecomposition;
+import ch.alpine.sonata.Joint;
+import ch.alpine.sonata.jnt.JointDecomposition;
 import sys.dat.TwoLists;
 import sys.mat.IntRange;
 

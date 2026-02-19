@@ -5,7 +5,7 @@ import java.awt.Graphics2D;
 import java.awt.geom.Path2D;
 import java.awt.geom.Point2D;
 
-import eng.Stem;
+import ch.alpine.sonata.Stem;
 
 abstract class CoreRender extends AbstractRender {
   private static Path2D getFlagPath(int unit, double cix, double ciy) {

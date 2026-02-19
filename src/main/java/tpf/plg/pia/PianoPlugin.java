@@ -10,7 +10,7 @@ import javax.swing.JToggleButton;
 import javax.swing.JToolBar;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
-import eng.Clef;
+import ch.alpine.sonata.Clef;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.sub.StackSubscriber;
 import tpf.gui.ComponentFactory;

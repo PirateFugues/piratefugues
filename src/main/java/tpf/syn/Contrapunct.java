@@ -4,8 +4,8 @@ package tpf.syn;
 import java.util.ArrayList;
 import java.util.List;
 
-import eng.Attributes;
-import eng.Torrent;
+import ch.alpine.sonata.Attributes;
+import ch.alpine.sonata.Torrent;
 import sys.mat.IntRange;
 
 public class Contrapunct {

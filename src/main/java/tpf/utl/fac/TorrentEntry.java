@@ -1,8 +1,8 @@
 // code by jph
 package tpf.utl.fac;
 
-import eng.ScoreEntry;
-import eng.Torrent;
+import ch.alpine.sonata.ScoreEntry;
+import ch.alpine.sonata.Torrent;
 
 public class TorrentEntry extends ScoreEntry {
   final Torrent torrent;

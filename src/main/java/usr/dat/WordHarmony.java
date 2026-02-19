@@ -4,7 +4,7 @@ package usr.dat;
 import java.io.File;
 
 import ch.alpine.bridge.io.HtmlUtf8;
-import eng.scr.Score;
+import ch.alpine.sonata.scr.Score;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Tag;

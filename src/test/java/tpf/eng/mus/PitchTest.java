@@ -7,8 +7,8 @@ import java.io.IOException;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.sonata.Pitch;
 import ch.alpine.tensor.ext.Serialization;
-import eng.Pitch;
 
 class PitchTest {
   @Test

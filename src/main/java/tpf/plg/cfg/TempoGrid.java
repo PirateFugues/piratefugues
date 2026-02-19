@@ -6,8 +6,8 @@ import java.util.stream.IntStream;
 import javax.swing.JPanel;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
+import ch.alpine.sonata.scr.Score;
 import ch.alpine.tensor.Scalar;
-import eng.scr.Score;
 import tpf.dat.Tag;
 import tpf.eng.mod.AdvAudioModel;
 import tpf.eng.mod.ScoreModel;

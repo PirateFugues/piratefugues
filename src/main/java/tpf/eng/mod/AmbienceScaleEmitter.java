@@ -4,10 +4,10 @@ package tpf.eng.mod;
 import java.util.HashSet;
 import java.util.Set;
 
-import eng.DiatoneAlter;
-import eng.Scale;
-import eng.Tone;
-import eng.hrm.ScaleEmitter;
+import ch.alpine.sonata.DiatoneAlter;
+import ch.alpine.sonata.Scale;
+import ch.alpine.sonata.Tone;
+import ch.alpine.sonata.hrm.ScaleEmitter;
 
 /** for match: demands 1 musthave at all times and tolerates any covering */
 public class AmbienceScaleEmitter extends ScaleEmitter {

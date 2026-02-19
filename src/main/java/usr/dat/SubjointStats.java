@@ -5,9 +5,9 @@ import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
 
-import eng.Joint;
-import eng.KeyMode;
-import eng.Natur;
+import ch.alpine.sonata.Joint;
+import ch.alpine.sonata.KeyMode;
+import ch.alpine.sonata.Natur;
 import sys.mat.IntRange;
 import tpf.dat.can.Canon;
 import tpf.prj.bas.Conditioner;

@@ -14,7 +14,7 @@ import java.util.NavigableMap;
 import java.util.Set;
 import java.util.TreeMap;
 
-import eng.scr.Score;
+import ch.alpine.sonata.scr.Score;
 import sys.dat.BivariateMap;
 import sys.dat.MapComparator;
 

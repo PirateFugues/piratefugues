@@ -5,11 +5,11 @@ import java.util.HashSet;
 import java.util.Map.Entry;
 import java.util.Set;
 
-import eng.Joint;
-import eng.ScoreArray;
-import eng.jnt.ScoreJoint;
-import eng.prj.bol.ScoreImages;
-import eng.scr.Score;
+import ch.alpine.sonata.Joint;
+import ch.alpine.sonata.ScoreArray;
+import ch.alpine.sonata.jnt.ScoreJoint;
+import ch.alpine.sonata.prj.bol.ScoreImages;
+import ch.alpine.sonata.scr.Score;
 import tpf.prj.JointProjection;
 import tpf.prj.bas.Condition;
 import tpf.syn.Tower;

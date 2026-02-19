@@ -3,8 +3,8 @@ package tpf.syn.bld;
 
 import java.util.List;
 
-import eng.ScoreArray;
-import eng.scr.Score;
+import ch.alpine.sonata.ScoreArray;
+import ch.alpine.sonata.scr.Score;
 import tpf.eng.mod.ScoreModel;
 import tpf.syn.InlayBuffer;
 

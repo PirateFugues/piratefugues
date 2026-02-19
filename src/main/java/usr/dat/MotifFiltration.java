@@ -9,11 +9,11 @@ import java.util.List;
 import java.util.Map.Entry;
 import java.util.Set;
 
-import eng.Torrent;
-import eng.Voice;
-import eng.enc.Encoding;
-import eng.enc.ScoreIO;
-import eng.scr.Score;
+import ch.alpine.sonata.Torrent;
+import ch.alpine.sonata.Voice;
+import ch.alpine.sonata.enc.Encoding;
+import ch.alpine.sonata.enc.ScoreIO;
+import ch.alpine.sonata.scr.Score;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;

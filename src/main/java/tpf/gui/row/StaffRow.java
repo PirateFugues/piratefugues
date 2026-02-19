@@ -14,12 +14,12 @@ import java.util.Set;
 
 import javax.swing.ImageIcon;
 
-import eng.Clef;
-import eng.Ivory;
-import eng.Link;
-import eng.Relation;
-import eng.Tone;
-import eng.scr.Score;
+import ch.alpine.sonata.Clef;
+import ch.alpine.sonata.Ivory;
+import ch.alpine.sonata.Link;
+import ch.alpine.sonata.Relation;
+import ch.alpine.sonata.Tone;
+import ch.alpine.sonata.scr.Score;
 import sys.mat.IntRange;
 import tpf.cfg.GlobalSwitch;
 import tpf.eng.mod.VoiceModel;

@@ -4,9 +4,9 @@ package tpf.eng.mod;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArraySet;
 
-import eng.Relation;
-import eng.mid.MidiLive;
-import mid.Midi;
+import ch.alpine.midkit.Midi;
+import ch.alpine.sonata.Relation;
+import ch.alpine.sonata.mid.MidiLive;
 import tpf.cfg.TpfLocal;
 
 public class PlaybackModel {

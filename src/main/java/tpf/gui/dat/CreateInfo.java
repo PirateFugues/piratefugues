@@ -7,10 +7,10 @@ import java.util.Date;
 import java.util.Locale;
 
 import ch.alpine.bridge.lang.FriendlyFormat;
-import eng.enc.Encoding;
-import eng.enc.ScoreIO;
-import eng.scr.Score;
-import eng.scr.Scores;
+import ch.alpine.sonata.enc.Encoding;
+import ch.alpine.sonata.enc.ScoreIO;
+import ch.alpine.sonata.scr.Score;
+import ch.alpine.sonata.scr.Scores;
 import tpf.dat.Musedata;
 import tpf.dat.Tag;
 

@@ -6,11 +6,11 @@ import java.io.File;
 import javax.swing.JOptionPane;
 
 import ch.alpine.bridge.lang.FriendlyFormat;
-import eng.enc.Encoding;
-import eng.enc.Encodings;
-import eng.enc.ScoreIO;
-import eng.scr.Score;
-import eng.seq.MidiListings;
+import ch.alpine.sonata.enc.Encoding;
+import ch.alpine.sonata.enc.Encodings;
+import ch.alpine.sonata.enc.ScoreIO;
+import ch.alpine.sonata.scr.Score;
+import ch.alpine.sonata.seq.MidiListings;
 import sys.Filename;
 import tpf.dat.Tag;
 

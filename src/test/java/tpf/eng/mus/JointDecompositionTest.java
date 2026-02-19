@@ -6,9 +6,9 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
-import eng.Joint;
-import eng.Relation;
-import eng.jnt.JointDecomposition;
+import ch.alpine.sonata.Joint;
+import ch.alpine.sonata.Relation;
+import ch.alpine.sonata.jnt.JointDecomposition;
 
 class JointDecompositionTest {
   @Test

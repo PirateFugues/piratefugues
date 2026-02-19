@@ -22,8 +22,8 @@ import javax.swing.event.MenuEvent;
 import javax.swing.event.MenuListener;
 
 import ch.alpine.bridge.lang.SI;
-import eng.KeyMode;
-import eng.scr.Score;
+import ch.alpine.sonata.KeyMode;
+import ch.alpine.sonata.scr.Score;
 import sys.gui.StandardMenu;
 import tpf.cfg.GlobalSwitch;
 import tpf.dat.Composer;

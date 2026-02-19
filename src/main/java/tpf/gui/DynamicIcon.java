@@ -9,8 +9,8 @@ import java.util.stream.Stream;
 
 import javax.swing.ImageIcon;
 
+import ch.alpine.sonata.Dynamic;
 import ch.alpine.tensor.ext.MergeIllegal;
-import eng.Dynamic;
 import sys.col.ImageConvert;
 
 public class DynamicIcon {

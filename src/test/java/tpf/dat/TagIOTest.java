@@ -7,10 +7,10 @@ import java.io.File;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-import eng.enc.Encoding;
-import eng.enc.ScoreIO;
-import eng.enc.ly.LilypondParam;
-import eng.scr.Score;
+import ch.alpine.sonata.enc.Encoding;
+import ch.alpine.sonata.enc.ScoreIO;
+import ch.alpine.sonata.enc.ly.LilypondParam;
+import ch.alpine.sonata.scr.Score;
 
 class TagIOTest {
   @Test

@@ -11,10 +11,10 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import eng.ScoreArray;
-import eng.hrm.ChordLookup;
-import eng.hrm.Theory;
-import eng.tri.Triad;
+import ch.alpine.sonata.ScoreArray;
+import ch.alpine.sonata.hrm.ChordLookup;
+import ch.alpine.sonata.hrm.Theory;
+import ch.alpine.sonata.tri.Triad;
 import tpf.dat.cad.CadenceResultSet;
 import tpf.eng.sub.TowerSubscriber;
 import tpf.gui.ComponentFactory;

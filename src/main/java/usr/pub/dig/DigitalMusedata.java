@@ -15,10 +15,10 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import ch.alpine.bridge.io.HtmlUtf8;
-import eng.enc.Encoding;
-import eng.enc.ScoreIO;
-import eng.enc.ly.LilypondParam;
-import eng.scr.Score;
+import ch.alpine.sonata.enc.Encoding;
+import ch.alpine.sonata.enc.ScoreIO;
+import ch.alpine.sonata.enc.ly.LilypondParam;
+import ch.alpine.sonata.scr.Score;
 import sys.dat.CharsetGerman;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;

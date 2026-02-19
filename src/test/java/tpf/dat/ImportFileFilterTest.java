@@ -6,10 +6,10 @@ import java.util.EnumMap;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.sonata.enc.Encoding;
+import ch.alpine.sonata.enc.Encodings;
+import ch.alpine.sonata.enc.ImportFileFilter;
 import ch.alpine.tensor.ext.HomeDirectory;
-import eng.enc.Encoding;
-import eng.enc.Encodings;
-import eng.enc.ImportFileFilter;
 
 class ImportFileFilterTest {
   private static final EnumMap<Encoding, Integer> MAP = new EnumMap<>(Encoding.class);

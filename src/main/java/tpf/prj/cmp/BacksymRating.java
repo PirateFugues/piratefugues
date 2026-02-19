@@ -5,13 +5,13 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map.Entry;
 
-import eng.Joint;
-import eng.Link;
-import eng.PitchFlow;
-import eng.Relation;
-import eng.ScoreArray;
-import eng.jnt.ScoreJoint;
-import eng.jnt.ScoreJoint1;
+import ch.alpine.sonata.Joint;
+import ch.alpine.sonata.Link;
+import ch.alpine.sonata.PitchFlow;
+import ch.alpine.sonata.Relation;
+import ch.alpine.sonata.ScoreArray;
+import ch.alpine.sonata.jnt.ScoreJoint;
+import ch.alpine.sonata.jnt.ScoreJoint1;
 import tpf.syn.Tower;
 
 /** counts similar rhythmic patterns as well as interval jumps

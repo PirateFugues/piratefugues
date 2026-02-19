@@ -5,8 +5,8 @@ import java.io.Serializable;
 import java.util.EnumMap;
 import java.util.Map;
 
-import eng.KeyMode;
-import eng.scr.Score;
+import ch.alpine.sonata.KeyMode;
+import ch.alpine.sonata.scr.Score;
 
 public class CadenceDatabase implements Serializable {
   /** complete map of {@link KeyMode}s */

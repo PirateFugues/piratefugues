@@ -6,7 +6,7 @@ import java.awt.Graphics2D;
 import java.awt.event.MouseEvent;
 import java.util.Optional;
 
-import eng.Torrent;
+import ch.alpine.sonata.Torrent;
 import sys.gui.MouseUtil;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.Colors;

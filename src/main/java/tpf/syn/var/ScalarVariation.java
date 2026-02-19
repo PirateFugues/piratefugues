@@ -1,7 +1,7 @@
 // code by jph
 package tpf.syn.var;
 
-import eng.Scale;
+import ch.alpine.sonata.Scale;
 
 abstract class ScalarVariation implements AbstractVariation {
   final Scale scale;

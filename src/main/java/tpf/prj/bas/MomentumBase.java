@@ -6,10 +6,10 @@ import java.util.List;
 import java.util.NavigableMap;
 import java.util.TreeMap;
 
-import eng.hrm.ChordLookup;
-import eng.hrm.Theory;
-import eng.prj.bol.ScoreImages;
-import eng.tri.Triad;
+import ch.alpine.sonata.hrm.ChordLookup;
+import ch.alpine.sonata.hrm.Theory;
+import ch.alpine.sonata.prj.bol.ScoreImages;
+import ch.alpine.sonata.tri.Triad;
 import sys.mat.IntRange;
 import tpf.syn.mnt.Momentum;
 

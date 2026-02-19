@@ -13,10 +13,10 @@ import java.util.Set;
 import java.util.stream.Stream;
 
 import ch.alpine.bridge.io.HtmlUtf8;
-import eng.Joint;
-import eng.KeyMode;
-import eng.Natur;
-import eng.Relation;
+import ch.alpine.sonata.Joint;
+import ch.alpine.sonata.KeyMode;
+import ch.alpine.sonata.Natur;
+import ch.alpine.sonata.Relation;
 import sys.mat.IntRange;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;

@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-import eng.scr.Score;
+import ch.alpine.sonata.scr.Score;
 import tpf.cfg.LocalStatic;
 import tpf.cfg.TpfLocal;
 import tpf.dat.MusedataIterator;

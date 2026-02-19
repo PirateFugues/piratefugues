@@ -10,16 +10,16 @@ import java.util.NavigableMap;
 import java.util.TreeMap;
 
 import ch.alpine.bridge.lang.SI;
+import ch.alpine.sonata.Note;
+import ch.alpine.sonata.ScoreArray;
+import ch.alpine.sonata.Torrent;
+import ch.alpine.sonata.Voice;
+import ch.alpine.sonata.enc.Encoding;
+import ch.alpine.sonata.enc.ScoreIO;
+import ch.alpine.sonata.scr.Score;
+import ch.alpine.sonata.utl.ScoreMerge;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.ext.Lists;
-import eng.Note;
-import eng.ScoreArray;
-import eng.Torrent;
-import eng.Voice;
-import eng.enc.Encoding;
-import eng.enc.ScoreIO;
-import eng.scr.Score;
-import eng.utl.ScoreMerge;
 import sys.mat.IntRange;
 
 /** arrangement for my friend Mathias Mueller, according to his idea

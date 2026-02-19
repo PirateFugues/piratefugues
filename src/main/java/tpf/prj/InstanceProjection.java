@@ -1,12 +1,12 @@
 // code by jph
 package tpf.prj;
 
-import eng.Natur;
-import eng.hrm.Theory;
-import eng.prj.bol.BooleanProjection;
-import eng.prj.bol.ScoreImages;
-import eng.tri.Chord;
-import eng.tri.Triad;
+import ch.alpine.sonata.Natur;
+import ch.alpine.sonata.hrm.Theory;
+import ch.alpine.sonata.prj.bol.BooleanProjection;
+import ch.alpine.sonata.prj.bol.ScoreImages;
+import ch.alpine.sonata.tri.Chord;
+import ch.alpine.sonata.tri.Triad;
 import sys.mat.IntRange;
 
 /** evaluates if all pitches are in score.chord coverage */

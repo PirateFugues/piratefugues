@@ -6,8 +6,8 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 
-import eng.PitchRange;
-import tmp.Manager;
+import ch.alpine.sonata.PitchRange;
+import sys.dat.Manager;
 import tpf.eng.mod.ScoreModel;
 import tpf.prj.bas.Condition;
 import tpf.syn.bnd.PitchBounds;

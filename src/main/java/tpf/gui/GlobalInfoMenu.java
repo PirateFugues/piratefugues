@@ -16,13 +16,13 @@ import javax.swing.SwingConstants;
 
 import ch.alpine.bridge.ref.FieldsEditorParam;
 import ch.alpine.bridge.ref.util.DialogFieldsEditor;
+import ch.alpine.sonata.enc.ly.LilypondPdfFormat;
+import ch.alpine.sonata.enc.ly.LilypondPngFormat;
 import ch.alpine.tensor.ext.FileNameJoin;
-import eng.enc.ly.LilypondPdfFormat;
-import eng.enc.ly.LilypondPngFormat;
 import sys.DesktopHelper;
+import sys.dat.Manager;
+import sys.dat.ManagerOp;
 import sys.gui.StandardMenu;
-import tmp.Manager;
-import tmp.ManagerOp;
 import tpf.ThePirateFugues;
 import tpf.cfg.GlobalPtr;
 import tpf.cfg.GlobalSwitch;

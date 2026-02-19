@@ -8,8 +8,8 @@ import java.util.List;
 import java.util.NavigableSet;
 import java.util.TreeSet;
 
-import eng.Relation;
-import eng.ScoreArray;
+import ch.alpine.sonata.Relation;
+import ch.alpine.sonata.ScoreArray;
 import sys.mat.IntRange;
 
 public class PitchOptions {

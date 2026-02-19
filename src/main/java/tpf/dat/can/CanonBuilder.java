@@ -3,7 +3,7 @@ package tpf.dat.can;
 
 import java.util.stream.Stream;
 
-import eng.enc.Encoding;
+import ch.alpine.sonata.enc.Encoding;
 import tpf.cfg.TpfLocal;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;

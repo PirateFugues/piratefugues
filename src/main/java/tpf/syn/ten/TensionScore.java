@@ -13,19 +13,19 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.stream.Stream;
 
+import ch.alpine.sonata.AlgebraicTick;
+import ch.alpine.sonata.Division;
+import ch.alpine.sonata.enc.utl.ChordCoverage;
+import ch.alpine.sonata.enc.utl.CoverageBundle;
+import ch.alpine.sonata.enc.utl.ScoreChords;
+import ch.alpine.sonata.hrm.Theory;
+import ch.alpine.sonata.scr.Score;
+import ch.alpine.sonata.tri.SheafFormat;
+import ch.alpine.sonata.tri.TriadFormat;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.chq.IntegerQ;
-import eng.AlgebraicTick;
-import eng.Division;
-import eng.enc.utl.ChordCoverage;
-import eng.enc.utl.CoverageBundle;
-import eng.enc.utl.ScoreChords;
-import eng.hrm.Theory;
-import eng.scr.Score;
-import eng.tri.SheafFormat;
-import eng.tri.TriadFormat;
 import tpf.eng.mod.ScoreChordsExt;
 
 public class TensionScore {

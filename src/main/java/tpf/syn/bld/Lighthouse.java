@@ -3,7 +3,7 @@ package tpf.syn.bld;
 
 import java.util.Set;
 
-import eng.ScoreArray;
+import ch.alpine.sonata.ScoreArray;
 import tpf.syn.Tower;
 
 /** lightweight Tower */

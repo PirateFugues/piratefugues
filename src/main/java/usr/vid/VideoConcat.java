@@ -5,8 +5,8 @@ import java.io.File;
 import java.util.LinkedList;
 import java.util.List;
 
-import eng.enc.ScoreIO;
-import eng.scr.Score;
+import ch.alpine.sonata.enc.ScoreIO;
+import ch.alpine.sonata.scr.Score;
 import sys.io.FileUtils;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;

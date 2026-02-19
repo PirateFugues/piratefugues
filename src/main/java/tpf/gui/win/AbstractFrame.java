@@ -33,7 +33,7 @@ import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.awt.ScreenRectangles;
 import ch.alpine.bridge.awt.WindowBounds;
-import tmp.Manager;
+import sys.dat.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.TagModel;

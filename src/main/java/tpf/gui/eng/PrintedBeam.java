@@ -10,8 +10,8 @@ import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.util.List;
 
-import eng.Note;
-import eng.Stem;
+import ch.alpine.sonata.Note;
+import ch.alpine.sonata.Stem;
 import tpf.cfg.GlobalSwitch;
 
 abstract class PrintedBeam extends AbstractBeam {

@@ -1,8 +1,8 @@
 // code by jph
 package tpf.syn.ten;
 
-import eng.ScoreEntry;
-import eng.scr.Score;
+import ch.alpine.sonata.ScoreEntry;
+import ch.alpine.sonata.scr.Score;
 import tpf.dat.Tag;
 import tpf.prj.mat.ItemMatcher;
 

@@ -1,8 +1,8 @@
 // code by jph
 package usr.dat;
 
-import eng.enc.ScoreIO;
-import eng.scr.Score;
+import ch.alpine.sonata.enc.ScoreIO;
+import ch.alpine.sonata.scr.Score;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;
 

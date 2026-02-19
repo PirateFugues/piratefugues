@@ -22,7 +22,7 @@ import javax.swing.JPanel;
 import javax.swing.JToggleButton;
 import javax.swing.SwingConstants;
 
-import eng.ScoreArray;
+import ch.alpine.sonata.ScoreArray;
 import sys.mat.IntRange;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.sub.SelectorSubscriber;

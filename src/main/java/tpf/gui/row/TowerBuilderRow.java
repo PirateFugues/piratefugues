@@ -9,7 +9,7 @@ import java.awt.event.MouseEvent;
 import java.awt.geom.Rectangle2D;
 import java.util.SortedSet;
 
-import eng.prj.bol.BooleanProjection;
+import ch.alpine.sonata.prj.bol.BooleanProjection;
 import sys.mat.IntRange;
 import tpf.gui.Colors;
 import tpf.gui.eng.RenderAttributes;

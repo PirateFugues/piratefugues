@@ -7,11 +7,11 @@ import javax.sound.midi.MidiDevice;
 import javax.sound.midi.MidiDevice.Info;
 import javax.sound.midi.MidiSystem;
 
-import mid.MidiDevices;
-import mid.put.DirectMidiPut;
-import mid.put.EmptyMidiPut;
-import mid.put.MidiPut;
-import mid.put.MidiPutPredicate;
+import ch.alpine.midkit.MidiDevices;
+import ch.alpine.midkit.put.DirectMidiPut;
+import ch.alpine.midkit.put.EmptyMidiPut;
+import ch.alpine.midkit.put.MidiPut;
+import ch.alpine.midkit.put.MidiPutPredicate;
 import tpf.dat.Composers;
 
 public enum TpfLocal {

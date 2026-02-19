@@ -22,9 +22,9 @@ import javax.swing.JLabel;
 import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
-import eng.ScoreEntry;
-import eng.mid.cmp.AudioConfiguration;
-import eng.utl.ScoreOps;
+import ch.alpine.sonata.ScoreEntry;
+import ch.alpine.sonata.mid.cmp.AudioConfiguration;
+import ch.alpine.sonata.utl.ScoreOps;
 import tpf.cfg.TpfLocal;
 import tpf.eng.mod.AdvAudioModel;
 import tpf.eng.sub.AudioSubscriber;

@@ -3,8 +3,8 @@ package tpf.plg.edt;
 
 import java.util.function.Consumer;
 
-import eng.Voice;
-import eng.scr.UniformFlatten;
+import ch.alpine.sonata.Voice;
+import ch.alpine.sonata.scr.UniformFlatten;
 import tpf.eng.mod.ScoreModel;
 
 public enum FlattenPolicy {

@@ -8,10 +8,10 @@ import java.util.Map.Entry;
 
 import javax.swing.ImageIcon;
 
-import eng.Joint;
-import eng.Link;
-import eng.Relation;
-import eng.jnt.ScoreJoint0;
+import ch.alpine.sonata.Joint;
+import ch.alpine.sonata.Link;
+import ch.alpine.sonata.Relation;
+import ch.alpine.sonata.jnt.ScoreJoint0;
 import tpf.eng.mod.ScoreModel;
 import tpf.gui.Colors;
 import tpf.gui.ComponentFactory;

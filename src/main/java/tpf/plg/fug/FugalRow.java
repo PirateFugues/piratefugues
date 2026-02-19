@@ -10,9 +10,9 @@ import java.awt.event.MouseWheelEvent;
 import java.util.List;
 import java.util.Optional;
 
-import eng.Ivory;
-import eng.PitchRange;
-import eng.Scale;
+import ch.alpine.sonata.Ivory;
+import ch.alpine.sonata.PitchRange;
+import ch.alpine.sonata.Scale;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.col.ShapeObject;
 import tpf.gui.col.ShapeType;

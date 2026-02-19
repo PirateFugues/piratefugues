@@ -7,8 +7,8 @@ import java.awt.Rectangle;
 import java.util.List;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
-import eng.prj.bol.BooleanProjection;
-import eng.prj.bol.TicksProjection;
+import ch.alpine.sonata.prj.bol.BooleanProjection;
+import ch.alpine.sonata.prj.bol.TicksProjection;
 import tpf.HcSvntDracones;
 import tpf.gui.row.ConditionRow;
 import tpf.gui.row.NumberRow;

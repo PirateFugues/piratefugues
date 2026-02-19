@@ -7,7 +7,7 @@ import java.util.NavigableMap;
 import java.util.Set;
 import java.util.TreeMap;
 
-import eng.ScoreEntry;
+import ch.alpine.sonata.ScoreEntry;
 
 public class ManualSpice extends Spice {
   public Set<Integer> extraTicks = new HashSet<>();

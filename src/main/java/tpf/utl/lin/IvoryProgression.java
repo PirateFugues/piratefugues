@@ -11,10 +11,10 @@ import java.util.Set;
 import java.util.SortedMap;
 import java.util.TreeMap;
 
-import eng.Note;
-import eng.ScoreEntry;
-import eng.Voice;
-import eng.scr.Score;
+import ch.alpine.sonata.Note;
+import ch.alpine.sonata.ScoreEntry;
+import ch.alpine.sonata.Voice;
+import ch.alpine.sonata.scr.Score;
 import sys.dat.BivariateMap;
 
 public class IvoryProgression {

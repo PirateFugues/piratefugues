@@ -3,9 +3,9 @@ package tpf.dat;
 
 import java.util.Optional;
 
-import eng.KeyMode;
-import eng.enc.Encoding;
-import eng.scr.Score;
+import ch.alpine.sonata.KeyMode;
+import ch.alpine.sonata.enc.Encoding;
+import ch.alpine.sonata.scr.Score;
 
 public class KeyModeDatabase extends TagDatabase {
   public static final KeyModeDatabase INSTANCE = new KeyModeDatabase();

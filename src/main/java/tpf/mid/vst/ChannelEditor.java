@@ -21,8 +21,8 @@ import javax.swing.JToggleButton;
 import javax.swing.SwingConstants;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
-import eng.Dynamic;
-import eng.mid.MidiLive;
+import ch.alpine.sonata.Dynamic;
+import ch.alpine.sonata.mid.MidiLive;
 import sys.mat.IntRange;
 import tpf.cfg.TpfLocal;
 import tpf.gui.ComponentFactory;

@@ -7,8 +7,8 @@ import java.util.Set;
 
 import javax.swing.ImageIcon;
 
-import eng.Dynamic;
-import eng.tri.cho.ChordScore;
+import ch.alpine.sonata.Dynamic;
+import ch.alpine.sonata.tri.cho.ChordScore;
 import sys.col.ImageConvert;
 
 public abstract class VirtualStudio {

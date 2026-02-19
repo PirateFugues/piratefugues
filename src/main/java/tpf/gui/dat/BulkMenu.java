@@ -14,12 +14,12 @@ import javax.swing.JPopupMenu;
 
 import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.lang.FriendlyFormat;
-import eng.enc.Encoding;
-import eng.enc.ScoreIO;
-import eng.enc.ly.LilypondParam;
-import eng.enc.ly.LilypondWriter;
-import eng.scr.Score;
-import tmp.Manager;
+import ch.alpine.sonata.enc.Encoding;
+import ch.alpine.sonata.enc.ScoreIO;
+import ch.alpine.sonata.enc.ly.LilypondParam;
+import ch.alpine.sonata.enc.ly.LilypondWriter;
+import ch.alpine.sonata.scr.Score;
+import sys.dat.Manager;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.cfg.TpfLocal;

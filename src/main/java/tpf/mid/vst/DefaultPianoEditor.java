@@ -16,10 +16,10 @@ import javax.swing.JTextField;
 import javax.swing.JToolBar;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
-import eng.mid.MidiLive;
-import eng.scr.Score;
-import eng.tri.cho.ChordScore;
-import mid.Midi;
+import ch.alpine.midkit.Midi;
+import ch.alpine.sonata.mid.MidiLive;
+import ch.alpine.sonata.scr.Score;
+import ch.alpine.sonata.tri.cho.ChordScore;
 import tpf.cfg.TpfLocal;
 import tpf.gui.ComponentFactory;
 import tpf.gui.DecorativePanel;

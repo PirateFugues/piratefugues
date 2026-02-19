@@ -1,11 +1,11 @@
 // code by jph
 package tpf.prj.cmp;
 
-import eng.ScoreArray;
-import eng.jnt.ScoreJoint;
-import eng.jnt.ScoreJoint1;
-import eng.prj.bol.ScoreImages;
-import eng.scr.Score;
+import ch.alpine.sonata.ScoreArray;
+import ch.alpine.sonata.jnt.ScoreJoint;
+import ch.alpine.sonata.jnt.ScoreJoint1;
+import ch.alpine.sonata.prj.bol.ScoreImages;
+import ch.alpine.sonata.scr.Score;
 import tpf.eng.mod.ScoreModel;
 import tpf.syn.Tower;
 

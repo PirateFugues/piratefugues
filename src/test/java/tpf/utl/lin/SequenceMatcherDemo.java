@@ -3,8 +3,8 @@ package tpf.utl.lin;
 
 import java.util.Collections;
 
-import eng.scr.Score;
-import tmp.Manager;
+import ch.alpine.sonata.scr.Score;
+import sys.dat.Manager;
 import tpf.dat.can.Canon;
 import tpf.eng.mod.ScoreModel;
 

@@ -3,12 +3,12 @@ package tpf.prj.bas;
 
 import java.util.NavigableSet;
 
-import eng.ScoreEntry;
-import eng.jnt.ScoreArrays;
-import eng.prj.bol.BooleanProjection;
-import eng.prj.bol.ScoreImages;
-import eng.scr.Score;
-import eng.utl.ScoreOps;
+import ch.alpine.sonata.ScoreEntry;
+import ch.alpine.sonata.jnt.ScoreArrays;
+import ch.alpine.sonata.prj.bol.BooleanProjection;
+import ch.alpine.sonata.prj.bol.ScoreImages;
+import ch.alpine.sonata.scr.Score;
+import ch.alpine.sonata.utl.ScoreOps;
 import sys.mat.IntRange;
 import tpf.dat.Tag;
 import tpf.eng.mod.ScoreModel;

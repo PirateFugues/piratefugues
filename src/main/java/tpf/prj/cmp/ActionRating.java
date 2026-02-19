@@ -1,7 +1,7 @@
 // code by jph
 package tpf.prj.cmp;
 
-import eng.Joint;
+import ch.alpine.sonata.Joint;
 import tpf.syn.Tower;
 
 /** parameters: counts hits and introduction of rests */

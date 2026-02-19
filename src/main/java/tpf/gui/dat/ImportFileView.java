@@ -7,8 +7,8 @@ import java.util.Optional;
 import javax.swing.Icon;
 import javax.swing.filechooser.FileView;
 
-import eng.enc.Encoding;
-import eng.enc.Encodings;
+import ch.alpine.sonata.enc.Encoding;
+import ch.alpine.sonata.enc.Encodings;
 
 public class ImportFileView extends FileView {
   @Override

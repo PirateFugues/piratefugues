@@ -1,10 +1,10 @@
 // code by jph
 package tpf.syn.tan;
 
-import ch.alpine.tensor.RationalScalar;
+import ch.alpine.sonata.Division;
+import ch.alpine.sonata.Note;
+import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Scalar;
-import eng.Division;
-import eng.Note;
 
 /** Tangents encodes the relative difference between a successive Note pair:
  * location of transition
@@ -14,11 +14,11 @@ import eng.Note;
  * immutable */
 public final class Tangents {
   static Tangents createFrom(Division division, int modus, Note prev, Note note) {
-    Scalar location = RationalScalar.of(modus, division.measure);
-    Scalar ticks_post = RationalScalar.of(note.ticks(), division.measure);
+    Scalar location = Rational.of(modus, division.measure);
+    Scalar ticks_post = Rational.of(note.ticks(), division.measure);
     if (prev == null)
       return new Tangents(location, ticks_post); //
-    Scalar ticks_ante = RationalScalar.of(prev.ticks(), division.measure);
+    Scalar ticks_ante = Rational.of(prev.ticks(), division.measure);
     return new Tangents(location, note.tone().ivory().ivory() - prev.tone().ivory().ivory(), ticks_ante, ticks_post);
   }
 

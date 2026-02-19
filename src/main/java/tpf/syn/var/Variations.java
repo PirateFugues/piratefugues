@@ -7,8 +7,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import eng.KeySignature;
-import eng.Torrent;
+import ch.alpine.sonata.KeySignature;
+import ch.alpine.sonata.Torrent;
 
 public class Variations {
   public List<AbstractVariation> list = new LinkedList<>();

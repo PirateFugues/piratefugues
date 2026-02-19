@@ -5,8 +5,8 @@ import java.util.Map.Entry;
 import java.util.NavigableMap;
 import java.util.Optional;
 
-import eng.jnt.ScoreJoint;
-import eng.prj.bol.ScoreImages;
+import ch.alpine.sonata.jnt.ScoreJoint;
+import ch.alpine.sonata.prj.bol.ScoreImages;
 import tpf.prj.JointProjection;
 import tpf.prj.Order0RawProjection;
 import tpf.prj.bas.Conditioner;

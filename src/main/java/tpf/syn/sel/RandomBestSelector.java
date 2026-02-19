@@ -5,7 +5,7 @@ import java.security.SecureRandom;
 import java.util.Map.Entry;
 import java.util.random.RandomGenerator;
 
-import tmp.PartitionMap;
+import sys.dat.PartitionMap;
 import tpf.prj.cmp.Rating;
 import tpf.prj.cmp.RatingResult;
 import tpf.syn.Tower;

@@ -8,11 +8,11 @@ import java.util.List;
 import java.util.function.Consumer;
 
 import ch.alpine.bridge.lang.SI;
-import eng.Clef;
-import eng.Voice;
-import eng.enc.mxl.MusicXmlReader;
-import eng.scr.Score;
-import eng.utl.Stylist;
+import ch.alpine.sonata.Clef;
+import ch.alpine.sonata.Voice;
+import ch.alpine.sonata.enc.mxl.MusicXmlReader;
+import ch.alpine.sonata.scr.Score;
+import ch.alpine.sonata.utl.Stylist;
 import sys.Filename;
 
 class JosquinSplit {

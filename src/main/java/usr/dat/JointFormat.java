@@ -4,9 +4,9 @@ package usr.dat;
 import java.util.LinkedList;
 import java.util.List;
 
-import eng.Joint;
-import eng.KeySignature;
-import eng.Relation;
+import ch.alpine.sonata.Joint;
+import ch.alpine.sonata.KeySignature;
+import ch.alpine.sonata.Relation;
 
 class JointFormat {
   public final List<String> myList = new LinkedList<>();

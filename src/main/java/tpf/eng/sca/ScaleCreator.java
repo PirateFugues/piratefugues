@@ -4,11 +4,11 @@ package tpf.eng.sca;
 import java.util.EnumMap;
 import java.util.Map;
 
-import eng.DiatoneAlter;
-import eng.Natur;
-import eng.Naturs;
-import eng.Scale;
-import eng.Tone;
+import ch.alpine.sonata.DiatoneAlter;
+import ch.alpine.sonata.Natur;
+import ch.alpine.sonata.Naturs;
+import ch.alpine.sonata.Scale;
+import ch.alpine.sonata.Tone;
 
 /** blues and pentatonic scales taken from Alyanaki 2011 */
 enum ScaleCreator {

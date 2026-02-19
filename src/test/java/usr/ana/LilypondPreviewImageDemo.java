@@ -1,7 +1,7 @@
 package usr.ana;
 
-import eng.enc.ly.LilypondParam;
-import eng.scr.Score;
+import ch.alpine.sonata.enc.ly.LilypondParam;
+import ch.alpine.sonata.scr.Score;
 import tpf.cfg.GlobalSwitch;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;

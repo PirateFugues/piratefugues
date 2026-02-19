@@ -7,12 +7,12 @@ import java.util.List;
 import java.util.Map.Entry;
 import java.util.NavigableMap;
 
-import eng.ScoreEntry;
-import eng.Torrent;
-import eng.Voice;
-import eng.scr.Repertoire;
-import eng.scr.TorrentEncoder;
-import eng.scr.UniformFlatten;
+import ch.alpine.sonata.ScoreEntry;
+import ch.alpine.sonata.Torrent;
+import ch.alpine.sonata.Voice;
+import ch.alpine.sonata.scr.Repertoire;
+import ch.alpine.sonata.scr.TorrentEncoder;
+import ch.alpine.sonata.scr.UniformFlatten;
 import tpf.syn.var.DiatonicVariations;
 
 class Stencil {

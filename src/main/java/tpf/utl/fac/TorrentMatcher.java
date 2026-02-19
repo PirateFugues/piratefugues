@@ -3,11 +3,11 @@ package tpf.utl.fac;
 
 import java.util.Map.Entry;
 
-import eng.ScoreEntry;
-import eng.Torrent;
-import eng.Voice;
-import eng.scr.Score;
-import eng.scr.TorrentEncoder;
+import ch.alpine.sonata.ScoreEntry;
+import ch.alpine.sonata.Torrent;
+import ch.alpine.sonata.Voice;
+import ch.alpine.sonata.scr.Score;
+import ch.alpine.sonata.scr.TorrentEncoder;
 import sys.mat.IntRange;
 import tpf.dat.Tag;
 import tpf.eng.mod.ScoreModel;

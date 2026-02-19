@@ -19,14 +19,14 @@ import java.util.stream.Stream;
 
 import javax.swing.JViewport;
 
-import eng.Attributes;
-import eng.Figure;
-import eng.FiguredBass;
-import eng.Note;
-import eng.ScoreEntry;
-import eng.Suffix;
-import eng.Tone;
-import eng.utl.FiguredTones;
+import ch.alpine.sonata.Attributes;
+import ch.alpine.sonata.Figure;
+import ch.alpine.sonata.FiguredBass;
+import ch.alpine.sonata.Note;
+import ch.alpine.sonata.ScoreEntry;
+import ch.alpine.sonata.Suffix;
+import ch.alpine.sonata.Tone;
+import ch.alpine.sonata.utl.FiguredTones;
 import sys.mat.IntRange;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.Colors;

@@ -1,7 +1,7 @@
 // code by jph
 package tpf.eng.mod;
 
-import eng.ScoreArray;
+import ch.alpine.sonata.ScoreArray;
 
 /** typically the snapshot holds the information of the score at the last time no tower was installed */
 public class Snapshot {

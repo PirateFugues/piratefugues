@@ -3,7 +3,7 @@ package usr.ana;
 
 import java.util.List;
 
-import eng.scr.Score;
+import ch.alpine.sonata.scr.Score;
 import tpf.dat.BaseMusedataVisitor;
 import tpf.dat.MusedataIterator;
 import tpf.dat.MusedataVisitor;

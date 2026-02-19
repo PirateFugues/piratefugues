@@ -16,9 +16,9 @@ import java.util.Optional;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
-import eng.enc.utl.ChordCoverage;
-import eng.enc.utl.CoverageBundle;
-import eng.tri.Chord;
+import ch.alpine.sonata.enc.utl.ChordCoverage;
+import ch.alpine.sonata.enc.utl.CoverageBundle;
+import ch.alpine.sonata.tri.Chord;
 import tpf.gui.Colors;
 import tpf.gui.ComponentFactory;
 import tpf.gui.col.ShapeObject;

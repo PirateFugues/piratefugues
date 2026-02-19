@@ -23,8 +23,8 @@
 		</dependency>
 		
 		<dependency>
-			<groupId>tpf</groupId>
-			<artifactId>notation</artifactId>
+			<groupId>ch.alpine</groupId>
+			<artifactId>sonata</artifactId>
 			<version>0.0.1</version>
 		</dependency>
 

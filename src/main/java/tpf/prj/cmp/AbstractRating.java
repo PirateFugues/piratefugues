@@ -5,8 +5,8 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-import eng.ScoreArray;
-import eng.scr.Score;
+import ch.alpine.sonata.ScoreArray;
+import ch.alpine.sonata.scr.Score;
 import tpf.syn.Tower;
 
 /** base class for all tower rating functions */

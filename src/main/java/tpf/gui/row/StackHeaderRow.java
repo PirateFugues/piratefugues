@@ -11,8 +11,8 @@ import java.util.NavigableSet;
 import java.util.Set;
 import java.util.Stack;
 
-import eng.Relation;
-import eng.ScoreEntry;
+import ch.alpine.sonata.Relation;
+import ch.alpine.sonata.ScoreEntry;
 import sys.col.HuePalette;
 import sys.mat.IntRange;
 import tpf.cfg.GlobalSwitch;

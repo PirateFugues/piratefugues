@@ -4,9 +4,9 @@ import java.util.Map.Entry;
 
 import org.junit.jupiter.api.Test;
 
-import eng.Torrent;
-import eng.scr.Repertoire;
-import eng.scr.Score;
+import ch.alpine.sonata.Torrent;
+import ch.alpine.sonata.scr.Repertoire;
+import ch.alpine.sonata.scr.Score;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;
 

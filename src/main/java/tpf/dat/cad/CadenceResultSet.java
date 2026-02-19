@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import eng.tri.Triad;
+import ch.alpine.sonata.tri.Triad;
 
 public class CadenceResultSet { // TODO TPF class design is extremely crappy
   private final Map<List<Triad>, Integer> map = new HashMap<>();

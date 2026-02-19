@@ -7,13 +7,13 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.util.EnumSet;
 
-import eng.KeyMode;
-import eng.Voice;
-import eng.scr.Score;
-import eng.tri.cho.ChordScoreEmit;
+import ch.alpine.sonata.KeyMode;
+import ch.alpine.sonata.Voice;
+import ch.alpine.sonata.scr.Score;
+import ch.alpine.sonata.tri.cho.ChordScoreEmit;
+import sys.dat.Manager;
 import sys.gui.ImageExport;
 import sys.mat.IntRange;
-import tmp.Manager;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;
 import tpf.eng.mod.ScoreModel;

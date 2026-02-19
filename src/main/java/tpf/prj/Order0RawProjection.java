@@ -4,10 +4,10 @@ package tpf.prj;
 import java.util.Map;
 import java.util.Map.Entry;
 
-import eng.Joint;
-import eng.jnt.ScoreJoint;
-import eng.jnt.ScoreJoint0;
-import eng.prj.bol.ScoreImages;
+import ch.alpine.sonata.Joint;
+import ch.alpine.sonata.jnt.ScoreJoint;
+import ch.alpine.sonata.jnt.ScoreJoint0;
+import ch.alpine.sonata.prj.bol.ScoreImages;
 import tpf.prj.bas.Conditioner;
 import tpf.prj.bas.JointBase;
 

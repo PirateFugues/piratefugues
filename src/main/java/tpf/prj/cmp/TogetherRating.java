@@ -4,10 +4,10 @@ package tpf.prj.cmp;
 import java.util.List;
 import java.util.Map.Entry;
 
-import eng.Joint;
-import eng.Link;
-import eng.Relation;
-import eng.jnt.ScoreJoint;
+import ch.alpine.sonata.Joint;
+import ch.alpine.sonata.Link;
+import ch.alpine.sonata.Relation;
+import ch.alpine.sonata.jnt.ScoreJoint;
 import sys.dat.TwoLists;
 import tpf.syn.Tower;
 

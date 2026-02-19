@@ -12,9 +12,9 @@ import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 import javax.swing.JToolBar;
 
+import ch.alpine.sonata.enc.utl.ChordCoverage;
+import ch.alpine.sonata.enc.utl.CoverageBundle;
 import ch.alpine.tensor.io.Primitives;
-import eng.enc.utl.ChordCoverage;
-import eng.enc.utl.CoverageBundle;
 import sys.mat.IntRange;
 import tpf.eng.mod.ScoreClipboard;
 import tpf.eng.mod.VoiceModel;

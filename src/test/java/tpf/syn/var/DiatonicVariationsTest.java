@@ -5,9 +5,9 @@ import java.util.EnumSet;
 
 import org.junit.jupiter.api.Test;
 
-import eng.KeySignature;
-import eng.Torrent;
-import eng.io.NativeNoteFormat;
+import ch.alpine.sonata.KeySignature;
+import ch.alpine.sonata.Torrent;
+import ch.alpine.sonata.io.NativeNoteFormat;
 
 class DiatonicVariationsTest {
   @Test

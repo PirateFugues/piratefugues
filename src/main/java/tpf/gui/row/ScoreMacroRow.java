@@ -7,9 +7,9 @@ import java.awt.event.MouseEvent;
 import java.awt.geom.Rectangle2D;
 import java.util.Map.Entry;
 
-import eng.Note;
-import eng.Torrent;
-import eng.Voice;
+import ch.alpine.sonata.Note;
+import ch.alpine.sonata.Torrent;
+import ch.alpine.sonata.Voice;
 import sys.mat.IntRange;
 import tpf.eng.mod.ScoreModel;
 

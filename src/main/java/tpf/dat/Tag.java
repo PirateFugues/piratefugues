@@ -6,8 +6,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-import eng.enc.Encoding;
-import eng.enc.Encodings;
+import ch.alpine.sonata.enc.Encoding;
+import ch.alpine.sonata.enc.Encodings;
 import sys.Filename;
 
 /** Tag stores musedata type and file name. Tag uniquely identifies a score in the database. */

@@ -3,8 +3,8 @@ package tpf.prj.cmp;
 
 import java.util.List;
 
-import eng.Joint;
-import eng.Natur;
+import ch.alpine.sonata.Joint;
+import ch.alpine.sonata.Natur;
 import tpf.syn.Tower;
 
 class UniqueChromaRating extends AbstractRating {

@@ -23,9 +23,9 @@ import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.awt.WindowBounds;
 import ch.alpine.bridge.swing.SpinnerLabel;
-import eng.scr.Score;
+import ch.alpine.sonata.scr.Score;
 import sys.DesktopHelper;
-import tmp.Manager;
+import sys.dat.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;

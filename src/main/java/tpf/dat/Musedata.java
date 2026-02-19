@@ -9,7 +9,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import ch.alpine.bridge.io.ParentFileQ;
-import eng.enc.ImportFileFilter;
+import ch.alpine.sonata.enc.ImportFileFilter;
 import tpf.cfg.GlobalPtr;
 
 public final class Musedata implements Comparable<Musedata> {

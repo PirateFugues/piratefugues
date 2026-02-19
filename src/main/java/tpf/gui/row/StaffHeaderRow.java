@@ -10,7 +10,7 @@ import java.awt.Shape;
 import java.util.Map.Entry;
 import java.util.NavigableMap;
 
-import eng.ScoreEntry;
+import ch.alpine.sonata.ScoreEntry;
 import sys.mat.IntRange;
 import sys.mat.OrderedTuple;
 import tpf.eng.mod.VoiceModel;

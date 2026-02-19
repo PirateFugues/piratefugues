@@ -12,9 +12,9 @@ import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 import java.util.Map.Entry;
 
-import eng.Ivory;
-import eng.Link;
-import eng.Relation;
+import ch.alpine.sonata.Ivory;
+import ch.alpine.sonata.Link;
+import ch.alpine.sonata.Relation;
 import tpf.gui.Colors;
 import tpf.gui.key.Taste;
 import tpf.mid.gui.PcPitcher;

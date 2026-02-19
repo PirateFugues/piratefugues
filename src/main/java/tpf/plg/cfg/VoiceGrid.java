@@ -5,8 +5,8 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
-import mid.MidiInstrument;
-import mid.gui.InstrumentMenu;
+import ch.alpine.midkit.MidiInstrument;
+import ch.alpine.midkit.gui.InstrumentMenu;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.ComponentFactory;
 import tpf.plg.PanelGrid;

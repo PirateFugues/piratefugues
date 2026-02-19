@@ -1,14 +1,14 @@
 // code by jph
 package tpf.eng.mod;
 
-import eng.ClipboardMap;
-import eng.Dynamic;
-import eng.FiguredBass;
-import eng.Ornament;
-import eng.ScoreArray;
-import eng.Torrent;
-import eng.scr.Score;
-import eng.tri.Triad;
+import ch.alpine.sonata.ClipboardMap;
+import ch.alpine.sonata.Dynamic;
+import ch.alpine.sonata.FiguredBass;
+import ch.alpine.sonata.Ornament;
+import ch.alpine.sonata.ScoreArray;
+import ch.alpine.sonata.Torrent;
+import ch.alpine.sonata.scr.Score;
+import ch.alpine.sonata.tri.Triad;
 
 public class ScoreClipboard {
   public static ScoreClipboard global = new ScoreClipboard();

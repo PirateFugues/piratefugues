@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.NavigableMap;
 import java.util.TreeMap;
 
-import eng.ScoreArray;
+import ch.alpine.sonata.ScoreArray;
 import sys.dat.MapComparator;
 import tpf.syn.Tower;
 

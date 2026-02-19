@@ -7,11 +7,11 @@ import java.util.NavigableSet;
 import java.util.TreeMap;
 import java.util.TreeSet;
 
-import eng.Division;
-import eng.Note;
-import eng.Torrent;
-import eng.Voice;
-import eng.scr.UniformFlatten;
+import ch.alpine.sonata.Division;
+import ch.alpine.sonata.Note;
+import ch.alpine.sonata.Torrent;
+import ch.alpine.sonata.Voice;
+import ch.alpine.sonata.scr.UniformFlatten;
 
 public class TangentsVoice {
   public final Voice voice;

@@ -4,9 +4,9 @@ package tpf.prj.bas;
 import java.io.File;
 
 import ch.alpine.bridge.io.HtmlUtf8;
-import eng.Division;
+import ch.alpine.sonata.Division;
+import sys.dat.PartitionMap;
 import sys.mat.IntRange;
-import tmp.PartitionMap;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
 

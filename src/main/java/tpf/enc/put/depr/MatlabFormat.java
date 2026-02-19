@@ -5,14 +5,14 @@ import java.io.File;
 import java.io.PrintStream;
 import java.util.Map.Entry;
 
-import eng.Note;
-import eng.Pitch;
-import eng.ScoreArray;
-import eng.ScoreEntry;
-import eng.enc.api.DiatonicPrecision;
-import eng.enc.api.ExportScoreFormat;
-import eng.scr.Score;
-import eng.utl.ScoreOps;
+import ch.alpine.sonata.Note;
+import ch.alpine.sonata.Pitch;
+import ch.alpine.sonata.ScoreArray;
+import ch.alpine.sonata.ScoreEntry;
+import ch.alpine.sonata.enc.api.DiatonicPrecision;
+import ch.alpine.sonata.enc.api.ExportScoreFormat;
+import ch.alpine.sonata.scr.Score;
+import ch.alpine.sonata.utl.ScoreOps;
 import sys.Filename;
 import sys.mat.IntRange;
 

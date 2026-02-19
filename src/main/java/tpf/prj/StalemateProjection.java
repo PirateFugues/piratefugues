@@ -3,11 +3,11 @@ package tpf.prj;
 
 import java.util.Map.Entry;
 
-import eng.Joint;
-import eng.ScoreEntry;
-import eng.jnt.ScoreJoint;
-import eng.jnt.ScoreJoint1;
-import eng.prj.bol.ScoreImages;
+import ch.alpine.sonata.Joint;
+import ch.alpine.sonata.ScoreEntry;
+import ch.alpine.sonata.jnt.ScoreJoint;
+import ch.alpine.sonata.jnt.ScoreJoint1;
+import ch.alpine.sonata.prj.bol.ScoreImages;
 import sys.mat.IntRange;
 import tpf.prj.bas.Conditioner;
 import tpf.prj.bas.Order1DivBase;

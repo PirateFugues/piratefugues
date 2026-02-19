@@ -8,7 +8,7 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.Stack;
 
-import eng.Relation;
+import ch.alpine.sonata.Relation;
 import sys.mat.IntRange;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.sub.StackSubscriber;

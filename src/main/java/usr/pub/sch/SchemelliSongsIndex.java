@@ -4,9 +4,9 @@ package usr.pub.sch;
 import java.util.Set;
 import java.util.TreeSet;
 
-import eng.Ornament;
-import eng.Voice;
-import eng.scr.Score;
+import ch.alpine.sonata.Ornament;
+import ch.alpine.sonata.Voice;
+import ch.alpine.sonata.scr.Score;
 import sys.mat.IntRange;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;

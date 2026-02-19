@@ -18,15 +18,15 @@ import java.util.Optional;
 
 import javax.swing.JViewport;
 
-import eng.KeyMode;
-import eng.KeySignature;
-import eng.ScoreEntry;
-import eng.enc.utl.ChordCoverage;
-import eng.enc.utl.CoverageBundle;
-import eng.tri.Chord;
-import eng.tri.HarmonicType;
-import eng.tri.TriadFormat;
-import eng.tri.VerbatimFormat;
+import ch.alpine.sonata.KeyMode;
+import ch.alpine.sonata.KeySignature;
+import ch.alpine.sonata.ScoreEntry;
+import ch.alpine.sonata.enc.utl.ChordCoverage;
+import ch.alpine.sonata.enc.utl.CoverageBundle;
+import ch.alpine.sonata.tri.Chord;
+import ch.alpine.sonata.tri.HarmonicType;
+import ch.alpine.sonata.tri.TriadFormat;
+import ch.alpine.sonata.tri.VerbatimFormat;
 import sys.mat.IntRange;
 import tpf.dat.BaseMusedataVisitor;
 import tpf.dat.MusedataVisitor;

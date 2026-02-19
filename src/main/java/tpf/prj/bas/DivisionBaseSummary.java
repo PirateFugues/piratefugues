@@ -9,8 +9,8 @@ import java.util.Map.Entry;
 import java.util.NavigableMap;
 import java.util.TreeMap;
 
-import eng.Joint;
-import tmp.PartitionMap;
+import ch.alpine.sonata.Joint;
+import sys.dat.PartitionMap;
 
 public class DivisionBaseSummary {
   /** division -> [ number of voices in joint -> (partition: frequency -> ordinal) ]

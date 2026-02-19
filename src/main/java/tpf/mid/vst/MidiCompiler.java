@@ -4,9 +4,9 @@ package tpf.mid.vst;
 import javax.sound.midi.InvalidMidiDataException;
 import javax.sound.midi.Sequence;
 
-import eng.scr.Score;
-import eng.seq.MidiSequence;
-import eng.seq.PostponedSequence;
+import ch.alpine.sonata.scr.Score;
+import ch.alpine.sonata.seq.MidiSequence;
+import ch.alpine.sonata.seq.PostponedSequence;
 
 public enum MidiCompiler {
   ;

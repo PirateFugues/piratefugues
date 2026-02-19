@@ -9,12 +9,12 @@ import java.util.Stack;
 import java.util.TreeMap;
 import java.util.stream.IntStream;
 
-import eng.Joint;
-import eng.Relation;
-import eng.ScoreArray;
-import eng.ScoreEntry;
-import eng.jnt.ScoreJoint;
-import eng.jnt.ScoreJoint1;
+import ch.alpine.sonata.Joint;
+import ch.alpine.sonata.Relation;
+import ch.alpine.sonata.ScoreArray;
+import ch.alpine.sonata.ScoreEntry;
+import ch.alpine.sonata.jnt.ScoreJoint;
+import ch.alpine.sonata.jnt.ScoreJoint1;
 import sys.mat.IntRange;
 
 public enum TrackingUtils {

@@ -5,9 +5,9 @@ import java.util.Collection;
 import java.util.LinkedList;
 import java.util.stream.Stream;
 
-import eng.Scale;
-import eng.ScaleTranspose;
-import eng.Torrent;
+import ch.alpine.sonata.Scale;
+import ch.alpine.sonata.ScaleTranspose;
+import ch.alpine.sonata.Torrent;
 import sys.mat.IntRange;
 
 /** shifts all notes by a constant offset along a scale */

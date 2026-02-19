@@ -3,7 +3,7 @@ package tpf.gui.col;
 
 import java.awt.Shape;
 
-import eng.ScoreEntry;
+import ch.alpine.sonata.ScoreEntry;
 
 /** immutable */
 public class ShapeObject implements Comparable<ShapeObject> {

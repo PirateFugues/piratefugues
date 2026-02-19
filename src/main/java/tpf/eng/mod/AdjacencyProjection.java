@@ -5,9 +5,9 @@ import java.util.List;
 import java.util.Map.Entry;
 import java.util.NavigableMap;
 
-import eng.enc.utl.ChordCoverage;
-import eng.enc.utl.CoverageBundle;
-import eng.tri.Chord;
+import ch.alpine.sonata.enc.utl.ChordCoverage;
+import ch.alpine.sonata.enc.utl.CoverageBundle;
+import ch.alpine.sonata.tri.Chord;
 
 public abstract class AdjacencyProjection { // TODO TPF only used in CadenceSheaf
   public void run(CoverageBundle coverageBundle) {

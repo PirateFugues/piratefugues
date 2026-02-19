@@ -12,8 +12,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Stream;
 
-import eng.KeyMode;
-import eng.Natur;
+import ch.alpine.sonata.KeyMode;
+import ch.alpine.sonata.Natur;
 import tpf.HcSvntDracones;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;

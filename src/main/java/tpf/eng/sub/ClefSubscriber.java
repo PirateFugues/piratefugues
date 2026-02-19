@@ -1,7 +1,7 @@
 // code by jph
 package tpf.eng.sub;
 
-import eng.Clef;
+import ch.alpine.sonata.Clef;
 
 public interface ClefSubscriber {
   void clefChanged(Clef clef);

@@ -1,9 +1,9 @@
 package tpf.prj;
 
-import eng.Pitch;
-import eng.PitchRange;
-import eng.ScoreArray;
-import eng.prj.bol.ProjectionAttributes;
+import ch.alpine.sonata.Pitch;
+import ch.alpine.sonata.PitchRange;
+import ch.alpine.sonata.ScoreArray;
+import ch.alpine.sonata.prj.bol.ProjectionAttributes;
 import sys.mat.IntRange;
 import tpf.syn.bnd.PitchBounds;
 

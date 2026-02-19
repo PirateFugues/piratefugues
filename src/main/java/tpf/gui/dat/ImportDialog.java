@@ -11,12 +11,12 @@ import javax.swing.JComponent;
 import javax.swing.JFileChooser;
 import javax.swing.JTextArea;
 
-import eng.enc.Encoding;
-import eng.enc.Encodings;
-import eng.enc.ImportFileFilter;
-import eng.enc.ScoreIO;
-import eng.scr.Score;
-import tmp.Manager;
+import ch.alpine.sonata.enc.Encoding;
+import ch.alpine.sonata.enc.Encodings;
+import ch.alpine.sonata.enc.ImportFileFilter;
+import ch.alpine.sonata.enc.ScoreIO;
+import ch.alpine.sonata.scr.Score;
+import sys.dat.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.gui.Colors;
 

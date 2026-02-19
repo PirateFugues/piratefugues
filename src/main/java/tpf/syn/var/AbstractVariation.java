@@ -3,7 +3,7 @@ package tpf.syn.var;
 
 import java.util.stream.Stream;
 
-import eng.Torrent;
+import ch.alpine.sonata.Torrent;
 
 /** this is a class in order to produce the class tree */
 interface AbstractVariation {

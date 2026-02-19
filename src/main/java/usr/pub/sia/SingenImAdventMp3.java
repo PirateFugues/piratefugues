@@ -4,9 +4,9 @@ package usr.pub.sia;
 import java.io.File;
 
 import ch.alpine.bridge.lang.FriendlyFormat;
+import ch.alpine.sonata.enc.Encoding;
+import ch.alpine.sonata.scr.Score;
 import ch.alpine.tensor.ext.FileNameJoin;
-import eng.enc.Encoding;
-import eng.scr.Score;
 import sys.dat.CharsetGerman;
 import sys.io.FileUtils;
 import tpf.dat.Exports;

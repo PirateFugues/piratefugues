@@ -5,8 +5,8 @@ import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.Set;
 
-import eng.ScoreArray;
-import tmp.Manager;
+import ch.alpine.sonata.ScoreArray;
+import sys.dat.Manager;
 import tpf.eng.mod.ScoreModel;
 import tpf.prj.bas.Condition;
 import tpf.syn.Tower;

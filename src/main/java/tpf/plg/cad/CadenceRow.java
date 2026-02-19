@@ -14,15 +14,15 @@ import java.util.List;
 
 import javax.swing.SwingConstants;
 
-import eng.Division;
-import eng.Dynamic;
-import eng.Voice;
-import eng.scr.Score;
-import eng.tri.Chord;
-import eng.tri.HarmonicType;
-import eng.tri.Triad;
-import eng.tri.TriadFormat;
-import eng.tri.cho.ChordScoreEmit;
+import ch.alpine.sonata.Division;
+import ch.alpine.sonata.Dynamic;
+import ch.alpine.sonata.Voice;
+import ch.alpine.sonata.scr.Score;
+import ch.alpine.sonata.tri.Chord;
+import ch.alpine.sonata.tri.HarmonicType;
+import ch.alpine.sonata.tri.Triad;
+import ch.alpine.sonata.tri.TriadFormat;
+import ch.alpine.sonata.tri.cho.ChordScoreEmit;
 import tpf.HcSvntDracones;
 import tpf.cfg.TpfLocal;
 import tpf.dat.cad.CadenceMatcher;

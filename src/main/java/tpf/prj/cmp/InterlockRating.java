@@ -5,11 +5,11 @@ import java.util.HashSet;
 import java.util.Map.Entry;
 import java.util.Set;
 
-import eng.Joint;
-import eng.Relation;
-import eng.ScoreArray;
-import eng.jnt.ScoreJoint;
-import eng.jnt.ScoreJoint0;
+import ch.alpine.sonata.Joint;
+import ch.alpine.sonata.Relation;
+import ch.alpine.sonata.ScoreArray;
+import ch.alpine.sonata.jnt.ScoreJoint;
+import ch.alpine.sonata.jnt.ScoreJoint0;
 import tpf.syn.Tower;
 
 /** evaluates rhythmical interlock, originally: sum min(#hold, #live) */

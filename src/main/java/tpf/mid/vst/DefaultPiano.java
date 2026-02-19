@@ -1,9 +1,9 @@
 // code by jph
 package tpf.mid.vst;
 
-import eng.tri.cho.BalancedChordScore;
-import eng.tri.cho.ChordScore;
-import tmp.Manager;
+import ch.alpine.sonata.tri.cho.BalancedChordScore;
+import ch.alpine.sonata.tri.cho.ChordScore;
+import sys.dat.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.gui.ComponentFactory;
 

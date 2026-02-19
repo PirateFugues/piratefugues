@@ -3,8 +3,8 @@ package tpf.dat;
 
 import java.util.List;
 
-import eng.enc.Encoding;
-import eng.scr.Score;
+import ch.alpine.sonata.enc.Encoding;
+import ch.alpine.sonata.scr.Score;
 
 public enum TagDatabases {
   ;

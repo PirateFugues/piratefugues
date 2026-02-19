@@ -9,7 +9,7 @@ import java.util.Map;
 import javax.swing.JOptionPane;
 import javax.swing.JToggleButton;
 
-import eng.Harmony;
+import ch.alpine.sonata.Harmony;
 import sys.mat.IntRange;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.sub.ConditionerSubscriber;

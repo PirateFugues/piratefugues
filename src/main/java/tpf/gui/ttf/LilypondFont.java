@@ -3,8 +3,8 @@ package tpf.gui.ttf;
 
 import java.io.File;
 
-import eng.Dynamic;
-import eng.Ornament;
+import ch.alpine.sonata.Dynamic;
+import ch.alpine.sonata.Ornament;
 import sys.Filename;
 import tpf.cfg.GlobalSwitch;
 import tpf.gui.eng.HeadType;

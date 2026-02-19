@@ -10,7 +10,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import sys.Filename;
-import tmp.ManagerOp;
+import sys.dat.ManagerOp;
 
 /** class discovers folder structure of scores
  * example use in {@link Musedata} and {@link Composer} */

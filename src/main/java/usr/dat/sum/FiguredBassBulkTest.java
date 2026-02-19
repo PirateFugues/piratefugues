@@ -1,7 +1,7 @@
 // code by jph
 package usr.dat.sum;
 
-import eng.enc.Encoding;
+import ch.alpine.sonata.enc.Encoding;
 import tpf.dat.Musedata;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;

@@ -6,8 +6,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import eng.Note;
-import eng.PitchFlow;
+import ch.alpine.sonata.Note;
+import ch.alpine.sonata.PitchFlow;
 import sys.mat.IntRange;
 
 // FIXME TPF what does this class do?

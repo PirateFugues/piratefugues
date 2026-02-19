@@ -5,7 +5,7 @@ import java.util.List;
 
 import javax.swing.ImageIcon;
 
-import eng.tri.TriadText;
+import ch.alpine.sonata.tri.TriadText;
 import sys.gui.EnumMenu;
 import tpf.eng.mod.ScoreModel;
 

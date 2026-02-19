@@ -4,9 +4,9 @@ package tpf.prj.cmp;
 import java.util.Map.Entry;
 import java.util.NavigableMap;
 
-import eng.Pitch;
-import eng.ScoreArray;
-import eng.ScoreEntry;
+import ch.alpine.sonata.Pitch;
+import ch.alpine.sonata.ScoreArray;
+import ch.alpine.sonata.ScoreEntry;
 import sys.mat.IntRange;
 import tpf.prj.bas.Conditioner;
 import tpf.prj.bas.TrackingBaseSummary;

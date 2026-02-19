@@ -5,7 +5,7 @@ import java.util.List;
 
 import javax.swing.ImageIcon;
 
-import eng.Ornament;
+import ch.alpine.sonata.Ornament;
 import sys.gui.EnumMenu;
 
 public abstract class OrnamentMenu extends EnumMenu<Ornament> {

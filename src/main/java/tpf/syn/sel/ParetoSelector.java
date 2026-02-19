@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map.Entry;
 import java.util.stream.Collectors;
 
-import ch.alpine.tensor.ext.RandomChoice;
+import ch.alpine.tensor.pdf.RandomChoice;
 import sys.mat.IntRange;
 import tpf.prj.cmp.Rating;
 import tpf.prj.cmp.RatingResult;

@@ -3,12 +3,12 @@ package tpf.dat.sum;
 
 import java.io.File;
 
-import eng.enc.ly.LilypondHeader;
-import eng.enc.ly.LilypondParam;
-import eng.enc.ly.LilypondPdfFormat;
-import eng.enc.ly.LilypondScore;
-import eng.enc.ly.LilypondWriter;
-import eng.scr.Score;
+import ch.alpine.sonata.enc.ly.LilypondHeader;
+import ch.alpine.sonata.enc.ly.LilypondParam;
+import ch.alpine.sonata.enc.ly.LilypondPdfFormat;
+import ch.alpine.sonata.enc.ly.LilypondScore;
+import ch.alpine.sonata.enc.ly.LilypondWriter;
+import ch.alpine.sonata.scr.Score;
 import sys.Filename;
 import tpf.cfg.GlobalSwitch;
 import tpf.dat.Tag;

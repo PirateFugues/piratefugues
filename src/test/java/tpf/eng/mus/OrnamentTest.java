@@ -4,7 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
-import eng.Ornament;
+import ch.alpine.sonata.Ornament;
 import tpf.gui.OrnamentIcon;
 
 class OrnamentTest {

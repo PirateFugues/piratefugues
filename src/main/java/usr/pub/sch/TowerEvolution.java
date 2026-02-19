@@ -10,24 +10,24 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import ch.alpine.tensor.RationalScalar;
+import ch.alpine.sonata.KeyMode;
+import ch.alpine.sonata.Pitch;
+import ch.alpine.sonata.PitchRange;
+import ch.alpine.sonata.ScoreArray;
+import ch.alpine.sonata.scr.Repertoire;
+import ch.alpine.sonata.scr.Score;
+import ch.alpine.sonata.utl.ScoreMerge;
+import ch.alpine.sonata.utl.ScoreOps;
+import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.sca.Floor;
 import ch.alpine.tensor.sca.Round;
-import eng.KeyMode;
-import eng.Pitch;
-import eng.PitchRange;
-import eng.ScoreArray;
-import eng.scr.Repertoire;
-import eng.scr.Score;
-import eng.utl.ScoreMerge;
-import eng.utl.ScoreOps;
 import sys.Filename;
+import sys.dat.Manager;
 import sys.gui.ImageExport;
 import sys.io.FileUtils;
 import sys.mat.IntRange;
-import tmp.Manager;
 import tpf.cfg.GlobalSwitch;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;
@@ -64,7 +64,7 @@ class TowerEvolution {
   static final int imgwidth = 1096; // 1376; // 1096;
   // static final int imgwidth = 1376; // 1376;
   // static final int imgwidth = 1432;
-  Scalar head = RationalScalar.of(7, 2);
+  Scalar head = Rational.of(7, 2);
 
   TowerEvolution(Tag tag) {
     root = new File("/media/datahaki/data/TPF_material/matlab", tag.title);
@@ -215,7 +215,7 @@ class TowerEvolution {
       } catch (Exception exception) {
         exception.printStackTrace();
       }
-      Scalar fraction = RationalScalar.of(count * ticks_unit, subsize);
+      Scalar fraction = Rational.of(count * ticks_unit, subsize);
       int left = Math.max(0, (mouse_ticks - Floor.intValueExact(head.multiply(RealScalar.of(myScore.measure())))) * ticks_unit + Round.intValueExact(fraction));
       left = Math.min(myScore.ticks() * ticks_unit - imgwidth, left);
       BufferedImage bufferedImage = myAbstractFrame.getAbstractPlugin().getImage(left, imgwidth);

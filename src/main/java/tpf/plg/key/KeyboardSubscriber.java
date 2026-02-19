@@ -3,7 +3,7 @@ package tpf.plg.key;
 
 import java.util.List;
 
-import eng.Relation;
+import ch.alpine.sonata.Relation;
 
 public interface KeyboardSubscriber {
   void pitchPressed(List<Relation> list);

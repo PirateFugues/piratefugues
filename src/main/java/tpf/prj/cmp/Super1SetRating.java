@@ -5,8 +5,8 @@ import java.util.Collection;
 import java.util.Map.Entry;
 import java.util.NavigableMap;
 
-import eng.Relation;
-import eng.prj.bol.ScoreImages;
+import ch.alpine.sonata.Relation;
+import ch.alpine.sonata.prj.bol.ScoreImages;
 import tpf.prj.Super1SetProjection;
 import tpf.syn.Tower;
 

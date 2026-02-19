@@ -4,10 +4,10 @@ package usr.ana;
 import java.util.LinkedList;
 import java.util.List;
 
-import eng.Division;
-import eng.Divisions;
-import eng.scr.Score;
-import eng.utl.Rhythm;
+import ch.alpine.sonata.Division;
+import ch.alpine.sonata.Divisions;
+import ch.alpine.sonata.scr.Score;
+import ch.alpine.sonata.utl.Rhythm;
 import tpf.cfg.TpfLocal;
 import tpf.dat.Musedata;
 import tpf.dat.TagIO;

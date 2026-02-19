@@ -12,11 +12,11 @@ import java.util.SortedMap;
 import java.util.stream.Collectors;
 
 import ch.alpine.bridge.io.HtmlUtf8;
-import eng.KeySignature;
-import eng.tri.ChromaticFormat;
-import eng.tri.ChromaticUnicode;
-import eng.tri.Triad;
-import eng.tri.TriadFormat;
+import ch.alpine.sonata.KeySignature;
+import ch.alpine.sonata.tri.ChromaticFormat;
+import ch.alpine.sonata.tri.ChromaticUnicode;
+import ch.alpine.sonata.tri.Triad;
+import ch.alpine.sonata.tri.TriadFormat;
 import sys.dat.MapComparator;
 import tpf.cfg.LocalStatic;
 

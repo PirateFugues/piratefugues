@@ -11,12 +11,12 @@ import java.util.List;
 import java.util.NavigableMap;
 import java.util.TreeMap;
 
-import eng.Ivory;
-import eng.KeySignature;
-import eng.PitchRange;
-import eng.Relation;
-import eng.Scale;
-import eng.Tone;
+import ch.alpine.sonata.Ivory;
+import ch.alpine.sonata.KeySignature;
+import ch.alpine.sonata.PitchRange;
+import ch.alpine.sonata.Relation;
+import ch.alpine.sonata.Scale;
+import ch.alpine.sonata.Tone;
 import tpf.gui.key.BlackTaste;
 import tpf.gui.key.Taste;
 import tpf.gui.key.WhiteTaste;

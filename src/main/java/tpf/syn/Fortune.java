@@ -6,8 +6,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.Stack;
 
-import eng.KeySignature;
-import eng.Note;
+import ch.alpine.sonata.KeySignature;
+import ch.alpine.sonata.Note;
 
 public class Fortune {
   final KeySignature keySignature;

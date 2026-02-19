@@ -10,9 +10,9 @@ import java.util.stream.Stream;
 
 import javax.swing.ImageIcon;
 
+import ch.alpine.sonata.Ornament;
+import ch.alpine.sonata.Stem;
 import ch.alpine.tensor.ext.MergeIllegal;
-import eng.Ornament;
-import eng.Stem;
 import sys.col.ImageConvert;
 
 public class OrnamentIcon {
