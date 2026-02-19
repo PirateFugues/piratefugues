@@ -1,3 +1,4 @@
+// code by jph
 package tpf.gui.dat;
 
 enum MultiTagFilterDialogDemo {

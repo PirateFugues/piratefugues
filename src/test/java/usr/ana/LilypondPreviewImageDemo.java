@@ -1,3 +1,4 @@
+// code by jph
 package usr.ana;
 
 import ch.alpine.sonata.enc.ly.LilypondParam;

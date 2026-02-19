@@ -227,8 +227,10 @@ public class ThePirateFugues {
     HcSvntDracones.shutdownPeripherals();
   }
 
-  public static void main(String[] myStrings) throws IOException {
-    if (FileBlock.of(HomeDirectory.Documents.resolve(), ThePirateFugues.class.getSimpleName(), true))
+  static void main() throws IOException {
+    if (FileBlock.of( //
+        HomeDirectory._local_share.mk_dirs(ThePirateFugues.class.getName().split("\\.")), //
+        true))
       return;
     LookAndFeels.autoDetect();
     // ---

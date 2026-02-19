@@ -1,3 +1,4 @@
+// code by jph
 package tpf.gui;
 
 import java.awt.image.BufferedImage;
