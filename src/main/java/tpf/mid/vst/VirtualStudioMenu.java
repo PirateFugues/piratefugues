@@ -60,7 +60,7 @@ public abstract class VirtualStudioMenu extends StandardMenu {
     JMenuItem jMenuItem = new JMenuItem(virtualStudio.toString(), virtualStudio.imageIcon);
     String remark = virtualStudio.getRemark();
     jMenuItem.setToolTipText(virtualStudio.getShortDescription() + (remark.isEmpty() ? "" : '\u3000' + remark));
-    jMenuItem.addActionListener(actionEvent -> action(virtualStudio));
+    jMenuItem.addActionListener(_ -> action(virtualStudio));
     map.put(virtualStudio, jMenuItem);
     jComponent.add(jMenuItem);
     return jMenuItem;

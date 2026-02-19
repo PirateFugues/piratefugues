@@ -18,7 +18,7 @@ public enum FlattenPolicy {
   public Consumer<Voice> getPolicy(ScoreModel scoreModel) {
     switch (this) {
     case none:
-      return myVoice -> {
+      return _ -> {
         // empty by default
       };
     case uniform:

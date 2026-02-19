@@ -37,7 +37,7 @@ public final class CadencePlugin extends PlainPlugin {
     {
       JToggleButton jToggleButton = ComponentFactory.createJToggleButton("icon.mgn.png", "extended chord suggestions"); // icon.tre.gif
       jToggleButton.setSelected(scoreModel.cadenceModel.extendedSuggestions);
-      jToggleButton.addActionListener(myActionEvent -> scoreModel.cadenceModel.extendedSuggestions = jToggleButton.isSelected());
+      jToggleButton.addActionListener(_ -> scoreModel.cadenceModel.extendedSuggestions = jToggleButton.isSelected());
       jToolBar.add(jToggleButton);
     }
     {
@@ -59,7 +59,7 @@ public final class CadencePlugin extends PlainPlugin {
     {
       JButton jButton = new JButton(ComponentFactory.getIcon("icon.wec.png"));
       jButton.setToolTipText("paste from clipboard (EXPERIMENTAL)");
-      jButton.addActionListener(actionEvent -> {
+      jButton.addActionListener(_ -> {
         Transferable transferable = Toolkit.getDefaultToolkit().getSystemClipboard().getContents(null);
         if (transferable != null && transferable.isDataFlavorSupported(DataFlavor.stringFlavor))
           try {
@@ -76,7 +76,7 @@ public final class CadencePlugin extends PlainPlugin {
   @Override
   public void designRows() {
     for (@SuppressWarnings("unused")
-    int unused : IntRange.positive(Theory.uniform.size())) {
+    int _ : IntRange.positive(Theory.uniform.size())) {
       CadenceRow cadenceRow = new CadenceRow(scoreModel);
       addAbstractRow(cadenceRow);
       scoreModel.cadenceModel.vector.add(cadenceRow);

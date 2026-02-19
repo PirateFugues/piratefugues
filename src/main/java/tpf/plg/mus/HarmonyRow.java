@@ -26,7 +26,7 @@ class HarmonyRow extends AbstractRow {
       Harmony harmony = Harmony.fromType(type);
       JToggleButton jToggleButton = new JToggleButton("" + type);
       jToggleButton.setSelected(scoreModel.harmonySet.contains(harmony));
-      jToggleButton.addActionListener(myActionEvent -> {
+      jToggleButton.addActionListener(_ -> {
         if (jToggleButton.isSelected())
           scoreModel.harmonySet.add(harmony);
         else

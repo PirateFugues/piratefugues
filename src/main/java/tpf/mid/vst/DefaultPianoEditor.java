@@ -58,7 +58,7 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
       {
         JButton jButton = ComponentFactory.createJButton("icon.pls.png");
         jButton.setToolTipText("play scale");
-        jButton.addActionListener(actionEvent -> {
+        jButton.addActionListener(_ -> {
           if (TpfLocal.INSTANCE.getMidiPut().isRunning())
             TpfLocal.INSTANCE.getMidiPut().stopSequencers();
           else
@@ -76,7 +76,7 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
       {
         JButton jButton = ComponentFactory.createJButton("icon.pls.png");
         jButton.setToolTipText("play chords");
-        jButton.addActionListener(actionEvent -> {
+        jButton.addActionListener(_ -> {
           if (TpfLocal.INSTANCE.getMidiPut().isRunning())
             TpfLocal.INSTANCE.getMidiPut().stopSequencers();
           else
@@ -111,7 +111,7 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
         jToolBar.add(jTextFieldValue);
         JButton jButton = ComponentFactory.createJButton("icon.nul.png");
         jToolBar.add(jButton);
-        ActionListener actionListener = actionEvent -> {
+        ActionListener actionListener = _ -> {
           try {
             int command = Integer.parseInt(jTextFieldCommand.getText().trim());
             int value = Integer.parseInt(jTextFieldValue.getText().trim());
@@ -138,7 +138,7 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
         {
           JSlider jSlider = new JSlider(0, 127, 0);
           jSlider.setToolTipText("set parameter value and send");
-          jSlider.addChangeListener(myChangeEvent -> {
+          jSlider.addChangeListener(_ -> {
             jTextFieldValue.setText("" + jSlider.getValue());
             actionListener.actionPerformed(null);
           });
@@ -155,22 +155,22 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
       }
       {
         JButton jButton = ComponentFactory.createJButton("pedal/pedal_l.small.png", "soft");
-        jButton.addActionListener(myActionEvent -> jTextFieldCommand.setText("" + Midi.SOFT_PEDAL));
+        jButton.addActionListener(_ -> jTextFieldCommand.setText("" + Midi.SOFT_PEDAL));
         jToolBar.add(jButton);
       }
       {
         JButton jButton = ComponentFactory.createJButton("pedal/pedal_m.small.png", "harmonic");
-        jButton.addActionListener(myActionEvent -> jTextFieldCommand.setText("" + Midi.HARMONIC_PEDAL));
+        jButton.addActionListener(_ -> jTextFieldCommand.setText("" + Midi.HARMONIC_PEDAL));
         jToolBar.add(jButton);
       }
       {
         JButton jButton = ComponentFactory.createJButton("pedal/pedal_m.small.png", "sostenuto");
-        jButton.addActionListener(myActionEvent -> jTextFieldCommand.setText("" + Midi.SOSTENUTO_PEDAL));
+        jButton.addActionListener(_ -> jTextFieldCommand.setText("" + Midi.SOSTENUTO_PEDAL));
         jToolBar.add(jButton);
       }
       {
         JButton jButton = ComponentFactory.createJButton("pedal/pedal_r.small.png", "sustain");
-        jButton.addActionListener(myActionEvent -> jTextFieldCommand.setText("" + Midi.SUSTAIN_PEDAL));
+        jButton.addActionListener(_ -> jTextFieldCommand.setText("" + Midi.SUSTAIN_PEDAL));
         jToolBar.add(jButton);
       }
       jPanel.add(jToolBar);
@@ -185,7 +185,7 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
         midiChannelSpinner.addToComponent(jToolBar, "channel");
         JTextField jTextFieldValue = new JTextField();
         JButton jButton = ComponentFactory.createJButton("icon.nul.png");
-        ActionListener actionListener = myActionEvent -> {
+        ActionListener actionListener = _ -> {
           try {
             int value = Integer.parseInt(jTextFieldValue.getText().trim());
             new MidiLive(TpfLocal.INSTANCE.getMidiPut()).sendPitchBend(midiChannelSpinner.getValue(), (short) value); // 0x7f // channel
@@ -209,7 +209,7 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
           JSlider jSlider = new JSlider(0, Midi.PITCH_BEND_CENTER * 2 - 1, Midi.PITCH_BEND_CENTER);
           jTextFieldValue.setText("" + jSlider.getValue());
           jSlider.setToolTipText("set pitch bend value and send");
-          jSlider.addChangeListener(myChangeEvent -> {
+          jSlider.addChangeListener(_ -> {
             jTextFieldValue.setText("" + jSlider.getValue());
             actionListener.actionPerformed(null);
           });
@@ -227,7 +227,7 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
         JTextField jTextField = new JTextField();
         JLabel jLabel = new JLabel();
         jLabel.setPreferredSize(new Dimension(60, 28));
-        ActionListener actionListener = myActionEvent -> {
+        ActionListener actionListener = _ -> {
           try {
             int pitch = Integer.parseInt(jTextField.getText().trim());
             short value = (short) jSlider.getValue();
@@ -247,7 +247,7 @@ public class DefaultPianoEditor extends VirtualStudioEditor {
         jToolBar.add(jLabel);
         {
           jSlider.setToolTipText("set pitch bend value and send");
-          jSlider.addChangeListener(myChangeEvent -> actionListener.actionPerformed(null));
+          jSlider.addChangeListener(_ -> actionListener.actionPerformed(null));
           jToolBar.add(jSlider);
         }
       }

@@ -23,7 +23,7 @@ class KeymodeRow extends AbstractRow {
     for (KeyMode keyMode : KeyMode.values()) {
       JToggleButton jToggleButton = new JToggleButton(keyMode.getShortName());
       jToggleButton.setSelected(scoreModel.keyModeSet.contains(keyMode));
-      jToggleButton.addActionListener(myActionEvent -> {
+      jToggleButton.addActionListener(_ -> {
         if (jToggleButton.isSelected())
           scoreModel.keyModeSet.add(keyMode);
         else

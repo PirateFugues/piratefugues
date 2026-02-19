@@ -28,7 +28,7 @@ public final class EnvelopeRow extends TastaturRow {
     int voice = voiceModel.getIndex();
     color = voiceModel.scoreModel.displayConfiguration.palette.getColor(voice);
     // ---
-    voiceModel.clefSubscribers.add(clef -> jComponent.repaint());
+    voiceModel.clefSubscribers.add(_ -> jComponent.repaint());
   }
 
   private final PitchRange getPitchRange() {

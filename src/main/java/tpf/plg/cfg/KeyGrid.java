@@ -96,7 +96,7 @@ class KeyGrid extends PanelGrid {
       jPanel.add(ComponentFactory.createSeparator());
       {
         JButton myJButton = ComponentFactory.createJButton("icon.efb.png", "go to highlight notes outside default scale of keysignature");
-        myJButton.addActionListener(myActionEvent -> goToException());
+        myJButton.addActionListener(_ -> goToException());
         jPanel.add(myJButton);
       }
       jPanel.add(ComponentFactory.createSeparator());
@@ -108,7 +108,7 @@ class KeyGrid extends PanelGrid {
           myJToggleButton.setPreferredSize(new Dimension(28, 28));
           myJToggleButton.setFocusable(false);
           myJToggleButton.setSelected(myDiatonicDatabase.getDiatonicPrecision(tag));
-          myJToggleButton.addActionListener(myActionEvent -> myDiatonicDatabase.setDiatonicPrecision(tag, myJToggleButton.isSelected()));
+          myJToggleButton.addActionListener(_ -> myDiatonicDatabase.setDiatonicPrecision(tag, myJToggleButton.isSelected()));
           jPanel.add(myJToggleButton);
         }
       }
@@ -122,7 +122,7 @@ class KeyGrid extends PanelGrid {
         jButton.setMargin(new Insets(0, 0, 0, 0));
         jButton.setFont(new Font(Font.DIALOG, Font.PLAIN, 12));
         jButton.setPreferredSize(new Dimension(firstLabelWidth, 28));
-        jButton.addActionListener(actionEvent -> {
+        jButton.addActionListener(_ -> {
           int pitch_delta = spinnerTranspose.getValue();
           Score score = scoreModel.myScore;
           KeySignature keySignature = Naturs.keySignature(Natur.fromPitch(score.keySignature.tonic() + pitch_delta));
@@ -139,7 +139,7 @@ class KeyGrid extends PanelGrid {
       spinnerTranspose.setValue(0);
       spinnerTranspose.addToComponent(jPanel, "transpose by semitones");
     }
-    scoreModel.metaSubscribers.add(myScore -> updateLabels());
+    scoreModel.metaSubscribers.add(_ -> updateLabels());
   }
 
   private void goToException() {

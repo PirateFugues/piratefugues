@@ -24,7 +24,7 @@ class VoiceGrid extends PanelGrid {
         spinnerLabel.addToComponent(jPanel, "midi instrument");
       }
       JButton jButton = ComponentFactory.createJButton("icon.bea.png");
-      jButton.addActionListener(actionEvent -> {
+      jButton.addActionListener(_ -> {
         new InstrumentMenu() {
           @Override
           public void spun(MidiInstrument midiInstrument) {

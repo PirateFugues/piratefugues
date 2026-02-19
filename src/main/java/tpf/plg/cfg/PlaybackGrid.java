@@ -35,7 +35,7 @@ class PlaybackGrid extends PanelGrid {
         // myJToggleButton.setToolTipText("playback with trills");
         // myJToggleButton.setPreferredSize(new Dimension(icon_width, 28));
         jToggleButton.setSelected(audioModel.playshake);
-        jToggleButton.addActionListener(myActionEvent -> audioModel.playshake = jToggleButton.isSelected());
+        jToggleButton.addActionListener(_ -> audioModel.playshake = jToggleButton.isSelected());
         jPanel.add(jToggleButton);
       }
       {
@@ -47,7 +47,7 @@ class PlaybackGrid extends PanelGrid {
         // myJToggleButton.setToolTipText("playback with chords");
         // myJToggleButton.setPreferredSize(new Dimension(icon_width, 28));
         jToggleButton.setSelected(audioModel.accompany);
-        jToggleButton.addActionListener(myActionEvent -> audioModel.accompany = jToggleButton.isSelected());
+        jToggleButton.addActionListener(_ -> audioModel.accompany = jToggleButton.isSelected());
         jPanel.add(jToggleButton);
       }
       {
@@ -59,7 +59,7 @@ class PlaybackGrid extends PanelGrid {
         // myJToggleButton.setToolTipText("playback with figured bass");
         // myJToggleButton.setPreferredSize(new Dimension(icon_width, 28));
         jToggleButton.setSelected(audioModel.figuredbass);
-        jToggleButton.addActionListener(myActionEvent -> audioModel.figuredbass = jToggleButton.isSelected());
+        jToggleButton.addActionListener(_ -> audioModel.figuredbass = jToggleButton.isSelected());
         jPanel.add(jToggleButton);
       }
       jPanel.add(ComponentFactory.createSeparator());
@@ -88,7 +88,7 @@ class PlaybackGrid extends PanelGrid {
         jToggleButton.setToolTipText(toolTip);
         jToggleButton.setPreferredSize(new Dimension(firstLabelWidth, 28));
         jToggleButton.setSelected(audioModel.dynamics);
-        jToggleButton.addActionListener(myActionEvent -> audioModel.dynamics = jToggleButton.isSelected());
+        jToggleButton.addActionListener(_ -> audioModel.dynamics = jToggleButton.isSelected());
         jPanel.add(jToggleButton);
       }
       {
@@ -109,7 +109,7 @@ class PlaybackGrid extends PanelGrid {
           SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(0, 1, 2, 3, 4);
           spinnerLabel.addSpinnerListener(myInteger -> audioModel.metronome = myInteger);
           spinnerLabel.addSpinnerListener( //
-              myInteger -> jLabel.setIcon(audioModel.metronome == 0 ? met0 : met1));
+              _ -> jLabel.setIcon(audioModel.metronome == 0 ? met0 : met1));
           jLabel.setIcon(audioModel.metronome == 0 ? met0 : met1);
           spinnerLabel.setValue(audioModel.metronome);
           spinnerLabel.addToComponent(jPanel, "metronome depth");

@@ -27,7 +27,7 @@ class CadenceGrid extends PanelGrid {
       {
         jButtonCadence = ComponentFactory.createJButton("icon.cmy.png");
         jButtonCadence.setToolTipText("compile cadence database");
-        jButtonCadence.addActionListener(myActionEvent -> //
+        jButtonCadence.addActionListener(_ -> //
         MusedataIterator.inThread(scoreModel.musedataSet, scoreModel.prependMusedataVisitors( //
             new CadenceStatic(), //
             new BaseMusedataVisitor() {
@@ -46,7 +46,7 @@ class CadenceGrid extends PanelGrid {
       {
         JButton jButton = ComponentFactory.createJButton("format/icon.html.png");
         jButton.setToolTipText("export statistics to html");
-        jButton.addActionListener(myActionEvent -> {
+        jButton.addActionListener(_ -> {
           try {
             new CadenceDatabaseHtml(CadenceStatic.getDatabase()).openAction();
           } catch (IOException e) {

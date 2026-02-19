@@ -89,7 +89,7 @@ public final class TowerPlugin extends StackPlugin {
     {
       JMenuItem jMenuItem = new JMenuItem("chord instances as short filter " + measureCounter.textInterval(ticksRange), //
           ComponentFactory.getIcon("icon.fun.png"));
-      jMenuItem.addActionListener(myActionEvent -> {
+      jMenuItem.addActionListener(_ -> {
         CoverageBundle coverageBundle = new CoverageBundle(scoreModel.scoreChordsInstance);
         scoreModel.myScore.triad.putAll(ticksRange.capMap(coverageBundle.projectOnsets()));
         scoreModel.fireChange(beg, end);
@@ -100,7 +100,7 @@ public final class TowerPlugin extends StackPlugin {
     {
       JMenuItem jMenuItem = new JMenuItem("chord instances as long filter " + measureCounter.textInterval(ticksRange), //
           ComponentFactory.getIcon("icon.fun.png"));
-      jMenuItem.addActionListener(actionEvent -> {
+      jMenuItem.addActionListener(_ -> {
         CoverageBundle coverageBundle = new CoverageBundle(scoreModel.scoreChordsInstance);
         for (Entry<Integer, NavigableMap<Integer, List<ChordCoverage>>> myEntry : ticksRange.capMap(coverageBundle.navigableMap).entrySet()) {
           final int ticks_beg = myEntry.getKey();
@@ -122,7 +122,7 @@ public final class TowerPlugin extends StackPlugin {
     {
       // TODO TPF indicate
       JMenuItem jMenuItem = new JMenuItem("insert chords from clipboard", ComponentFactory.getIcon("icon.pst.gif"));
-      jMenuItem.addActionListener(actionEvent -> scoreModel.pasteChord(beg));
+      jMenuItem.addActionListener(_ -> scoreModel.pasteChord(beg));
       jMenuItem.setEnabled(ScoreClipboard.global.hasContent(scoreModel.myScore.voices()));
       jPopupMenu.add(jMenuItem);
     }
@@ -130,7 +130,7 @@ public final class TowerPlugin extends StackPlugin {
     {
       JMenuItem jMenuItem = new JMenuItem("clear chords " + measureCounter.textInterval(ticksRange), //
           ComponentFactory.ICON_TRASH);
-      jMenuItem.addActionListener(actionEvent -> {
+      jMenuItem.addActionListener(_ -> {
         ticksRange.capMap(scoreModel.myScore.triad).clear();
         scoreModel.fireChange(0, 0);
       });

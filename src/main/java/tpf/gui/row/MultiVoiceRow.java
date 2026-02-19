@@ -79,12 +79,12 @@ public abstract class MultiVoiceRow extends StaffRow {
       if (hasSingleVoice()) {
         jButton = createSmallButton(null, "stem up/down");
         final VoiceModel voiceModel = getFirstVoiceModel();
-        jButton.addActionListener(myActionEvent -> {
+        jButton.addActionListener(_ -> {
           voiceModel.stem = voiceModel.stem.toggle();
           jComponent.repaint();
           jButton.setIcon(StemIcon.MAP.get(voiceModel.stem));
         });
-        voiceModel.scoreModel.metaSubscribers.add(score -> jButton.setIcon(StemIcon.MAP.get(voiceModel.stem)));
+        voiceModel.scoreModel.metaSubscribers.add(_ -> jButton.setIcon(StemIcon.MAP.get(voiceModel.stem)));
       } else {
         jButton = createSmallButton(ComponentFactory.ICON_NULL, "stems disabled");
         jButton.setEnabled(false);
@@ -111,8 +111,8 @@ public abstract class MultiVoiceRow extends StaffRow {
         }
       });
       VoiceModel voiceModel = getFirstVoiceModel();
-      voiceModel.clefSubscribers.add(myClef -> jLabel.setIcon(ClefMenu.MAP.get(voiceModel.voice.clef)));
-      voiceModel.scoreModel.metaSubscribers.add(myScore -> jLabel.setIcon(ClefMenu.MAP.get(voiceModel.voice.clef)));
+      voiceModel.clefSubscribers.add(_ -> jLabel.setIcon(ClefMenu.MAP.get(voiceModel.voice.clef)));
+      voiceModel.scoreModel.metaSubscribers.add(_ -> jLabel.setIcon(ClefMenu.MAP.get(voiceModel.voice.clef)));
       jPanelEast.add("Center", jLabel);
     }
     // ---
@@ -183,7 +183,7 @@ public abstract class MultiVoiceRow extends StaffRow {
 
   /** getPlayActionListener is for override by {@link MaterialRow} */
   protected ActionListener getPlayActionListener() {
-    return actionEvent -> {
+    return _ -> {
       AudioConfiguration audioConfiguration = scoreModel.audioModel.getAudioConfiguration(new LinkedList<>());
       for (VoiceModel voiceModel : voiceModelList)
         audioConfiguration.voices.add(voiceModel.voice);

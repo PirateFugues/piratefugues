@@ -67,7 +67,7 @@ public class TagMenu extends StandardMenu {
       for (int c0 : IntRange.positive(tagModel.myScore.voices() + 1)) {
         final int voice = c0;
         JMenuItem jMenuItem = new JMenuItem("at index " + voice);
-        jMenuItem.addActionListener(myActionEvent -> {
+        jMenuItem.addActionListener(_ -> {
           tagModel.myScore.voices.add(voice, new Voice());
           reopen();
         });
@@ -77,7 +77,7 @@ public class TagMenu extends StandardMenu {
     }
     {
       JMenuItem jMenuItem = new JMenuItem("permute voices");
-      jMenuItem.addActionListener(myActionEvent -> {
+      jMenuItem.addActionListener(_ -> {
         VoicePermutation voicePermutation = new VoicePermutation();
         Tensor id = Range.of(0, tagModel.myScore.voices());
         voicePermutation.permutation = id;
@@ -101,7 +101,7 @@ public class TagMenu extends StandardMenu {
     }
     {
       JMenuItem jMenuItem = new JMenuItem("drop empty voices", ComponentFactory.ICON_TRASH);
-      jMenuItem.addActionListener(myActionEvent -> {
+      jMenuItem.addActionListener(_ -> {
         Duplicates.removeEmptyVoices(tagModel.myScore);
         reopen();
       });
@@ -119,7 +119,7 @@ public class TagMenu extends StandardMenu {
     for (AbstractFrame abstractFrame : tagModel.frameGroup.list) {
       JMenuItem jMenuItem = new JMenuItem(abstractFrame.getWindowName());
       jMenuItem.setEnabled(!abstractFrame.jDialog.isVisible());
-      jMenuItem.addActionListener(myActionEvent -> abstractFrame.jDialog.setVisible(true));
+      jMenuItem.addActionListener(_ -> abstractFrame.jDialog.setVisible(true));
       jPopupMenu.add(jMenuItem);
     }
     jPopupMenu.addSeparator();
@@ -131,7 +131,7 @@ public class TagMenu extends StandardMenu {
         if (encoding.isExportable()) {
           JMenuItem jMenuItem = new JMenuItem("to " + encoding, EncodingIcon.MAP.get(encoding));
           jMenuItem.setToolTipText("directory " + Exports.getFormatFile(encoding, ""));
-          jMenuItem.addActionListener(myActionEvent -> new Thread(() -> {
+          jMenuItem.addActionListener(_ -> new Thread(() -> {
             if (GlobalSwitch.GLOBAL.hideExportGui)
               Exports.withoutUi(encoding, tagModel.myScore, tagModel.sourceTag);
             else
@@ -148,7 +148,7 @@ public class TagMenu extends StandardMenu {
         JMenuItem jMenuItem = new JMenuItem("all midis", EncodingIcon.MAP.get(Encoding.MIDI));
         // File myFile = Exports.getFormatFile(myFormat, myTagModel.mySourceTag.myTitle + "_" + myEntry.getKey() + ".mid");
         // myJMenuItem.setToolTipText("target " + myFile);
-        jMenuItem.addActionListener(actionEvent -> {
+        jMenuItem.addActionListener(_ -> {
           tagModel.audioModel.selectAll();
           String title = tagModel.sourceTag.title;
           Exports.midis(tagModel, title, title);
@@ -159,7 +159,7 @@ public class TagMenu extends StandardMenu {
         JMenuItem jMenuItem = new JMenuItem("Pianoteq conversion");
         // File myFile = Exports.getFormatFile(myFormat, myTagModel.mySourceTag.myTitle + "_" + myEntry.getKey() + ".mid");
         // myJMenuItem.setToolTipText("target " + myFile);
-        jMenuItem.addActionListener(actionEvent -> {
+        jMenuItem.addActionListener(_ -> {
           tagModel.audioModel.selectAll();
           Exports.pianoteq(tagModel, tagModel.sourceTag.title, tagModel.sourceTag.title);
           // Exports.midis(myTagModel, myTagModel.mySourceTag.myTitle, myTagModel.mySourceTag.myTitle);
@@ -208,7 +208,7 @@ public class TagMenu extends StandardMenu {
       // ---
       {
         JMenuItem jMenuItem = new JMenuItem("viewport snapshot", ComponentFactory.getIcon("icon.fdf.png"));
-        jMenuItem.addActionListener(actionEvent -> {
+        jMenuItem.addActionListener(_ -> {
           File file = Exports.getImageFile(tagModel.sourceTag + "." + getDateFormat().format(new Date()) + "." + myExtension);
           ImageExport.of(file.toPath(), abstractPlugin.getViewportImage());
           GlobalSwitch.navigateTo(file);
@@ -219,7 +219,7 @@ public class TagMenu extends StandardMenu {
       // ---
       for (Plugin plugin : new Plugin[] { Plugin.Editor, Plugin.Tower }) {
         JMenuItem jMenuItem = new JMenuItem("offscreen render " + plugin.toString(), ComponentFactory.getIcon("icon.sht.png"));
-        jMenuItem.addActionListener(actionEvent -> {
+        jMenuItem.addActionListener(_ -> {
           Score score = tagModel.myScore;
           Optional<Integer> beg = score.entry();
           if (beg.isPresent()) {
@@ -235,7 +235,7 @@ public class TagMenu extends StandardMenu {
       }
       {
         JMenuItem jMenuItem = new JMenuItem("offscreen render Macro", ComponentFactory.getIcon("icon.sht.png"));
-        jMenuItem.addActionListener(myActionEvent -> {
+        jMenuItem.addActionListener(_ -> {
           Score score = tagModel.myScore;
           Optional<Integer> beg = score.entry();
           if (beg.isPresent()) {
@@ -268,7 +268,7 @@ public class TagMenu extends StandardMenu {
     jPopupMenu.addSeparator();
     {
       JMenuItem jMenuItem = new JMenuItem("close score [ctrl+w]", ComponentFactory.getIcon("icon.red.png"));
-      jMenuItem.addActionListener(myActionEvent -> tagModel.close());
+      jMenuItem.addActionListener(_ -> tagModel.close());
       jPopupMenu.add(jMenuItem);
     }
   }

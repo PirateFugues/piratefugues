@@ -70,7 +70,7 @@ public class RatingSummaryRow extends PanelGrid {
       // ---
       jButtonFull = ComponentFactory.createJButton("icon.cka.png"); // new JButton(ComponentFactory.getIcon("icon.cka.png"))
       jButtonFull.setToolTipText("select all");
-      jButtonFull.addActionListener(myActionEvent -> {
+      jButtonFull.addActionListener(_ -> {
         for (RatingResult ratingResult : tower.ratingMap.values()) {
           ratingResult.selection_beg = 0;
           ratingResult.selection_end = ratingResult.length;
@@ -82,12 +82,12 @@ public class RatingSummaryRow extends PanelGrid {
       // ---
       jButtonNext = ComponentFactory.createJButton("icon.drl.png"); // new JButton(ComponentFactory.getIcon("icon.drl.png"))
       jButtonNext.setToolTipText("narrow down to selection");
-      jButtonNext.addActionListener(actionEvent -> tower.stackBuilder.stack_push(tower.createFromFilter()));
+      jButtonNext.addActionListener(_ -> tower.stackBuilder.stack_push(tower.createFromFilter()));
       jPanel.add(jButtonNext);
       // ---
       jButtonBest = ComponentFactory.createJButton("icon.trp.png"); // new JButton(ComponentFactory.getIcon("icon.trp.png"))
       jButtonBest.setToolTipText("jump to weighted preference");
-      jButtonBest.addActionListener(myActionEvent -> {
+      jButtonBest.addActionListener(_ -> {
         tower.selected_index = scoreModel.selectorModel.getActiveSelector().getFavorite(tower);
         tower.ratingChanged();
       });

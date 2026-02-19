@@ -79,7 +79,7 @@ class ConditionerGrid extends PanelGrid {
         jPanel.add(ComponentFactory.createSeparator());
         JButton jButton = ComponentFactory.getJButton(ComponentFactory.getIcon("format/icon.html.png"));
         jButton.setToolTipText("export tracking statistics to html");
-        jButton.addActionListener(myActionEvent -> {
+        jButton.addActionListener(_ -> {
           try {
             GlobalSwitch.open( //
                 new TrackingReport(Conditioner.getInstance().getTrackingBase()).asHtml());
@@ -116,7 +116,7 @@ class ConditionerGrid extends PanelGrid {
         jPanel.add(ComponentFactory.createSeparator());
         JButton jButton = ComponentFactory.getJButton(ComponentFactory.getIcon("format/icon.html.png"));
         jButton.setToolTipText("export momentum statistics to html");
-        jButton.addActionListener(myActionEvent -> {
+        jButton.addActionListener(_ -> {
           try {
             GlobalSwitch.open(new MomentumReport(Conditioner.getInstance().getMomentumBase().myBaseMap).asHtml());
           } catch (IOException e) {
@@ -176,7 +176,7 @@ class ConditionerGrid extends PanelGrid {
           jToggleButton.setBorderPainted(false);
           jToggleButton.setText(getSeparator(jToggleButton.isSelected()));
           jToggleButton.setPreferredSize(new Dimension(16, 28));
-          jToggleButton.addActionListener(myActionEvent -> {
+          jToggleButton.addActionListener(_ -> {
             projectionAttributes.bitSet.set(index, jToggleButton.isSelected());
             jToggleButton.setText(getSeparator(jToggleButton.isSelected()));
             jLabelPartition.setText("" + projectionAttributes.getVoicePartition(voices));

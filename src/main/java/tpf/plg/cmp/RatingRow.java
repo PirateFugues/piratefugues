@@ -118,7 +118,7 @@ public class RatingRow extends AbstractRow {
         jToggleButtonEna.setSelectedIcon(ComponentFactory.getIcon("icon.rc1.png"));
         jToggleButtonEna.setPreferredSize(new Dimension(16, 16));
         jToggleButtonEna.setBorderPainted(false);
-        jToggleButtonEna.addActionListener(myActionEvent -> {
+        jToggleButtonEna.addActionListener(_ -> {
           if (jToggleButtonEna.isSelected())
             scoreModel.ratingBlock.add(rating);
           else

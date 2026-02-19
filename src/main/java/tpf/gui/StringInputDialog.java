@@ -80,7 +80,7 @@ public abstract class StringInputDialog {
         jButton.setFocusable(false);
         jButton.setBorderPainted(false);
         jButton.setPreferredSize(new Dimension(30, 16));
-        jButton.addActionListener(myActionEvent -> {
+        jButton.addActionListener(_ -> {
           jTextField.setText(CharsetGerman.autoReplaceGerman(jTextField.getText()));
           textAction(jTextField.getText());
         });

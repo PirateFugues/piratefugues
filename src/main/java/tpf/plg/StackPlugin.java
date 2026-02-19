@@ -69,7 +69,7 @@ public abstract class StackPlugin extends ConditionPlugin {
       jToggleButton.setPreferredSize(dimension);
       jToggleButton.setToolTipText("glue low");
       jToggleButton.setSelected(getStackBuilder().insert_lo);
-      jToggleButton.addActionListener(myActionEvent -> getStackBuilder().insert_lo = jToggleButton.isSelected());
+      jToggleButton.addActionListener(_ -> getStackBuilder().insert_lo = jToggleButton.isSelected());
       jToolBar.add(jToggleButton);
     }
     {
@@ -77,26 +77,26 @@ public abstract class StackPlugin extends ConditionPlugin {
       jToggleButton.setPreferredSize(dimension);
       jToggleButton.setToolTipText("glue high");
       jToggleButton.setSelected(getStackBuilder().glue_hi);
-      jToggleButton.addActionListener(myActionEvent -> getStackBuilder().glue_hi = jToggleButton.isSelected());
+      jToggleButton.addActionListener(_ -> getStackBuilder().glue_hi = jToggleButton.isSelected());
       jToolBar.add(jToggleButton);
     }
     jToolBar.addSeparator();
     // ---
     {
-      jButtonStop.addActionListener(actionEvent -> jButtonStop.setEnabled(getStackBuilder().cancel()));
+      jButtonStop.addActionListener(_ -> jButtonStop.setEnabled(getStackBuilder().cancel()));
       jButtonStop.setPreferredSize(dimension);
       jButtonStop.setToolTipText("stop computation [ctrl+c]");
       jToolBar.add(jButtonStop);
     }
     // ---
     {
-      jButtonBack.addActionListener(actionEvent -> getStackBuilder().stepBack());
+      jButtonBack.addActionListener(_ -> getStackBuilder().stepBack());
       jButtonBack.setPreferredSize(dimension);
       jButtonBack.setToolTipText("step back");
       jToolBar.add(jButtonBack);
     }
     {
-      jButtonRemv.addActionListener(myActionEvent -> {
+      jButtonRemv.addActionListener(_ -> {
         if (getStackBuilder().isComputing)
           getStackBuilder().continueComputing = false;
         else {
@@ -110,7 +110,7 @@ public abstract class StackPlugin extends ConditionPlugin {
       jToolBar.add(jButtonRemv);
     }
     {
-      jButtonView.addActionListener(myActionEvent -> {
+      jButtonView.addActionListener(_ -> {
         Tower myTower = getStackBuilder().stack_peek();
         setViewAtTicks(myTower.ticks_offset);
       });
@@ -119,7 +119,7 @@ public abstract class StackPlugin extends ConditionPlugin {
       jToolBar.add(jButtonView);
     }
     {
-      jButtonStep.addActionListener(myActionEvent -> getStackBuilder().advance());
+      jButtonStep.addActionListener(_ -> getStackBuilder().advance());
       jButtonStep.setPreferredSize(dimension);
       jButtonStep.setToolTipText("advance");
       jToolBar.add(jButtonStep);

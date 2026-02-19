@@ -48,7 +48,7 @@ public abstract class AbstractPlugin {
     jToggleButtonPlugin.setToolTipText(getPlugin() + " plugin");
     jToggleButtonPlugin.setBorderPainted(false);
     jToggleButtonPlugin.setOpaque(false);
-    jToggleButtonPlugin.addActionListener(actionEvent -> abstractFrame.setPlugin(getPlugin()));
+    jToggleButtonPlugin.addActionListener(_ -> abstractFrame.setPlugin(getPlugin()));
     // jToolBar.setBackground(Colors.selection);
   }
 

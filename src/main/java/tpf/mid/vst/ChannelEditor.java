@@ -52,7 +52,7 @@ class ChannelEditor {
         jToggleButton.setHorizontalAlignment(SwingConstants.RIGHT);
         jToggleButton.setPreferredSize(new Dimension(20, rowheight - 2));
         jToggleButton.setText("" + (stop + 1));
-        jToggleButton.addActionListener(m -> {
+        jToggleButton.addActionListener(_ -> {
           try {
             int value = jToggleButton.isSelected() ? 0x7f : 0;
             new MidiLive(TpfLocal.INSTANCE.getMidiPut()).sendNrpnAndData(1, nrpn, value); // TODO TPF nrpn channel should come from elsewhere
@@ -65,7 +65,7 @@ class ChannelEditor {
       {
         JTextField jTextField = new JTextField();
         SpinnerLabel<Dynamic> spinnerLabel = SpinnerLabel.of(Dynamic.values());
-        spinnerLabel.addSpinnerListener(type -> updateData());
+        spinnerLabel.addSpinnerListener(_ -> updateData());
         jTextField.addKeyListener(new KeyAdapter() {
           @Override
           public void keyReleased(KeyEvent keyEvent) {

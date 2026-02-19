@@ -25,7 +25,7 @@ public class SearchGrid extends PanelGrid {
         jToggleButton.setToolTipText(toolTip);
         jToggleButton.setPreferredSize(new Dimension(ConditionerGrid.extendedLabelWidth, 28)); // vgap=1
         jToggleButton.setSelected(scoreModel.matcherEnabled);
-        jToggleButton.addActionListener(myActionEvent -> scoreModel.matcherEnabled = jToggleButton.isSelected());
+        jToggleButton.addActionListener(_ -> scoreModel.matcherEnabled = jToggleButton.isSelected());
         myJPanel.add(jToggleButton);
       }
       {
@@ -33,7 +33,7 @@ public class SearchGrid extends PanelGrid {
         jToggleButton.setPreferredSize(new Dimension(28, 28));
         jToggleButton.setFocusable(false);
         jToggleButton.setSelected(scoreModel.matcherUnique);
-        jToggleButton.addActionListener(myActionEvent -> scoreModel.matcherUnique = jToggleButton.isSelected());
+        jToggleButton.addActionListener(_ -> scoreModel.matcherUnique = jToggleButton.isSelected());
         myJPanel.add(jToggleButton);
       }
       {

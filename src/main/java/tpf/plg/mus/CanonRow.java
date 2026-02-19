@@ -28,7 +28,7 @@ class CanonRow extends PanelGrid {
       {
         JButton jButton = ComponentFactory.createJButton("icon.bil8.png");
         jButton.setToolTipText("toggle empty/single selection");
-        jButton.addActionListener(myActionEvent -> {
+        jButton.addActionListener(_ -> {
           if (scoreModel.musedataSet.isEmpty()) {
             if (scoreModel instanceof TagModel tagModel)
               scoreModel.musedataSet.add(tagModel.sourceTag.musedata);
@@ -78,7 +78,7 @@ class CanonRow extends PanelGrid {
       {
         JButton jButton = ComponentFactory.createJButton("icon.fsv.png");
         jButton.setToolTipText("save or create new canon");
-        jButton.addActionListener(actionEvent -> {
+        jButton.addActionListener(_ -> {
           if (!scoreModel.musedataSet.isEmpty()) {
             int limit = 20;
             StringBuilder stringBuilder = new StringBuilder("Title of canon:");
@@ -106,7 +106,7 @@ class CanonRow extends PanelGrid {
       {
         JButton jButton = ComponentFactory.createJButton("icon.trs.png");
         jButton.setToolTipText("delete canon [?]");
-        jButton.addActionListener(myActionEvent -> {
+        jButton.addActionListener(_ -> {
           boolean isYes = 0 == JOptionPane.showConfirmDialog(null, //
               "Delete canon definition\n\u3000" + spinnerLabel.getValue(), //
               "Unlist canon?", JOptionPane.YES_NO_OPTION);

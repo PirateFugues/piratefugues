@@ -79,7 +79,7 @@ public class EditorPlugin extends ScorePlugin {
     {
       JToggleButton jToggleButton = ComponentFactory.createJToggleButton("icon.bra.png", "show tangens extensions"); // icon.tre.gif
       jToggleButton.setSelected(scoreModel.displayConfiguration.extension);
-      jToggleButton.addActionListener(myActionEvent -> {
+      jToggleButton.addActionListener(_ -> {
         scoreModel.displayConfiguration.extension = jToggleButton.isSelected();
         scoreModel.requestTickedRepaint();
       });
@@ -111,7 +111,7 @@ public class EditorPlugin extends ScorePlugin {
       if (scoreModel instanceof TagModel tagModel) {
         {
           JButton jButton = ComponentFactory.createJButton("icon.sty.png", "configure export parameters");
-          jButton.addActionListener(myActionEvent -> {
+          jButton.addActionListener(_ -> {
             // Set<ExportParam> set = ExportParam.getRelevant(tagModel.myScore, EnumSet.allOf(ExportParam.class));
             Exports.showExportOptionsDialog(tagModel);
           });
@@ -151,7 +151,7 @@ public class EditorPlugin extends ScorePlugin {
     // myJPopupMenu.add(new JLabel("ticks range "+myMeasureCounter.textInterval(beg, end)));
     {
       JMenuItem jMenuItem = new JMenuItem("insert canvas " + myMeasureCounter.textInterval(ticksRange), ComponentFactory.getIcon("icon.ins.png"));
-      jMenuItem.addActionListener(myActionEvent -> {
+      jMenuItem.addActionListener(_ -> {
         scoreModel.insertBlank(beg, end);
         revalidate();
       });
@@ -162,7 +162,7 @@ public class EditorPlugin extends ScorePlugin {
     // ---
     {
       JMenuItem jMenuItem = new JMenuItem("cut " + myMeasureCounter.textInterval(ticksRange), ComponentFactory.getIcon("icon.cut.png"));
-      jMenuItem.addActionListener(myActionEvent -> {
+      jMenuItem.addActionListener(_ -> {
         scoreModel.cut(beg, end);
         revalidate();
       });
@@ -171,14 +171,14 @@ public class EditorPlugin extends ScorePlugin {
     }
     {
       JMenuItem jMenuItem = new JMenuItem("copy " + myMeasureCounter.textInterval(ticksRange), ComponentFactory.getIcon("icon.cpy.png"));
-      jMenuItem.addActionListener(myActionEvent -> scoreModel.copy(beg, end));
+      jMenuItem.addActionListener(_ -> scoreModel.copy(beg, end));
       jMenuItem.setEnabled(end <= scoreModel.snapshot.scoreArray.ticks());
       jPopupMenu.add(jMenuItem);
     }
     // ---
     {
       JMenuItem myJMenuItem = new JMenuItem("paste at " + myMeasureCounter.textLocation(beg), ComponentFactory.getIcon("icon.pst.gif"));
-      myJMenuItem.addActionListener(myActionEvent -> {
+      myJMenuItem.addActionListener(_ -> {
         scoreModel.paste(beg);
         revalidate();
       });
@@ -194,7 +194,7 @@ public class EditorPlugin extends ScorePlugin {
         Voice myVoice = scoreModel.myScore.voices.get(voice);
         JMenuItem jMenuItem = new JMenuItem("voice " + voice);
         jMenuItem.setEnabled(!scoreModel.myScore.voices.get(voice).isEmpty(ticksRange));
-        jMenuItem.addActionListener(myActionEvent -> { //
+        jMenuItem.addActionListener(_ -> { //
           ShredsFlatten.shred(myVoice);
           new LinkedList<>(myVoice.navigableMap.subMap(beg, end).keySet()) //
               .forEach(myVoice.navigableMap::remove);
@@ -219,7 +219,7 @@ public class EditorPlugin extends ScorePlugin {
       for (int voice : IntRange.positive(scoreModel.myScore.voices())) {
         JMenuItem jMenuItem = new JMenuItem("voice " + voice);
         jMenuItem.setEnabled(!scoreModel.myScore.voices.get(voice).isEmpty(ticksRange));
-        jMenuItem.addActionListener(myActionEvent -> {
+        jMenuItem.addActionListener(_ -> {
           Duplicates.removeDuplicateNotes(scoreModel.myScore, voice, ticksRange);
           scoreModel.fireChange(beg, end);
         });
@@ -237,7 +237,7 @@ public class EditorPlugin extends ScorePlugin {
         boolean isEnabled = !ticksRange.capMap(myVoice.press).isEmpty();
         any |= isEnabled;
         jMenuItem.setEnabled(isEnabled);
-        jMenuItem.addActionListener(actionEvent -> {
+        jMenuItem.addActionListener(_ -> {
           ticksRange.capMap(myVoice.press).clear();
           scoreModel.requestTickedRepaint();
         });
@@ -247,7 +247,7 @@ public class EditorPlugin extends ScorePlugin {
       {
         JMenuItem myJMenuItem = new JMenuItem("all voices");
         myJMenuItem.setEnabled(any);
-        myJMenuItem.addActionListener(actionEvent -> {
+        myJMenuItem.addActionListener(_ -> {
           scoreModel.myScore.voices.forEach(myVoice -> ticksRange.capMap(myVoice.press).clear());
           scoreModel.requestTickedRepaint();
         });
@@ -259,7 +259,7 @@ public class EditorPlugin extends ScorePlugin {
     {
       JMenuItem jMenuItem = new JMenuItem("remove text " + myMeasureCounter.textInterval(ticksRange), //
           ComponentFactory.ICON_TRASH);
-      jMenuItem.addActionListener(actionEvent -> {
+      jMenuItem.addActionListener(_ -> {
         ticksRange.capMap(scoreModel.myScore.text).clear();
         scoreModel.notifyTextSubscribers();
       });
@@ -271,7 +271,7 @@ public class EditorPlugin extends ScorePlugin {
       // TODO TPF what is all this about again !?
       JMenuItem jMenuItem = new JMenuItem("find tensions musthave " + myMeasureCounter.textInterval(ticksRange), ComponentFactory.getIcon("icon.cnr.png"));
       jMenuItem.setEnabled(false);
-      jMenuItem.addActionListener(actionEvent -> {
+      jMenuItem.addActionListener(_ -> {
         TensionRegion myTensionRegion = new TensionRegion(scoreModel.myScore, beg, end, true);
         TensionInlay myTensionInlay = myTensionRegion.getInlay(Conditioner.getInstance().tensionBundle);
         scoreModel.tensionModel.installTension(myTensionInlay);
@@ -281,7 +281,7 @@ public class EditorPlugin extends ScorePlugin {
     {
       JMenuItem jMenuItem = new JMenuItem("find tensions covering " + myMeasureCounter.textInterval(ticksRange), ComponentFactory.getIcon("icon.cnr.png"));
       jMenuItem.setEnabled(false);
-      jMenuItem.addActionListener(actionEvent -> {
+      jMenuItem.addActionListener(_ -> {
         TensionRegion myTensionRegion = new TensionRegion(scoreModel.myScore, beg, end, false);
         TensionInlay myTensionInlay = myTensionRegion.getInlay(Conditioner.getInstance().tensionBundle);
         scoreModel.tensionModel.installTension(myTensionInlay);
@@ -291,7 +291,7 @@ public class EditorPlugin extends ScorePlugin {
     {
       JMenuItem jMenuItem = new JMenuItem("dialog tensions covering " + myMeasureCounter.textInterval(ticksRange), ComponentFactory.getIcon("icon.cnr.png"));
       jMenuItem.setEnabled(false);
-      jMenuItem.addActionListener(actionEvent -> {
+      jMenuItem.addActionListener(_ -> {
         TensionRegion myTensionRegion = new TensionRegion(scoreModel.myScore, beg, end, false);
         scoreModel.searchThread(new TensionMatcher(myTensionRegion));
       });
@@ -305,13 +305,13 @@ public class EditorPlugin extends ScorePlugin {
       {
         DodecatonicScale chromaticScale = scoreModel.myScore.keySignature.dodecatonicScale();
         JMenuItem jMenuItem = new JMenuItem("to chromatic scale " + chromaticScale.map().values());
-        jMenuItem.addActionListener(actionEvent -> applyNoteMap(myNote -> new Note(chromaticScale.getTone(myNote.tone().pitch()), myNote.ticks()), beg, end));
+        jMenuItem.addActionListener(_ -> applyNoteMap(myNote -> new Note(chromaticScale.getTone(myNote.tone().pitch()), myNote.ticks()), beg, end));
         jMenu.add(jMenuItem);
       }
       {
         HeptatonicScale diatonicScale = scoreModel.myScore.keySignature.diatonicScale();
         JMenuItem jMenuItem = new JMenuItem("to diatonic scale " + diatonicScale.map().values());
-        jMenuItem.addActionListener(actionEvent -> applyNoteMap(note -> diatonicScale.projectNote(note), beg, end));
+        jMenuItem.addActionListener(_ -> applyNoteMap(note -> diatonicScale.projectNote(note), beg, end));
         jMenu.add(jMenuItem);
       }
       jPopupMenu.add(jMenu);
@@ -333,7 +333,7 @@ public class EditorPlugin extends ScorePlugin {
     // }
     {
       JMenuItem jMenuItem = new JMenuItem("manual update " + myMeasureCounter.textInterval(ticksRange), ComponentFactory.getIcon("icon.ara.png"));
-      jMenuItem.addActionListener(myActionEvent -> scoreModel.fireChange(beg, end));
+      jMenuItem.addActionListener(_ -> scoreModel.fireChange(beg, end));
       jPopupMenu.add(jMenuItem);
     }
     jPopupMenu.addSeparator();
@@ -343,7 +343,7 @@ public class EditorPlugin extends ScorePlugin {
       {
         JMenuItem jMenuItem = new JMenuItem("relax rythm " + myMeasureCounter.textInterval(ticksRange.withMin(beg_floor)), //
             ComponentFactory.getIcon("icon.gob.png"));
-        jMenuItem.addActionListener(myActionEvent -> {
+        jMenuItem.addActionListener(_ -> {
           // ??? what does relax do actually
           int myInt = Rhythm.relax(scoreModel.myScore, beg_floor, end);
           if (0 < myInt) {
@@ -364,7 +364,7 @@ public class EditorPlugin extends ScorePlugin {
       {
         JMenuItem jMenuItem = new JMenuItem("clone into new score " + myMeasureCounter.textInterval(ticksRange), //
             ComponentFactory.getIcon("icon.lid.gif"));
-        jMenuItem.addActionListener(myActionEvent -> {
+        jMenuItem.addActionListener(_ -> {
           Score score = ScoreOps.clonePart(scoreModel.myScore, beg, end);
           CreateDialog createDialog = new CreateDialog("Save part as ...");
           createDialog.setTitle(myTitle, true);
@@ -383,7 +383,7 @@ public class EditorPlugin extends ScorePlugin {
       // ---
       {
         JMenuItem jMenuItem = new JMenuItem("midi exports " + myMeasureCounter.textInterval(ticksRange), EncodingIcon.MAP.get(Encoding.MIDI));
-        jMenuItem.addActionListener(myActionEvent -> Exports.midis(scoreModel, tagModel.sourceTag.title, myTitle));
+        jMenuItem.addActionListener(_ -> Exports.midis(scoreModel, tagModel.sourceTag.title, myTitle));
         jPopupMenu.add(jMenuItem);
       }
     }

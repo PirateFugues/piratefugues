@@ -57,7 +57,7 @@ public abstract class TickedRow extends AbstractRow {
 
   public TickedRow() {
     jComponent.addMouseListener(mouseListener);
-    jComponent.addMouseWheelListener(myMouseWheelEvent -> scoreModel.auto_scroll = false);
+    jComponent.addMouseWheelListener(_ -> scoreModel.auto_scroll = false);
     // ---
     if (hasDragCapability()) {
       MouseAdapter mouseAdapter = new MouseAdapter() {

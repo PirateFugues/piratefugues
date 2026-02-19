@@ -225,7 +225,7 @@ class CoreEmitter {
       joint = new Joint(Stream.concat( //
           joint.stream(), //
           new IntRange(joint.size(), voices_variable).stream() //
-              .mapToObj(voice -> Relation.nada))); // pad joint with nada
+              .mapToObj(_ -> Relation.nada))); // pad joint with nada
       // for (int c0 = myJoint.size(); c0 < voices_variable; ++c0)
       // myJoint.myList.add(Relation.nada); // pad joint with nada
       // ---

@@ -30,7 +30,7 @@ public abstract class ScrollablePlugin extends AbstractPlugin {
     jScrollPane.setBorder(null); // recently added
     jViewport = jScrollPane.getViewport();
     jViewport.setOpaque(false);
-    jViewport.addChangeListener(myChangeEvent -> {
+    jViewport.addChangeListener(_ -> {
       Rectangle rectangle = jViewport.getViewRect();
       abstractFrame.myViewportX = rectangle.x;
     });
@@ -46,7 +46,7 @@ public abstract class ScrollablePlugin extends AbstractPlugin {
     jTextFieldMeasure.setOpaque(true);
     jTextFieldMeasure.setHorizontalAlignment(SwingConstants.CENTER);
     jTextFieldMeasure.setToolTipText("measure in view");
-    jTextFieldMeasure.addActionListener(myActionEvent -> {
+    jTextFieldMeasure.addActionListener(_ -> {
       try {
         int index = Integer.parseInt(jTextFieldMeasure.getText());
         MeasureCounter measureCounter = scoreModel.getMeasureCounter();

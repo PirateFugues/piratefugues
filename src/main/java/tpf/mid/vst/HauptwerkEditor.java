@@ -71,7 +71,7 @@ public class HauptwerkEditor extends VirtualStudioEditor {
         jToggleButton.setToolTipText("check, if the use of this organ is recommended");
         jToggleButton.setSelected(hauptwerkOrgan.approved);
         jToggleButton.setPreferredSize(new Dimension(28, 28));
-        jToggleButton.addActionListener(myActionEvent -> hauptwerkOrgan.approved ^= true);
+        jToggleButton.addActionListener(_ -> hauptwerkOrgan.approved ^= true);
         jToolBar.add(jToggleButton);
       }
       jToolBar.addSeparator();

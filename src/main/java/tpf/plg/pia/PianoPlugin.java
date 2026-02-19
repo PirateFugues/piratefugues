@@ -64,7 +64,7 @@ public class PianoPlugin extends StackPlugin {
     // ---
     // myJToolBar.addSeparator();
     // ---
-    jToggleButtonAuto.addActionListener(myActionEvent -> {
+    jToggleButtonAuto.addActionListener(_ -> {
       if (jToggleButtonAuto.isSelected()) {
         pianoThread = new PianoThread(scoreModel) {
           @Override

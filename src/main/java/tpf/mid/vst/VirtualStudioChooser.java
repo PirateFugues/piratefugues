@@ -70,13 +70,13 @@ public class VirtualStudioChooser {
           }
         });
         jLabel.setToolTipText("click to configure virtual studio");
-        new LazyMouse(mouseEvent -> VirtualStudioEditor.showNonBlocking(spinnerLabel.getValue())).addListenersTo(jLabel);
+        new LazyMouse(_ -> VirtualStudioEditor.showNonBlocking(spinnerLabel.getValue())).addListenersTo(jLabel);
         jPanel.add(jLabel);
       }
       // ---
       {
         spinnerLabel.setMenuEnabled(false);
-        spinnerLabel.addSpinnerListener(myType -> updateGui());
+        spinnerLabel.addSpinnerListener(_ -> updateGui());
         // spinnerLabel.setList(VirtualStudios.values());
         spinnerLabel.addToComponent(jPanel, "instrument selector");
         // ---

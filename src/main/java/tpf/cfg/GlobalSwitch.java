@@ -4,6 +4,7 @@ package tpf.cfg;
 import java.io.File;
 import java.util.Objects;
 
+import ch.alpine.bridge.os.OperatingSystem;
 import ch.alpine.bridge.ref.ann.FieldClip;
 import ch.alpine.bridge.ref.ann.FieldLabel;
 import ch.alpine.bridge.ref.ann.FieldSelectionArray;
@@ -46,7 +47,7 @@ public class GlobalSwitch {
   /** @param file intended to open in explorer window while selected */
   public static void navigateTo(File file) {
     if (!GLOBAL.bypassShowFiles && Objects.nonNull(file))
-      DesktopHelper.navigateTo(file.toPath());
+      OperatingSystem.get().navigateTo(file.toPath());
   }
 
   /** can be used to open folders in explorer (without selecting any specific file in the folder)

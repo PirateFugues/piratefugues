@@ -32,7 +32,7 @@ public class PianoteqPresetEditor extends DefaultPianoEditor {
         } catch (Exception exception) {
           exception.printStackTrace();
         }
-        jComboBox.addActionListener(actionEvent -> getPianoteqPreset().preset = (String) jComboBox.getSelectedItem());
+        jComboBox.addActionListener(_ -> getPianoteqPreset().preset = (String) jComboBox.getSelectedItem());
         jToolBar.add(jComboBox);
       }
       jToolBar.addSeparator();

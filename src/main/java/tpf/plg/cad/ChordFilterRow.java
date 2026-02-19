@@ -50,7 +50,7 @@ public class ChordFilterRow extends ChordRow {
     // ---
     {
       JButton jButton = createSmallButton(iconPlay, "play chords");
-      jButton.addActionListener(actionEvent -> //
+      jButton.addActionListener(_ -> //
       scoreModel.audioModel.togglePlay(new AudioConfiguration( //
           new LinkedList<>(), true, false))); // override myScoreModel.myAudioModel.accompany
       jPanel.add("East", jButton);

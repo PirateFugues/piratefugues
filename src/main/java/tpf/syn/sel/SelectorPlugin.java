@@ -20,7 +20,7 @@ public class SelectorPlugin extends PlainPlugin {
       JToggleButton jToggleButton = new JToggleButton(selector.imageIcon);
       jToggleButton.setToolTipText(selector.toString().toLowerCase() + " weights");
       jToggleButton.setSelected(selector.equals(scoreModel.selectorModel.activeSelector));
-      jToggleButton.addActionListener(myActionEvent -> scoreModel.selectorModel.setActive(selector));
+      jToggleButton.addActionListener(_ -> scoreModel.selectorModel.setActive(selector));
       buttonGroup.add(jToggleButton);
       jToolBar.add(jToggleButton);
     }

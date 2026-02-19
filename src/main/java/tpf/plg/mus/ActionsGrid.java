@@ -24,7 +24,7 @@ class ActionsGrid extends PanelGrid { // this name is stupid
         jToggleButton.setPreferredSize(new Dimension(28, 28));
         jToggleButton.setFocusable(false);
         jToggleButton.setSelected(scoreModel.conditionerTangentsBundle);
-        jToggleButton.addActionListener(myActionEvent -> scoreModel.conditionerTangentsBundle = jToggleButton.isSelected());
+        jToggleButton.addActionListener(_ -> scoreModel.conditionerTangentsBundle = jToggleButton.isSelected());
         jPanel.add(jToggleButton);
       }
     }

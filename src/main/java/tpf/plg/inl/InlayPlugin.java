@@ -68,7 +68,7 @@ public class InlayPlugin extends ConditionPlugin {
     {
       JToggleButton jToggleButton = ComponentFactory.createJToggleButton("icon.evh.png", "event horizon restricted to past");
       jToggleButton.setSelected(inlayBuilder.anteOnly);
-      jToggleButton.addActionListener(myActionEvent -> {
+      jToggleButton.addActionListener(_ -> {
         inlayBuilder.anteOnly = jToggleButton.isSelected();
         inlayBuilder.resetAll();
       });
@@ -77,7 +77,7 @@ public class InlayPlugin extends ConditionPlugin {
     {
       JToggleButton jToggleButton = ComponentFactory.createJToggleButton("icon.cub.gif", "tonal when selected, otherwise chromatic");
       jToggleButton.setSelected(inlayBuilder.tonal);
-      jToggleButton.addActionListener(myActionEvent -> {
+      jToggleButton.addActionListener(_ -> {
         inlayBuilder.tonal = jToggleButton.isSelected();
         inlayBuilder.resetAll();
       });
@@ -87,7 +87,7 @@ public class InlayPlugin extends ConditionPlugin {
     // ---
     {
       inlayDetectionSubscriber.stateChanged(inlayBuilder.isSearching());
-      jToggleButtonSearching.addActionListener(myActionEvent -> inlayBuilder.setSearching(jToggleButtonSearching.isSelected()));
+      jToggleButtonSearching.addActionListener(_ -> inlayBuilder.setSearching(jToggleButtonSearching.isSelected()));
       jToggleButtonSearching.setToolTipText("enable/disable inlay search task");
       jToolBar.add(jToggleButtonSearching);
     }

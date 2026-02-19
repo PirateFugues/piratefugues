@@ -56,7 +56,7 @@ public class KeyboardPlugin extends PlainPlugin {
       JButton jButton = new JButton(ComponentFactory.getIcon("icon.bnd.png"));
       FieldsEditorParam.GLOBAL.minSize(jButton);
       jButton.setToolTipText("pitchrange from clef of voice");
-      jButton.addActionListener(myActionEvent -> {
+      jButton.addActionListener(_ -> {
         for (VoiceModel voiceModel : scoreModel.voiceModelList)
           voiceModel.pitchRange = scoreModel.clefBoundsModel.getPitchRange(voiceModel.voice.clef);
         repaintPluginRows();
@@ -86,7 +86,7 @@ public class KeyboardPlugin extends PlainPlugin {
     {
       final JToggleButton jToggleButton = ComponentFactory.createJToggleButton("icon.pla.png", "connect to midi in");
       jToggleButton.setEnabled(false); // TODO TPF
-      jToggleButton.addActionListener(actionEvent -> {
+      jToggleButton.addActionListener(_ -> {
         boolean myBoolean = jToggleButton.isSelected();
         try {
           if (myBoolean) {

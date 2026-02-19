@@ -228,7 +228,7 @@ class DisplayGrid extends PanelGrid {
       jPanel.add(ComponentFactory.createSeparator());
       {
         jButtonSequence.setToolTipText("search for sequences in database");
-        jButtonSequence.addActionListener(myActionEvent -> {
+        jButtonSequence.addActionListener(_ -> {
           int deltaIvory = scoreModel.ivoryProgression.getDeltaIvoryList().get(0);
           scoreModel.searchThread(new SequenceMatcher(deltaIvory, new int[] { 0, 1 }));
         });
@@ -237,7 +237,7 @@ class DisplayGrid extends PanelGrid {
       {
         JButton jButtonParallel = ComponentFactory.createJButton("icon.prl.png"); // ... sequence search
         jButtonParallel.setToolTipText("search for parallel perfect intervals in database");
-        jButtonParallel.addActionListener(myActionEvent -> {
+        jButtonParallel.addActionListener(_ -> {
           // int deltaIvory = myScoreModel.myIvoryProgression.getDeltaIvoryList().get(0);
           scoreModel.searchThread(new ParallelMatcher()); // deltaIvory, new int[] { 0, 1 }
         });

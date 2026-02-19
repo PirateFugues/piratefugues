@@ -22,7 +22,7 @@ class LilypondSaveSubscriber implements SaveSubscriber {
   LilypondSaveSubscriber(TagModel tagModel) {
     this.tagModel = tagModel;
     spinnerLabel.setValue(PreviewType.none);
-    spinnerLabel.addSpinnerListener(type -> open_fused = true);
+    spinnerLabel.addSpinnerListener(_ -> open_fused = true);
     // ---
     tagModel.saveSubscribers.add(this);
   }

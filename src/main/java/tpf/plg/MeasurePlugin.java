@@ -25,7 +25,7 @@ public class MeasurePlugin extends PlainPlugin {
   @Override
   public void design(JToolBar jToolBar) {
     JButton jButton = new JButton(ComponentFactory.getIcon("icon.aku.png"));
-    jButton.addActionListener(actionEvent -> {
+    jButton.addActionListener(_ -> {
       assignDefault();
       repaintPluginRows();
     });

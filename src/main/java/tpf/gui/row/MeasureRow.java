@@ -39,7 +39,7 @@ public class MeasureRow extends TickedRow {
       JCheckBox jCheckBox = new JCheckBox();
       jCheckBox.setToolTipText("select as rhythm pattern for voice " + voiceModel.getIndex());
       jCheckBox.setBackground(HuePalette.LUMA.getColor(voiceModel.getIndex()));
-      jCheckBox.addActionListener(actionEvent -> {
+      jCheckBox.addActionListener(_ -> {
         overrideMeasureSpice(voiceModel.getIndex());
         MeasurePlugin measurePlugin = (MeasurePlugin) abstractPlugin;
         measurePlugin.repaintPluginRows();

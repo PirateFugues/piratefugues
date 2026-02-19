@@ -38,7 +38,7 @@ public class ThemesGrid extends PanelGrid {
         jButton.setMargin(new Insets(0, 0, 0, 0));
         jButton.setFont(new Font(Font.DIALOG, Font.PLAIN, 12));
         jButton.setPreferredSize(new Dimension(firstLabelWidth, 28));
-        ActionListener actionListener = myActionEvent -> {
+        ActionListener actionListener = _ -> {
           new DesignThemeMenu(designTheme -> {
             displayGrid.implementDesignTheme(designTheme);
             designTheme_selected = designTheme;
@@ -49,7 +49,7 @@ public class ThemesGrid extends PanelGrid {
       }
       {
         JButton jButton = ComponentFactory.createJButton("icon.fsv.png");
-        jButton.addActionListener(actionEvent -> {
+        jButton.addActionListener(_ -> {
           DesignTheme designTheme = new DesignTheme(); // name not yet assigned
           designTheme.abstractNotation = displayGrid.spinnerAbstractNotation.getValue();
           designTheme.noteFlavor = displayGrid.spinnerNoteFlavor.getValue();

@@ -38,7 +38,7 @@ import tpf.gui.ComponentFactory;
 public class TagSelectorMenu extends StandardMenu {
   public static JButton createJButton(TagSelector tagSelector, Collection<Composer> composers, Collection<Musedata> list) {
     JButton jButton = ComponentFactory.createJButton("icon.cls.gif", "view directory");
-    jButton.addActionListener(myActionEvent -> new TagSelectorMenu(tagSelector, composers, list).south(jButton));
+    jButton.addActionListener(_ -> new TagSelectorMenu(tagSelector, composers, list).south(jButton));
     return jButton;
   }
 
@@ -175,7 +175,7 @@ public class TagSelectorMenu extends StandardMenu {
       }
     });
     jMenuItem.setIcon(placeholder);
-    jMenuItem.addActionListener(myActionEvent -> tagSelector.selectionPerformed(tag)); // scores might have been copied, or moved
+    jMenuItem.addActionListener(_ -> tagSelector.selectionPerformed(tag)); // scores might have been copied, or moved
     return jMenuItem;
   }
 
@@ -203,7 +203,7 @@ public class TagSelectorMenu extends StandardMenu {
   private static void appendDirectory(JMenu jMenu, Musedata musedata) {
     jMenu.addSeparator();
     JMenuItem jMenuItem = new JMenuItem("open folder", ComponentFactory.getIcon("icon.fld.gif"));
-    jMenuItem.addActionListener(myActionEvent -> GlobalSwitch.open(musedata.directory));
+    jMenuItem.addActionListener(_ -> GlobalSwitch.open(musedata.directory));
     jMenu.add(jMenuItem);
   }
 }

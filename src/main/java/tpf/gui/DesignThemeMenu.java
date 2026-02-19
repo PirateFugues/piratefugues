@@ -22,7 +22,7 @@ public class DesignThemeMenu extends StandardMenu {
   protected void design(JPopupMenu jPopupMenu) {
     for (DesignTheme designTheme : DesignThemes.values()) {
       JMenuItem jMenuItem = new JMenuItem(designTheme.toString());
-      jMenuItem.addActionListener(actionEvent -> consumer.accept(designTheme));
+      jMenuItem.addActionListener(_ -> consumer.accept(designTheme));
       jMenuItem.addMouseListener(new MouseAdapter() {
         @Override
         public void mouseEntered(MouseEvent mouseEvent) {
@@ -37,7 +37,7 @@ public class DesignThemeMenu extends StandardMenu {
     jMenu.setIcon(ComponentFactory.ICON_TRASH);
     for (DesignTheme designTheme : DesignThemes.values()) {
       JMenuItem jMenuItem = new JMenuItem(designTheme.toString());
-      jMenuItem.addActionListener(myActionEvent -> DesignThemes.delete(designTheme));
+      jMenuItem.addActionListener(_ -> DesignThemes.delete(designTheme));
       jMenuItem.addMouseListener(new MouseAdapter() {
         @Override
         public void mouseEntered(MouseEvent myMouseEvent) {

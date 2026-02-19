@@ -40,7 +40,7 @@ public abstract class ConditionPlugin extends ScorePlugin {
           jToggleButton.setPreferredSize(dimension);
           jToggleButton.setToolTipText(condition + " condition");
           jToggleButton.setSelected(conditionSet.contains(condition));
-          jToggleButton.addActionListener(myActionEvent -> {
+          jToggleButton.addActionListener(_ -> {
             if (jToggleButton.isSelected())
               conditionSet.add(condition);
             else

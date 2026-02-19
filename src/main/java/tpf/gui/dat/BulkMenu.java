@@ -48,7 +48,7 @@ public class BulkMenu {
   final ScoreModel scoreModel;
 
   public BulkMenu(final Set<Musedata> musedataSet, ScoreModel scoreModel) {
-    new LazyMouse(mouseEvent -> {
+    new LazyMouse(_ -> {
       if (!musedataSet.isEmpty())
         create();
     }).addListenersTo(jButton);
@@ -80,7 +80,7 @@ public class BulkMenu {
       }) {
         JMenuItem jMenuItem = new JMenuItem(overviewHtml.getClass().getSimpleName(), overviewHtml.getImageIcon());
         jMenuItem.setToolTipText(overviewHtml.getToolTipText());
-        jMenuItem.addActionListener(myActionEvent -> {
+        jMenuItem.addActionListener(_ -> {
           overviewHtml.setOpenWhenDone();
           inThread(overviewHtml);
         });
@@ -92,7 +92,7 @@ public class BulkMenu {
     // ---
     {
       JMenuItem jMenuItem = new JMenuItem("search lyrics / text", ComponentFactory.getIcon("icon.lgn.gif"));
-      jMenuItem.addActionListener(myActionEvent -> TextMatcher.userQuery(scoreModel, jButton.getLocationOnScreen()));
+      jMenuItem.addActionListener(_ -> TextMatcher.userQuery(scoreModel, jButton.getLocationOnScreen()));
       jPopupMenu.add(jMenuItem);
     }
     jPopupMenu.addSeparator();
@@ -102,7 +102,7 @@ public class BulkMenu {
       for (Encoding encoding : Encoding.values())
         if (encoding.isExportable()) {
           JMenuItem jMenuItem = new JMenuItem("to " + encoding, EncodingIcon.MAP.get(encoding));
-          jMenuItem.addActionListener(myActionEvent -> bulkExportAction(encoding));
+          jMenuItem.addActionListener(_ -> bulkExportAction(encoding));
           jMenu.add(jMenuItem);
         }
       jPopupMenu.add(jMenu);
@@ -114,13 +114,13 @@ public class BulkMenu {
         jMenuItem.setEnabled(false);
         jMenuItem.setToolTipText("too many scores selected");
       }
-      jMenuItem.addActionListener(actionEvent -> queryMusedataBook((int) total));
+      jMenuItem.addActionListener(_ -> queryMusedataBook((int) total));
       jPopupMenu.add(jMenuItem);
     }
     {
       JMenuItem jMenuItem = new JMenuItem("compile to " + XspfPlaylist.class.getSimpleName(), //
           ComponentFactory.getIcon("icon.xspf.png"));
-      jMenuItem.addActionListener(myActionEvent -> queryXspfPlaylist());
+      jMenuItem.addActionListener(_ -> queryXspfPlaylist());
       jPopupMenu.add(jMenuItem);
     }
     // ---

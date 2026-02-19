@@ -83,7 +83,7 @@ abstract class VirtualStudioEditor {
     // }
     {
       JButton jButton = ComponentFactory.createJButton("icon.fsv.png", "store settings to disk");
-      jButton.addActionListener(myActionEvent -> virtualStudio.manifest());
+      jButton.addActionListener(_ -> virtualStudio.manifest());
       jToolBar.add(jButton);
     }
     // for (MidiDevice.Info myMidiDeviceInfo : ) {

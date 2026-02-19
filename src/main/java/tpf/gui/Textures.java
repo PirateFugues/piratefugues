@@ -82,19 +82,19 @@ public class Textures {
             action(myAbstractPlugin, myFile);
           }
         });
-        jMenuItem.addActionListener(myActionEvent -> action(myAbstractPlugin, myFile));
+        jMenuItem.addActionListener(_ -> action(myAbstractPlugin, myFile));
         jMenu.add(jMenuItem);
       });
       jMenu.addSeparator();
       {
         JMenuItem jMenuItem = new JMenuItem("update icons", ComponentFactory.getIcon("icon.ara.png"));
-        jMenuItem.addActionListener(myActionEvent -> generateTextureIcons());
+        jMenuItem.addActionListener(_ -> generateTextureIcons());
         jMenuItem.setToolTipText("new icons will appear after a restart");
         jMenu.add(jMenuItem);
       }
       {
         JMenuItem jMenuItem = new JMenuItem("open folder", ComponentFactory.getIcon("icon.fld.gif"));
-        jMenuItem.addActionListener(myActionEvent -> GlobalSwitch.open(root));
+        jMenuItem.addActionListener(_ -> GlobalSwitch.open(root));
         jMenu.add(jMenuItem);
       }
       jPopupMenu.add(jMenu);

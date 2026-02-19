@@ -21,14 +21,14 @@ public class EffectsGrid extends PanelGrid {
         JToggleButton jToggleButton = ComponentFactory.createJToggleButtonSmall( //
             ComponentFactory.getIcon("icon.cgz.png"), "filter out chords that are dissonant with the respective notes");
         jToggleButton.setSelected(audioModel.chordFilter);
-        jToggleButton.addActionListener(myActionEvent -> audioModel.chordFilter = jToggleButton.isSelected());
+        jToggleButton.addActionListener(_ -> audioModel.chordFilter = jToggleButton.isSelected());
         jPanel.add(jToggleButton);
       }
       {
         JToggleButton jToggleButton = ComponentFactory.createJToggleButtonSmall( //
             ComponentFactory.getIcon("icon.spn.gif"), "play all notes pitch neutralized");
         jToggleButton.setSelected(audioModel.pitchNeutralized);
-        jToggleButton.addActionListener(myActionEvent -> audioModel.pitchNeutralized = jToggleButton.isSelected());
+        jToggleButton.addActionListener(_ -> audioModel.pitchNeutralized = jToggleButton.isSelected());
         jPanel.add(jToggleButton);
       }
     }

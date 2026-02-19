@@ -76,7 +76,7 @@ public class SelectionRow extends TickedRow {
     // ---
     {
       JButton jButton = createSmallButton(ComponentFactory.getIcon("icon.sal.png"), "select all [ctrl+a]");
-      jButton.addActionListener(actionEvent -> audioModel.selectAll());
+      jButton.addActionListener(_ -> audioModel.selectAll());
       jPanel.add("East", jButton);
     }
   }

@@ -35,13 +35,13 @@ public class ChordCoverageRow extends ChordRow {
     JPanel jPanelE = new JPanel(new BorderLayout());
     {
       JButton jButton = createSmallButton(ComponentFactory.getIcon("icon.hrp.png"), "chord label type");
-      jButton.addActionListener(myActionEvent -> //
+      jButton.addActionListener(_ -> //
       new TriadTextMenu(scoreModel).showRight(jButton, jButton.getBounds(), scoreModel.cadenceModel.triadText));
       jPanelE.add("Center", jButton);
     }
     {
       JButton jButton = createSmallButton(ComponentFactory.getIcon("icon.srl.png"), "auto scroll (or press f)");
-      jButton.addActionListener(myActionEvent -> scoreModel.auto_scroll = true);
+      jButton.addActionListener(_ -> scoreModel.auto_scroll = true);
       jPanelE.add("South", jButton);
     }
     jPanel.add("East", jPanelE);

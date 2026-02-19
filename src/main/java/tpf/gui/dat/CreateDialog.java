@@ -67,7 +67,7 @@ public class CreateDialog {
     Container container = jDialog.getContentPane();
     container.add("North", new JLabel(ComponentFactory.getIcon("cover/create.jpg")));
     // ---
-    ActionListener actionListener = actionEvent -> {
+    ActionListener actionListener = _ -> {
       buttonPressed = true;
       manager.setProperty("Musedata", getMusedataSelected().toString());
       manager.setProperty("Title", jTextField.getText());
@@ -91,13 +91,13 @@ public class CreateDialog {
         Musedata musedata = Musedatas.of(manager.getString("Musedata", ""));
         if (musedata != null)
           musedataBox.jComboBox.setSelectedItem(musedata);
-        musedataBox.jComboBox.addActionListener(myActionEvent -> updateGui());
+        musedataBox.jComboBox.addActionListener(_ -> updateGui());
         JPanel jPaneS = new JPanel(new BorderLayout());
         jPaneS.add("Center", musedataBox.jComboBox);
         {
           JButton jButton = new JButton(ComponentFactory.getIcon("icon.fld.gif"));
           jButton.setPreferredSize(new Dimension(28, 28));
-          jButton.addActionListener(myActionEvent -> DesktopHelper.open(getMusedataSelected().directory.toPath()));
+          jButton.addActionListener(_ -> DesktopHelper.open(getMusedataSelected().directory.toPath()));
           jPaneS.add("East", jButton);
         }
         jPanel.add(jPaneS);

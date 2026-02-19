@@ -59,7 +59,7 @@ class MeasureGrid extends PanelGrid {
       });
       spinnerMeasure.addToComponent(jPanel, "ticks of measure");
       // ---
-      spinnerDivision.addSpinnerListener(myType -> {
+      spinnerDivision.addSpinnerListener(_ -> {
         int index = allDivisionsString.indexOf(spinnerDivision.getValue());
         if (0 <= index) {
           scoreModel.myScore.division = allDivisions.get(index);
@@ -117,7 +117,7 @@ class MeasureGrid extends PanelGrid {
       for (int factor : new Integer[] { 2, 3 }) {
         JButton jButton = ComponentFactory.createJButton("icon.x" + factor + ".png");
         int final_factor = factor;
-        jButton.addActionListener(actionEvent -> {
+        jButton.addActionListener(_ -> {
           if (Timescale.canStretch(scoreModel.myScore, final_factor)) {
             Timescale.stretch(scoreModel.myScore, final_factor);
             recomputeDivision(scoreModel.myScore.measure());
@@ -130,7 +130,7 @@ class MeasureGrid extends PanelGrid {
       jPanel.add(ComponentFactory.createSeparator());
       {
         JButton jButton = ComponentFactory.createJButton("icon.zip.gif");
-        jButton.addActionListener(myActionEvent -> packAction());
+        jButton.addActionListener(_ -> packAction());
         jPanel.add(jButton);
       }
       // myJPanel.add(LayoutUtils.getSeparator());

@@ -27,7 +27,7 @@ import tpf.prj.mat.MatchList;
 public class PirateMenu extends StandardMenu {
   public static JButton createJButton(TagSelector tagSelector, List<String> recent) {
     JButton jButton = ComponentFactory.createJButton("icon.pl1.png", "create new, open, import, ...");
-    jButton.addActionListener(actionEvent -> new PirateMenu(tagSelector, recent).south(jButton));
+    jButton.addActionListener(_ -> new PirateMenu(tagSelector, recent).south(jButton));
     return jButton;
   }
 
@@ -47,7 +47,7 @@ public class PirateMenu extends StandardMenu {
   public void design(JPopupMenu jPopupMenu) {
     {
       JMenuItem jMenuItem = new JMenuItem("create new score", ComponentFactory.getIcon("icon.lid.gif"));
-      jMenuItem.addActionListener(myActionEvent -> {
+      jMenuItem.addActionListener(_ -> {
         CreateDialog createDialog = new CreateDialog("Create new score");
         createDialog.setMusedata(tagSelector.getSelectedMusedata(), true);
         if (createDialog.showBlocking()) {
@@ -59,7 +59,7 @@ public class PirateMenu extends StandardMenu {
     }
     {
       JMenuItem jMenuItem = new JMenuItem("find tag", ComponentFactory.getIcon("icon.tfd.png"));
-      jMenuItem.addActionListener(myActionEvent -> {
+      jMenuItem.addActionListener(_ -> {
         TagFilterDialog tagFilterDialog = new TagFilterDialog();
         if (tagFilterDialog.showBlocking())
           tagSelector.selectionPerformed(tagFilterDialog.getSelectedTag()); // score might have been created
@@ -83,14 +83,14 @@ public class PirateMenu extends StandardMenu {
       }
       jMenu.addSeparator();
       JMenuItem jMenuItem = new JMenuItem("clear list", ComponentFactory.ICON_TRASH);
-      jMenuItem.addActionListener(actionEvent -> recent.clear());
+      jMenuItem.addActionListener(_ -> recent.clear());
       jMenu.add(jMenuItem);
       jMenu.setEnabled(!recent.isEmpty());
       jPopupMenu.add(jMenu);
     }
     {
       JMenuItem jMenuItem = new JMenuItem("import score", ComponentFactory.getIcon("icon.hln.gif"));
-      jMenuItem.addActionListener(actionEvent -> {
+      jMenuItem.addActionListener(_ -> {
         new TagImportDialog() {
           @Override
           public void openTagAction(Tag tag, Score myScore) {
@@ -112,7 +112,7 @@ public class PirateMenu extends StandardMenu {
       // Musedata myMusedata = myTagSelector.getSelectedMusedata();
       JMenuItem jMenuItem = new JMenuItem("quick view selection", ComponentFactory.getIcon("icon.dcu.gif"));
       jMenuItem.setToolTipText("quick view all scores from selection");
-      jMenuItem.addActionListener(myActionEvent -> {
+      jMenuItem.addActionListener(_ -> {
         MultiTagFilterDialog multiTagFilterDialog = new MultiTagFilterDialog();
         {
           Musedata musedata = tagSelector.getSelectedMusedata();

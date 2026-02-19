@@ -35,7 +35,7 @@ class RepertoireGrid extends PanelGrid {
         // TODO TPF material minimum length should be configurable
         String toolTip = "material minimum length/minimum entropy";
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(3, 4, 5, 6);
-        spinnerLabel.addSpinnerListener(myType -> {
+        spinnerLabel.addSpinnerListener(_ -> {
           // myScoreModel.myScore.period = myType;
           // myScoreModel.fireChange(0, myScoreModel.myScore.ticks());
         });
@@ -48,7 +48,7 @@ class RepertoireGrid extends PanelGrid {
         final JToggleButton jToggleButton = ComponentFactory.createJToggleButtonSmall( //
             variation.imageIcon, variation.toString().toLowerCase() + " variation");
         jToggleButton.setSelected(scoreModel.inlayBuilder.variationSet.contains(variation));
-        jToggleButton.addActionListener(actionEvent -> {
+        jToggleButton.addActionListener(_ -> {
           if (jToggleButton.isSelected())
             scoreModel.inlayBuilder.variationSet.add(variation);
           else
@@ -62,7 +62,7 @@ class RepertoireGrid extends PanelGrid {
       {
         JButton jButton = ComponentFactory.createJButton("icon.brn.png");
         jButton.setToolTipText("auto extract motifs");
-        jButton.addActionListener(myActionEvent -> {
+        jButton.addActionListener(_ -> {
           // MotifExtraction.repertoire(myTagModel.myScore);
         });
         // myJMenuItem.setEnabled(myTagModel.myScore.myMaterials.isEmpty());
@@ -74,7 +74,7 @@ class RepertoireGrid extends PanelGrid {
       {
         JButton jButton = ComponentFactory.createJButton("icon.trs.png");
         jButton.setToolTipText("empty repertoire [?]");
-        jButton.addActionListener(myActionEvent -> {
+        jButton.addActionListener(_ -> {
           if (ConfirmDialog.typeYes("clear repertoire")) {
             scoreModel.myScore.clearMotifs();
             scoreModel.fireChange(0, 0);
