@@ -1,6 +1,9 @@
 // code by jph
 package tpf.plg.mus;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
+
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
@@ -43,7 +46,13 @@ class CadenceGrid extends PanelGrid {
       {
         JButton jButton = ComponentFactory.createJButton("format/icon.html.png");
         jButton.setToolTipText("export statistics to html");
-        jButton.addActionListener(myActionEvent -> new CadenceDatabaseHtml(CadenceStatic.getDatabase()).openAction());
+        jButton.addActionListener(myActionEvent -> {
+          try {
+            new CadenceDatabaseHtml(CadenceStatic.getDatabase()).openAction();
+          } catch (IOException e) {
+            throw new UncheckedIOException(e);
+          }
+        });
         jPanel.add(jButton);
       }
       {

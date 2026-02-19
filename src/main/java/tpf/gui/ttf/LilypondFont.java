@@ -5,7 +5,7 @@ import java.io.File;
 
 import ch.alpine.sonata.Dynamic;
 import ch.alpine.sonata.Ornament;
-import sys.Filename;
+import ch.alpine.tensor.ext.PathName;
 import tpf.cfg.GlobalSwitch;
 import tpf.gui.eng.HeadType;
 
@@ -14,7 +14,7 @@ public class LilypondFont extends NotationFont {
 
   public LilypondFont(File file) throws Exception {
     super(file);
-    Filename filename = new Filename(file);
+    PathName filename = PathName.of(file.toPath());
     int index = filename.title().indexOf('-');
     title = 0 < index ? filename.title().substring(0, index) : filename.title();
   }

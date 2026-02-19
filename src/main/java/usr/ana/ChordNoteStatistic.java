@@ -3,6 +3,7 @@ package usr.ana;
 
 import java.awt.Color;
 import java.io.File;
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -97,8 +98,8 @@ class ChordNoteStatistic {
     }
   }
 
-  public static File toHtml(List<ChordNoteStatistic> myList) {
-    try (HtmlUtf8 myHtmlUtf8 = HtmlUtf8.page(new File(root, "index.html"))) {
+  public static File toHtml(List<ChordNoteStatistic> myList) throws IOException {
+    try (HtmlUtf8 myHtmlUtf8 = HtmlUtf8.page(new File(root, "index.html").toPath())) {
       myHtmlUtf8.append("<table border=1>\n");
       ChromaticFormat myChromaticFormat = new ChromaticFormat(KeySignature.C, new ChromaticUnicode());
       myHtmlUtf8.append("<tr><td><td><td>");
@@ -163,11 +164,11 @@ class ChordNoteStatistic {
       myNameBuffer.append("}\n");
       System.out.println(myStringBuffer);
       System.out.println(myNameBuffer);
-      return myHtmlUtf8.file;
+      return myHtmlUtf8.file();
     }
   }
 
-  public static File separate() {
+  public static File separate() throws IOException {
     ChordNoteStatistic myChordNoteIonian = new ChordNoteStatistic(new SheafFormat(KeySignature.C, KeyMode.IONIAN));
     // ChordNoteStatistic myChordNoteAeolian = new ChordNoteStatistic(new SheafFormat(KeySignature.C, KeyMode.Aeolian));
     Musedata.toTagStream(TpfLocal.INSTANCE.composers.fromString("Bach").getList()).forEach(tag -> {
@@ -187,7 +188,7 @@ class ChordNoteStatistic {
     return ChordNoteStatistic.toHtml(List.of(myChordNoteIonian)); // myChordNoteAeolian
   }
 
-  public static File joint() {
+  public static File joint() throws IOException {
     ChordNoteStatistic myChordNoteIonian = new ChordNoteStatistic(new ChromaticFormat(KeySignature.C, new ChromaticAscii()));
     Musedata.toTagStream(TpfLocal.INSTANCE.composers.fromString("Bach").getList()).forEach(tag -> {
       Score myScore = TagIO.read(tag);
@@ -197,7 +198,7 @@ class ChordNoteStatistic {
     return ChordNoteStatistic.toHtml(List.of(myChordNoteIonian));
   }
 
-  public static void main(String[] args) {
+  static void main() throws IOException {
     // DesktopHelper.open(joint());
     GlobalSwitch.open(joint());
   }

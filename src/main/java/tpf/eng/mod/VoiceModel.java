@@ -55,9 +55,7 @@ public class VoiceModel {
         // @Override
         // public void run() {
         // while (playLive_final == playLive_index) {
-        //// int division = scoreModel.myScore.division.depthAt(ticks);
-        // // System.out.println("called in thread");
-        //// scoreModel.metronome.playDivision(division);
+        //// int division = scoreModel.myScore.division.depthAt(ticks); // System.out.println("called in thread"); scoreModel.metronome.playDivision(division);
         // ++ticks;
         // // compensates for lag
         // // () * 60000 / (myScoreModel.myScore.bpm * myScoreModel.myScore.quarter)

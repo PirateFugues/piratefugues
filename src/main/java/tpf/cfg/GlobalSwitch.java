@@ -46,7 +46,7 @@ public class GlobalSwitch {
   /** @param file intended to open in explorer window while selected */
   public static void navigateTo(File file) {
     if (!GLOBAL.bypassShowFiles && Objects.nonNull(file))
-      DesktopHelper.navigateTo(file);
+      DesktopHelper.navigateTo(file.toPath());
   }
 
   /** can be used to open folders in explorer (without selecting any specific file in the folder)
@@ -54,6 +54,6 @@ public class GlobalSwitch {
    * @param file */
   public static void open(File file) {
     if (!GLOBAL.bypassShowFiles)
-      DesktopHelper.open(file);
+      DesktopHelper.open(file.toPath());
   }
 }

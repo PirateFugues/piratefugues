@@ -3,6 +3,7 @@ package tpf;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Path;
 
 import javax.imageio.ImageIO;
 
@@ -13,7 +14,6 @@ import ch.alpine.sonata.enc.ScoreIO;
 import ch.alpine.sonata.enc.ly.LilypondPngFormat;
 import ch.alpine.sonata.enc.ly.PagesParam;
 import ch.alpine.sonata.scr.Score;
-import ch.alpine.tensor.ext.FileNameJoin;
 import ch.alpine.tensor.ext.HomeDirectory;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
@@ -22,19 +22,17 @@ import tpf.dat.TagIO;
 
 /* package */ enum Pages {
   ;
-  private static File folder(Tag tag) {
-    File root = HomeDirectory.Documents("Sinfonietta", "pages");
-    return FileNameJoin.of(root, tag.toString());
+  private static Path folder(Tag tag) {
+    return HomeDirectory.Database.resolve("Sinfonietta", "pages", tag.toString());
   }
 
-  public static File imageFile(Tag tag, int page) {
-    File folder = Pages.folder(tag);
-    return new File(folder, "score-page" + (page + 1) + ".png");
+  public static Path imageFile(Tag tag, int page) {
+    return Pages.folder(tag).resolve("score-page" + (page + 1) + ".png");
   }
 
   public static BufferedImage image(Tag tag, int page) {
     try {
-      return ImageIO.read(imageFile(tag, page));
+      return ImageIO.read(imageFile(tag, page).toFile());
     } catch (IOException e) {
       e.printStackTrace();
     }
@@ -75,16 +73,16 @@ import tpf.dat.TagIO;
     score.staffPartition = staffPartition;
     score.text.clear();
     score.triad.clear();
-    File folder = folder(tag);
+    File folder = folder(tag).toFile();
     folder.mkdir();
-    if (new File(folder, "score-page1.png").isFile() ) {
+    if (new File(folder, "score-page1.png").isFile()) {
       System.out.println("skip");
     } else {
-      ScoreIO.write(new File(folder, "score.png"), score);
-      ScoreIO.write(new File(folder, "score.nvm"), score);
+      ScoreIO.write(new File(folder, "score.png").toPath(), score);
+      ScoreIO.write(new File(folder, "score.nvm").toPath(), score);
     }
     if (!new File(folder, "PagesParam.properties").isFile())
-      new ResourceLocator(folder).trySave(new PagesParam());
+      new ResourceLocator(folder.toPath()).trySave(new PagesParam());
   }
 
   public static void main(String[] args) {

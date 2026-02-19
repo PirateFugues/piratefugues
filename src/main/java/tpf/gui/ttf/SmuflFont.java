@@ -5,7 +5,7 @@ import java.io.File;
 
 import ch.alpine.sonata.Dynamic;
 import ch.alpine.sonata.Ornament;
-import sys.Filename;
+import ch.alpine.tensor.ext.PathName;
 import tpf.gui.eng.HeadType;
 
 /** Standard music font layout
@@ -16,7 +16,7 @@ public class SmuflFont extends NotationFont {
 
   SmuflFont(File file) throws Exception {
     super(file);
-    title = new Filename(file).title();
+    title = PathName.of(file.toPath()).title();
   }
 
   @Override

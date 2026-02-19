@@ -2,6 +2,7 @@
 package tpf.prj.bas;
 
 import java.io.File;
+import java.io.IOException;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import ch.alpine.sonata.Division;
@@ -17,8 +18,8 @@ public class ConditionerReport {
     this.myConditioner = myConditioner;
   }
 
-  public File asHtml() {
-    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(LocalStatic.dumpOf(ConditionerReport.class), "index.html"))) {
+  public File asHtml() throws IOException {
+    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(LocalStatic.dumpOf(ConditionerReport.class), "index.html").toPath())) {
       htmlUtf8.append("<h1>Report</h1>\n");
       // ---
       for (Musedata myMusedata : myConditioner.getMusedataSet())
@@ -70,7 +71,7 @@ public class ConditionerReport {
       // myHtmlUtf8.append("</tr>\n");
       // myHtmlUtf8.append("</table>\n");
       // ---
-      return htmlUtf8.file;
+      return htmlUtf8.file();
     }
   }
 

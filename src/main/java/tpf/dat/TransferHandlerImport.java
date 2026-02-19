@@ -24,7 +24,7 @@ import tpf.prj.bas.Condition;
 public class TransferHandlerImport extends TransferHandler {
   static boolean isValid(List<File> list) {
     return list.size() == 1 //
-        && Encodings.INSTANCE.getEncoding(list.get(0)).filter(Encoding::isImportable).isPresent();
+        && Encodings.INSTANCE.getEncoding(list.get(0).toPath()).filter(Encoding::isImportable).isPresent();
   }
 
   private static void errorMessage() {

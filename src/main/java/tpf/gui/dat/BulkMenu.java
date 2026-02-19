@@ -137,7 +137,7 @@ public class BulkMenu {
       // exportOptions, Encoding.LILYPOND.getExportParams(), "layout of scores in book");
       // if (exportOptionsDialog.accepted)
       {
-        final File file = new File(LocalStatic.getExportBranch("books"), FriendlyFormat.safeFileTitle(string) + ".ly");
+        final File file = new File(LocalStatic.getExportBranch("books"), FriendlyFormat.sanitize(string) + ".ly");
         manager.setProperty("LilypondBook.Title", string);
         manager.manifest();
         try {
@@ -201,7 +201,7 @@ public class BulkMenu {
             LilypondParam exportSpec = new LilypondParam();
             // exportSpec.load(tag); // TODO
             // exportOptions.partition = exportSpec.partition;
-            ScoreIO.write(encoding, root, tag.title, score, exportOptions);
+            ScoreIO.write(encoding, root.toPath(), tag.title, score, exportOptions);
           } catch (Exception exception) {
             System.out.println("problem with " + tag);
             exception.printStackTrace();

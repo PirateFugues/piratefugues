@@ -2,6 +2,7 @@
 package tpf.dat.can;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.List;
 
 import ch.alpine.bridge.io.HtmlUtf8;
@@ -13,9 +14,9 @@ public class CanonListing {
   private File root = LocalStatic.dumpOf(getClass());
   public final File file;
 
-  public CanonListing(List<Canon> list) {
+  public CanonListing(List<Canon> list) throws IOException {
     file = new File(root, "index.html");
-    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(file)) {
+    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(file.toPath())) {
       htmlUtf8.append("<table border=1>");
       for (Canon myCanon : list) {
         htmlUtf8.append("<tr>\n");

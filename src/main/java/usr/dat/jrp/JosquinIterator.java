@@ -8,7 +8,7 @@ import java.util.Set;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
-import sys.Filename;
+import ch.alpine.tensor.ext.PathName;
 
 /** uses krn files in the directory: index/ */
 public class JosquinIterator {
@@ -22,7 +22,7 @@ public class JosquinIterator {
         File myDirectory = new File(cmp, "kern");
         if (myDirectory.exists())
           for (File myFile : myDirectory.listFiles()) {
-            Filename myFilename = new Filename(myFile);
+            PathName myFilename = PathName.of(myFile.toPath());
             if (myFilename.hasExtension("krn"))
               myConsumer.accept(myFile);
           }
@@ -37,7 +37,7 @@ public class JosquinIterator {
    * for instance Ano1001a-Missa_Bergerette_savoysienne-Kyrie-Jena_32.krn is mapped to Ano1001a
    * @return */
   public static String getId(File myFile) {
-    Filename myFilename = new Filename(myFile);
+    PathName myFilename = PathName.of(myFile.toPath());
     String name = myFilename.title();
     int end = name.indexOf('-');
     return name.substring(0, end < 0 ? name.length() : end);

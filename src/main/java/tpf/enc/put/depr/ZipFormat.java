@@ -2,6 +2,7 @@
 package tpf.enc.put.depr;
 
 import java.io.File;
+import java.nio.file.Path;
 
 import ch.alpine.bridge.io.ZipDirectory;
 import ch.alpine.midkit.Midi;
@@ -14,7 +15,7 @@ import ch.alpine.sonata.seq.MidiMiscellaneous;
 import ch.alpine.sonata.seq.MidiSequence;
 import ch.alpine.sonata.seq.PostponedSequence;
 import ch.alpine.sonata.tri.cho.ChordScoreEmit;
-import sys.Filename;
+import ch.alpine.tensor.ext.PathName;
 import sys.io.DeleteDirectoryWrap;
 import tpf.mid.vst.VirtualStudios;
 import usr.dat.MuellerFiltration;
@@ -37,32 +38,32 @@ public class ZipFormat implements ExportScoreFormat, //
   }
 
   @Override
-  public void put(final File file, Score score, Object object) throws Exception {
-    final Filename filename = new Filename(file);
-    File directory = filename.asDirectory();
+  public void put(final Path file, Score score, Object object) throws Exception {
+    final PathName filename = PathName.of(file);
+    Path directory = filename.asDirectory();
     System.out.println("delete files in " + directory);
     DeleteDirectoryWrap.of(directory, 1, max_count);
-    directory.mkdirs();
+    directory.toFile().mkdirs();
     ScoreIO.write(Encoding.NATIVE, directory, filename.title(), score, object);
     ScoreIO.write(Encoding.MIDI, directory, filename.title(), score, object);
     {
       MidiSequence midiSequence = new PostponedSequence(score, score.voices);
-      Midi.write(midiSequence.getSequence(), new File(file.getParentFile(), filename.title() + "_recording.mid"));
+      Midi.write(midiSequence.getSequence(), file.getParent().resolve(filename.title() + "_recording.mid"));
     }
     { // export EnsembleSequence even if chords is empty
       Score myClone = ensembleCopy(score, score.voices(), velocity);
       MidiSequence midiSequence = new PostponedSequence(myClone, myClone.voices);
-      Midi.write(midiSequence.getSequence(), new File(directory, filename.title() + "_playback.mid"));
+      Midi.write(midiSequence.getSequence(), directory.resolve(filename.title() + "_playback.mid"));
     }
     MidiMiscellaneous.bulk(directory, filename.title(), score);
     {
-      File myDirectorySub = new File(directory, "filtration");
+      File myDirectorySub = directory.resolve("filtration").toFile();
       myDirectorySub.mkdir();
       MuellerFiltration.exportToMidi(myDirectorySub, filename.title(), score, false);
     }
     ScoreIO.write(Encoding.LILYPOND_PDF, directory, filename.title(), score, null);
-    for (File entry : directory.listFiles()) {
-      String ext = new Filename(entry).extension();
+    for (File entry : directory.toFile().listFiles()) {
+      String ext = PathName.of(entry.toPath()).extension();
       if (ext.equals("bat") || ext.equals("log") || ext.equals("svg") || ext.equals("png")) {
         System.out.println("delete " + entry);
         entry.delete();

@@ -14,7 +14,7 @@ import tpf.cfg.LocalStatic;
 public abstract class TagDatabase {
   private final Manager manager = new Manager( //
       new File(LocalStatic.getBranch("tagdatabase"), //
-          getClass().getSimpleName() + ".properties"));
+          getClass().getSimpleName() + ".properties").toPath());
   private final int size;
   // ---
   private final Set<Tag> set = new HashSet<>(); // prevent multiple messages

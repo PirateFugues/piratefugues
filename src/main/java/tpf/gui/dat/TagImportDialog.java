@@ -11,20 +11,20 @@ import ch.alpine.sonata.enc.Encodings;
 import ch.alpine.sonata.enc.ScoreIO;
 import ch.alpine.sonata.scr.Score;
 import ch.alpine.sonata.seq.MidiListings;
-import sys.Filename;
+import ch.alpine.tensor.ext.PathName;
 import tpf.dat.Tag;
 
 public abstract class TagImportDialog extends ImportDialog {
   @Override
   public final void openFileAction(File file) {
     try {
-      Encoding encoding = Encodings.INSTANCE.getEncoding(file).filter(Encoding::isImportable).orElseThrow();
+      Encoding encoding = Encodings.INSTANCE.getEncoding(file.toPath()).filter(Encoding::isImportable).orElseThrow();
       if (encoding.equals(Encoding.MIDI))
-        MidiListings.defaultExportHtml(file);
+        MidiListings.defaultExportHtml(file.toPath());
       // ---
-      Score score = ScoreIO.read(encoding, file);
+      Score score = ScoreIO.read(encoding, file.toPath());
       CreateDialog createDialog = new CreateDialog("Import to ...");
-      createDialog.setTitle(FriendlyFormat.safeFileTitle(new Filename(file).title()), true);
+      createDialog.setTitle(FriendlyFormat.sanitize(PathName.of(file.toPath()).title()), true);
       createDialog.setVoices(score.voices(), false);
       if (createDialog.showBlocking()) {
         Tag tag = createDialog.touchScore(score);

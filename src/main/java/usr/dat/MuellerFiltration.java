@@ -67,9 +67,9 @@ public class MuellerFiltration {
     Scalar bpm = myScore.bpm;
     myScore.bpm = SI.PER_MINUTE.quantity(120);
     if (exportOriginal)
-      ScoreIO.write(Encoding.MIDI, myDirectory, name + "_orig_q120", myScore, null);
+      ScoreIO.write(Encoding.MIDI, myDirectory.toPath(), name + "_orig_q120", myScore, null);
     for (int voice : IntRange.positive(myScore.voices()))
-      ScoreIO.write(Encoding.MIDI, myDirectory, name + "_voice" + voice, MuellerFiltration.from(myScore, voice, false), null);
+      ScoreIO.write(Encoding.MIDI, myDirectory.toPath(), name + "_voice" + voice, MuellerFiltration.from(myScore, voice, false), null);
     myScore.bpm = bpm;
   }
 }

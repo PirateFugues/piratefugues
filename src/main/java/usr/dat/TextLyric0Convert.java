@@ -13,6 +13,6 @@ enum TextLyric0Convert {
     myScore.voices.get(0).lyric.putAll(myScore.text);
     myScore.text.clear();
     System.out.println(tag.file);
-    ScoreIO.write(tag.file, myScore);
+    ScoreIO.write(tag.file.toPath(), myScore);
   }
 }

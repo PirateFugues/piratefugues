@@ -10,7 +10,7 @@ import java.util.Map;
 import ch.alpine.sonata.Alter;
 import ch.alpine.sonata.Dynamic;
 import ch.alpine.sonata.Ornament;
-import sys.Filename;
+import ch.alpine.tensor.ext.PathName;
 import sys.dat.Manager;
 import sys.gui.GlyphLayout2;
 import sys.mat.IntRange;
@@ -35,10 +35,10 @@ public abstract class NotationFont extends SvgFont {
   private double scale = 1;
 
   public NotationFont(File file) throws Exception {
-    super(file);
+    super(file.toPath());
     // ---
     {
-      Manager manager = new Manager(new Filename(file).withExtension("properties"));
+      Manager manager = new Manager(PathName.of(file.toPath()).withExtension("properties"));
       if (!manager.containsKey("scale")) {
         manager.setProperty("scale", "" + 1);
         manager.manifest();

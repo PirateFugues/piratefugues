@@ -139,7 +139,7 @@ class DigitalMusedata {
     return myList;
   }
 
-  private static DigitalMusedata bwv0439() {
+  private static DigitalMusedata bwv0439() throws IOException {
     Musedata myMusedata = Musedatas.of("Bach_SchemellisSongs");
     DigitalMusedata myMusedataTable = new DigitalMusedata(myMusedata);
     myMusedataTable.myMp3Function = DigitalMusedata::bwv0439Mp3s; //
@@ -147,15 +147,15 @@ class DigitalMusedata {
     return myMusedataTable;
   }
 
-  private static DigitalMusedata bwv(Musedata myMusedata) {
+  private static DigitalMusedata bwv(Musedata myMusedata) throws IOException {
     DigitalMusedata myDigitalMusedata = new DigitalMusedata(myMusedata);
     myDigitalMusedata.myMp3Function = DigitalMusedata::bwvStdMp3s;
     dump(myDigitalMusedata);
     return myDigitalMusedata;
   }
 
-  private static void bwvSingletons() {
-    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(ROOT, "Bach_Singletons.html"))) {
+  private static void bwvSingletons() throws IOException {
+    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(ROOT, "Bach_Singletons.html").toPath())) {
       htmlUtf8.append("<body background=\"images/oldpaper.jpg\">");
       htmlUtf8.append("<h1>Singletons</h1>\n");
       htmlUtf8.append(append(Musedatas.of("bach_Cantatas").getTagStream(), "bwv0208").toString());
@@ -180,14 +180,14 @@ class DigitalMusedata {
     File myDir = new File(ROOT, "mxl");
     File myFile = new File(myDir, tag.title + ".mxl");
     if (!myFile.exists()) {
-      ScoreIO.write(Encoding.MUSIC_MXL, myDir, tag.title, score, new LilypondParam());
+      ScoreIO.write(Encoding.MUSIC_MXL, myDir.toPath(), tag.title, score, new LilypondParam());
       System.out.println("mxl -> " + tag);
     }
   }
 
-  private static void dump(DigitalMusedata digitalMusedata) {
+  private static void dump(DigitalMusedata digitalMusedata) throws IOException {
     // dumpMxl(myDigitalMusedata.myMusedata);
-    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(ROOT, digitalMusedata.myMusedata + ".html"))) {
+    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(ROOT, digitalMusedata.myMusedata + ".html").toPath())) {
       htmlUtf8.append("<body background=\"images/oldpaper.jpg\">");
       htmlUtf8.append("<h1>" + digitalMusedata.myMusedata.getDescription("") + "</h1>\n");
       htmlUtf8.append(digitalMusedata.generate());
@@ -203,7 +203,7 @@ class DigitalMusedata {
     }
   }
 
-  public static void main(String[] args) {
+  static void main() throws IOException {
     bwv0439();
     bwv(Musedatas.of("Bach_AnnaMagdalenaBook"));
     bwv(Musedatas.of("Bach_SacredSongs"));

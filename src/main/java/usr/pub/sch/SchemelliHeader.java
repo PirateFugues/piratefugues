@@ -82,20 +82,20 @@ class SchemelliHeader {
         Score score = TagIO.read(tag);
         BufferedImage myBufferedImage = mySchemelliHeader.produce(score.title);
         File myFile = new File(sub, tag.title + ".png");
-        ImageExport.of(myFile, myBufferedImage);
+        ImageExport.of(myFile.toPath(), myBufferedImage);
         // Sam2P.appendBatch(myStringBuilder, myFile);
       }
       // System.out.println(myStringBuilder);
       Files.write(new File(sub, "convert.bat").toPath(), //
           myStringBuilder.toString().getBytes());
       // ---
-      ImageExport.of(new File(sub, "preface.png"), mySchemelliHeader.produce("Preface"));
+      ImageExport.of(new File(sub, "preface.png").toPath(), mySchemelliHeader.produce("Preface"));
       // ImageIO.write(mySchemelliHeader.produce("Index"), "png", new File(SchemelliHtml.root, "header/index.png"));
-      ImageExport.of(new File(sub, "contents.png"), mySchemelliHeader.produce("Contents"));
-      ImageExport.of(new File(sub, "references.png"), mySchemelliHeader.produce("References"));
-      ImageExport.of(new File(sub, "epilogue.png"), mySchemelliHeader.produce("Epilogue"));
-      ImageExport.of(new File(sub, "feedback.png"), mySchemelliHeader.produce("Feedback"));
-      ImageExport.of(new File(sub, "breitkopf-fraktur.png"), mySchemelliHeader.produce("Breitkopf Fraktur"));
+      ImageExport.of(new File(sub, "contents.png").toPath(), mySchemelliHeader.produce("Contents"));
+      ImageExport.of(new File(sub, "references.png").toPath(), mySchemelliHeader.produce("References"));
+      ImageExport.of(new File(sub, "epilogue.png").toPath(), mySchemelliHeader.produce("Epilogue"));
+      ImageExport.of(new File(sub, "feedback.png").toPath(), mySchemelliHeader.produce("Feedback"));
+      ImageExport.of(new File(sub, "breitkopf-fraktur.png").toPath(), mySchemelliHeader.produce("Breitkopf Fraktur"));
       // ImageIO.write(mySchemelliHeader.produce("Chor"), "png", new File(SchemelliHtml.root, "images/inst.chor_large.png"));
     } catch (Exception exception) {
       exception.printStackTrace();

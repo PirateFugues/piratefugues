@@ -2,19 +2,24 @@
 package usr.dat.jrp;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.List;
 import java.util.stream.Collectors;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import ch.alpine.sonata.Division;
 import ch.alpine.sonata.scr.Score;
+import ch.alpine.tensor.ext.PathName;
 import sys.DesktopHelper;
-import sys.Filename;
 import tpf.cfg.LocalStatic;
 
 public class JosquinListing {
-  final HtmlUtf8 myHtmlUtf8 = HtmlUtf8.page(new File(LocalStatic.dumpOf(getClass()), "index.html"));
+  final HtmlUtf8 myHtmlUtf8;
   final JosquinProject myJosquinProject = new JosquinProject();
+
+  public JosquinListing() throws IOException {
+    myHtmlUtf8 = HtmlUtf8.page(new File(LocalStatic.dumpOf(getClass()), "index.html").toPath());
+  }
 
   void accept(List<Score> myList) {
     String color = myList.size() == 1 ? "#c0ffc0" : "#ffa0a0";
@@ -56,11 +61,12 @@ public class JosquinListing {
   }
 
   void append(File myFile) {
-    Filename myFilename = new Filename(myFile);
+    PathName pathName = PathName.of(myFile.toPath());
+    // Filename myFilename = new Filename(myFile);
     System.out.println(myFile);
     myHtmlUtf8.append("<tr>\n");
     myHtmlUtf8.append("<td>\n");
-    myHtmlUtf8.append(myFilename.title());
+    myHtmlUtf8.append(pathName.title());
     JosquinSplit myJosquinSplit = new JosquinSplit(this::accept);
     myJosquinSplit.processXml(myFile);
     myHtmlUtf8.append("</tr>\n");
@@ -71,10 +77,10 @@ public class JosquinListing {
     myJosquinProject.streamMscoreXmlFiles().forEach(this::append);
     myHtmlUtf8.append("</table>\n");
     myHtmlUtf8.close();
-    DesktopHelper.open(myHtmlUtf8.file);
+    DesktopHelper.open(myHtmlUtf8.path);
   }
 
-  public static void main(String[] args) {
+  static void main() throws IOException {
     JosquinListing myJosquinListing = new JosquinListing();
     myJosquinListing.myJosquinProject.limit = 50;
     myJosquinListing.run();

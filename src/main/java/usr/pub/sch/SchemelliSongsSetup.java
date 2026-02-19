@@ -2,6 +2,7 @@
 package usr.pub.sch;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.TreeMap;
@@ -35,7 +36,7 @@ class SchemelliSongsSetup {
       if (myEntry.getValue() == null) {
         scoreA.voices.add(1, new Voice());
         scoreA.voices.add(1, new Voice());
-        ScoreIO.write(new File(myDest.directory, "tow" + key.title.substring(3) + ".nvm"), scoreA);
+        ScoreIO.write(new File(myDest.directory, "tow" + key.title.substring(3) + ".nvm").toPath(), scoreA);
       } //
       else {
         Tag tag = myEntry.getValue();
@@ -50,16 +51,16 @@ class SchemelliSongsSetup {
           scoreB.voices.get(1).midiInstrument = MidiInstrument.GRAND_PIANO;
           scoreB.voices.get(2).midiInstrument = MidiInstrument.GRAND_PIANO;
           scoreB.voices.get(3).midiInstrument = MidiInstrument.CHURCH_ORGAN;
-          ScoreIO.write(tag.file, scoreB);
+          ScoreIO.write(tag.file.toPath(), scoreB);
           System.out.println(tag);
         }
       }
     }
   }
 
-  public File toHtml() {
+  public File toHtml() throws IOException {
     File root = LocalStatic.dumpOf(getClass());
-    try (HtmlUtf8 myHtmlUtf8 = HtmlUtf8.page(new File(root, "index.htm"))) {
+    try (HtmlUtf8 myHtmlUtf8 = HtmlUtf8.page(new File(root, "index.htm").toPath())) {
       myHtmlUtf8.append("<table>");
       for (Entry<Tag, Tag> myEntry : myMap.entrySet()) {
         Score myScoreA = TagIO.read(myEntry.getKey());
@@ -82,11 +83,11 @@ class SchemelliSongsSetup {
         }
       }
       myHtmlUtf8.append("</table>");
-      return myHtmlUtf8.file;
+      return myHtmlUtf8.file();
     }
   }
 
-  public static void main(String[] args) {
+  static void main() throws IOException {
     SchemelliSongsSetup mySchemellisSongs = new SchemelliSongsSetup();
     // mySchemellisSongs.keyWritesValue();
     GlobalSwitch.open(mySchemellisSongs.toHtml());

@@ -53,7 +53,7 @@ public class TagMenu extends StandardMenu {
     this.abstractPlugin = abstractPlugin;
     this.tagModel = tagModel;
     manager = new Manager( //
-        new File(TagModel.getTagDirectory(tagModel.sourceTag), TagMenu.class.getSimpleName() + ".properties"));
+        new File(TagModel.getTagDirectory(tagModel.sourceTag), TagMenu.class.getSimpleName() + ".properties").toPath());
   }
 
   @Override
@@ -176,7 +176,7 @@ public class TagMenu extends StandardMenu {
           File directory = new File(LocalStatic.getExportBranch("lame"), title);
           directory.mkdir();
           try {
-            FileUtils.copyFileIfDifferent(file, new File(directory, title + ".wav"));
+            FileUtils.copyFileIfDifferent(file.toPath(), new File(directory, title + ".wav").toPath());
             // finishBatch(myDir, myTitle); // not final design
           } catch (Exception exception) {
             exception.printStackTrace();
@@ -210,7 +210,7 @@ public class TagMenu extends StandardMenu {
         JMenuItem jMenuItem = new JMenuItem("viewport snapshot", ComponentFactory.getIcon("icon.fdf.png"));
         jMenuItem.addActionListener(actionEvent -> {
           File file = Exports.getImageFile(tagModel.sourceTag + "." + getDateFormat().format(new Date()) + "." + myExtension);
-          ImageExport.of(file, abstractPlugin.getViewportImage());
+          ImageExport.of(file.toPath(), abstractPlugin.getViewportImage());
           GlobalSwitch.navigateTo(file);
         });
         jMenu.add(jMenuItem);
@@ -224,9 +224,9 @@ public class TagMenu extends StandardMenu {
           Optional<Integer> beg = score.entry();
           if (beg.isPresent()) {
             tagModel.manifest();
-            Manager manager = new Manager(TagModel.getManagerFile(tagModel.sourceTag));
+            Manager manager = new Manager(TagModel.getManagerFile(tagModel.sourceTag).toPath());
             File file = Exports.getImageFile(tagModel.sourceTag + "_" + plugin + "." + myExtension);
-            ImageExport.of(file, Offscreen.scoreView( //
+            ImageExport.of(file.toPath(), Offscreen.scoreView( //
                 manager, score, abstractPlugin.abstractFrame.zoom, plugin, beg.get(), score.ticks(), true));
             GlobalSwitch.navigateTo(file);
           }
@@ -240,7 +240,7 @@ public class TagMenu extends StandardMenu {
           Optional<Integer> beg = score.entry();
           if (beg.isPresent()) {
             File file = Exports.getImageFile(tagModel.sourceTag + "_" + Plugin.Macro + "." + myExtension);
-            ImageExport.of(file, Offscreen.macroView(score, 0, Plugin.Macro));
+            ImageExport.of(file.toPath(), Offscreen.macroView(score, 0, Plugin.Macro));
             GlobalSwitch.navigateTo(file);
           }
         });

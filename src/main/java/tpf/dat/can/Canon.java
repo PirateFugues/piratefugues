@@ -2,6 +2,7 @@
 package tpf.dat.can;
 
 import java.io.File;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.SortedSet;
@@ -9,7 +10,7 @@ import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import sys.Filename;
+import ch.alpine.tensor.ext.PathName;
 import sys.dat.Manager;
 import sys.io.FileUtils;
 import tpf.cfg.LocalStatic;
@@ -23,8 +24,8 @@ public class Canon {
 
   public static List<Canon> allValues() {
     List<Canon> list = new ArrayList<>();
-    for (Filename filename : FileUtils.listFiles(root, "properties")) {
-      Canon canon = new Canon(filename.title());
+    for (Path filename : FileUtils.listFiles(root.toPath(), "properties")) {
+      Canon canon = new Canon(PathName.of(filename).title());
       if (canon.musedataSet.isEmpty())
         canon.delete();
       else
@@ -56,7 +57,7 @@ public class Canon {
 
   public Canon(String string) {
     this.string = string;
-    manager = new Manager(getFile(string));
+    manager = new Manager(getFile(string).toPath());
     List<String> list = manager.getListString("Musedata.Set", "", ",");
     isSynthetic = manager.getBoolean("isSynthetic", isSynthetic);
     musedataSet.addAll(Musedatas.valuesOf(list));

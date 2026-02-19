@@ -3,6 +3,7 @@ package usr.pub.sch;
 
 import java.awt.Color;
 import java.io.File;
+import java.io.IOException;
 import java.util.List;
 import java.util.Map.Entry;
 import java.util.NavigableMap;
@@ -12,7 +13,6 @@ import ch.alpine.bridge.io.HtmlUtf8;
 import ch.alpine.sonata.enc.Encoding;
 import ch.alpine.sonata.lyr.LyricsFormatter;
 import ch.alpine.sonata.scr.Score;
-import ch.alpine.tensor.ext.FileNameJoin;
 import sys.dat.Manager;
 import sys.dat.ManagerOp;
 import sys.io.FileUtils;
@@ -43,14 +43,14 @@ class SchemelliHtml {
   }
   // final Manager manager = Local.getInstance().getUserManager(getClass());
 
-  SchemelliHtml() {
+  SchemelliHtml() throws IOException {
     final Musedata musedata = SchemelliStats.smellis;
     final List<Tag> list = musedata.getTagList();
     {
       for (Tag tag : list)
         navigableMap.put(tag, TagIO.read(tag));
     }
-    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(root, "menu.htm"))) {
+    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(root, "menu.htm").toPath())) {
       htmlUtf8.append("<body background='images/decorative.jpg'>\n");
       htmlUtf8.append("<style type=\"text/css\">a {text-decoration: none}</style>\n");
       htmlUtf8.append("<center>\n");
@@ -83,14 +83,14 @@ class SchemelliHtml {
       htmlUtf8.append("</center>\n");
     }
     // ---
-    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(root, "contents.htm"))) {
+    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(root, "contents.htm").toPath())) {
       htmlUtf8.append("<body background='images/decorative.jpg'>\n");
       htmlUtf8.append("<style type=\"text/css\">a {text-decoration: none}</style>\n");
       htmlUtf8.append("<h1><img src='header/contents.png'></h1>\n");
       {
-        File file = LocalStatic.resource_properties().properties(getClass());
+        File file = LocalStatic.resource_properties().properties(getClass()).toFile();
         try {
-          ManagerOp.lines(file).forEach(s -> htmlUtf8.append(s + "\n"));
+          ManagerOp.lines(file.toPath()).forEach(s -> htmlUtf8.append(s + "\n"));
         } catch (Exception exception) {
           exception.printStackTrace();
         }
@@ -180,15 +180,15 @@ class SchemelliHtml {
     return "<a href='" + tag.title + ".htm' title=\"" + myScore.title + "\" target='main'>";
   }
 
-  private void page(Tag tag, Score myScore) {
+  private void page(Tag tag, Score myScore) throws IOException {
     final String BWV = tag.title.substring(4);
     {
       File myDir = Exports.getFormatFile(Encoding.MIDI, tag.title);
       File mySrc = new File(myDir, tag.title + ".mp3");
-      File myDst = FileNameJoin.of(root, "mp3", tag.title + ".mp3");
+      File myDst = new File(new File(root, "mp3"), tag.title + ".mp3");
       if (mySrc.exists())
         try {
-          boolean write = FileUtils.copyFileIfDifferent(mySrc, myDst);
+          boolean write = FileUtils.copyFileIfDifferent(mySrc.toPath(), myDst.toPath());
           if (write)
             System.out.println(myDst);
         } catch (Exception exception) {
@@ -198,10 +198,10 @@ class SchemelliHtml {
     final File lyroot = new File("d:\\TPF_user\\_export\\schemelli", tag.title);
     {
       File mySrc = new File(lyroot, tag.title + ".pdf");
-      File myDst = FileNameJoin.of(root, "pdf", tag.title + ".pdf");
+      File myDst = new File(new File(root, "pdf"), tag.title + ".pdf");
       if (mySrc.exists())
         try {
-          boolean write = FileUtils.copyFileIfDifferent(mySrc, myDst);
+          boolean write = FileUtils.copyFileIfDifferent(mySrc.toPath(), myDst.toPath());
           if (write)
             System.out.println(myDst);
         } catch (Exception exception) {
@@ -212,10 +212,10 @@ class SchemelliHtml {
     }
     {
       File mySrc = new File(lyroot, tag.title + ".png");
-      File myDst = FileNameJoin.of(root, "png", tag.title + ".png");
+      File myDst = new File(new File(root, "png"), tag.title + ".png");
       if (mySrc.exists())
         try {
-          boolean write = FileUtils.copyFileIfDifferent(mySrc, myDst);
+          boolean write = FileUtils.copyFileIfDifferent(mySrc.toPath(), myDst.toPath());
           if (write)
             System.out.println(myDst);
         } catch (Exception exception) {
@@ -230,9 +230,9 @@ class SchemelliHtml {
       File mySrc = new File(myDir, tag.title + ".alpha.png");
       alpha = false; // mySrc.exists();
       if (alpha) {
-        File myDst = FileNameJoin.of(root, "png", tag.title + ".alpha.png");
+        File myDst = new File(new File(root, "png"), tag.title + ".alpha.png");
         try {
-          boolean write = FileUtils.copyFileIfDifferent(mySrc, myDst);
+          boolean write = FileUtils.copyFileIfDifferent(mySrc.toPath(), myDst.toPath());
           if (write)
             System.out.println(myDst);
         } catch (Exception exception) {
@@ -240,7 +240,7 @@ class SchemelliHtml {
         }
       }
     }
-    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(root, tag.title + ".htm"))) {
+    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(root, tag.title + ".htm").toPath())) {
       htmlUtf8.append("<body background='images/decorative.jpg'>\n");
       htmlUtf8.append("<style type=\"text/css\">a {text-decoration: none}</style>\n");
       htmlUtf8.append("<script src=\"code/zepto.js\"></script>\n");
@@ -283,7 +283,7 @@ class SchemelliHtml {
       StringBuilder myStringBuilder = new StringBuilder();
       htmlUtf8.append("<table>\n");
       {
-        if (FileNameJoin.of(root, "synth", "sch0" + BWV + "s.mp3").exists()) {
+        if (new File(new File(root, "synth"), "sch0" + BWV + "s.mp3").exists()) {
           // System.out.println("violin "+BWV);
           htmlUtf8.append("<tr>\n");
           htmlUtf8.append("<td>\n");
@@ -310,7 +310,7 @@ class SchemelliHtml {
       }
       // ---
       {
-        if (FileNameJoin.of(root, "organ", "sch0" + BWV + "o.mp3").exists()) {
+        if (new File(new File(root, "organ"), "sch0" + BWV + "o.mp3").exists()) {
           htmlUtf8.append("<tr>\n");
           htmlUtf8.append("<td>\n");
           String src = "organ/" + tag.title + "o.mp3";
@@ -330,7 +330,7 @@ class SchemelliHtml {
       }
       // ---
       {
-        if (FileNameJoin.of(root, "mp3", "sch0" + BWV + ".mp3").exists()) {
+        if (new File(new File(root, "mp3"), "sch0" + BWV + ".mp3").exists()) {
           htmlUtf8.append("<tr>\n");
           htmlUtf8.append("<td>\n");
           String src = "mp3/" + tag.title + ".mp3";
@@ -452,7 +452,7 @@ class SchemelliHtml {
     }
   }
 
-  public static void main(String[] args) {
+  public static void main(String[] args) throws IOException {
     new SchemelliHtml();
   }
 }

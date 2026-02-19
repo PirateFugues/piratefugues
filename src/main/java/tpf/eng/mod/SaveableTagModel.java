@@ -1,7 +1,7 @@
 // code by jph
 package tpf.eng.mod;
 
-import java.io.File;
+import java.nio.file.Path;
 import java.util.Set;
 
 import javax.swing.JOptionPane;
@@ -35,7 +35,7 @@ class SaveableTagModel extends TagModel {
       displayConfiguration.flashString("no save");
     else {
       // need to create file before creating tag
-      File file = ScoreIO.write(Encoding.NATIVE, sourceTag.musedata.directory, sourceTag.title, myScore, null);
+      Path file = ScoreIO.write(Encoding.NATIVE, sourceTag.musedata.directory.toPath(), sourceTag.title, myScore, null);
       displayConfiguration.flashString("saved " + file);
       saveSubscribers.forEach(mySaveSubscriber -> mySaveSubscriber.save(sourceTag));
     }

@@ -2,6 +2,7 @@
 package usr.dat.tag;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.List;
 import java.util.SortedMap;
 import java.util.TreeMap;
@@ -22,7 +23,11 @@ class MetaDump extends Overview {
 
   @Override
   public void beforeAll(int total) {
-    htmlUtf8 = HtmlUtf8.page(new File(LocalStatic.dumpOf(getClass()), "index.html"));
+    try {
+      htmlUtf8 = HtmlUtf8.page(new File(LocalStatic.dumpOf(getClass()), "index.html").toPath());
+    } catch (IOException e) {
+      e.printStackTrace();
+    }
     htmlUtf8.append("<table border=1>\n");
   }
 
@@ -53,7 +58,7 @@ class MetaDump extends Overview {
 
   @Override
   protected void openAction() {
-    GlobalSwitch.open(htmlUtf8.file);
+    GlobalSwitch.open(htmlUtf8.file());
   }
 
   public static void main(String[] args) {

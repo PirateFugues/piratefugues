@@ -64,7 +64,7 @@ public enum Exports {
     // exportOptions.load(sourceTag);
     // ScoreIO.write(encoding, null, null, score, exportOptions)
     try {
-      return ScoreIO.write(encoding, getFormatFile(encoding, ""), sourceTag.title, score, exportOptions);
+      return ScoreIO.write(encoding, getFormatFile(encoding, "").toPath(), sourceTag.title, score, exportOptions).toFile();
     } catch (Exception exception) {
       exception.printStackTrace();
     }
@@ -143,13 +143,13 @@ public enum Exports {
     File file = new File(dir, title + ".mid");
     try {
       Sequence sequence = midiSequence.getSequence();
-      Midi.write(sequence, file);
-      MidiListings.defaultExportHtml(file);
+      Midi.write(sequence, file.toPath());
+      MidiListings.defaultExportHtml(file.toPath());
       List<ProcessBuilder> list = new LinkedList<>();
       list.add(new Pianoteq().midi2wav(file, PianoteqPreset.getInstance(), folder));
       list.add(new LameBatch().getProcessBuilder(LameBatch.quality_default, folder, scoreModel.myScore));
       ProcessManager processManager = new ProcessManager(list);
-      processManager.executeSafeWaitFor(file);
+      processManager.executeSafeWaitFor(file.toPath());
     } catch (Exception exception) {
       exception.printStackTrace();
     }
@@ -169,8 +169,8 @@ public enum Exports {
       try {
         File file = new File(dir, title + "_" + entry.getKey() + ".mid");
         Sequence sequence = midiSequence.getSequence();
-        Midi.write(sequence, file);
-        MidiListings.defaultExportHtml(file);
+        Midi.write(sequence, file.toPath());
+        MidiListings.defaultExportHtml(file.toPath());
         {
           // final StringBuilder myStringBuilder = new StringBuilder();
           // Pianoteq myPianoteqBatch = new Pianoteq();

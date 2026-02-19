@@ -182,7 +182,7 @@ class MonoEvolution {
       int height = bufferedImage.getHeight();
       // System.out.println(myFile);
       ImageExport.of( //
-          new File(dir, String.format("t%04d.png", ticks)), //
+          new File(dir, String.format("t%04d.png", ticks)).toPath(), //
           bufferedImage.getSubimage(0, 0, Math.floorDiv(width, 8) * 8, Math.floorDiv(height, 8) * 8));
     }
     scoreModel.destroy();

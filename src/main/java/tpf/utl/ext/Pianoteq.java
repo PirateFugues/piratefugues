@@ -7,7 +7,6 @@ import java.io.InputStreamReader;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import ch.alpine.tensor.ext.FileNameJoin;
 import sys.ProcessManager;
 import sys.dat.ManagerOp;
 import tpf.cfg.GlobalSwitch;
@@ -51,9 +50,9 @@ public class Pianoteq {
   }
 
   public static List<String> getPresets() {
-    File file = FileNameJoin.of("get", "properties", Pianoteq.class.getName() + ".properties");
+    File file = new File(new File("get", "properties"), Pianoteq.class.getName() + ".properties");
     try {
-      return ManagerOp.lines(file);
+      return ManagerOp.lines(file.toPath());
     } catch (Exception exception) {
       exception.printStackTrace();
     }
@@ -67,7 +66,7 @@ public class Pianoteq {
   public static String version() {
     ProcessManager myProcessManager = new ProcessManager(new ProcessBuilder(List.of(getExecutable(), "--version")));
     try {
-      Process myProcess = myProcessManager.executeSafeWaitFor(LocalStatic.getProcessFile(Pianoteq.class));
+      Process myProcess = myProcessManager.executeSafeWaitFor(LocalStatic.getProcessFile(Pianoteq.class).toPath());
       String string = null;
       try (BufferedReader myBufferedReader = new BufferedReader(new InputStreamReader(myProcess.getInputStream()))) {
         string = myBufferedReader.lines().findFirst().get();
@@ -83,7 +82,7 @@ public class Pianoteq {
   /** only works under Linux */
   public List<String> list_presets() throws Exception {
     ProcessManager myProcessManager = new ProcessManager(new ProcessBuilder(getExecutable(), "--list-presets"));
-    Process myProcess = myProcessManager.executeSafeWaitFor(LocalStatic.getProcessFile(getClass()));
+    Process myProcess = myProcessManager.executeSafeWaitFor(LocalStatic.getProcessFile(getClass()).toPath());
     try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(myProcess.getInputStream()))) {
       return bufferedReader.lines().collect(Collectors.toList());
     }

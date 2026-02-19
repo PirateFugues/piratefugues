@@ -22,11 +22,9 @@ import ch.alpine.bridge.awt.SplashScreen;
 import ch.alpine.bridge.awt.WindowBounds;
 import ch.alpine.bridge.awt.WindowClosed;
 import ch.alpine.bridge.io.FileBlock;
-import ch.alpine.bridge.ref.util.ReflectionMarkers;
 import ch.alpine.bridge.swing.LookAndFeels;
 import ch.alpine.sonata.enc.ly.LilypondFormat;
 import ch.alpine.tensor.ext.HomeDirectory;
-import sys.SpecialDate;
 import sys.dat.Manager;
 import sys.gui.StandardMenu;
 import sys.gui.WindowAncestor;
@@ -76,7 +74,7 @@ public class ThePirateFugues {
     WindowAncestor.movesBy(jToolBar);
     WindowBounds.persistent(jFrame, LocalStatic.resource_windowBounds().properties(getClass()));
     jFrame.setSize(new Dimension(getWidth(), 56 + 2));
-    jButtonExit.addActionListener(actionEvent -> jFrame.dispose());
+    jButtonExit.addActionListener(_ -> jFrame.dispose());
     WindowClosed.runs(jFrame, this::shutdown);
     jFrame.setIconImage(ComponentFactory.getIcon("icon32/tpf.png").getImage());
     // ---
@@ -109,7 +107,7 @@ public class ThePirateFugues {
           PirateMenu.createJButton(tagSelector, recent));
     }
     {
-      splitTagSelector.spinnerLabel.addSpinnerListener(tag -> {
+      splitTagSelector.spinnerLabel.addSpinnerListener(_ -> {
         if (GlobalSwitch.GLOBAL.singleScoreMode)
           openAction();
       });
@@ -123,7 +121,7 @@ public class ThePirateFugues {
     {
       jButtonOpen.setToolTipText("open score");
       // jButtonOpen.setBackground(Color.gray);
-      jButtonOpen.addActionListener(actionEvent -> openAction());
+      jButtonOpen.addActionListener(_ -> openAction());
       JButton jButton = ComponentFactory.createJButton("icon.sh1.png", "support menu");
       StandardMenu.bind(jButton, () -> new GlobalInfoMenu());
       // ---
@@ -230,13 +228,12 @@ public class ThePirateFugues {
   }
 
   public static void main(String[] myStrings) throws IOException {
-    if (FileBlock.of(HomeDirectory.file(), ThePirateFugues.class.getSimpleName(), true))
+    if (FileBlock.of(HomeDirectory.Documents.resolve(), ThePirateFugues.class.getSimpleName(), true))
       return;
-    ReflectionMarkers.INSTANCE.enableDebugPrint();
-    LookAndFeels.LIGHT.updateComponentTreeUI();
+    LookAndFeels.autoDetect();
     // ---
     if (GlobalPtr.check()) {
-      LilypondFormat.COMMAND = GlobalPtr.GLOBAL.lilypond;
+      LilypondFormat.COMMAND = GlobalPtr.GLOBAL.lilypond.toPath();
       JDialog splashScreen = GlobalSwitch.GLOBAL.showSplashScreen //
           ? SplashScreen.create("/tpf/img/cover/splash_blue.jpg")
           : null;

@@ -2,6 +2,7 @@
 package tpf.dat.sum;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -29,14 +30,15 @@ class CadenceSheafHtml {
   TriadFormat verbatimChords = new VerbatimFormat(KeySignature.C);
 
   /** @param directory existing, empty directory to write the html files in
-   * @param cadenceSheaf */
-  CadenceSheafHtml(File directory, CadenceSheaf cadenceSheaf) {
+   * @param cadenceSheaf
+   * @throws IOException */
+  CadenceSheafHtml(File directory, CadenceSheaf cadenceSheaf) throws IOException {
     this.directory = directory;
     this.cadenceSheaf = cadenceSheaf;
     // ---
     File indexFile = new File(directory, "index.html");
-    HtmlUtf8.index(indexFile, getClass().getSimpleName(), "cols=\"200,*\"", "menu.html", "menu", firstFilename(), "main");
-    try (HtmlUtf8 menuUtf8 = HtmlUtf8.page(new File(directory, "menu.html"))) {
+    HtmlUtf8.index(indexFile.toPath(), getClass().getSimpleName(), "cols=\"200,*\"", "menu.html", "menu", firstFilename(), "main");
+    try (HtmlUtf8 menuUtf8 = HtmlUtf8.page(new File(directory, "menu.html").toPath())) {
       menuUtf8.append("<h2>" + cadenceSheaf.sheafFormat().keyMode + "</h2>\n");
       // ---
       {
@@ -73,11 +75,11 @@ class CadenceSheafHtml {
     return toFilename(cadenceSheaf.labelList().get(0));
   }
 
-  private File cadencePage(String myName, String _beg, String _end) {
+  private File cadencePage(String myName, String _beg, String _end) throws IOException {
     Triad myBeg = cadenceSheaf.sheafFormat().getTriad(_beg);
     Triad myEnd = cadenceSheaf.sheafFormat().getTriad(_end);
     File file = new File(directory, "cadence_" + myName + ".html");
-    try (HtmlUtf8 menuUtf8 = HtmlUtf8.page(file)) {
+    try (HtmlUtf8 menuUtf8 = HtmlUtf8.page(file.toPath())) {
       menuUtf8.append("<table border=2>");
       CadenceResultSet myCadenceCollection = cadenceSheaf.fromTo(myBeg, myEnd, CadenceSheaf.maxlength);
       for (List<Triad> myList : myCadenceCollection.getLists()) {
@@ -91,9 +93,9 @@ class CadenceSheafHtml {
     return file;
   }
 
-  private File transitionPage() {
+  private File transitionPage() throws IOException {
     File myFile = new File(directory, "transitions.html");
-    try (HtmlUtf8 myMenuUtf8 = HtmlUtf8.page(myFile)) {
+    try (HtmlUtf8 myMenuUtf8 = HtmlUtf8.page(myFile.toPath())) {
       myMenuUtf8.append("<table border=0>");
       TriadFormat myTriadFormat = new ChromaticFormat(KeySignature.C, new ChromaticUnicode());
       List<TriadTransition> myList = new ArrayList<>(cadenceSheaf.transitionMap().keySet());
@@ -110,9 +112,9 @@ class CadenceSheafHtml {
     return myFile;
   }
 
-  private void exportChordHtml() {
+  private void exportChordHtml() throws IOException {
     for (Triad myCenter : cadenceSheaf.labelList()) {
-      try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(directory, toFilename(myCenter)))) {
+      try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(directory, toFilename(myCenter)).toPath())) {
         htmlUtf8.append("<table border=2>");
         htmlUtf8.append("<tr>");
         {

@@ -20,7 +20,6 @@ import ch.alpine.sonata.enc.ly.LilypondScore;
 import ch.alpine.sonata.enc.ly.LilypondWriter;
 import ch.alpine.sonata.scr.Score;
 import ch.alpine.sonata.utl.Normalization;
-import ch.alpine.tensor.ext.FileNameJoin;
 import tpf.cfg.TpfLocal;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;
@@ -106,7 +105,7 @@ class ThemeBook extends Overview {
   @Override
   protected void close() {
     try {
-      myLilypondWriter.toFile(myFile);
+      myLilypondWriter.toFile(myFile.toPath());
     } catch (Exception exception) {
       exception.printStackTrace();
     }
@@ -131,7 +130,7 @@ class ThemeBook extends Overview {
         String filename = "themebook_" + myKeyMode + "_" + (normalize ? "key0" : "orig") + ".ly";
         String title = "Themes in " + myKeyMode + (normalize ? " transposed to KeySignature 0" : "");
         System.out.println(title);
-        ThemeBook myThemeBook = new ThemeBook(FileNameJoin.of("put", "lilypond", filename), title, myKeyMode, normalize);
+        ThemeBook myThemeBook = new ThemeBook(new File(new File("put", "lilypond"), filename), title, myKeyMode, normalize);
         MusedataIterator.over(myCollection, List.of(myThemeBook));
       }
   }

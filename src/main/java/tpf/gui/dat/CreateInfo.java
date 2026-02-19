@@ -1,7 +1,7 @@
 // code by jph
 package tpf.gui.dat;
 
-import java.io.File;
+import java.nio.file.Path;
 import java.text.DateFormat;
 import java.util.Date;
 import java.util.Locale;
@@ -21,7 +21,7 @@ class CreateInfo {
 
   CreateInfo(Musedata musedata, String string, int voices) {
     this.musedata = musedata;
-    this.title = FriendlyFormat.safeFileTitle(string);
+    this.title = FriendlyFormat.sanitize(string);
     this.voices = voices;
   }
 
@@ -61,7 +61,7 @@ class CreateInfo {
   }
 
   private Tag createNew(Score score) {
-    File file = ScoreIO.write(Encoding.NATIVE, musedata.directory, title, score, null);
-    return new Tag(musedata, file);
+    Path file = ScoreIO.write(Encoding.NATIVE, musedata.directory.toPath(), title, score, null);
+    return new Tag(musedata, file.toFile());
   }
 }

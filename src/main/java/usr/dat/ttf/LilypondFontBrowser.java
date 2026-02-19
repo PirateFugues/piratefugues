@@ -2,6 +2,8 @@
 package usr.dat.ttf;
 
 import java.io.File;
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -20,7 +22,7 @@ public class LilypondFontBrowser {
   final File root = LocalStatic.massiveDumpOf(getClass());
   final List<LilypondFont> myList;
 
-  public LilypondFontBrowser(List<LilypondFont> myList) {
+  public LilypondFontBrowser(List<LilypondFont> myList) throws IOException {
     this.myList = myList;
     // ---
     exportCharImages();
@@ -36,9 +38,9 @@ public class LilypondFontBrowser {
     }
   }
 
-  private void glyphs() {
+  private void glyphs() throws IOException {
     File myIndex = new File(root, "index.html");
-    HtmlUtf8.index(myIndex, "LilyPond Fonts", "cols=\"130,*\"", "fontmenu.html", "fontmenu", "list_rests.html", "fontmain");
+    HtmlUtf8.index(myIndex.toPath(), "LilyPond Fonts", "cols=\"130,*\"", "fontmenu.html", "fontmenu", "list_rests.html", "fontmain");
     // ---
     Map<String, HtmlUtf8> map = new LinkedHashMap<>();
     StringBuilder myStringSingle = new StringBuilder();
@@ -51,7 +53,11 @@ public class LilypondFontBrowser {
         if (tags.length != 1) {
           if (!map.containsKey(myNext)) {
             String myItem = "list_" + myNext + ".html";
-            htmlUtf8 = HtmlUtf8.page(new File(root, myItem));
+            try {
+              htmlUtf8 = HtmlUtf8.page(new File(root, myItem).toPath());
+            } catch (IOException e) {
+              throw new UncheckedIOException(e);
+            }
             htmlUtf8.append("<h1>" + myNext + "</h1>\n");
             appendHead(htmlUtf8);
             map.put(myNext, htmlUtf8);
@@ -92,7 +98,7 @@ public class LilypondFontBrowser {
     for (HtmlUtf8 htmlUtf8 : map.values())
       appendTail(htmlUtf8);
     // ---
-    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(root, "fontmenu.html"))) {
+    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(root, "fontmenu.html").toPath())) {
       for (String myNext : map.keySet()) {
         String myItem = "list_" + myNext + ".html";
         htmlUtf8.append("<a href='" + myItem + "' target='fontmain'>" + myNext + "</a><br/>\n");
@@ -101,7 +107,7 @@ public class LilypondFontBrowser {
       htmlUtf8.append("<a href='singletons.html' target='fontmain'>singletons</a><br/>\n");
     }
     // ---
-    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(root, "singletons.html"))) {
+    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(root, "singletons.html").toPath())) {
       appendHead(htmlUtf8);
       htmlUtf8.append(myStringSingle);
     }

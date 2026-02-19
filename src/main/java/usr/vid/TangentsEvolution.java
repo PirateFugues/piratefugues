@@ -176,7 +176,7 @@ class TangentsEvolution {
     int height = bufferedImage.getHeight();
     // System.out.println(myFile);
     ImageExport.of( //
-        file, bufferedImage.getSubimage(0, 0, //
+        file.toPath(), bufferedImage.getSubimage(0, 0, //
             Math.floorDiv(width, 8) * 8, //
             Math.floorDiv(height, 8) * 8));
   }

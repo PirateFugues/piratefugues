@@ -11,7 +11,7 @@ import javax.swing.JPopupMenu;
 
 import ch.alpine.sonata.enc.Encoding;
 import ch.alpine.sonata.scr.Score;
-import sys.Filename;
+import ch.alpine.tensor.ext.PathName;
 import sys.dat.Manager;
 import sys.gui.ConfirmDialog;
 import sys.io.DeleteDirectoryWrap;
@@ -52,8 +52,8 @@ public abstract class TagModel extends ScoreModel {
     return new File(getTagDirectory(tag), tag.title + ".properties");
   }
 
-  private static void deleteTagDirectory(Tag tag) throws IOException {
-    DeleteDirectoryWrap.of(getTagDirectory(tag), 5, 1000);
+  private static void deleteTagDirectory(Tag tag) throws Exception {
+    DeleteDirectoryWrap.of(getTagDirectory(tag).toPath(), 5, 1000);
   }
 
   /** @param myBoolean determines if files are to be deleted
@@ -63,13 +63,13 @@ public abstract class TagModel extends ScoreModel {
       if (musedataFile.isDirectory()) {
         for (File file : musedataFile.listFiles()) {
           if (file.isDirectory()) {
-            String string = musedataFile.getName() + '.' + new Filename(file).title();
+            String string = musedataFile.getName() + '.' + PathName.of(file.toPath()).title();
             Tag tag = Tag.fromString(string);
             if (tag == null) {
               System.out.println("invalid " + file);
               if (myBoolean) {
                 try {
-                  DeleteDirectoryWrap.of(file, 6, 2000);
+                  DeleteDirectoryWrap.of(file.toPath(), 6, 2000);
                 } catch (Exception e) {
                   e.printStackTrace();
                 }
@@ -104,7 +104,7 @@ public abstract class TagModel extends ScoreModel {
   public final SubscriberList<SaveSubscriber> saveSubscribers = new SubscriberList<>();
 
   protected TagModel(Tag tag, Score myScore, Set<Condition> mySet) {
-    super(new Manager(getManagerFile(tag)), myScore, mySet);
+    super(new Manager(getManagerFile(tag).toPath()), myScore, mySet);
     sourceTag = tag;
   }
 
@@ -135,7 +135,7 @@ public abstract class TagModel extends ScoreModel {
       System.out.println("file not found: " + myFile);
   }
 
-  public void deleteTagDirectory() throws IOException {
+  public void deleteTagDirectory() throws Exception {
     deleteTagDirectory(sourceTag);
   }
 
@@ -147,13 +147,13 @@ public abstract class TagModel extends ScoreModel {
   public void addMenuItems(JPopupMenu myJPopupMenu) {
     {
       JMenuItem myJMenuItem = new JMenuItem("save score [ctrl+s]", ComponentFactory.getIcon("icon.fsv.png"));
-      myJMenuItem.addActionListener(myActionEvent -> saveBlocking());
+      myJMenuItem.addActionListener(_ -> saveBlocking());
       myJPopupMenu.add(myJMenuItem);
     }
     {
       JMenuItem myJMenuItem = new JMenuItem("clone into new score", ComponentFactory.getIcon("icon.lid.gif"));
       myJMenuItem.setToolTipText("manifest score at new location");
-      myJMenuItem.addActionListener(myActionEvent -> cloneAction());
+      myJMenuItem.addActionListener(_ -> cloneAction());
       myJPopupMenu.add(myJMenuItem);
     }
     {
@@ -162,7 +162,7 @@ public abstract class TagModel extends ScoreModel {
       myJMenu.setIcon(ComponentFactory.getIcon("icon.ara.png"));
       {
         JMenuItem myJMenuItem = new JMenuItem("keep settings", ComponentFactory.getIcon("icon.tup.gif"));
-        myJMenuItem.addActionListener(myActionEvent -> {
+        myJMenuItem.addActionListener(_ -> {
           close();
           reinvoke();
         });
@@ -170,7 +170,7 @@ public abstract class TagModel extends ScoreModel {
       }
       {
         JMenuItem myJMenuItem = new JMenuItem("reset settings to default", ComponentFactory.getIcon("icon.ara.png"));
-        myJMenuItem.addActionListener(myActionEvent -> {
+        myJMenuItem.addActionListener(_ -> {
           close();
           deleteManagerFile();
           reinvoke();
@@ -182,18 +182,18 @@ public abstract class TagModel extends ScoreModel {
     {
       JMenuItem myJMenuItem = new JMenuItem("navigate to source file", ComponentFactory.getIcon("icon.fld.gif"));
       myJMenuItem.setToolTipText("navigate to " + sourceTag.file);
-      myJMenuItem.addActionListener(myActionEvent -> GlobalSwitch.navigateTo(sourceTag.file));
+      myJMenuItem.addActionListener(_ -> GlobalSwitch.navigateTo(sourceTag.file));
       myJPopupMenu.add(myJMenuItem);
     }
     {
       JMenuItem myJMenuItem = new JMenuItem("delete score [?]", ComponentFactory.ICON_TRASH);
       myJMenuItem.setToolTipText("delete score, configuration, and history for " + sourceTag.file);
-      myJMenuItem.addActionListener(myActionEvent -> {
+      myJMenuItem.addActionListener(_ -> {
         if (ConfirmDialog.typeYes("delete source file & close\n\u3000" + sourceTag)) {
           close();
           try {
             deleteTagDirectory();
-          } catch (IOException e) {
+          } catch (Exception e) {
             e.printStackTrace();
           }
           sourceTag.file.delete();

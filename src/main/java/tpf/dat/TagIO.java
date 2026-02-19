@@ -35,14 +35,14 @@ public enum TagIO {
   }
 
   public static List<Score> reads(File file) {
-    Encoding encoding = Encodings.INSTANCE.getEncoding(file).filter(Encoding::isImportable).orElseThrow();
+    Encoding encoding = Encodings.INSTANCE.getEncoding(file.toPath()).filter(Encoding::isImportable).orElseThrow();
     if (encoding.equals(Encoding.MUSIC_XML) || encoding.equals(Encoding.MUSIC_XML))
       return null;
     return List.of(_read(encoding, file));
   }
 
   private static Score _read(Encoding encoding, File file) {
-    Score score = ScoreIO.read(encoding, file);
+    Score score = ScoreIO.read(encoding, file.toPath());
     TagDatabases.report(encoding, score);
     return score;
   }

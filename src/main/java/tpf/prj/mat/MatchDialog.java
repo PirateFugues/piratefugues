@@ -113,7 +113,7 @@ public class MatchDialog {
         spinnerLabel.setValue(plugin);
         ZoomSpinner.install(jToolBar, zoom, this::setZoom);
         JButton jButton = ComponentFactory.createJButton("icon.lyb.png", "export matches to " + LilypondWriter.class.getSimpleName());
-        jButton.addActionListener(actionEvent -> MatchExport.of(matchList));
+        jButton.addActionListener(_ -> MatchExport.of(matchList));
         jToolBar.add(jButton);
         jPanel.add("North", jToolBar);
       }
@@ -122,7 +122,7 @@ public class MatchDialog {
     container.add("Center", jPanel);
     Dimension dimension = new Dimension(1280, 600);
     Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
-    Point point = MousePosition.get().orElseThrow();
+    Point point = MousePosition.optional().orElseThrow();
     point.x = Math.min(point.x, screen.width - dimension.width); // oh well: all effort in vain
     point.y = Math.min(point.y, screen.height - dimension.height);
     WindowBounds.persistent(jDialog, LocalStatic.resource_windowBounds().properties(getClass()));

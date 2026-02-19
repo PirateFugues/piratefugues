@@ -30,7 +30,7 @@ enum VideoConcat {
     for (File myFile : list) {
       File myDest = new File(myDirectory, String.format("t%06d.png", count));
       try {
-        FileUtils.copyFileIfDifferent(myFile, myDest);
+        FileUtils.copyFileIfDifferent(myFile.toPath(), myDest.toPath());
         System.out.println(myDest);
         ++count;
       } catch (Exception exception) {
@@ -48,6 +48,6 @@ enum VideoConcat {
     score.appendScore(TagIO.read(tag1));
     Musedata musedata = Musedatas.of("user_SchemellisStage");
     System.out.println(musedata);
-    ScoreIO.write(new File(musedata.directory, myTitle + "c.nvm"), score);
+    ScoreIO.write(new File(musedata.directory, myTitle + "c.nvm").toPath(), score);
   }
 }

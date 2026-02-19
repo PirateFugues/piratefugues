@@ -14,7 +14,7 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 
 import ch.alpine.sonata.enc.ImportFileFilter;
-import sys.Filename;
+import ch.alpine.tensor.ext.PathName;
 import tpf.HcSvntDracones;
 import tpf.cfg.GlobalPtr;
 import tpf.dat.Musedata;
@@ -58,7 +58,7 @@ class IndexCheck {
         if (file.isDirectory())
           recur(file);
         else {
-          String ext = new Filename(file).extension().toLowerCase();
+          String ext = PathName.of(file.toPath()).extension().toLowerCase();
           if (!set.contains(ext))
             // if (myExt.equals("txt"))
             System.out.println("unid " + file);

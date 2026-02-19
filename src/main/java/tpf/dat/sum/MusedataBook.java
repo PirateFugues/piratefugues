@@ -9,7 +9,7 @@ import ch.alpine.sonata.enc.ly.LilypondPdfFormat;
 import ch.alpine.sonata.enc.ly.LilypondScore;
 import ch.alpine.sonata.enc.ly.LilypondWriter;
 import ch.alpine.sonata.scr.Score;
-import sys.Filename;
+import ch.alpine.tensor.ext.PathName;
 import tpf.cfg.GlobalSwitch;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;
@@ -44,7 +44,7 @@ public class MusedataBook extends Overview {
   @Override
   protected void close() {
     try {
-      lilypondWriter.toFile(file);
+      lilypondWriter.toFile(file.toPath());
     } catch (Exception exception) {
       exception.printStackTrace();
     }
@@ -52,6 +52,6 @@ public class MusedataBook extends Overview {
 
   @Override
   protected void openAction() {
-    GlobalSwitch.open(new Filename(file).withExtension("pdf"));
+    GlobalSwitch.open(PathName.of(file.toPath()).withExtension("pdf").toFile());
   }
 }

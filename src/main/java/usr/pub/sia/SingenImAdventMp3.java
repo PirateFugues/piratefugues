@@ -6,7 +6,6 @@ import java.io.File;
 import ch.alpine.bridge.lang.FriendlyFormat;
 import ch.alpine.sonata.enc.Encoding;
 import ch.alpine.sonata.scr.Score;
-import ch.alpine.tensor.ext.FileNameJoin;
 import sys.dat.CharsetGerman;
 import sys.io.FileUtils;
 import tpf.dat.Exports;
@@ -23,10 +22,10 @@ enum SingenImAdventMp3 {
     File myDir = Exports.getFormatFile(Encoding.MIDI, tag.title);
     File mySrc = new File(myDir, tag.title + ".mp3");
     Score myScore = TagIO.read(tag);
-    final String title = tag.title.substring(5) + "-" + FriendlyFormat.safeFileTitle(CharsetGerman.to7bit(myScore.title.replace(' ', '_')));
-    File myDst = FileNameJoin.of(root, "mp3", title + ".mp3");
+    final String title = tag.title.substring(5) + "-" + FriendlyFormat.sanitize(CharsetGerman.to7bit(myScore.title.replace(' ', '_')));
+    File myDst = new File(new File(root, "mp3"), title + ".mp3");
     try {
-      boolean write = FileUtils.copyFileIfDifferent(mySrc, myDst);
+      boolean write = FileUtils.copyFileIfDifferent(mySrc.toPath(), myDst.toPath());
       if (write)
         System.out.println(myDst);
     } catch (Exception exception) {
@@ -37,7 +36,7 @@ enum SingenImAdventMp3 {
   public static void trDump(Tag tag) {
     Score myScore = TagIO.read(tag);
     System.out.print("<tr>");
-    final String title = tag.title.substring(5) + "-" + FriendlyFormat.safeFileTitle(CharsetGerman.to7bit(myScore.title.replace(' ', '_')));
+    final String title = tag.title.substring(5) + "-" + FriendlyFormat.sanitize(CharsetGerman.to7bit(myScore.title.replace(' ', '_')));
     System.out.print("<td><a href='mp3/" + title + ".mp3'>mp3</a>");
     System.out.print("<td>" + tag.title.substring(5));
     System.out.print("<td>" + CharsetGerman.toHtml(myScore.title));

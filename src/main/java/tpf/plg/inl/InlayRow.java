@@ -24,7 +24,7 @@ import ch.alpine.sonata.Relation;
 import ch.alpine.sonata.ScoreEntry;
 import ch.alpine.sonata.Torrent;
 import ch.alpine.sonata.Voice;
-import ch.alpine.sophus.hs.r2.ConvexHull2D;
+import ch.alpine.sophis.crv.d2.alg.ConvexHull2D;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.ext.Integers;

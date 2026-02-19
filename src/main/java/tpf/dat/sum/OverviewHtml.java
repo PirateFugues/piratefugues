@@ -2,6 +2,8 @@
 package tpf.dat.sum;
 
 import java.io.File;
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.util.Date;
 import java.util.Objects;
 import java.util.Stack;
@@ -25,7 +27,11 @@ public abstract class OverviewHtml extends Overview {
     directory = LocalStatic.dumpOf(getClass());
     index = new File(directory, "index.html");
     // ---
-    stack.push(HtmlUtf8.page(new File(directory, "list.html")));
+    try {
+      stack.push(HtmlUtf8.page(new File(directory, "list.html").toPath()));
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    }
     appendln("<small>" + new Date() + "</small><br/>");
   }
 
@@ -52,7 +58,11 @@ public abstract class OverviewHtml extends Overview {
     // write musedata name
     append("<a href=\"" + file.getName() + "\" title=\"" + musedata.getDescription("") + "\" target='main'>" + musedata.get2ndPart() + "</a>");
     // ---
-    push(HtmlUtf8.page(file));
+    try {
+      push(HtmlUtf8.page(file.toPath()));
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    }
     if (useDefaultHeader()) {
       appendln("<h1>" + musedata.getDescription(musedata.toString()) + "</h1>");
       Composer composer = TpfLocal.INSTANCE.composers.of(musedata);
@@ -109,10 +119,14 @@ public abstract class OverviewHtml extends Overview {
   protected final void close() {
     close_protected();
     pop(); // close list
-    HtmlUtf8.index(index, getClass().getSimpleName(), "cols=\"210,*\"", //
+    HtmlUtf8.index(index.toPath(), getClass().getSimpleName(), "cols=\"210,*\"", //
         "list.html", "menu", myFirst + ".html", "main");
     if (myFirst == null)
-      HtmlUtf8.page(new File(directory, "null.html")).close();
+      try {
+        HtmlUtf8.page(new File(directory, "null.html").toPath()).close();
+      } catch (IOException e) {
+        throw new UncheckedIOException(e);
+      }
   }
 
   protected File getDirectory() {

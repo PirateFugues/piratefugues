@@ -17,7 +17,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import ch.alpine.sonata.Dynamic;
-import sys.Filename;
+import ch.alpine.tensor.ext.PathName;
 import sys.dat.Manager;
 
 public class HauptwerkChannel {
@@ -85,10 +85,10 @@ public class HauptwerkChannel {
 
   // ---
   public static HauptwerkChannel fromFile(File file) {
-    Filename filename = new Filename(file);
+    PathName filename = PathName.of(file.toPath());
     int channel = Integer.parseInt(filename.title());
     HauptwerkChannel hauptwerkChannel = new HauptwerkChannel(channel);
-    Manager manager = new Manager(file);
+    Manager manager = new Manager(file.toPath());
     for (Entry<String, String> entry : manager.entrySet()) {
       String string = entry.getKey();
       if (string.startsWith("reg."))

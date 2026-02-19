@@ -13,7 +13,7 @@ import ch.alpine.sonata.Voice;
 import ch.alpine.sonata.enc.mxl.MusicXmlReader;
 import ch.alpine.sonata.scr.Score;
 import ch.alpine.sonata.utl.Stylist;
-import sys.Filename;
+import ch.alpine.tensor.ext.PathName;
 
 class JosquinSplit {
   final Consumer<List<Score>> consumer;
@@ -23,7 +23,7 @@ class JosquinSplit {
   }
 
   private static void postProcess(File file, List<Score> list) {
-    Filename filename = new Filename(file);
+    PathName filename = PathName.of(file.toPath());
     for (Score score : list) {
       score.quarter *= 2;
       // ---

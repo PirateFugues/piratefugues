@@ -5,6 +5,8 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.util.LinkedList;
 
 import javax.swing.JButton;
@@ -77,8 +79,14 @@ class ConditionerGrid extends PanelGrid {
         jPanel.add(ComponentFactory.createSeparator());
         JButton jButton = ComponentFactory.getJButton(ComponentFactory.getIcon("format/icon.html.png"));
         jButton.setToolTipText("export tracking statistics to html");
-        jButton.addActionListener(myActionEvent -> GlobalSwitch.open( //
-            new TrackingReport(Conditioner.getInstance().getTrackingBase()).asHtml()));
+        jButton.addActionListener(myActionEvent -> {
+          try {
+            GlobalSwitch.open( //
+                new TrackingReport(Conditioner.getInstance().getTrackingBase()).asHtml());
+          } catch (IOException e) {
+            throw new UncheckedIOException(e);
+          }
+        });
         jPanel.add(jButton);
         // ---
         scoreModel.conditionerSubscribers.add(new ConditionerSubscriber() {
@@ -108,7 +116,13 @@ class ConditionerGrid extends PanelGrid {
         jPanel.add(ComponentFactory.createSeparator());
         JButton jButton = ComponentFactory.getJButton(ComponentFactory.getIcon("format/icon.html.png"));
         jButton.setToolTipText("export momentum statistics to html");
-        jButton.addActionListener(myActionEvent -> GlobalSwitch.open(new MomentumReport(Conditioner.getInstance().getMomentumBase().myBaseMap).asHtml()));
+        jButton.addActionListener(myActionEvent -> {
+          try {
+            GlobalSwitch.open(new MomentumReport(Conditioner.getInstance().getMomentumBase().myBaseMap).asHtml());
+          } catch (IOException e) {
+            throw new UncheckedIOException(e);
+          }
+        });
         jPanel.add(jButton);
         // ---
         scoreModel.conditionerSubscribers.add(new ConditionerSubscriber() {
@@ -246,7 +260,13 @@ class ConditionerGrid extends PanelGrid {
         // ---
         JButton jButton = ComponentFactory.createJButton("format/icon.html.png");
         jButton.setToolTipText("export conditioner statistics to html");
-        jButton.addActionListener(myActionEvent -> GlobalSwitch.open(new ConditionerReport(Conditioner.getInstance()).asHtml()));
+        jButton.addActionListener(_ -> {
+          try {
+            GlobalSwitch.open(new ConditionerReport(Conditioner.getInstance()).asHtml());
+          } catch (IOException e) {
+            throw new UncheckedIOException(e);
+          }
+        });
         jPanel.add(jButton);
         jPanel.add(ComponentFactory.createSeparator());
         // ---

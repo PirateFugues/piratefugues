@@ -74,7 +74,7 @@ enum PitchNeutralizeDemo {
       int width = bufferedImage.getWidth();
       int height = bufferedImage.getHeight();
       ImageExport.of( //
-          new File(dir, String.format("t%04d.png", ticks)), //
+          new File(dir, String.format("t%04d.png", ticks)).toPath(), //
           bufferedImage.getSubimage(0, 0, Math.floorDiv(width, 8) * 8, Math.floorDiv(height, 8) * 8));
     }
     myScoreModel.destroy();

@@ -1,6 +1,9 @@
 // code by jph
 package tpf.dat.cad;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
+
 import ch.alpine.sonata.scr.Score;
 import ch.alpine.sonata.utl.Normalization;
 import tpf.dat.Tag;
@@ -23,6 +26,10 @@ class CadenceBuilder extends Overview {
 
   @Override
   protected void openAction() {
-    new CadenceDatabaseHtml(cadenceDatabase).openAction();
+    try {
+      new CadenceDatabaseHtml(cadenceDatabase).openAction();
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    }
   }
 }

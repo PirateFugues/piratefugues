@@ -2,6 +2,7 @@
 package tpf.syn.trc;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -33,7 +34,7 @@ class TrackingReportLength {
     this.maxlength = maxlength;
   }
 
-  File asHtml() {
+  File asHtml() throws IOException {
     NavigableSet<TrackingCurve> navigableSet = baseMap.keySet().stream() //
         .map(trackingCurve -> trackingCurve.subCurve(2)) //
         .collect(Collectors.toCollection(() -> new TreeSet<>()));
@@ -49,7 +50,7 @@ class TrackingReportLength {
     }
     // ---
     String myFirst = "";
-    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(directory, "menu.html"))) {
+    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(directory, "menu.html").toPath())) {
       htmlUtf8.append("<h3>" + maxlength + "</h3>\n");
       {
         NavigableMap<Integer, Long> navigableMap = //
@@ -73,16 +74,16 @@ class TrackingReportLength {
     }
     // ---
     final File myIndex = new File(directory, "index.html");
-    HtmlUtf8.index(myIndex, getClass().getSimpleName(), "cols='250,*'", "menu.html", "menu", myFirst, "main");
+    HtmlUtf8.index(myIndex.toPath(), getClass().getSimpleName(), "cols='250,*'", "menu.html", "menu", myFirst, "main");
     return myIndex;
   }
 
-  private int private_asHtml(TrackingCurve myTrackingCurve, SortedMap<TrackingCurve, Integer> mySortedMap) {
+  private int private_asHtml(TrackingCurve myTrackingCurve, SortedMap<TrackingCurve, Integer> mySortedMap) throws IOException {
     File myFile = new File(directory, myTrackingCurve + ".html");
     {
       List<TrackingCurve> keys = new ArrayList<>(mySortedMap.keySet());
       Collections.sort(keys, MapComparator.integerReverse(mySortedMap));
-      try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(myFile)) {
+      try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(myFile.toPath())) {
         htmlUtf8.append("<h3>unique " + mySortedMap.size() + "</h3>\n");
         {
           NavigableMap<Integer, Long> myNavigableMap = //

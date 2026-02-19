@@ -5,6 +5,8 @@ import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
+import java.io.IOException;
+import java.io.UncheckedIOException;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -18,7 +20,6 @@ import ch.alpine.bridge.ref.FieldsEditorParam;
 import ch.alpine.bridge.ref.util.DialogFieldsEditor;
 import ch.alpine.sonata.enc.ly.LilypondPdfFormat;
 import ch.alpine.sonata.enc.ly.LilypondPngFormat;
-import ch.alpine.tensor.ext.FileNameJoin;
 import sys.DesktopHelper;
 import sys.dat.Manager;
 import sys.dat.ManagerOp;
@@ -55,37 +56,37 @@ public class GlobalInfoMenu extends StandardMenu {
   protected void design(JPopupMenu jPopupMenu) {
     {
       JMenuItem jMenuItem = new JMenuItem("resource locator", ComponentFactory.getIcon("icon.cogs.png"));
-      jMenuItem.addActionListener(actionEvent -> //
+      jMenuItem.addActionListener(_ -> //
       DialogFieldsEditor.show(jPopupMenu, GlobalPtr.GLOBAL, null, LocalStatic.resourceLocator()::trySave));
       jPopupMenu.add(jMenuItem);
     }
     {
       JMenuItem jMenuItem = new JMenuItem("global switches", ComponentFactory.getIcon("icon.cogs.png"));
-      jMenuItem.addActionListener(actionEvent -> //
+      jMenuItem.addActionListener(_ -> //
       DialogFieldsEditor.show(jPopupMenu, GlobalSwitch.GLOBAL, null, LocalStatic.resourceLocator()::trySave));
       jPopupMenu.add(jMenuItem);
     }
     {
       JMenuItem jMenuItem = new JMenuItem("colors", ComponentFactory.getIcon("icon.cogs.png"));
-      jMenuItem.addActionListener(actionEvent -> //
+      jMenuItem.addActionListener(_ -> //
       DialogFieldsEditor.show(jPopupMenu, Colors.GLOBAL, null, LocalStatic.resourceLocator()::trySave));
       jPopupMenu.add(jMenuItem);
     }
     {
       JMenuItem jMenuItem = new JMenuItem("layout params", ComponentFactory.getIcon("icon.cogs.png"));
-      jMenuItem.addActionListener(actionEvent -> //
+      jMenuItem.addActionListener(_ -> //
       DialogFieldsEditor.show(jPopupMenu, FieldsEditorParam.GLOBAL, null, LocalStatic.resourceLocator()::trySave));
       jPopupMenu.add(jMenuItem);
     }
     {
       JMenuItem jMenuItem = new JMenuItem("lilypond pdf", ComponentFactory.getIcon("icon.cogs.png"));
-      jMenuItem.addActionListener(actionEvent -> //
+      jMenuItem.addActionListener(_ -> //
       DialogFieldsEditor.show(jPopupMenu, LilypondPdfFormat.LAYOUT, null, LocalStatic.resourceLocator()::trySave));
       jPopupMenu.add(jMenuItem);
     }
     {
       JMenuItem jMenuItem = new JMenuItem("lilypond png", ComponentFactory.getIcon("icon.cogs.png"));
-      jMenuItem.addActionListener(actionEvent -> //
+      jMenuItem.addActionListener(_ -> //
       DialogFieldsEditor.show(jPopupMenu, LilypondPngFormat.LAYOUT, null, LocalStatic.resourceLocator()::trySave));
       jPopupMenu.add(jMenuItem);
     }
@@ -93,7 +94,7 @@ public class GlobalInfoMenu extends StandardMenu {
     {
       JMenuItem jMenuItem = new JMenuItem("browse " + ThePirateFugues.class.getSimpleName() + " website", //
           ComponentFactory.getIcon("icon.wc3.png"));
-      jMenuItem.addActionListener(actionEvent -> {
+      jMenuItem.addActionListener(_ -> {
         try {
           DesktopHelper.browse("http://djtascha.de/the-pirate-fugues/");
         } catch (Exception exception) {
@@ -109,14 +110,14 @@ public class GlobalInfoMenu extends StandardMenu {
       jTextField.setText(user.getString("Keywords", ""));
       jTextField.setPreferredSize(new Dimension(100, 30));
       jTextField.setToolTipText("type keywords and press <enter> to launch search");
-      jTextField.addActionListener(actionEvent -> {
+      jTextField.addActionListener(_ -> {
         String text = jTextField.getText().trim();
         user.setProperty("Keywords", text);
         user.manifest();
         final String search = text.replace(' ', '+');
-        File file = FileNameJoin.of("get", "properties", GlobalInfoMenu.class.getName() + ".properties");
+        File file = new File(new File("get", "properties"), GlobalInfoMenu.class.getName() + ".properties");
         try {
-          for (String string : ManagerOp.lines(file))
+          for (String string : ManagerOp.lines(file.toPath()))
             DesktopHelper.browse(string.replace("@STRING", search));
         } catch (Exception exception) {
           // ---
@@ -127,9 +128,9 @@ public class GlobalInfoMenu extends StandardMenu {
     }
     {
       JMenuItem jMenuItem = new JMenuItem("config");
-      jMenuItem.addActionListener(actionEvent -> {
+      jMenuItem.addActionListener(_ -> {
         File myFile = new File("get/properties", GlobalInfoMenu.class.getName() + ".properties");
-        DesktopHelper.open(myFile);
+        DesktopHelper.open(myFile.toPath());
       });
       // myJPopupMenu.add(myJMenuItem);
     }
@@ -138,17 +139,27 @@ public class GlobalInfoMenu extends StandardMenu {
       JMenuItem jMenuItem = new JMenuItem( //
           LilypondFontBrowser.class.getSimpleName(), //
           ComponentFactory.getIcon("icon.flt.png"));
-      jMenuItem.addActionListener(myActionEvent -> {
-        new Thread(() -> new LilypondFontBrowser(NotationFonts.valuesLilypondFont())).start();
+      jMenuItem.addActionListener(_ -> {
+        new Thread(() -> {
+          try {
+            new LilypondFontBrowser(NotationFonts.valuesLilypondFont());
+          } catch (IOException e) {
+            throw new UncheckedIOException(e);
+          }
+        }).start();
         JOptionPane.showMessageDialog(null, "Browser will open, once complete.", "Please be patient...", JOptionPane.INFORMATION_MESSAGE);
       });
       jPopupMenu.add(jMenuItem);
     }
     {
       JMenuItem jMenuItem = new JMenuItem(CanonListing.class.getSimpleName(), ComponentFactory.ICON_NULL);
-      jMenuItem.addActionListener(myActionEvent -> {
-        CanonListing myCanonListing = new CanonListing(Canon.allValues());
-        DesktopHelper.open(myCanonListing.file);
+      jMenuItem.addActionListener(_ -> {
+        try {
+          CanonListing myCanonListing = new CanonListing(Canon.allValues());
+          DesktopHelper.open(myCanonListing.file.toPath());
+        } catch (IOException e) {
+          throw new UncheckedIOException(e);
+        }
       });
       jPopupMenu.add(jMenuItem);
     }
@@ -157,7 +168,7 @@ public class GlobalInfoMenu extends StandardMenu {
     {
       JMenuItem jMenuItem = new JMenuItem("about " + ThePirateFugues.class.getSimpleName(), //
           ComponentFactory.getIcon("icon.info.png"));
-      jMenuItem.addActionListener(actionEvent -> new AboutDialog().setVisible(true));
+      jMenuItem.addActionListener(_ -> new AboutDialog().setVisible(true));
       jPopupMenu.add(jMenuItem);
     }
     jPopupMenu.addSeparator();

@@ -17,9 +17,8 @@
 // import eng.Tone;
 // import sys.mat.TokenStream;
 //
-//// the task of AdaptedDiatonic is to adapt a HeptatonicScale to cater for alterations ...
-//// TODO TPF the task here is: stream of tones give valid hepta?
-//// used only for transpose
+//// the task of AdaptedDiatonic is to adapt a HeptatonicScale to cater for alterations ... TODO TPF the task here is: stream of tones give valid hepta? used
+/// only for transpose
 // public class AdaptedDiatonic extends HeptatonicScale { // TODO TPF class misnomer
 // // in the future this should go via diatoneMaps if at all
 // @Deprecated

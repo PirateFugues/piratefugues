@@ -83,7 +83,11 @@ class LilypondFrames {
     int page = 0;
     int frame = 0;
     File directory = new File(LocalStatic.getExportBranch("lilypond"), "frames");
-    DeleteDirectoryWrap.of(directory, 0, 10000);
+    try {
+      DeleteDirectoryWrap.of(directory.toPath(), 0, 10000);
+    } catch (Exception e) {
+      throw new RuntimeException(e);
+    }
     directory.mkdir();
     for (File file : collection) {
       Scalar frames = array.Get(page).multiply(framerate);

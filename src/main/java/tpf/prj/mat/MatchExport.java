@@ -11,9 +11,9 @@ import ch.alpine.bridge.lang.FriendlyFormat;
     String myTitle = matchList.getTitle();
     int index = myTitle.indexOf(' ');
     String myName = index < 0 ? myTitle : myTitle.substring(0, index) + "_" + myTitle.substring(index + 1);
-    String myString = JOptionPane.showInputDialog(null, "Title of book", FriendlyFormat.safeFileTitle(myName));
+    String myString = JOptionPane.showInputDialog(null, "Title of book", FriendlyFormat.sanitize(myName));
     if (myString != null) {
-      myString = FriendlyFormat.safeFileTitle(myString);
+      myString = FriendlyFormat.sanitize(myString);
       if (!myString.isEmpty()) {
         // LilypondHeader myLilypondHeader = new LilypondHeader();
         // myLilypondHeader.title = myTitle;

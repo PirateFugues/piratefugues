@@ -9,7 +9,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import sys.Filename;
+import ch.alpine.tensor.ext.PathName;
 import sys.dat.ManagerOp;
 
 /** class discovers folder structure of scores
@@ -23,20 +23,20 @@ abstract class DatabaseIndex {
     // System.out.println(base);
     File index = new File(base, "index.properties");
     try {
-      Set<Filename> set = new LinkedHashSet<>();
+      Set<PathName> set = new LinkedHashSet<>();
       {
-        List<String> lines = ManagerOp.lines(index);
+        List<String> lines = ManagerOp.lines(index.toPath());
         // ---
         for (String string : lines) {
           File file = new File(base, string);
           if (file.isDirectory())
-            set.add(new Filename(file));
+            set.add(PathName.of(file.toPath()));
         }
         set.addAll(listFolders(base));
       }
-      for (Filename filename : set) {
-        enterFolder(filename.file());
-        visitFolder(filename.file());
+      for (PathName filename : set) {
+        enterFolder(filename.path().toFile());
+        visitFolder(filename.path().toFile());
       }
     } catch (Exception exception) {
       exception.printStackTrace();
@@ -51,22 +51,22 @@ abstract class DatabaseIndex {
     // System.out.println("HERE B");
     File index = new File(directory, "index.properties");
     try {
-      List<String> lines = ManagerOp.lines(index);
-      Set<Filename> set = new LinkedHashSet<>();
+      List<String> lines = ManagerOp.lines(index.toPath());
+      Set<PathName> set = new LinkedHashSet<>();
       for (String row : lines) {
         String[] mySplit = row.split("=");
         final String string = mySplit[0].trim();
         final String description = 1 < mySplit.length ? mySplit[1].trim() : null; // TODO TPF probably "" better than null
         File myFile = new File(directory, string);
         if (myFile.isDirectory()) {
-          Filename filename = new Filename(myFile);
+          PathName filename = PathName.of(myFile.toPath());
           if (set.add(filename))
             invokeMusedata(directory.getName() + "_" + filename.title(), myFile, description);
         }
       }
-      for (Filename filename : listFolders(directory))
+      for (PathName filename : listFolders(directory))
         if (!set.contains(filename))
-          invokeMusedata(directory.getName() + "_" + filename.title(), filename.file(), null);
+          invokeMusedata(directory.getName() + "_" + filename.title(), filename.path().toFile(), null);
     } catch (Exception exception) {
       exception.printStackTrace();
     }
@@ -80,13 +80,14 @@ abstract class DatabaseIndex {
     // empty by design, override if necessary
   }
 
-  public static List<Filename> listFolders(File directory) {
+  public static List<PathName> listFolders(File directory) {
     return Stream.of(directory.listFiles()) //
         .filter(File::isDirectory) //
         // .filter(Predicate.not(File::isHidden))
         .filter(f -> !f.getName().startsWith(".")) //
-        .map(Filename::new) //
         .sorted() //
+        .map(File::toPath) //
+        .map(PathName::of) //
         .collect(Collectors.toList());
   }
 }

@@ -53,7 +53,7 @@ public class ResourceOverview extends OverviewHtml {
     appendln("<td>");
     try {
       File myFile = new File(myDataDirectory, tag.title + "." + Encoding.MIDI.extension());
-      ScoreIO.write(myFile, score);
+      ScoreIO.write(myFile.toPath(), score);
       appendln("<a href='" + tag.musedata + "/" + myFile.getName() + "'>midi</a>");
     } catch (Exception exception) {
       exception.printStackTrace();

@@ -2,6 +2,7 @@
 package tpf.syn.trc;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.NavigableMap;
 
 import ch.alpine.bridge.io.HtmlUtf8;
@@ -16,11 +17,11 @@ public class TrackingReport {
     this.trackingBase = trackingBase;
   }
 
-  public File asHtml() {
+  public File asHtml() throws IOException {
     final File myIndex = new File(root, "index.html");
-    HtmlUtf8.index(myIndex, getClass().getSimpleName(), "cols='120,*'", "menu.html", "length", "length5/index.html", "stats");
+    HtmlUtf8.index(myIndex.toPath(), getClass().getSimpleName(), "cols='120,*'", "menu.html", "length", "length5/index.html", "stats");
     // ---
-    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(root, "menu.html"))) {
+    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(root, "menu.html").toPath())) {
       for (int maxlength : TrackingBase.valid_range) {
         File myDirectory = new File(root, "length" + maxlength);
         myDirectory.mkdir();

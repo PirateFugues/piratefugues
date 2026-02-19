@@ -19,7 +19,7 @@ public class DialogTest {
   }
 
   public static void main(String[] args) {
-    LookAndFeels.LIGHT.updateComponentTreeUI();
+    LookAndFeels.autoDetect();
     new AboutDialog().setVisible(true);
   }
 }

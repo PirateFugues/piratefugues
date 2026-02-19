@@ -68,12 +68,12 @@ abstract class ImportDialog implements PropertyChangeListener {
     // System.out.println(myString);
     if (string.equals(JFileChooser.SELECTED_FILE_CHANGED_PROPERTY)) {
       File file = (File) myPropertyChangeEvent.getNewValue();
-      Optional<Encoding> optional = Encodings.INSTANCE.getEncoding(file).filter(Encoding::isImportable);
+      Optional<Encoding> optional = Encodings.INSTANCE.getEncoding(file.toPath()).filter(Encoding::isImportable);
       if (optional.isPresent())
         new Thread(() -> {
           StringBuilder stringBuffer = new StringBuilder();
           try {
-            Score score = ScoreIO.read(file);
+            Score score = ScoreIO.read(file.toPath());
             stringBuffer.append(score.title + '\n');
             if (!score.comment.isEmpty())
               stringBuffer.append(score.comment + '\n');

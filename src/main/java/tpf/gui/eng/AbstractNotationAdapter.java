@@ -5,7 +5,7 @@
 //
 // import tpf.gui.DesignTheme;
 //
-/// ** used to store {@link DesignTheme} */
+/// ** used to store {@link DesignTheme} * /
 // public class AbstractNotationAdapter extends XmlAdapter<String, AbstractNotation> {
 // @Override
 // public String marshal(AbstractNotation abstractNotation) throws Exception {

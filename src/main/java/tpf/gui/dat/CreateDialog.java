@@ -97,7 +97,7 @@ public class CreateDialog {
         {
           JButton jButton = new JButton(ComponentFactory.getIcon("icon.fld.gif"));
           jButton.setPreferredSize(new Dimension(28, 28));
-          jButton.addActionListener(myActionEvent -> DesktopHelper.open(getMusedataSelected().directory));
+          jButton.addActionListener(myActionEvent -> DesktopHelper.open(getMusedataSelected().directory.toPath()));
           jPaneS.add("East", jButton);
         }
         jPanel.add(jPaneS);

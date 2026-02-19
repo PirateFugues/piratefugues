@@ -31,7 +31,7 @@ class Dilbert {
             // System.out.println(myFile);
             // System.out.println(myDest);
             // System.out.println("---");
-            FileUtils.copyFileIfDifferent(myFile, myDest);
+            FileUtils.copyFileIfDifferent(myFile.toPath(), myDest.toPath());
           } else {
             System.out.println("PROBLEM!");
           }

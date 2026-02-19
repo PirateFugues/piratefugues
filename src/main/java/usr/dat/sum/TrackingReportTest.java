@@ -1,6 +1,8 @@
 // code by jph
 package usr.dat.sum;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.util.Collection;
 import java.util.EnumSet;
 
@@ -18,6 +20,10 @@ class TrackingReportTest {
     Conditioner.quickStaticBuild(EnumSet.allOf(KeyMode.class), EnumSet.of(Natur.C), myCollection); // false
     // System.out.println(Conditioner.getInstance().getTrackingBase().myBaseMap.size());
     TrackingReport myTrackingReport = new TrackingReport(Conditioner.getInstance().getTrackingBase());
-    GlobalSwitch.open(myTrackingReport.asHtml());
+    try {
+      GlobalSwitch.open(myTrackingReport.asHtml());
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    }
   }
 }

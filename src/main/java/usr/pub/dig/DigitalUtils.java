@@ -5,7 +5,7 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 
-import sys.Filename;
+import ch.alpine.tensor.ext.PathName;
 import tpf.utl.ext.LameBatch;
 
 class DigitalUtils {
@@ -27,7 +27,7 @@ class DigitalUtils {
       StringBuilder myStringBuilder = new StringBuilder();
       appendBatch(myStringBuilder, "-V6", //
           "_mp3_hi/" + myFile.getName(), //
-          "mp3/" + new Filename(myFile).withExtension("mp3").getName());
+          "mp3/" + PathName.of(myFile.toPath()).withExtension("mp3").getFileName());
       // LameBatch.process(myBatchFile);
       File myBatchFile = new File(root, "convert.bat");
       try {

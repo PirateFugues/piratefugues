@@ -2,6 +2,7 @@
 package usr.dat;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.EnumSet;
@@ -75,7 +76,7 @@ public class JointCompleteness {
   }
   // void html
 
-  public static void main(String[] args) {
+  static void main() throws IOException {
     Collection<Musedata> collection = Canon.load(CanonConstants.WellTemperedClavier).musedataSet;
     Conditioner.quickStaticBuild(EnumSet.allOf(KeyMode.class), EnumSet.of(Natur.C), collection); // false
     Order1DivBase order1DivBase = Conditioner.getInstance().getOrder1DivBase();
@@ -86,7 +87,7 @@ public class JointCompleteness {
     for (int division : new IntRange(1, 5)) {
       JointCompleteness jointCompleteness = new JointCompleteness(division);
       for (int voice : new IntRange(2, 5)) {
-        try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(myDir, "div" + division + "_voice" + voice + ".html"))) {
+        try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(myDir, "div" + division + "_voice" + voice + ".html").toPath())) {
           List<Joint> list = new ArrayList<>(jointCompleteness.myList.get(voice));
           Map<Joint, Integer> map = order1DivBase.getListJointMap(division, voice);
           // Collections.sort(myList, MapComparator.integerReverse(map));

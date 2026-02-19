@@ -1,6 +1,7 @@
 package usr.pub.sch;
 
 import java.io.File;
+import java.io.IOException;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import ch.alpine.sonata.scr.Score;
@@ -17,10 +18,10 @@ public class SchemelliComparison {
   final Musedata r2 = Musedatas.of("Schemelli_Transcriptions");
   final Musedata r3 = Musedatas.of("Schemelli_PianoEdition");
 
-  public SchemelliComparison() {
+  public SchemelliComparison() throws IOException {
     File myDir = LocalStatic.dumpOf(getClass());
     File file = new File(myDir, "index.html");
-    try (HtmlUtf8 myHtmlUtf8 = HtmlUtf8.page(file)) {
+    try (HtmlUtf8 myHtmlUtf8 = HtmlUtf8.page(file.toPath())) {
       myHtmlUtf8.append("<table border=1>\n");
       for (int bwv : IntRange.closed(439, 507)) {
         Tag t1 = r1.getTagStream().filter(t -> t.title.substring(4, 7).equals("" + bwv)).findFirst().get();
@@ -70,10 +71,10 @@ public class SchemelliComparison {
       }
       myHtmlUtf8.append("</table>\n");
     }
-    DesktopHelper.open(file);
+    DesktopHelper.open(file.toPath());
   }
 
-  public static void main(String[] args) {
+  static void main() throws IOException {
     new SchemelliComparison();
   }
 }

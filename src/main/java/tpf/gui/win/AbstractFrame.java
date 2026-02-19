@@ -71,8 +71,9 @@ public abstract class AbstractFrame {
     jDialog.setIconImage(ComponentFactory.getIcon("window/window." + getWindowName().toLowerCase() + ".png").getImage());
     jDialog.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
     jDialog.setContentPane(contentPane);
-    File file = LocalStatic.resource_windowBounds().properties(WindowType.class.getSimpleName() + "." + getWindowName().toLowerCase());
-    WindowBounds.persistent(jDialog, file);
+    File file = LocalStatic.resource_windowBounds() //
+        .properties(WindowType.class.getSimpleName() + "." + getWindowName().toLowerCase()).toFile();
+    WindowBounds.persistent(jDialog, file.toPath());
     jDialog.addWindowListener(new WindowAdapter() {
       @Override
       public void windowClosing(WindowEvent windowEvent) {

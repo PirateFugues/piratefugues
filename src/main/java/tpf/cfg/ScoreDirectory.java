@@ -10,7 +10,7 @@ import ch.alpine.tensor.ext.HomeDirectory;
 @ReflectionMarker
 public class ScoreDirectory {
   @FieldExistingDirectory
-  public File directory = HomeDirectory.file();
+  public File directory = HomeDirectory.Database.resolve().toFile();
 
   public boolean isValid() {
     return new File(directory, "index.properties").isFile();

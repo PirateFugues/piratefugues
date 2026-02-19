@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Stream;
 
-import sys.Filename;
+import ch.alpine.tensor.ext.PathName;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
 
@@ -42,7 +42,7 @@ class JosquinProject {
 
   private Stream<File> streamXmlFiles(File myDirectory) {
     return Stream.of(myDirectory.listFiles()) //
-        .filter(myFile -> new Filename(myFile).hasExtension("xml")) //
+        .filter(myFile -> PathName.of(myFile.toPath()).hasExtension("xml")) //
         .sorted() //
         .limit(limit);
   }

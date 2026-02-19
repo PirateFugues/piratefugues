@@ -30,12 +30,12 @@ public class EmotionSelector extends ParetoSelector {
   @Override
   public void updateWeights() {
     // ineffective when status selector is empty
-    double[] myDouble = statusSelector.shepardInterpolation.weights(statusSelector.list, emoticon);
+    // double[] myDouble = statusSelector.shepardInterpolation.weights(statusSelector.list, emoticon);
     for (Rating rating : Rating.values()) {
       double sum = 0;
       int count = 0;
       for (Emoticon status : statusSelector.list) {
-        sum += status.map.get(rating) * myDouble[count];
+        sum += status.map.get(rating) * 0.3; // myDouble[count];
         ++count;
       }
       emoticon.map.put(rating, sum);

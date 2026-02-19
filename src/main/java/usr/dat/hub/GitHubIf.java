@@ -25,7 +25,7 @@ public class GitHubIf {
     directory.mkdirs();
     for (Tag tag : musedata.getTagList()) {
       Score score = TagIO.read(tag);
-      ScoreIO.write(Encoding.NATIVE, directory, tag.title, score, null);
+      ScoreIO.write(Encoding.NATIVE, directory.toPath(), tag.title, score, null);
     }
   }
 

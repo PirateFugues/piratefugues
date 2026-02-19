@@ -7,20 +7,19 @@ import java.util.List;
 import java.util.Map.Entry;
 
 import sys.mat.IntRange;
-import tmp.ShepardInterpolation;
 import tpf.prj.cmp.Rating;
 
 public class StatusSelector extends ParetoSelector {
   public List<Emoticon> list = new ArrayList<>();
   public Emoticon active = null;
-  ShepardInterpolation<Emoticon> shepardInterpolation = new ShepardInterpolation<>() {
-    @Override
-    public double distance(Emoticon emoticon1, Emoticon emoticon2) {
-      double dx = emoticon1.valence - emoticon2.valence;
-      double dy = emoticon1.arousal - emoticon2.arousal;
-      return Math.hypot(dx, dy);
-    }
-  };
+  // ShepardInterpolation<Emoticon> shepardInterpolation = new ShepardInterpolation<>() {
+  // @Override
+  // public double distance(Emoticon emoticon1, Emoticon emoticon2) {
+  // double dx = emoticon1.valence - emoticon2.valence;
+  // double dy = emoticon1.arousal - emoticon2.arousal;
+  // return Math.hypot(dx, dy);
+  // }
+  // };
 
   public StatusSelector() {
     int total = manager.getInteger("Size", 0);
@@ -66,7 +65,8 @@ public class StatusSelector extends ParetoSelector {
   public Emoticon getClosest(Point point, double size) {
     Emoticon emoticon = new Emoticon();
     emoticon.setLocation(point, size);
-    double[] myDouble = shepardInterpolation.weights(list, emoticon);
+    // double[] myDouble = shepardInterpolation.weights(list, emoticon);
+    double[] myDouble = new double[] { 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1 };
     int index = -1;
     double max = 0;
     for (int count : IntRange.positive(myDouble.length))

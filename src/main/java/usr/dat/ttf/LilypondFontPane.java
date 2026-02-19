@@ -150,7 +150,7 @@ class LilypondFontPane<T extends NotationFont> {
       }
     }
     File myFile = new File(root, apx + "res_" + prefix + myTriple.get(1).substring(0, 0) + "" + myTriple.get(2) + ".png");
-    ImageExport.of(myFile, myBufferedImage);
+    ImageExport.of(myFile.toPath(), myBufferedImage);
     System.out.println(" width " + myBufferedImage.getWidth() + " " + prefix);
   }
 
@@ -241,6 +241,6 @@ class LilypondFontPane<T extends NotationFont> {
     }
     LilypondFontPane<LilypondFont> myLilypondFontPane = new LilypondFontPane<>(myList);
     myLilypondFontPane.carryOut();
-    DesktopHelper.open(myLilypondFontPane.root);
+    DesktopHelper.open(myLilypondFontPane.root.toPath());
   }
 }

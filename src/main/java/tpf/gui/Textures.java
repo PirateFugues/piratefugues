@@ -16,8 +16,8 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
+import ch.alpine.tensor.ext.PathName;
 import ch.alpine.tensor.ext.ResourceData;
-import sys.Filename;
 import sys.dat.Manager;
 import sys.gui.ImageExport;
 import tpf.cfg.GlobalSwitch;
@@ -50,7 +50,7 @@ public class Textures {
           bufferedImage = bufferedImage.getSubimage(0, 0, //
               Math.min(32, bufferedImage.getWidth()), //
               Math.min(20, bufferedImage.getHeight()));
-          ImageExport.of(new File(root_icons, new Filename(file).title() + ".png"), bufferedImage);
+          ImageExport.of(new File(root_icons, PathName.of(file.toPath()).title() + ".png").toPath(), bufferedImage);
         } catch (Exception exception) {
           System.out.println("problem with " + file);
           exception.printStackTrace();
@@ -70,8 +70,8 @@ public class Textures {
       JMenu jMenu = new JMenu("background (" + count + ")");
       jMenu.setIcon(ComponentFactory.getIcon("icon.pvz.gif"));
       list.stream().skip(offset).limit(limit).forEach(myFile -> {
-        Filename filename = new Filename(myFile);
-        JMenuItem jMenuItem = new JMenuItem(filename.file().getName());
+        PathName filename = PathName.of(myFile.toPath());
+        JMenuItem jMenuItem = new JMenuItem(myFile.getName());
         File iconFile = new File(root_icons, filename.title() + ".png");
         if (iconFile.exists())
           jMenuItem.setIcon(new ImageIcon(iconFile.toString()));

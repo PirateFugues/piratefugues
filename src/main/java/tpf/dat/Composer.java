@@ -3,6 +3,7 @@ package tpf.dat;
 
 import java.awt.image.BufferedImage;
 import java.io.File;
+import java.nio.file.Path;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -10,8 +11,8 @@ import java.util.stream.Collectors;
 import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 
+import ch.alpine.tensor.ext.PathName;
 import ch.alpine.tensor.img.ImageResize;
-import sys.Filename;
 import sys.dat.Manager;
 import sys.io.FileUtils;
 import tpf.gui.ComponentFactory;
@@ -29,22 +30,24 @@ public final class Composer {
       fullname = directory.getName();
       File file = new File(directory, "source.properties");
       if (file.isFile()) {
-        Manager manager = new Manager(file);
+        Manager manager = new Manager(file.toPath());
         fullname = manager.getString("fullname", fullname);
       }
     }
     imageIcon = ComponentFactory.ICON_NULL;
-    for (Filename filename : FileUtils.listFiles(directory, "jpg", "png"))
-      if (filename.title().startsWith("icon.")) {
+    for (Path filename : FileUtils.listFiles(directory.toPath(), "jpg", "png")) {
+      PathName pathName = PathName.of(filename);
+      if (pathName.title().startsWith("icon.")) {
         try {
-          BufferedImage bufferedImage = ImageIO.read(filename.file());
-          bufferedImage = ImageResize.of(bufferedImage, 16, 16);
+          BufferedImage bufferedImage = ImageIO.read(filename.toFile());
+          bufferedImage = ImageResize.DEGREE_3.of(bufferedImage, 16, 16);
           imageIcon = new ImageIcon(bufferedImage);
           break;
         } catch (Exception exception) {
           exception.printStackTrace();
         }
       }
+    }
     list = Collections.unmodifiableList(Musedatas.allValues().stream() //
         .filter(musedata -> musedata.directory.getParentFile().equals(directory)) //
         .collect(Collectors.toList()));

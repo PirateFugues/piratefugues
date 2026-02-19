@@ -8,7 +8,7 @@ import java.util.stream.Collectors;
 
 import ch.alpine.sonata.enc.Encoding;
 import ch.alpine.sonata.enc.Encodings;
-import sys.Filename;
+import ch.alpine.tensor.ext.PathName;
 
 /** Tag stores musedata type and file name. Tag uniquely identifies a score in the database. */
 public class Tag implements Comparable<Tag> {
@@ -29,7 +29,7 @@ public class Tag implements Comparable<Tag> {
   public static Optional<Tag> from(File file) {
     return Musedatas.allValues().stream() // some redundancy going on here
         .filter(musedata -> musedata.directory.equals(file.getParentFile())) //
-        .map(musedata -> from(musedata, new Filename(file).title())) //
+        .map(musedata -> from(musedata, PathName.of(file.toPath()).title())) //
         .findFirst();
   }
 
@@ -68,13 +68,13 @@ public class Tag implements Comparable<Tag> {
   public Tag(Musedata musedata, File file) {
     this.musedata = musedata;
     this.file = file;
-    this.title = new Filename(file).title();
+    this.title = PathName.of(file.toPath()).title();
     if (!file.exists())
       throw new RuntimeException(file + " does not exist");
   }
 
   public Encoding getEncoding() {
-    return Encodings.INSTANCE.getEncoding(file).orElseThrow();
+    return Encodings.INSTANCE.getEncoding(file.toPath()).orElseThrow();
   }
 
   public String title() {

@@ -10,6 +10,7 @@ import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.image.BufferedImage;
 import java.io.File;
+import java.io.IOException;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -50,7 +51,7 @@ class SvgFontDump {
         final String myString = "" + myChar;
         Rectangle2D myRectangle2D = GlyphLayout2.getBounds(font, myString).getBounds2D();
         if (!myRectangle2D.isEmpty()) {
-          ImageExport.of(new File(myDir, String.format("%04x.png", (int) myChar)), charImage(myString));
+          ImageExport.of(new File(myDir, String.format("%04x.png", (int) myChar)).toPath(), charImage(myString));
           myList.add(myChar);
         }
       }
@@ -79,7 +80,7 @@ class SvgFontDump {
     return bufferedImage;
   }
 
-  public static void main(String[] args) {
+  static void main() throws IOException {
     // Gootville Bravura112 Bravura120
     NotationFont notationFont = NotationFonts.fromString("Bravura120").get();
     // System.out.println(myNotationFont);
@@ -89,7 +90,7 @@ class SvgFontDump {
     List<Character> list = svgFontDump.exportRange(file, IntRange.positive(256 * 256));
     {
       File myPage = new File(file, "listing1.html");
-      try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(myPage)) {
+      try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(myPage.toPath())) {
         htmlUtf8.append("<table>");
         int count = 0;
         for (Character character : list) {
@@ -103,13 +104,13 @@ class SvgFontDump {
     }
     {
       File myPage = new File(file, "listing2.html");
-      try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(myPage)) {
+      try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(myPage.toPath())) {
         for (Character character : list) {
           char myChar = character.charValue();
           htmlUtf8.append(String.format("<img src='%04x.png' title='%04x'>\n", (int) myChar, (int) myChar));
         }
       }
     }
-    DesktopHelper.open(file);
+    DesktopHelper.open(file.toPath());
   }
 }

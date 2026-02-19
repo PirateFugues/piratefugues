@@ -2,6 +2,7 @@
 package tpf.syn.mnt;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -31,13 +32,13 @@ public class MomentumReport {
 
   Map<Momentum, Integer> multiMap = new HashMap<>();
 
-  public File asHtml() {
+  public File asHtml() throws IOException {
     // NavigableSet<TrackingCurve> myNavigableSet = myBaseMap.keySet().stream() //
     // .map(myTrackingCurve -> myTrackingCurve.subCurve(2)) //
     // .collect(Collectors.toCollection(() -> new TreeSet<>()));
     // ---
     File myIndex = new File(root, "index.html");
-    HtmlUtf8.index(myIndex, getClass().getSimpleName(), "cols='200,*'", "menu.html", "menu", "main.html", "main");
+    HtmlUtf8.index(myIndex.toPath(), getClass().getSimpleName(), "cols='200,*'", "menu.html", "menu", "main.html", "main");
     List<Momentum> list = Triad.all().stream().map(triad -> new Momentum(List.of(triad))).collect(Collectors.toList());
     {
       Momentum prev = null;
@@ -49,7 +50,7 @@ public class MomentumReport {
       private_asHtml(prev, baseMap.tailMap(prev));
       Collections.sort(list, MapComparator.integerReverse(multiMap));
     }
-    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(root, "menu.html"))) {
+    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(root, "menu.html").toPath())) {
       htmlUtf8.append("<table>\n");
       for (Momentum myMomentum : list) {
         htmlUtf8.append("<tr>");
@@ -70,11 +71,11 @@ public class MomentumReport {
     return myIndex;
   }
 
-  private void private_asHtml(Momentum momentum, SortedMap<Momentum, Integer> mySortedMap) {
+  private void private_asHtml(Momentum momentum, SortedMap<Momentum, Integer> mySortedMap) throws IOException {
     multiMap.put(momentum, mySortedMap.values().stream().mapToInt(i -> i).sum());
     File file = new File(root, momentum + ".html");
     // ChromaticScale myChromaticScale = KeySignature.C.myChromaticScale;
-    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(file)) {
+    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(file.toPath())) {
       htmlUtf8.append("<table>\n");
       List<Momentum> myList = new ArrayList<>(mySortedMap.keySet());
       Collections.sort(myList, MapComparator.integerReverse(mySortedMap));

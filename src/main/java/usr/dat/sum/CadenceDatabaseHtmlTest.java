@@ -1,11 +1,13 @@
 // code by jph
 package usr.dat.sum;
 
+import java.io.IOException;
+
 import tpf.dat.cad.CadenceStatic;
 import tpf.dat.sum.CadenceDatabaseHtml;
 
 public class CadenceDatabaseHtmlTest {
-  public static void main(String[] args) {
+  static void main() throws IOException {
     new CadenceDatabaseHtml(CadenceStatic.getDatabase()).openAction();
   }
 }

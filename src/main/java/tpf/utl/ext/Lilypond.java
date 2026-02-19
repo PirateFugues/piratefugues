@@ -14,7 +14,7 @@ import java.util.NavigableMap;
 import java.util.Set;
 import java.util.TreeMap;
 
-import sys.Filename;
+import ch.alpine.tensor.ext.PathName;
 import sys.OperatingSystem;
 import sys.ProcessManager;
 import tpf.ThePirateFugues;
@@ -67,7 +67,7 @@ public class Lilypond {
   public static String version(String executable) {
     ProcessManager processManager = new ProcessManager(new ProcessBuilder(List.of(executable, "--version")));
     try {
-      Process process = processManager.executeSafeWaitFor(LocalStatic.getProcessFile(Lilypond.class));
+      Process process = processManager.executeSafeWaitFor(LocalStatic.getProcessFile(Lilypond.class).toPath());
       try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(process.getInputStream()))) {
         return bufferedReader.lines().findFirst().get();
       }
@@ -86,12 +86,12 @@ public class Lilypond {
     for (File file : LocalStatic.getExportBranch("lilypond").listFiles(new FileFilter() {
       @Override
       public boolean accept(File file) {
-        Filename filename = new Filename(file);
+        PathName filename = PathName.of(file.toPath());
         return filename.title().startsWith(string) //
             && filename.extension().equalsIgnoreCase(myExt);
       }
     })) {
-      Filename filename = new Filename(file);
+      PathName filename = PathName.of(file.toPath());
       int myInt = Integer.parseInt(filename.title().substring(string.length()));
       navigableMap.put(myInt, file);
     }
@@ -103,7 +103,7 @@ public class Lilypond {
       @Override
       public boolean accept(File file) {
         if (file.isFile()) {
-          Filename filename = new Filename(file);
+          PathName filename = PathName.of(file.toPath());
           return (filename.title().equals(myFilename.title()) //
               || filename.title().startsWith(myFilename.title() + "-page")) //
               && extensions.contains(filename.extension().toLowerCase());
@@ -114,7 +114,7 @@ public class Lilypond {
   }
 
   final File lyFile;
-  final Filename myFilename;
+  final PathName myFilename;
   final File directory;
   public boolean delete_old = false;
   /** Create preview images in addition to normal output. */
@@ -135,7 +135,7 @@ public class Lilypond {
   /** @param lyFile lilypond .ly file */
   public Lilypond(File lyFile) {
     this.lyFile = lyFile;
-    myFilename = new Filename(lyFile);
+    myFilename = PathName.of(lyFile.toPath());
     directory = lyFile.getParentFile();
   }
 
@@ -187,7 +187,7 @@ public class Lilypond {
     // ---
     ProcessManager processManager = new ProcessManager(new ProcessBuilder(list));
     try {
-      processManager.executeSafeWaitFor(lyFile);
+      processManager.executeSafeWaitFor(lyFile.toPath());
     } catch (Exception exception) {
       exception.printStackTrace();
     }

@@ -6,7 +6,7 @@ import java.util.List;
 
 import ch.alpine.sonata.enc.ScoreIO;
 import ch.alpine.sonata.scr.Score;
-import sys.Filename;
+import ch.alpine.tensor.ext.PathName;
 import tpf.dat.Musedata;
 
 class JosquinManifest {
@@ -20,7 +20,7 @@ class JosquinManifest {
     for (Musedata myMusedata : myJosquinProject.myMap.values()) {
       System.out.println("[" + myMusedata.directory + "]");
       for (File myFile : myMusedata.directory.listFiles())
-        if (new Filename(myFile).hasExtension("nvm")) {
+        if (PathName.of(myFile.toPath()).hasExtension("nvm")) {
           System.out.println("delete " + myFile);
           myFile.delete();
         }
@@ -32,13 +32,13 @@ class JosquinManifest {
   }
 
   void append(File myFile) {
-    Filename myFilename = new Filename(myFile);
-    JosquinSplit myJosquinSplit = new JosquinSplit(myList -> store(myFilename, myList));
+    JosquinSplit myJosquinSplit = new JosquinSplit(myList -> store(myFile, myList));
     myJosquinSplit.processXml(myFile);
   }
 
-  void store(Filename myFilename, List<Score> myList) {
-    String title = myFilename.title().toLowerCase();
+  void store(File myFile, List<Score> myList) {
+    PathName pathName = PathName.of(myFile.toPath());
+    String title = pathName.title().toLowerCase();
     if (myList.size() == 1) {
       store(title, myList.get(0));
     } else {
@@ -56,7 +56,7 @@ class JosquinManifest {
     Musedata myMusedata = myJosquinProject.myMap.get(myTitle.substring(0, 3).toLowerCase());
     File myDest = new File(myMusedata.directory, myTitle + ".nvm");
     System.out.println("write " + myDest);
-    ScoreIO.write(myDest, myScore);
+    ScoreIO.write(myDest.toPath(), myScore);
     ++writeCount;
   }
 

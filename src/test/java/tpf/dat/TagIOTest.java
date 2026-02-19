@@ -61,9 +61,9 @@ class TagIOTest {
     Score score = TagIO.read(tag);
     assertEquals(score.triad.size(), 149);
     // File target = ;
-    ScoreIO.write(new File(tempDir, "asd.nvm"), score);
-    ScoreIO.write(new File(tempDir, "asd.mxl"), score);
-    ScoreIO.write(new File(tempDir, "asd.mid"), score);
-    ScoreIO.write(Encoding.LILYPOND_PDF, tempDir, "title", score, new LilypondParam());
+    ScoreIO.write(new File(tempDir, "asd.nvm").toPath(), score);
+    ScoreIO.write(new File(tempDir, "asd.mxl").toPath(), score);
+    ScoreIO.write(new File(tempDir, "asd.mid").toPath(), score);
+    ScoreIO.write(Encoding.LILYPOND_PDF, tempDir.toPath(), "title", score, new LilypondParam());
   }
 }

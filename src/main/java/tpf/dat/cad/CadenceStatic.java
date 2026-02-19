@@ -28,7 +28,7 @@ public class CadenceStatic extends CadenceBuilder {
   private static CadenceDatabase database;
   static {
     try {
-      database = Import.object(FILE);
+      database = Import.object(FILE.toPath());
     } catch (Exception exception) {
       System.out.println("ObjectExchange.readObject(" + FILE + ", ...) error: " + exception.getMessage());
       System.out.println("building helper database...");
@@ -45,7 +45,7 @@ public class CadenceStatic extends CadenceBuilder {
   @Override
   protected void close() {
     try {
-      Export.object(FILE, cadenceDatabase);
+      Export.object(FILE.toPath(), cadenceDatabase);
     } catch (IOException e) {
       // TODO TPF Auto-generated catch block
       e.printStackTrace();

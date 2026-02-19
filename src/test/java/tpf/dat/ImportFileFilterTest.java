@@ -16,7 +16,7 @@ class ImportFileFilterTest {
 
   private static void visit(File file) {
     if (new ImportFileFilter().accept(file)) {
-      Encoding encoding = Encodings.INSTANCE.getEncoding(file).orElseThrow();
+      Encoding encoding = Encodings.INSTANCE.getEncoding(file.toPath()).orElseThrow();
       MAP.put(encoding, MAP.containsKey(encoding) ? MAP.get(encoding) + 1 : 1);
     } else //
     if (file.isDirectory())
@@ -26,7 +26,7 @@ class ImportFileFilterTest {
 
   @Test
   void testSimple() {
-    File root = HomeDirectory.file("ThePirateFugues/Database");
+    File root = HomeDirectory.Database.resolve("ThePirateFugues").toFile();
     visit(root);
     System.out.println(MAP);
     System.out.println(new File("").getAbsoluteFile());

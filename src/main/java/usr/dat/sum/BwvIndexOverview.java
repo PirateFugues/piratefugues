@@ -2,6 +2,8 @@
 package usr.dat.sum;
 
 import java.io.File;
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.util.List;
 import java.util.Map.Entry;
 import java.util.NavigableSet;
@@ -91,7 +93,11 @@ public class BwvIndexOverview extends OverviewHtml {
 
   void unindexed() {
     File myFile = new File(getDirectory(), "unindexed.html");
-    push(HtmlUtf8.page(myFile));
+    try {
+      push(HtmlUtf8.page(myFile.toPath()));
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    }
     int sum = 0;
     {
       append("<table>\n");

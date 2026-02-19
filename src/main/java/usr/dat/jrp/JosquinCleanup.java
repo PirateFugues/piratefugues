@@ -26,7 +26,7 @@ class JosquinCleanup {
       ProcessBuilder myProcessBuilder = new ProcessBuilder("/usr/bin/mscore", myFile.getName(), "-o", "../mscore/" + myFile.getName());
       ProcessManager myProcessManager = new ProcessManager(myProcessBuilder);
       myProcessManager.setSilent();
-      myProcessManager.executeSafeWaitFor(myFile);
+      myProcessManager.executeSafeWaitFor(myFile.toPath());
     } catch (Exception exception) {
       exception.printStackTrace();
     }

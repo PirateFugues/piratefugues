@@ -25,12 +25,12 @@ public class SchemelliLilypond {
       {
         File src = new File(root, String.format("sch0%d/sch0%d.png", index, index));
         File dst = new File(targ, String.format("png/sch0%d.png", index));
-        FileUtils.copyFileIfDifferent(src, dst);
+        FileUtils.copyFileIfDifferent(src.toPath(), dst.toPath());
       }
       {
         File src = new File(root, String.format("sch0%d/sch0%d.pdf", index, index));
         File dst = new File(targ, String.format("pdf/sch0%d.pdf", index));
-        FileUtils.copyFileIfDifferent(src, dst);
+        FileUtils.copyFileIfDifferent(src.toPath(), dst.toPath());
       }
     } catch (Exception exception) {
       exception.printStackTrace();

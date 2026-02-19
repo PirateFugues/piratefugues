@@ -15,8 +15,8 @@ public enum LocalStatic {
   private static enum LazyHolder {
     INSTANCE;
 
-    public final File userdocs = HomeDirectory.Documents(ThePirateFugues.class.getSimpleName());
-    public final ResourceLocator resourceLocator = new ResourceLocator(new File(userdocs, "properties"));
+    public final File userdocs = HomeDirectory.Documents.resolve(ThePirateFugues.class.getSimpleName()).toFile();
+    public final ResourceLocator resourceLocator = new ResourceLocator(new File(userdocs, "properties").toPath());
     public final ResourceLocator resource_windowBounds = resourceLocator.sub(WindowBounds.class.getSimpleName());
     public final ResourceLocator resource_properties = resourceLocator.sub("properties"); // TODO !? prop/prop !?
 
@@ -82,7 +82,7 @@ public enum LocalStatic {
   private static File dumpOfMax(Class<?> cls, final int max) {
     File myFile = new File(getBranch("dump"), cls.getSimpleName());
     try {
-      System.out.println("deleted " + DeleteDirectory.of(myFile, 1, max).fileCount());
+      System.out.println("deleted " + DeleteDirectory.of(myFile.toPath(), 1, max).fileCount());
     } catch (Exception exception) {
       exception.printStackTrace();
     }

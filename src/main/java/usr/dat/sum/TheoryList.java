@@ -3,6 +3,7 @@ package usr.dat.sum;
 
 import java.awt.Color;
 import java.io.File;
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -27,8 +28,8 @@ import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 
 class TheoryList {
-  public File toHtml(Theory myTheory, File myFile) {
-    try (HtmlUtf8 myHtmlUtf8 = HtmlUtf8.page(myFile)) {
+  public File toHtml(Theory myTheory, File myFile) throws IOException {
+    try (HtmlUtf8 myHtmlUtf8 = HtmlUtf8.page(myFile.toPath())) {
       {
         myHtmlUtf8.append("<h1>Diatonic Scales</h1>\n");
         myHtmlUtf8.append("<table border=1>\n");
@@ -97,7 +98,7 @@ class TheoryList {
     return myFile;
   }
 
-  public static void main(String[] args) {
+  static void main() throws IOException {
     Theory myTheory = Theory.getChromaticTheory(KeySignature.C);
     myTheory = Theory.uniform;
     GlobalSwitch.open(new TheoryList().toHtml(myTheory, new File(LocalStatic.dumpOf(TheoryList.class), "index.html")));

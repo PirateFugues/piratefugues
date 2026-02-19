@@ -15,7 +15,7 @@ import ch.alpine.sonata.Dynamic;
 import ch.alpine.sonata.mid.MidiLive;
 import ch.alpine.sonata.tri.cho.BalancedChordScore;
 import ch.alpine.sonata.tri.cho.ChordScore;
-import sys.Filename;
+import ch.alpine.tensor.ext.PathName;
 import sys.dat.Manager;
 import tpf.cfg.TpfLocal;
 
@@ -43,7 +43,7 @@ public class HauptwerkOrgan extends VirtualStudio {
   }
 
   static HauptwerkOrgan fromDirectory(File directory) {
-    Filename filename = new Filename(directory);
+    PathName filename = PathName.of(directory.toPath());
     HauptwerkOrgan hauptwerkOrgan = new HauptwerkOrgan( //
         filename.title(), new ImageIcon(new File(directory, "thumb.png").toString()));
     hauptwerkOrgan.directory = directory;
@@ -54,7 +54,7 @@ public class HauptwerkOrgan extends VirtualStudio {
   private Manager getManagerGeneral() {
     if (directory == null)
       throw new RuntimeException();
-    return new Manager(new File(directory, "general.properties"));
+    return new Manager(new File(directory, "general.properties").toPath());
   }
 
   private void reload() {
@@ -68,7 +68,7 @@ public class HauptwerkOrgan extends VirtualStudio {
         // System.out.println(nrpn_channel + " nrpn_channel");
       }
       for (File file : directory.listFiles()) {
-        Filename filename = new Filename(file);
+        PathName filename = PathName.of(file.toPath());
         if (filename.hasExtension("properties") && filename.title().matches("\\d")) {
           HauptwerkChannel hauptwerkChannel = HauptwerkChannel.fromFile(file);
           int channel = hauptwerkChannel.channel;

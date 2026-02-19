@@ -3,7 +3,7 @@ package usr.dat.sum;
 
 import java.io.File;
 
-import sys.Filename;
+import ch.alpine.tensor.ext.PathName;
 import tpf.cfg.TpfLocal;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;
@@ -24,8 +24,8 @@ import tpf.dat.TagIO;
           TagIO.read(tag);
         } catch (Exception exception) {
           System.out.println(tag.file);
-          Filename filename = new Filename(tag.file);
-          File dest = filename.withExtension(filename.extension() + "_");
+          PathName filename = PathName.of(tag.file.toPath());
+          File dest = filename.withExtension(filename.extension() + "_").toFile();
           tag.file.renameTo(dest);
           // System.out.println(dest);
         }

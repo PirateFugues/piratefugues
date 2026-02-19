@@ -1,6 +1,7 @@
 // code by jph
 package usr.dat.sum;
 
+import java.io.IOException;
 import java.util.Collection;
 import java.util.EnumSet;
 import java.util.List;
@@ -15,7 +16,7 @@ import tpf.prj.bas.Conditioner;
 import tpf.prj.bas.ConditionerReport;
 
 class ConditionerReportTest {
-  public static void main(String[] args) {
+  public static void main(String[] args) throws IOException {
     Collection<Musedata> myCollection = Canon.load(CanonConstants.WellTemperedClavier).musedataSet;
     Conditioner.quickStaticBuild(EnumSet.allOf(KeyMode.class), EnumSet.of(Natur.C), myCollection); // false
     ConditionerReport myConditionerReport = new ConditionerReport(Conditioner.getInstance());

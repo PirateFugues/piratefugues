@@ -3,6 +3,7 @@ package tpf.gui.img;
 
 import java.awt.image.BufferedImage;
 import java.io.File;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -10,7 +11,7 @@ import java.util.Map;
 
 import javax.imageio.ImageIO;
 
-import sys.Filename;
+import ch.alpine.tensor.ext.PathName;
 import sys.io.FileUtils;
 import tpf.cfg.LocalStatic;
 
@@ -19,10 +20,11 @@ public class StaffTerminators {
   static {
     put(StaffTerminator.default_instance);
     File root = LocalStatic.getBranch("terminators");
-    for (Filename filename : FileUtils.listFiles(root, "png")) {
+    for (Path filename : FileUtils.listFiles(root.toPath(), "png")) {
+      PathName pathName = PathName.of(filename);
       try {
-        BufferedImage bufferedImage = ImageIO.read(filename.file());
-        StaffTerminator staffTerminator = new StaffTerminator(filename.title(), bufferedImage);
+        BufferedImage bufferedImage = ImageIO.read(filename.toFile());
+        StaffTerminator staffTerminator = new StaffTerminator(pathName.title(), bufferedImage);
         put(staffTerminator);
       } catch (Exception exception) {
         exception.printStackTrace();

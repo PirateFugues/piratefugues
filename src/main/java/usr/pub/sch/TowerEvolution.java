@@ -21,9 +21,9 @@ import ch.alpine.sonata.utl.ScoreOps;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.ext.PathName;
 import ch.alpine.tensor.sca.Floor;
 import ch.alpine.tensor.sca.Round;
-import sys.Filename;
 import sys.dat.Manager;
 import sys.gui.ImageExport;
 import sys.io.FileUtils;
@@ -223,7 +223,7 @@ class TowerEvolution {
       int height = bufferedImage.getHeight();
       File file = new File(root, String.format("t%06d.png", global));
       ImageExport.of( //
-          file, //
+          file.toPath(), //
           bufferedImage.getSubimage(0, 0, Math.floorDiv(width, 8) * 8, Math.floorDiv(height, 8) * 8));
       myReturn.add(file);
       System.out.println(file.getName());
@@ -244,11 +244,13 @@ class TowerEvolution {
     List<File> myList = List.of(root.listFiles());
     Collections.sort(myList);
     File myFile = myList.get(myList.size() - 1);
-    Filename myFilename = new Filename(myFile);
+    PathName myFilename = PathName.of(myFile.toPath());
     final int last = Integer.parseInt(myFilename.title().substring(1));
     for (int count : IntRange.positive(i * subsize))
       try {
-        FileUtils.copyFileIfDifferent(myFile, new File(root, String.format("t%06d.png", last + 1 + count)));
+        FileUtils.copyFileIfDifferent( //
+            myFile.toPath(), //
+            new File(root, String.format("t%06d.png", last + 1 + count)).toPath());
       } catch (Exception exception) {
         exception.printStackTrace();
       }
