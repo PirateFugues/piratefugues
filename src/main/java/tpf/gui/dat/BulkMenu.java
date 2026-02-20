@@ -20,6 +20,7 @@ import ch.alpine.sonata.enc.ly.LilypondParam;
 import ch.alpine.sonata.enc.ly.LilypondWriter;
 import ch.alpine.sonata.scr.Score;
 import sys.dat.Manager;
+import tpf.cfg.ExportStatic;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.cfg.TpfLocal;
@@ -42,7 +43,7 @@ import usr.dat.sum.LyricsOverview;
 import usr.dat.sum.TagDatabaseOverview;
 
 public class BulkMenu {
-  final Manager manager = LocalStatic.getUserManager(getClass());
+  final Manager manager = LocalStatic.INSTANCE.getUserManager(getClass());
   private JButton jButton = ComponentFactory.createJButton("icon.bac.gif", "bulk score operations");
   final Set<Musedata> musedataSet;
   final ScoreModel scoreModel;
@@ -137,7 +138,7 @@ public class BulkMenu {
       // exportOptions, Encoding.LILYPOND.getExportParams(), "layout of scores in book");
       // if (exportOptionsDialog.accepted)
       {
-        final File file = new File(LocalStatic.getExportBranch("books"), FriendlyFormat.sanitize(string) + ".ly");
+        final File file = new File(ExportStatic.INSTANCE.getExportBranch("books"), FriendlyFormat.sanitize(string) + ".ly");
         manager.setProperty("LilypondBook.Title", string);
         manager.manifest();
         try {
@@ -150,7 +151,7 @@ public class BulkMenu {
   }
 
   private void queryXspfPlaylist() {
-    final File file = new File(LocalStatic.getExportBranch("playlist"), "playlist" + ".xml");
+    final File file = new File(ExportStatic.INSTANCE.getExportBranch("playlist"), "playlist" + ".xml");
     try {
       Overview overview = new XspfPlaylist(file) {
         @Override
@@ -179,7 +180,7 @@ public class BulkMenu {
     // }
     if (accepted)
       inThread(new Overview() {
-        File root = LocalStatic.getExportBranch(encoding.toString().toLowerCase());
+        File root = ExportStatic.INSTANCE.resourceLocator().resolve(encoding.toString().toLowerCase()).toFile();
 
         @Override
         public void beforeAll(int total) {

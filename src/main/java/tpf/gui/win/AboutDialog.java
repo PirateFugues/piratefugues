@@ -39,7 +39,7 @@ public class AboutDialog extends JDialog {
       jTextArea.setEditable(false);
       container.add(BorderLayout.CENTER, jTextArea);
     }
-    WindowBounds.persistent(this, LocalStatic.resource_windowBounds().properties(getClass()));
+    WindowBounds.persistent(this, LocalStatic.INSTANCE.resourceLocator.properties(getClass()));
     setSize(new Dimension(486, 356));
   }
 

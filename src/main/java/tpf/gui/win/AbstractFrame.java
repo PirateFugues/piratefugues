@@ -44,7 +44,7 @@ import tpf.plg.AbstractPlugin;
 import tpf.plg.Plugin;
 
 public abstract class AbstractFrame {
-  public final Manager manager = LocalStatic.getUserManager(WindowType.class.getSimpleName() + "." + getWindowName().toLowerCase());
+  public final Manager manager = LocalStatic.INSTANCE.getUserManager(WindowType.class.getSimpleName() + "." + getWindowName().toLowerCase());
   public final JDialog jDialog = new JDialog((Window) null);
   public final ScoreModel scoreModel;
   public final JPanel contentPane = new JPanel(new BorderLayout());
@@ -71,7 +71,8 @@ public abstract class AbstractFrame {
     jDialog.setIconImage(ComponentFactory.getIcon("window/window." + getWindowName().toLowerCase() + ".png").getImage());
     jDialog.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
     jDialog.setContentPane(contentPane);
-    File file = LocalStatic.resource_windowBounds() //
+    // TOD redundant
+    File file = LocalStatic.INSTANCE.resourceLocator //
         .properties(WindowType.class.getSimpleName() + "." + getWindowName().toLowerCase()).toFile();
     WindowBounds.persistent(jDialog, file.toPath());
     jDialog.addWindowListener(new WindowAdapter() {

@@ -88,7 +88,7 @@ class SchemelliHtml {
       htmlUtf8.append("<style type=\"text/css\">a {text-decoration: none}</style>\n");
       htmlUtf8.append("<h1><img src='header/contents.png'></h1>\n");
       {
-        File file = LocalStatic.resource_properties().properties(getClass()).toFile();
+        File file = LocalStatic.resourceLocator().properties(getClass()).toFile();
         try {
           ManagerOp.lines(file.toPath()).forEach(s -> htmlUtf8.append(s + "\n"));
         } catch (Exception exception) {

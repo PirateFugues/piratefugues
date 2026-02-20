@@ -9,7 +9,7 @@ import ch.alpine.sonata.enc.ly.LilypondPdfFormat;
 import ch.alpine.sonata.enc.ly.LilypondScore;
 import ch.alpine.sonata.enc.ly.LilypondWriter;
 import ch.alpine.sonata.scr.Score;
-import tpf.cfg.LocalStatic;
+import tpf.cfg.ExportStatic;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
 import tpf.dat.Tag;
@@ -30,7 +30,7 @@ public class SchemelliReview {
       myLilypondWriter.append(new LilypondScore(score, LilypondPdfFormat.LAYOUT, myExportOptions));
     }
     try {
-      final File myFile = new File(LocalStatic.getExportBranch("books"), musedata.get2ndPart() + ".ly");
+      final File myFile = new File(ExportStatic.INSTANCE.getExportBranch("books"), musedata.get2ndPart() + ".ly");
       myLilypondWriter.toFile(myFile.toPath());
     } catch (Exception exception) {
       exception.printStackTrace();

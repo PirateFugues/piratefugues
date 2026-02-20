@@ -24,8 +24,8 @@ import ch.alpine.sonata.seq.PostponedSequence;
 import ch.alpine.sonata.seq.RealtimeSequence;
 import ch.alpine.sonata.seq.VoicedSequence;
 import sys.ProcessManager;
+import tpf.cfg.ExportStatic;
 import tpf.cfg.GlobalSwitch;
-import tpf.cfg.LocalStatic;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.TagModel;
 import tpf.mid.vst.PianoteqPreset;
@@ -128,11 +128,11 @@ public enum Exports {
   // }
 
   public static File getFormatFile(Encoding encoding, String string) {
-    return new File(LocalStatic.getExportBranch(encoding.toString()), string);
+    return ExportStatic.INSTANCE.resourceLocator().sub(encoding.toString()).resolve(string).toFile();
   }
 
   public static File getImageFile(String string) {
-    return new File(LocalStatic.getExportBranch("images"), string);
+    return null;
   }
 
   public static void pianoteq(ScoreModel scoreModel, String folder, String title) {

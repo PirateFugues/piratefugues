@@ -31,6 +31,7 @@ import sys.gui.StandardMenu;
 import sys.io.FileUtils;
 import sys.mat.IntRange;
 import tpf.HcSvntDracones;
+import tpf.cfg.ExportStatic;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Exports;
@@ -173,7 +174,7 @@ public class TagMenu extends StandardMenu {
         lameCheck(jMenuItem);
         CommonFileChooser commonFileChooser = CommonFileChooser.forWav(file -> {
           String title = tagModel.sourceTag.title;
-          File directory = new File(LocalStatic.getExportBranch("lame"), title);
+          File directory = new File(ExportStatic.INSTANCE.getExportBranch("lame"), title);
           directory.mkdir();
           try {
             FileUtils.copyFileIfDifferent(file.toPath(), new File(directory, title + ".wav").toPath());
@@ -191,7 +192,7 @@ public class TagMenu extends StandardMenu {
         lameCheck(jMenuItem);
         CommonFileChooser commonFileChooser = CommonFileChooser.forWav(file -> {
           String title = tagModel.sourceTag.title;
-          File directory = new File(LocalStatic.getExportBranch("lame"), title);
+          File directory = new File(ExportStatic.INSTANCE.getExportBranch("lame"), title);
           directory.mkdir();
           WavUtils.cropSilence(file, new File(directory, title + ".wav"));
           // finishBatch(myDir, myTitle); // not final design

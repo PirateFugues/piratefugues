@@ -19,7 +19,7 @@ import tpf.dat.Musedatas;
 
 /** a canon is a collection of {@link Musedata} */
 public class Canon {
-  private static File root = LocalStatic.getBranch("canons");
+  private static File root = LocalStatic.INSTANCE.getBranch("canons");
   private static final Pattern prefixPattern = Pattern.compile("[A-Z][a-z]+");
 
   public static List<Canon> allValues() {

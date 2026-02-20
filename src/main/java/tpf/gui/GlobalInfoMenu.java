@@ -37,7 +37,7 @@ import usr.dat.ttf.LilypondFontBrowser;
 public class GlobalInfoMenu extends StandardMenu {
   // final Manager manager = new Manager(getClass());
   // ObjProp: 1 string
-  final Manager user = LocalStatic.getUserManager(getClass());
+  final Manager user = LocalStatic.INSTANCE.getUserManager(getClass());
 
   public static JButton createJButton() {
     JButton jButton = ComponentFactory.createJButton("icon.sh1.png", "support menu");

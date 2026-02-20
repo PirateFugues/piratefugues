@@ -19,7 +19,7 @@ import ch.alpine.sonata.KeyMode;
 import ch.alpine.sonata.Natur;
 import ch.alpine.sonata.Relation;
 import sys.mat.IntRange;
-import tpf.cfg.LocalStatic;
+import tpf.cfg.ExportStatic;
 import tpf.dat.Musedata;
 import tpf.dat.can.Canon;
 import tpf.prj.bas.Conditioner;
@@ -81,7 +81,7 @@ public class JointCompleteness {
     Conditioner.quickStaticBuild(EnumSet.allOf(KeyMode.class), EnumSet.of(Natur.C), collection); // false
     Order1DivBase order1DivBase = Conditioner.getInstance().getOrder1DivBase();
     // ---
-    File myDir = LocalStatic.dumpOf(JointCompleteness.class);
+    File myDir = ExportStatic.INSTANCE.dumpOf(JointCompleteness.class);
     System.out.println(myDir);
     // MapComparator.
     for (int division : new IntRange(1, 5)) {

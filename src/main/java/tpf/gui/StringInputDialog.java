@@ -33,7 +33,7 @@ import tpf.cfg.LocalStatic;
 // FIXME TPF location on screen does not work
 public abstract class StringInputDialog {
   // ObjProp: window bounds
-  private final Manager manager = LocalStatic.getUserManager(getClass());
+  private final Manager manager = LocalStatic.INSTANCE.getUserManager(getClass());
   final boolean transparent;
   private final JDialog jDialog;
   JLabel jLabel = new JLabel();

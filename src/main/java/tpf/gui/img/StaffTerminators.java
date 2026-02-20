@@ -19,7 +19,7 @@ public class StaffTerminators {
   private static final Map<String, StaffTerminator> MAP = new LinkedHashMap<>();
   static {
     put(StaffTerminator.default_instance);
-    File root = LocalStatic.getBranch("terminators");
+    File root = LocalStatic.INSTANCE.getBranch("terminators");
     for (Path filename : FileUtils.listFiles(root.toPath(), "png")) {
       PathName pathName = PathName.of(filename);
       try {

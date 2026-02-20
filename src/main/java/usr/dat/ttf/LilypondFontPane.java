@@ -21,6 +21,7 @@ import sys.DesktopHelper;
 import sys.dat.BivariateMap;
 import sys.gui.GlyphLayout2;
 import sys.gui.ImageExport;
+import tpf.cfg.ExportStatic;
 import tpf.cfg.LocalStatic;
 import tpf.gui.Colors;
 import tpf.gui.ttf.LilypondFont;
@@ -28,7 +29,7 @@ import tpf.gui.ttf.NotationFont;
 import tpf.gui.ttf.NotationFonts;
 
 class LilypondFontPane<T extends NotationFont> {
-  final File root = LocalStatic.dumpOf(getClass());
+  final File root = ExportStatic.INSTANCE.dumpOf(getClass());
   NotationFont emmentaler = NotationFonts.getDefault();
   final List<T> myNotationFonts;
   final List<List<String>> myPairs = new LinkedList<>();
@@ -235,7 +236,7 @@ class LilypondFontPane<T extends NotationFont> {
   static void main() {
     List<LilypondFont> myList = NotationFonts.valuesLilypondFont();
     try {
-      myList.add(new LilypondFont(new File(LocalStatic.getBranch("notation-lilypond"), "incomplete/Gonville-20.all")));
+      myList.add(new LilypondFont(new File(LocalStatic.INSTANCE.getBranch("notation-lilypond"), "incomplete/Gonville-20.all")));
     } catch (Exception exception) {
       exception.printStackTrace();
     }

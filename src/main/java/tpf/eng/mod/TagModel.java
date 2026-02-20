@@ -29,7 +29,7 @@ import tpf.prj.bas.Condition;
 /** score plus resource location for saving */
 public abstract class TagModel extends ScoreModel {
   private static File getRoot() {
-    return LocalStatic.getBranch("tagmodel");
+    return LocalStatic.INSTANCE.getBranch("tagmodel");
   }
 
   public static File getTagDirectory(Tag tag) {

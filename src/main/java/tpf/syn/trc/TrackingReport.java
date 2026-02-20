@@ -6,11 +6,11 @@ import java.io.IOException;
 import java.util.NavigableMap;
 
 import ch.alpine.bridge.io.HtmlUtf8;
-import tpf.cfg.LocalStatic;
+import tpf.cfg.ExportStatic;
 import tpf.prj.bas.TrackingBase;
 
 public class TrackingReport {
-  final File root = LocalStatic.massiveDumpOf(getClass());
+  final File root = ExportStatic.INSTANCE.massiveDumpOf(getClass());
   final TrackingBase trackingBase;
 
   public TrackingReport(TrackingBase trackingBase) {

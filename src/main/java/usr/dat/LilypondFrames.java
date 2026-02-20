@@ -17,7 +17,7 @@ import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.red.Min;
 import sys.io.DeleteDirectoryWrap;
 import sys.mat.IntRange;
-import tpf.cfg.LocalStatic;
+import tpf.cfg.ExportStatic;
 import tpf.dat.Tag;
 import tpf.utl.ext.Lilypond;
 
@@ -82,7 +82,7 @@ class LilypondFrames {
       throw new RuntimeException("array does not match map size");
     int page = 0;
     int frame = 0;
-    File directory = new File(LocalStatic.getExportBranch("lilypond"), "frames");
+    File directory = new File(ExportStatic.INSTANCE.getExportBranch("lilypond"), "frames");
     try {
       DeleteDirectoryWrap.of(directory.toPath(), 0, 10000);
     } catch (Exception e) {

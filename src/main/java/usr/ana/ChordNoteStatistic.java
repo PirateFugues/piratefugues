@@ -33,8 +33,8 @@ import ch.alpine.sonata.tri.TriadFormat;
 import ch.alpine.sonata.utl.Normalization;
 import sys.dat.BivariateMap;
 import sys.mat.Ratio;
+import tpf.cfg.ExportStatic;
 import tpf.cfg.GlobalSwitch;
-import tpf.cfg.LocalStatic;
 import tpf.cfg.TpfLocal;
 import tpf.dat.Musedata;
 import tpf.dat.TagIO;
@@ -42,7 +42,7 @@ import tpf.eng.mod.ScoreChordsExt;
 
 // TODO TPF make part of analysis
 class ChordNoteStatistic {
-  static final File root = LocalStatic.dumpOf(ChordNoteStatistic.class);
+  static final File root = ExportStatic.INSTANCE.dumpOf(ChordNoteStatistic.class);
   // ---
   final TriadFormat triadFormat;
   final BivariateMap<Triad, Natur, Integer> bivariateMap = new BivariateMap<>(0);

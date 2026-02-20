@@ -3,6 +3,7 @@ package tpf.cfg;
 
 import java.io.File;
 import java.util.List;
+import java.util.Optional;
 
 import ch.alpine.bridge.ref.ann.FieldExistingFile;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
@@ -11,7 +12,7 @@ import ch.alpine.sonata.utl.MidiDevSelection;
 
 @ReflectionMarker
 public class GlobalPtr {
-  public static final GlobalPtr GLOBAL = LocalStatic.resourceLocator().tryLoad(new GlobalPtr());
+  public static final GlobalPtr GLOBAL = LocalStatic.INSTANCE.resourceLocator().tryLoad(new GlobalPtr());
   // ---
   public final ScoreDirectory database = new ScoreDirectory();
   public final ScoreDirectory scores = new ScoreDirectory();
@@ -32,8 +33,13 @@ public class GlobalPtr {
   }
 
   public static boolean check() {
-    if (!GLOBAL.isValid())
-      DialogFieldsEditor.block(null, GLOBAL, "Configuration").ifPresent(LocalStatic.resourceLocator()::trySave);
+    if (!GLOBAL.isValid()) {
+      Optional<GlobalPtr> optional = DialogFieldsEditor.block(null, GLOBAL, "Configuration");
+      if (optional.isPresent()) {
+        LocalStatic.INSTANCE.resourceLocator().trySave(optional.orElseThrow());
+      } else
+        IO.println("object not available");
+    }
     return GLOBAL.isValid();
   }
 }

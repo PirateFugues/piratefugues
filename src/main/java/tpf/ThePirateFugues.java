@@ -4,6 +4,7 @@ package tpf;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.io.IOException;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Objects;
 
@@ -56,7 +57,7 @@ public class ThePirateFugues {
   private final JFrame jFrame = new JFrame(getClass().getSimpleName());
   private final JToolBar jToolBar = ComponentFactory.createJToolBar();
   private final JButton jButtonExit = ComponentFactory.createJButton("icon.red.png", "terminate " + getClass().getSimpleName());
-  private final Manager manager = LocalStatic.getUserManager(getClass());
+  private final Manager manager = LocalStatic.INSTANCE.getUserManager(getClass());
   private final List<String> recent = manager.getListString("RecentTags", "", ",");
   final PirateLogo pirateLogo = new PirateLogo();
   private final SplitTagSelector splitTagSelector = new SplitTagSelector(true) { // TODO TPF receive imported/created notification
@@ -72,7 +73,8 @@ public class ThePirateFugues {
     jFrame.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
     jFrame.setContentPane(jToolBar);
     WindowAncestor.movesBy(jToolBar);
-    WindowBounds.persistent(jFrame, LocalStatic.resource_windowBounds().properties(getClass()));
+    Path properties = LocalStatic.INSTANCE.resourceLocator.sub("tpf").properties(WindowBounds.class);
+    WindowBounds.persistent(jFrame, properties);
     jFrame.setSize(new Dimension(getWidth(), 56 + 2));
     jButtonExit.addActionListener(_ -> jFrame.dispose());
     WindowClosed.runs(jFrame, this::shutdown);

@@ -13,8 +13,8 @@ import ch.alpine.sonata.Voice;
 import ch.alpine.sonata.enc.ScoreIO;
 import ch.alpine.sonata.lyr.LyricsFormatter;
 import ch.alpine.sonata.scr.Score;
+import tpf.cfg.ExportStatic;
 import tpf.cfg.GlobalSwitch;
-import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
 import tpf.dat.Tag;
@@ -59,7 +59,7 @@ class SchemelliSongsSetup {
   }
 
   public File toHtml() throws IOException {
-    File root = LocalStatic.dumpOf(getClass());
+    File root = ExportStatic.INSTANCE.dumpOf(getClass());
     try (HtmlUtf8 myHtmlUtf8 = HtmlUtf8.page(new File(root, "index.htm").toPath())) {
       myHtmlUtf8.append("<table>");
       for (Entry<Tag, Tag> myEntry : myMap.entrySet()) {

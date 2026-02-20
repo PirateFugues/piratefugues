@@ -13,7 +13,7 @@ import sys.io.FileUtils;
 import tpf.cfg.LocalStatic;
 
 public class DesignThemes {
-  private static File root = LocalStatic.getBranch("designthemes");
+  private static File root = LocalStatic.INSTANCE.getBranch("designthemes");
 
   public static List<DesignTheme> values() {
     List<DesignTheme> list = new ArrayList<>();

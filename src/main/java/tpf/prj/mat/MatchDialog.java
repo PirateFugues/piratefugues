@@ -51,7 +51,7 @@ import tpf.prj.bas.Condition;
 public class MatchDialog {
   public static final Set<Plugin> plugin_set = EnumSet.of(Plugin.Editor, Plugin.Tower);
   // ObjProp: various
-  final Manager manager = LocalStatic.getUserManager(getClass());
+  final Manager manager = LocalStatic.INSTANCE.getUserManager(getClass());
   Plugin plugin;
   public int zoom = manager.getInteger("Zoom", 0);
   final MatchList matchList;
@@ -125,7 +125,7 @@ public class MatchDialog {
     Point point = MousePosition.optional().orElseThrow();
     point.x = Math.min(point.x, screen.width - dimension.width); // oh well: all effort in vain
     point.y = Math.min(point.y, screen.height - dimension.height);
-    WindowBounds.persistent(jDialog, LocalStatic.resource_windowBounds().properties(getClass()));
+    WindowBounds.persistent(jDialog, LocalStatic.INSTANCE.resourceLocator.properties(getClass()));
     jDialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     jDialog.addWindowListener(new WindowAdapter() {
       @Override

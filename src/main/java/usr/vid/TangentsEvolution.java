@@ -19,7 +19,7 @@ import ch.alpine.sonata.scr.UniformFlatten;
 import sys.dat.Manager;
 import sys.gui.ImageExport;
 import sys.mat.IntRange;
-import tpf.cfg.LocalStatic;
+import tpf.cfg.ExportStatic;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;
 import tpf.eng.mod.ScoreModel;
@@ -33,7 +33,7 @@ import tpf.prj.bas.Condition;
 import tpf.syn.InlayBuffer;
 
 class TangentsEvolution {
-  static final File root = LocalStatic.dumpOf(TangentsEvolution.class);
+  static final File root = ExportStatic.INSTANCE.dumpOf(TangentsEvolution.class);
   // ---
   final Score mySrc;
   final Score myDst;

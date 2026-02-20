@@ -19,10 +19,10 @@ import ch.alpine.sonata.tri.ChromaticUnicode;
 import ch.alpine.sonata.tri.Triad;
 import ch.alpine.sonata.tri.TriadFormat;
 import sys.dat.MapComparator;
-import tpf.cfg.LocalStatic;
+import tpf.cfg.ExportStatic;
 
 public class MomentumReport {
-  File root = LocalStatic.dumpOf(getClass());
+  File root = ExportStatic.INSTANCE.dumpOf(getClass());
   final NavigableMap<Momentum, Integer> baseMap;
   TriadFormat triadFormat = new ChromaticFormat(KeySignature.C, new ChromaticUnicode());
 

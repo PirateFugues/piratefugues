@@ -66,7 +66,7 @@ public class Pianoteq {
   public static String version() {
     ProcessManager myProcessManager = new ProcessManager(new ProcessBuilder(List.of(getExecutable(), "--version")));
     try {
-      Process myProcess = myProcessManager.executeSafeWaitFor(LocalStatic.getProcessFile(Pianoteq.class).toPath());
+      Process myProcess = myProcessManager.executeSafeWaitFor(LocalStatic.INSTANCE.getProcessFile(Pianoteq.class).toPath());
       String string = null;
       try (BufferedReader myBufferedReader = new BufferedReader(new InputStreamReader(myProcess.getInputStream()))) {
         string = myBufferedReader.lines().findFirst().get();
@@ -82,7 +82,7 @@ public class Pianoteq {
   /** only works under Linux */
   public List<String> list_presets() throws Exception {
     ProcessManager myProcessManager = new ProcessManager(new ProcessBuilder(getExecutable(), "--list-presets"));
-    Process myProcess = myProcessManager.executeSafeWaitFor(LocalStatic.getProcessFile(getClass()).toPath());
+    Process myProcess = myProcessManager.executeSafeWaitFor(LocalStatic.INSTANCE.getProcessFile(getClass()).toPath());
     try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(myProcess.getInputStream()))) {
       return bufferedReader.lines().collect(Collectors.toList());
     }

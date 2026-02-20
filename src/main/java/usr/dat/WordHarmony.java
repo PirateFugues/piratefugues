@@ -6,15 +6,15 @@ import java.io.IOException;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import ch.alpine.sonata.scr.Score;
+import tpf.cfg.ExportStatic;
 import tpf.cfg.GlobalSwitch;
-import tpf.cfg.LocalStatic;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;
 import tpf.dat.sum.Overview;
 
 // intention is to make musical dictionary: which words occur on which "chords"
 class WordHarmony extends Overview {
-  File myRoot = LocalStatic.dumpOf(getClass());
+  File myRoot = ExportStatic.INSTANCE.dumpOf(getClass());
   HtmlUtf8 myHtmlUtf8;
 
   public WordHarmony() throws IOException {

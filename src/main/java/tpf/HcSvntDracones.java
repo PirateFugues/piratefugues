@@ -29,7 +29,7 @@ public enum HcSvntDracones {
   // ---
   // ObjProp: 1 string
   // private static final Manager manager = LocalStatic.getUserManager(HcSvntDracones.class);
-  private static final VirtualStudioParam vsp = LocalStatic.resourceLocator().tryLoad(new VirtualStudioParam());
+  private static final VirtualStudioParam vsp = LocalStatic.INSTANCE.resourceLocator.tryLoad(new VirtualStudioParam());
   private static final Map<Tag, TagModel> MAP = new ConcurrentHashMap<>();
   private static VirtualStudio virtualStudio = null;
   static ThePirateFugues thePirateFugues = null; // design is crappy
@@ -102,7 +102,7 @@ public enum HcSvntDracones {
   public static void setVirtualStudio(VirtualStudio virtualStudio) {
     HcSvntDracones.virtualStudio = virtualStudio;
     vsp.virtualStudioName = virtualStudio.toString();
-    LocalStatic.resourceLocator().trySave(vsp);
+    LocalStatic.INSTANCE.resourceLocator.trySave(vsp);
   }
 
   /** closes all open scores; also used in order to open single new score */

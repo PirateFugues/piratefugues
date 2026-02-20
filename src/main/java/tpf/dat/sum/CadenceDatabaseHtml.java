@@ -6,8 +6,8 @@ import java.io.IOException;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import ch.alpine.sonata.KeyMode;
+import tpf.cfg.ExportStatic;
 import tpf.cfg.GlobalSwitch;
-import tpf.cfg.LocalStatic;
 import tpf.dat.cad.CadenceDatabase;
 import tpf.dat.cad.CadenceSheaf;
 
@@ -15,7 +15,7 @@ public class CadenceDatabaseHtml {
   final File myFile;
 
   public CadenceDatabaseHtml(CadenceDatabase cadenceDatabase) throws IOException {
-    final File root = LocalStatic.dumpOf(cadenceDatabase.getClass());
+    final File root = ExportStatic.INSTANCE.dumpOf(cadenceDatabase.getClass());
     myFile = new File(root, "index.html");
     HtmlUtf8.index(myFile.toPath(), getClass().getSimpleName(), "cols=\"100,*\"", "modes.html", "modes", KeyMode.IONIAN.toString() + "/index.html", "list");
     try (HtmlUtf8 menuUtf8 = HtmlUtf8.page(new File(root, "modes.html").toPath())) {

@@ -34,11 +34,11 @@ public enum NotationFonts {
   }
 
   static {
-    final File myDirLilypond = LocalStatic.getBranch("notation-lilypond");
+    final File myDirLilypond = LocalStatic.INSTANCE.getBranch("notation-lilypond");
     System.out.println(myDirLilypond);
     // TODO TPF remove after next release
     {
-      File file = LocalStatic.getBranch("notation");
+      File file = LocalStatic.INSTANCE.getBranch("notation");
       if (file.exists()) {
         file.renameTo(myDirLilypond);
         System.out.println("renaming lilypond font folder...");
@@ -56,7 +56,7 @@ public enum NotationFonts {
         }
     }
     {
-      for (File file : getFilenames(LocalStatic.getBranch("notation-smufl")))
+      for (File file : getFilenames(LocalStatic.INSTANCE.getBranch("notation-smufl")))
         try {
           NotationFont notationFont = new SmuflFont(file);
           MAP.put(notationFont.toString(), notationFont);

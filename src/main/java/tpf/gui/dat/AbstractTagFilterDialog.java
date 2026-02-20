@@ -34,7 +34,7 @@ abstract class AbstractTagFilterDialog {
   public static final String default_title = "type part of tagname";
   private static final int LIMIT = 300;
   // ---
-  final Manager manager = LocalStatic.getUserManager(getClass());
+  final Manager manager = LocalStatic.INSTANCE.getUserManager(getClass());
   JDialog jDialog;
   JPanel container = DecorativePanel.create(new BorderLayout());
   final JPanel jPanel = new JPanel(new BorderLayout());
@@ -91,7 +91,7 @@ abstract class AbstractTagFilterDialog {
       // myJLabel.setOpaque(false);
       container.add("South", jLabel);
     }
-    WindowBounds.persistent(jDialog, LocalStatic.resource_windowBounds().properties(getClass()));
+    WindowBounds.persistent(jDialog, LocalStatic.INSTANCE.resourceLocator.sub(getClass().getSimpleName()).properties(WindowBounds.class));
   }
 
   public final String getFilterText() {

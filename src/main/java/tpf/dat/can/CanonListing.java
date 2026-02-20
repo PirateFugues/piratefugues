@@ -6,12 +6,12 @@ import java.io.IOException;
 import java.util.List;
 
 import ch.alpine.bridge.io.HtmlUtf8;
-import tpf.cfg.LocalStatic;
+import tpf.cfg.ExportStatic;
 import tpf.dat.Musedata;
 
 /** produces html page with canon contents */
 public class CanonListing {
-  private File root = LocalStatic.dumpOf(getClass());
+  private File root = ExportStatic.INSTANCE.dumpOf(getClass());
   public final File file;
 
   public CanonListing(List<Canon> list) throws IOException {

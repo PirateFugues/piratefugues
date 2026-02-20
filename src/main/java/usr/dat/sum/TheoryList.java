@@ -24,8 +24,8 @@ import ch.alpine.sonata.tri.TriadFormat;
 import ch.alpine.sonata.tri.VerbatimFormat;
 import ch.alpine.tensor.img.ColorDataLists;
 import sys.col.HuePalette;
+import tpf.cfg.ExportStatic;
 import tpf.cfg.GlobalSwitch;
-import tpf.cfg.LocalStatic;
 
 class TheoryList {
   public File toHtml(Theory myTheory, File myFile) throws IOException {
@@ -101,6 +101,6 @@ class TheoryList {
   static void main() throws IOException {
     Theory myTheory = Theory.getChromaticTheory(KeySignature.C);
     myTheory = Theory.uniform;
-    GlobalSwitch.open(new TheoryList().toHtml(myTheory, new File(LocalStatic.dumpOf(TheoryList.class), "index.html")));
+    GlobalSwitch.open(new TheoryList().toHtml(myTheory, new File(ExportStatic.INSTANCE.dumpOf(TheoryList.class), "index.html")));
   }
 }

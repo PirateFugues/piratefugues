@@ -40,7 +40,7 @@ public class CreateDialog {
   public static final ImageIcon iconOpen = ComponentFactory.getIcon("icon.xag.gif");
   // ---
   // ObjProp: several fields + window bounds
-  final Manager manager = LocalStatic.getUserManager(getClass());
+  final Manager manager = LocalStatic.INSTANCE.getUserManager(getClass());
   final JDialog jDialog;
   MusedataBox musedataBox = new MusedataBox();
   // TODO TPF use PanelFieldEditor for fields that qualify
@@ -58,7 +58,7 @@ public class CreateDialog {
   /** @param string is title of window */
   public CreateDialog(String string) {
     jDialog = new JDialog(null, Dialog.ModalityType.APPLICATION_MODAL);
-    WindowBounds.persistent(jDialog, LocalStatic.resource_windowBounds().properties(getClass()));
+    WindowBounds.persistent(jDialog, LocalStatic.INSTANCE.resourceLocator.sub(getClass().getSimpleName()).properties(WindowBounds.class));
     jDialog.setIconImage(myImageIcon.getImage());
     jDialog.setResizable(false);
     jDialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);

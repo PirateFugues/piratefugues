@@ -36,9 +36,9 @@ public class Textures {
   }
 
   // ---
-  final Manager manager = LocalStatic.getUserManager(getClass());
-  final File root = LocalStatic.getBranch("texture");
-  final File root_icons = LocalStatic.getBranch("texture_icons");
+  final Manager manager = LocalStatic.INSTANCE.getUserManager(getClass());
+  final File root = LocalStatic.INSTANCE.getBranch("texture");
+  final File root_icons = LocalStatic.INSTANCE.getBranch("texture_icons");
 
   /** generates icons for texture images for preview in menu */
   void generateTextureIcons() {

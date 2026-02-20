@@ -21,7 +21,7 @@ import sys.gui.GlyphLayout2;
 import sys.gui.ImageExport;
 import sys.mat.IntRange;
 import sys.svg.SvgFont;
-import tpf.cfg.LocalStatic;
+import tpf.cfg.ExportStatic;
 import tpf.gui.Colors;
 import tpf.gui.ttf.NotationFont;
 import tpf.gui.ttf.NotationFonts;
@@ -85,7 +85,7 @@ class SvgFontDump {
     NotationFont notationFont = NotationFonts.fromString("Bravura120").get();
     // System.out.println(myNotationFont);
     SvgFontDump svgFontDump = new SvgFontDump(notationFont, 64); // Bravura120
-    File file = LocalStatic.massiveDumpOf(svgFontDump.getClass());
+    File file = ExportStatic.INSTANCE.massiveDumpOf(svgFontDump.getClass());
     // System.out.println(myFile);
     List<Character> list = svgFontDump.exportRange(file, IntRange.positive(256 * 256));
     {

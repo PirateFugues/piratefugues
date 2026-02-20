@@ -9,8 +9,8 @@ import java.util.TreeMap;
 
 import ch.alpine.bridge.io.HtmlUtf8;
 import ch.alpine.sonata.scr.Score;
+import tpf.cfg.ExportStatic;
 import tpf.cfg.GlobalSwitch;
-import tpf.cfg.LocalStatic;
 import tpf.cfg.TpfLocal;
 import tpf.dat.Musedata;
 import tpf.dat.Tag;
@@ -24,7 +24,7 @@ class MetaDump extends Overview {
   @Override
   public void beforeAll(int total) {
     try {
-      htmlUtf8 = HtmlUtf8.page(new File(LocalStatic.dumpOf(getClass()), "index.html").toPath());
+      htmlUtf8 = HtmlUtf8.page(new File(ExportStatic.INSTANCE.dumpOf(getClass()), "index.html").toPath());
     } catch (IOException e) {
       e.printStackTrace();
     }

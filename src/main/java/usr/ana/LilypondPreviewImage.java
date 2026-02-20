@@ -5,8 +5,8 @@ import java.io.File;
 
 import ch.alpine.sonata.enc.ly.LilypondParam;
 import ch.alpine.sonata.scr.Score;
+import tpf.cfg.ExportStatic;
 import tpf.cfg.GlobalPtr;
-import tpf.cfg.LocalStatic;
 import tpf.utl.ext.Lilypond;
 
 /** renders first system
@@ -18,7 +18,7 @@ class LilypondPreviewImage {
   final File previewPng;
 
   public LilypondPreviewImage(String myTitle, Score myScore, LilypondParam exportOptions) throws Exception {
-    File myDirectory = LocalStatic.dumpOf(getClass());
+    File myDirectory = ExportStatic.INSTANCE.dumpOf(getClass());
     File myFile = null; // LilypondFormat.putFile(new File(myDirectory, myTitle), myScore, exportOptions);
     Lilypond myLilypond = new Lilypond(myFile);
     myLilypond.png = true;

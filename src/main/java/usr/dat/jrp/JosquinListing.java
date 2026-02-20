@@ -11,14 +11,14 @@ import ch.alpine.sonata.Division;
 import ch.alpine.sonata.scr.Score;
 import ch.alpine.tensor.ext.PathName;
 import sys.DesktopHelper;
-import tpf.cfg.LocalStatic;
+import tpf.cfg.ExportStatic;
 
 public class JosquinListing {
   final HtmlUtf8 myHtmlUtf8;
   final JosquinProject myJosquinProject = new JosquinProject();
 
   public JosquinListing() throws IOException {
-    myHtmlUtf8 = HtmlUtf8.page(new File(LocalStatic.dumpOf(getClass()), "index.html").toPath());
+    myHtmlUtf8 = HtmlUtf8.page(new File(ExportStatic.INSTANCE.dumpOf(getClass()), "index.html").toPath());
   }
 
   void accept(List<Score> myList) {

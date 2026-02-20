@@ -8,7 +8,7 @@ import ch.alpine.bridge.io.HtmlUtf8;
 import ch.alpine.sonata.scr.Score;
 import sys.DesktopHelper;
 import sys.mat.IntRange;
-import tpf.cfg.LocalStatic;
+import tpf.cfg.ExportStatic;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
 import tpf.dat.Tag;
@@ -20,7 +20,7 @@ public class SchemelliComparison {
   final Musedata r3 = Musedatas.of("Schemelli_PianoEdition");
 
   public SchemelliComparison() throws IOException {
-    File myDir = LocalStatic.dumpOf(getClass());
+    File myDir = ExportStatic.INSTANCE.dumpOf(getClass());
     File file = new File(myDir, "index.html");
     try (HtmlUtf8 myHtmlUtf8 = HtmlUtf8.page(file.toPath())) {
       myHtmlUtf8.append("<table border=1>\n");

@@ -14,11 +14,12 @@ import ch.alpine.bridge.io.HtmlUtf8;
 import sys.DesktopHelper;
 import sys.mat.IntRange;
 import sys.svg.SvgFont;
+import tpf.cfg.ExportStatic;
 import tpf.cfg.LocalStatic;
 import tpf.gui.ttf.NotationFonts;
 
 public class SvgFontBrowser<Type extends SvgFont> {
-  final File root = LocalStatic.massiveDumpOf(getClass());
+  final File root = ExportStatic.INSTANCE.massiveDumpOf(getClass());
   NavigableSet<Character> myNavigableSet = new TreeSet<>();
   final List<Type> myList;
 
@@ -93,7 +94,7 @@ public class SvgFontBrowser<Type extends SvgFont> {
   static void main() throws IOException {
     List<SvgFont> myList = NotationFonts.valuesSmuflFont().stream().map(f -> (SvgFont) f).collect(Collectors.toList());
     try {
-      myList.add(new SvgFont(new File(LocalStatic.getBranch("notation-smufl"), "incomplete/Leipzig.all").toPath()));
+      myList.add(new SvgFont(new File(LocalStatic.INSTANCE.getBranch("notation-smufl"), "incomplete/Leipzig.all").toPath()));
     } catch (Exception exception) {
       exception.printStackTrace();
     }

@@ -14,7 +14,7 @@ import ch.alpine.sonata.Voice;
 import ch.alpine.sonata.enc.Encoding;
 import ch.alpine.sonata.enc.ScoreIO;
 import ch.alpine.sonata.scr.Score;
-import tpf.cfg.LocalStatic;
+import tpf.cfg.ExportStatic;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;
 
@@ -74,7 +74,7 @@ class MotifFiltration {
   public void exportMidi(String myString) {
     int count = 0;
     for (Score myScore : list)
-      ScoreIO.write(Encoding.MIDI, LocalStatic.getExportBranch("midi").toPath(), myString + ++count, myScore, null);
+      ScoreIO.write(Encoding.MIDI, ExportStatic.INSTANCE.getExportBranch("midi").toPath(), myString + ++count, myScore, null);
   }
 
   public static void preprogram(String myString, Integer[][] myInteger) {

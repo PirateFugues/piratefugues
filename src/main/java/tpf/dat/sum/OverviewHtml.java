@@ -9,8 +9,8 @@ import java.util.Objects;
 import java.util.Stack;
 
 import ch.alpine.bridge.io.HtmlUtf8;
+import tpf.cfg.ExportStatic;
 import tpf.cfg.GlobalSwitch;
-import tpf.cfg.LocalStatic;
 import tpf.cfg.TpfLocal;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;
@@ -24,7 +24,7 @@ public abstract class OverviewHtml extends Overview {
 
   @Override
   public final void beforeAll(int total) {
-    directory = LocalStatic.dumpOf(getClass());
+    directory = ExportStatic.INSTANCE.dumpOf(getClass());
     index = new File(directory, "index.html");
     // ---
     try {

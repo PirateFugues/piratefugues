@@ -2,91 +2,45 @@
 package tpf.cfg;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
-import ch.alpine.bridge.awt.WindowBounds;
-import ch.alpine.bridge.io.DeleteDirectory;
 import ch.alpine.bridge.io.ResourceLocator;
-import ch.alpine.tensor.ext.HomeDirectory;
 import sys.dat.Manager;
 import tpf.ThePirateFugues;
 
 public enum LocalStatic {
-  ;
-  private static enum LazyHolder {
-    INSTANCE;
+  INSTANCE;
 
-    public final File userdocs = HomeDirectory.Documents.resolve(ThePirateFugues.class.getSimpleName()).toFile();
-    public final ResourceLocator resourceLocator = new ResourceLocator(new File(userdocs, "properties").toPath());
-    public final ResourceLocator resource_windowBounds = resourceLocator.sub(WindowBounds.class.getSimpleName());
-    public final ResourceLocator resource_properties = resourceLocator.sub("properties"); // TODO !? prop/prop !?
+  public final ResourceLocator resourceLocator = ResourceLocator.of(ThePirateFugues.class);
 
-    private LazyHolder() {
-      userdocs.mkdir();
+  public File getBranch(String string) {
+    Path path = resourceLocator.resolve(string);
+    try {
+      Files.createDirectories(path);
+    } catch (IOException e) {
+      e.printStackTrace();
     }
-  }
-
-  public static File getBranch(String string) {
-    File file = new File(LazyHolder.INSTANCE.userdocs, string);
-    file.mkdir();
-    return file;
+    return path.toFile();
   }
 
   public static ResourceLocator resourceLocator() {
-    return LazyHolder.INSTANCE.resourceLocator;
+    return INSTANCE.resourceLocator;
   }
 
-  public static ResourceLocator resource_windowBounds() {
-    return LazyHolder.INSTANCE.resource_windowBounds;
+  public Manager getUserManager(String string) {
+    return new Manager(resourceLocator.properties(string));
   }
 
-  public static ResourceLocator resource_properties() {
-    return LazyHolder.INSTANCE.resource_properties;
+  public Manager getUserManager(Class<?> cls) {
+    return new Manager(resourceLocator.properties(cls));
   }
 
-  public static Manager getUserManager(String string) {
-    return new Manager(LazyHolder.INSTANCE.resource_properties.properties(string));
-  }
-
-  public static Manager getUserManager(Class<?> cls) {
-    return new Manager(LazyHolder.INSTANCE.resource_properties.properties(cls));
-  }
-
-  public static File getExportBranch(String string) {
-    File file = new File(getBranch("export"), string);
-    file.mkdir();
-    return file;
-  }
-
-  public static File getProcessFile(Class<?> cls) {
+  public File getProcessFile(Class<?> cls) {
     String myString = String.format("%08x_%s.all", System.nanoTime(), cls.getCanonicalName());
     File myFile = new File(getBranch("process"), myString);
     myFile.deleteOnExit();
-    return myFile;
-  }
-
-  /** max number of files to be deleted for normal dump */
-  private static final int dumpOf_normal = 2000;
-  /** max number of files to be deleted for massive dump */
-  private static final int dumpOf_massive = 10000;
-
-  /** @param cls
-   * @return empty directory */
-  public static File dumpOf(Class<?> cls) {
-    return dumpOfMax(cls, dumpOf_normal);
-  }
-
-  public static File massiveDumpOf(Class<?> cls) {
-    return dumpOfMax(cls, dumpOf_massive);
-  }
-
-  private static File dumpOfMax(Class<?> cls, final int max) {
-    File myFile = new File(getBranch("dump"), cls.getSimpleName());
-    try {
-      System.out.println("deleted " + DeleteDirectory.of(myFile.toPath(), 1, max).fileCount());
-    } catch (Exception exception) {
-      exception.printStackTrace();
-    }
-    myFile.mkdir();
     return myFile;
   }
 

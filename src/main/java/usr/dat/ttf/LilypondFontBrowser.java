@@ -11,6 +11,7 @@ import java.util.Map;
 import ch.alpine.bridge.io.HtmlUtf8;
 import sys.mat.IntRange;
 import sys.svg.SvgGlyph;
+import tpf.cfg.ExportStatic;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.gui.ttf.LilypondFont;
@@ -19,7 +20,7 @@ import tpf.gui.ttf.NotationFonts;
 
 /** only makes sense for Type == {@link LilypondFont} */
 public class LilypondFontBrowser {
-  final File root = LocalStatic.massiveDumpOf(getClass());
+  final File root = ExportStatic.INSTANCE.massiveDumpOf(getClass());
   final List<LilypondFont> myList;
 
   public LilypondFontBrowser(List<LilypondFont> myList) throws IOException {
@@ -145,7 +146,7 @@ public class LilypondFontBrowser {
     List<LilypondFont> list = NotationFonts.valuesLilypondFont();
     // myList = NotationFonts.valuesSmuflFont();
     try {
-      list.add(new LilypondFont(new File(LocalStatic.getBranch("notation-lilypond"), "incomplete/Gonville-20.all")));
+      list.add(new LilypondFont(new File(LocalStatic.INSTANCE.getBranch("notation-lilypond"), "incomplete/Gonville-20.all")));
     } catch (Exception exception) {
       exception.printStackTrace();
     }

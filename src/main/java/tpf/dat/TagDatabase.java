@@ -1,7 +1,6 @@
 // code by jph
 package tpf.dat;
 
-import java.io.File;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
@@ -13,8 +12,7 @@ import tpf.cfg.LocalStatic;
 
 public abstract class TagDatabase {
   private final Manager manager = new Manager( //
-      new File(LocalStatic.getBranch("tagdatabase"), //
-          getClass().getSimpleName() + ".properties").toPath());
+      LocalStatic.INSTANCE.resourceLocator.sub("tagdatabase").properties(getClass()));
   private final int size;
   // ---
   private final Set<Tag> set = new HashSet<>(); // prevent multiple messages

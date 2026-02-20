@@ -8,7 +8,7 @@ import ch.alpine.bridge.io.HtmlUtf8;
 import ch.alpine.sonata.Division;
 import sys.dat.PartitionMap;
 import sys.mat.IntRange;
-import tpf.cfg.LocalStatic;
+import tpf.cfg.ExportStatic;
 import tpf.dat.Musedata;
 
 public class ConditionerReport {
@@ -19,7 +19,7 @@ public class ConditionerReport {
   }
 
   public File asHtml() throws IOException {
-    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(LocalStatic.dumpOf(ConditionerReport.class), "index.html").toPath())) {
+    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(new File(ExportStatic.INSTANCE.dumpOf(ConditionerReport.class), "index.html").toPath())) {
       htmlUtf8.append("<h1>Report</h1>\n");
       // ---
       for (Musedata myMusedata : myConditioner.getMusedataSet())
