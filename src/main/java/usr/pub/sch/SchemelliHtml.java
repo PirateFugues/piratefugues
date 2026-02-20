@@ -452,7 +452,7 @@ class SchemelliHtml {
     }
   }
 
-  public static void main(String[] args) throws IOException {
+  static void main() throws IOException {
     new SchemelliHtml();
   }
 }

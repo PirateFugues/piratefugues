@@ -117,7 +117,7 @@ public class Pianoteq {
     return new ProcessBuilder(getExecutable(), "--headless");
   }
 
-  public static void main(String[] args) throws Exception {
+  static void main() throws Exception {
     System.out.println(version());
     new Pianoteq().list_presets().forEach(System.out::println);
     new Pianoteq().manifestPresets();

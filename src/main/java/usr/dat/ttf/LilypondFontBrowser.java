@@ -141,7 +141,7 @@ public class LilypondFontBrowser {
     htmlUtf8.append("</tr>\n");
   }
 
-  public static void main(String[] args) throws Exception {
+  static void main() throws IOException {
     List<LilypondFont> list = NotationFonts.valuesLilypondFont();
     // myList = NotationFonts.valuesSmuflFont();
     try {

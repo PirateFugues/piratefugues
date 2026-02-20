@@ -218,7 +218,7 @@ public class HeaderOverview extends OverviewHtml {
     return "display of score header info";
   }
 
-  public static void main(String[] args) {
+  static void main() {
     quickTest(new HeaderOverview());
   }
 }

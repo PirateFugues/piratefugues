@@ -90,7 +90,7 @@ enum MonoAudit {
     // myScore.mySourceTag = new Tag(Musedata.Selfmade, "some");
   }
 
-  public static void main(String[] args) {
+  static void main() {
     Score myScore = TagIO.read(Tag.findByTitle("sin02"));
     myScore.bpm = SI.PER_MINUTE.quantity(144);
     MonoAudit.of(myScore);

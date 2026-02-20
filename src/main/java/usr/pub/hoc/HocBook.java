@@ -21,7 +21,7 @@ import tpf.dat.TagIO;
  * \change Staff = "s1"
  * \stemDown */
 class HocBook {
-  public static void main(String[] args) {
+  static void main() {
     Musedata myMusedata = Musedatas.of("Schemelli_PianoEdition");
     List<Score> myList = new ArrayList<>();
     Set<String> threeLiner = new HashSet<>(List.of("456", "490", "464", "492" //

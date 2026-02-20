@@ -12,7 +12,7 @@ import tpf.dat.Tag;
 import tpf.dat.TagIO;
 
 public class WtcReadable {
-  public static void main(String[] args) {
+  static void main() {
     Musedata myMusedata = Musedatas.of("User_WtcReadable");
     System.out.println(myMusedata);
     for (Tag tag : myMusedata.getTagList()) {

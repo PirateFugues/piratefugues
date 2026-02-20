@@ -50,7 +50,7 @@ public class SubjointStats {
     }
   }
 
-  public static void main(String[] args) {
+  static void main() {
     Canon myCanon = Canon.load(CanonConstants.BenchmarkBach);
     Conditioner.quickStaticBuild(EnumSet.allOf(KeyMode.class), EnumSet.of(Natur.C), myCanon.musedataSet); // false
     // ---

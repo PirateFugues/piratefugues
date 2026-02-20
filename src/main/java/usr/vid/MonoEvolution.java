@@ -133,7 +133,7 @@ class MonoEvolution {
     return attributes;
   }
 
-  public static void main(String[] args) throws IOException {
+  static void main() throws IOException {
     Tag tag = Tag.findByTitle("sin02");
     MonoEvolution monoEvolution = new MonoEvolution(TagIO.read(tag), TagIO.read(tag));
     Score score = monoEvolution.myDst;

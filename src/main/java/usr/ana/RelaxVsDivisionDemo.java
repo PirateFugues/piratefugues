@@ -14,7 +14,7 @@ import tpf.dat.TagIO;
 
 enum RelaxVsDivisionDemo {
   ;
-  public static void main(String[] args) {
+  static void main() {
     for (Musedata musedata : TpfLocal.INSTANCE.composers.fromString("Bach").getList())
       musedata.getTagStream().forEach(tag -> {
         Score score = TagIO.read(tag);

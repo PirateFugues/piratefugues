@@ -6,7 +6,7 @@ import tpf.dat.Tag;
 import tpf.dat.TagIO;
 
 class ScoreAppend {
-  public static void main(String[] args) {
+  static void main() {
     Score myS1 = TagIO.read(Tag.findByTitle("bwv944_1a"));
     Score myS2 = TagIO.read(Tag.findByTitle("bwv944_1b"));
     myS1.voices.addAll(myS2.voices);

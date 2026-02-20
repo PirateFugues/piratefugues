@@ -46,8 +46,4 @@ class JosquinProject {
         .sorted() //
         .limit(limit);
   }
-  // public static void main(String[] args) {
-  // JosquinProject myJosquinProject = new JosquinProject();
-  // System.out.println(myJosquinProject.myMap);
-  // }
 }

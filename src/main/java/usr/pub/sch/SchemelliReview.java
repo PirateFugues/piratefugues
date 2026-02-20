@@ -16,7 +16,7 @@ import tpf.dat.Tag;
 import tpf.dat.TagIO;
 
 public class SchemelliReview {
-  public static void main(String[] args) {
+  static void main() {
     Musedata musedata = Musedatas.of("User_SchemelliReview");
     LilypondHeader myLilypondHeader = new LilypondHeader(null); // FIXME TPF
     myLilypondHeader.title = musedata.get2ndPart();

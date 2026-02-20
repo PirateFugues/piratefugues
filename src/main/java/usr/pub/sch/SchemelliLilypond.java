@@ -37,7 +37,7 @@ public class SchemelliLilypond {
     }
   }
 
-  public static void main(String[] args) {
+  static void main() {
     SchemelliLilypond mySchemelliLilypond = new SchemelliLilypond();
     new IntRange(439, 508).forEach(mySchemelliLilypond::compile);
   }

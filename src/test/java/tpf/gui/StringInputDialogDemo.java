@@ -3,7 +3,7 @@ package tpf.gui;
 
 enum StringInputDialogDemo {
   ;
-  public static void main(String[] args) {
+  static void main() {
     StringInputDialog stringInputDialog = new StringInputDialog("", false) {
       @Override
       public void textAction(String string) {

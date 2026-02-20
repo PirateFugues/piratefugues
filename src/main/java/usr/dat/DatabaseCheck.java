@@ -94,7 +94,7 @@ class DatabaseCheck extends BaseMusedataVisitor {
         }
   }
 
-  public static void main(String[] args) {
+  static void main() {
     // new DatabaseCheck();
     // Composer.byInitials("JSB").myList.forEach(System.out::println);
     for (Musedata myMusedata : Musedatas.allValues()) {

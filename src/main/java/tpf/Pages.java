@@ -86,7 +86,7 @@ import tpf.dat.TagIO;
       new ResourceLocator(folder.toPath()).trySave(new PagesParam());
   }
 
-  public static void main(String[] args) {
+  static void main() {
     LilypondPngFormat.LAYOUT.indent = "8\\cm";
     {
       Musedata musedata = Musedatas.of("Bach_Cantatas");

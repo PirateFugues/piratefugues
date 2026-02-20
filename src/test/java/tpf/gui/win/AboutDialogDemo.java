@@ -3,7 +3,7 @@ package tpf.gui.win;
 
 enum AboutDialogDemo {
   ;
-  public static void main(String[] args) {
+  static void main() {
     new AboutDialog().setVisible(true);
   }
 }

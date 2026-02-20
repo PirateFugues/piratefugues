@@ -32,7 +32,7 @@ class JosquinCleanup {
     }
   }
 
-  public static void main(String[] args) {
+  static void main() {
     JosquinCleanup myJosquinCleanup = new JosquinCleanup();
     myJosquinCleanup.report();
     // myJosquinCleanup.myJosquinProject.limit = 20;

@@ -3,7 +3,7 @@ package tpf.gui.dat;
 
 enum MultiTagFilterDialogDemo {
   ;
-  public static void main(String[] args) {
+  static void main() {
     MultiTagFilterDialog multiTagFilterDialog = new MultiTagFilterDialog();
     if (multiTagFilterDialog.showBlocking())
       System.out.println("finished with=" + multiTagFilterDialog.getSelectedTags());

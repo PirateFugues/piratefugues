@@ -10,7 +10,7 @@ import tpf.eng.mod.ScoreModel;
 
 enum SequenceMatcherDemo {
   ;
-  public static void main(String[] args) {
+  static void main() {
     Canon canon = new Canon("BenchmarkBach");
     System.out.println(canon.musedataSet);
     ScoreModel scoreModel = new ScoreModel(new Manager(), new Score(), Collections.emptySet());

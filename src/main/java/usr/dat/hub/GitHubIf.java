@@ -30,7 +30,7 @@ public class GitHubIf {
     }
   }
 
-  public static void main(String[] args) {
+  static void main() {
     new GitHubIf();
     System.out.println("done.");
   }

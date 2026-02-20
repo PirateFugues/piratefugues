@@ -13,7 +13,7 @@ import tpf.dat.TagIO;
 /** Careful! this renames files/folders */
 /* package */ enum Stage2Repair {
   ;
-  public static void main(String[] args) {
+  static void main() {
     Composer composer = TpfLocal.INSTANCE.composers.fromString("Haendel");
     for (Musedata musedata : composer.getList()) {
       System.out.println(musedata);

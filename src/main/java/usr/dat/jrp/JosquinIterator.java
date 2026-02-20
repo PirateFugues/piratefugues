@@ -66,7 +66,7 @@ public class JosquinIterator {
       System.out.println(myString);
   }
 
-  public static void main(String[] args) {
+  static void main() {
     showMissing();
   }
 }

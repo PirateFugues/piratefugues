@@ -27,7 +27,7 @@ public class HauptwerkHtml {
     System.out.println("");
   }
 
-  public static void main(String[] args) {
+  static void main() {
     // new HauptwerkHtml("St Stephen's Penrith");
     // new HauptwerkHtml("Brut Leuchten");
     new HauptwerkHtml("Monaster");

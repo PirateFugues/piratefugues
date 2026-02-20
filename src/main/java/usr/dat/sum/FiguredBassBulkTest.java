@@ -8,7 +8,7 @@ import tpf.dat.TagIO;
 import tpf.dat.can.Canon;
 
 class FiguredBassBulkTest {
-  public static void main(String[] args) {
+  static void main() {
     Canon myCanon = Canon.load("FormatStage2");
     // myCanon = Canon.load("FormatMusedata");
     // System.out.println(myCanon);

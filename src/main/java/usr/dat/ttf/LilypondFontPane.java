@@ -232,7 +232,7 @@ class LilypondFontPane<T extends NotationFont> {
         .collect(Collectors.toList());
   }
 
-  public static void main(String[] args) throws Exception {
+  static void main() {
     List<LilypondFont> myList = NotationFonts.valuesLilypondFont();
     try {
       myList.add(new LilypondFont(new File(LocalStatic.getBranch("notation-lilypond"), "incomplete/Gonville-20.all")));

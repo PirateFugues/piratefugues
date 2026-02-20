@@ -43,7 +43,7 @@ class Dilbert {
     }
   }
 
-  public static void main(String[] args) {
+  static void main() {
     // for (int index : new IntRange(10))
     // new Dilbert("dilbert" + index);
     for (char myChar : new char[] { 'a', 'b', 'c', 'd', 'e' })

@@ -61,7 +61,7 @@ class MetaDump extends Overview {
     GlobalSwitch.open(htmlUtf8.file());
   }
 
-  public static void main(String[] args) {
+  static void main() {
     Overview overview = new MetaDump();
     overview.setOpenWhenDone();
     // ---

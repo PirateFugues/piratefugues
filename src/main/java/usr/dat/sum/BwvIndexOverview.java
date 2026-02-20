@@ -142,7 +142,7 @@ public class BwvIndexOverview extends OverviewHtml {
     return "lists available scores sorted by bwv index, highlights missing";
   }
 
-  public static void main(String[] args) {
+  static void main() {
     CanonBuilder.manifestAll();
     OverviewHtml myOverviewHtml = new BwvIndexOverview();
     myOverviewHtml.setOpenWhenDone();

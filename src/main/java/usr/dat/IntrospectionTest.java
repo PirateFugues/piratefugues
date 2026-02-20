@@ -12,7 +12,7 @@ import ch.alpine.sonata.ScoreEntry;
 class IntrospectionTest {
   double asdf = 2.3;
 
-  public static void main(String[] args) throws Exception {
+  static void main() throws IllegalArgumentException, IllegalAccessException {
     IntrospectionTest myIntroTest = new IntrospectionTest();
     myIntroTest.asdf = 1.23;
     for (Field myField : IntrospectionTest.class.getDeclaredFields()) {

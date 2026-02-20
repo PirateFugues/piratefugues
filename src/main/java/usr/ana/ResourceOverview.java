@@ -113,7 +113,7 @@ public class ResourceOverview extends OverviewHtml {
         List.of(myOverviewHtml, new MusedataProgressBar()));
   }
 
-  public static void main(String[] args) {
+  static void main() {
     // quickTest(new ResourceOverview());
     exportJans();
   }

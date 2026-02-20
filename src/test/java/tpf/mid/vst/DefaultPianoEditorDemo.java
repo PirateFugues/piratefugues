@@ -3,7 +3,7 @@ package tpf.mid.vst;
 
 enum DefaultPianoEditorDemo {
   ;
-  public static void main(String[] args) {
+  static void main() {
     // MidiLocal.getInstance().configure();
     VirtualStudioEditor.showNonBlocking(VirtualStudios.getDefault());
   }

@@ -59,7 +59,7 @@ class ScaleCoverage implements Serializable {
     return myScaleEmitter.getScale();
   }
 
-  public static void main(String[] args) {
+  static void main() {
     Musedatas.of("Bach_WellTemperedClavier1").getTagStream().forEach(tag -> {
       Score score = TagIO.read(tag);
       System.out.println(score.keySignature + " --- " + tag);

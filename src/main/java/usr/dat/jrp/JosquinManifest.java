@@ -60,7 +60,7 @@ class JosquinManifest {
     ++writeCount;
   }
 
-  public static void main(String[] args) {
+  static void main() {
     JosquinManifest myJosquinManifest = new JosquinManifest();
     myJosquinManifest.clearRenaissance();
     // myJosquinManifest.myJosquinProject.limit = 50;

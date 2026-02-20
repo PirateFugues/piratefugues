@@ -121,7 +121,7 @@ class SchemelliSongsIndex {
     }
   }
 
-  public static void main(String[] args) {
+  static void main() {
     SchemelliSongsIndex mySchemellisSongsIndex = new SchemelliSongsIndex();
     for (int index : new IntRange(475, 508))
       mySchemellisSongsIndex.compareNo(index);

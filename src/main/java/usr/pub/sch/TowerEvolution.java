@@ -260,7 +260,7 @@ class TowerEvolution {
     scoreModel.destroy();
   }
 
-  public static void main(String[] args) {
+  static void main() {
     Tag tag = Tag.findByTitle("sch0468");
     TowerEvolution myTowerEvolution = new TowerEvolution(tag);
     myTowerEvolution.init();

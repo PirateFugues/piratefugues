@@ -7,7 +7,7 @@ import tpf.prj.mat.MatchDialog;
 import tpf.prj.mat.MatchList;
 
 public class MatchDialogTest {
-  public static void main(String[] args) {
+  static void main() {
     Musedata myMusedata = Musedatas.of("Bach_WellTemperedClavier1");
     MatchDialog.browse(MatchList.fromTagPredicate(tag -> tag.musedata.equals(myMusedata)));
   }

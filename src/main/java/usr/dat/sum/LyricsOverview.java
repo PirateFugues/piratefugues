@@ -45,7 +45,7 @@ public class LyricsOverview extends CommonOverviewHtml {
     return ComponentFactory.getIcon("icon.abc.gif");
   }
 
-  public static void main(String[] args) {
+  static void main() {
     // quickTest(new LyricsOverview());
     OverviewHtml myOverviewHtml = new LyricsOverview();
     myOverviewHtml.setOpenWhenDone();

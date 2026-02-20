@@ -18,7 +18,7 @@ public class DialogTest {
     }
   }
 
-  public static void main(String[] args) {
+  static void main() {
     LookAndFeels.autoDetect();
     new AboutDialog().setVisible(true);
   }

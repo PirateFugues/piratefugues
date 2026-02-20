@@ -5,7 +5,7 @@ import java.io.File;
 
 enum ImportDialogDemo {
   ;
-  public static void main(String[] args) {
+  static void main() {
     new ImportDialog() {
       @Override
       protected void openFileAction(File file) {

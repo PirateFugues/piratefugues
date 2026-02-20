@@ -91,7 +91,7 @@ class IndexCheck {
       }
   }
 
-  public static void main(String[] args) {
+  static void main() {
     IndexCheck myIndexCheck = new IndexCheck();
     myIndexCheck.printCollisions();
     myIndexCheck.printMissingBWV();

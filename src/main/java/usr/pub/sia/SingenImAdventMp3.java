@@ -45,7 +45,7 @@ enum SingenImAdventMp3 {
     System.out.println("</tr>");
   }
 
-  public static void main(String[] args) {
+  static void main() {
     Musedata myMusedata = Musedatas.of("Misc_SingenImAdvent3");
     myMusedata.getTagStream().forEach(SingenImAdventMp3::mp3Copy);
     myMusedata.getTagStream().forEach(SingenImAdventMp3::trDump);

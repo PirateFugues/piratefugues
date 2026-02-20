@@ -189,7 +189,7 @@ class TangentsEvolution {
     return null;
   }
 
-  public static void main(String[] args) {
+  static void main() {
     Tag tag = Tag.findByTitle("choral262j");
     KeyMode keyMode = KeyMode.IONIAN;
     // ---

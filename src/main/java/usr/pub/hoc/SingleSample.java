@@ -12,7 +12,7 @@ import tpf.dat.Tag;
 import tpf.dat.TagIO;
 
 class SingleSample {
-  public static void main(String[] args) {
+  static void main() {
     Musedata myMusedata = Musedatas.of("Hakenberg_SchemelliReview");
     Tag tag = Tag.from(myMusedata, "sch0450");
     Score score = TagIO.read(tag);

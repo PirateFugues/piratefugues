@@ -78,7 +78,7 @@ class JosquinDownload {
     }
   }
 
-  public static void main(String[] args) {
+  static void main() {
     JosquinDownload josquinDownload = new JosquinDownload();
     josquinDownload.setTargetNoEdit();
     JosquinIterator.browseAll(josquinDownload::tryDownload);

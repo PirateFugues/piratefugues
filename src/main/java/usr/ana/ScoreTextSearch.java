@@ -30,7 +30,7 @@ class ScoreTextSearch {
     }
   };
 
-  public static void main(String[] args) {
+  static void main() {
     ScoreTextSearch myScoreSearch = new ScoreTextSearch("kripp");
     MusedataIterator.over(Musedatas.allValues(), List.of(new MusedataProgressBar(), myScoreSearch.myMusedataVisitor));
   }

@@ -111,7 +111,7 @@ class ThemeBook extends Overview {
     }
   }
 
-  public static void main(String[] args) throws Exception {
+  static void main() throws Exception {
     Collection<Musedata> myCollection = Canon.load(CanonConstants.Fugues).musedataSet;
     // Musedata.valuesOf(new String[] { //
     // // ---

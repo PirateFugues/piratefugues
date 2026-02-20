@@ -72,7 +72,7 @@ class ThemeOverview extends OverviewHtml {
     }
   }
 
-  public static void main(String[] args) {
+  static void main() {
     quickTest(new ThemeOverview());
   }
 }

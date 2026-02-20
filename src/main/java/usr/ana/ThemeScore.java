@@ -52,7 +52,7 @@ class ThemeScore {
     // (new File("put/lilypond", myScore.mySourceTag.myString + ".ly"), myScore);
   }
 
-  public static void main(String[] args) {
+  static void main() {
     Score score = TagIO.read(Tag.findByTitle("wtc108"));
     // System.out.println("ok "+myScore);
     new ThemeScore(score, List.of(0, 2, 5));

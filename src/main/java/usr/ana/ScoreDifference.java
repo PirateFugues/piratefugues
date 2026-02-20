@@ -33,7 +33,7 @@ class ScoreDifference {
       }
   }
 
-  public static void main(String[] args) {
+  static void main() {
     Score myScoreA = TagIO.read(Tag.findByTitle("men35_1a"));
     Score myScoreB = ScoreIO.read(new File("men35_1a_mmedit.mxl").toPath());
     new ScoreDifference(myScoreA, myScoreB);

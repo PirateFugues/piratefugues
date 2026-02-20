@@ -21,7 +21,7 @@ enum LaunchSingleton {
     HcSvntDracones.launchSingleton(tag); // bwv0639press bwv0988_05shake men35_2a bwv0604 bwv606 mm_PF_01 prc39_3 sia229 bwv0874_2
   }
 
-  public static void main(String[] args) throws Exception {
+  static void main() throws IOException {
     fireUp();
   }
 }

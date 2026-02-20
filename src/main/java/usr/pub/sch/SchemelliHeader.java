@@ -71,7 +71,7 @@ class SchemelliHeader {
     return myBufferedImage;
   }
 
-  public static void main(String[] args) {
+  static void main() {
     SchemelliHeader mySchemelliHeader = new SchemelliHeader();
     // mySchemelliHeader.produce("Test me! This is Sparta.");
     try {

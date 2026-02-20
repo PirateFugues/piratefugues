@@ -88,7 +88,7 @@ public class BwvIndex {
       }
   }
 
-  public static void main(String[] args) {
+  static void main() {
     // listOutOfBounds();
     copyDirStruct();
   }

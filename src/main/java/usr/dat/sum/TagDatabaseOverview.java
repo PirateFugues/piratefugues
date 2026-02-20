@@ -90,7 +90,7 @@ public class TagDatabaseOverview extends OverviewHtml {
         List.of(overview, new MusedataProgressBar()));
   }
 
-  public static void main(String[] args) {
+  static void main() {
     // quickTest(new TagDatabaseOverview());
     listAll();
   }

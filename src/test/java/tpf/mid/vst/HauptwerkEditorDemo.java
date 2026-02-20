@@ -3,7 +3,7 @@ package tpf.mid.vst;
 
 enum HauptwerkEditorDemo {
   ;
-  public static void main(String[] args) {
+  static void main() {
     String string = "Forcalquier";
     // myString = "Velesovo";
     // myString = "Litomysl";
