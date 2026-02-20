@@ -1,3 +1,4 @@
+// code by jph
 package tpf.cfg;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
