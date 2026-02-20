@@ -12,7 +12,7 @@ import ch.alpine.sonata.utl.MidiDevSelection;
 
 @ReflectionMarker
 public class GlobalPtr {
-  public static final GlobalPtr GLOBAL = LocalStatic.INSTANCE.resourceLocator().tryLoad(new GlobalPtr());
+  public static final GlobalPtr GLOBAL = LocalStatic.resourceLocator().tryLoad(new GlobalPtr());
   // ---
   public final ScoreDirectory database = new ScoreDirectory();
   public final ScoreDirectory scores = new ScoreDirectory();
