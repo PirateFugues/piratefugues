@@ -2,10 +2,12 @@ package tpf.dat;
 
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
+import java.util.Objects;
 import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.sonata.scr.Score;
 import ch.alpine.tensor.ext.HomeDirectory;
 import ch.alpine.tensor.ext.UserName;
 import tpf.cfg.GlobalPtr;
@@ -17,7 +19,9 @@ class MusedataIteratorTest {
     MusedataVisitor musedataVisitor = new MusedataVisitor() {
       @Override
       public void visit(Tag tag) {
-        IO.println(tag);
+        Score score = TagIO.read(tag);
+        if (Objects.isNull(score))
+          System.err.println(tag);
       }
 
       @Override
