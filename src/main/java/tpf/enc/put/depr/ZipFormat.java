@@ -40,7 +40,7 @@ public class ZipFormat implements ExportScoreFormat, //
   @Override
   public void put(final Path file, Score score, Object object) throws Exception {
     final PathName filename = PathName.of(file);
-    Path directory = filename.asDirectory();
+    Path directory = filename.withExtension("");
     System.out.println("delete files in " + directory);
     DeleteDirectoryWrap.of(directory, 1, max_count);
     directory.toFile().mkdirs();
