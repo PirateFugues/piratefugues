@@ -18,7 +18,7 @@ class EncodingTest {
   void testLower(Encoding encoding) {
     assertTrue(encoding.extensions().stream().allMatch(s -> s.equals(s.toLowerCase())));
   }
-  
+
   @Test
   void testIcons() {
     for (Encoding encoding : Encoding.values()) {
