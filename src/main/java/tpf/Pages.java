@@ -21,7 +21,7 @@ import tpf.dat.Musedatas;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;
 
-/* package */ enum Pages {
+enum Pages {
   ;
   private static Path folder(Tag tag) {
     return HomeDirectory.Database.resolve("Sinfonietta", "pages", tag.toString());

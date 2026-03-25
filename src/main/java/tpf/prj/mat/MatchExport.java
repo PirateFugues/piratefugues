@@ -5,7 +5,7 @@ import javax.swing.JOptionPane;
 
 import ch.alpine.bridge.lang.FriendlyFormat;
 
-/* package */ enum MatchExport {
+enum MatchExport {
   ;
   static void of(MatchList matchList) {
     String myTitle = matchList.getTitle();

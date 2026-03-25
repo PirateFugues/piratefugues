@@ -11,7 +11,7 @@ import tpf.dat.Tag;
 import tpf.dat.TagIO;
 
 /** Careful! this renames files/folders */
-/* package */ enum Stage2Repair {
+enum Stage2Repair {
   ;
   static void main() {
     Composer composer = TpfLocal.INSTANCE.composers.fromString("Haendel");
