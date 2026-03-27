@@ -72,7 +72,6 @@ class TangentsEvolution {
     // myDst.clearRepertoire();
     // ---
     System.out.println("framerate = " + mySrc.seconds(1).reciprocal());
-    // System.exit(0);
   }
 
   public void compile() {
