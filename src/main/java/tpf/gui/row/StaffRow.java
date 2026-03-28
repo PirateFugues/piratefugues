@@ -23,7 +23,7 @@ import ch.alpine.sonata.scr.Score;
 import sys.mat.IntRange;
 import tpf.cfg.GlobalSwitch;
 import tpf.eng.mod.VoiceModel;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.ComponentFactory;
 import tpf.gui.eng.ModernRender;
 import tpf.gui.eng.RenderAttributes;
@@ -183,7 +183,7 @@ public abstract class StaffRow extends TickedRow {
     int ivory = scoreModel.myScore.keySignature.dodecatonicScale().getIvory(pitch).ivory();
     Point myPoint = getPoint(ticks, ivory);
     Polygon myPolygon = ModernRender.getHeadPolygon(ivory_unit, myPoint.x, myPoint.y);
-    myGraphics.setColor(Colors.alpha064(Color.WHITE));
+    myGraphics.setColor(ColorUtil.alpha064(Color.WHITE));
     myGraphics.fillPolygon(myPolygon);
     renderLedgerLines(myGraphics, getStaffClef(), ticks, ivory); // TODO use AbstractRender.drawLedgerLines...
     myGraphics.setColor(Color.darkGray);

@@ -21,7 +21,7 @@ import ch.alpine.sonata.utl.Normalization;
 import sys.mat.IntRange;
 import tpf.cfg.TpfLocal;
 import tpf.eng.mod.VoiceModel;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.mid.vst.MidiCompiler;
 
 public class IvoryMacroRow extends TickedRow {
@@ -68,12 +68,12 @@ public class IvoryMacroRow extends TickedRow {
       int pix = beg * ticks_unit;
       IntRange intRange = torrent.getIvoryRange();
       Color color = scoreModel.displayConfiguration.getColor(attributes, .8, 1, 1);
-      graphics.setColor(Colors.withAlpha(color, 48));
+      graphics.setColor(ColorUtil.withAlpha(color, 48));
       if (attributes.isAppended())
         graphics.fill3DRect(pix, pitch_zero - upper * pitch_unit, len * ticks_unit, span * pitch_unit + 1, true);
       else
         graphics.fillRect(pix, pitch_zero - upper * pitch_unit, len * ticks_unit, span * pitch_unit + 1);
-      graphics.setColor(Colors.alpha064(color));
+      graphics.setColor(ColorUtil.alpha064(color));
       if (attributes.isAppended())
         graphics.fill3DRect(pix, pitch_zero - intRange.max() * pitch_unit - 1, //
             len * ticks_unit, intRange.getWidth() * pitch_unit + 2, true); // pitch_zero_transpose

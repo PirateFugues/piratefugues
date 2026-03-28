@@ -13,7 +13,7 @@ import tpf.dat.BaseMusedataVisitor;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataVisitor;
 import tpf.dat.Tag;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 
 public class PirateBar {
   public final JPanel jPanel = new JPanel(new GridLayout(2, 1));
@@ -21,7 +21,7 @@ public class PirateBar {
   JProgressBar jProgressBar = new JProgressBar();
 
   public PirateBar() {
-    jLabel.setForeground(Colors.GLOBAL.PROGRESS_BAR);
+    jLabel.setForeground(ColorUtil.GLOBAL.PROGRESS_BAR);
     jPanel.add(jLabel);
     // ---
     jProgressBar.setOpaque(false);

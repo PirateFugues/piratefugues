@@ -12,7 +12,7 @@ import ch.alpine.sonata.Note;
 import ch.alpine.sonata.Ornament;
 import ch.alpine.sonata.Stem;
 import ch.alpine.sonata.Tone;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 
 public final class RenderAttributes {
   public int zoom;
@@ -50,8 +50,8 @@ public final class RenderAttributes {
   public Color[] getColors() {
     return new Color[] { //
         // ---
-        Colors.withAlpha(color, 192), //
-        Colors.withAlpha(colorDarker, 160) };
+        ColorUtil.withAlpha(color, 192), //
+        ColorUtil.withAlpha(colorDarker, 160) };
   }
 
   public Point2D getNoteCenter(int ticks, Note note) {

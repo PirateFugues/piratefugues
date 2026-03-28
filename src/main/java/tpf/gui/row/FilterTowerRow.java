@@ -19,7 +19,7 @@ import ch.alpine.sonata.PitchRange;
 import ch.alpine.sonata.ScoreEntry;
 import sys.mat.IntRange;
 import tpf.eng.mod.VoiceModel;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.col.ShapeObject;
 import tpf.gui.col.ShapeType;
 import tpf.syn.Tower;
@@ -84,13 +84,13 @@ public class FilterTowerRow extends TowerRow { // for manual click to fix pitch
                   Rectangle rectangle = new Rectangle(ticks * ticks_unit, pointMin.y, ticks_unit, height);
                   graphics.setPaint(new GradientPaint( //
                       rectangle.x, rectangle.y, color, //
-                      rectangle.x, rectangle.y + rectangle.height, Colors.withAlpha(color, 16)));
+                      rectangle.x, rectangle.y + rectangle.height, ColorUtil.withAlpha(color, 16)));
                   graphics.fill(rectangle);
                 }
                 {
                   Rectangle rectangle = new Rectangle(ticks * ticks_unit, pointMax.y - height, ticks_unit, height);
                   graphics.setPaint(new GradientPaint( //
-                      rectangle.x, rectangle.y, Colors.withAlpha(color, 16), //
+                      rectangle.x, rectangle.y, ColorUtil.withAlpha(color, 16), //
                       rectangle.x, rectangle.y + rectangle.height, color));
                   graphics.fill(rectangle);
                 }

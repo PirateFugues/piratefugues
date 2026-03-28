@@ -15,7 +15,7 @@ import java.util.Map.Entry;
 import ch.alpine.sonata.Ivory;
 import ch.alpine.sonata.Link;
 import ch.alpine.sonata.Relation;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.key.Taste;
 import tpf.mid.gui.PcPitcher;
 
@@ -33,7 +33,7 @@ public class KeyboardRow extends TastaturRow {
     // PerformanceNode.push("renderKeyb");
     renderTastatur(graphics, jComponent_getSize());
     // ---
-    graphics.setColor(Colors.alpha128(Color.blue));
+    graphics.setColor(ColorUtil.alpha128(Color.blue));
     for (Relation relation : keyboardModel.joint) {
       Taste deTaste = null;
       Taste adTaste = null;

@@ -30,7 +30,7 @@ import sys.mat.IntRange;
 import tpf.cfg.TpfLocal;
 import tpf.eng.mod.ScoreClipboard;
 import tpf.eng.mod.VoiceModel;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.DynamicMenu;
 import tpf.gui.OrnamentMenu;
 import tpf.gui.StringInput;
@@ -167,7 +167,7 @@ public abstract class TorrentRow extends MultiVoiceRow {
       }
     // ---
     if (mouseNote != null) {
-      graphics.setColor(Colors.alpha128(Color.BLACK));
+      graphics.setColor(ColorUtil.alpha128(Color.BLACK));
       Point point = getPoint(mouseNote.mouse_ticks, mouseNote.note.tone().ivory().ivory());
       Polygon polygon = ModernRender.getHeadPolygon(ivory_unit, point.x, point.y);
       graphics.drawPolygon(polygon);

@@ -14,7 +14,7 @@ import ch.alpine.sonata.ScoreEntry;
 import sys.mat.IntRange;
 import sys.mat.OrderedTuple;
 import tpf.eng.mod.VoiceModel;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.col.ShapeType;
 import tpf.syn.InlayBuffer;
 
@@ -42,7 +42,7 @@ public abstract class StaffHeaderRow extends TickedRow {
     final int height = jComponent_getSize().height;
     // ---
     if (scoreModel.towerModel.myTowerMap.isEmpty()) {
-      graphics.setColor(Colors.GLOBAL.emptyColor);
+      graphics.setColor(ColorUtil.GLOBAL.emptyColor);
       int pix = ticks_unit * voiceModel.cursor_ticks + ticks_unit / 2;
       graphics.drawRect(pix - 1, 0, 2, height - 1);
     }
@@ -71,7 +71,7 @@ public abstract class StaffHeaderRow extends TickedRow {
     int value = inlayBuffer.upperBoundSize();
     Shape shape = new Rectangle(pix, 0, ticks_unit, height);
     addShape(ShapeType.INLAY_SIZE, inlayBuffer, new ScoreEntry(ticks, voiceModel.getIndex()), shape);
-    graphics.setPaint(new GradientPaint(pix, 0, Colors.alpha064(Color.gray), pix + ticks_unit, height, Colors.alpha064(Color.WHITE)));
+    graphics.setPaint(new GradientPaint(pix, 0, ColorUtil.alpha064(Color.gray), pix + ticks_unit, height, ColorUtil.alpha064(Color.WHITE)));
     graphics.fill(shape);
     graphics.setColor(color);
     String string = "" + value;

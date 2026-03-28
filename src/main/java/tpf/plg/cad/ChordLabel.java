@@ -30,7 +30,7 @@ import sys.mat.IntRange;
 import tpf.HcSvntDracones;
 import tpf.cfg.TpfLocal;
 import tpf.eng.mod.ScoreModel;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.ComponentFactory;
 import tpf.mid.vst.VirtualStudio;
 
@@ -47,11 +47,11 @@ class ChordLabel implements LazyMouseListener {
       Dimension dimension = jComponent.getSize();
       // ---
       if (isSelected()) {
-        graphics.setColor(Colors.alpha128(Colors.GLOBAL.SELECTION));
+        graphics.setColor(ColorUtil.alpha128(ColorUtil.GLOBAL.SELECTION));
         graphics.fill3DRect(0, 0, dimension.width - 2, dimension.height, true);
       } else //
       if (inSelection()) {
-        graphics.setColor(Colors.alpha128(Color.green));
+        graphics.setColor(ColorUtil.alpha128(Color.green));
         graphics.fillRect(0, 0, dimension.width - 1, dimension.height);
       }
       // ---
@@ -74,7 +74,7 @@ class ChordLabel implements LazyMouseListener {
         if (triad.equals(scoreModel.cadenceModel.myEnd))
           graphics.drawImage(image_end, dimension.width - 16, (dimension.height - 16) / 2, jComponent);
         // ---
-        graphics.setColor(Colors.alpha064(Color.WHITE));
+        graphics.setColor(ColorUtil.alpha064(Color.WHITE));
         graphics.drawLine(0, dimension.height - 1, dimension.width, dimension.height - 1);
       }
     }

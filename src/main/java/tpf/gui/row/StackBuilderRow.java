@@ -15,7 +15,7 @@ import java.util.TreeSet;
 import sys.gui.MouseUtil;
 import sys.mat.IntRange;
 import tpf.eng.sub.StackSubscriber;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.syn.Tower;
 import tpf.syn.bld.StackBuilder;
 import tpf.syn.bld.TowerBuilder;
@@ -62,7 +62,7 @@ public class StackBuilderRow extends BuilderRow implements StackSubscriber {
         int count = 0;
         for (Tower tower : stackBuilder) {
           int len = tower.getTotalTicks();
-          graphics.setColor(Colors.alpha064(Colors.GLOBAL.insertedHint));
+          graphics.setColor(ColorUtil.alpha064(ColorUtil.GLOBAL.insertedHint));
           int piw = (len - adv) * ticks_unit;
           graphics.fill3DRect((beg + adv) * ticks_unit, 0, piw, height, true);
           adv = len;
@@ -72,10 +72,10 @@ public class StackBuilderRow extends BuilderRow implements StackSubscriber {
         int pix = (beg + adv) * ticks_unit;
         if (stackBuilder.canStepForward())
           graphics.setPaint(
-              new GradientPaint(pix, 0, Colors.alpha064(Colors.GLOBAL.insertedHint), pix + ticks_unit, 0, Colors.withAlpha(Colors.GLOBAL.insertedHint, 0)));
+              new GradientPaint(pix, 0, ColorUtil.alpha064(ColorUtil.GLOBAL.insertedHint), pix + ticks_unit, 0, ColorUtil.withAlpha(ColorUtil.GLOBAL.insertedHint, 0)));
         else
           graphics
-              .setPaint(new GradientPaint(pix, 0, Colors.alpha064(Colors.GLOBAL.failHint), pix + ticks_unit, 0, Colors.withAlpha(Colors.GLOBAL.failHint, 0)));
+              .setPaint(new GradientPaint(pix, 0, ColorUtil.alpha064(ColorUtil.GLOBAL.failHint), pix + ticks_unit, 0, ColorUtil.withAlpha(ColorUtil.GLOBAL.failHint, 0)));
         graphics.fillRect(pix, 0, ticks_unit, height);
         // ---
         String string = towerPeek.getFilterSize() + " (" + count + ") " + towerPeek.process;
@@ -83,7 +83,7 @@ public class StackBuilderRow extends BuilderRow implements StackSubscriber {
         graphics.drawString(string, (beg + adv) * ticks_unit, height - 2);
       }
       // ---
-      graphics.setColor(Colors.GLOBAL.insertedHint.darker());
+      graphics.setColor(ColorUtil.GLOBAL.insertedHint.darker());
       for (Tower tower : scoreModel.towerModel.myTowerMap.values())
         for (int c0 : IntRange.positive(tower.getTotalTicks()))
           if (0 < tower.jointCount[c0]) {
@@ -94,7 +94,7 @@ public class StackBuilderRow extends BuilderRow implements StackSubscriber {
     } else {
       int pin = towerEventCopy.ticksRange.min() * ticks_unit;
       int pix = towerEventCopy.ticksRange.max() * ticks_unit;
-      graphics.setColor(Colors.GLOBAL.stackShading);
+      graphics.setColor(ColorUtil.GLOBAL.stackShading);
       graphics.fill3DRect(pin, 0, pix - pin, height, true);
       graphics.setColor(Color.BLACK);
       graphics.setFont(new Font(Font.DIALOG, Font.PLAIN, 12));
@@ -107,7 +107,7 @@ public class StackBuilderRow extends BuilderRow implements StackSubscriber {
       int pix = towerInstruction.limit_ticks * ticks_unit;
       int piy = 5;
       int width = ticks_unit / 6;
-      graphics.setColor(Colors.alpha128(Color.BLACK));
+      graphics.setColor(ColorUtil.alpha128(Color.BLACK));
       Polygon polygon = new Polygon();
       polygon.addPoint(0, piy + 0);
       polygon.addPoint(-width, piy + width);
@@ -120,7 +120,7 @@ public class StackBuilderRow extends BuilderRow implements StackSubscriber {
     }
     if (towerEventCopy == null) { // this used to be different but now it's ok
       // BEGIN: draw mustSet as durations
-      graphics.setColor(Colors.withAlpha(Color.lightGray, 192));
+      graphics.setColor(ColorUtil.withAlpha(Color.lightGray, 192));
       NavigableSet<Integer> navigableSet = towerInstruction.mustSet();
       if (!navigableSet.isEmpty()) {
         IntRange ticksRange = abstractPlugin.getTicksRange(navigableSet);

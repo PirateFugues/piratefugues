@@ -7,7 +7,7 @@ import java.awt.Font;
 import javax.swing.JTextArea;
 
 import tpf.eng.mod.ScoreModel;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.row.AbstractRow;
 import tpf.prj.bas.Conditioner;
 import tpf.prj.bas.ConditionerReport;
@@ -17,7 +17,7 @@ class StatisticsRow extends AbstractRow {
 
   StatisticsRow(ScoreModel scoreModel) {
     this.scoreModel = scoreModel;
-    jTextArea.setForeground(Colors.GLOBAL.SELECTION.darker());
+    jTextArea.setForeground(ColorUtil.GLOBAL.SELECTION.darker());
     jTextArea.setSelectionColor(MusedataRow.selectionRectColor);
     jTextArea.setEditable(false);
     jTextArea.setLineWrap(true);

@@ -52,7 +52,7 @@ import tpf.eng.mod.AdvAudioModel;
 import tpf.eng.mod.VoiceModel;
 import tpf.gui.BridgesRender;
 import tpf.gui.ClefMenu;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.ComponentFactory;
 import tpf.gui.StemIcon;
 import tpf.gui.col.ShapeType;
@@ -66,7 +66,7 @@ import tpf.prj.bas.Conditioner;
 
 // FIXME TPF when clicking ornament over free space -> note might be inserted!
 public abstract class MultiVoiceRow extends StaffRow {
-  static final Color tangentsColor = Colors.GLOBAL.GOLD;
+  static final Color tangentsColor = ColorUtil.GLOBAL.GOLD;
   // ---
   protected List<VoiceModel> voiceModelList = new ArrayList<>();
 
@@ -400,7 +400,7 @@ public abstract class MultiVoiceRow extends StaffRow {
       if (scoreModel.conditionMap.containsKey(Condition.Stalemate)) {
         StalemateProjection myStalemateProjection = (StalemateProjection) scoreModel.conditionMap.get(Condition.Stalemate);
         IntRange myTicksRange = abstractPlugin.getTicksRange((NavigableSet<Integer>) myVoice.navigableMap.keySet());
-        myGraphics.setColor(Colors.withAlpha(Color.RED, 96));
+        myGraphics.setColor(ColorUtil.withAlpha(Color.RED, 96));
         for (int ticks : myTicksRange) {
           ScoreEntry myScoreEntry = new ScoreEntry(ticks, voice);
           if (myStalemateProjection.navigableMap.containsKey(myScoreEntry)) {
@@ -430,7 +430,7 @@ public abstract class MultiVoiceRow extends StaffRow {
     int quarter = scoreModel.myScore.quarter;
     Paint paint = new GradientPaint( //
         new Point2D.Float(ticks * ticks_unit, 0), color, // Colors.alpha064(tangentsColor)
-        new Point2D.Float((ticks + ticks_width) * ticks_unit, 0), Colors.withAlpha(tangentsColor, 0));
+        new Point2D.Float((ticks + ticks_width) * ticks_unit, 0), ColorUtil.withAlpha(tangentsColor, 0));
     graphics.setPaint(paint);
     Set<ScoreEntry> myBlock = new HashSet<>();
     NavigableSet<Integer> navigableSet = new TreeSet<>();

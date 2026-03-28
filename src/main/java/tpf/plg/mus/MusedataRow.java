@@ -20,7 +20,7 @@ import tpf.cfg.TpfLocal;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;
 import tpf.eng.mod.TagModel;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.ComponentFactory;
 import tpf.gui.row.AbstractRow;
 import tpf.prj.bas.Conditioner;
@@ -87,8 +87,8 @@ class MusedataRow extends AbstractRow {
     Dimension dimension = jComponent_getSize();
     if (myInteger != null) {
       int width = myInteger * dimension.width / count;
-      graphics.setPaint(new GradientPaint(width - dimension.width / 3, 0, Colors.withAlpha(progressColor, 0), //
-          width, 0, Colors.withAlpha(progressColor, 32 + 16)));
+      graphics.setPaint(new GradientPaint(width - dimension.width / 3, 0, ColorUtil.withAlpha(progressColor, 0), //
+          width, 0, ColorUtil.withAlpha(progressColor, 32 + 16)));
       graphics.fillRect(0, 0, width, dimension.height);
     }
     final boolean isSelected = scoreModel.musedataSet.contains(musedata);
@@ -117,7 +117,7 @@ class MusedataRow extends AbstractRow {
       final String string = musedata.get2ndPart();
       int name = fontMetrics.stringWidth(string);
       // myGraphics.setColor(myBoolean ? Colors.selection : opusColor);
-      graphics.setColor(isLoaded ? Colors.withAlpha(Color.blue, 192) : isSelected ? opusColorSelected : opusColor);
+      graphics.setColor(isLoaded ? ColorUtil.withAlpha(Color.blue, 192) : isSelected ? opusColorSelected : opusColor);
       graphics.drawString(string, 2 + 16 + head, baseline);
       // ---
       myNumber = "" + count;

@@ -29,7 +29,7 @@ import ch.alpine.sonata.Tone;
 import ch.alpine.sonata.utl.FiguredTones;
 import sys.mat.IntRange;
 import tpf.eng.mod.VoiceModel;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.col.ShapeObject;
 import tpf.gui.col.ShapeType;
 import tpf.gui.row.TickedRow;
@@ -95,7 +95,7 @@ public class FiguredBassRow extends TickedRow {
       FiguredBass figuredBass = entry.getValue();
       if (figuredBass.isDefault()) {
         // TODO TPF breaks paradigm
-        graphics.setColor(Colors.alpha064(Color.yellow));
+        graphics.setColor(ColorUtil.alpha064(Color.yellow));
         graphics.fillRect(pix, 0, ticks_unit - 1, height);
       }
       graphics.setColor(scoreModel.displayConfiguration.getColor(new Attributes(), .9, 1, 1));

@@ -31,7 +31,7 @@ import sys.mat.IntRange;
 import tpf.dat.BaseMusedataVisitor;
 import tpf.dat.MusedataVisitor;
 import tpf.dat.Tag;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.col.ShapeObject;
 import tpf.gui.col.ShapeType;
 import tpf.gui.row.TickedRow;
@@ -48,7 +48,7 @@ import tpf.syn.ten.TensionInlay;
 // myGraphics.fillRect(pix, 0, width, myJComponent_getSize().height);
 // }
 public abstract class ChordRow extends TickedRow {
-  public static final Color separatorLineColor = Colors.alpha064(Color.lightGray);
+  public static final Color separatorLineColor = ColorUtil.alpha064(Color.lightGray);
   static final int row_height_min = 10;
   // ---
   private final int rows;
@@ -67,7 +67,7 @@ public abstract class ChordRow extends TickedRow {
   @Override
   protected final void renderShapes(Graphics2D graphics) {
     if (isActive) {
-      Color color = Colors.alpha128(Color.cyan);
+      Color color = ColorUtil.alpha128(Color.cyan);
       graphics.setColor(color);
       Rectangle rectangle = abstractPlugin.jViewport.getViewRect();
       if (_total != 0)
@@ -78,7 +78,7 @@ public abstract class ChordRow extends TickedRow {
     // ---
     if (scoreModel.tensionModel.myTensionInlay != null) {
       TensionInlay tensionInlay = scoreModel.tensionModel.myTensionInlay;
-      graphics.setColor(Colors.alpha064(Color.yellow));
+      graphics.setColor(ColorUtil.alpha064(Color.yellow));
       Dimension dimension = jComponent_getSize();
       int pix = tensionInlay.beg * ticks_unit;
       int pjx = tensionInlay.end * ticks_unit;
@@ -118,14 +118,14 @@ public abstract class ChordRow extends TickedRow {
           Color color = scoreModel.displayConfiguration.getColorCyclic(myInteger == null ? 6 : myInteger, 1, 1.1, 1);
           Rectangle rectangle = getChordRectangle(ticks, end - ticks, row);
           graphics.setPaint(new GradientPaint( //
-              rectangle.x, rectangle.y, Colors.withAlpha(color, 100), //
-              rectangle.x, rectangle.y + rectangle.height, Colors.alpha064(color)));
+              rectangle.x, rectangle.y, ColorUtil.withAlpha(color, 100), //
+              rectangle.x, rectangle.y + rectangle.height, ColorUtil.alpha064(color)));
           drawChordShading(graphics, rectangle);
           addShape(ShapeType.CHORD, chordCoverage, new ScoreEntry(ticks, -1), rectangle);
           // ---
           if (end < ticks)
             throw new RuntimeException("ticks=" + ticks + " end=" + end);
-          graphics.setColor(Colors.alpha128(color));
+          graphics.setColor(ColorUtil.alpha128(color));
           // emphasize parts of chord coverage that have triad, for instance
           for (Entry<Integer, Integer> sub : empasize(chord, ticks, end))
             drawChordShading(graphics, getChordRectangle(sub.getKey(), sub.getValue() - sub.getKey(), row));

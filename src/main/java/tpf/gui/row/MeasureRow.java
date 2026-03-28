@@ -20,13 +20,13 @@ import sys.col.HuePalette;
 import sys.mat.IntRange;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.VoiceModel;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.plg.MeasurePlugin;
 import tpf.plg.ScorePlugin;
 import tpf.syn.ins.Instruction;
 
 public class MeasureRow extends TickedRow {
-  public static final Color measureHelperColor = Colors.alpha128(Color.GRAY);
+  public static final Color measureHelperColor = ColorUtil.alpha128(Color.GRAY);
   // ---
   /** CheckBox is in a button group, deselection does not trigger actionListener */
   public List<JCheckBox> list = new ArrayList<>();
@@ -106,7 +106,7 @@ public class MeasureRow extends TickedRow {
     int ticks_measure = ticks_unit * measure;
     boolean myBoolean = anySelected();
     if (myBoolean) {
-      graphics.setColor(Colors.alpha064(Colors.GLOBAL.SELECTION));
+      graphics.setColor(ColorUtil.alpha064(ColorUtil.GLOBAL.SELECTION));
       graphics.fill3DRect(0, 0, ticks_measure, height, true);
     }
     // ---

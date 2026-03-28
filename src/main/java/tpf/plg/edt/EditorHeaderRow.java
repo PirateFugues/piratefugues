@@ -26,7 +26,7 @@ import ch.alpine.sonata.tri.Triad;
 import ch.alpine.sonata.utl.Normalization;
 import sys.mat.IntRange;
 import tpf.eng.mod.VoiceModel;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.col.ShapeType;
 import tpf.gui.row.ConditionRow;
 import tpf.gui.row.NumberRow;
@@ -65,7 +65,7 @@ public class EditorHeaderRow extends HooksHeaderRow {
       break;
     }
     renderTrackingIssues(graphics);
-    renderInlayBufferSize(graphics, Colors.alpha064(Color.gray));
+    renderInlayBufferSize(graphics, ColorUtil.alpha064(Color.gray));
     renderIvoryDelta(graphics);
     renderTangentsExtends(graphics);
   }
@@ -106,7 +106,7 @@ public class EditorHeaderRow extends HooksHeaderRow {
       Tangents tangents = tangentsVoice.getLowerTransit(ticks); // TODO TPF THIS IS BEST DECIDED/precomputed elsewhere
       Shape shape = new Rectangle(ticks * ticks_unit, 0, ticks_unit, height);
       addShape(ShapeType.TANGENTS_ARROW, tangents, new ScoreEntry(ticks, voiceModel.getIndex()), shape); // the null is probably not final
-      graphics.setColor(Colors.alpha128(Color.WHITE));
+      graphics.setColor(ColorUtil.alpha128(Color.WHITE));
       graphics.fill(shape);
       graphics.setColor(Color.lightGray);
       String string = "\u00BB"; // right-pointing double angle quotation mark
@@ -194,7 +194,7 @@ public class EditorHeaderRow extends HooksHeaderRow {
             int value = entry.getValue();
             int pix = scoreEntry.ticks() * ticks_unit;
             if (0 == value) {
-              graphics.setPaint(new GradientPaint(0, 0, Colors.alpha064(Color.WHITE), 0, height, ConditionRow.issueColor));
+              graphics.setPaint(new GradientPaint(0, 0, ColorUtil.alpha064(Color.WHITE), 0, height, ConditionRow.issueColor));
               graphics.fillRect(pix, 0, ticks_unit, height);
               graphics.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, height));
               graphics.setColor(Color.gray);

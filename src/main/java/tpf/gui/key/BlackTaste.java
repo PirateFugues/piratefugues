@@ -7,7 +7,7 @@ import java.awt.Rectangle;
 
 import ch.alpine.sonata.Ivory;
 import ch.alpine.sonata.Tone;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 
 public class BlackTaste extends Taste {
   private static final double bw_width = 2.0 / 3;
@@ -28,7 +28,7 @@ public class BlackTaste extends Taste {
 
   @Override
   public Color getColor(boolean myBoolean) {
-    return myBoolean ? Colors.GLOBAL.quietColor : Colors.GLOBAL.nogoColor;
+    return myBoolean ? ColorUtil.GLOBAL.quietColor : ColorUtil.GLOBAL.nogoColor;
   }
 
   @Override

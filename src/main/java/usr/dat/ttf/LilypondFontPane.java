@@ -23,7 +23,7 @@ import sys.gui.GlyphLayout2;
 import sys.gui.ImageExport;
 import tpf.cfg.ExportStatic;
 import tpf.cfg.LocalStatic;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.ttf.LilypondFont;
 import tpf.gui.ttf.NotationFont;
 import tpf.gui.ttf.NotationFonts;
@@ -41,7 +41,7 @@ class LilypondFontPane<T extends NotationFont> {
   // ---
   final int xmin = 20;
   final int margin_x = 0;
-  final Color lineColor = Colors.GLOBAL.PROGRESS_BAR; // alpha192(Color.green);
+  final Color lineColor = ColorUtil.GLOBAL.PROGRESS_BAR; // alpha192(Color.green);
 
   LilypondFontPane(List<T> myList) {
     this.myNotationFonts = myList;
@@ -141,7 +141,7 @@ class LilypondFontPane<T extends NotationFont> {
         myGraphics.setFont(myFont);
         for (String myString : myList) {
           Point2D myPoint = getPoint(myType, myString);
-          myGraphics.setColor(Colors.withAlpha(Color.BLACK, 192));
+          myGraphics.setColor(ColorUtil.withAlpha(Color.BLACK, 192));
           String key = prefix + myString;
           if (myType.svgFontIndex().hasGlyphName(key)) {
             String myDraw = myType.svgFontIndex().getGlyphName(key).string();

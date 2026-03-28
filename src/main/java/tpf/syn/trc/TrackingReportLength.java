@@ -20,7 +20,7 @@ import ch.alpine.sonata.KeySignature;
 import ch.alpine.sonata.Tone;
 import ch.alpine.tensor.red.Tally;
 import sys.dat.MapComparator;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 
 class TrackingReportLength {
   final File directory;
@@ -100,7 +100,7 @@ class TrackingReportLength {
           List<Tone> myList = myCurve.toTones(chromaticScale);
           htmlUtf8.append("<td>");
           if (myList.size() < maxlength)
-            htmlUtf8.append(String.format("<span style='background-color: %s'>", HtmlUtf8.color(Colors.GLOBAL.PANEL)));
+            htmlUtf8.append(String.format("<span style='background-color: %s'>", HtmlUtf8.color(ColorUtil.GLOBAL.PANEL)));
           htmlUtf8.append((myBoolean ? "<b>" : "") + myList + (myBoolean ? "</b>" : "") + "<br/>");
           if (myList.size() < maxlength)
             htmlUtf8.append("</span>");

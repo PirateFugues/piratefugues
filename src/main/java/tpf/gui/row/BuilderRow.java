@@ -8,7 +8,7 @@ import java.awt.FontMetrics;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
 
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 
 public abstract class BuilderRow extends TickedRow {
   @Override
@@ -22,7 +22,7 @@ public abstract class BuilderRow extends TickedRow {
     graphics.setFont(new Font(Font.DIALOG, Font.BOLD, dimension.height - 8));
     FontMetrics fontMetrics = graphics.getFontMetrics();
     int length = fontMetrics.stringWidth(string);
-    graphics.setColor(Colors.alpha064(new Color(255, 128, 0, 128))); // white
+    graphics.setColor(ColorUtil.alpha064(new Color(255, 128, 0, 128))); // white
     Rectangle rectangle = new Rectangle(myViewRect.x, 0, length + 4, dimension.height);
     graphics.fill(rectangle);
     graphics.setColor(Color.GRAY);

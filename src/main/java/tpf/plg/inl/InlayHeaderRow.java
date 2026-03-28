@@ -9,7 +9,7 @@ import java.util.Optional;
 import ch.alpine.sonata.Torrent;
 import sys.gui.MouseUtil;
 import tpf.eng.mod.VoiceModel;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.col.ShapeObject;
 import tpf.gui.col.ShapeType;
 import tpf.gui.row.StaffHeaderRow;
@@ -82,7 +82,7 @@ public class InlayHeaderRow extends StaffHeaderRow {
     for (Inlay inlay : voiceModel.inlayMap.values()) {
       Torrent torrent = inlay.getSelected();
       int pix = inlay.getOffset() * ticks_unit;
-      graphics.setColor(Colors.alpha064(Colors.GLOBAL.insertedHint));
+      graphics.setColor(ColorUtil.alpha064(ColorUtil.GLOBAL.insertedHint));
       graphics.fill3DRect(pix, 0, torrent.ticks() * ticks_unit, height, true);
       // ---
       graphics.setColor(Color.gray);

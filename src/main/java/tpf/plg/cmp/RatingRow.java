@@ -27,7 +27,7 @@ import sys.mat.IntRange;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.sub.SelectorSubscriber;
 import tpf.eng.sub.TowerSubscriber;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.ComponentFactory;
 import tpf.gui.row.AbstractRow;
 import tpf.prj.cmp.Rating;
@@ -88,7 +88,7 @@ public class RatingRow extends AbstractRow {
   void updateWeightGui() {
     jToggleButtonInv.setSelected(inverted);
     scalarPanel.setValueFromExtern(weightPositive);
-    scalarPanel.jProgressBar.setForeground(inverted ? Colors.GLOBAL.negativeWeightColor : Colors.GLOBAL.positiveWeightColor);
+    scalarPanel.jProgressBar.setForeground(inverted ? ColorUtil.GLOBAL.negativeWeightColor : ColorUtil.GLOBAL.positiveWeightColor);
     scalarPanel.jProgressBar.setEnabled(scoreModel.selectorModel.getActiveSelector().canEditWeights());
     scalarPanel.jProgressBar.setToolTipText(rating.string);
   }
@@ -202,7 +202,7 @@ public class RatingRow extends AbstractRow {
             int alpha = 0;
             if (0 < bucket_count[count])
               alpha = Math.max(32, bucket_count[count] * 196 / bucket_total[count]);
-            graphics.setColor(Colors.withAlpha(Colors.GLOBAL.ratingShading, alpha));
+            graphics.setColor(ColorUtil.withAlpha(ColorUtil.GLOBAL.ratingShading, alpha));
           }
           graphics.drawLine(count, 0, count, dimension.height); // drawLine has to be outside if clause
         }
@@ -223,7 +223,7 @@ public class RatingRow extends AbstractRow {
         graphics.drawLine(0, dimension.height - 1, dimension.width, dimension.height - 1);
         // END: thin separator line
         // BEGIN: draw line of evaluation function
-        graphics.setColor(Colors.GLOBAL.evalcurve); // 192
+        graphics.setColor(ColorUtil.GLOBAL.evalcurve); // 192
         Point pointPrev = null;
         for (Entry<Integer, Integer> entry : ratingResult.distribution.entrySet()) {
           int min = entry.getKey();
@@ -247,12 +247,12 @@ public class RatingRow extends AbstractRow {
     int width = fontMetrics.stringWidth(string) + 2;
     int pix = (dimension.width - width) / 2 - 1;
     int piy = 10 + zoom; // baseline
-    graphics.setColor(Colors.alpha128(Color.WHITE));
+    graphics.setColor(ColorUtil.alpha128(Color.WHITE));
     graphics.drawString(string, pix - 1, piy);
     graphics.drawString(string, pix + 1, piy);
     graphics.drawString(string, pix, piy - 1);
     graphics.drawString(string, pix, piy + 1);
-    graphics.setColor(Colors.alpha192(Color.darkGray));
+    graphics.setColor(ColorUtil.alpha192(Color.darkGray));
     graphics.drawString(string, pix, piy);
     // BEGIN: thin separator line
     if (!hasResult) {

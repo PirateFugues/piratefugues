@@ -21,7 +21,7 @@ import sys.gui.MouseUtil;
 import sys.mat.IntRange;
 import tpf.eng.mod.ScoreClipboard;
 import tpf.eng.mod.VoiceModel;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.col.ShapeObject;
 import tpf.gui.col.ShapeType;
 import tpf.gui.row.StaffHeaderRow;
@@ -38,7 +38,7 @@ import tpf.syn.trc.TrackingCurve;
 import tpf.syn.trc.TrackingMatcher;
 
 public class HooksHeaderRow extends StaffHeaderRow {
-  protected static final Color drawground = Colors.alpha128(Color.WHITE);
+  protected static final Color drawground = ColorUtil.alpha128(Color.WHITE);
 
   public HooksHeaderRow(VoiceModel voiceModel) {
     super(voiceModel);
@@ -63,8 +63,8 @@ public class HooksHeaderRow extends StaffHeaderRow {
       Color color = scoreModel.displayConfiguration.getColor(torrent.attributes, .8, 1, 1);
       int pix = entry.getKey() * ticks_unit;
       graphics.setPaint(new GradientPaint( //
-          pix, 0, Colors.alpha192(color), //
-          pix + ticks_unit, height, Colors.withAlpha(color, 0)));
+          pix, 0, ColorUtil.alpha192(color), //
+          pix + ticks_unit, height, ColorUtil.withAlpha(color, 0)));
       graphics.fillRect(pix, 0, dense, height);
       graphics.fillRect(pix + dense, 0, ticks_unit - dense, dense);
       graphics.setColor(drawground);

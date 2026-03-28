@@ -14,7 +14,7 @@ import ch.alpine.sonata.Ivory;
 import ch.alpine.sonata.PitchRange;
 import sys.mat.IntRange;
 import tpf.eng.mod.VoiceModel;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.key.Taste;
 
 /** Ambitus = Tonumfang von Thema, Stimme, Instrument */
@@ -54,7 +54,7 @@ public final class EnvelopeRow extends TastaturRow {
     {
       {
         // shade forbidden
-        graphics.setColor(Colors.withAlpha(Color.darkGray, 64));
+        graphics.setColor(ColorUtil.withAlpha(Color.darkGray, 64));
         {
           IntRange intRange = getPixelRange(new PitchRange(getPitchCover().min(), clefRange.min()));
           graphics.fillRect(intRange.min(), 0, intRange.getWidth(), height);
@@ -65,13 +65,13 @@ public final class EnvelopeRow extends TastaturRow {
         }
       }
       {
-        graphics.setColor(Colors.withAlpha(Color.WHITE, 32));
+        graphics.setColor(ColorUtil.withAlpha(Color.WHITE, 32));
         IntRange intRange = getPixelRange(clefRange);
         graphics.fillRect(intRange.min(), 0, intRange.getWidth(), height);
       }
     }
     {
-      graphics.setColor(Colors.alpha128(color));
+      graphics.setColor(ColorUtil.alpha128(color));
       IntRange intRange = getPixelRange(getPitchRange());
       graphics.fillRect(intRange.min(), 0, intRange.getWidth(), height);
       graphics.drawRect(intRange.min(), 0, intRange.getWidth() - 1, height - 1);
@@ -88,7 +88,7 @@ public final class EnvelopeRow extends TastaturRow {
         int width = fontMetrics.stringWidth(string);
         IntRange intRange = getPixelRange(new PitchRange(pitch, pitch + 1));
         int pix = intRange.min() + (intRange.getWidth() - width) / 2;
-        graphics.setColor(Colors.alpha128(clefRange.isInside(pitch) ? Color.darkGray : Color.red));
+        graphics.setColor(ColorUtil.alpha128(clefRange.isInside(pitch) ? Color.darkGray : Color.red));
         graphics.drawString(string, pix, (height + size) / 2);
       }
     }

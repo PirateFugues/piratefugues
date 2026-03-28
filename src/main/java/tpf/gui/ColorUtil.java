@@ -11,8 +11,8 @@ import tpf.cfg.LocalStatic;
 
 /** static functionality */
 @ReflectionMarker
-public class Colors {
-  public static final Colors GLOBAL = LocalStatic.resourceLocator().tryLoad(new Colors());
+public class ColorUtil {
+  public static final ColorUtil GLOBAL = LocalStatic.resourceLocator().tryLoad(new ColorUtil());
   /** JToggleButton background when selected is 184 207 229
    * selection color subtracts 24 from each RGB value */
   public Color SELECTION = new Color(160, 183, 205);

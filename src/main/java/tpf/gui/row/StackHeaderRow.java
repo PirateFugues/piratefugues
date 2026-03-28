@@ -18,7 +18,7 @@ import sys.mat.IntRange;
 import tpf.cfg.GlobalSwitch;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.sub.StackSubscriber;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.ComponentFactory;
 import tpf.syn.PitchOptions;
 import tpf.syn.Tower;
@@ -120,7 +120,7 @@ public class StackHeaderRow extends StaffHeaderRow implements StackSubscriber {
       int duration = scoreModel.myScore.division.valueAtSafe(scoreModel.myScore.division.maxDepth - depth);
       if (1 < duration) {
         IntRange ticksRange = abstractPlugin.getTicksRange();
-        graphics.setColor(Colors.alpha064(Color.LIGHT_GRAY));
+        graphics.setColor(ColorUtil.alpha064(Color.LIGHT_GRAY));
         for (int ticks = Math.floorDiv(ticksRange.min(), duration) * duration; //
             ticks < ticksRange.max(); ticks += duration)
           graphics.fillRect(ticks_unit * (ticks + 1), 0, ticks_unit * (duration - 1), height);
@@ -136,7 +136,7 @@ public class StackHeaderRow extends StaffHeaderRow implements StackSubscriber {
         renderInstruction(graphics, new ScoreEntry(entry.getKey(), voice), entry.getValue());
     }
     // ---
-    graphics.setColor(Colors.alpha064(Colors.GLOBAL.nada_insertionColor));
+    graphics.setColor(ColorUtil.alpha064(ColorUtil.GLOBAL.nada_insertionColor));
     TowerEvent towerEvent = this.towerEvent;
     if (towerEvent == null) {
       for (Tower tower : scoreModel.towerModel.myTowerMap.values())

@@ -13,7 +13,7 @@ import ch.alpine.sonata.Link;
 import ch.alpine.sonata.Relation;
 import ch.alpine.sonata.jnt.ScoreJoint0;
 import tpf.eng.mod.ScoreModel;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.ComponentFactory;
 
 // make this part of libraryFrame
@@ -40,7 +40,7 @@ public class Keyboard2Row extends AbstractRow {
     int width = jComponent_getSize().width;
     graphics.drawImage(keyboard.getImage(), 0, 0, jComponent); // if this goes to the panel, the image export will not feature keyboard !
     // ---
-    graphics.setColor(Colors.alpha128(Color.GREEN));
+    graphics.setColor(ColorUtil.alpha128(Color.GREEN));
     ScoreJoint0 scoreJoint0 = new ScoreJoint0(scoreModel.snapshot.scoreArray, 0, scoreModel.snapshot.scoreArray.ticks()); // not tested
     scoreJoint0.reduce();
     Map<Integer, Integer> map = scoreJoint0.getPitchMap();
@@ -49,7 +49,7 @@ public class Keyboard2Row extends AbstractRow {
       max = Math.max(cmp, max);
     for (Entry<Integer, Integer> entry : map.entrySet()) {
       int sub = Math.min(entry.getValue() * 255 / max, 255);
-      graphics.setColor(Colors.alpha064(new Color(255 - sub, 255 - sub, 255)));
+      graphics.setColor(ColorUtil.alpha064(new Color(255 - sub, 255 - sub, 255)));
       graphics.fillRect(45, getPitch(entry.getKey()) - 2, width - 45, 5);
     }
     int ticks = 0;

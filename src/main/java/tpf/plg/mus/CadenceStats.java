@@ -17,7 +17,7 @@ import ch.alpine.sonata.tri.Triad;
 import tpf.dat.cad.CadenceSheaf;
 import tpf.dat.cad.CadenceStatic;
 import tpf.eng.mod.ScoreModel;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 
 class CadenceStats {
   public static final int step = 2;
@@ -26,7 +26,7 @@ class CadenceStats {
     @Override
     protected void paintComponent(Graphics graphics) {
       Dimension dimension = getSize();
-      graphics.setColor(Colors.alpha064(Color.gray));
+      graphics.setColor(ColorUtil.alpha064(Color.gray));
       graphics.fillRect(0, 0, dimension.width, dimension.height);
       CadenceSheaf cadenceSheaf = scoreModel.getCadenceSheaf();
       final List<Triad> list = cadenceSheaf.labelList();
@@ -39,7 +39,7 @@ class CadenceStats {
           graphics.fillRect(pix, dimension.height - myInt, step, myInt);
           pix += step;
         }
-        graphics.setColor(Colors.alpha192(Color.blue));
+        graphics.setColor(ColorUtil.alpha192(Color.blue));
         String string = "" + cadenceSheaf.myTotal().get(list.get(0));
         FontMetrics fontMetrics = graphics.getFontMetrics();
         int wid = (dimension.width - fontMetrics.stringWidth(string));

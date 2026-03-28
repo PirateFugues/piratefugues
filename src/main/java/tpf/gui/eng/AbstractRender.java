@@ -22,7 +22,7 @@ import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.num.Numerator;
 import sys.gui.GlyphLayout2;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.DynamicIcon;
 import tpf.gui.OrnamentIcon;
 
@@ -139,7 +139,7 @@ public abstract class AbstractRender {
         ticks * ticks_unit + 1, piy, dimension.width, dimension.height);
     // ---
     if (!renderAttributes.ornament_canConvert) {
-      graphics.setColor(Colors.alpha064(Color.RED));
+      graphics.setColor(ColorUtil.alpha064(Color.RED));
       graphics.fill(rectangle2D);
     }
     // ---

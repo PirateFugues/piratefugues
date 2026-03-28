@@ -20,7 +20,7 @@ import tpf.cfg.TpfLocal;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.ComponentFactory;
 
 public class MusedataBox {
@@ -50,7 +50,7 @@ public class MusedataBox {
         jPanel.add(jLabel);
         jPanel.setToolTipText(jLabel.getToolTipText());
         if (isSelected)
-          jPanel.setBackground(Colors.GLOBAL.SELECTION);
+          jPanel.setBackground(ColorUtil.GLOBAL.SELECTION);
         jPanel.setPreferredSize(new Dimension(width, 16 + space * 2));
         return jPanel;
       }

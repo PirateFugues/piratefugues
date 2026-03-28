@@ -15,7 +15,7 @@ import javax.swing.JPopupMenu;
 import ch.alpine.bridge.swing.SpinnerMenu;
 import sys.gui.StandardMenu;
 import sys.mat.IntRange;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.ComponentFactory;
 
 public abstract class VirtualStudioMenu extends StandardMenu {
@@ -40,7 +40,7 @@ public abstract class VirtualStudioMenu extends StandardMenu {
         final int channels = hauptwerkOrgan.effectiveChannels();
         JMenuItem jMenuItem = append(list.get(channels), virtualStudio);
         if (virtualStudio.isApproved())
-          jMenuItem.setForeground(Colors.GLOBAL.approvedColor);
+          jMenuItem.setForeground(ColorUtil.GLOBAL.approvedColor);
       } else //
       if (virtualStudio instanceof AbstractStudio) {
         append(jMenuSymph, virtualStudio);

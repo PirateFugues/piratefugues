@@ -28,7 +28,7 @@ import tpf.cfg.TpfLocal;
 import tpf.dat.cad.CadenceMatcher;
 import tpf.dat.cad.CadenceSheaf;
 import tpf.eng.mod.ScoreModel;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.row.AbstractRow;
 import tpf.mid.vst.MidiCompiler;
 
@@ -51,7 +51,7 @@ public final class CadenceRow extends AbstractRow {
   protected void render(Graphics2D graphics) {
     Dimension dimension = jComponent_getSize();
     if (isSelected()) {
-      graphics.setColor(Colors.alpha128(Colors.GLOBAL.SELECTION));
+      graphics.setColor(ColorUtil.alpha128(ColorUtil.GLOBAL.SELECTION));
       graphics.fill3DRect(0, 0, dimension.width, dimension.height, true);
     }
     final int spacing = 10; // + myAbstractPlugin.zoom();
@@ -87,7 +87,7 @@ public final class CadenceRow extends AbstractRow {
         }
         // ---
         if (myCPrev != null) {
-          graphics.setColor(Colors.alpha128(Color.lightGray));
+          graphics.setColor(ColorUtil.alpha128(Color.lightGray));
           int mid = dimension.height / 2;
           if (myCPrev.hasUnisonFrom(chord))
             graphics.fillRect(pix - spacing, 0, spacing, mid);
@@ -101,7 +101,7 @@ public final class CadenceRow extends AbstractRow {
     }
     // ---
     if (0 < multi) {
-      graphics.setColor(Colors.alpha128(Color.gray));
+      graphics.setColor(ColorUtil.alpha128(Color.gray));
       graphics.setFont(new Font(Font.DIALOG, Font.BOLD, dimension.height - 2));
       FontMetrics fontMetrics = graphics.getFontMetrics();
       String myMulti = "" + multi;
@@ -117,7 +117,7 @@ public final class CadenceRow extends AbstractRow {
       graphics.rotate(Math.PI / 2);
       int pix = -box - 1;
       graphics.setFont(new Font(Font.DIALOG, Font.PLAIN, 8));
-      graphics.setColor(Colors.alpha128(Color.darkGray));
+      graphics.setColor(ColorUtil.alpha128(Color.darkGray));
       FontMetrics fontMetrics = graphics.getFontMetrics();
       Triad myPrev = null;
       for (Triad triad : list) {

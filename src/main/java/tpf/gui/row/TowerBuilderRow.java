@@ -11,7 +11,7 @@ import java.util.SortedSet;
 
 import ch.alpine.sonata.prj.bol.BooleanProjection;
 import sys.mat.IntRange;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.eng.RenderAttributes;
 import tpf.prj.bas.Condition;
 import tpf.syn.Tower;
@@ -31,7 +31,7 @@ public final class TowerBuilderRow extends StackBuilderRow {
     if (towerEvent == null) {
       int height = jComponent_getSize().height;
       TowerBuilder towerBuilder = (TowerBuilder) stackBuilder;
-      graphics.setColor(Colors.alpha128(Color.gray));
+      graphics.setColor(ColorUtil.alpha128(Color.gray));
       for (int ticks : towerBuilder.manualSpice.extraTicks)
         graphics.fillRect(ticks * ticks_unit - 1, 7, 3, height - 8);
     }
@@ -70,7 +70,7 @@ public final class TowerBuilderRow extends StackBuilderRow {
       BooleanProjection booleanProjection = (BooleanProjection) scoreModel.conditionMap.get(Condition.Contains);
       if (booleanProjection.isMeaningful()) {
         IntRange ticksRange = abstractPlugin.getTicksRange();
-        graphics.setColor(Colors.alpha064(Color.red));
+        graphics.setColor(ColorUtil.alpha064(Color.red));
         for (int ticks : ticksRange.capSet((SortedSet<Integer>) booleanProjection.navigableMap.keySet())) {
           float pix = (float) (ticks * ticks_unit - line_width + 1);
           // float pix = ticks * ticks_unit - width;

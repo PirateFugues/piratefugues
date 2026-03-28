@@ -69,7 +69,7 @@ public class GlobalInfoMenu extends StandardMenu {
     {
       JMenuItem jMenuItem = new JMenuItem("colors", ComponentFactory.getIcon("icon.cogs.png"));
       jMenuItem.addActionListener(_ -> //
-      DialogFieldsEditor.show(jPopupMenu, Colors.GLOBAL, null, LocalStatic.resourceLocator()::trySave));
+      DialogFieldsEditor.show(jPopupMenu, ColorUtil.GLOBAL, null, LocalStatic.resourceLocator()::trySave));
       jPopupMenu.add(jMenuItem);
     }
     {

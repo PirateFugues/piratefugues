@@ -16,7 +16,7 @@ import javax.swing.SwingConstants;
 import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.awt.LazyMouseListener;
 import ch.alpine.bridge.swing.SpinnerLabel;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 
 public class VirtualStudioChooser {
   static final int spinner_width = 160;
@@ -30,7 +30,7 @@ public class VirtualStudioChooser {
   private void updateGui() {
     VirtualStudio virtualStudio = spinnerLabel.getValue();
     jLabel.setIcon(virtualStudio.lightIcon);
-    description.setForeground(virtualStudio.isApproved() ? Colors.GLOBAL.approvedColor : Color.gray);
+    description.setForeground(virtualStudio.isApproved() ? ColorUtil.GLOBAL.approvedColor : Color.gray);
     description.setText(virtualStudio.getShortDescription());
     subtext.setText(virtualStudio.getRemark());
   }

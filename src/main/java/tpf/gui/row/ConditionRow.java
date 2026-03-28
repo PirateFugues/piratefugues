@@ -28,7 +28,7 @@ import ch.alpine.sonata.prj.bol.BooleanProjection;
 import ch.alpine.sonata.prj.bol.Projection;
 import ch.alpine.sonata.prj.bol.ScoreImages;
 import sys.mat.IntRange;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.col.ShapeObject;
 import tpf.gui.col.ShapeType;
 import tpf.prj.Order1DivProjection;
@@ -50,7 +50,7 @@ public class ConditionRow extends TickedRow {
     int height = jComponent_getSize().height;
     graphics.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, height + 2));
     FontMetrics fontMetrics = graphics.getFontMetrics();
-    Paint paint = new GradientPaint(0, 0, Colors.alpha064(Color.WHITE), 0, height, issueColor);
+    Paint paint = new GradientPaint(0, 0, ColorUtil.alpha064(Color.WHITE), 0, height, issueColor);
     // ---
     NavigableMap<Integer, Integer> pixMap = new TreeMap<>();
     // ---

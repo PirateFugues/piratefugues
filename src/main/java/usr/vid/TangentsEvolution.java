@@ -24,7 +24,7 @@ import tpf.dat.Tag;
 import tpf.dat.TagIO;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.VoiceModel;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.Offscreen;
 import tpf.plg.Plugin;
 import tpf.plg.ScorePlugin;
@@ -149,7 +149,7 @@ class TangentsEvolution {
         int ticks_unit = ScorePlugin.getTicks_unit(zoom, measure);
         bufferedImage = Offscreen.scoreView(new Manager(), myDst, zoom, Plugin.Tower, beg, beg + mInView * measure, true); // not sure what's the problem here
         Graphics2D graphics = bufferedImage.createGraphics();
-        graphics.setColor(Colors.alpha064(Color.lightGray));
+        graphics.setColor(ColorUtil.alpha064(Color.lightGray));
         graphics.fillRect((ticks - beg) * ticks_unit, 0, ticks_unit, bufferedImage.getHeight());
         graphics.dispose();
         store(bufferedImage, ticks);

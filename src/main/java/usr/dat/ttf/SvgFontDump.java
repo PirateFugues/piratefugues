@@ -22,7 +22,7 @@ import sys.gui.ImageExport;
 import sys.mat.IntRange;
 import sys.svg.SvgFont;
 import tpf.cfg.ExportStatic;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.ttf.NotationFont;
 import tpf.gui.ttf.NotationFonts;
 
@@ -70,11 +70,11 @@ class SvgFontDump {
     // ---
     // coordinate system
     Point2D point2D = new Point2D.Double(margin - rectangle2D.getX(), margin - rectangle2D.getY());
-    graphics.setColor(Colors.alpha128(Color.RED));
+    graphics.setColor(ColorUtil.alpha128(Color.RED));
     graphics.draw(new Line2D.Double(point2D.getX(), margin, point2D.getX(), margin + rectangle2D.getHeight()));
     graphics.draw(new Line2D.Double(margin, point2D.getY(), margin + rectangle2D.getWidth(), point2D.getY()));
     // ---
-    graphics.setColor(Colors.alpha192(color));
+    graphics.setColor(ColorUtil.alpha192(color));
     graphics.setFont(font);
     graphics.drawString(myString, (float) point2D.getX(), (float) point2D.getY());
     return bufferedImage;

@@ -18,7 +18,7 @@ import ch.alpine.sonata.enc.ScoreIO;
 import ch.alpine.sonata.scr.Score;
 import sys.dat.Manager;
 import tpf.cfg.LocalStatic;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 
 class DialogFileFilter extends ImportFileFilter {
   @Override
@@ -39,7 +39,7 @@ abstract class ImportDialog implements PropertyChangeListener {
       jTextArea.setLineWrap(true);
       jTextArea.setWrapStyleWord(true);
       jTextArea.setEditable(false);
-      jTextArea.setBackground(Colors.GLOBAL.PANEL);
+      jTextArea.setBackground(ColorUtil.GLOBAL.PANEL);
       jTextArea.setPreferredSize(new Dimension(150, 100));
       jFileChooser.setAccessory(jTextArea);
     }

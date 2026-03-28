@@ -20,7 +20,7 @@ import ch.alpine.sonata.prj.bol.ScoreImages;
 import ch.alpine.sonata.prj.bol.TicksProjection;
 import ch.alpine.tensor.ext.Hue;
 import sys.mat.IntRange;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.col.ShapeObject;
 import tpf.gui.col.ShapeType;
 import tpf.prj.JointProjection;
@@ -94,7 +94,7 @@ public class NumberRow extends TickedRow {
             myForeground = myColor[color < cutoff / 2 ? cutoff : 0];
           } else
             myForeground = Color.GRAY;
-          graphics.setColor(Colors.withAlpha(myForeground, 192));
+          graphics.setColor(ColorUtil.withAlpha(myForeground, 192));
           graphics.drawString("" + value, ticks_unit * ticks + 1, height);
         }
       }

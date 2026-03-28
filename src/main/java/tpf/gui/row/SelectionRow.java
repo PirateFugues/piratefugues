@@ -28,7 +28,7 @@ import ch.alpine.sonata.utl.ScoreOps;
 import tpf.cfg.TpfLocal;
 import tpf.eng.mod.AdvAudioModel;
 import tpf.eng.sub.AudioSubscriber;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.ComponentFactory;
 import tpf.gui.MeasureCounter;
 import tpf.gui.col.ShapeObject;
@@ -172,8 +172,8 @@ public class SelectionRow extends TickedRow {
     int ticks_unit = abstractPlugin.getTicks_unit();
     // ---
     final int start = audioModel.audio_ticks;
-    renderMeasureHelper(graphics, Colors.GLOBAL.measureHelperColor);
-    graphics.setColor(Colors.alpha064(Colors.GLOBAL.SELECTION));
+    renderMeasureHelper(graphics, ColorUtil.GLOBAL.measureHelperColor);
+    graphics.setColor(ColorUtil.alpha064(ColorUtil.GLOBAL.SELECTION));
     graphics.fill3DRect(start * ticks_unit, 0, (audioModel.audio_stops - start) * ticks_unit, height, true);
     graphics.drawImage(icon_stop.getImage(), audioModel.audio_stops * ticks_unit, icony, jComponent);
     Shape shape = new Rectangle(start * ticks_unit, 0, ticks_unit, height);
@@ -183,7 +183,7 @@ public class SelectionRow extends TickedRow {
     if (isRunning)
       graphics.drawImage(icon_star.getImage(), ticksRunning * ticks_unit, icony, jComponent);
     // BEGIN: measure numbers 0, 4, 8, ... (other sequences such as 0, 2, 4, ... are also possible)
-    graphics.setColor(Colors.alpha192(Color.BLACK));
+    graphics.setColor(ColorUtil.alpha192(Color.BLACK));
     graphics.setFont(new Font(Font.DIALOG, Font.PLAIN, height + 3)); // 19
     FontMetrics fontMetrics = graphics.getFontMetrics();
     Rectangle rectangle = abstractPlugin.jViewport_getViewRect();

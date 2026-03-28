@@ -15,7 +15,7 @@ import ch.alpine.sonata.scr.Score;
 import sys.gui.ImageExport;
 import sys.mat.IntRange;
 import tpf.cfg.LocalStatic;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.Offscreen;
 import tpf.plg.Plugin;
 
@@ -30,7 +30,7 @@ public class HtmlFormat implements ExportScoreFormat {
         Dimension dimension = new Dimension(bufferedImage.getWidth(), bufferedImage.getHeight());
         Graphics2D graphics = bufferedImage.createGraphics();
         int piy = dimension.height - 1;
-        graphics.setColor(Colors.alpha064(Color.lightGray));
+        graphics.setColor(ColorUtil.alpha064(Color.lightGray));
         graphics.drawLine(0, piy, dimension.width - 1, piy);
         graphics.dispose();
         ImageExport.of(file.resolve(String.format("m%03d.png", count)), bufferedImage);

@@ -37,7 +37,7 @@ import sys.gui.MouseUtil;
 import sys.mat.IntRange;
 import tpf.cfg.GlobalSwitch;
 import tpf.eng.mod.VoiceModel;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.col.ShapeCollection;
 import tpf.gui.col.ShapeObject;
 import tpf.gui.col.ShapeType;
@@ -255,7 +255,7 @@ public abstract class TickedRow extends AbstractRow {
       // TODO TPF check for visibility
       Rectangle rectangle = new Rectangle(pix, alignTop ? 0 : height - texth, width + 2, texth);
       addShape(ShapeType.LYRIC, entry.getValue(), new ScoreEntry(ticks, voice), rectangle);
-      graphics.setColor(Colors.alpha064(Color.WHITE)); // white
+      graphics.setColor(ColorUtil.alpha064(Color.WHITE)); // white
       graphics.fill(rectangle);
       graphics.setColor(Color.lightGray);
       graphics.drawLine(rectangle.x, rectangle.y, rectangle.x, rectangle.y + 2);
@@ -274,11 +274,11 @@ public abstract class TickedRow extends AbstractRow {
     int height = jComponent_getSize().height;
     Shape shape = new Rectangle(pix, 0, ticks_unit, height);
     addShape(ShapeType.INSTRUCTION, instruction, scoreEntry, shape);
-    graphics.setPaint(new GradientPaint(pix, 0, Colors.alpha064(Color.WHITE), pix, height, Colors.alpha064(instruction.color)));
+    graphics.setPaint(new GradientPaint(pix, 0, ColorUtil.alpha064(Color.WHITE), pix, height, ColorUtil.alpha064(instruction.color)));
     // myGraphics.fillRect(pix, 0, ticks_unit, height);
     graphics.fill(shape);
     FontMetrics fontMetrics = graphics.getFontMetrics();
-    graphics.setPaint(new GradientPaint(pix, 0, Colors.alpha128(instruction.color.darker()), pix, height, Colors.alpha128(Color.lightGray)));
+    graphics.setPaint(new GradientPaint(pix, 0, ColorUtil.alpha128(instruction.color.darker()), pix, height, ColorUtil.alpha128(Color.lightGray)));
     graphics.drawString(instruction.myChar, pix + (ticks_unit - fontMetrics.stringWidth(instruction.myChar)) / 2, height - 2);
   }
 
@@ -300,7 +300,7 @@ public abstract class TickedRow extends AbstractRow {
     renderMeasureLines(graphics);
     // ---
     if (shapeHint != null) {
-      graphics.setColor(Colors.alpha128(Color.WHITE));
+      graphics.setColor(ColorUtil.alpha128(Color.WHITE));
       graphics.fill(shapeHint.shape);
     }
     // ---
@@ -310,7 +310,7 @@ public abstract class TickedRow extends AbstractRow {
     if (shapeHint != null) {
       Rectangle rectangle = shapeHint.shape.getBounds();
       Shape shape = new RoundRectangle2D.Double(rectangle.x, rectangle.y, rectangle.width, rectangle.height - 1, 6, 6);
-      graphics.setColor(Colors.alpha128(Colors.GLOBAL.SELECTION));
+      graphics.setColor(ColorUtil.alpha128(ColorUtil.GLOBAL.SELECTION));
       graphics.draw(shape); // myShapeHint.myShape
     }
     // ---

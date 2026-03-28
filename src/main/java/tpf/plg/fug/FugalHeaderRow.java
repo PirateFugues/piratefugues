@@ -7,7 +7,7 @@ import java.awt.Graphics2D;
 import java.awt.event.MouseEvent;
 
 import tpf.eng.mod.VoiceModel;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.row.StackHeaderRow;
 import tpf.syn.bld.FugalBuilder;
 import tpf.syn.bld.Seed;
@@ -31,7 +31,7 @@ class FugalHeaderRow extends StackHeaderRow {
           int pix = seed.scoreEntry.ticks() * ticks_unit;
           int size = fugalBuilder.startPitches(seed).size();
           int maxe = fugalBuilder.maxLength(seed);
-          graphics.setColor(Colors.alpha064(size == 0 ? Color.red : Colors.GLOBAL.nada_insertionColor));
+          graphics.setColor(ColorUtil.alpha064(size == 0 ? Color.red : ColorUtil.GLOBAL.nada_insertionColor));
           graphics.fill3DRect(pix, 0, ticks_unit, height, true);
           graphics.setColor(Color.gray);
           String string = size + " " + maxe;

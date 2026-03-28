@@ -21,7 +21,7 @@ import tpf.dat.Musedata;
 import tpf.dat.MusedataVisitor;
 import tpf.dat.Tag;
 import tpf.eng.sub.StackSubscriber;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.ComponentFactory;
 import tpf.gui.dat.BulkMenu;
 import tpf.plg.PlainPlugin;
@@ -110,7 +110,7 @@ public class MusedataPlugin extends PlainPlugin {
         jLabel.setHorizontalAlignment(SwingConstants.LEFT);
         jLabel.setPreferredSize(new Dimension(75, 28));
         jLabel.setToolTipText("number of selected scores");
-        jLabel.setBackground(Colors.GLOBAL.SELECTION_BRIGHTER);
+        jLabel.setBackground(ColorUtil.GLOBAL.SELECTION_BRIGHTER);
         jLabel.setOpaque(true);
         // myJPanel.add(myJLabelTotal);
         jToolBar.add(jLabel);

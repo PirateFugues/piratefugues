@@ -19,7 +19,7 @@ import javax.swing.JPanel;
 import ch.alpine.sonata.enc.utl.ChordCoverage;
 import ch.alpine.sonata.enc.utl.CoverageBundle;
 import ch.alpine.sonata.tri.Chord;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.ComponentFactory;
 import tpf.gui.col.ShapeObject;
 import tpf.gui.col.ShapeType;
@@ -101,7 +101,7 @@ public class ChordCoverageRow extends ChordRow {
       graphics.setFont(new Font(Font.DIALOG, Font.PLAIN, 12));
       graphics.setColor(Color.darkGray);
       graphics.drawString("" + tensionInlay.getIndexString(), tensionInlay.beg * ticks_unit, 12);
-      graphics.setColor(Colors.alpha064(Color.cyan));
+      graphics.setColor(ColorUtil.alpha064(Color.cyan));
       // TODO TPF what is this!?
       for (Entry<Integer, List<String>> entry : tensionInlay.maj.entrySet()) {
         int pix = entry.getKey() * ticks_unit;

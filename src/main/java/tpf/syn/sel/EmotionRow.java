@@ -12,7 +12,7 @@ import javax.swing.ImageIcon;
 
 import sys.gui.MouseUtil;
 import tpf.eng.sub.SelectorSubscriber;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.ComponentFactory;
 import tpf.gui.row.AbstractRow;
 import tpf.prj.cmp.Rating;
@@ -57,10 +57,10 @@ public class EmotionRow extends AbstractRow {
       renderBackground(graphics);
       StatusSelector statusSelector = (StatusSelector) weightedSelector;
       for (Emoticon emoticon : statusSelector.list)
-        drawEmoticon(graphics, emoticon.toPoint(size), Colors.GLOBAL.statusColor);
+        drawEmoticon(graphics, emoticon.toPoint(size), ColorUtil.GLOBAL.statusColor);
       if (statusSelector.active != null) {
         Point point = statusSelector.active.toPoint(size);
-        graphics.setColor(Colors.alpha128(Color.gray));
+        graphics.setColor(ColorUtil.alpha128(Color.gray));
         graphics.drawOval(point.x - 8, point.y - 8, 16, 16);
       }
       break;
@@ -69,11 +69,11 @@ public class EmotionRow extends AbstractRow {
       renderBackground(graphics);
       EmotionSelector emoticonSelector = (EmotionSelector) weightedSelector;
       for (Emoticon emoticon : emoticonSelector.statusSelector.list)
-        drawEmoticon(graphics, emoticon.toPoint(size), Colors.GLOBAL.emotionColor);
+        drawEmoticon(graphics, emoticon.toPoint(size), ColorUtil.GLOBAL.emotionColor);
       Point point = emoticonSelector.emoticon.toPoint(size);
-      drawEmoticon(graphics, point, Colors.GLOBAL.singleColor);
+      drawEmoticon(graphics, point, ColorUtil.GLOBAL.singleColor);
       // Point myPoint = myStatusSelector.myActive.toPoint(size);
-      graphics.setColor(Colors.alpha128(Color.gray));
+      graphics.setColor(ColorUtil.alpha128(Color.gray));
       graphics.drawOval(point.x - 8, point.y - 8, 16, 16);
       break;
     }
@@ -83,9 +83,9 @@ public class EmotionRow extends AbstractRow {
   }
 
   private static void drawEmoticon(Graphics2D graphics, Point point, Color color) {
-    graphics.setColor(Colors.alpha128(color));
+    graphics.setColor(ColorUtil.alpha128(color));
     graphics.fillOval(point.x - 4, point.y - 4, 9, 9);
-    graphics.setColor(Colors.alpha192(color));
+    graphics.setColor(ColorUtil.alpha192(color));
     graphics.fillOval(point.x - 2, point.y - 2, 5, 5);
   }
 

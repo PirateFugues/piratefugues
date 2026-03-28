@@ -17,7 +17,7 @@ import sys.mat.IntRange;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;
 import tpf.eng.mod.ScoreModel;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.eng.NoteFlavor;
 import tpf.gui.win.AbstractFrame;
 import tpf.gui.win.WindowType;
@@ -68,7 +68,7 @@ enum PitchNeutralizeDemo {
         left += 2 * measure;
       BufferedImage bufferedImage = myAbstractFrame.getAbstractPlugin().getImage(left * ticks_unit, ticks_unit * 5 * measure / 2);
       Graphics2D graphics = bufferedImage.createGraphics();
-      graphics.setColor(Colors.alpha064(Color.lightGray));
+      graphics.setColor(ColorUtil.alpha064(Color.lightGray));
       graphics.fillRect((ticks - left) * ticks_unit, 0, ticks_unit, bufferedImage.getHeight());
       graphics.dispose();
       int width = bufferedImage.getWidth();

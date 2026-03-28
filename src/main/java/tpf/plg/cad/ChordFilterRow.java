@@ -35,7 +35,7 @@ import ch.alpine.sonata.tri.cho.ChordScoreEmit;
 import ch.alpine.sonata.utl.FiguredTones;
 import sys.gui.MouseUtil;
 import tpf.HcSvntDracones;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.ComponentFactory;
 import tpf.plg.ConditionPlugin;
 import tpf.plg.Plugin;
@@ -67,7 +67,7 @@ public class ChordFilterRow extends ChordRow {
     if (abstractPlugin instanceof ConditionPlugin) {
       boolean myBoolean = ((ConditionPlugin) abstractPlugin).getConditionBuilder().conditionSet.contains(Condition.Instance);
       if (myBoolean) {
-        graphics.setColor(Colors.withAlpha(Colors.GLOBAL.GOLD, 64)); // temporary, concept only
+        graphics.setColor(ColorUtil.withAlpha(ColorUtil.GLOBAL.GOLD, 64)); // temporary, concept only
         graphics.fill(abstractPlugin.jViewport.getViewRect());
       }
     }

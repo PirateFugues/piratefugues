@@ -10,7 +10,7 @@ import java.util.NavigableSet;
 import java.util.TreeSet;
 
 import tpf.eng.mod.ScoreModel;
-import tpf.gui.Colors;
+import tpf.gui.ColorUtil;
 import tpf.gui.row.BuilderRow;
 import tpf.syn.bld.InlayBuilderSubscriber;
 
@@ -47,7 +47,7 @@ class InlayBuilderRow extends BuilderRow {
     // ---
     final boolean active = scoreModel.inlayBuilder.isSearching();
     if (active) {
-      graphics.setPaint(new GradientPaint(0, 0, Colors.alpha064(Color.WHITE), 0, dimension.height, Colors.alpha128(Color.green)));
+      graphics.setPaint(new GradientPaint(0, 0, ColorUtil.alpha064(Color.WHITE), 0, dimension.height, ColorUtil.alpha128(Color.green)));
       for (int ticks : abstractPlugin.getTicksRange().capSet(lastSet))
         graphics.fillRect(ticks * ticks_unit, 0, ticks_unit, dimension.height);
       // ---
@@ -56,7 +56,7 @@ class InlayBuilderRow extends BuilderRow {
         String myString = "\u21E7"; // "\u21B1";
         int width = graphics.getFontMetrics().stringWidth(myString);
         graphics.setFont(new Font(Font.DIALOG, Font.BOLD, dimension.height));
-        graphics.setColor(Colors.alpha192(Color.gray));
+        graphics.setColor(ColorUtil.alpha192(Color.gray));
         graphics.drawString(myString, //
             ticks * ticks_unit + (ticks_unit - width) / 2, //
             dimension.height - 1);
