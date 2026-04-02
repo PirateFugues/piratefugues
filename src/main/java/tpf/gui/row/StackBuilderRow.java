@@ -71,11 +71,11 @@ public class StackBuilderRow extends BuilderRow implements StackSubscriber {
         // ---
         int pix = (beg + adv) * ticks_unit;
         if (stackBuilder.canStepForward())
-          graphics.setPaint(
-              new GradientPaint(pix, 0, ColorUtil.alpha064(ColorUtil.GLOBAL.insertedHint), pix + ticks_unit, 0, ColorUtil.withAlpha(ColorUtil.GLOBAL.insertedHint, 0)));
+          graphics.setPaint(new GradientPaint(pix, 0, ColorUtil.alpha064(ColorUtil.GLOBAL.insertedHint), pix + ticks_unit, 0,
+              ColorUtil.withAlpha(ColorUtil.GLOBAL.insertedHint, 0)));
         else
-          graphics
-              .setPaint(new GradientPaint(pix, 0, ColorUtil.alpha064(ColorUtil.GLOBAL.failHint), pix + ticks_unit, 0, ColorUtil.withAlpha(ColorUtil.GLOBAL.failHint, 0)));
+          graphics.setPaint(
+              new GradientPaint(pix, 0, ColorUtil.alpha064(ColorUtil.GLOBAL.failHint), pix + ticks_unit, 0, ColorUtil.withAlpha(ColorUtil.GLOBAL.failHint, 0)));
         graphics.fillRect(pix, 0, ticks_unit, height);
         // ---
         String string = towerPeek.getFilterSize() + " (" + count + ") " + towerPeek.process;

@@ -22,7 +22,7 @@ import ch.alpine.sonata.tri.SheafFormat;
 import ch.alpine.sonata.tri.Triad;
 import ch.alpine.sonata.tri.TriadFormat;
 import ch.alpine.sonata.tri.VerbatimFormat;
-import ch.alpine.tensor.img.ColorDataLists;
+import ch.alpine.tensor.col.ColorDataLists;
 import sys.col.HuePalette;
 import tpf.cfg.ExportStatic;
 import tpf.cfg.GlobalSwitch;
