@@ -223,6 +223,7 @@ public class SelectionRow extends TickedRow {
       jPopupMenu.addSeparator();
       jPopupMenu.add(new JMenuItem("cancel", ComponentFactory.icon_cancel));
       Point point = abstractPlugin.getDialog().getMousePosition();
+      // FIXME point may be null if mouse not over dialog
       jPopupMenu.show(abstractPlugin.getDialog(), point.x, point.y);
     } else
       scoreModel.displayConfiguration.flashString("menu empty");

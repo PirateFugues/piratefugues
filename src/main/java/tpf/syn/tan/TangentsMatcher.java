@@ -3,7 +3,6 @@ package tpf.syn.tan;
 
 import ch.alpine.sonata.ScoreEntry;
 import ch.alpine.sonata.scr.Score;
-import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
@@ -22,7 +21,7 @@ public class TangentsMatcher extends ItemMatcher {
   @Override
   public void protected_visit(Tag tag, Score score) {
     Scalar fante = tangents.ticks_ante == null //
-        ? Rational.ZERO
+        ? RealScalar.ZERO
         : tangents.ticks_ante.multiply(RealScalar.of(score.measure()));
     Scalar fpost = tangents.ticks_post.multiply(RealScalar.of(score.measure()));
     TangentsScore tangentsScore = new TangentsScore(score);
