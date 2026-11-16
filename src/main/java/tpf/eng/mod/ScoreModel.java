@@ -5,7 +5,6 @@ import java.awt.event.InputEvent;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.EnumMap;
@@ -283,14 +282,7 @@ public class ScoreModel {
   }
 
   public ProjectionAttributes getProjectionAttributesCopy() {
-    try {
-      return projectionAttributes.getCopy();
-    } catch (ClassNotFoundException e) {
-      e.printStackTrace();
-    } catch (IOException e) {
-      e.printStackTrace();
-    }
-    throw new UnsupportedOperationException();
+    return projectionAttributes.getCopy();
   }
 
   public void opening() {
