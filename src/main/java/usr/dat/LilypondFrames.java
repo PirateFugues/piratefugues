@@ -9,7 +9,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
-import ch.alpine.bridge.lang.SI;
+import ch.alpine.bridge.math.SI;
 import ch.alpine.sonata.scr.Score;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;

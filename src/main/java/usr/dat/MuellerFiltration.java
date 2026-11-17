@@ -9,7 +9,7 @@ import java.util.Map.Entry;
 import java.util.NavigableMap;
 import java.util.TreeMap;
 
-import ch.alpine.bridge.lang.SI;
+import ch.alpine.bridge.math.SI;
 import ch.alpine.sonata.Note;
 import ch.alpine.sonata.ScoreArray;
 import ch.alpine.sonata.Torrent;

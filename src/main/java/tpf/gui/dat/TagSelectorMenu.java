@@ -21,7 +21,7 @@ import javax.swing.JPopupMenu;
 import javax.swing.event.MenuEvent;
 import javax.swing.event.MenuListener;
 
-import ch.alpine.bridge.lang.SI;
+import ch.alpine.bridge.math.SI;
 import ch.alpine.sonata.KeyMode;
 import ch.alpine.sonata.scr.Score;
 import sys.gui.StandardMenu;

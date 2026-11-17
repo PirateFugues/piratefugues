@@ -1,7 +1,7 @@
 // code by jph
 package tpf.dat;
 
-import ch.alpine.bridge.lang.SI;
+import ch.alpine.bridge.math.SI;
 import ch.alpine.sonata.enc.Encoding;
 import ch.alpine.sonata.scr.Score;
 import ch.alpine.tensor.Scalar;

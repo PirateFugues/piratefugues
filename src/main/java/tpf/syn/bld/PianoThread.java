@@ -1,7 +1,7 @@
 // code by jph
 package tpf.syn.bld;
 
-import ch.alpine.bridge.lang.SI;
+import ch.alpine.bridge.math.SI;
 import sys.ThreadSleep;
 import tpf.eng.mod.ScoreModel;
 

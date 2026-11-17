@@ -17,7 +17,7 @@ import javax.swing.SwingConstants;
 
 import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.awt.LazyMouseListener;
-import ch.alpine.bridge.lang.SI;
+import ch.alpine.bridge.math.SI;
 import ch.alpine.sonata.Dynamic;
 import ch.alpine.sonata.Torrent;
 import ch.alpine.sonata.Voice;
