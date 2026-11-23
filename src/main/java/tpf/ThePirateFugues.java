@@ -7,6 +7,7 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -22,10 +23,10 @@ import javax.swing.WindowConstants;
 import ch.alpine.bridge.awt.SplashScreen;
 import ch.alpine.bridge.awt.WindowBounds;
 import ch.alpine.bridge.awt.WindowClosed;
-import ch.alpine.bridge.io.FileBlock;
+import ch.alpine.bridge.io.ProcessLeaseGuard;
+import ch.alpine.bridge.io.ProcessLeaseGuard.Lease;
 import ch.alpine.bridge.swing.LookAndFeels;
 import ch.alpine.sonata.enc.ly.LilypondFormat;
-import ch.alpine.tensor.ext.HomeDirectory;
 import sys.dat.Manager;
 import sys.gui.StandardMenu;
 import sys.gui.WindowAncestor;
@@ -230,33 +231,38 @@ public class ThePirateFugues {
   }
 
   static void main() throws IOException {
-    if (FileBlock.of( //
-        HomeDirectory._local_share.mk_dirs(ThePirateFugues.class.getName().split("\\.")), //
-        true))
-      return;
     LookAndFeels.autoDetect();
-    // ---
-    if (GlobalPtr.check()) {
-      LilypondFormat.COMMAND = GlobalPtr.GLOBAL.lilypond.toPath();
-      JDialog splashScreen = GlobalSwitch.GLOBAL.showSplashScreen //
-          ? SplashScreen.create("/tpf/img/cover/splash_blue.jpg")
-          : null;
-      // ---
-      TagModel.deleteInvalidProperties(true);
-      // ---
-      CanonBuilder.manifestAll();
-      // ---
-      if (DesignThemes.values().isEmpty())
-        DesignThemeBuilder.manifestAll();
-      // ---
-      ThePirateFugues thePirateFugues = new ThePirateFugues();
-      HcSvntDracones.thePirateFugues = thePirateFugues;
-      if (GlobalSwitch.GLOBAL.openPreviousScore)
-        thePirateFugues.openAction();
-      if (Objects.nonNull(splashScreen))
-        splashScreen.dispose();
-    } else {
-      JOptionPane.showMessageDialog(null, "configuration deficient", "launch error", JOptionPane.ERROR_MESSAGE);
+    ProcessLeaseGuard guard = new ProcessLeaseGuard(ThePirateFugues.class.getName());
+    try {
+      Optional<Lease> optional = guard.tryAcquire();
+      if (optional.isPresent()) {
+        Lease lease = optional.orElseThrow();
+        if (GlobalPtr.check()) {
+          LilypondFormat.COMMAND = GlobalPtr.GLOBAL.lilypond.toPath();
+          JDialog splashScreen = GlobalSwitch.GLOBAL.showSplashScreen //
+              ? SplashScreen.create("/tpf/img/cover/splash_blue.jpg")
+              : null;
+          // ---
+          TagModel.deleteInvalidProperties(true);
+          // ---
+          CanonBuilder.manifestAll();
+          // ---
+          if (DesignThemes.values().isEmpty())
+            DesignThemeBuilder.manifestAll();
+          // ---
+          ThePirateFugues thePirateFugues = new ThePirateFugues();
+          HcSvntDracones.thePirateFugues = thePirateFugues;
+          if (GlobalSwitch.GLOBAL.openPreviousScore)
+            thePirateFugues.openAction();
+          if (Objects.nonNull(splashScreen))
+            splashScreen.dispose();
+        } else {
+          JOptionPane.showMessageDialog(null, "configuration deficient", "launch error", JOptionPane.ERROR_MESSAGE);
+        }
+      } else
+        System.err.println("already running");
+    } catch (Exception e) {
+      e.printStackTrace();
     }
   }
 }
