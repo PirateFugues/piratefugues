@@ -7,6 +7,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
+import ch.alpine.bridge.col.HuePalette;
 import ch.alpine.bridge.io.HtmlUtf8;
 import ch.alpine.sonata.KeyMode;
 import ch.alpine.sonata.KeySignature;
@@ -23,7 +24,6 @@ import ch.alpine.sonata.tri.Triad;
 import ch.alpine.sonata.tri.TriadFormat;
 import ch.alpine.sonata.tri.VerbatimFormat;
 import ch.alpine.tensor.col.ColorDataLists;
-import sys.col.HuePalette;
 import tpf.cfg.ExportStatic;
 import tpf.cfg.GlobalSwitch;
 

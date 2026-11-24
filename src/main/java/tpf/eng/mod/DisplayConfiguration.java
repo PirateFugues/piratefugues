@@ -5,9 +5,9 @@ import java.awt.Color;
 import java.util.Deque;
 import java.util.concurrent.ConcurrentLinkedDeque;
 
+import ch.alpine.bridge.col.HuePalette;
 import ch.alpine.sonata.Attributes;
 import ch.alpine.tensor.ext.Hue;
-import sys.col.HuePalette;
 import sys.dat.Manager;
 import sys.mat.IntRange;
 import tpf.eng.sub.StringSubscriber;

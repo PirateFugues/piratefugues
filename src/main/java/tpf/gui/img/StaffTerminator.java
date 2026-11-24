@@ -3,7 +3,7 @@ package tpf.gui.img;
 
 import java.awt.image.BufferedImage;
 
-import sys.col.ImageConvert;
+import sys.img.ImageConvert;
 
 public class StaffTerminator {
   public final static StaffTerminator default_instance = new StaffTerminator("none", new BufferedImage(185, 128, BufferedImage.TYPE_INT_ARGB));

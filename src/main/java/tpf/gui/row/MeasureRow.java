@@ -13,10 +13,10 @@ import java.util.List;
 import javax.swing.ButtonGroup;
 import javax.swing.JCheckBox;
 
+import ch.alpine.bridge.col.HuePalette;
 import ch.alpine.sonata.Division;
 import ch.alpine.sonata.Metric;
 import ch.alpine.sonata.ScoreEntry;
-import sys.col.HuePalette;
 import sys.mat.IntRange;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.VoiceModel;

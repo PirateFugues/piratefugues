@@ -9,7 +9,7 @@ import javax.swing.ImageIcon;
 
 import ch.alpine.sonata.Dynamic;
 import ch.alpine.sonata.tri.cho.ChordScore;
-import sys.col.ImageConvert;
+import sys.img.ImageConvert;
 
 public abstract class VirtualStudio {
   public static final Dimension iconDimension = new Dimension(52, 28);

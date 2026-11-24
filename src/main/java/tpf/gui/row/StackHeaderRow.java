@@ -11,9 +11,9 @@ import java.util.NavigableSet;
 import java.util.Set;
 import java.util.Stack;
 
+import ch.alpine.bridge.col.HuePalette;
 import ch.alpine.sonata.Relation;
 import ch.alpine.sonata.ScoreEntry;
-import sys.col.HuePalette;
 import sys.mat.IntRange;
 import tpf.cfg.GlobalSwitch;
 import tpf.eng.mod.VoiceModel;

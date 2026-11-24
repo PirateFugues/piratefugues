@@ -8,10 +8,12 @@ import java.awt.Point;
 import java.awt.Polygon;
 import java.util.List;
 import java.util.Map.Entry;
+
+import ch.alpine.bridge.col.HuePalette;
+
 import java.util.NavigableSet;
 import java.util.Set;
 
-import sys.col.HuePalette;
 import sys.mat.IntRange;
 import tpf.gui.eng.ModernRender;
 import tpf.gui.row.MultiVoiceRow;

@@ -8,7 +8,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JToggleButton;
 import javax.swing.JToolBar;
 
-import sys.col.ImageConvert;
+import sys.img.ImageConvert;
 import tpf.plg.inl.InlayPlugin;
 import tpf.prj.bas.Condition;
 import tpf.syn.bld.ConditionBuilder;

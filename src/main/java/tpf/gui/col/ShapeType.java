@@ -5,7 +5,7 @@ import java.awt.Color;
 import java.util.EnumSet;
 import java.util.Set;
 
-import sys.col.HuePalette;
+import ch.alpine.bridge.col.HuePalette;
 
 /** first elements are delivered with priority */
 public enum ShapeType {

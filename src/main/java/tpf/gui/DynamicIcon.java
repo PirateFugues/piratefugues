@@ -12,7 +12,7 @@ import javax.swing.ImageIcon;
 
 import ch.alpine.sonata.Dynamic;
 import ch.alpine.tensor.ext.MergeIllegal;
-import sys.col.ImageConvert;
+import sys.img.ImageConvert;
 
 public class DynamicIcon {
   public static final Map<Dynamic, DynamicIcon> MAP = Collections.unmodifiableMap(Stream.of(Dynamic.values()) //

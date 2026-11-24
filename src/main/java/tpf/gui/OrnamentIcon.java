@@ -14,7 +14,7 @@ import javax.swing.ImageIcon;
 import ch.alpine.sonata.Ornament;
 import ch.alpine.sonata.Stem;
 import ch.alpine.tensor.ext.MergeIllegal;
-import sys.col.ImageConvert;
+import sys.img.ImageConvert;
 
 public class OrnamentIcon {
   public static final Map<Ornament, OrnamentIcon> MAP = Collections.unmodifiableMap(Stream.of(Ornament.values()) //

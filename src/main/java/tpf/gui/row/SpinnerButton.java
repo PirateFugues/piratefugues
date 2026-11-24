@@ -7,7 +7,7 @@ import java.awt.event.ActionListener;
 
 import javax.swing.JButton;
 
-import sys.col.HuePalette;
+import ch.alpine.bridge.col.HuePalette;
 
 abstract class SpinnerButton {
   public final JButton jButton = new JButton();
