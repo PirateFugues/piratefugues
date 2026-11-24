@@ -7,7 +7,7 @@ import java.awt.event.ActionListener;
 
 import javax.swing.JButton;
 
-import ch.alpine.bridge.col.HuePalette;
+import ch.alpine.sonata.enc.Encodings;
 
 abstract class SpinnerButton {
   public final JButton jButton = new JButton();
@@ -29,7 +29,7 @@ abstract class SpinnerButton {
   }
 
   public Color getBackgroundColor() {
-    return 0 == value ? null : HuePalette.LUMA.getColor(value - 1);
+    return 0 == value ? null : Encodings.LUMA.getColor(value - 1);
   }
 
   public void setValue(int value) {

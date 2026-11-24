@@ -7,10 +7,10 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
-import ch.alpine.bridge.col.HuePalette;
 import ch.alpine.bridge.io.HtmlUtf8;
 import ch.alpine.sonata.KeyMode;
 import ch.alpine.sonata.KeySignature;
+import ch.alpine.sonata.enc.Encodings;
 import ch.alpine.sonata.hrm.Theory;
 import ch.alpine.sonata.tri.Chord;
 import ch.alpine.sonata.tri.ChromaticFormat;
@@ -80,7 +80,7 @@ class TheoryList {
             Integer myInteger = myTypeMap.get(myKeyMode).getType(triad);
             int type = myInteger == null ? 0 : myInteger;
             Color color = ColorDataLists._250.cyclic().getColor(type);
-            Color myColor = HuePalette.LUMA.getColor(type, 0.4, 1, 1);
+            Color myColor = Encodings.LUMA.getColor(type, 0.4, 1, 1);
             myHtmlUtf8.append(String.format("<td bgcolor=%s>", HtmlUtf8.color(myColor)));
             boolean myBoolean = myKeyMode.equals(KeyMode.IONIAN) || myKeyMode.equals(KeyMode.AEOLIAN);
             if (myBoolean)

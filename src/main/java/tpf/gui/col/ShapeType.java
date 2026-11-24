@@ -5,7 +5,7 @@ import java.awt.Color;
 import java.util.EnumSet;
 import java.util.Set;
 
-import ch.alpine.bridge.col.HuePalette;
+import ch.alpine.sonata.enc.Encodings;
 
 /** first elements are delivered with priority */
 public enum ShapeType {
@@ -47,6 +47,6 @@ public enum ShapeType {
       PLAY_START);
 
   public Color getColor(double s, double v, double a) {
-    return HuePalette.LUMA.getColor(ordinal(), s, v, a);
+    return Encodings.LUMA.getColor(ordinal(), s, v, a);
   }
 }

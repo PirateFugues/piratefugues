@@ -13,10 +13,10 @@ import java.util.List;
 import javax.swing.ButtonGroup;
 import javax.swing.JCheckBox;
 
-import ch.alpine.bridge.col.HuePalette;
 import ch.alpine.sonata.Division;
 import ch.alpine.sonata.Metric;
 import ch.alpine.sonata.ScoreEntry;
+import ch.alpine.sonata.enc.Encodings;
 import sys.mat.IntRange;
 import tpf.eng.mod.ScoreModel;
 import tpf.eng.mod.VoiceModel;
@@ -38,7 +38,7 @@ public class MeasureRow extends TickedRow {
     for (VoiceModel voiceModel : scoreModel.voiceModelList) {
       JCheckBox jCheckBox = new JCheckBox();
       jCheckBox.setToolTipText("select as rhythm pattern for voice " + voiceModel.getIndex());
-      jCheckBox.setBackground(HuePalette.LUMA.getColor(voiceModel.getIndex()));
+      jCheckBox.setBackground(Encodings.LUMA.getColor(voiceModel.getIndex()));
       jCheckBox.addActionListener(_ -> {
         overrideMeasureSpice(voiceModel.getIndex());
         MeasurePlugin measurePlugin = (MeasurePlugin) abstractPlugin;

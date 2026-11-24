@@ -7,6 +7,7 @@ import java.util.concurrent.ConcurrentLinkedDeque;
 
 import ch.alpine.bridge.col.HuePalette;
 import ch.alpine.sonata.Attributes;
+import ch.alpine.sonata.enc.Encodings;
 import ch.alpine.tensor.ext.Hue;
 import sys.dat.Manager;
 import sys.mat.IntRange;
@@ -52,7 +53,7 @@ public class DisplayConfiguration {
   public int colorValue = 8;
   public int colorGradient = 6;
   // ---
-  public HuePalette palette = HuePalette.LUMA; // ColorDataLists._250.cyclic();
+  public HuePalette palette = Encodings.LUMA; // ColorDataLists._250.cyclic();
   public final SubscriberList<StringSubscriber> stringSubscribers = new SubscriberList<>();
   private Deque<String> deque = new ConcurrentLinkedDeque<>(); // to show in frame title
 

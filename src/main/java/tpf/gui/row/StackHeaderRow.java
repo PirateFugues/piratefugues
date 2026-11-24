@@ -11,9 +11,9 @@ import java.util.NavigableSet;
 import java.util.Set;
 import java.util.Stack;
 
-import ch.alpine.bridge.col.HuePalette;
 import ch.alpine.sonata.Relation;
 import ch.alpine.sonata.ScoreEntry;
+import ch.alpine.sonata.enc.Encodings;
 import sys.mat.IntRange;
 import tpf.cfg.GlobalSwitch;
 import tpf.eng.mod.VoiceModel;
@@ -108,7 +108,7 @@ public class StackHeaderRow extends StaffHeaderRow implements StackSubscriber {
     // VoiceSpice; effectively there is just one BLOCKED state
     final boolean isBlocked = stackBuilder.voiceSpice.isBlocked(voice);
     if (isBlocked) {
-      graphics.setColor(HuePalette.LUMA.getColor(0, 1, 1, .125));
+      graphics.setColor(Encodings.LUMA.getColor(0, 1, 1, .125));
       // final Color red = LumaPalette.default13.getColor(0, .75, .75, .333);
       // myGraphics.setPaint(new LinearGradientPaint( //
       // 0, 0, 0, height, new float[] { 0.f, 0.333f, 0.666f, 1.0f }, //

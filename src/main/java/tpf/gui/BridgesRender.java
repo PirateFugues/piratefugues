@@ -8,12 +8,10 @@ import java.awt.Point;
 import java.awt.Polygon;
 import java.util.List;
 import java.util.Map.Entry;
-
-import ch.alpine.bridge.col.HuePalette;
-
 import java.util.NavigableSet;
 import java.util.Set;
 
+import ch.alpine.sonata.enc.Encodings;
 import sys.mat.IntRange;
 import tpf.gui.eng.ModernRender;
 import tpf.gui.row.MultiVoiceRow;
@@ -29,8 +27,8 @@ public enum BridgesRender {
   }
 
   public static void renderBridge(Graphics2D graphics, MultiVoiceRow multiVoiceRow, Set<Integer> set, Bridges bridges) {
-    Color color = HuePalette.LUMA.getColor(Math.abs(bridges.type), .8, 1, 0.75);
-    Color colorL = HuePalette.LUMA.getColor(Math.abs(bridges.type), .8, 1, 0.5);
+    Color color = Encodings.LUMA.getColor(Math.abs(bridges.type), .8, 1, 0.75);
+    Color colorL = Encodings.LUMA.getColor(Math.abs(bridges.type), .8, 1, 0.5);
     IntRange ticksRange = multiVoiceRow.abstractPlugin.getTicksRange((NavigableSet<Integer>) bridges.navigableMap.keySet());
     for (Entry<Integer, List<Bridge>> entry : bridges.navigableMap.subMap(0, ticksRange.max()).entrySet()) {
       final int ticks = entry.getKey();
