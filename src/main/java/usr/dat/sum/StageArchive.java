@@ -66,7 +66,7 @@ class StageArchive {
           // myMap.get(key).stream().reduce(Boolean::logicalAnd); // not sure
           boolean keep = 0 < map.get(key).stream() //
               .filter(myBoolean -> !myBoolean) //
-              .count(); // TODO TPF only tested once
+              .count(); // TODO only tested once
           // ---
           String mySuffix = split[2].substring(keep ? 0 : 1);
           File myFile = new File(myDir, mySuffix);

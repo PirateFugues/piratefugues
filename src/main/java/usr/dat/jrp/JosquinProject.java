@@ -11,7 +11,7 @@ import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
 
 class JosquinProject {
-  // TODO TPF NONO
+  // TODO NONO
   static final File root = new File("/media/datahaki/media/resource/josquin");
   static final String prefix = "Renaissance";
   // ---

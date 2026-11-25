@@ -35,7 +35,7 @@ public class OrnamentIcon {
     imageIconHi = ComponentFactory.getIcon("ornament_hi/" + title);
     // File file = ;
     ImageIcon myImageIconLo = ComponentFactory.getIcon("ornament_lo/" + title);
-    // TODO NOTATION
+    // TODO
     // : imageIconHi;
     boolean nok = imageIconHi == null || imageIconHi.getIconWidth() < 0;
     lightIconHi = nok ? null : ImageConvert.reduceIntensity(imageIconHi.getImage(), 0.7);

@@ -112,7 +112,7 @@ public class LilypondFontBrowser {
       appendHead(htmlUtf8);
       htmlUtf8.append(myStringSingle);
     }
-    GlobalSwitch.open(myIndex); // TODO TPF location no good
+    GlobalSwitch.open(myIndex); // TODO location no good
   }
 
   private void appendHead(HtmlUtf8 htmlUtf8) {

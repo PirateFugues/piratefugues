@@ -32,7 +32,7 @@ import tpf.mid.vst.PianoteqPreset;
 import tpf.utl.ext.LameBatch;
 import tpf.utl.ext.Pianoteq;
 
-// TODO TPF this class does too much
+// TODO this class does too much
 public enum Exports {
   ;
   public static void withUi(Encoding encoding, TagModel tagModel) {
@@ -70,7 +70,7 @@ public enum Exports {
     }
     return null;
   }
-  // TODO TPF extract to specialized class
+  // TODO extract to specialized class
   // public static void lilypond1280x720(TagModel tagModel, int global_staff_size) {
   // // final Encoding encoding = Encoding.LILYPOND_PDF;
   // LilypondParam exportOptions = new LilypondParam(tagModel.myScore);

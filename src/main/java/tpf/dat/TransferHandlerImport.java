@@ -59,7 +59,7 @@ public class TransferHandlerImport extends TransferHandler {
               try {
                 HcSvntDracones.standardFrames(TagModel.create(tag, score, Condition.scoremodelDefault));
               } catch (IOException e) {
-                // TODO TPF Auto-generated catch block
+                // TODO Auto-generated catch block
                 e.printStackTrace();
               }
             }

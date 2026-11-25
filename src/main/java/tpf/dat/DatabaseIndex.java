@@ -56,7 +56,7 @@ abstract class DatabaseIndex {
       for (String row : lines) {
         String[] mySplit = row.split("=");
         final String string = mySplit[0].trim();
-        final String description = 1 < mySplit.length ? mySplit[1].trim() : null; // TODO TPF probably "" better than null
+        final String description = 1 < mySplit.length ? mySplit[1].trim() : null; // TODO probably "" better than null
         File myFile = new File(directory, string);
         if (myFile.isDirectory()) {
           PathName filename = PathName.of(myFile.toPath());

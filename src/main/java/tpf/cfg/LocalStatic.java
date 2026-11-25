@@ -53,7 +53,7 @@ public enum LocalStatic {
   }
 
   public static String getLink() {
-    // TODO TPF
+    // TODO
     return "http://djtascha.de/the-pirate-fugues/";
   }
 }

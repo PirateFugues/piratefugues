@@ -61,7 +61,7 @@ public class ThePirateFugues {
   private final Manager manager = LocalStatic.INSTANCE.getUserManager(getClass());
   private final List<String> recent = manager.getListString("RecentTags", "", ",");
   final PirateLogo pirateLogo = new PirateLogo();
-  private final SplitTagSelector splitTagSelector = new SplitTagSelector(true) { // TODO TPF receive imported/created notification
+  private final SplitTagSelector splitTagSelector = new SplitTagSelector(true) { // TODO receive imported/created notification
     @Override
     public void selectionPerformed(Tag tag) {
       openAction();

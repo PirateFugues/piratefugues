@@ -35,7 +35,7 @@ public enum Musedatas {
     };
   }
 
-  // TODO TPF should return optional!
+  // TODO should return optional!
   public static Musedata of(String string) {
     return MAP.get(mapKey(string));
   }

@@ -33,7 +33,7 @@ public class PlaybackModel {
     return ++playLive_index;
   }
 
-  // TODO TPF API and implementation not good, should be exact
+  // TODO API and implementation not good, should be exact
   public void restoreSilence() {
     for (PitchPlayback pitchPlayback : copyOnWriteArraySet)
       new MidiLive(TpfLocal.INSTANCE.getMidiPut()).play( //

@@ -192,7 +192,7 @@ public class VoiceModel {
         // ---
         final int playLive_final = scoreModel.playbackModel.playLive( //
             note.tone().pitch(), scoreModel.audioModel.getNormalVelocity(), //
-            0 // voice.channel // FIXME TPF
+            0 // voice.channel // FIXME
         );
         new Thread(() -> {
           try {

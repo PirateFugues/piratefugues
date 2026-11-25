@@ -73,7 +73,7 @@ class SchemelliStats {
       int oks = (int) myJointProjection.navigableMap.values().stream().filter(i -> i != 0).count();
       final String myKey = tag.title + "." + myCondition;
       Scalar fraction = Rational.of(oks, myJointProjection.navigableMap.size());
-      // TODO TPF convert to % then round
+      // TODO convert to % then round
       int myInt = Round.intValueExact(fraction.multiply(RealScalar.of(100)));
       System.out.println(myKey + "=" + myInt);
       manager.setProperty(myKey, myInt);

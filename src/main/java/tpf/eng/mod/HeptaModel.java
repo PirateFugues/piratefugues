@@ -32,7 +32,7 @@
 // int ticks = entry.getKey();
 // Hepta myHepta = entry.getValue();
 // navigableMap.put(ticks, //
-// // TODO TPF algo is preliminary
+// // TODO algo is preliminary
 // DodecatonicScale.create(myScore.keySignature.chromaticScale(), myHepta));
 // }
 // }
@@ -99,7 +99,7 @@
 // public boolean isToneInsideAt(int ticks, Tone tone) {
 // return getHeptaAt(ticks).containsTone(tone);
 // }
-// // ------------------------ TODO TPF APPROVE ------------------------
+// // ------------------------ TODO APPROVE ------------------------
 // // public void update() {
 // // Heptas.updateCoverMap(myScoreModel.myScore, myNavigableMap);
 // // }
