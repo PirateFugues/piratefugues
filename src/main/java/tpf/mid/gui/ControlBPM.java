@@ -103,7 +103,7 @@ public abstract class ControlBPM {
     jSlider.addMouseWheelListener(new MouseWheelListener() {
       @Override
       public void mouseWheelMoved(MouseWheelEvent myMouseWheelEvent) {
-        setBPM(getBPM().add(SI.PER_MINUTE.quantity(-myMouseWheelEvent.getWheelRotation())));
+        setBPM(getBPM().add(SI.PER_MINUTE.equipWithUnit(-myMouseWheelEvent.getWheelRotation())));
         userAction();
       }
     });
@@ -145,7 +145,7 @@ public abstract class ControlBPM {
   }
 
   public Scalar getBPM() {
-    return SI.PER_MINUTE.quantity(jSlider.getValue());
+    return SI.PER_MINUTE.equipWithUnit(jSlider.getValue());
   }
 
   /** @return Score to update bpm and display duration */

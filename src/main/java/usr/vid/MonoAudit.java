@@ -92,7 +92,7 @@ enum MonoAudit {
 
   static void main() {
     Score myScore = TagIO.read(Tag.findByTitle("sin02"));
-    myScore.bpm = SI.PER_MINUTE.quantity(144);
+    myScore.bpm = SI.PER_MINUTE.equipWithUnit(144);
     MonoAudit.of(myScore);
     // ScoreModel myScoreModel = new ScoreModel(myScore, Condition.scoremodel_default);
     // myScoreModel.myKeyMode = KeyMode.aeolian;

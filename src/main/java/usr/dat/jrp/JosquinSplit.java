@@ -30,7 +30,7 @@ class JosquinSplit {
       for (Voice voice : score.voices) {
         Stylist.assignBestClef(voice, Clef.piano_extended);
       }
-      score.bpm = SI.PER_MINUTE.quantity(120);
+      score.bpm = SI.PER_MINUTE.equipWithUnit(120);
       // ---
       if (score.title.startsWith(filename.title()))
         score.title = score.title.substring(filename.title().length());

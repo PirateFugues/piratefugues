@@ -21,7 +21,7 @@ public class TempoDatabase extends TagDatabase {
   public Scalar getTempo(Tag tag, Scalar myFloat) {
     checkHasRequest("get", tag);
     return containsKey(tag) //
-        ? SI.PER_MINUTE.quantity(getFloat(tag, SI.PER_MINUTE.floatValue(myFloat)))
+        ? SI.PER_MINUTE.equipWithUnit(getFloat(tag, SI.PER_MINUTE.floatValue(myFloat)))
         : myFloat;
   }
 

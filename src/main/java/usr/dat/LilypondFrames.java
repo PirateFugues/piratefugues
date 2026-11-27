@@ -22,7 +22,7 @@ import tpf.dat.Tag;
 import tpf.utl.ext.Lilypond;
 
 class LilypondFrames {
-  static final Scalar virtualdub_default_framerate = SI.PER_SECOND.quantity(10);
+  static final Scalar virtualdub_default_framerate = SI.PER_SECOND.equipWithUnit(10);
   // ---
   final Scalar framerate;
   final Collection<File> collection;
