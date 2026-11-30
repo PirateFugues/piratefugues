@@ -27,22 +27,18 @@ class MusedataIteratorTest {
 
       @Override
       public void beforeEach(Musedata musedata) {
-        // TODO Auto-generated method stub
       }
 
       @Override
       public void beforeAll(int total) {
-        // TODO Auto-generated method stub
       }
 
       @Override
       public void afterEach(Musedata musedata) {
-        // TODO Auto-generated method stub
       }
 
       @Override
       public void afterAll() {
-        // TODO Auto-generated method stub
       }
     };
     GlobalPtr.GLOBAL.database.directory = HomeDirectory.Database.resolve("PirateFugues", "Database").toFile();

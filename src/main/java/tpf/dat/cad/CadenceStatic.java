@@ -47,7 +47,6 @@ public class CadenceStatic extends CadenceBuilder {
     try {
       Export.object(FILE.toPath(), cadenceDatabase);
     } catch (IOException e) {
-      // TODO Auto-generated catch block
       e.printStackTrace();
     }
     database = cadenceDatabase;
