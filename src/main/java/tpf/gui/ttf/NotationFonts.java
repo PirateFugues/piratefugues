@@ -25,7 +25,7 @@ public enum NotationFonts {
 
   private static List<File> getFilenames(File myDir) {
     return new ArrayList<>();
-    // FIXME TPF
+    // FIXME
     // return Collections.emptyList();
     // return Stream.of(myDir.listFiles()) //
     // .filter(SvgFont::qualifies) //
@@ -36,7 +36,7 @@ public enum NotationFonts {
   static {
     final File myDirLilypond = LocalStatic.INSTANCE.getBranch("notation-lilypond");
     System.out.println(myDirLilypond);
-    // TODO TPF remove after next release
+    // TODO remove after next release
     {
       File file = LocalStatic.INSTANCE.getBranch("notation");
       if (file.exists()) {

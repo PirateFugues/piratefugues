@@ -59,7 +59,7 @@ public class FrameGroup {
         .isPresent();
   }
 
-  // TODO TPF design is NOT GOOD, since can be called multiple times
+  // TODO design is NOT GOOD, since can be called multiple times
   public void buildAll(TagModel tagModel) {
     list.add(WindowType.macro.createAbstractFrame(tagModel));
     list.add(WindowType.library.createAbstractFrame(tagModel));

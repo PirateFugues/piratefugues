@@ -153,7 +153,7 @@ public class EditorHeaderRow extends HooksHeaderRow {
                 ScoreEntry.ticksMark(ticksRange.min()), //
                 ScoreEntry.ticksMark(ticksRange.max())).keySet());
       }
-      Map<Integer, Note> map = voiceModel.voice.getNoteMapAbsolute(); // TODO TPF not efficient
+      Map<Integer, Note> map = voiceModel.voice.getNoteMapAbsolute(); // TODO not efficient
       FontMetrics fontMetrics = graphics.getFontMetrics();
       for (ScoreEntry scoreEntry : collection)
         if (scoreEntry.voice() == voice) {

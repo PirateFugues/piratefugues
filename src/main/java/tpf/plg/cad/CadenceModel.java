@@ -99,7 +99,7 @@ public class CadenceModel {
     else if (_myBeg && _myEnd)
       updateCadence(scoreModel.getCadenceSheaf().fromTo(toKeySign0(myBeg), toKeySign0(myEnd), maxLength), this::fromKeySign0);
     else
-      // TODO TPF user defined cadence list; copy paste chords for cadenceCustom list
+      // TODO user defined cadence list; copy paste chords for cadenceCustom list
       updateCadence(new CadenceResultSet(), this::fromKeySign0);
     repaintRows();
   }

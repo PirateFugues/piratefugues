@@ -129,7 +129,7 @@ public class ChordCoverageRow extends ChordRow {
     // Note note = voice.getNote(c0, exact);
     // if (note != null && triad.set().contains(note.tone().natur()))
     // scale.transposeInstance(note, delta);
-    // // TODO TPF may want to prevent that notes are transposed out of bounds! make option in GUI
+    // // TODO may want to prevent that notes are transposed out of bounds! make option in GUI
     // }
     // // ---
     // scoreModel.fireChange(interval.getKey(), interval.getValue());

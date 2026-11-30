@@ -20,7 +20,7 @@ import tpf.plg.Plugin;
 import tpf.plg.ScorePlugin;
 import tpf.prj.bas.Condition;
 
-// TODO TPF name is too generic
+// TODO name is too generic
 public enum Offscreen {
   ;
   // ??? see MonoEvolution how to ideally take pictures

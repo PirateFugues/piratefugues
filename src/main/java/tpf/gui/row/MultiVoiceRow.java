@@ -136,7 +136,7 @@ public abstract class MultiVoiceRow extends StaffRow {
     return voiceModelList.size() == 1;
   }
 
-  protected final VoiceModel getFirstVoiceModel() { // TODO TPF design so that this is only valid for single-voice rows
+  protected final VoiceModel getFirstVoiceModel() { // TODO design so that this is only valid for single-voice rows
     // new RuntimeException("choice of voice is not unique!").printStackTrace();
     return voiceModelList.get(0);
   }
@@ -254,7 +254,7 @@ public abstract class MultiVoiceRow extends StaffRow {
       if (order <= count) {
         count = 0;
         order *= 2;
-        // TODO TPF investigate whether this should be related to division at all
+        // TODO investigate whether this should be related to division at all
         // right now 1/8 * 2 = 1/4 and bars go like that
       }
     }
@@ -338,7 +338,7 @@ public abstract class MultiVoiceRow extends StaffRow {
           // Point point = getPoint(ticks, note.tone().ivory().ivory());
           // int cen = stem.signature() * 3 * ivory_unit;
           // Shape shape = new Rectangle2D.Double(ticks * ticks_unit, point.y - cen - 2 * ivory_unit, ticks_unit, 4 * ivory_unit);
-          // addShape(ShapeType.TONE_NOT_IMPLIED, note, new ScoreEntry(ticks, _voice), shape); // TODO TPF and then modif hepta
+          // addShape(ShapeType.TONE_NOT_IMPLIED, note, new ScoreEntry(ticks, _voice), shape); // TODO and then modif hepta
           // Color color = isImplied ? new Color(255, 255, 128, 96) : new Color(255, 128, 128, 96);
           // graphics.setColor(color);
           // graphics.fill(shape);
@@ -390,7 +390,7 @@ public abstract class MultiVoiceRow extends StaffRow {
     }
   }
 
-  @Deprecated // TODO TPF evaluate function
+  @Deprecated // TODO evaluate function
   private void renderScoreEntryProjections(Graphics2D myGraphics, VoiceModel myVoiceModel) {
     Voice myVoice = myVoiceModel.voice;
     final int voice = myVoiceModel.getIndex();

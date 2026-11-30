@@ -32,7 +32,7 @@ class RepertoireGrid extends PanelGrid {
         spinnerLabel.addToComponent(jPanel, toolTip);
       }
       {
-        // TODO TPF material minimum length should be configurable
+        // TODO material minimum length should be configurable
         String toolTip = "material minimum length/minimum entropy";
         SpinnerLabel<Integer> spinnerLabel = SpinnerLabel.of(3, 4, 5, 6);
         spinnerLabel.addSpinnerListener(_ -> {

@@ -252,7 +252,7 @@ public abstract class TickedRow extends AbstractRow {
       // if (next != null) {
       pix = Math.min(pix, Math.max(0, next * ticks_unit - width - 2));
       // }
-      // TODO TPF check for visibility
+      // TODO check for visibility
       Rectangle rectangle = new Rectangle(pix, alignTop ? 0 : height - texth, width + 2, texth);
       addShape(ShapeType.LYRIC, entry.getValue(), new ScoreEntry(ticks, voice), rectangle);
       graphics.setColor(ColorUtil.alpha064(Color.WHITE)); // white

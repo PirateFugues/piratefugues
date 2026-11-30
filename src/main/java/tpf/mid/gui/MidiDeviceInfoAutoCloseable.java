@@ -8,7 +8,7 @@ import javax.sound.midi.MidiDevice.Info;
 import javax.sound.midi.MidiSystem;
 import javax.sound.midi.MidiUnavailableException;
 
-// TODO TPF bad design! since null may be used in getMidiDevice!
+// TODO bad design! since null may be used in getMidiDevice!
 public class MidiDeviceInfoAutoCloseable implements AutoCloseable {
   private Info info = null;
 

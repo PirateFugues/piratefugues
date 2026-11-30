@@ -152,7 +152,7 @@ public class ScoreModel {
   public static final List<Integer> matcherLimits = List.of(200, 500, 1000, 2000);
   public int matcherLimit = 500;
   // ---
-  public boolean conditionerTangentsBundle = true; // TODO TPF move somewhere else
+  public boolean conditionerTangentsBundle = true; // TODO  move somewhere else
   // ---
   public final SubscriberList<MetaSubscriber> metaSubscribers = new SubscriberList<>();
   public final SubscriberList<EditorSubscriber> editorSubscribers = new SubscriberList<>();

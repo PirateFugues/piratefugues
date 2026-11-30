@@ -56,7 +56,7 @@ public abstract class SplitTagSelector implements TagSelector {
   }
 
   public void rebuildIndex() {
-    // TODO TPF !?
+    // TODO !?
   }
 
   public void setEnabled(boolean myBoolean) {

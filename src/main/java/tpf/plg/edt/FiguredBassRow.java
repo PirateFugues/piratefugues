@@ -37,7 +37,7 @@ import tpf.plg.cad.ChordRow;
 
 public class FiguredBassRow extends TickedRow {
   final VoiceModel voiceModel;
-  final KeyListener keyListener = new KeyAdapter() { // TODO TPF extract to abstract class
+  final KeyListener keyListener = new KeyAdapter() { // TODO extract to abstract class
     @Override
     public void keyPressed(KeyEvent keyEvent) {
       Point point = jComponent.getMousePosition();

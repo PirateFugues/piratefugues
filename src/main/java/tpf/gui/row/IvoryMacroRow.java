@@ -25,7 +25,7 @@ import tpf.gui.ColorUtil;
 import tpf.mid.vst.MidiCompiler;
 
 public class IvoryMacroRow extends TickedRow {
-  // TODO TPF ivoryMacroRow is pretty wrong, since not chromatic but ivory!
+  // TODO ivoryMacroRow is pretty wrong, since not chromatic but ivory!
   static final int margin = 1;
   private final VoiceModel voiceModel;
   private final int pitch_unit = 2; // also used as ivory_unit, but macroRow uses this as pitch unit!
@@ -57,7 +57,7 @@ public class IvoryMacroRow extends TickedRow {
     // ---
     PitchRange pitchRange = scoreModel.clefBoundsModel.getPitchRange(voiceModel.voice.clef);
     int span = pitchRange.getWidth();
-    // FIXME TPF not sure why transpose==0
+    // FIXME not sure why transpose==0
     int upper = pitchRange.max(); // myVoiceModel.myVoice.myClef.getPitchRange().max;
     // int piw = span;
     for (Entry<Integer, Torrent> entry : voiceModel.voice) {

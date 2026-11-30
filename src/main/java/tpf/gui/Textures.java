@@ -25,7 +25,7 @@ import tpf.cfg.LocalStatic;
 import tpf.plg.AbstractPlugin;
 import tpf.plg.Plugin;
 
-// TODO TPF name is too generic
+// TODO name is too generic
 public class Textures {
   private static Textures instance = null;
 

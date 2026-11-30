@@ -18,9 +18,9 @@ import tpf.eng.sub.AudioSubscriber;
 import tpf.eng.sub.InlaySubscriber;
 import tpf.syn.Inlay;
 
-// TODO TPF midi playback in hauptwerk is flawed at the beginning if multi voices use same channel but only one voice defines dynamics at the beginning
-// TODO TPF note down is silent when organ is selected
-// TODO TPF should be independent of score model! see Playalong
+// TODO midi playback in hauptwerk is flawed at the beginning if multi voices use same channel but only one voice defines dynamics at the beginning
+// TODO note down is silent when organ is selected
+// TODO should be independent of score model! see Playalong
 public class AdvAudioModel extends AudioModel {
   public final ScoreModel scoreModel;
   // ---
@@ -96,7 +96,7 @@ public class AdvAudioModel extends AudioModel {
       scoreModel.playbackScheduler.playSequence(midiSequence, audioConfiguration, audio_ticks);
     }
   }
-  // TODO TPF limp and ritardando don't go together
+  // TODO limp and ritardando don't go together
 
   public boolean selectAll() {
     Optional<Integer> optional = scoreModel.myScore.entry();
