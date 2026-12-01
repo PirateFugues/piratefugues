@@ -134,7 +134,8 @@ public class TagSelectorMenu extends StandardMenu {
   }
 
   public static JMenuItem createJMenuItem(TagSelector tagSelector, Tag tag) {
-    String tempo = TempoDatabase.getInstance().containsKey(tag) ? "\u3000\u2669=" + TempoDatabase.getInstance().getTempo(tag, SI.PER_MINUTE.equipWithUnit(-1))
+    String tempo = TempoDatabase.getInstance().containsKey(tag)
+        ? "\u3000\u2669=" + TempoDatabase.getInstance().getTempo(tag, SI.PER_MINUTE.equipWithUnit(-1))
         : "";
     Optional<KeyMode> optional = KeyModeDatabase.INSTANCE.getKeyMode(tag, false);
     String mode = optional.isPresent() ? "\u3000" + optional.orElseThrow() : "";

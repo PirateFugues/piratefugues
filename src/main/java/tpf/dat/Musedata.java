@@ -50,8 +50,10 @@ public final class Musedata implements Comparable<Musedata> {
 
   /** returns a sorted set with {@link Tag}s associated to resources in the musedata directory */
   public Stream<Tag> getTagStream() {
-    return directory.exists() ? Stream.of(directory.listFiles(new ImportFileFilter())) //
-        .map(myFile -> new Tag(this, myFile)).sorted() : Stream.empty(); //
+    return directory.exists()
+        ? Stream.of(directory.listFiles(new ImportFileFilter())) //
+            .map(myFile -> new Tag(this, myFile)).sorted()
+        : Stream.empty(); //
   }
 
   public List<Tag> getTagList() {

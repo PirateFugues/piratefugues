@@ -232,7 +232,8 @@ public class TowerEmitter extends CoreEmitter {
       // if (overlaps) // this cutting might ruin the glue_right property
       // ticks = myTowerInstruction.canLower(ticks);
       int ticks_final = Math.min(ticks, limit_ticks); // relevant at the end of the score
-      Set<ScoreArray> myFinal = ticks == ticks_final ? set
+      Set<ScoreArray> myFinal = ticks == ticks_final
+          ? set
           : set.stream() //
               .map(myScoreArray -> myScoreArray.extract(0, ticks_final)) //
               .collect(Collectors.toCollection(() -> new HashSet<>()));
