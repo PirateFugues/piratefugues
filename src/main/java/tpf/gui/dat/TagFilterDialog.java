@@ -103,7 +103,7 @@ public class TagFilterDialog extends AbstractTagFilterDialog implements TagSelec
         if (!defaultListModel.isEmpty())
           shutdown();
       }
-    }).addListenersTo(jList);
+    }).attachTo(jList);
     jDialog.addWindowListener(new WindowAdapter() {
       @Override
       public void windowClosing(WindowEvent myWindowEvent) {

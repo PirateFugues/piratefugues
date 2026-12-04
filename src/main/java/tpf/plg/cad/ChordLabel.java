@@ -82,7 +82,7 @@ class ChordLabel implements LazyMouseListener {
 
   ChordLabel(ScoreModel scoreModel) {
     this.scoreModel = scoreModel;
-    new LazyMouse(this).addListenersTo(jComponent);
+    new LazyMouse(this).attachTo(jComponent);
   }
 
   protected boolean isSelected() {

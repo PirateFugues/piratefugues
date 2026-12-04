@@ -52,7 +52,7 @@ public class BulkMenu {
     new LazyMouse(_ -> {
       if (!musedataSet.isEmpty())
         create();
-    }).addListenersTo(jButton);
+    }).attachTo(jButton);
     this.musedataSet = musedataSet;
     this.scoreModel = scoreModel;
   }

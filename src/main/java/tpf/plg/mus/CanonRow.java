@@ -72,7 +72,7 @@ class CanonRow extends PanelGrid {
             // myCanonMenu.set
             canonMenu.south(spinnerLabel, spinnerLabel.getValue());
           }
-        }).addListenersTo(spinnerLabel);
+        }).attachTo(spinnerLabel);
         spinnerLabel.addToComponent(jPanel, "");
       }
       {

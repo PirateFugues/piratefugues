@@ -87,7 +87,7 @@ public abstract class ControlBPM {
           break;
         }
       }
-    }).addListenersTo(jSlider);
+    }).attachTo(jSlider);
     jSlider.addMouseListener(new MouseAdapter() {
       @Override
       public void mousePressed(MouseEvent myMouseEvent) {

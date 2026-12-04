@@ -35,7 +35,7 @@ public abstract class SplitTagSelector implements TagSelector {
             selectionPerformed(tag);
         }
       }
-    }).addListenersTo(spinnerLabel);
+    }).attachTo(spinnerLabel);
     spinnerLabel.setMenuEnabled(false);
     jPanel.add(spinnerLabel);
   }

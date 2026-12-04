@@ -36,7 +36,7 @@ abstract class AdvancedTextField {
         stringInputDialog.setText(jTextField.getText());
         stringInputDialog.showBlocking();
       }
-    }).addListenersTo(jTextField);
+    }).attachTo(jTextField);
     jTextField.getDocument().addDocumentListener(new DocumentListener() {
       @Override
       public void insertUpdate(DocumentEvent documentEvent) {

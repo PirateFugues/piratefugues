@@ -73,7 +73,7 @@ public abstract class AbstractRow implements MouseListener, MouseMotionListener,
 
   protected AbstractRow() {
     jPanel.setOpaque(false);
-    new LazyMouse(this).addListenersTo(jComponent);
+    new LazyMouse(this).attachTo(jComponent);
     jComponent.addMouseListener(this);
     jComponent.addMouseMotionListener(this);
     jComponent.addMouseWheelListener(this); //

@@ -20,7 +20,7 @@ public abstract class InstructionControl implements MouseListener, LazyMouseList
     this.tickedRow = tickedRow;
     tickedRow.jComponent.addMouseListener(this);
     tickedRow.jComponent.addMouseMotionListener(this);
-    new LazyMouse(this).addListenersTo(tickedRow.jComponent);
+    new LazyMouse(this).attachTo(tickedRow.jComponent);
     tickedRow.jComponent.addMouseWheelListener(this);
   }
 

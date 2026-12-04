@@ -70,7 +70,7 @@ public class VirtualStudioChooser {
           }
         });
         jLabel.setToolTipText("click to configure virtual studio");
-        new LazyMouse(_ -> VirtualStudioEditor.showNonBlocking(spinnerLabel.getValue())).addListenersTo(jLabel);
+        new LazyMouse(_ -> VirtualStudioEditor.showNonBlocking(spinnerLabel.getValue())).attachTo(jLabel);
         jPanel.add(jLabel);
       }
       // ---
@@ -92,7 +92,7 @@ public class VirtualStudioChooser {
             };
             virtualStudioMenu.south(jLabel, spinnerLabel.getValue());
           }
-        }).addListenersTo(spinnerLabel);
+        }).attachTo(spinnerLabel);
       }
     }
     {
