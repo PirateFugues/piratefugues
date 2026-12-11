@@ -17,9 +17,9 @@ import javax.swing.JOptionPane;
 import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
 
-import ch.alpine.bridge.awt.WindowBounds;
 import tpf.cfg.LocalStatic;
 import tpf.gui.ComponentFactory;
+import tpf.gui.win.WindowBoundsOld;
 
 abstract class VirtualStudioEditor {
   // BEGIN: manage the editors
@@ -92,7 +92,7 @@ abstract class VirtualStudioEditor {
   abstract Dimension getSize();
 
   void setVisible() {
-    WindowBounds.persistent(jDialog, LocalStatic.INSTANCE.resourceLocator.properties(getClass()));
+    WindowBoundsOld.persistent(jDialog, LocalStatic.INSTANCE.resourceLocator.properties(getClass()));
     jDialog.setSize(getSize());
     jDialog.setVisible(true);
   }

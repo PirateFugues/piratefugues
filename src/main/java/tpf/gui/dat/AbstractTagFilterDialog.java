@@ -20,7 +20,6 @@ import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingConstants;
 import javax.swing.WindowConstants;
 
-import ch.alpine.bridge.awt.WindowBounds;
 import sys.dat.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.dat.Musedata;
@@ -28,6 +27,7 @@ import tpf.dat.Musedatas;
 import tpf.dat.Tag;
 import tpf.gui.ComponentFactory;
 import tpf.gui.DecorativePanel;
+import tpf.gui.win.WindowBoundsOld;
 
 /** base class for {@link TagFilterDialog} and {@link MultiTagFilterDialog} */
 abstract class AbstractTagFilterDialog {
@@ -91,7 +91,7 @@ abstract class AbstractTagFilterDialog {
       // myJLabel.setOpaque(false);
       container.add("South", jLabel);
     }
-    WindowBounds.persistent(jDialog, LocalStatic.INSTANCE.resourceLocator.sub(getClass().getSimpleName()).properties(WindowBounds.class));
+    WindowBoundsOld.persistent(jDialog, LocalStatic.INSTANCE.resourceLocator.sub(getClass().getSimpleName()).properties(WindowBoundsOld.class));
   }
 
   public final String getFilterText() {

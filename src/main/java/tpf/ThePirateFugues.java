@@ -21,7 +21,6 @@ import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.awt.SplashScreen;
-import ch.alpine.bridge.awt.WindowBounds;
 import ch.alpine.bridge.awt.WindowClosed;
 import ch.alpine.bridge.io.ProcessLeaseGuard;
 import ch.alpine.bridge.io.ProcessLeaseGuard.Lease;
@@ -50,6 +49,7 @@ import tpf.gui.dat.SplitTagSelector;
 import tpf.gui.dat.TagSelector;
 import tpf.gui.dat.TagSelectorMenu;
 import tpf.gui.win.PirateLogo;
+import tpf.gui.win.WindowBoundsOld;
 import tpf.mid.vst.VirtualStudioChooser;
 
 // FIXME TPF rendering of pitchRange in tower plugin is wrong/dubious: to see use pitchrange of width == 1
@@ -74,8 +74,8 @@ public class ThePirateFugues {
     jFrame.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
     jFrame.setContentPane(jToolBar);
     WindowAncestor.movesBy(jToolBar);
-    Path properties = LocalStatic.INSTANCE.resourceLocator.sub("tpf").properties(WindowBounds.class);
-    WindowBounds.persistent(jFrame, properties);
+    Path properties = LocalStatic.INSTANCE.resourceLocator.sub("tpf").properties(WindowBoundsOld.class);
+    WindowBoundsOld.persistent(jFrame, properties);
     jFrame.setSize(new Dimension(getWidth(), 56 + 2));
     jButtonExit.addActionListener(_ -> jFrame.dispose());
     WindowClosed.runs(jFrame, this::shutdown);

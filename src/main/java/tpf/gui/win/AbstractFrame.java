@@ -32,7 +32,6 @@ import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.awt.ScreenRectangles;
-import ch.alpine.bridge.awt.WindowBounds;
 import sys.dat.Manager;
 import tpf.cfg.LocalStatic;
 import tpf.eng.mod.ScoreModel;
@@ -74,7 +73,7 @@ public abstract class AbstractFrame {
     // TOD redundant
     File file = LocalStatic.INSTANCE.resourceLocator //
         .properties(WindowType.class.getSimpleName() + "." + getWindowName().toLowerCase()).toFile();
-    WindowBounds.persistent(jDialog, file.toPath());
+    WindowBoundsOld.persistent(jDialog, file.toPath());
     jDialog.addWindowListener(new WindowAdapter() {
       @Override
       public void windowClosing(WindowEvent windowEvent) {

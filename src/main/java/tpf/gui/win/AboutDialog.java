@@ -12,7 +12,6 @@ import javax.swing.JPanel;
 import javax.swing.JTextArea;
 import javax.swing.WindowConstants;
 
-import ch.alpine.bridge.awt.WindowBounds;
 import tpf.ThePirateFugues;
 import tpf.cfg.LocalStatic;
 import tpf.gui.ComponentFactory;
@@ -39,7 +38,7 @@ public class AboutDialog extends JDialog {
       jTextArea.setEditable(false);
       container.add(BorderLayout.CENTER, jTextArea);
     }
-    WindowBounds.persistent(this, LocalStatic.INSTANCE.resourceLocator.properties(getClass()));
+    WindowBoundsOld.persistent(this, LocalStatic.INSTANCE.resourceLocator.properties(getClass()));
     setSize(new Dimension(486, 356));
   }
 

@@ -29,7 +29,6 @@ import javax.swing.ScrollPaneConstants;
 import javax.swing.WindowConstants;
 
 import ch.alpine.bridge.awt.MousePosition;
-import ch.alpine.bridge.awt.WindowBounds;
 import ch.alpine.bridge.swing.SpinnerLabel;
 import ch.alpine.sonata.enc.ly.LilypondWriter;
 import ch.alpine.sonata.mid.cmp.AudioConfiguration;
@@ -43,6 +42,7 @@ import tpf.gui.ComponentFactory;
 import tpf.gui.ZoomSpinner;
 import tpf.gui.dat.EncodingIcon;
 import tpf.gui.win.AbstractFrame;
+import tpf.gui.win.WindowBoundsOld;
 import tpf.gui.win.WindowType;
 import tpf.plg.Plugin;
 import tpf.prj.bas.Condition;
@@ -125,7 +125,7 @@ public class MatchDialog {
     Point point = MousePosition.optional().orElseThrow();
     point.x = Math.min(point.x, screen.width - dimension.width); // oh well: all effort in vain
     point.y = Math.min(point.y, screen.height - dimension.height);
-    WindowBounds.persistent(jDialog, LocalStatic.INSTANCE.resourceLocator.properties(getClass()));
+    WindowBoundsOld.persistent(jDialog, LocalStatic.INSTANCE.resourceLocator.properties(getClass()));
     jDialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     jDialog.addWindowListener(new WindowAdapter() {
       @Override

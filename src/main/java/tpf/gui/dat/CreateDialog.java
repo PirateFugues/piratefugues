@@ -21,7 +21,6 @@ import javax.swing.JToolBar;
 import javax.swing.SwingConstants;
 import javax.swing.WindowConstants;
 
-import ch.alpine.bridge.awt.WindowBounds;
 import ch.alpine.bridge.swing.SpinnerLabel;
 import ch.alpine.sonata.scr.Score;
 import sys.DesktopHelper;
@@ -32,6 +31,7 @@ import tpf.dat.Musedatas;
 import tpf.dat.Tag;
 import tpf.gui.ComponentFactory;
 import tpf.gui.DecorativePanel;
+import tpf.gui.win.WindowBoundsOld;
 
 public class CreateDialog {
   public static final int rows = 3;
@@ -58,7 +58,7 @@ public class CreateDialog {
   /** @param string is title of window */
   public CreateDialog(String string) {
     jDialog = new JDialog(null, Dialog.ModalityType.APPLICATION_MODAL);
-    WindowBounds.persistent(jDialog, LocalStatic.INSTANCE.resourceLocator.sub(getClass().getSimpleName()).properties(WindowBounds.class));
+    WindowBoundsOld.persistent(jDialog, LocalStatic.INSTANCE.resourceLocator.sub(getClass().getSimpleName()).properties(WindowBoundsOld.class));
     jDialog.setIconImage(myImageIcon.getImage());
     jDialog.setResizable(false);
     jDialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
