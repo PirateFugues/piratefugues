@@ -24,6 +24,7 @@ import ch.alpine.tensor.qty.Timing;
  * uses reflection for storage and recovery
  * 
  * @see ObjectProperties */
+@Deprecated(forRemoval = true)
 @ReflectionMarker
 public class WindowBoundsOld {
   private static final int OFFSET = 100;
