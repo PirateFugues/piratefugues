@@ -25,7 +25,7 @@ import ch.alpine.tensor.ext.PathName;
 import ch.alpine.tensor.sca.Floor;
 import ch.alpine.tensor.sca.Round;
 import sys.dat.Manager;
-import sys.gui.ImageExport;
+import sys.img.ImageExport;
 import sys.io.FileUtils;
 import sys.mat.IntRange;
 import tpf.cfg.GlobalSwitch;

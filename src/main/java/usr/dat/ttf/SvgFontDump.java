@@ -17,8 +17,8 @@ import java.util.List;
 import ch.alpine.bridge.awt.RenderQuality;
 import ch.alpine.bridge.io.HtmlUtf8;
 import sys.DesktopHelper;
-import sys.gui.GlyphLayout2;
-import sys.gui.ImageExport;
+import sys.gui.GlyphLayout;
+import sys.img.ImageExport;
 import sys.mat.IntRange;
 import sys.svg.SvgFont;
 import tpf.cfg.ExportStatic;
@@ -49,7 +49,7 @@ class SvgFontDump {
       char myChar = (char) myInt;
       if (svgFont.svgFontIndex().isMeaningful(myChar)) {
         final String myString = "" + myChar;
-        Rectangle2D myRectangle2D = GlyphLayout2.getBounds(font, myString).getBounds2D();
+        Rectangle2D myRectangle2D = GlyphLayout.getBounds(font, myString).getBounds2D();
         if (!myRectangle2D.isEmpty()) {
           ImageExport.of(new File(myDir, String.format("%04x.png", (int) myChar)).toPath(), charImage(myString));
           myList.add(myChar);
@@ -60,7 +60,7 @@ class SvgFontDump {
   }
 
   private BufferedImage charImage(String myString) {
-    final Rectangle2D rectangle2D = GlyphLayout2.getBounds(font, myString);
+    final Rectangle2D rectangle2D = GlyphLayout.getBounds(font, myString);
     Dimension dimension = new Dimension( //
         (int) Math.ceil(margin + rectangle2D.getWidth() + margin), //
         (int) Math.ceil(margin + rectangle2D.getHeight() + margin));

@@ -19,7 +19,7 @@ import javax.swing.JPopupMenu;
 import ch.alpine.tensor.ext.PathName;
 import ch.alpine.tensor.ext.ResourceData;
 import sys.dat.Manager;
-import sys.gui.ImageExport;
+import sys.img.ImageExport;
 import tpf.cfg.GlobalSwitch;
 import tpf.cfg.LocalStatic;
 import tpf.plg.AbstractPlugin;
@@ -120,7 +120,7 @@ public class Textures {
         }
     }
     try {
-      return ResourceData.bufferedImage("/tpf/img/cover/decorative.jpg");
+      return ResourceData.bufferedImage("tpf/img/cover/decorative.jpg");
     } catch (Exception e) {
       e.printStackTrace();
     }

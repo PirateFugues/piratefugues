@@ -19,8 +19,8 @@ import java.util.stream.Collectors;
 import ch.alpine.bridge.awt.RenderQuality;
 import sys.DesktopHelper;
 import sys.dat.BivariateMap;
-import sys.gui.GlyphLayout2;
-import sys.gui.ImageExport;
+import sys.gui.GlyphLayout;
+import sys.img.ImageExport;
 import tpf.cfg.ExportStatic;
 import tpf.cfg.LocalStatic;
 import tpf.gui.ColorUtil;
@@ -90,7 +90,7 @@ class LilypondFontPane<T extends NotationFont> {
         String key = prefix + myString;
         if (myType.svgFontIndex().hasGlyphName(key)) {
           String myDraw = myType.svgFontIndex().getGlyphName(key).string();
-          myBivariateMap.put(myType, myString, GlyphLayout2.getBounds(myFont, myDraw));
+          myBivariateMap.put(myType, myString, GlyphLayout.getBounds(myFont, myDraw));
         } else {
           myBivariateMap.put(myType, myString, new Rectangle2D.Double());
         }

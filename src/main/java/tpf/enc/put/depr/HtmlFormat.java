@@ -12,7 +12,7 @@ import ch.alpine.bridge.io.HtmlUtf8;
 import ch.alpine.sonata.Voice;
 import ch.alpine.sonata.enc.api.ExportScoreFormat;
 import ch.alpine.sonata.scr.Score;
-import sys.gui.ImageExport;
+import sys.img.ImageExport;
 import sys.mat.IntRange;
 import tpf.cfg.LocalStatic;
 import tpf.gui.ColorUtil;

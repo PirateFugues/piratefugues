@@ -14,7 +14,7 @@ import javax.swing.JPanel;
 import ch.alpine.tensor.ext.ResourceData;
 
 public class DecorativePanel {
-  private static final BufferedImage BUFFERED_IMAGE = ResourceData.bufferedImage("/tpf/img/cover/decorative.jpg");
+  private static final BufferedImage BUFFERED_IMAGE = ResourceData.bufferedImage("tpf/img/cover/decorative.jpg");
 
   /** @return JPanel with a decorative tiled background texture */
   public static JPanel create(LayoutManager layoutManager) {

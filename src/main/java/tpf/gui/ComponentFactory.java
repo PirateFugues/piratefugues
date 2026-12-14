@@ -31,7 +31,7 @@ public enum ComponentFactory {
    * @return instance of {@link ImageIcon}, even if no image file found, i.e. never null */
   private static ImageIcon loadIcon(String string) {
     try {
-      return new ImageIcon(ResourceData.bufferedImage("/tpf/img/" + string));
+      return new ImageIcon(ResourceData.bufferedImage("tpf/img/" + string));
     } catch (Exception exception) {
       System.err.println("icon missing " + string);
     }

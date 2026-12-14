@@ -18,7 +18,7 @@ import ch.alpine.sonata.KeySignature;
 import ch.alpine.sonata.Note;
 import ch.alpine.sonata.Ornament;
 import ch.alpine.sonata.Stem;
-import sys.gui.GlyphLayout2;
+import sys.gui.GlyphLayout;
 import tpf.ThePirateFugues;
 import tpf.gui.ColorUtil;
 import tpf.gui.ttf.NotationFont;
@@ -51,7 +51,7 @@ final class FontRender extends AbstractRender {
     }
     // ---
     for (HeadType headType : HeadType.values())
-      headBounds.put(headType, GlyphLayout2.getBounds(font, noteMap.get(headType)));
+      headBounds.put(headType, GlyphLayout.getBounds(font, noteMap.get(headType)));
     // ---
     for (Alter alter : Alter.values())
       putAccidBounds(notationFont.getAccidental(alter));
@@ -59,14 +59,14 @@ final class FontRender extends AbstractRender {
     // ---
     for (Dynamic dynamics : Dynamic.values())
       dynamicsBound = dynamicsBound.createUnion( //
-          GlyphLayout2.getBounds(font, notationFont.getDynamicsString(dynamics)));
+          GlyphLayout.getBounds(font, notationFont.getDynamicsString(dynamics)));
     // ---
     // for (String myString : myLilyFont.myOrnamentMap.values())
     // myOrnamentBound = myOrnamentBound.createUnion(myLilyFont.getBounds(myFont, myString));
   }
 
   private void putAccidBounds(String string) {
-    accidBoundMap.put(string, GlyphLayout2.getBounds(fontAccid, string));
+    accidBoundMap.put(string, GlyphLayout.getBounds(fontAccid, string));
   }
 
   @Override
@@ -140,7 +140,7 @@ final class FontRender extends AbstractRender {
       graphics.setColor(ColorUtil.withAlpha( //
           renderAttributes.ornament_canConvert ? ColorUtil.GLOBAL.styleColor : new Color(128, 32, 32), 178));
       String string = notationFont.getGlyph(ornament, stem.equals(Stem.UP));
-      Rectangle2D rectangle2D = GlyphLayout2.getBounds(font, string);
+      Rectangle2D rectangle2D = GlyphLayout.getBounds(font, string);
       // ---
       double piy = point.getY() - //
           stem.signature() * (stemHeight + 2) * ivory_unit - //

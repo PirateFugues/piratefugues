@@ -9,7 +9,7 @@ import java.util.Map;
 
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.Scalar;
-import sys.gui.GlyphLayout2;
+import sys.gui.GlyphLayout;
 
 // @XmlJavaTypeAdapter(LyricsFontAdapter.class) // required by {@link DesignTheme}
 @ReflectionMarker
@@ -39,7 +39,7 @@ public final class LyricsFont {
 
   public float getSizeForE(double height) {
     final float probe = 200f;
-    Rectangle2D rectangle2D = GlyphLayout2.getBounds(withSize(probe), "e");
+    Rectangle2D rectangle2D = GlyphLayout.getBounds(withSize(probe), "e");
     return (float) (height * scale.number().floatValue() * probe / rectangle2D.getHeight());
   }
 

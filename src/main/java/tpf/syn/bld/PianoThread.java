@@ -2,7 +2,7 @@
 package tpf.syn.bld;
 
 import ch.alpine.bridge.math.SI;
-import sys.ThreadSleep;
+import sys.Pause;
 import tpf.eng.mod.ScoreModel;
 
 public abstract class PianoThread {
@@ -16,7 +16,7 @@ public abstract class PianoThread {
         runningFlag &= myBoolean; // this line has to be separate
         long period = SI.NANOSECONDS.longValue(scoreModel.myScore.seconds(1));
         long duration = System.nanoTime() - myLong;
-        ThreadSleep.nanos(period - duration);
+        Pause.nanos(period - duration);
       }
       stoppedEvent();
     }).start();

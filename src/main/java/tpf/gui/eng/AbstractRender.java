@@ -21,7 +21,7 @@ import ch.alpine.sonata.Stem;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.num.Numerator;
-import sys.gui.GlyphLayout2;
+import sys.gui.GlyphLayout;
 import tpf.gui.ColorUtil;
 import tpf.gui.DynamicIcon;
 import tpf.gui.OrnamentIcon;
@@ -31,7 +31,7 @@ public abstract class AbstractRender {
 
   // private GlyphLayout myGlyphLayout = new GlyphLayout();
   protected Rectangle2D getBounds(Font font, String string) {
-    return GlyphLayout2.getBounds(font, string);
+    return GlyphLayout.getBounds(font, string);
   }
 
   protected abstract Shape protected_paintHead(Graphics2D graphics, RenderAttributes renderAttributes);

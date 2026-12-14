@@ -10,7 +10,6 @@ import ch.alpine.sonata.Melody;
 import ch.alpine.sonata.PitchRange;
 import sys.dat.Manager;
 import sys.mat.IntRange;
-import sys.mat.IntegerMath;
 
 public abstract class ClefBoundsModel {
   /** 6 means middle-C in included in TREBLE as well as BASS */
@@ -43,7 +42,7 @@ public abstract class ClefBoundsModel {
     assert clefRange.nonEmpty();
     assert torrentRange.nonEmpty();
     return new IntRange( //
-        IntegerMath.ceilDiv(clefRange.min() - torrentRange.min(), octave), //
+        Math.ceilDiv(clefRange.min() - torrentRange.min(), octave), //
         Math.floorDiv(clefRange.max() - torrentRange.max(), octave) + 1);
   }
 

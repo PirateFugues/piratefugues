@@ -3,7 +3,6 @@ package tpf;
 
 import java.awt.Dimension;
 import java.awt.GridLayout;
-import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Objects;
@@ -20,6 +19,7 @@ import javax.swing.JPanel;
 import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
 
+import ch.alpine.bridge.awt.CtrlW;
 import ch.alpine.bridge.awt.SplashScreen;
 import ch.alpine.bridge.awt.WindowClosed;
 import ch.alpine.bridge.io.ProcessLeaseGuard;
@@ -70,6 +70,7 @@ public class ThePirateFugues {
   private final JButton jButtonOpen = ComponentFactory.createJButton("icon.ppd.gif", "open score");
 
   private ThePirateFugues() {
+    CtrlW.closes(jFrame);
     jFrame.setUndecorated(true);
     jFrame.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
     jFrame.setContentPane(jToolBar);
@@ -213,7 +214,7 @@ public class ThePirateFugues {
   }
 
   public int getWidth() {
-    return 842 + 100;
+    return 842 + 100+40;
   }
 
   public void shutdown() {
@@ -230,7 +231,7 @@ public class ThePirateFugues {
     HcSvntDracones.shutdownPeripherals();
   }
 
-  static void main() throws IOException {
+  static void main() {
     LookAndFeels.autoDetect();
     ProcessLeaseGuard guard = new ProcessLeaseGuard(ThePirateFugues.class.getName());
     try {
@@ -240,7 +241,7 @@ public class ThePirateFugues {
         if (GlobalPtr.check()) {
           LilypondFormat.COMMAND = GlobalPtr.GLOBAL.lilypond.toPath();
           JDialog splashScreen = GlobalSwitch.GLOBAL.showSplashScreen //
-              ? SplashScreen.create("/tpf/img/cover/splash_blue.jpg")
+              ? SplashScreen.create("tpf/img/cover/splash_blue.jpg")
               : null;
           // ---
           TagModel.deleteInvalidProperties(true);

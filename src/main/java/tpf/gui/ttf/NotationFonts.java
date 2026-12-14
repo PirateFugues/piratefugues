@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-import sys.gui.GlyphLayout2;
+import sys.gui.GlyphLayout;
 import sys.mat.IntRange;
 import tpf.cfg.LocalStatic;
 import tpf.gui.eng.HeadType;
@@ -116,7 +116,7 @@ public enum NotationFonts {
       for (int size : new IntRange(1, limit + 1))
         if (size % 2 == 0) {
           Rectangle2D myRectangle2D = //
-              GlyphLayout2.getBounds(notationFont.withSize(size), notationFont.modern_noteheads.get(HeadType.s0));
+              GlyphLayout.getBounds(notationFont.withSize(size), notationFont.modern_noteheads.get(HeadType.s0));
           System.out.print(String.format("{%d,%f,%f,%f,%f}", //
               size, //
               myRectangle2D.getX(), //

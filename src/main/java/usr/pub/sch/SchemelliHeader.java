@@ -16,7 +16,7 @@ import java.util.Map;
 
 import ch.alpine.bridge.awt.RenderQuality;
 import ch.alpine.sonata.scr.Score;
-import sys.gui.ImageExport;
+import sys.img.ImageExport;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;
 import tpf.gui.ttf.LyricsFont;

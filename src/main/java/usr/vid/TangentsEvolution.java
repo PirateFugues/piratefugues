@@ -17,7 +17,7 @@ import ch.alpine.sonata.Voice;
 import ch.alpine.sonata.scr.Score;
 import ch.alpine.sonata.scr.UniformFlatten;
 import sys.dat.Manager;
-import sys.gui.ImageExport;
+import sys.img.ImageExport;
 import sys.mat.IntRange;
 import tpf.cfg.ExportStatic;
 import tpf.dat.Tag;
