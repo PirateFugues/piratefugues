@@ -7,7 +7,7 @@ import java.util.SortedMap;
 import java.util.TreeMap;
 
 import ch.alpine.bridge.math.SI;
-import ch.alpine.midkit.Midi;
+import ch.alpine.bridge.midi.Midi;
 import ch.alpine.sonata.Attributes;
 import ch.alpine.sonata.Note;
 import ch.alpine.sonata.ScoreEntry;

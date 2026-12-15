@@ -11,7 +11,7 @@ import java.util.function.BiFunction;
 
 import javax.sound.midi.Sequence;
 
-import ch.alpine.midkit.Midi;
+import ch.alpine.bridge.midi.Midi;
 import ch.alpine.sonata.Voice;
 import ch.alpine.sonata.enc.Encoding;
 import ch.alpine.sonata.enc.ScoreIO;

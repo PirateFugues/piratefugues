@@ -10,7 +10,7 @@ import java.util.Set;
 import java.util.SortedMap;
 import java.util.TreeMap;
 
-import ch.alpine.midkit.Midi;
+import ch.alpine.bridge.midi.Midi;
 import ch.alpine.sonata.Joint;
 import ch.alpine.sonata.Relation;
 import ch.alpine.sonata.ScoreArray;

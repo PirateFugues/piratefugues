@@ -15,8 +15,8 @@ import javax.swing.JSlider;
 import javax.swing.JTextField;
 import javax.swing.JToolBar;
 
+import ch.alpine.bridge.midi.Midi;
 import ch.alpine.bridge.swing.SpinnerLabel;
-import ch.alpine.midkit.Midi;
 import ch.alpine.sonata.mid.MidiLive;
 import ch.alpine.sonata.scr.Score;
 import ch.alpine.sonata.tri.cho.ChordScore;

@@ -10,7 +10,7 @@ import java.util.TreeMap;
 
 import ch.alpine.bridge.lang.EnumValue;
 import ch.alpine.bridge.math.SI;
-import ch.alpine.midkit.Midi;
+import ch.alpine.bridge.midi.Midi;
 import ch.alpine.sonata.DodecatonicScale;
 import ch.alpine.sonata.Dynamic;
 import ch.alpine.sonata.Note;

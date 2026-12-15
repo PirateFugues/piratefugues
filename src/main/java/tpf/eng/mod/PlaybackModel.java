@@ -4,7 +4,7 @@ package tpf.eng.mod;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArraySet;
 
-import ch.alpine.midkit.Midi;
+import ch.alpine.bridge.midi.Midi;
 import ch.alpine.sonata.Relation;
 import ch.alpine.sonata.mid.MidiLive;
 import tpf.cfg.TpfLocal;

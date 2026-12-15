@@ -8,7 +8,7 @@ import java.util.Map.Entry;
 import java.util.TreeMap;
 
 import ch.alpine.bridge.io.HtmlUtf8;
-import ch.alpine.midkit.MidiInstrument;
+import ch.alpine.bridge.midi.MidiInstrument;
 import ch.alpine.sonata.Voice;
 import ch.alpine.sonata.enc.ScoreIO;
 import ch.alpine.sonata.lyr.LyricsFormatter;

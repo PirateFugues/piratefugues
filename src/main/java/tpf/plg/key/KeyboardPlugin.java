@@ -8,10 +8,10 @@ import javax.swing.JButton;
 import javax.swing.JToggleButton;
 import javax.swing.JToolBar;
 
+import ch.alpine.bridge.midi.MidiDevices;
+import ch.alpine.bridge.midi.get.MidiGetPredicate;
 import ch.alpine.bridge.ref.FieldsEditorParam;
 import ch.alpine.bridge.swing.SpinnerLabel;
-import ch.alpine.midkit.MidiDevices;
-import ch.alpine.midkit.get.MidiGetPredicate;
 import ch.alpine.sonata.Ivory;
 import ch.alpine.sonata.Link;
 import ch.alpine.sonata.Relation;

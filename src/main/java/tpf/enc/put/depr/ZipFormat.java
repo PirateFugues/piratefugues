@@ -5,7 +5,7 @@ import java.io.File;
 import java.nio.file.Path;
 
 import ch.alpine.bridge.io.ZipDirectory;
-import ch.alpine.midkit.Midi;
+import ch.alpine.bridge.midi.Midi;
 import ch.alpine.sonata.enc.Encoding;
 import ch.alpine.sonata.enc.ScoreIO;
 import ch.alpine.sonata.enc.api.DiatonicPrecision;
