@@ -56,33 +56,29 @@ public class ConditionerBuild extends BaseMusedataVisitor {
 
   @Override
   public final void visit(Tag tag) {
-    try {
-      Score _score = TagIO.read(tag);
-      {
-        boolean isKeyModeUsable = _score.isKeyModeValid && keyModeSet.contains(_score.keyMode());
-        if (isKeyModeUsable)
-          /** no need to normalize because sheaf format is used
-           * invalid key modes are deliberately taken into account
-           * no need to normalize because Tangents is about ivory_delta */
-          conditioner.tensionBundle.feed(_score);
-        else
-          ++ambivalent_count;
-      }
+    Score _score = TagIO.read(tag);
+    {
+      boolean isKeyModeUsable = _score.isKeyModeValid && keyModeSet.contains(_score.keyMode());
+      if (isKeyModeUsable)
+        /** no need to normalize because sheaf format is used
+         * invalid key modes are deliberately taken into account
+         * no need to normalize because Tangents is about ivory_delta */
+        conditioner.tensionBundle.feed(_score);
+      else
+        ++ambivalent_count;
+    }
+    // ---
+    for (Natur natur : naturSet) {
+      Score score = Serialization.copy(_score);
+      KeySignature keySignature = Naturs.keySignature(natur); // target
+      final int pitch_delta = IntegerMath.findMin(natur.ordinal() - score.keySignature.tonic(), 12, -6);
+      System.out.println("target=" + keySignature + " from=" + score.keySignature + " -> delta=" + pitch_delta);
       // ---
-      for (Natur natur : naturSet) {
-        Score score = Serialization.copy(_score);
-        KeySignature keySignature = Naturs.keySignature(natur); // target
-        final int pitch_delta = IntegerMath.findMin(natur.ordinal() - score.keySignature.tonic(), 12, -6);
-        System.out.println("target=" + keySignature + " from=" + score.keySignature + " -> delta=" + pitch_delta);
-        // ---
-        ScoreTranspose transposeFinal = new ScoreTranspose(keySignature, pitch_delta);
-        transposeFinal.scoreInstance(score);
-        ScoreImages scoreImages = new ScoreImages(score, ScoreOps.create(score), null);
-        conditioner.getProjectionBaseStream() //
-            .forEach(myProjectionBase -> myProjectionBase.add(scoreImages));
-      }
-    } catch (Exception exception) {
-      exception.printStackTrace();
+      ScoreTranspose transposeFinal = new ScoreTranspose(keySignature, pitch_delta);
+      transposeFinal.scoreInstance(score);
+      ScoreImages scoreImages = new ScoreImages(score, ScoreOps.create(score), null);
+      conditioner.getProjectionBaseStream() //
+          .forEach(myProjectionBase -> myProjectionBase.add(scoreImages));
     }
   }
 

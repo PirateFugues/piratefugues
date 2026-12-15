@@ -5,7 +5,7 @@ import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Test;
 
-import ch.alpine.sonata.io.NativeNoteFormat;
+import ch.alpine.sonata.enc.NativeNoteFormat;
 
 class TraceTest {
   @Test

@@ -19,13 +19,9 @@ public enum TagIO {
 
   public static Score read(Tag tag) {
     Encoding encoding = tag.getEncoding();
-    try {
-      return encoding.equals(Encoding.NATIVE) //
-          ? _read(encoding, tag.file)
-          : Serialization.copy(CACHE.apply(tag));
-    } catch (Exception exception) {
-      throw new RuntimeException(exception);
-    }
+    return encoding.equals(Encoding.NATIVE) //
+        ? _read(encoding, tag.file)
+        : Serialization.copy(CACHE.apply(tag));
   }
 
   /** @param tag
