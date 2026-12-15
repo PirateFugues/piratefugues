@@ -214,7 +214,7 @@ public class ThePirateFugues {
   }
 
   public int getWidth() {
-    return 842 + 100+40;
+    return 842 + 100 + 40;
   }
 
   public void shutdown() {
