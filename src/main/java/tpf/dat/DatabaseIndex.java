@@ -20,7 +20,6 @@ abstract class DatabaseIndex {
   }
 
   private final void visitBase(final File base) {
-    // System.out.println(base);
     File index = new File(base, "index.properties");
     try {
       Set<PathName> set = new LinkedHashSet<>();
@@ -48,7 +47,6 @@ abstract class DatabaseIndex {
   }
 
   private final void visitFolder(final File directory) {
-    // System.out.println("HERE B");
     File index = new File(directory, "index.properties");
     try {
       List<String> lines = ManagerOp.lines(index.toPath());

@@ -22,7 +22,9 @@ public class ImportFileView extends FileView {
   @Override
   public String getTypeDescription(File file) {
     Optional<Encoding> optional = Encodings.INSTANCE.getEncoding(file.toPath());
-    return optional.isPresent() ? optional.orElseThrow() + " format" : super.getTypeDescription(file);
+    return optional.isPresent() //
+        ? optional.orElseThrow() + " format"
+        : super.getTypeDescription(file);
   }
 
   @Override
