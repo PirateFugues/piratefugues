@@ -17,10 +17,10 @@ import javax.swing.JToolBar;
 import javax.swing.SwingConstants;
 
 import ch.alpine.bridge.ref.FieldsEditorParam;
+import ch.alpine.extern.Cache;
+import ch.alpine.extern.ResourceData;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.alg.ConstantArray;
-import ch.alpine.tensor.ext.Cache;
-import ch.alpine.tensor.ext.ResourceData;
 import ch.alpine.tensor.io.ImageFormat;
 
 public enum ComponentFactory {

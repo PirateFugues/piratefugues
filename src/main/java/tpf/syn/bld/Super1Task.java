@@ -9,6 +9,7 @@ import java.util.Map.Entry;
 import java.util.NavigableSet;
 import java.util.Set;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.sonata.Link;
 import ch.alpine.sonata.Note;
 import ch.alpine.sonata.PitchRange;
@@ -19,7 +20,6 @@ import ch.alpine.sonata.Torrent;
 import ch.alpine.sonata.prj.bol.Projection;
 import ch.alpine.sonata.prj.bol.ProjectionAttributes;
 import ch.alpine.sonata.prj.bol.ScoreImages;
-import ch.alpine.tensor.ext.Integers;
 import sys.mat.IntRange;
 import sys.mat.IntegerMath;
 import tpf.eng.mod.ScoreModel;

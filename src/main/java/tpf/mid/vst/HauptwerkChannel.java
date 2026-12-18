@@ -16,8 +16,8 @@ import java.util.Map.Entry;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import ch.alpine.extern.PathName;
 import ch.alpine.sonata.Dynamic;
-import ch.alpine.tensor.ext.PathName;
 import sys.dat.Manager;
 
 public class HauptwerkChannel {

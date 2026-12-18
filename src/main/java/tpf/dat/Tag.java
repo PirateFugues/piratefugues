@@ -6,9 +6,9 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import ch.alpine.extern.PathName;
 import ch.alpine.sonata.enc.Encoding;
 import ch.alpine.sonata.enc.Encodings;
-import ch.alpine.tensor.ext.PathName;
 
 /** Tag stores musedata type and file name. Tag uniquely identifies a score in the database. */
 public class Tag implements Comparable<Tag> {

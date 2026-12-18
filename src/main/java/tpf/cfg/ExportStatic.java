@@ -5,7 +5,7 @@ import java.io.File;
 
 import ch.alpine.bridge.io.DeleteDirectory;
 import ch.alpine.bridge.io.ResourceLocator;
-import ch.alpine.tensor.ext.HomeDirectory;
+import ch.alpine.extern.HomeDirectory;
 
 public enum ExportStatic {
   INSTANCE;

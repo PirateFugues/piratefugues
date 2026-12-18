@@ -16,8 +16,8 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
-import ch.alpine.tensor.ext.PathName;
-import ch.alpine.tensor.ext.ResourceData;
+import ch.alpine.extern.PathName;
+import ch.alpine.extern.ResourceData;
 import sys.dat.Manager;
 import sys.img.ImageExport;
 import tpf.cfg.GlobalSwitch;

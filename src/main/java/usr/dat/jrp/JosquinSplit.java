@@ -8,12 +8,12 @@ import java.util.List;
 import java.util.function.Consumer;
 
 import ch.alpine.bridge.math.SI;
+import ch.alpine.extern.PathName;
 import ch.alpine.sonata.Clef;
 import ch.alpine.sonata.Voice;
 import ch.alpine.sonata.enc.mxl.MusicXmlReader;
 import ch.alpine.sonata.scr.Score;
 import ch.alpine.sonata.utl.Stylist;
-import ch.alpine.tensor.ext.PathName;
 
 class JosquinSplit {
   final Consumer<List<Score>> consumer;

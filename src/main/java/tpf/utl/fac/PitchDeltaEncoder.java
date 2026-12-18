@@ -4,13 +4,13 @@ package tpf.utl.fac;
 import java.util.ArrayList;
 import java.util.List;
 
+import ch.alpine.extern.Lists;
 import ch.alpine.sonata.DodecatonicScale;
 import ch.alpine.sonata.Note;
 import ch.alpine.sonata.PitchFlow;
 import ch.alpine.sonata.Relation;
 import ch.alpine.sonata.Torrent;
 import ch.alpine.sonata.utl.TpfStatics;
-import ch.alpine.tensor.ext.Lists;
 
 public enum PitchDeltaEncoder {
   ;

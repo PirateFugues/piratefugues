@@ -12,13 +12,13 @@ import java.util.LinkedList;
 import java.util.NavigableSet;
 import java.util.Optional;
 
+import ch.alpine.extern.Hue;
 import ch.alpine.sonata.Joint;
 import ch.alpine.sonata.Relation;
 import ch.alpine.sonata.ScoreEntry;
 import ch.alpine.sonata.jnt.ScoreJoint;
 import ch.alpine.sonata.prj.bol.ScoreImages;
 import ch.alpine.sonata.prj.bol.TicksProjection;
-import ch.alpine.tensor.ext.Hue;
 import sys.mat.IntRange;
 import tpf.gui.ColorUtil;
 import tpf.gui.col.ShapeObject;

@@ -8,8 +8,8 @@ import java.util.Optional;
 import ch.alpine.bridge.ref.ann.FieldExistingFile;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.ref.util.DialogFieldsEditor;
+import ch.alpine.extern.HomeDirectory;
 import ch.alpine.sonata.utl.MidiDevSelection;
-import ch.alpine.tensor.ext.HomeDirectory;
 
 @ReflectionMarker
 public class GlobalPtr {

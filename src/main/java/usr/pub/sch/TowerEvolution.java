@@ -10,6 +10,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import ch.alpine.extern.PathName;
 import ch.alpine.sonata.KeyMode;
 import ch.alpine.sonata.Pitch;
 import ch.alpine.sonata.PitchRange;
@@ -21,7 +22,6 @@ import ch.alpine.sonata.utl.ScoreOps;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.ext.PathName;
 import ch.alpine.tensor.sca.Floor;
 import ch.alpine.tensor.sca.Round;
 import sys.dat.Manager;

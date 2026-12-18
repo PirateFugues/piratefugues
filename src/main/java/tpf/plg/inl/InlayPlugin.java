@@ -8,7 +8,7 @@ import javax.swing.JToggleButton;
 import javax.swing.SwingConstants;
 
 import ch.alpine.bridge.swing.SpinnerLabel;
-import ch.alpine.tensor.ext.Hue;
+import ch.alpine.extern.Hue;
 import tpf.eng.mod.VoiceModel;
 import tpf.eng.sub.InlaySubscriber;
 import tpf.gui.ComponentFactory;

@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
-import ch.alpine.tensor.ext.Lists;
+import ch.alpine.extern.Lists;
 
 public class Bridge {
   final int ticks; // not essential, as Bridge is stored in a naviMap

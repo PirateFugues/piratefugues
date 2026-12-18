@@ -12,7 +12,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import ch.alpine.bridge.io.DeleteDirectory;
-import ch.alpine.tensor.ext.PathName;
+import ch.alpine.extern.PathName;
 
 public enum FileUtils {
   ;

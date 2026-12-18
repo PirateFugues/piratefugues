@@ -5,7 +5,7 @@ import java.io.File;
 
 import ch.alpine.bridge.ref.ann.FieldExistingDirectory;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
-import ch.alpine.tensor.ext.HomeDirectory;
+import ch.alpine.extern.HomeDirectory;
 
 @ReflectionMarker
 public class ScoreDirectory {

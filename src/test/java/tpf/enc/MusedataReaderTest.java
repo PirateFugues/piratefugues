@@ -7,9 +7,9 @@ import java.nio.file.Path;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.extern.HomeDirectory;
 import ch.alpine.sonata.enc.md.MusedataReader;
 import ch.alpine.sonata.scr.Score;
-import ch.alpine.tensor.ext.HomeDirectory;
 
 class MusedataReaderTest {
   @Test

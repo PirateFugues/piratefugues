@@ -6,7 +6,7 @@ import java.util.List;
 import javax.swing.ImageIcon;
 
 import ch.alpine.bridge.io.HtmlUtf8;
-import ch.alpine.tensor.ext.Hue;
+import ch.alpine.extern.Hue;
 import tpf.dat.Musedata;
 import tpf.dat.MusedataIterator;
 import tpf.dat.Musedatas;

@@ -3,7 +3,7 @@ package usr.dat.sum;
 
 import java.io.File;
 
-import ch.alpine.tensor.ext.PathName;
+import ch.alpine.extern.PathName;
 import tpf.cfg.TpfLocal;
 import tpf.dat.Composer;
 import tpf.dat.Musedata;

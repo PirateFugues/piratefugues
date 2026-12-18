@@ -3,13 +3,13 @@ package tpf.dat.sum;
 
 import java.io.File;
 
+import ch.alpine.extern.PathName;
 import ch.alpine.sonata.enc.ly.LilypondHeader;
 import ch.alpine.sonata.enc.ly.LilypondParam;
 import ch.alpine.sonata.enc.ly.LilypondPdfFormat;
 import ch.alpine.sonata.enc.ly.LilypondScore;
 import ch.alpine.sonata.enc.ly.LilypondWriter;
 import ch.alpine.sonata.scr.Score;
-import ch.alpine.tensor.ext.PathName;
 import tpf.cfg.GlobalSwitch;
 import tpf.dat.Tag;
 import tpf.dat.TagIO;

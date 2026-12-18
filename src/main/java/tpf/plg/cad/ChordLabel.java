@@ -35,8 +35,8 @@ import tpf.gui.ComponentFactory;
 import tpf.mid.vst.VirtualStudio;
 
 class ChordLabel implements LazyMouseListener {
-  public static Image image_beg = ComponentFactory.getIcon("icon.twe.png").getImage();
-  public static Image image_end = ComponentFactory.getIcon("icon.fin.png").getImage();
+  public static final Image image_beg = ComponentFactory.getIcon("icon.twe.png").getImage();
+  public static final Image image_end = ComponentFactory.getIcon("icon.fin.png").getImage();
   // ---
   final ScoreModel scoreModel;
   private Triad triad = null;
@@ -51,7 +51,7 @@ class ChordLabel implements LazyMouseListener {
         graphics.fill3DRect(0, 0, dimension.width - 2, dimension.height, true);
       } else //
       if (inSelection()) {
-        graphics.setColor(ColorUtil.alpha128(Color.green));
+        graphics.setColor(ColorUtil.alpha128(Color.GREEN));
         graphics.fillRect(0, 0, dimension.width - 1, dimension.height);
       }
       // ---
@@ -66,7 +66,7 @@ class ChordLabel implements LazyMouseListener {
       } else {
         // int pix = (myDimension.width - myFontMetrics.stringWidth(myAppear)) / 2;
         // renderString(myGraphics, myAppear, new Rectangle(pix, 0, 0, myDimension.height - 3));
-        graphics.setColor(Color.darkGray);
+        graphics.setColor(Color.DARK_GRAY);
         renderChars(graphics, myAppear, new Rectangle(0, dimension.height - 2, dimension.width, 1), SwingConstants.CENTER);
         // myGraphics.drawString(myAppear, pix, myDimension.height - 3);
         if (triad.equals(scoreModel.cadenceModel.myBeg))
@@ -101,14 +101,11 @@ class ChordLabel implements LazyMouseListener {
   public static void renderString(Graphics2D graphics, String string, Rectangle rectangle) {
     int pix = rectangle.x;
     int piy = rectangle.y + rectangle.height - 1;
-    graphics.setColor(Color.darkGray);
-    // myGraphics.drawString(myString, pix + 1, piy + 1);
+    graphics.setColor(Color.DARK_GRAY);
     renderChars(graphics, string, new Rectangle(pix + 1, piy + 1, 0, 1), SwingConstants.LEFT);
-    graphics.setColor(Color.gray);
-    // myGraphics.drawString(myString, pix - 1, piy - 1);
+    graphics.setColor(Color.GRAY);
     renderChars(graphics, string, new Rectangle(pix - 1, piy - 1, 0, 1), SwingConstants.LEFT);
     graphics.setColor(Color.WHITE);
-    // myGraphics.drawString(myString, pix, piy);
     renderChars(graphics, string, new Rectangle(pix, piy, 0, 1), SwingConstants.LEFT);
   }
 

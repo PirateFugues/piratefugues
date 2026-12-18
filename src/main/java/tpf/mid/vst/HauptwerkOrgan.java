@@ -11,11 +11,11 @@ import java.util.stream.Stream;
 
 import javax.swing.ImageIcon;
 
+import ch.alpine.extern.PathName;
 import ch.alpine.sonata.Dynamic;
 import ch.alpine.sonata.mid.MidiLive;
 import ch.alpine.sonata.tri.cho.BalancedChordScore;
 import ch.alpine.sonata.tri.cho.ChordScore;
-import ch.alpine.tensor.ext.PathName;
 import sys.dat.Manager;
 import tpf.cfg.TpfLocal;
 

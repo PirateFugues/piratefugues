@@ -4,9 +4,9 @@ package usr.dat.jrp;
 import java.io.File;
 import java.util.List;
 
+import ch.alpine.extern.PathName;
 import ch.alpine.sonata.enc.ScoreIO;
 import ch.alpine.sonata.scr.Score;
-import ch.alpine.tensor.ext.PathName;
 import tpf.dat.Musedata;
 
 class JosquinManifest {

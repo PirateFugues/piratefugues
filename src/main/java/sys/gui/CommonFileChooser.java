@@ -16,7 +16,7 @@ import javax.swing.filechooser.FileFilter;
 
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.ref.util.ObjectProperties;
-import ch.alpine.tensor.ext.PathName;
+import ch.alpine.extern.PathName;
 
 public abstract class CommonFileChooser {
   @ReflectionMarker

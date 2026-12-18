@@ -6,6 +6,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 
+import ch.alpine.extern.Serialization;
 import ch.alpine.sonata.KeyMode;
 import ch.alpine.sonata.KeySignature;
 import ch.alpine.sonata.Natur;
@@ -14,7 +15,6 @@ import ch.alpine.sonata.prj.bol.ScoreImages;
 import ch.alpine.sonata.scr.Score;
 import ch.alpine.sonata.utl.ScoreOps;
 import ch.alpine.sonata.utl.ScoreTranspose;
-import ch.alpine.tensor.ext.Serialization;
 import sys.mat.IntegerMath;
 import tpf.dat.BaseMusedataVisitor;
 import tpf.dat.Musedata;

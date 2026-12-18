@@ -7,10 +7,10 @@ import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
 
+import ch.alpine.extern.PathName;
 import ch.alpine.sonata.Alter;
 import ch.alpine.sonata.Dynamic;
 import ch.alpine.sonata.Ornament;
-import ch.alpine.tensor.ext.PathName;
 import sys.dat.Manager;
 import sys.gui.GlyphLayout;
 import sys.mat.IntRange;

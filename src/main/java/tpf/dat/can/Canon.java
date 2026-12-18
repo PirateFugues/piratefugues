@@ -10,7 +10,7 @@ import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import ch.alpine.tensor.ext.PathName;
+import ch.alpine.extern.PathName;
 import sys.dat.Manager;
 import sys.io.FileUtils;
 import tpf.cfg.LocalStatic;

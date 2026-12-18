@@ -5,12 +5,12 @@ import java.io.File;
 import java.util.List;
 import java.util.function.Function;
 
+import ch.alpine.extern.Cache;
+import ch.alpine.extern.Serialization;
 import ch.alpine.sonata.enc.Encoding;
 import ch.alpine.sonata.enc.Encodings;
 import ch.alpine.sonata.enc.ScoreIO;
 import ch.alpine.sonata.scr.Score;
-import ch.alpine.tensor.ext.Cache;
-import ch.alpine.tensor.ext.Serialization;
 import tpf.cfg.GlobalSwitch;
 
 public enum TagIO {

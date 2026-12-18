@@ -9,13 +9,13 @@ import java.nio.file.Path;
 import javax.imageio.ImageIO;
 
 import ch.alpine.bridge.io.ResourceLocator;
+import ch.alpine.extern.HomeDirectory;
 import ch.alpine.sonata.Clef;
 import ch.alpine.sonata.Voice;
 import ch.alpine.sonata.enc.ScoreIO;
 import ch.alpine.sonata.enc.ly.LilypondPngFormat;
 import ch.alpine.sonata.enc.ly.PagesParam;
 import ch.alpine.sonata.scr.Score;
-import ch.alpine.tensor.ext.HomeDirectory;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
 import tpf.dat.Tag;

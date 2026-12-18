@@ -6,7 +6,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-import ch.alpine.tensor.ext.PathName;
+import ch.alpine.extern.PathName;
 
 public final class ProcessManager {
   private final List<ProcessBuilder> list;

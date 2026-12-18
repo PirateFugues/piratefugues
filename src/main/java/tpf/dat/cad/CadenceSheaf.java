@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.function.BiConsumer;
 
+import ch.alpine.extern.Lists;
 import ch.alpine.sonata.KeyMode;
 import ch.alpine.sonata.KeySignature;
 import ch.alpine.sonata.enc.utl.CoverageBundle;
@@ -21,7 +22,6 @@ import ch.alpine.sonata.scr.Score;
 import ch.alpine.sonata.tri.SheafFormat;
 import ch.alpine.sonata.tri.Triad;
 import ch.alpine.sonata.tri.TriadTransition;
-import ch.alpine.tensor.ext.Lists;
 import sys.dat.BivariateMap;
 import sys.dat.MapComparator;
 import tpf.eng.mod.HarmonicProjection;

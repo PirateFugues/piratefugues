@@ -9,9 +9,9 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
+import ch.alpine.extern.PathName;
 import ch.alpine.sonata.enc.Encoding;
 import ch.alpine.sonata.scr.Score;
-import ch.alpine.tensor.ext.PathName;
 import sys.dat.Manager;
 import sys.gui.ConfirmDialog;
 import sys.io.DeleteDirectoryWrap;

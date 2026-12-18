@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Stream;
 
-import ch.alpine.tensor.ext.PathName;
+import ch.alpine.extern.PathName;
 import tpf.dat.Musedata;
 import tpf.dat.Musedatas;
 

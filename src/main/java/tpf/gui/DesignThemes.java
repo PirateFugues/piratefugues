@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import ch.alpine.bridge.ref.util.ObjectProperties;
-import ch.alpine.tensor.ext.PathName;
+import ch.alpine.extern.PathName;
 import sys.io.FileUtils;
 import tpf.cfg.LocalStatic;
 

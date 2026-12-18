@@ -8,7 +8,7 @@ import java.nio.file.Path;
 
 import javax.imageio.ImageIO;
 
-import ch.alpine.tensor.ext.PathName;
+import ch.alpine.extern.PathName;
 
 public enum ImageExport {
   ;

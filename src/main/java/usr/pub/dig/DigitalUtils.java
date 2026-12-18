@@ -5,7 +5,7 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 
-import ch.alpine.tensor.ext.PathName;
+import ch.alpine.extern.PathName;
 import tpf.utl.ext.LameBatch;
 
 class DigitalUtils {

@@ -8,9 +8,9 @@ import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.extern.HomeDirectory;
+import ch.alpine.extern.UserName;
 import ch.alpine.sonata.scr.Score;
-import ch.alpine.tensor.ext.HomeDirectory;
-import ch.alpine.tensor.ext.UserName;
 import tpf.cfg.GlobalPtr;
 
 class MusedataIteratorTest {

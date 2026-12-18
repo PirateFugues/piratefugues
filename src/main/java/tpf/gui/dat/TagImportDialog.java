@@ -6,12 +6,12 @@ import java.io.File;
 import javax.swing.JOptionPane;
 
 import ch.alpine.bridge.lang.FriendlyFormat;
+import ch.alpine.extern.PathName;
 import ch.alpine.sonata.enc.Encoding;
 import ch.alpine.sonata.enc.Encodings;
 import ch.alpine.sonata.enc.ScoreIO;
 import ch.alpine.sonata.scr.Score;
 import ch.alpine.sonata.seq.MidiListings;
-import ch.alpine.tensor.ext.PathName;
 import tpf.dat.Tag;
 
 public abstract class TagImportDialog extends ImportDialog {

@@ -3,9 +3,9 @@ package tpf.gui.ttf;
 
 import java.io.File;
 
+import ch.alpine.extern.PathName;
 import ch.alpine.sonata.Dynamic;
 import ch.alpine.sonata.Ornament;
-import ch.alpine.tensor.ext.PathName;
 import tpf.gui.eng.HeadType;
 
 /** Standard music font layout

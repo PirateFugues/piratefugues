@@ -6,8 +6,8 @@ import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import org.junit.jupiter.api.Test;
 
-import ch.alpine.tensor.ext.HomeDirectory;
-import ch.alpine.tensor.ext.UserName;
+import ch.alpine.extern.HomeDirectory;
+import ch.alpine.extern.UserName;
 
 class ScoreDirectoryTest {
   @Test

@@ -8,7 +8,7 @@ import java.util.Set;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
-import ch.alpine.tensor.ext.PathName;
+import ch.alpine.extern.PathName;
 
 /** uses krn files in the directory: index/ */
 public class JosquinIterator {

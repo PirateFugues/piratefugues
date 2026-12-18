@@ -7,9 +7,9 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import ch.alpine.bridge.io.HtmlUtf8;
+import ch.alpine.extern.PathName;
 import ch.alpine.sonata.Division;
 import ch.alpine.sonata.scr.Score;
-import ch.alpine.tensor.ext.PathName;
 import sys.DesktopHelper;
 import tpf.cfg.ExportStatic;
 

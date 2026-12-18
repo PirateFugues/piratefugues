@@ -10,7 +10,7 @@ import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
 
-import ch.alpine.tensor.ext.PathName;
+import ch.alpine.extern.PathName;
 
 /** next to the true-type font file, a svg file is required
  *

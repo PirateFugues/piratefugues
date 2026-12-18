@@ -11,7 +11,7 @@ import java.util.stream.Collectors;
 import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 
-import ch.alpine.tensor.ext.PathName;
+import ch.alpine.extern.PathName;
 import ch.alpine.tensor.img.ImageResize;
 import sys.dat.Manager;
 import sys.io.FileUtils;

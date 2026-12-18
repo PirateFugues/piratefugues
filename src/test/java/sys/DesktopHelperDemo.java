@@ -3,8 +3,8 @@ package sys;
 
 import java.io.File;
 
+import ch.alpine.extern.HomeDirectory;
 import ch.alpine.tensor.Throw;
-import ch.alpine.tensor.ext.HomeDirectory;
 
 class DesktopHelperDemo {
   static void main() {

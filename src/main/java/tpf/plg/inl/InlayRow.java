@@ -18,6 +18,7 @@ import java.util.NavigableSet;
 import java.util.Optional;
 
 import ch.alpine.bridge.gfx.GeometricLayer;
+import ch.alpine.extern.Integers;
 import ch.alpine.sonata.Attributes;
 import ch.alpine.sonata.Note;
 import ch.alpine.sonata.Relation;
@@ -27,7 +28,6 @@ import ch.alpine.sonata.Voice;
 import ch.alpine.sophis.hull.d2.ConvexHull2D;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.mat.IdentityMatrix;
 import sys.mat.IntRange;
 import sys.mat.OrderedTuple;

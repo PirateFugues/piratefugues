@@ -14,7 +14,7 @@ import java.util.NavigableMap;
 import java.util.Set;
 import java.util.TreeMap;
 
-import ch.alpine.tensor.ext.PathName;
+import ch.alpine.extern.PathName;
 import sys.OperatingSystem;
 import sys.ProcessManager;
 import tpf.ThePirateFugues;

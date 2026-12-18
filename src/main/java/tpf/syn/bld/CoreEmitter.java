@@ -11,6 +11,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.sonata.Clef;
 import ch.alpine.sonata.Joint;
 import ch.alpine.sonata.Pitch;
@@ -24,7 +25,6 @@ import ch.alpine.sonata.prj.bol.ProjectionAttributes;
 import ch.alpine.sonata.prj.bol.ScoreImages;
 import ch.alpine.sonata.utl.Shuffler;
 import ch.alpine.sonata.utl.TpfStatics;
-import ch.alpine.tensor.ext.Integers;
 import sys.mat.IntRange;
 import sys.mat.IntegerMath;
 import tpf.cfg.GlobalSwitch;
